@@ -62,5 +62,22 @@
   "intro_en": "A round trip of about six kilometres on roads and gravel roads. We start and finish at Gjerpen church and walk through three thousand years of history: rock carvings, burial mounds, Viking Age finds and old farms.",
   "lyd": "lyd/om-tur2.mp3",
   "lyd_en": "lyd/en/om-tur2.mp3"
+ },
+ {
+  "id": "tur3",
+  "navn": "Lensmannsseter – Vealøskapellet – Vestre Vealøs",
+  "kort": "3,5 km én vei · blåmerket sti · opp til nesten 500 moh",
+  "start": "Parkering ved Lensmannsseter",
+  "intro": "Fra Lensmannsseter gjennom den frodige setermarka, forbi Vealøskapellet og Bjønnemyr, og opp til tårnet på Vestre Vealøs med utsikt over hele Grenland.",
+  "fil": "turer/tur3.geojson",
+  "senter": [
+   59.2315,
+   9.683
+  ],
+  "fliser": "lokal",
+  "navn_en": "Lensmannsseter – Vealøs chapel – Vestre Vealøs",
+  "kort_en": "3.5 km one way · blue-marked trail · up to almost 500 m",
+  "start_en": "Car park at Lensmannsseter",
+  "intro_en": "From Lensmannsseter through the lush summer-farm country, past the Vealøs chapel and Bjønnemyr, and up to the tower on Vestre Vealøs with a view over all of Grenland."
  }
 ]

@@ -1,0 +1,1024 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.66743,
+      59.226855
+     ],
+     [
+      9.667701,
+      59.22683
+     ],
+     [
+      9.667911,
+      59.226798
+     ],
+     [
+      9.668175,
+      59.226791
+     ],
+     [
+      9.668382,
+      59.22685
+     ],
+     [
+      9.668609,
+      59.226759
+     ],
+     [
+      9.668862,
+      59.226669
+     ],
+     [
+      9.669089,
+      59.226543
+     ],
+     [
+      9.669302,
+      59.226455
+     ],
+     [
+      9.669812,
+      59.226399
+     ],
+     [
+      9.670001,
+      59.226377
+     ],
+     [
+      9.670298,
+      59.226322
+     ],
+     [
+      9.670737,
+      59.226287
+     ],
+     [
+      9.671127,
+      59.226231
+     ],
+     [
+      9.671433,
+      59.2262
+     ],
+     [
+      9.671828,
+      59.226112
+     ],
+     [
+      9.672059,
+      59.22606
+     ],
+     [
+      9.67241,
+      59.225993
+     ],
+     [
+      9.672647,
+      59.225942
+     ],
+     [
+      9.673001,
+      59.225842
+     ],
+     [
+      9.673235,
+      59.225761
+     ],
+     [
+      9.673671,
+      59.225562
+     ],
+     [
+      9.673986,
+      59.225551
+     ],
+     [
+      9.674443,
+      59.225545
+     ],
+     [
+      9.674615,
+      59.22554
+     ],
+     [
+      9.674867,
+      59.225512
+     ],
+     [
+      9.675155,
+      59.22548
+     ],
+     [
+      9.675509,
+      59.225479
+     ],
+     [
+      9.675669,
+      59.225498
+     ],
+     [
+      9.675892,
+      59.225504
+     ],
+     [
+      9.676193,
+      59.225453
+     ],
+     [
+      9.676485,
+      59.225404
+     ],
+     [
+      9.676784,
+      59.225392
+     ],
+     [
+      9.677082,
+      59.225387
+     ],
+     [
+      9.677313,
+      59.225401
+     ],
+     [
+      9.677522,
+      59.225427
+     ],
+     [
+      9.677702,
+      59.225515
+     ],
+     [
+      9.677507,
+      59.225705
+     ],
+     [
+      9.677311,
+      59.225821
+     ],
+     [
+      9.677098,
+      59.225927
+     ],
+     [
+      9.676827,
+      59.22612
+     ],
+     [
+      9.676888,
+      59.226238
+     ],
+     [
+      9.676922,
+      59.226468
+     ],
+     [
+      9.67699,
+      59.226659
+     ],
+     [
+      9.677225,
+      59.226781
+     ],
+     [
+      9.677418,
+      59.226777
+     ],
+     [
+      9.677746,
+      59.226695
+     ],
+     [
+      9.677871,
+      59.226607
+     ],
+     [
+      9.678201,
+      59.226598
+     ],
+     [
+      9.678358,
+      59.226519
+     ],
+     [
+      9.678702,
+      59.226355
+     ],
+     [
+      9.678888,
+      59.226233
+     ],
+     [
+      9.679187,
+      59.226068
+     ],
+     [
+      9.679365,
+      59.225938
+     ],
+     [
+      9.679526,
+      59.225854
+     ],
+     [
+      9.679809,
+      59.225686
+     ],
+     [
+      9.679925,
+      59.225561
+     ],
+     [
+      9.680045,
+      59.225416
+     ],
+     [
+      9.680172,
+      59.225285
+     ],
+     [
+      9.68031,
+      59.225181
+     ],
+     [
+      9.680437,
+      59.225066
+     ],
+     [
+      9.68056,
+      59.224936
+     ],
+     [
+      9.680768,
+      59.224882
+     ],
+     [
+      9.680753,
+      59.225002
+     ],
+     [
+      9.680845,
+      59.225145
+     ],
+     [
+      9.680875,
+      59.22539
+     ],
+     [
+      9.680827,
+      59.225518
+     ],
+     [
+      9.68084,
+      59.225673
+     ],
+     [
+      9.680842,
+      59.225833
+     ],
+     [
+      9.680679,
+      59.226
+     ],
+     [
+      9.68064,
+      59.226129
+     ],
+     [
+      9.680626,
+      59.226245
+     ],
+     [
+      9.680528,
+      59.22642
+     ],
+     [
+      9.680586,
+      59.226625
+     ],
+     [
+      9.680598,
+      59.226773
+     ],
+     [
+      9.680634,
+      59.226918
+     ],
+     [
+      9.68054,
+      59.227071
+     ],
+     [
+      9.680424,
+      59.227174
+     ],
+     [
+      9.680322,
+      59.227287
+     ],
+     [
+      9.680371,
+      59.227545
+     ],
+     [
+      9.680189,
+      59.227709
+     ],
+     [
+      9.680072,
+      59.227915
+     ],
+     [
+      9.679961,
+      59.228034
+     ],
+     [
+      9.679688,
+      59.228155
+     ],
+     [
+      9.679396,
+      59.228375
+     ],
+     [
+      9.67916,
+      59.228601
+     ],
+     [
+      9.678923,
+      59.228795
+     ],
+     [
+      9.678903,
+      59.228942
+     ],
+     [
+      9.679229,
+      59.228964
+     ],
+     [
+      9.679562,
+      59.228935
+     ],
+     [
+      9.67974,
+      59.228824
+     ],
+     [
+      9.679913,
+      59.228735
+     ],
+     [
+      9.680203,
+      59.228623
+     ],
+     [
+      9.680443,
+      59.228507
+     ],
+     [
+      9.680743,
+      59.228529
+     ],
+     [
+      9.680888,
+      59.228557
+     ],
+     [
+      9.681104,
+      59.228546
+     ],
+     [
+      9.681347,
+      59.228677
+     ],
+     [
+      9.681341,
+      59.228802
+     ],
+     [
+      9.681443,
+      59.228953
+     ],
+     [
+      9.681431,
+      59.229094
+     ],
+     [
+      9.681489,
+      59.22925
+     ],
+     [
+      9.6815,
+      59.229362
+     ],
+     [
+      9.68153,
+      59.229519
+     ],
+     [
+      9.681575,
+      59.229696
+     ],
+     [
+      9.68161,
+      59.229902
+     ],
+     [
+      9.681743,
+      59.230092
+     ],
+     [
+      9.681886,
+      59.230126
+     ],
+     [
+      9.682243,
+      59.230094
+     ],
+     [
+      9.682384,
+      59.229967
+     ],
+     [
+      9.682645,
+      59.229918
+     ],
+     [
+      9.682949,
+      59.22989
+     ],
+     [
+      9.683179,
+      59.229933
+     ],
+     [
+      9.683391,
+      59.229941
+     ],
+     [
+      9.683626,
+      59.229843
+     ],
+     [
+      9.683743,
+      59.22964
+     ],
+     [
+      9.683956,
+      59.229659
+     ],
+     [
+      9.684265,
+      59.229724
+     ],
+     [
+      9.684419,
+      59.229803
+     ],
+     [
+      9.684779,
+      59.229969
+     ],
+     [
+      9.684802,
+      59.23012
+     ],
+     [
+      9.684935,
+      59.230285
+     ],
+     [
+      9.684968,
+      59.23051
+     ],
+     [
+      9.685034,
+      59.230667
+     ],
+     [
+      9.685245,
+      59.230808
+     ],
+     [
+      9.685275,
+      59.230974
+     ],
+     [
+      9.685288,
+      59.231158
+     ],
+     [
+      9.685424,
+      59.231329
+     ],
+     [
+      9.685674,
+      59.231494
+     ],
+     [
+      9.6858,
+      59.231635
+     ],
+     [
+      9.68577,
+      59.23176
+     ],
+     [
+      9.685654,
+      59.231943
+     ],
+     [
+      9.685857,
+      59.232085
+     ],
+     [
+      9.685874,
+      59.232466
+     ],
+     [
+      9.686136,
+      59.232656
+     ],
+     [
+      9.686443,
+      59.232699
+     ],
+     [
+      9.686636,
+      59.232733
+     ],
+     [
+      9.686774,
+      59.23275
+     ],
+     [
+      9.687,
+      59.232797
+     ],
+     [
+      9.687185,
+      59.232837
+     ],
+     [
+      9.687413,
+      59.232897
+     ],
+     [
+      9.687688,
+      59.232965
+     ],
+     [
+      9.687975,
+      59.233088
+     ],
+     [
+      9.688193,
+      59.233325
+     ],
+     [
+      9.688357,
+      59.233547
+     ],
+     [
+      9.688324,
+      59.233725
+     ],
+     [
+      9.688482,
+      59.233919
+     ],
+     [
+      9.68868,
+      59.23396
+     ],
+     [
+      9.688915,
+      59.234108
+     ],
+     [
+      9.689088,
+      59.234124
+     ],
+     [
+      9.689273,
+      59.234187
+     ],
+     [
+      9.689401,
+      59.234325
+     ],
+     [
+      9.68964,
+      59.23432
+     ],
+     [
+      9.689778,
+      59.234383
+     ],
+     [
+      9.689956,
+      59.234462
+     ],
+     [
+      9.690142,
+      59.234533
+     ],
+     [
+      9.690525,
+      59.234665
+     ],
+     [
+      9.690715,
+      59.234748
+     ],
+     [
+      9.690939,
+      59.234806
+     ],
+     [
+      9.691151,
+      59.234856
+     ],
+     [
+      9.691402,
+      59.234906
+     ],
+     [
+      9.691736,
+      59.235026
+     ],
+     [
+      9.692023,
+      59.235148
+     ],
+     [
+      9.69219,
+      59.235248
+     ],
+     [
+      9.692423,
+      59.235318
+     ],
+     [
+      9.692689,
+      59.23538
+     ],
+     [
+      9.692943,
+      59.235374
+     ],
+     [
+      9.693154,
+      59.235398
+     ],
+     [
+      9.693401,
+      59.235465
+     ],
+     [
+      9.693547,
+      59.235547
+     ],
+     [
+      9.693669,
+      59.235629
+     ],
+     [
+      9.693819,
+      59.235727
+     ],
+     [
+      9.694,
+      59.235895
+     ],
+     [
+      9.694225,
+      59.236071
+     ],
+     [
+      9.694507,
+      59.236254
+     ],
+     [
+      9.694719,
+      59.236293
+     ],
+     [
+      9.694933,
+      59.236433
+     ],
+     [
+      9.695065,
+      59.236494
+     ],
+     [
+      9.695174,
+      59.23659
+     ],
+     [
+      9.69536,
+      59.236724
+     ],
+     [
+      9.695587,
+      59.236855
+     ],
+     [
+      9.695884,
+      59.23697
+     ],
+     [
+      9.696078,
+      59.237063
+     ],
+     [
+      9.696397,
+      59.237136
+     ],
+     [
+      9.696833,
+      59.237204
+     ],
+     [
+      9.69704,
+      59.237169
+     ],
+     [
+      9.697138,
+      59.236979
+     ],
+     [
+      9.697327,
+      59.236911
+     ],
+     [
+      9.697466,
+      59.23685
+     ],
+     [
+      9.697597,
+      59.236764
+     ],
+     [
+      9.697817,
+      59.236626
+     ],
+     [
+      9.697912,
+      59.236506
+     ],
+     [
+      9.69804,
+      59.236414
+     ],
+     [
+      9.698057,
+      59.236298
+     ],
+     [
+      9.698094,
+      59.236158
+     ],
+     [
+      9.698067,
+      59.235974
+     ],
+     [
+      9.698249,
+      59.235817
+     ],
+     [
+      9.698438,
+      59.235761
+     ],
+     [
+      9.698521,
+      59.235638
+     ],
+     [
+      9.69851,
+      59.23553
+     ],
+     [
+      9.698508,
+      59.235407
+     ],
+     [
+      9.698587,
+      59.235275
+     ]
+    ]
+   },
+   "properties": {
+    "id": "tur3",
+    "rute": true,
+    "navn": "Tur 3: Lensmannsseter – Vealøskapellet – Vestre Vealøs",
+    "navn_en": "Tour 3: Lensmannsseter – Vealøs chapel – Vestre Vealøs",
+    "farge": "#d62828",
+    "kilde": "DNT-merket sti (Skien Turlag): Ørnstjern rundt, Vealøskapellet–Uroa, Kikut–Bjønnemyr–Vealøskapellet–Lensmannshytta, Kikut–Vestre Vealøs. Kartverket, Tur- og friluftsruter."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.667524,
+     59.227048
+    ]
+   },
+   "properties": {
+    "id": "t3-01",
+    "navn": "Start: Lensmannsseter",
+    "navn_en": "Start: Lensmannsseter",
+    "kategori": "seter",
+    "intro": "Velkommen til Lensmannsseter. Her starter vi turen opp til Vestre Vealøs, det høyeste punktet her i Østmarka. Vi er midt i setermarka, der gårdene nede i Gjerpendalen hadde utmarka si og sendte dyra på sommerbeite.",
+    "intro_en": "Welcome to Lensmannsseter. This is where we start the walk up to Vestre Vealøs, the highest point here in Østmarka. We are in the middle of the old summer-farm country, where the farms down in Gjerpendalen had their outlying land and sent their animals for summer grazing.",
+    "meny": [
+     {
+      "tittel": "Hvor går vi?",
+      "tekst": "Vi følger de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og så opp til tårnet på Vestre Vealøs. Det er rundt tre og en halv kilometer én vei, og toppen ligger nesten fem hundre meter over havet.",
+      "tittel_en": "Where are we going?",
+      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then up to the tower on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level."
+     },
+     {
+      "tittel": "Hvorfor heter det Lensmannsseter?",
+      "tekst": "Navnet tyder på at setra en gang hørte til en lensmann, men hvem det var, har jeg ikke funnet i kildene. Her i marka lå det mange setre side om side, som Sneltvedtseter, Løbergseter og Gamlestulen.",
+      "tittel_en": "Why is it called Lensmannsseter?",
+      "tekst_en": "The name suggests that this summer farm once belonged to a lensmann, the old rural sheriff, but who he was I have not found in the sources. Many summer farms lay side by side out here, such as Sneltvedtseter, Løbergseter and Gamlestulen."
+     },
+     {
+      "tittel": "Praktisk",
+      "tekst": "Her er det parkering og ei tavle med kart over stiene.",
+      "tittel_en": "Practical",
+      "tekst_en": "There is parking here and a board with a map of the trails."
+     }
+    ],
+    "kilde": "DNT/Kartverket ruteinfopunkt (parkering, kart); Kartverket stedsnavn; skiensatlas.org (setermarka)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.677225,
+     59.226781
+    ]
+   },
+   "properties": {
+    "id": "t3-02",
+    "navn": "Setermarka",
+    "navn_en": "The summer-farm country",
+    "kategori": "seter",
+    "intro": "Her ved Djupedalsbekken er vi midt i det folk kalte setermarka. Bøndene i Gjerpen drev setring her oppe før i tida, og marka er så frodig at den også har vært kalt blomstermarka.",
+    "intro_en": "Here by Djupedalsbekken we are in the middle of what people called the summer-farm country. The farmers of Gjerpen used to run summer farms up here, and the land is so lush that it has also been called the flower forest.",
+    "meny": [
+     {
+      "tittel": "Seterlivet",
+      "tekst": "Om sommeren gikk kyrne på beite i skogen med bjeller om halsen, og om kvelden ble de melket i fjøset på setra. Melka ble ysta til ost og prim. Fra Røsakersetrene sør for Vealøs bar de melka ned til Grytekleiv ved Tverråa, og der ble det laget primost og ost.",
+      "tittel_en": "Life at the summer farm",
+      "tekst_en": "In summer the cows grazed in the forest with bells round their necks, and in the evening they were milked in the byre at the summer farm. The milk was made into cheese and whey cheese. From the Røsaker summer farms south of Vealøs, they carried the milk down to Grytekleiv by the Tverråa stream, and made cheese there."
+     },
+     {
+      "tittel": "Gamlestulen",
+      "tekst": "Et stykke sør herfra ligger Gamlestulen. Den het egentlig Mellomgårdsseter og hørte til Mellom-Løberg. Med tida glemte folk det riktige navnet, og da ble den bare Gamlestulen. Det står fortsatt seterhus der.",
+      "tittel_en": "Gamlestulen",
+      "tekst_en": "A little south of here lies Gamlestulen. Its real name was Mellomgårdsseter, and it belonged to the farm Mellom-Løberg. In time people forgot the proper name, so it just became Gamlestulen, the old summer farm. There are still summer-farm buildings standing there."
+     },
+     {
+      "tittel": "Når tok det slutt?",
+      "tekst": "På Røsakersetrene tok seterlivet slutt rundt år nitten hundre, eller noen få år etter. Mange av de andre setrene ble lagt ned i årene som fulgte, og i dag er de stort sett hytter eller gjengrodde voller.",
+      "tittel_en": "When did it end?",
+      "tekst_en": "At the Røsaker summer farms, summer-farm life ended around the year nineteen hundred, or a few years later. Many of the others were given up in the years that followed, and today most are cabins or overgrown clearings."
+     }
+    ],
+    "kilde": "Gamle Gjerpen: «Seterliv i Østmarka (i Gjerpen) ca. 1910–1920»; DNT ruteinfopunkt Gamlestulen; skiensatlas.org"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.685791,
+     59.231982
+    ]
+   },
+   "properties": {
+    "id": "t3-03",
+    "navn": "Vealøskapellet",
+    "navn_en": "Vealøs chapel",
+    "kategori": "kulturminne",
+    "intro": "Her ligger Vealøskapellet, et kapell midt i skogen, laget for turfolk. Første del av kapellet sto ferdig i nitten hundre og seksti, og siden har mange tatt seg en hvil og en stille stund her på vei til toppen.",
+    "intro_en": "Here is the Vealøs chapel, a chapel in the middle of the forest, made for people out walking. The first part was finished in nineteen sixty, and since then many have stopped here for a rest and a quiet moment on their way to the top.",
+    "meny": [
+     {
+      "tittel": "Hvem eier kapellet?",
+      "tekst": "Kapellet eies av en egen stiftelse, Stiftelsen sportskapellet Vealøs. Det ledes av et kapellråd med folk fra kristne foreninger og menighetsrådene i Skien og Gjerpen.",
+      "tittel_en": "Who owns the chapel?",
+      "tekst_en": "The chapel is owned by its own foundation, the Vealøs sports chapel foundation. It is run by a chapel council with members from Christian associations and the parish councils of Skien and Gjerpen."
+     },
+     {
+      "tittel": "Et kirkested",
+      "tekst": "Riksantikvaren har registrert stedet som et kirkested, altså et sted der det står en kirke. Kapellet er likevel ikke fredet.",
+      "tittel_en": "A church site",
+      "tekst_en": "The national heritage register lists the place as a church site, meaning a place where a church stands. The chapel itself is not protected by law, though."
+     }
+    ],
+    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 2 (1978) s. 968–969; Riksantikvaren, Kulturminnesøk ID 85785"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.690142,
+     59.234533
+    ]
+   },
+   "properties": {
+    "id": "t3-04",
+    "navn": "Bjønnestilla og Bjønnemyr",
+    "navn_en": "Bjønnestilla and Bjønnemyr",
+    "kategori": "natur",
+    "intro": "Nå er vi ved Bjønnestilla og Bjønnemyr. Bjønn er det gamle ordet for bjørn her i bygda. Navnene minner oss om at det var bjørn i disse skogene en gang.",
+    "intro_en": "Now we are at Bjønnestilla and Bjønnemyr. Bjønn is the old local word for bear. The names remind us that there were bears in these forests once.",
+    "meny": [
+     {
+      "tittel": "Hva er ei stille?",
+      "tekst": "Ei stille er et gammelt ord for et sted der jegeren lå på post og ventet på viltet. Bjønnestilla kan altså ha vært stedet der noen lå på lur etter bjørnen. Hvem det var, vet vi ikke.",
+      "tittel_en": "What is a stille?",
+      "tekst_en": "A stille is an old word for a place where the hunter lay in wait for game. So Bjønnestilla may have been where someone waited for the bear. Who that was, we do not know."
+     },
+     {
+      "tittel": "Myra",
+      "tekst": "Over myra går stien på klopper og kavler. Myra holder på vannet som en svamp, og her trives multer og torvmose.",
+      "tittel_en": "The bog",
+      "tekst_en": "Across the bog the trail runs on boardwalks and log paths. The bog holds water like a sponge, and cloudberries and peat moss thrive here."
+     }
+    ],
+    "kilde": "Kartverket stedsnavn (Bjønnestilla, Bjønnemyr)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.69867,
+     59.235229
+    ]
+   },
+   "properties": {
+    "id": "t3-05",
+    "navn": "Mål: Vestre Vealøs",
+    "navn_en": "Summit: Vestre Vealøs",
+    "kategori": "natur",
+    "intro": "Ja, nå er vi på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Herfra ser du helt ut til fjordene i Grenland og langt inn i fjellheimen i Telemark.",
+    "intro_en": "There we are, on top of Vestre Vealøs, almost five hundred metres above sea level. From here you can see all the way out to the fjords of Grenland and far into the mountains of Telemark.",
+    "meny": [
+     {
+      "tittel": "Tårnet",
+      "tekst": "Tårnet på toppen ble bygd i nitten hundre og sekstini. Det er et kjennemerke for hele Grenland, og hver jul blir det pyntet med lys som et juletre.",
+      "tittel_en": "The tower",
+      "tekst_en": "The tower on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree."
+     },
+     {
+      "tittel": "Det gamle navnet",
+      "tekst": "Bygdehistorien mener at Vealøs i gammel tid kanskje het Skifjell, på gammelnorsk Skiðfjall. Det kan bety delefjellet eller grensefjellet, og det passer godt, for her går skillet mot Siljan i øst.",
+      "tittel_en": "The old name",
+      "tekst_en": "The local history suggests that in olden times Vealøs may have been called Skifjell, Skiðfjall in Old Norse. That may mean the dividing mountain or the boundary mountain, which fits well, for here runs the border towards Siljan in the east."
+     },
+     {
+      "tittel": "Ødegårdene",
+      "tekst": "Etter svartedauden ble hele det bergrike landet mellom Vestre Vealøs og Skrehelle lagt øde. Rundt tjue gårder fra gammelnorsk tid ble forlatt, blant dem Røsaker, Skifjell og Gaupåsen. Skogen tok tilbake det folk hadde ryddet.",
+      "tittel_en": "The deserted farms",
+      "tekst_en": "After the Black Death, the whole rocky upland between Vestre Vealøs and Skrehelle was abandoned. Around twenty farms from Old Norse times were left empty, among them Røsaker, Skifjell and Gaupåsen. The forest took back what people had cleared."
+     },
+     {
+      "tittel": "Røsakerstulen og lynet",
+      "tekst": "Sør for toppen ligger Røsakerstulen. Rundt nitten hundre og ti gikk folk på tur hit til Vealøs og overnattet der. En gang søkte to karer fra Bøle ly for uværet nede i Steinsrød. Den natta slo lynet ned i hytta deres, Tuten, og den brant ned. Den ble aldri bygd opp igjen.",
+      "tittel_en": "Røsakerstulen and the lightning",
+      "tekst_en": "South of the top lies Røsakerstulen. Around nineteen ten, people walked up here to Vealøs and spent the night there. Once, two men from Bøle sheltered from a storm down at Steinsrød. That night lightning struck their hut, Tuten, and it burned down. It was never rebuilt."
+     },
+     {
+      "tittel": "Trimkassa",
+      "tekst": "Vealøs er en populær trim- og turtopp i Skien. Husk å skrive deg inn i trimkassa her på toppen.",
+      "tittel_en": "The visitors' box",
+      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. Remember to sign the visitors' book in the box here on the top."
+     }
+    ],
+    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs"
+   }
+  }
+ ]
+}
