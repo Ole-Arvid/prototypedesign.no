@@ -61,7 +61,11 @@ def alle_tekster(fc, sprak="no"):
     for f in (fc if om else fc["features"]):
         p = f if om else f["properties"]
         pid = ("om-" if om else "") + p["id"]
-        if om and p.get("intro" + suf):
+        if om and "start" not in p:          # andre lister (f.eks. km_forklaring.json): bare introen
+            pid = p["id"]
+            if p.get("intro" + suf):
+                yield p, f"{pre}{pid}.mp3", p["intro" + suf]
+        elif om and p.get("intro" + suf):
             start = p.get("start" + suf) or p.get("start", "")
             yield p, f"{pre}{pid}.mp3", f"{p['intro' + suf]} Start: {start}."
         elif p.get("intro" + suf):
