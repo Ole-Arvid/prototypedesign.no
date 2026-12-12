@@ -813,13 +813,41 @@
      [
       9.698587,
       59.235275
+     ],
+     [
+      9.698736,
+      59.235288
+     ],
+     [
+      9.698743,
+      59.235362
+     ],
+     [
+      9.698784,
+      59.235432
+     ],
+     [
+      9.698886,
+      59.235544
+     ],
+     [
+      9.699064,
+      59.235694
+     ],
+     [
+      9.699106,
+      59.235724
+     ],
+     [
+      9.69939,
+      59.236
      ]
     ]
    },
    "properties": {
     "id": "tur3",
     "rute": true,
-    "navn": "Tur 3: Lensmannsseter – Vealøskapellet – Vestre Vealøs",
+    "navn": "Tur 3: Lensmannsseter – Vealøskapellet – antenna på Vestre Vealøs",
     "navn_en": "Tour 3: Lensmannsseter – Vealøs chapel – Vestre Vealøs",
     "farge": "#d62828",
     "kilde": "DNT-merket sti (Skien Turlag): Ørnstjern rundt, Vealøskapellet–Uroa, Kikut–Bjønnemyr–Vealøskapellet–Lensmannshytta, Kikut–Vestre Vealøs. Kartverket, Tur- og friluftsruter."
@@ -844,11 +872,9 @@
     "meny": [
      {
       "tittel": "Hvor går vi?",
-      "tekst": "Vi følger de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og så opp til tårnet på Vestre Vealøs. Det er rundt tre og en halv kilometer én vei, og toppen ligger nesten fem hundre meter over havet.",
+      "tekst": "Vi følger de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og så helt opp til antenna på Vestre Vealøs. Det er rundt tre og en halv kilometer én vei, og toppen ligger nesten fem hundre meter over havet.",
       "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then up to the tower on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level.",
-      "lyd": "lyd/t3-01_1.mp3",
-      "lyd_en": "lyd/en/t3-01_1.mp3"
+      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then all the way up to the mast on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level."
      },
      {
       "tittel": "Hvorfor heter det Lensmannsseter?",
@@ -1002,24 +1028,23 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     9.69867,
-     59.235229
+     9.69939,
+     59.236
     ]
    },
    "properties": {
     "id": "t3-05",
-    "navn": "Mål: Vestre Vealøs",
-    "navn_en": "Summit: Vestre Vealøs",
+    "navn": "Mål: Antenna på Vestre Vealøs",
+    "navn_en": "Summit: the mast on Vestre Vealøs",
     "kategori": "natur",
-    "intro": "Ja, nå er vi på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Herfra ser du helt ut til fjordene i Grenland og langt inn i fjellheimen i Telemark.",
-    "intro_en": "There we are, on top of Vestre Vealøs, almost five hundred metres above sea level. From here you can see all the way out to the fjords of Grenland and far into the mountains of Telemark.",
+    "intro": "Ja, nå er vi helt oppe ved antenna på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Herfra ser du helt ut til fjordene i Grenland og langt inn i fjellheimen i Telemark.",
+    "intro_en": "There we are, right up by the mast on top of Vestre Vealøs, almost five hundred metres above sea level. From here you can see all the way out to the fjords of Grenland and far into the mountains of Telemark.",
     "meny": [
      {
-      "tittel": "Tårnet",
-      "tekst": "Tårnet på toppen ble bygd i nitten hundre og sekstini. Det er et kjennemerke for hele Grenland, og hver jul blir det pyntet med lys som et juletre.",
-      "tittel_en": "The tower",
-      "tekst_en": "The tower on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree.",
-      "lyd": "lyd/t3-05_1.mp3"
+      "tittel": "Antennetårnet",
+      "tekst": "Antennetårnet her på toppen ble bygd i nitten hundre og sekstini. Det er et kjennemerke for hele Grenland, og hver jul blir det pyntet med lys som et juletre.",
+      "tittel_en": "The mast",
+      "tekst_en": "The mast here on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree."
      },
      {
       "tittel": "Det gamle navnet",
@@ -1044,15 +1069,12 @@
      },
      {
       "tittel": "Trimkassa",
-      "tekst": "Vealøs er en populær trim- og turtopp i Skien. Husk å skrive deg inn i trimkassa her på toppen.",
+      "tekst": "Vealøs er en populær trim- og turtopp i Skien. Trimkassa står ved stien rett før vi kommer opp til antenna. Husk å skrive deg inn.",
       "tittel_en": "The visitors' box",
-      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. Remember to sign the visitors' book in the box here on the top.",
-      "lyd": "lyd/t3-05_5.mp3"
+      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. The visitors' box stands by the path just before we reach the mast. Remember to sign the book."
      }
     ],
-    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs",
-    "lyd": "lyd/t3-05.mp3",
-    "lyd_en": "lyd/en/t3-05.mp3"
+    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs"
    }
   }
  ]

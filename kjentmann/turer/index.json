@@ -66,9 +66,9 @@
  {
   "id": "tur3",
   "navn": "Lensmannsseter – Vealøskapellet – Vestre Vealøs",
-  "kort": "3,5 km én vei · blåmerket sti · opp til nesten 500 moh",
+  "kort": "3,6 km én vei · blåmerket sti · helt opp til antenna, nesten 500 moh",
   "start": "Parkering ved Lensmannsseter",
-  "intro": "Fra Lensmannsseter gjennom den frodige setermarka, forbi Vealøskapellet og Bjønnemyr, og opp til tårnet på Vestre Vealøs med utsikt over hele Grenland.",
+  "intro": "Fra Lensmannsseter gjennom den frodige setermarka, forbi Vealøskapellet og Bjønnemyr, og helt opp til antenna på Vestre Vealøs med utsikt over hele Grenland.",
   "fil": "turer/tur3.geojson",
   "senter": [
    59.2315,
@@ -76,9 +76,8 @@
   ],
   "fliser": "lokal",
   "navn_en": "Lensmannsseter – Vealøs chapel – Vestre Vealøs",
-  "kort_en": "3.5 km one way · blue-marked trail · up to almost 500 m",
+  "kort_en": "3.6 km one way · blue-marked trail · right up to the mast, almost 500 m",
   "start_en": "Car park at Lensmannsseter",
-  "intro_en": "From Lensmannsseter through the lush summer-farm country, past the Vealøs chapel and Bjønnemyr, and up to the tower on Vestre Vealøs with a view over all of Grenland.",
-  "lyd": "lyd/om-tur3.mp3"
+  "intro_en": "From Lensmannsseter through the lush summer-farm country, past the Vealøs chapel and Bjønnemyr, and all the way up to the mast on Vestre Vealøs with a view over all of Grenland."
  }
 ]
