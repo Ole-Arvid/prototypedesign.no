@@ -1,15 +1,21 @@
-name: Kjentmann – lag Helge-lyd
+name: Kjentmann – lag lyd
 on:
   workflow_dispatch:
     inputs:
+      sprak:
+        description: "Språk: no (norsk), en (engelsk) eller begge"
+        required: true
+        default: "begge"
+        type: choice
+        options: [begge, no, en]
       test:
         description: "Bare test ett punkt først (f.eks. t1-03). La stå tom for å lage alt."
         required: false
-        default: "t1-03"
+        default: ""
       stemme:
-        description: "Stemme i ElevenLabs-biblioteket (navn eller Voice ID)"
+        description: "Voice ID i ElevenLabs (standard George). Helge = vUmLiNBm6MDcy1NUHaVr (krever betalt plan)"
         required: false
-        default: "Helge"
+        default: "JBFqnCBsd6RMkjVDRZzb"
 permissions:
   contents: write
 jobs:
@@ -26,17 +32,23 @@ jobs:
       - name: Lag lyd
         run: |
           if [ -z "$ELEVENLABS_API_KEY" ]; then echo "Mangler hemmeligheten ELEVENLABS_API_KEY"; exit 1; fi
-          if [ -n "${{ inputs.test }}" ]; then
-            python kjentmann/verktoy/lag_lyd.py kjentmann/turer/tur1.geojson --mappe ../lyd --nettsti lyd --stemme "${{ inputs.stemme }}" --test "${{ inputs.test }}"
-          else
-            for f in kjentmann/turer/tur*.geojson; do
-              python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --stemme "${{ inputs.stemme }}"
-            done
-          fi
+          case "${{ inputs.sprak }}" in begge) SPRAK="no en";; *) SPRAK="${{ inputs.sprak }}";; esac
+          for s in $SPRAK; do
+            if [ -n "${{ inputs.test }}" ]; then
+              for f in kjentmann/turer/tur*.geojson; do
+                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme }}" --test "${{ inputs.test }}" || true
+              done
+            else
+              for f in kjentmann/turer/tur*.geojson; do
+                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme }}"
+              done
+            fi
+          done
       - name: Lagre lyden
+        if: always()
         run: |
           git config user.name "kjentmann-bot"
           git config user.email "kjentmann-bot@users.noreply.github.com"
           git add kjentmann/lyd kjentmann/turer
-          git diff --cached --quiet || git commit -m "Kjentmann: Helge-lyd"
+          git diff --cached --quiet || git commit -m "Kjentmann: lyd (${{ inputs.sprak }})"
           git push
