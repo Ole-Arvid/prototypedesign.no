@@ -1583,9 +1583,15 @@
       "tekst_en": "There is parking here, and the bus stop is close by.",
       "lyd": "lyd/t1-01_3.mp3",
       "lyd_en": "lyd/en/t1-01_3.mp3"
+     },
+     {
+      "tittel": "Den gamle veien til Siljan",
+      "tekst": "Langs veien mellom Gjerpen og Siljan har folk ferdes i uminnelige tider. Ved vestre Semseter pleide de reisende å ta seg en pust i bakken, og gjerne en liten blund midt på dagen. Derfor fikk stedet navnet Sovebotn. Og der noen hadde omkommet langs veien, var det en uskreven lov at hver den som gikk forbi, skulle kaste en stein på røysa. Slike røyser ble kalt et kast, og noen av dem ble ganske store med årene.",
+      "tittel_en": "The old road to Siljan",
+      "tekst_en": "People have travelled the road between Gjerpen and Siljan since time out of mind. At vestre Semseter the travellers liked to stop for a breather, and often a short nap in the middle of the day. That is why the place got the name Sovebotn, the sleeping hollow. And where someone had died along the road, there was an unwritten law that everyone passing by should throw a stone onto the heap. Such heaps were called a kast, and some of them grew quite large over the years."
      }
     ],
-    "kilde": "Geocaching GC1YP6H (kafeens historie); DNT/Kartverket ruteinfopunkt",
+    "kilde": "Geocaching GC1YP6H (kafeens historie); DNT/Kartverket ruteinfopunkt; Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 205–206 (Sovebotn, kast)",
     "navn_en": "Start: Toras hytte",
     "intro_en": "Welcome, friend. We start here at Toras hytte. For many years this was a well-known café, halfway between Skien and Siljan.",
     "lyd": "lyd/t1-01.mp3",
@@ -1844,7 +1850,7 @@
     "id": "t1-05",
     "navn": "Kleiva",
     "kategori": "gard",
-    "intro": "Her ved Kleiva var det et lite bruk. Kleiva hørte trolig til den gamle gården Kleven. Navnet kleiv bruker vi om en bratt bakke der veien går opp.",
+    "intro": "Her ved Kleiva var det et lite bruk. Kleiva hørte trolig til den gamle gården Kleven. Bygdehistorien forteller at gården fikk navnet sitt etter den bratte veien opp hit, for ei kleiv er en bratt bakke der veien klatrer.",
     "meny": [
      {
       "tittel": "Hvem bodde her?",
@@ -1871,9 +1877,9 @@
       "lyd_en": "lyd/en/t1-05_3.mp3"
      }
     ],
-    "kilde": "Gamle Gjerpen: Kleven 7 og Kleven 10 (gnr 141); Digitalarkivet, folketelling 1910 Gjerpen (Gravlid krets); Kartverket stedsnavn",
+    "kilde": "Gamle Gjerpen: Kleven 7 og Kleven 10 (gnr 141); Digitalarkivet, folketelling 1910 Gjerpen (Gravlid krets); Kartverket stedsnavn; Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 205 (navnet Kleiva)",
     "navn_en": "Kleiva",
-    "intro_en": "Here at Kleiva there was a small holding. Kleiva probably belonged to the old farm Kleven. The word kleiv means a steep slope where the road climbs up.",
+    "intro_en": "Here at Kleiva there was a small holding. Kleiva probably belonged to the old farm Kleven. The local history says the farm got its name from the steep road up here, for a kleiv is a steep slope where the road climbs.",
     "lyd": "lyd/t1-05.mp3",
     "lyd_en": "lyd/en/t1-05.mp3"
    }

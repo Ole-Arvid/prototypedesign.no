@@ -41,9 +41,29 @@
       "tekst_en": "The church stands on the old vicarage farm, the same as Gjerpen Store. As early as 1398 the vicarage is mentioned in Bishop Eystein's land register.",
       "lyd": "lyd/t2-01_2.mp3",
       "lyd_en": "lyd/en/t2-01_2.mp3"
+     },
+     {
+      "tittel": "Sagn og fortellinger",
+      "tekst": "Her er to gamle fortellinger fra kirka. Velg den du vil høre.",
+      "tittel_en": "Legends and tales",
+      "tekst_en": "Here are two old tales from the church. Choose the one you want to hear.",
+      "meny": [
+       {
+        "tittel": "Garpene som bygde kirka",
+        "tekst": "Et gammelt sagn sier at det var bergfolket oppe i Luksefjell, garpene, som grunnla Gjerpen kirke og ga den et prektig utstyr. De skal ha hentet sølv ut av fjellene og blitt både rike og mektige. Så store var de på det, at når de kom den lange veien ned til messe, fikk ikke munken ringe første gang før garpene var kommet fram til Tufte. Der tok de seg nemlig en kirkefrokost først. Sagnet var nok en måte å forklare hvorfor nettopp denne kirka var så rik. I middelalderen eide den langt mer jord enn noen annen kirke i distriktet.",
+        "tittel_en": "The miners who built the church",
+        "tekst_en": "An old legend says it was the mining folk up in Luksefjell, the garper, who founded Gjerpen church and gave it its splendid furnishings. They were said to have dug silver out of the mountains and grown both rich and powerful. So mighty were they, that when they came the long way down to mass, the monk was not allowed to ring the bell for the first time until the garper had reached the farm Tufte. There, you see, they first had their church breakfast. The legend was probably a way to explain why this church was so rich. In the Middle Ages it owned far more land than any other church in the district."
+       },
+       {
+        "tittel": "Dommedagsprofeten og de underjordiske",
+        "tekst": "Mot slutten av sytten hundretallet vandret det profeter rundt her i distriktet. De sa at verden snart skulle gå under, og at de underjordiske først skulle komme fram og døpes i Eidanger kirke. En av dem, Anne Pedersdatter, som ble kalt Anne Enigheden, kom også til Gjerpen. Men sognepresten Blom fikk henne vist ut av bygda. Folk strømmet til fra nær og fjern for å høre spådommene. Men ingen underjordiske kom for å bli døpt, og verden gikk ikke under den gangen heller.",
+        "tittel_en": "The doomsday prophet and the underground folk",
+        "tekst_en": "Towards the end of the seventeen hundreds, prophets wandered about in this district. They said the world would soon end, and that first the underground folk would come out and be baptised in Eidanger church. One of them, Anne Pedersdatter, known as Anne Enigheden, came to Gjerpen as well. But the parish priest, Blom, had her sent out of the parish. People flocked from near and far to hear the prophecies. But no underground folk came to be baptised, and the world did not end that time either."
+       }
+      ]
      }
     ],
-    "kilde": "Riksantikvaren / Kulturminnesøk, ID 84252 – https://kulturminnesok.no/ra/lokalitet/84252",
+    "kilde": "Riksantikvaren / Kulturminnesøk, ID 84252 – https://kulturminnesok.no/ra/lokalitet/84252; Sagn: Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 223–224 (garpene) og bd. 2 (1978) s. 287–288 (Anne Enigheden)",
     "navn_en": "1 · Gjerpen church",
     "intro_en": "This is Gjerpen church, dedicated to Saint Peter and Saint Paul. The first church here was built of limestone, around the year eleven fifty.",
     "lyd": "lyd/t2-01.mp3",
