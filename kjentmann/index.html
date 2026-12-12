@@ -105,6 +105,7 @@ small{color:var(--mut)}
 .choices{display:grid;gap:8px;margin:8px 0}
 .choices button{text-align:left;padding:10px 14px;background:#fff;border:1px solid var(--line);box-shadow:none}
 .choices button::after{content:" ›";color:#999}
+.choices button.lenke{color:#1d4ed8}.choices button.lenke::after{content:""}
 .x{position:absolute;right:10px;top:10px;min-height:40px;padding:0 12px}
 </style>
 <div class="sheet" id="story" role="dialog" aria-label="Fortelling">
@@ -203,15 +204,18 @@ function node(){
   if(!cur) return;
   const p=cur.properties, n=stack[stack.length-1];
   $("sNavn").textContent=T(p,"navn");
-  $("sKat").innerHTML = p.kategori ? `<span class="dot" style="background:${kat(p.kategori).farge}"></span>${esc(kat(p.kategori).navn)}` : "";
+  $("sKat").innerHTML = p.katHtml ? p.katHtml() : p.kategori ? `<span class="dot" style="background:${kat(p.kategori).farge}"></span>${esc(kat(p.kategori).navn)}` : "";
   $("sKilde").textContent = p.kilde ? s_("kilde")+p.kilde : "";
   $("sCrumb").textContent=stack.slice(1).map(x=>T(x,"tittel")).join(" › ");
   $("sTxt").textContent=T(n,"tekst")||"";
   $("back").style.display=stack.length>1?"":"none";
-  $("sChoices").innerHTML=(n.meny||[]).map((m,i)=>`<button data-i="${i}">${esc(T(m,"tittel"))}</button>`).join("");
+  const harLyd=!n.stum || T(n,"lyd"); $("play").style.display=harLyd?"":"none"; $("stop").style.display=harLyd?"":"none";
+  $("sChoices").innerHTML=(n.meny||[]).map((m,i)=>`<button data-i="${i}"${m.lenke?' class="lenke"':''}>${esc(T(m,"tittel"))}</button>`).join("");
 }
 $("sChoices").onclick=e=>{ const b=e.target.closest("button[data-i]"); if(!b) return;
-  const m=stack[stack.length-1].meny[+b.dataset.i]; stack.push(m); node(); speak(T(m,"tittel")+". "+(T(m,"tekst")||""), T(m,"lyd")); };
+  const m=stack[stack.length-1].meny[+b.dataset.i];
+  if(m.lenke){ window.open(m.lenke,"_blank","noopener"); return; }
+  stack.push(m); node(); if(m.stum && !T(m,"lyd")) stopSpeak(); else speak(T(m,"tittel")+". "+(T(m,"tekst")||""), T(m,"lyd")); };
 $("back").onclick=()=>{ if(stack.length>1){stack.pop();node();stopSpeak();} };
 $("play").onclick=()=>{ const n=stack[stack.length-1]; speak((stack.length>1?T(n,"tittel")+". ":"")+(T(n,"tekst")||""), T(n,"lyd")); };
 $("stop").onclick=stopSpeak;
@@ -260,11 +264,11 @@ $("omTuren").onclick=()=>{
 };
 
 // ---------- Kartlag: kulturminner (Riksantikvaren), kan slås av og på ----------
-const KM_FIL="lag/kulturminner.geojson";
+const KM_FIL="lag/kulturminner.geojson", KM_FORKL="lag/km_forklaring.json";
 const KM_FARGE={fredet:"#b91c1c",funn:"#8d5a2b",ark:"#ea580c",fjernet:"#9ca3af",bygning:"#2563eb"};
 let kmData=null, kmLag=null, kmPaa=ls.get("kjentmann.km")==="1";
 let kmSkjult=new Set((ls.get("kjentmann.kmSkjult")||"").split(",").filter(Boolean));
-const VERN_EN={"Automatisk fredet":"Automatically protected","Vedtaksfredet":"Protected by decision","Forskriftsfredet":"Protected by regulation","Uten vern":"Not protected","Uavklart vernestatus":"Protection status unclear","Fjernet (automatisk fredet)":"Removed (was automatically protected)"};
+const VERN_EN={"Automatisk fredet":"Automatically protected","Vedtaksfredet":"Protected by decision","Forskriftsfredet":"Protected by regulation","Uten vern":"Not protected","Uavklart vernestatus":"Protection status unclear","Fjernet (automatisk fredet)":"Removed (was automatically protected)","Statlig listeført":"State listed","Fredning opphevet":"Protection lifted","Listeført kirke":"Listed church"};
 function kmPopup(p){
   const vern = LANG==="en" ? (VERN_EN[p.vern]||p.vern) : p.vern;
   return `<div class="kmpop"><b>${esc(p.navn)}</b><small>${esc(p.art)} · <span style="color:${KM_FARGE[p.gruppe]}">${esc(vern)}</span></small>`+
@@ -281,10 +285,27 @@ function kmTegn(){
     const p=f.properties; if(kmSkjult.has(p.gruppe)) return;
     const [lo,la]=f.geometry.coordinates;
     L.circleMarker([la,lo],{renderer:r,radius:6,color:"#fff",weight:1.5,fillColor:KM_FARGE[p.gruppe]||"#555",fillOpacity:.85})
-      .bindPopup(()=>kmPopup(p),{maxWidth:280}).addTo(kmLag);
+      .on("click",()=>kmApne(p)).addTo(kmLag);
   });
   if(kmPaa) kmLag.addTo(map); else kmLag.remove();
 }
+let kmForkl=null;
+async function kmLastForkl(){ if(kmForkl) return kmForkl; try{ const l=await (await fetch(KM_FORKL)).json(); kmForkl={}; l.forEach(e=>kmForkl[e.type+":"+e.navn]=e); }catch(e){ kmForkl={}; } return kmForkl; }
+async function kmApne(p){
+  const F=await kmLastForkl(), a=F["art:"+p.art]||{}, v=F["vern:"+p.vern]||{};
+  const vernEn=VERN_EN[p.vern]||p.vern;
+  const meny=[];
+  if(p.info) meny.push({tittel:"Om dette stedet",tittel_en:"About this site",tekst:p.info,stum:true});
+  if(v.intro) meny.push({tittel:"Hva betyr «"+p.vern+"»?",tittel_en:"What does “"+vernEn+"” mean?",tekst:v.intro,tekst_en:v.intro_en,lyd:v.lyd,lyd_en:v.lyd_en,stum:true});
+  if(p.usikker) meny.push({tittel:"Hvor nøyaktig er plasseringen?",tittel_en:"How accurate is the position?",
+    tekst:"Plasseringen er usikker, med en feilmargin på omtrent "+p.usikker+" meter. Det gjelder ofte løse funn som ble levert inn for lenge siden.",
+    tekst_en:"The position is uncertain, with a margin of about "+p.usikker+" metres. This is common for loose finds handed in long ago.",stum:true});
+  if(p.lenke) meny.push({tittel:"Les mer i Kulturminnesøk ↗",tittel_en:"Read more in Kulturminnesøk ↗",lenke:p.lenke});
+  openStory({properties:{navn:p.navn,intro:a.intro||p.art,intro_en:a.intro_en||p.art,lyd:a.lyd,lyd_en:a.lyd_en,meny,
+    kilde:"Riksantikvaren – Kulturminnesøk, ID "+p.id,
+    katHtml:()=>`<span class="dot" style="background:${KM_FARGE[p.gruppe]}"></span>${esc(p.art)} · ${esc(LANG==="en"?(VERN_EN[p.vern]||p.vern):p.vern)}`}});
+}
+window.kjentmannKM=kmApne;
 function kmLegende(){
   const el=$("kmLegende"); el.hidden=!kmPaa; if(!kmPaa) return;
   el.innerHTML=Object.keys(KM_FARGE).map(g=>`<label><input type="checkbox" data-g="${g}" ${kmSkjult.has(g)?"":"checked"}><span class="dot" style="background:${KM_FARGE[g]}"></span>${esc(s_("kmGrupper")[g])}</label>`).join("");
@@ -354,7 +375,8 @@ $("lastNed").onclick=async()=>{
   try{
     if (!data) data=await (await fetch(tur.fil)).json();
     const lyd=[...new Set([...lydfiler(data), ...lydfiler({features:[{properties:tur}]})])], fl=fliser(data, flisUrl(tur));
-    const alle=[tur.fil, KM_FIL, ...lyd, ...fl];
+    const kmF=await kmLastForkl(); const kmLyd=Object.values(kmF).flatMap(e=>[e.lyd,e.lyd_en]).filter(Boolean);
+    const alle=[tur.fil, KM_FIL, KM_FORKL, ...lyd, ...kmLyd, ...fl];
     $("pStatus").textContent=s_("laster")(fl.length,lyd.length);
     $("bar").style.display="block";
     if (navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
