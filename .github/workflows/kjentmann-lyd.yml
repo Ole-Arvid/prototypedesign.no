@@ -1,9 +1,5 @@
 name: Kjentmann – lag lyd
 on:
-  # Hver måned den 13. kl. 09.17 norsk tid: lager klipp som mangler (etter at gratiskvoten er fornyet).
-  # Ferdige klipp hoppes over, så kjøringen koster ingenting når alt er laget.
-  schedule:
-    - cron: "17 8 13 * *"
   workflow_dispatch:
     inputs:
       sprak:
@@ -17,7 +13,7 @@ on:
         required: false
         default: ""
       stemme:
-        description: "Voice ID i ElevenLabs (standard George). Helge = vUmLiNBm6MDcy1NUHaVr (krever betalt plan)"
+        description: "Voice ID i ElevenLabs. Norsk = Helge vUmLiNBm6MDcy1NUHaVr, engelsk = George JBFqnCBsd6RMkjVDRZzb (velg ett språk om gangen)"
         required: false
         default: "JBFqnCBsd6RMkjVDRZzb"
 permissions:
