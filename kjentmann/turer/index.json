@@ -14,7 +14,9 @@
   "navn_en": "Toras hytte – Gunnborgdalen – Blåfjell",
   "kort_en": "6.2 km one way · 125–454 m · blue-marked trail",
   "start_en": "Car park at Toras hytte, Siljanvegen",
-  "intro_en": "From Toras hytte up through Gunnborgdalen to the view from Blåfjell. Crofters, emigrants to America, an old summer farm, and the Blåfjell shelter at the top."
+  "intro_en": "From Toras hytte up through Gunnborgdalen to the view from Blåfjell. Crofters, emigrants to America, an old summer farm, and the Blåfjell shelter at the top.",
+  "lyd": "lyd/om-tur1.mp3",
+  "lyd_en": "lyd/en/om-tur1.mp3"
  },
  {
   "id": "tur2",
@@ -32,25 +34,33 @@
     "tittel": "Rekkefølge",
     "tekst": "Kirka, helleristningene, Rising Søndre, åkerreina, bronsespenna, rundhaugen i enga, gravhaugene på bergknatten og Sem Nedre. Så tilbake til kirka langs Siljanvegen.",
     "tittel_en": "Order of stops",
-    "tekst_en": "The church, the rock carvings, Rising Søndre, the old field bank, the bronze brooch, the round mound in the meadow, the burial mounds on the rocky knoll and Sem Nedre. Then back to the church along Siljanvegen."
+    "tekst_en": "The church, the rock carvings, Rising Søndre, the old field bank, the bronze brooch, the round mound in the meadow, the burial mounds on the rocky knoll and Sem Nedre. Then back to the church along Siljanvegen.",
+    "lyd": "lyd/om-tur2_1.mp3",
+    "lyd_en": "lyd/en/om-tur2_1.mp3"
    },
    {
     "tittel": "Ekstra: jernaldergården på Århus",
     "tekst": "Vil du ha mer, ligger den rekonstruerte jernaldergården på Århus et par kilometer vest for kirka, med langhus og smie.",
     "tittel_en": "Extra: the Iron Age farm at Århus",
-    "tekst_en": "If you want more, the reconstructed Iron Age farm at Århus lies a couple of kilometres west of the church, with a longhouse and a smithy."
+    "tekst_en": "If you want more, the reconstructed Iron Age farm at Århus lies a couple of kilometres west of the church, with a longhouse and a smithy.",
+    "lyd": "lyd/om-tur2_2.mp3",
+    "lyd_en": "lyd/en/om-tur2_2.mp3"
    },
    {
     "tittel": "Husk",
     "tekst": "Mange kulturminner ligger på privat grunn eller i dyrket mark. Gå på vei, se fra kanten, og la alt ligge. Gravhauger og helleristninger er automatisk fredet.",
     "tittel_en": "Remember",
-    "tekst_en": "Many heritage sites lie on private land or in farmed fields. Keep to the road, look from the edge, and leave everything as it is. Burial mounds and rock carvings are protected by law."
+    "tekst_en": "Many heritage sites lie on private land or in farmed fields. Keep to the road, look from the edge, and leave everything as it is. Burial mounds and rock carvings are protected by law.",
+    "lyd": "lyd/om-tur2_3.mp3",
+    "lyd_en": "lyd/en/om-tur2_3.mp3"
    }
   ],
   "fliser": "lokal",
   "navn_en": "Prehistory in Gjerpendalen",
   "kort_en": "Round trip about 6 km · road and gravel road · start at Gjerpen church",
   "start_en": "Gjerpen church",
-  "intro_en": "A round trip of about six kilometres on roads and gravel roads. We start and finish at Gjerpen church and walk through three thousand years of history: rock carvings, burial mounds, Viking Age finds and old farms."
+  "intro_en": "A round trip of about six kilometres on roads and gravel roads. We start and finish at Gjerpen church and walk through three thousand years of history: rock carvings, burial mounds, Viking Age finds and old farms.",
+  "lyd": "lyd/om-tur2.mp3",
+  "lyd_en": "lyd/en/om-tur2.mp3"
  }
 ]
