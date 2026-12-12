@@ -1,0 +1,15 @@
+{
+  "name": "Kjentmann – lokalhistorie langs stien",
+  "short_name": "Kjentmann",
+  "description": "Hør lokalhistorien langs turstiene i Gjerpen og Skien, også uten dekning.",
+  "lang": "no",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ee",
+  "theme_color": "#16302b",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
