@@ -9,7 +9,8 @@
   "senter": [
    59.254,
    9.633
-  ]
+  ],
+  "fliser": "lokal"
  },
  {
   "id": "tur2",
@@ -35,6 +36,7 @@
     "tittel": "Husk",
     "tekst": "Mange kulturminner ligger på privat grunn eller i dyrket mark. Gå på vei, se fra kanten, og la alt ligge. Gravhauger og helleristninger er automatisk fredet."
    }
-  ]
+  ],
+  "fliser": "lokal"
  }
 ]
