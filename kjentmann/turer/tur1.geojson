@@ -1540,7 +1540,9 @@
     "kilde": "DNT-merket sti (Skien Turlag): Gunnborgdalen, Blåfjell–Stakamyr via Havretjennstua, Skrehelle via Havretjenn – Setertjenn. Kartverket, Tur- og friluftsruter.",
     "intro": "6,2 kilometer én vei, blåmerket hele veien. Fra 125 til 454 meter over havet.",
     "navn_en": "Tour 1: Toras hytte – Gunnborgdalen – Blåfjell",
-    "intro_en": "Six point two kilometres one way, marked in blue the whole way. From one hundred and twenty-five to four hundred and fifty-four metres above sea level."
+    "intro_en": "Six point two kilometres one way, marked in blue the whole way. From one hundred and twenty-five to four hundred and fifty-four metres above sea level.",
+    "lyd": "lyd/tur1.mp3",
+    "lyd_en": "lyd/en/tur1.mp3"
    }
   },
   {
@@ -1562,24 +1564,32 @@
       "tittel": "Hvem drev kafeen?",
       "tekst": "Ingrid Myhre Witteveen drev kafeen fra 1962 til 2004. Den hadde mange stamgjester, og folk som kjørte forbi, stoppet gjerne her.",
       "tittel_en": "Who ran the café?",
-      "tekst_en": "Ingrid Myhre Witteveen ran the café from 1962 to 2004. It had plenty of regulars, and people driving past were glad to stop here."
+      "tekst_en": "Ingrid Myhre Witteveen ran the café from 1962 to 2004. It had plenty of regulars, and people driving past were glad to stop here.",
+      "lyd": "lyd/t1-01_1.mp3",
+      "lyd_en": "lyd/en/t1-01_1.mp3"
      },
      {
       "tittel": "Hvor går vi?",
       "tekst": "Vi følger den blåmerkede stien til Skien Turlag, opp gjennom Gunnborgdalen og videre forbi Stakamyr til Blåfjell. Det er seks kilometer, og vi stiger over tre hundre meter. Ta det med ro.",
       "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the blue-marked trail of the Skien Trekking Association, up through Gunnborgdalen and on past Stakamyr to Blåfjell. It is six kilometres, and we climb more than three hundred metres. Take it easy."
+      "tekst_en": "We follow the blue-marked trail of the Skien Trekking Association, up through Gunnborgdalen and on past Stakamyr to Blåfjell. It is six kilometres, and we climb more than three hundred metres. Take it easy.",
+      "lyd": "lyd/t1-01_2.mp3",
+      "lyd_en": "lyd/en/t1-01_2.mp3"
      },
      {
       "tittel": "Praktisk",
       "tekst": "Her er det parkering, og bussholdeplassen ligger like ved.",
       "tittel_en": "Practical",
-      "tekst_en": "There is parking here, and the bus stop is close by."
+      "tekst_en": "There is parking here, and the bus stop is close by.",
+      "lyd": "lyd/t1-01_3.mp3",
+      "lyd_en": "lyd/en/t1-01_3.mp3"
      }
     ],
     "kilde": "Geocaching GC1YP6H (kafeens historie); DNT/Kartverket ruteinfopunkt",
     "navn_en": "Start: Toras hytte",
-    "intro_en": "Welcome, friend. We start here at Toras hytte. For many years this was a well-known café, halfway between Skien and Siljan."
+    "intro_en": "Welcome, friend. We start here at Toras hytte. For many years this was a well-known café, halfway between Skien and Siljan.",
+    "lyd": "lyd/t1-01.mp3",
+    "lyd_en": "lyd/en/t1-01.mp3"
    }
   },
   {
@@ -1601,18 +1611,21 @@
       "tittel": "Hva ser jeg?",
       "tekst": "Dalen under deg er gammel jordbruksbygd. Gjerpen kirke fra rundt elleve hundre og femti står der nede, og rundt i dalen ligger gravhauger og helleristninger.",
       "tittel_en": "What am I looking at?",
-      "tekst_en": "The valley below you is old farming country. Gjerpen church, from around eleven fifty, stands down there, and burial mounds and rock carvings lie all around the valley."
+      "tekst_en": "The valley below you is old farming country. Gjerpen church, from around eleven fifty, stands down there, and burial mounds and rock carvings lie all around the valley.",
+      "lyd": "lyd/t1-02_1.mp3"
      },
      {
       "tittel": "Hvorfor er det så grønt her?",
       "tekst": "Berggrunnen i Østmarka er for det meste basalt, gammel lava. Den forvitrer til næringsrik jord, og derfor er plantelivet så frodig her.",
       "tittel_en": "Why is it so green here?",
-      "tekst_en": "The bedrock here in Østmarka is mostly basalt, old lava. It weathers into rich soil, and that is why the plant life is so lush."
+      "tekst_en": "The bedrock here in Østmarka is mostly basalt, old lava. It weathers into rich soil, and that is why the plant life is so lush.",
+      "lyd": "lyd/t1-02_2.mp3"
      }
     ],
     "kilde": "DNT/Kartverket (utsiktspunkt); lokalhistoriewiki.no: Berggrunnen i Østmarka (Skien)",
     "navn_en": "The view over Gjerpendalen",
-    "intro_en": "Catch your breath here. Turn around and look back. Down there lies Gjerpendalen, with its farms and Lake Børsjø."
+    "intro_en": "Catch your breath here. Turn around and look back. Down there lies Gjerpendalen, with its farms and Lake Børsjø.",
+    "lyd": "lyd/t1-02.mp3"
    }
   },
   {
@@ -1638,35 +1651,41 @@
         "tittel": "Gunborg som ga navn til dalen",
         "tekst": "Navnet kommer trolig av kvinner som het Gunborg og bodde her. En av dem, Gunborg, var født i Tinn rundt 1639 og døde i 1729. Hun var fattig og levde i dalen i over seksti år.",
         "tittel_en": "The Gunborg who named the valley",
-        "tekst_en": "The name probably comes from women called Gunborg who lived here. One of them was born in Tinn around 1639 and died in 1729. She was poor, and she lived in the valley for more than sixty years."
+        "tekst_en": "The name probably comes from women called Gunborg who lived here. One of them was born in Tinn around 1639 and died in 1729. She was poor, and she lived in the valley for more than sixty years.",
+        "lyd": "lyd/t1-03_1_1.mp3"
        },
        {
         "tittel": "Hun som ble hundre og tre år",
         "tekst": "Gunborg Brynildsdatter skal ha blitt hundre og tre år da hun døde i 1697. Men skal du vite, presten den gangen hadde for vane å gjøre de gamle litt eldre i kirkeboka.",
         "tittel_en": "The woman who lived to a hundred and three",
-        "tekst_en": "Gunborg Brynildsdatter is said to have been a hundred and three when she died in 1697. But mind you, the parish priest back then had a habit of making the old folks a little older in the church book."
+        "tekst_en": "Gunborg Brynildsdatter is said to have been a hundred and three when she died in 1697. But mind you, the parish priest back then had a habit of making the old folks a little older in the church book.",
+        "lyd": "lyd/t1-03_1_2.mp3"
        },
        {
         "tittel": "Familiene",
         "tekst": "Her bodde Anders Olsen og Marthe Steensdatter i 1716, Abraham og datteren Berthe i 1720, og Nils Olsen og Turi Vebjørnsdatter, som fikk seks barn her mellom 1775 og 1786.",
         "tittel_en": "The families",
-        "tekst_en": "Anders Olsen and Marthe Steensdatter lived here in 1716, Abraham and his daughter Berthe in 1720, and Nils Olsen and Turi Vebjørnsdatter, who had six children here between 1775 and 1786."
+        "tekst_en": "Anders Olsen and Marthe Steensdatter lived here in 1716, Abraham and his daughter Berthe in 1720, and Nils Olsen and Turi Vebjørnsdatter, who had six children here between 1775 and 1786.",
+        "lyd": "lyd/t1-03_1_3.mp3"
        }
       ],
       "tittel_en": "Who lived here?",
-      "tekst_en": "The valley was a croft under the farm Midtre Sem from the late sixteen hundreds. In 1764 it was sold to Christian Nilsen Limi, and in 1801 it became a farm of its own, number one hundred and thirty."
+      "tekst_en": "The valley was a croft under the farm Midtre Sem from the late sixteen hundreds. In 1764 it was sold to Christian Nilsen Limi, and in 1801 it became a farm of its own, number one hundred and thirty.",
+      "lyd": "lyd/t1-03_1.mp3"
      },
      {
       "tittel": "Hvordan levde de?",
       "tekst": "Husmennene var arbeidsfolk og levde smått. I 1723 står det at de sådde en tønne havre, høstet fire lass høy og hadde to kuer. Flere av dem var fattiglemmer.",
       "tittel_en": "How did they live?",
-      "tekst_en": "The crofters were labourers and lived on very little. In 1723 the records say they sowed one barrel of oats, harvested four loads of hay and kept two cows. Several of them lived on poor relief."
+      "tekst_en": "The crofters were labourers and lived on very little. In 1723 the records say they sowed one barrel of oats, harvested four loads of hay and kept two cows. Several of them lived on poor relief.",
+      "lyd": "lyd/t1-03_2.mp3"
      },
      {
       "tittel": "Hvorfor ble dalen forlatt?",
       "tekst": "I 1835 bodde det ingen fast her lenger. Den siste husmannsfamilien flyttet til Solum i 1863, og fra 1865 sto alt tomt. Siden ble det havnegang for dyra fra gårdene rundt, og senere hytter.",
       "tittel_en": "Why was the valley abandoned?",
-      "tekst_en": "By 1835 nobody lived here all year any more. The last crofter family moved to Solum in 1863, and from 1865 the valley stood empty. Later it became summer grazing for animals from the farms around, and later still, cabins."
+      "tekst_en": "By 1835 nobody lived here all year any more. The last crofter family moved to Solum in 1863, and from 1865 the valley stood empty. Later it became summer grazing for animals from the farms around, and later still, cabins.",
+      "lyd": "lyd/t1-03_3.mp3"
      },
      {
       "tittel": "Naturreservatet",
@@ -1676,16 +1695,19 @@
         "tittel": "Gaupa",
         "tekst": "Han som skrev bygdeboka, så en gaupe her på nittitallet, to–tre hundre meter unna. Den ble stående og se på ham, og så var den borte. Hold øynene åpne, du.",
         "tittel_en": "The lynx",
-        "tekst_en": "The man who wrote the local history book saw a lynx here in the nineties, two or three hundred metres away. It stood still and looked at him, and then it was gone. Keep your eyes open, friend."
+        "tekst_en": "The man who wrote the local history book saw a lynx here in the nineties, two or three hundred metres away. It stood still and looked at him, and then it was gone. Keep your eyes open, friend.",
+        "lyd": "lyd/t1-03_4_1.mp3"
        }
       ],
       "tittel_en": "The nature reserve",
-      "tekst_en": "Today parts of the valley are protected as a nature reserve. The basalt gives rich soil and lush forest. Read the sign here by the trail, and please stay on the path."
+      "tekst_en": "Today parts of the valley are protected as a nature reserve. The basalt gives rich soil and lush forest. Read the sign here by the trail, and please stay on the path.",
+      "lyd": "lyd/t1-03_4.mp3"
      }
     ],
     "kilde": "Gamle Gjerpen (nettbygdebok ved Gard Strøm), gnr 130 Gunborgdalen og Gamle Holm; Kartverket stedsnavn; DNT infotavle",
     "navn_en": "Gunnborgdalen nature reserve",
-    "intro_en": "Now we are in Gunnborgdalen. For a hundred and fifty years, crofters lived here in the valley. Today it is a nature reserve, but listen to what the old books tell us."
+    "intro_en": "Now we are in Gunnborgdalen. For a hundred and fifty years, crofters lived here in the valley. Today it is a nature reserve, but listen to what the old books tell us.",
+    "lyd": "lyd/t1-03.mp3"
    }
   },
   {
@@ -1711,17 +1733,20 @@
         "tittel": "Hvordan kom de hit?",
         "tekst": "Faren, Nils Gunuldsen, kom fra Gunheim i Sauherad. Han solgte gården der og kjøpte Kleven i Gjerpen i 1793. I 1802 overtok Even.",
         "tittel_en": "How did they come here?",
-        "tekst_en": "His father, Nils Gunuldsen, came from Gunheim in Sauherad. He sold his farm there and bought Kleven in Gjerpen in 1793. In 1802 Even took over."
+        "tekst_en": "His father, Nils Gunuldsen, came from Gunheim in Sauherad. He sold his farm there and bought Kleven in Gjerpen in 1793. In 1802 Even took over.",
+        "lyd": "lyd/t1-04_1_1.mp3"
        },
        {
         "tittel": "Ti barn",
         "tekst": "Even og Inger giftet seg i 1803 og fikk ti barn på Kleven. Noen ble igjen i Norge, som datteren Karen.",
         "tittel_en": "Ten children",
-        "tekst_en": "Even and Inger married in 1803 and had ten children at Kleven. Some of them stayed in Norway, like their daughter Karen."
+        "tekst_en": "Even and Inger married in 1803 and had ten children at Kleven. Some of them stayed in Norway, like their daughter Karen.",
+        "lyd": "lyd/t1-04_1_2.mp3"
        }
       ],
       "tittel_en": "Who left?",
-      "tekst_en": "Even Nielsen Kleven and his wife Inger Olsdatter. He was baptised in Sauherad in 1780 and grew up here at Kleven. Their son Anders, born in 1819, went with them."
+      "tekst_en": "Even Nielsen Kleven and his wife Inger Olsdatter. He was baptised in Sauherad in 1780 and grew up here at Kleven. Their son Anders, born in 1819, went with them.",
+      "lyd": "lyd/t1-04_1.mp3"
      },
      {
       "tittel": "Reisen",
@@ -1731,17 +1756,20 @@
         "tittel": "Barken Jupiter",
         "tekst": "Jupiter seilte via Le Havre i Frankrike og kom til Boston den niende august 1847. Andre fra Gjerpen på samme skip reiste videre til Manitowoc i Wisconsin.",
         "tittel_en": "The barque Jupiter",
-        "tekst_en": "The Jupiter sailed by way of Le Havre in France and reached Boston on the ninth of August 1847. Others from Gjerpen on the same ship travelled on to Manitowoc in Wisconsin."
+        "tekst_en": "The Jupiter sailed by way of Le Havre in France and reached Boston on the ninth of August 1847. Others from Gjerpen on the same ship travelled on to Manitowoc in Wisconsin.",
+        "lyd": "lyd/t1-04_2_1.mp3"
        }
       ],
       "tittel_en": "The journey",
-      "tekst_en": "The farm was sold to Thorsten Olsen on the nineteenth of April 1847, and on the twenty-seventh of April they were entered in the church book as emigrated to America. Even and Inger were sixty-six, Anders was twenty-eight."
+      "tekst_en": "The farm was sold to Thorsten Olsen on the nineteenth of April 1847, and on the twenty-seventh of April they were entered in the church book as emigrated to America. Even and Inger were sixty-six, Anders was twenty-eight.",
+      "lyd": "lyd/t1-04_2.mp3"
      },
      {
       "tittel": "Hvorfor dro de?",
       "tekst": "Det står ikke i kildene. Men to av sønnene hadde druknet, Ole i en brønn på gården i 1816 og Gunder ved Porsgrunn i 1845. Mange i bygda reiste på denne tida for å få jord og et bedre liv.",
       "tittel_en": "Why did they go?",
-      "tekst_en": "The sources do not say. But two of their sons had drowned, Ole in a well on the farm in 1816 and Gunder near Porsgrunn in 1845. Many people in the parish left around this time to get land and a better life."
+      "tekst_en": "The sources do not say. But two of their sons had drowned, Ole in a well on the farm in 1816 and Gunder near Porsgrunn in 1845. Many people in the parish left around this time to get land and a better life.",
+      "lyd": "lyd/t1-04_3.mp3"
      },
      {
       "tittel": "Hva skjedde i Amerika?",
@@ -1751,28 +1779,33 @@
         "tittel": "Flere fra Kleven",
         "tekst": "Samme vår reiste naboen Sigurd Zachariassen Kleven med kona Anne og barna. De slo seg ned i Ashippun i Dodge County, Wisconsin. Datteren Gurine ble født underveis, den tjueniende juni 1847.",
         "tittel_en": "More from Kleven",
-        "tekst_en": "That same spring their neighbour Sigurd Zachariassen Kleven left with his wife Anne and their children. They settled in Ashippun in Dodge County, Wisconsin. Their daughter Gurine was born on the way, on the twenty-ninth of June 1847."
+        "tekst_en": "That same spring their neighbour Sigurd Zachariassen Kleven left with his wife Anne and their children. They settled in Ashippun in Dodge County, Wisconsin. Their daughter Gurine was born on the way, on the twenty-ninth of June 1847.",
+        "lyd": "lyd/t1-04_4_1.mp3"
        },
        {
         "tittel": "Søsknene Knud og Marte",
         "tekst": "I 1849 reiste søsknene Knud og Marte Zachariassen Kleven med skipet Superb til New York, og videre til New Hope i Portage County, Wisconsin. Broren Halvor hadde reist alt i 1845.",
         "tittel_en": "Knud and Marte",
-        "tekst_en": "In 1849 the siblings Knud and Marte Zachariassen Kleven sailed on the ship Superb to New York, and went on to New Hope in Portage County, Wisconsin. Their brother Halvor had already left in 1845."
+        "tekst_en": "In 1849 the siblings Knud and Marte Zachariassen Kleven sailed on the ship Superb to New York, and went on to New Hope in Portage County, Wisconsin. Their brother Halvor had already left in 1845.",
+        "lyd": "lyd/t1-04_4_2.mp3"
        }
       ],
       "tittel_en": "What happened in America?",
-      "tekst_en": "Even died in America, but where the family settled, we have not found yet. Most people from Gjerpen in those days went to Wisconsin."
+      "tekst_en": "Even died in America, but where the family settled, we have not found yet. Most people from Gjerpen in those days went to Wisconsin.",
+      "lyd": "lyd/t1-04_4.mp3"
      },
      {
       "tittel": "Storhaug og Kleven",
       "tekst": "Gården Kleven ble delt opp i flere bruk. Ett av dem fikk navnet Storhaug, skilt ut fra Evens bruk i 1807.",
       "tittel_en": "Storhaug and Kleven",
-      "tekst_en": "The farm Kleven was split into several holdings. One of them was named Storhaug, separated from Even's holding in 1807."
+      "tekst_en": "The farm Kleven was split into several holdings. One of them was named Storhaug, separated from Even's holding in 1807.",
+      "lyd": "lyd/t1-04_5.mp3"
      }
     ],
     "kilde": "Gamle Gjerpen: Kleven 10 og Kleven 11 (gnr 141), Emigranter 1847 (Even Nielsen Kleven); Kartverket stedsnavn; Gjerpen kirkebok, utflyttede 1847; Gamle Gjerpen emigranter 1847-064, 1847-066, 1849-064/065",
     "navn_en": "Storhaug – the family who left for America",
-    "intro_en": "Take a short detour up onto Storhaug and look out over the valley. The farm Kleven lies right here, and from Kleven a whole family left for America in the spring of 1847."
+    "intro_en": "Take a short detour up onto Storhaug and look out over the valley. The farm Kleven lies right here, and from Kleven a whole family left for America in the spring of 1847.",
+    "lyd": "lyd/t1-04.mp3"
    }
   },
   {
@@ -1794,24 +1827,28 @@
       "tittel": "Hvem bodde her?",
       "tekst": "På femtitallet var Halvor Kleiva nabo i øst til bruket Kleven 7, det skrev Olga Kleven da hun beskrev grensene. Han har nok fått navnet sitt etter stedet her.",
       "tittel_en": "Who lived here?",
-      "tekst_en": "In the fifties, Halvor Kleiva was the neighbour to the east of the holding Kleven 7. Olga Kleven wrote that when she described the boundaries. He most likely took his name from this place."
+      "tekst_en": "In the fifties, Halvor Kleiva was the neighbour to the east of the holding Kleven 7. Olga Kleven wrote that when she described the boundaries. He most likely took his name from this place.",
+      "lyd": "lyd/t1-05_1.mp3"
      },
      {
       "tittel": "Gården Kleven",
       "tekst": "Kleven, gård nummer hundre og førtien i Gjerpen, ble delt i mange bruk. I folketellinga 1910 bodde det flere Kleven-familier her, bønder og tømmermenn.",
       "tittel_en": "The farm Kleven",
-      "tekst_en": "Kleven, farm number one hundred and forty-one in Gjerpen, was split into many holdings. In the 1910 census several Kleven families lived here, farmers and lumbermen."
+      "tekst_en": "Kleven, farm number one hundred and forty-one in Gjerpen, was split into many holdings. In the 1910 census several Kleven families lived here, farmers and lumbermen.",
+      "lyd": "lyd/t1-05_2.mp3"
      },
      {
       "tittel": "Hvordan levde de?",
       "tekst": "Små bruk i skogkanten levde av litt jord, ei ku eller to og arbeid i skogen. Mange husmenn i Gjerpen brente trekull til Fossum jernverk, mens kona og ungene stelte plassen.",
       "tittel_en": "How did they live?",
-      "tekst_en": "Small holdings at the edge of the forest lived off a little land, a cow or two and work in the woods. Many crofters in Gjerpen burned charcoal for the Fossum ironworks, while the wife and children looked after the croft."
+      "tekst_en": "Small holdings at the edge of the forest lived off a little land, a cow or two and work in the woods. Many crofters in Gjerpen burned charcoal for the Fossum ironworks, while the wife and children looked after the croft.",
+      "lyd": "lyd/t1-05_3.mp3"
      }
     ],
     "kilde": "Gamle Gjerpen: Kleven 7 og Kleven 10 (gnr 141); Digitalarkivet, folketelling 1910 Gjerpen (Gravlid krets); Kartverket stedsnavn",
     "navn_en": "Kleiva",
-    "intro_en": "Here at Kleiva there was a small holding. Kleiva probably belonged to the old farm Kleven. The word kleiv means a steep slope where the road climbs up."
+    "intro_en": "Here at Kleiva there was a small holding. Kleiva probably belonged to the old farm Kleven. The word kleiv means a steep slope where the road climbs up.",
+    "lyd": "lyd/t1-05.mp3"
    }
   },
   {
@@ -1837,40 +1874,47 @@
         "tittel": "Islendingen Gløer Gullhals",
         "tekst": "Det fortelles at en islending som het Gløer Gullhals var stamfar til ætta. Det er gammel tradisjon, ikke sikker historie.",
         "tittel_en": "Gløer Gullhals from Iceland",
-        "tekst_en": "The story goes that an Icelander called Gløer Gullhals, Gløer Gold-neck, was the forefather of the family. That is old tradition, not certain history."
+        "tekst_en": "The story goes that an Icelander called Gløer Gullhals, Gløer Gold-neck, was the forefather of the family. That is old tradition, not certain history.",
+        "lyd": "lyd/t1-06_1_1.mp3"
        },
        {
         "tittel": "Ulvilde på Holm",
         "tekst": "I Den røde bok fra 1398 står det at Ulvilde på Holm ga to markebol av gården Frønes i Solum til Gjerpen kirke og prest.",
         "tittel_en": "Ulvilde of Holm",
-        "tekst_en": "The Red Book of 1398 records that Ulvilde of Holm gave a share of the farm Frønes in Solum to Gjerpen church and its priest."
+        "tekst_en": "The Red Book of 1398 records that Ulvilde of Holm gave a share of the farm Frønes in Solum to Gjerpen church and its priest.",
+        "lyd": "lyd/t1-06_1_2.mp3"
        }
       ],
       "tittel_en": "The farm Holm",
-      "tekst_en": "Holm was taxed as a full farm in 1593. In the Middle Ages the Gløer family probably had their main seat there, until around 1530."
+      "tekst_en": "Holm was taxed as a full farm in 1593. In the Middle Ages the Gløer family probably had their main seat there, until around 1530.",
+      "lyd": "lyd/t1-06_1.mp3"
      },
      {
       "tittel": "Hvem eide skogen?",
       "tekst": "Skogen her i Skrehelle-området ble Løvenskiolds. Da Løvenskiold-Fossum solgte gårdene fra 1871 til 1886, fikk bøndene tinglyst rett til havn, altså beite, i Holmsskogen.",
       "tittel_en": "Who owned the forest?",
-      "tekst_en": "The forest here in the Skrehelle area came to the Løvenskiold family. When Løvenskiold-Fossum sold off the farms between 1871 and 1886, the farmers got a registered right to graze their animals in Holmsskogen."
+      "tekst_en": "The forest here in the Skrehelle area came to the Løvenskiold family. When Løvenskiold-Fossum sold off the farms between 1871 and 1886, the farmers got a registered right to graze their animals in Holmsskogen.",
+      "lyd": "lyd/t1-06_2.mp3"
      },
      {
       "tittel": "Ser jeg noe igjen?",
       "tekst": "Se etter flate grønne voller, rydningsrøyser og grunnmurer. Bjørk og gras tar over der dyr har beitet. Det er et godt sted å lete med LiDAR-kartet.",
       "tittel_en": "Can I see anything left?",
-      "tekst_en": "Look for flat green clearings, piles of cleared stones and old foundations. Birch and grass take over where animals once grazed. It is a good place to search with the LiDAR map."
+      "tekst_en": "Look for flat green clearings, piles of cleared stones and old foundations. Birch and grass take over where animals once grazed. It is a good place to search with the LiDAR map.",
+      "lyd": "lyd/t1-06_3.mp3"
      },
      {
       "tittel": "Seterlivet",
       "tekst": "Læreren Andreas Ballestad skrev ned og tegnet seterlivet i Østmarka på sekstitallet, i «Seterliv i Østmarka».",
       "tittel_en": "Life at the summer farm",
-      "tekst_en": "The teacher Andreas Ballestad wrote down and drew the summer-farm life of Østmarka in the sixties, in his book Seterliv i Østmarka."
+      "tekst_en": "The teacher Andreas Ballestad wrote down and drew the summer-farm life of Østmarka in the sixties, in his book Seterliv i Østmarka.",
+      "lyd": "lyd/t1-06_4.mp3"
      }
     ],
     "kilde": "Gamle Gjerpen (Gamle Holm, Holm midtre); Kartverket stedsnavn; lokalhistoriewiki.no",
     "navn_en": "Holmseter",
-    "intro_en": "Up here, between Setertjern and Havretjern, lay Holmseter, a summer mountain farm. It belonged to the farm Holm down in Gjerpendalen, one of the oldest and largest farms in the parish."
+    "intro_en": "Up here, between Setertjern and Havretjern, lay Holmseter, a summer mountain farm. It belonged to the farm Holm down in Gjerpendalen, one of the oldest and largest farms in the parish.",
+    "lyd": "lyd/t1-06.mp3"
    }
   },
   {
@@ -1892,18 +1936,21 @@
       "tittel": "Hvorfor er myra viktig?",
       "tekst": "Myra holder på vann som en svamp og lagrer karbon. Torva vokser bare noen millimeter i året.",
       "tittel_en": "Why does the bog matter?",
-      "tekst_en": "A bog holds water like a sponge and stores carbon. The peat grows only a few millimetres a year."
+      "tekst_en": "A bog holds water like a sponge and stores carbon. The peat grows only a few millimetres a year.",
+      "lyd": "lyd/t1-07_1.mp3"
      },
      {
       "tittel": "Veien hit",
       "tekst": "Skogsbilveien fra Haugerød ender her ved Stakamyr. Det var en gammel setervei som gikk opp hit.",
       "tittel_en": "The road up here",
-      "tekst_en": "The forest road from Haugerød ends here at Stakamyr. It was an old road up to the summer farms."
+      "tekst_en": "The forest road from Haugerød ends here at Stakamyr. It was an old road up to the summer farms.",
+      "lyd": "lyd/t1-07_2.mp3"
      }
     ],
     "kilde": "Kartverket stedsnavn (Stakamyr, myr); UT.no turforslag fra Haugerød",
     "navn_en": "Stakamyr",
-    "intro_en": "Now we cross Stakamyr. The bogs up here are full of life, and many of them began to grow after the ice melted."
+    "intro_en": "Now we cross Stakamyr. The bogs up here are full of life, and many of them began to grow after the ice melted.",
+    "lyd": "lyd/t1-07.mp3"
    }
   },
   {
@@ -1925,18 +1972,21 @@
       "tittel": "Hva er det?",
       "tekst": "Stua er en fritidsbolig, så gå forbi og vis hensyn.",
       "tittel_en": "What is it?",
-      "tekst_en": "The cottage is a private holiday home, so walk past quietly and show respect."
+      "tekst_en": "The cottage is a private holiday home, so walk past quietly and show respect.",
+      "lyd": "lyd/t1-08_1.mp3"
      },
      {
       "tittel": "Siste stykke",
       "tekst": "Nå er det rundt en kilometer igjen til toppen.",
       "tittel_en": "The last stretch",
-      "tekst_en": "Now there is about one kilometre left to the top."
+      "tekst_en": "Now there is about one kilometre left to the top.",
+      "lyd": "lyd/t1-08_2.mp3"
      }
     ],
     "kilde": "Kartverket stedsnavn (Havretjennstua); DNT/Kartverket rutenavn",
     "navn_en": "Havretjennstua",
-    "intro_en": "Here by Havretjern lies Havretjennstua. On the far side of the old summer-farm meadows lies Setertjern, and between them lay Holmseter."
+    "intro_en": "Here by Havretjern lies Havretjennstua. On the far side of the old summer-farm meadows lies Setertjern, and between them lay Holmseter.",
+    "lyd": "lyd/t1-08.mp3"
    }
   },
   {
@@ -1958,24 +2008,28 @@
       "tittel": "Hva ser jeg?",
       "tekst": "Skien og Porsgrunn ligger under deg, og en klar dag ser du helt ut til Langesund og havet i sør.",
       "tittel_en": "What am I looking at?",
-      "tekst_en": "Skien and Porsgrunn lie below you, and on a clear day you can see all the way out to Langesund and the sea to the south."
+      "tekst_en": "Skien and Porsgrunn lie below you, and on a clear day you can see all the way out to Langesund and the sea to the south.",
+      "lyd": "lyd/t1-09_1.mp3"
      },
      {
       "tittel": "Gapahuken",
       "tekst": "Blåfjellhuken er en godt bygd gapahuk. Det ligger tørr ved der, og kaffekjelen står klar ved ovnen. Legg igjen ved til neste mann.",
       "tittel_en": "The shelter",
-      "tekst_en": "Blåfjellhuken is a well-built lean-to shelter. There is dry firewood, and the coffee kettle is ready by the stove. Leave some wood for the next person."
+      "tekst_en": "Blåfjellhuken is a well-built lean-to shelter. There is dry firewood, and the coffee kettle is ready by the stove. Leave some wood for the next person.",
+      "lyd": "lyd/t1-09_2.mp3"
      },
      {
       "tittel": "Ti-topper'n",
       "tekst": "Blåfjell er en av femten topper i Ti-topper'n i Grenland. Husk å registrere turen.",
       "tittel_en": "The Ten Peaks challenge",
-      "tekst_en": "Blåfjell is one of the fifteen summits in the Ten Peaks challenge in Grenland. Remember to register your hike."
+      "tekst_en": "Blåfjell is one of the fifteen summits in the Ten Peaks challenge in Grenland. Remember to register your hike.",
+      "lyd": "lyd/t1-09_3.mp3"
      }
     ],
     "kilde": "UT.no turforslag (Blåfjell fra Solvika og Haugerød); Kartverket stedsnavn",
     "navn_en": "Summit: Blåfjell, 454 m",
-    "intro_en": "There we are, on top of Blåfjell, four hundred and fifty-four metres above sea level. Sit down and take it all in."
+    "intro_en": "There we are, on top of Blåfjell, four hundred and fifty-four metres above sea level. Sit down and take it all in.",
+    "lyd": "lyd/t1-09.mp3"
    }
   }
  ]
