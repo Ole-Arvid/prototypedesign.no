@@ -1,5 +1,5 @@
 // Kjentmann service worker: appen og nedlastede turer virker uten dekning.
-const SKALL = "kjentmann-skall-v1";
+const SKALL = "kjentmann-skall-v2";
 const FILER = ["./", "index.html", "manifest.webmanifest", "ikon-192.png", "ikon-512.png",
   "lib/leaflet.js", "lib/leaflet.css", "turer/index.json"];
 
@@ -33,6 +33,18 @@ self.addEventListener("fetch", e => {
     }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
-  // Kartbiter, lyd og appfiler: lagret først, ellers nett
+  // Lyd: nett først (så ny innlesing når fram), oppdater nedlastet kopi; lagret kopi uten dekning
+  if (egen && url.pathname.includes("/lyd/")) {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(r => {
+      if (r.status === 200) {
+        const kopi = r.clone();
+        caches.keys().then(navn => navn.filter(n => n.startsWith("kjentmann-tur-")).forEach(n =>
+          caches.open(n).then(c => c.match(req, { ignoreSearch: true }).then(h => h && c.put(req, kopi.clone())))));
+      }
+      return r;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
+  // Kartbiter og appfiler: lagret først, ellers nett
   e.respondWith(caches.match(req, { ignoreSearch: egen }).then(hit => hit || fetch(req)));
 });
