@@ -1,5 +1,9 @@
 name: Kjentmann – lag lyd
 on:
+  # Hver måned den 13. kl. 09.17 norsk tid: lager klipp som mangler (etter at gratiskvoten er fornyet).
+  # Ferdige klipp hoppes over, så kjøringen koster ingenting når alt er laget.
+  schedule:
+    - cron: "17 8 13 * *"
   workflow_dispatch:
     inputs:
       sprak:
@@ -32,15 +36,15 @@ jobs:
       - name: Lag lyd
         run: |
           if [ -z "$ELEVENLABS_API_KEY" ]; then echo "Mangler hemmeligheten ELEVENLABS_API_KEY"; exit 1; fi
-          case "${{ inputs.sprak }}" in begge) SPRAK="no en";; *) SPRAK="${{ inputs.sprak }}";; esac
+          case "${{ inputs.sprak || 'begge' }}" in begge) SPRAK="no en";; *) SPRAK="${{ inputs.sprak || 'begge' }}";; esac
           for s in $SPRAK; do
             if [ -n "${{ inputs.test }}" ]; then
               for f in kjentmann/turer/tur*.geojson; do
-                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme }}" --test "${{ inputs.test }}" || true
+                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --test "${{ inputs.test }}" || true
               done
             else
               for f in kjentmann/turer/tur*.geojson; do
-                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme }}"
+                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}"
               done
             fi
           done
@@ -50,5 +54,5 @@ jobs:
           git config user.name "kjentmann-bot"
           git config user.email "kjentmann-bot@users.noreply.github.com"
           git add kjentmann/lyd kjentmann/turer
-          git diff --cached --quiet || git commit -m "Kjentmann: lyd (${{ inputs.sprak }})"
+          git diff --cached --quiet || git commit -m "Kjentmann: lyd (${{ inputs.sprak || 'månedlig' }})"
           git push
