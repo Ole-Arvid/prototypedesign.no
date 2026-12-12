@@ -11,7 +11,7 @@ on:
         required: true
         default: "begge"
         type: choice
-        options: [begge, no, en]
+        options: ["begge", "no", "en"]
       test:
         description: "Bare test ett punkt først (f.eks. t1-03). La stå tom for å lage alt."
         required: false
