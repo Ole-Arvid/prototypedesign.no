@@ -846,22 +846,30 @@
       "tittel": "Hvor går vi?",
       "tekst": "Vi følger de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og så opp til tårnet på Vestre Vealøs. Det er rundt tre og en halv kilometer én vei, og toppen ligger nesten fem hundre meter over havet.",
       "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then up to the tower on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level."
+      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then up to the tower on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level.",
+      "lyd": "lyd/t3-01_1.mp3",
+      "lyd_en": "lyd/en/t3-01_1.mp3"
      },
      {
       "tittel": "Hvorfor heter det Lensmannsseter?",
       "tekst": "Navnet tyder på at setra en gang hørte til en lensmann, men hvem det var, har jeg ikke funnet i kildene. Her i marka lå det mange setre side om side, som Sneltvedtseter, Løbergseter og Gamlestulen.",
       "tittel_en": "Why is it called Lensmannsseter?",
-      "tekst_en": "The name suggests that this summer farm once belonged to a lensmann, the old rural sheriff, but who he was I have not found in the sources. Many summer farms lay side by side out here, such as Sneltvedtseter, Løbergseter and Gamlestulen."
+      "tekst_en": "The name suggests that this summer farm once belonged to a lensmann, the old rural sheriff, but who he was I have not found in the sources. Many summer farms lay side by side out here, such as Sneltvedtseter, Løbergseter and Gamlestulen.",
+      "lyd": "lyd/t3-01_2.mp3",
+      "lyd_en": "lyd/en/t3-01_2.mp3"
      },
      {
       "tittel": "Praktisk",
       "tekst": "Her er det parkering og ei tavle med kart over stiene.",
       "tittel_en": "Practical",
-      "tekst_en": "There is parking here and a board with a map of the trails."
+      "tekst_en": "There is parking here and a board with a map of the trails.",
+      "lyd": "lyd/t3-01_3.mp3",
+      "lyd_en": "lyd/en/t3-01_3.mp3"
      }
     ],
-    "kilde": "DNT/Kartverket ruteinfopunkt (parkering, kart); Kartverket stedsnavn; skiensatlas.org (setermarka)"
+    "kilde": "DNT/Kartverket ruteinfopunkt (parkering, kart); Kartverket stedsnavn; skiensatlas.org (setermarka)",
+    "lyd": "lyd/t3-01.mp3",
+    "lyd_en": "lyd/en/t3-01.mp3"
    }
   },
   {
@@ -885,22 +893,30 @@
       "tittel": "Seterlivet",
       "tekst": "Om sommeren gikk kyrne på beite i skogen med bjeller om halsen, og om kvelden ble de melket i fjøset på setra. Melka ble ysta til ost og prim. Fra Røsakersetrene sør for Vealøs bar de melka ned til Grytekleiv ved Tverråa, og der ble det laget primost og ost.",
       "tittel_en": "Life at the summer farm",
-      "tekst_en": "In summer the cows grazed in the forest with bells round their necks, and in the evening they were milked in the byre at the summer farm. The milk was made into cheese and whey cheese. From the Røsaker summer farms south of Vealøs, they carried the milk down to Grytekleiv by the Tverråa stream, and made cheese there."
+      "tekst_en": "In summer the cows grazed in the forest with bells round their necks, and in the evening they were milked in the byre at the summer farm. The milk was made into cheese and whey cheese. From the Røsaker summer farms south of Vealøs, they carried the milk down to Grytekleiv by the Tverråa stream, and made cheese there.",
+      "lyd": "lyd/t3-02_1.mp3",
+      "lyd_en": "lyd/en/t3-02_1.mp3"
      },
      {
       "tittel": "Gamlestulen",
       "tekst": "Et stykke sør herfra ligger Gamlestulen. Den het egentlig Mellomgårdsseter og hørte til Mellom-Løberg. Med tida glemte folk det riktige navnet, og da ble den bare Gamlestulen. Det står fortsatt seterhus der.",
       "tittel_en": "Gamlestulen",
-      "tekst_en": "A little south of here lies Gamlestulen. Its real name was Mellomgårdsseter, and it belonged to the farm Mellom-Løberg. In time people forgot the proper name, so it just became Gamlestulen, the old summer farm. There are still summer-farm buildings standing there."
+      "tekst_en": "A little south of here lies Gamlestulen. Its real name was Mellomgårdsseter, and it belonged to the farm Mellom-Løberg. In time people forgot the proper name, so it just became Gamlestulen, the old summer farm. There are still summer-farm buildings standing there.",
+      "lyd": "lyd/t3-02_2.mp3",
+      "lyd_en": "lyd/en/t3-02_2.mp3"
      },
      {
       "tittel": "Når tok det slutt?",
       "tekst": "På Røsakersetrene tok seterlivet slutt rundt år nitten hundre, eller noen få år etter. Mange av de andre setrene ble lagt ned i årene som fulgte, og i dag er de stort sett hytter eller gjengrodde voller.",
       "tittel_en": "When did it end?",
-      "tekst_en": "At the Røsaker summer farms, summer-farm life ended around the year nineteen hundred, or a few years later. Many of the others were given up in the years that followed, and today most are cabins or overgrown clearings."
+      "tekst_en": "At the Røsaker summer farms, summer-farm life ended around the year nineteen hundred, or a few years later. Many of the others were given up in the years that followed, and today most are cabins or overgrown clearings.",
+      "lyd": "lyd/t3-02_3.mp3",
+      "lyd_en": "lyd/en/t3-02_3.mp3"
      }
     ],
-    "kilde": "Gamle Gjerpen: «Seterliv i Østmarka (i Gjerpen) ca. 1910–1920»; DNT ruteinfopunkt Gamlestulen; skiensatlas.org"
+    "kilde": "Gamle Gjerpen: «Seterliv i Østmarka (i Gjerpen) ca. 1910–1920»; DNT ruteinfopunkt Gamlestulen; skiensatlas.org",
+    "lyd": "lyd/t3-02.mp3",
+    "lyd_en": "lyd/en/t3-02.mp3"
    }
   },
   {
@@ -924,16 +940,22 @@
       "tittel": "Hvem eier kapellet?",
       "tekst": "Kapellet eies av en egen stiftelse, Stiftelsen sportskapellet Vealøs. Det ledes av et kapellråd med folk fra kristne foreninger og menighetsrådene i Skien og Gjerpen.",
       "tittel_en": "Who owns the chapel?",
-      "tekst_en": "The chapel is owned by its own foundation, the Vealøs sports chapel foundation. It is run by a chapel council with members from Christian associations and the parish councils of Skien and Gjerpen."
+      "tekst_en": "The chapel is owned by its own foundation, the Vealøs sports chapel foundation. It is run by a chapel council with members from Christian associations and the parish councils of Skien and Gjerpen.",
+      "lyd": "lyd/t3-03_1.mp3",
+      "lyd_en": "lyd/en/t3-03_1.mp3"
      },
      {
       "tittel": "Et kirkested",
       "tekst": "Riksantikvaren har registrert stedet som et kirkested, altså et sted der det står en kirke. Kapellet er likevel ikke fredet.",
       "tittel_en": "A church site",
-      "tekst_en": "The national heritage register lists the place as a church site, meaning a place where a church stands. The chapel itself is not protected by law, though."
+      "tekst_en": "The national heritage register lists the place as a church site, meaning a place where a church stands. The chapel itself is not protected by law, though.",
+      "lyd": "lyd/t3-03_2.mp3",
+      "lyd_en": "lyd/en/t3-03_2.mp3"
      }
     ],
-    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 2 (1978) s. 968–969; Riksantikvaren, Kulturminnesøk ID 85785"
+    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 2 (1978) s. 968–969; Riksantikvaren, Kulturminnesøk ID 85785",
+    "lyd": "lyd/t3-03.mp3",
+    "lyd_en": "lyd/en/t3-03.mp3"
    }
   },
   {
@@ -957,16 +979,22 @@
       "tittel": "Hva er ei stille?",
       "tekst": "Ei stille er et gammelt ord for et sted der jegeren lå på post og ventet på viltet. Bjønnestilla kan altså ha vært stedet der noen lå på lur etter bjørnen. Hvem det var, vet vi ikke.",
       "tittel_en": "What is a stille?",
-      "tekst_en": "A stille is an old word for a place where the hunter lay in wait for game. So Bjønnestilla may have been where someone waited for the bear. Who that was, we do not know."
+      "tekst_en": "A stille is an old word for a place where the hunter lay in wait for game. So Bjønnestilla may have been where someone waited for the bear. Who that was, we do not know.",
+      "lyd": "lyd/t3-04_1.mp3",
+      "lyd_en": "lyd/en/t3-04_1.mp3"
      },
      {
       "tittel": "Myra",
       "tekst": "Over myra går stien på klopper og kavler. Myra holder på vannet som en svamp, og her trives multer og torvmose.",
       "tittel_en": "The bog",
-      "tekst_en": "Across the bog the trail runs on boardwalks and log paths. The bog holds water like a sponge, and cloudberries and peat moss thrive here."
+      "tekst_en": "Across the bog the trail runs on boardwalks and log paths. The bog holds water like a sponge, and cloudberries and peat moss thrive here.",
+      "lyd": "lyd/t3-04_2.mp3",
+      "lyd_en": "lyd/en/t3-04_2.mp3"
      }
     ],
-    "kilde": "Kartverket stedsnavn (Bjønnestilla, Bjønnemyr)"
+    "kilde": "Kartverket stedsnavn (Bjønnestilla, Bjønnemyr)",
+    "lyd": "lyd/t3-04.mp3",
+    "lyd_en": "lyd/en/t3-04.mp3"
    }
   },
   {
@@ -990,34 +1018,41 @@
       "tittel": "Tårnet",
       "tekst": "Tårnet på toppen ble bygd i nitten hundre og sekstini. Det er et kjennemerke for hele Grenland, og hver jul blir det pyntet med lys som et juletre.",
       "tittel_en": "The tower",
-      "tekst_en": "The tower on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree."
+      "tekst_en": "The tower on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree.",
+      "lyd": "lyd/t3-05_1.mp3"
      },
      {
       "tittel": "Det gamle navnet",
       "tekst": "Bygdehistorien mener at Vealøs i gammel tid kanskje het Skifjell, på gammelnorsk Skiðfjall. Det kan bety delefjellet eller grensefjellet, og det passer godt, for her går skillet mot Siljan i øst.",
       "tittel_en": "The old name",
-      "tekst_en": "The local history suggests that in olden times Vealøs may have been called Skifjell, Skiðfjall in Old Norse. That may mean the dividing mountain or the boundary mountain, which fits well, for here runs the border towards Siljan in the east."
+      "tekst_en": "The local history suggests that in olden times Vealøs may have been called Skifjell, Skiðfjall in Old Norse. That may mean the dividing mountain or the boundary mountain, which fits well, for here runs the border towards Siljan in the east.",
+      "lyd": "lyd/t3-05_2.mp3"
      },
      {
       "tittel": "Ødegårdene",
       "tekst": "Etter svartedauden ble hele det bergrike landet mellom Vestre Vealøs og Skrehelle lagt øde. Rundt tjue gårder fra gammelnorsk tid ble forlatt, blant dem Røsaker, Skifjell og Gaupåsen. Skogen tok tilbake det folk hadde ryddet.",
       "tittel_en": "The deserted farms",
-      "tekst_en": "After the Black Death, the whole rocky upland between Vestre Vealøs and Skrehelle was abandoned. Around twenty farms from Old Norse times were left empty, among them Røsaker, Skifjell and Gaupåsen. The forest took back what people had cleared."
+      "tekst_en": "After the Black Death, the whole rocky upland between Vestre Vealøs and Skrehelle was abandoned. Around twenty farms from Old Norse times were left empty, among them Røsaker, Skifjell and Gaupåsen. The forest took back what people had cleared.",
+      "lyd": "lyd/t3-05_3.mp3"
      },
      {
       "tittel": "Røsakerstulen og lynet",
       "tekst": "Sør for toppen ligger Røsakerstulen. Rundt nitten hundre og ti gikk folk på tur hit til Vealøs og overnattet der. En gang søkte to karer fra Bøle ly for uværet nede i Steinsrød. Den natta slo lynet ned i hytta deres, Tuten, og den brant ned. Den ble aldri bygd opp igjen.",
       "tittel_en": "Røsakerstulen and the lightning",
-      "tekst_en": "South of the top lies Røsakerstulen. Around nineteen ten, people walked up here to Vealøs and spent the night there. Once, two men from Bøle sheltered from a storm down at Steinsrød. That night lightning struck their hut, Tuten, and it burned down. It was never rebuilt."
+      "tekst_en": "South of the top lies Røsakerstulen. Around nineteen ten, people walked up here to Vealøs and spent the night there. Once, two men from Bøle sheltered from a storm down at Steinsrød. That night lightning struck their hut, Tuten, and it burned down. It was never rebuilt.",
+      "lyd": "lyd/t3-05_4.mp3"
      },
      {
       "tittel": "Trimkassa",
       "tekst": "Vealøs er en populær trim- og turtopp i Skien. Husk å skrive deg inn i trimkassa her på toppen.",
       "tittel_en": "The visitors' box",
-      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. Remember to sign the visitors' book in the box here on the top."
+      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. Remember to sign the visitors' book in the box here on the top.",
+      "lyd": "lyd/t3-05_5.mp3"
      }
     ],
-    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs"
+    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs",
+    "lyd": "lyd/t3-05.mp3",
+    "lyd_en": "lyd/en/t3-05.mp3"
    }
   }
  ]
