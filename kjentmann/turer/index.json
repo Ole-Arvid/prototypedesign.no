@@ -1,0 +1,40 @@
+[
+ {
+  "id": "tur1",
+  "navn": "Toras hytte – Gunnborgdalen – Blåfjell",
+  "kort": "6,2 km én vei · 125–454 moh · blåmerket sti",
+  "start": "Parkering ved Toras hytte, Siljanvegen",
+  "intro": "Fra Toras hytte opp gjennom Gunnborgdalen til utsikten på Blåfjell. Husmannsfolk, utvandrere til Amerika, en gammel seter og Blåfjellhuken på toppen.",
+  "fil": "turer/tur1.geojson",
+  "senter": [
+   59.254,
+   9.633
+  ]
+ },
+ {
+  "id": "tur2",
+  "navn": "Oldtid i Gjerpendalen",
+  "kort": "Rundtur ca. 6 km · vei og grusvei · start Gjerpen kirke",
+  "start": "Gjerpen kirke",
+  "intro": "Rundtur på rundt seks kilometer, på vei og grusvei. Vi starter og slutter ved Gjerpen kirke og går gjennom tre tusen år med historie: helleristninger, gravhauger, funn fra vikingtida og gamle gårder.",
+  "fil": "turer/tur2.geojson",
+  "senter": [
+   59.232,
+   9.606
+  ],
+  "meny": [
+   {
+    "tittel": "Rekkefølge",
+    "tekst": "Kirka, helleristningene, Rising Søndre, åkerreina, bronsespenna, rundhaugen i enga, gravhaugene på bergknatten og Sem Nedre. Så tilbake til kirka langs Siljanvegen."
+   },
+   {
+    "tittel": "Ekstra: jernaldergården på Århus",
+    "tekst": "Vil du ha mer, ligger den rekonstruerte jernaldergården på Århus et par kilometer vest for kirka, med langhus og smie."
+   },
+   {
+    "tittel": "Husk",
+    "tekst": "Mange kulturminner ligger på privat grunn eller i dyrket mark. Gå på vei, se fra kanten, og la alt ligge. Gravhauger og helleristninger er automatisk fredet."
+   }
+  ]
+ }
+]
