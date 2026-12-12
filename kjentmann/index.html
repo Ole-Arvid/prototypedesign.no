@@ -247,7 +247,7 @@ async function visTur(id){
 $("omTuren").onclick=()=>{
   if(!tur) return;
   openStory({properties:{navn:tur.navn,navn_en:tur.navn_en,intro:tur.intro+" Start: "+tur.start+".",
-    intro_en:(tur.intro_en||tur.intro)+" Start: "+(tur.start_en||tur.start)+".",meny:tur.meny||[],kilde:"Kjentmann"}});
+    intro_en:(tur.intro_en||tur.intro)+" Start: "+(tur.start_en||tur.start)+".",lyd:tur.lyd,lyd_en:tur.lyd_en,meny:tur.meny||[],kilde:"Kjentmann"}});
 };
 
 // ---------- GPS og varsel ----------
@@ -304,7 +304,7 @@ $("lastNed").onclick=async()=>{
   laster=true;
   try{
     if (!data) data=await (await fetch(tur.fil)).json();
-    const lyd=lydfiler(data), fl=fliser(data, flisUrl(tur));
+    const lyd=[...new Set([...lydfiler(data), ...lydfiler({features:[{properties:tur}]})])], fl=fliser(data, flisUrl(tur));
     const alle=[tur.fil, ...lyd, ...fl];
     $("pStatus").textContent=s_("laster")(fl.length,lyd.length);
     $("bar").style.display="block";
