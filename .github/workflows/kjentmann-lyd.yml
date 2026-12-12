@@ -5,7 +5,7 @@ on:
       sprak:
         description: "Språk: no (norsk), en (engelsk) eller begge"
         required: true
-        default: "begge"
+        default: "no"
         type: choice
         options: ["begge", "no", "en"]
       test:
@@ -13,9 +13,13 @@ on:
         required: false
         default: ""
       stemme:
-        description: "Voice ID i ElevenLabs. Norsk = Helge vUmLiNBm6MDcy1NUHaVr, engelsk = George JBFqnCBsd6RMkjVDRZzb (velg ett språk om gangen)"
+        description: "Voice ID i ElevenLabs. Norsk = Haldor GC1txXxPYDcfgO0KfuXm, engelsk = George JBFqnCBsd6RMkjVDRZzb (velg ett språk om gangen)"
         required: false
-        default: "JBFqnCBsd6RMkjVDRZzb"
+        default: "GC1txXxPYDcfgO0KfuXm"
+      modell:
+        description: "ElevenLabs-modell (eleven_v4 for norsk Haldor, eleven_multilingual_v2 for George)"
+        required: false
+        default: "eleven_v4"
 permissions:
   contents: write
 jobs:
@@ -36,11 +40,11 @@ jobs:
           for s in $SPRAK; do
             if [ -n "${{ inputs.test }}" ]; then
               for f in kjentmann/turer/tur*.geojson; do
-                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --test "${{ inputs.test }}" || true
+                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --modell "${{ inputs.modell || 'eleven_multilingual_v2' }}" --test "${{ inputs.test }}" || true
               done
             else
               for f in kjentmann/turer/tur*.geojson; do
-                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}"
+                python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --modell "${{ inputs.modell || 'eleven_multilingual_v2' }}"
               done
             fi
           done
