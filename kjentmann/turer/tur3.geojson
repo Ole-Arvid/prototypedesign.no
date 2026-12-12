@@ -874,7 +874,9 @@
       "tittel": "Hvor går vi?",
       "tekst": "Vi følger de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og så helt opp til antenna på Vestre Vealøs. Det er rundt tre og en halv kilometer én vei, og toppen ligger nesten fem hundre meter over havet.",
       "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then all the way up to the mast on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level."
+      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then all the way up to the mast on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level.",
+      "lyd": "lyd/t3-01_1.mp3",
+      "lyd_en": "lyd/en/t3-01_1.mp3"
      },
      {
       "tittel": "Hvorfor heter det Lensmannsseter?",
@@ -1044,37 +1046,46 @@
       "tittel": "Antennetårnet",
       "tekst": "Antennetårnet her på toppen ble bygd i nitten hundre og sekstini. Det er et kjennemerke for hele Grenland, og hver jul blir det pyntet med lys som et juletre.",
       "tittel_en": "The mast",
-      "tekst_en": "The mast here on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree."
+      "tekst_en": "The mast here on the top was built in nineteen sixty-nine. It is a landmark for all of Grenland, and every Christmas it is decorated with lights like a Christmas tree.",
+      "lyd": "lyd/t3-05_1.mp3",
+      "lyd_en": "lyd/en/t3-05_1.mp3"
      },
      {
       "tittel": "Det gamle navnet",
       "tekst": "Bygdehistorien mener at Vealøs i gammel tid kanskje het Skifjell, på gammelnorsk Skiðfjall. Det kan bety delefjellet eller grensefjellet, og det passer godt, for her går skillet mot Siljan i øst.",
       "tittel_en": "The old name",
       "tekst_en": "The local history suggests that in olden times Vealøs may have been called Skifjell, Skiðfjall in Old Norse. That may mean the dividing mountain or the boundary mountain, which fits well, for here runs the border towards Siljan in the east.",
-      "lyd": "lyd/t3-05_2.mp3"
+      "lyd": "lyd/t3-05_2.mp3",
+      "lyd_en": "lyd/en/t3-05_2.mp3"
      },
      {
       "tittel": "Ødegårdene",
       "tekst": "Etter svartedauden ble hele det bergrike landet mellom Vestre Vealøs og Skrehelle lagt øde. Rundt tjue gårder fra gammelnorsk tid ble forlatt, blant dem Røsaker, Skifjell og Gaupåsen. Skogen tok tilbake det folk hadde ryddet.",
       "tittel_en": "The deserted farms",
       "tekst_en": "After the Black Death, the whole rocky upland between Vestre Vealøs and Skrehelle was abandoned. Around twenty farms from Old Norse times were left empty, among them Røsaker, Skifjell and Gaupåsen. The forest took back what people had cleared.",
-      "lyd": "lyd/t3-05_3.mp3"
+      "lyd": "lyd/t3-05_3.mp3",
+      "lyd_en": "lyd/en/t3-05_3.mp3"
      },
      {
       "tittel": "Røsakerstulen og lynet",
       "tekst": "Sør for toppen ligger Røsakerstulen. Rundt nitten hundre og ti gikk folk på tur hit til Vealøs og overnattet der. En gang søkte to karer fra Bøle ly for uværet nede i Steinsrød. Den natta slo lynet ned i hytta deres, Tuten, og den brant ned. Den ble aldri bygd opp igjen.",
       "tittel_en": "Røsakerstulen and the lightning",
       "tekst_en": "South of the top lies Røsakerstulen. Around nineteen ten, people walked up here to Vealøs and spent the night there. Once, two men from Bøle sheltered from a storm down at Steinsrød. That night lightning struck their hut, Tuten, and it burned down. It was never rebuilt.",
-      "lyd": "lyd/t3-05_4.mp3"
+      "lyd": "lyd/t3-05_4.mp3",
+      "lyd_en": "lyd/en/t3-05_4.mp3"
      },
      {
       "tittel": "Trimkassa",
       "tekst": "Vealøs er en populær trim- og turtopp i Skien. Trimkassa står ved stien rett før vi kommer opp til antenna. Husk å skrive deg inn.",
       "tittel_en": "The visitors' box",
-      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. The visitors' box stands by the path just before we reach the mast. Remember to sign the book."
+      "tekst_en": "Vealøs is a popular fitness and hiking peak in Skien. The visitors' box stands by the path just before we reach the mast. Remember to sign the book.",
+      "lyd": "lyd/t3-05_5.mp3",
+      "lyd_en": "lyd/en/t3-05_5.mp3"
      }
     ],
-    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs"
+    "kilde": "Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 130 (Skiðfjall) og s. 232 (ødegårdene); Gamle Gjerpen: «Seterliv i Østmarka»; Visit Telemark (tårnet 1969, julelys, utsikt); DNT ruteinfopunkt Trimkasse Vestre Vealøs",
+    "lyd": "lyd/t3-05.mp3",
+    "lyd_en": "lyd/en/t3-05.mp3"
    }
   }
  ]
