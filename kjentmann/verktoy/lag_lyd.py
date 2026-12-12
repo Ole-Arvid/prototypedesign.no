@@ -73,8 +73,13 @@ def finn_stemme(navn, nøkkel):
     def hent(url, metode="GET", data=None):
         req = urllib.request.Request(url, method=metode, data=data,
                                      headers={"xi-api-key": nøkkel, "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read() or b"{}")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            melding = e.read().decode(errors="ignore")[:400]
+            sys.exit(f"ElevenLabs avviste kallet {url.split('/v1')[1].split('?')[0]} ({e.code}): {melding}\n"
+                     "Sjekk at nøkkelen er riktig kopiert og har tilgang til «Voices» (lese) og «Text to Speech».")
     # 1) finnes den allerede i kontoen?
     for v in hent("https://api.elevenlabs.io/v1/voices").get("voices", []):
         if v.get("name", "").lower().startswith(navn.lower()):
