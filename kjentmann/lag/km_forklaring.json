@@ -1,0 +1,275 @@
+[
+ {
+  "id": "km-art-funnsted",
+  "type": "art",
+  "navn": "Funnsted",
+  "intro": "Et funnsted er et sted der noen har funnet en gjenstand fra gammel tid, for eksempel en steinøks, en pilspiss eller en bit flint. Ofte dukket den opp under pløying eller grøfting, og ble levert til museet.",
+  "intro_en": "A find spot is where someone found an object from long ago, such as a stone axe, an arrowhead or a piece of flint. Often it turned up while ploughing or digging a ditch, and was handed in to the museum."
+ },
+ {
+  "id": "km-art-gravfelt",
+  "type": "art",
+  "navn": "Gravfelt",
+  "intro": "Et gravfelt er et sted med flere graver samlet, ofte gravhauger eller steinrøyser. Folk i bronsealder og jernalder la gjerne gravene på høyder og langs gamle veier, godt synlige fra gårdene.",
+  "intro_en": "A burial ground is a place with several graves together, often mounds or cairns. People in the Bronze and Iron Ages liked to place their graves on high ground and along old roads, easy to see from the farms."
+ },
+ {
+  "id": "km-art-bosetning-aktivitetsomrade",
+  "type": "art",
+  "navn": "Bosetning/aktivitetsområde",
+  "intro": "Her har folk bodd eller arbeidet for lenge siden. Arkeologene har funnet spor i bakken, som stolpehull, ildsteder, kokegroper eller avfall fra steinredskaper.",
+  "intro_en": "People lived or worked here long ago. Archaeologists have found traces in the ground, such as post holes, hearths, cooking pits or waste from making stone tools."
+ },
+ {
+  "id": "km-art-gravminne",
+  "type": "art",
+  "navn": "Gravminne",
+  "intro": "Et gravminne er én enkelt grav, som oftest en gravhaug eller en steinrøys. Under ligger det gjerne en grav fra jernalderen eller bronsealderen.",
+  "intro_en": "This is a single grave, most often a mound or a cairn. Underneath there is usually a burial from the Iron Age or the Bronze Age."
+ },
+ {
+  "id": "km-art-kokegroplokalitet",
+  "type": "art",
+  "navn": "Kokegroplokalitet",
+  "intro": "En kokegrop er en grop der folk varmet steiner i bålet og kokte eller stekte mat med dem. I dag ses kokegropene mest som svart jord og skjørbrent stein, og mange er fra bronsealderen.",
+  "intro_en": "A cooking pit is a hole where people heated stones in the fire and used them to boil or roast food. Today they show up mostly as black soil and fire-cracked stone, and many are from the Bronze Age."
+ },
+ {
+  "id": "km-art-bergkunst",
+  "type": "art",
+  "navn": "Bergkunst",
+  "intro": "Bergkunst er helleristninger, figurer som er hugget inn i berget. Her i Gjerpen er det mest skålgroper og skip fra bronsealderen. Ikke gå på dem, og ikke mal dem opp.",
+  "intro_en": "Rock art means carvings cut into the bedrock. Here in Gjerpen they are mostly cup marks and ships from the Bronze Age. Please do not walk on them or paint them."
+ },
+ {
+  "id": "km-art-gardstun",
+  "type": "art",
+  "navn": "Gårdstun",
+  "intro": "Et gårdstun er husene på en gård, samlet rundt tunet: våningshus, låve, stabbur og andre uthus. Gamle tun viser hvordan folk bodde og arbeidet før i tida.",
+  "intro_en": "A farmyard is the group of buildings on a farm, gathered round the yard: the farmhouse, barn, storehouse and other outbuildings. Old farmyards show how people lived and worked in times gone by."
+ },
+ {
+  "id": "km-art-boligeiendom",
+  "type": "art",
+  "navn": "Boligeiendom",
+  "intro": "Dette er et gammelt bolighus som er registrert fordi det har verdi som kulturminne.",
+  "intro_en": "This is an old dwelling house, registered because it has value as part of our heritage."
+ },
+ {
+  "id": "km-art-prestegard",
+  "type": "art",
+  "navn": "Prestegård",
+  "intro": "Prestegården var gården der sognepresten bodde og drev gårdsbruk. Her i Gjerpen hørte den til kirka helt fra middelalderen.",
+  "intro_en": "The vicarage was the farm where the parish priest lived and farmed. Here in Gjerpen it has belonged to the church since the Middle Ages."
+ },
+ {
+  "id": "km-art-herregard-lystgard",
+  "type": "art",
+  "navn": "Herregård/lystgård",
+  "intro": "En herregård eller lystgård var et fint landsted for rike byfolk, embetsmenn eller storbønder, gjerne med store hus og en flott hage.",
+  "intro_en": "A manor or country house was a fine estate for wealthy townsfolk, officials or big farmers, often with large houses and a handsome garden."
+ },
+ {
+  "id": "km-art-kullfremstillingsanlegg",
+  "type": "art",
+  "navn": "Kullfremstillingsanlegg",
+  "intro": "Her har det vært en kullmile. Folk brente ved til trekull, og mye av kullet i Gjerpen gikk til Fossum jernverk. I dag ses kullmila som en rund, flat plass med svart jord.",
+  "intro_en": "There was a charcoal kiln here. People burned wood into charcoal, and much of the charcoal in Gjerpen went to the Fossum ironworks. Today the kiln shows as a round, flat spot with black soil."
+ },
+ {
+  "id": "km-art-bergverk-gruveanlegg",
+  "type": "art",
+  "navn": "Bergverk/gruveanlegg",
+  "intro": "Her har det vært gruvedrift. Folk har brutt malm eller stein ut av fjellet, og det kan finnes skjerp, gruveganger eller tipphauger i nærheten.",
+  "intro_en": "There was mining here. People broke ore or stone out of the rock, and there may be prospecting pits, mine shafts or spoil heaps nearby."
+ },
+ {
+  "id": "km-art-veganlegg",
+  "type": "art",
+  "navn": "Veganlegg",
+  "intro": "Dette er en gammel vei. Før bilene kom, gikk ferdselen på smale kløvveier og kjerreveier mellom gårdene og over åsene.",
+  "intro_en": "This is an old road. Before cars came, people travelled on narrow pack-horse tracks and cart roads between the farms and over the ridges."
+ },
+ {
+  "id": "km-art-haug-groplokalitet-ubestemt",
+  "type": "art",
+  "navn": "Haug/groplokalitet - ubestemt",
+  "intro": "Her er det hauger eller groper laget av folk, men arkeologene vet ikke sikkert hva de er. Det kan være graver, men også rydningsrøyser eller noe helt annet.",
+  "intro_en": "There are man-made mounds or pits here, but the archaeologists are not sure what they are. They may be graves, but also clearance cairns or something else entirely."
+ },
+ {
+  "id": "km-art-kirkested",
+  "type": "art",
+  "navn": "Kirkested",
+  "intro": "Et kirkested er stedet der det står eller har stått en kirke. Gamle kirkesteder og kirkegårder er fredet.",
+  "intro_en": "A church site is a place where a church stands or once stood. Old church sites and churchyards are protected by law."
+ },
+ {
+  "id": "km-art-roysfelt",
+  "type": "art",
+  "navn": "Røysfelt",
+  "intro": "Et røysfelt er et område med mange steinrøyser. Noen er graver, andre er stein som er ryddet bort fra åkrene.",
+  "intro_en": "A cairn field is an area with many stone heaps. Some are graves, others are stones cleared from the fields."
+ },
+ {
+  "id": "km-art-dyrkingsspor",
+  "type": "art",
+  "navn": "Dyrkingsspor",
+  "intro": "Her finnes spor etter gammelt åkerbruk, som åkerreiner, rydningsrøyser eller pløyespor i bakken.",
+  "intro_en": "Here are traces of old farming, such as field banks, clearance cairns or plough marks in the ground."
+ },
+ {
+  "id": "km-art-forsvarsanlegg",
+  "type": "art",
+  "navn": "Forsvarsanlegg",
+  "intro": "Dette er en bygdeborg, et forsvarsanlegg på en bratt kolle. Folk bygde steinmurer der kollen var lettest å komme opp. Bygdeborgene er gjerne fra jernalderen, og var tilfluktssteder i urolige tider.",
+  "intro_en": "This is a hillfort, a defence on a steep knoll. People built stone walls where the knoll was easiest to climb. Hillforts are usually from the Iron Age, and served as refuges in troubled times."
+ },
+ {
+  "id": "km-art-grontomrader",
+  "type": "art",
+  "navn": "Grøntområder",
+  "intro": "Dette er en gammel hage eller et grøntanlegg som er registrert som kulturminne.",
+  "intro_en": "This is an old garden or green space, registered as part of our heritage."
+ },
+ {
+  "id": "km-art-rydningsroyslokalitet",
+  "type": "art",
+  "navn": "Rydningsrøyslokalitet",
+  "intro": "Her ligger rydningsrøyser, steinhauger som bøndene bygde når de ryddet steinen bort fra jorda for å dyrke den.",
+  "intro_en": "Here are clearance cairns, heaps of stone the farmers built when they cleared the land to grow crops."
+ },
+ {
+  "id": "km-art-annen-bygningslokalitet",
+  "type": "art",
+  "navn": "Annen bygningslokalitet",
+  "intro": "Dette er en bygning eller et anlegg som er registrert som kulturminne.",
+  "intro_en": "This is a building or site registered as part of our heritage."
+ },
+ {
+  "id": "km-art-tradisjonslokalitet",
+  "type": "art",
+  "navn": "Tradisjonslokalitet",
+  "intro": "Et tradisjonssted er et sted der det finnes en muntlig tradisjon, et sagn eller en fortelling som folk har ført videre.",
+  "intro_en": "A tradition site is a place linked to an oral tradition, a legend or a story that people have passed on."
+ },
+ {
+  "id": "km-art-annen-arkeologisk-lokalitet",
+  "type": "art",
+  "navn": "Annen arkeologisk lokalitet",
+  "intro": "Her er det funnet spor etter folk i gammel tid, men de passer ikke inn i noen av de vanlige gruppene.",
+  "intro_en": "Traces of people from long ago have been found here, but they do not fit any of the usual groups."
+ },
+ {
+  "id": "km-art-undervisningsanlegg",
+  "type": "art",
+  "navn": "Undervisningsanlegg",
+  "intro": "Dette er en gammel skole eller et annet sted der det har vært undervisning.",
+  "intro_en": "This is an old school or another place where teaching took place."
+ },
+ {
+  "id": "km-art-historisk-arkeologisk-lokalitet",
+  "type": "art",
+  "navn": "Historisk arkeologisk lokalitet",
+  "intro": "Dette er et arkeologisk kulturminne fra nyere tid, etter middelalderen, for eksempel et gammelt anlegg som bare er synlig i terrenget.",
+  "intro_en": "This is an archaeological site from more recent times, after the Middle Ages, for example an old structure that can only be seen in the terrain."
+ },
+ {
+  "id": "km-art-byanlegg",
+  "type": "art",
+  "navn": "Byanlegg",
+  "intro": "Dette er en del av et eldre bymiljø som er registrert som kulturminne.",
+  "intro_en": "This is part of an older town environment, registered as part of our heritage."
+ },
+ {
+  "id": "km-art-kulturinstitusjoner-forsamlingshus",
+  "type": "art",
+  "navn": "Kulturinstitusjoner/forsamlingshus",
+  "intro": "Dette er et gammelt forsamlingshus eller et annet sted der folk har samlet seg.",
+  "intro_en": "This is an old meeting hall or another place where people gathered."
+ },
+ {
+  "id": "km-art-jernvinneanlegg",
+  "type": "art",
+  "navn": "Jernvinneanlegg",
+  "intro": "Her har folk laget jern av myrmalm. Malmen ble smeltet i små ovner, og det som er igjen i dag, er slagg og trekull i bakken.",
+  "intro_en": "People made iron from bog ore here. The ore was smelted in small furnaces, and what is left today is slag and charcoal in the ground."
+ },
+ {
+  "id": "km-art-innskrift-ristning",
+  "type": "art",
+  "navn": "Innskrift/ristning",
+  "intro": "Her er det merker eller figurer i berget. Noen ristninger er laget av mennesker, mens andre er naturens egne former som folk har trodd var hugget med vilje.",
+  "intro_en": "There are marks or figures in the rock here. Some carvings are made by people, while others are nature's own shapes that folk believed were carved on purpose."
+ },
+ {
+  "id": "km-art-militaereanlegg",
+  "type": "art",
+  "navn": "Militæreanlegg",
+  "intro": "Dette er et militært anlegg, for eksempel en skanse eller en stilling.",
+  "intro_en": "This is a military site, for example an earthwork or a defensive position."
+ },
+ {
+  "id": "km-vern-automatisk-fredet",
+  "type": "vern",
+  "navn": "Automatisk fredet",
+  "intro": "Automatisk fredet betyr at kulturminnet er beskyttet av loven fordi det er så gammelt. Alt fra før 1537 er fredet, og ingen får grave i det, flytte det eller skade det.",
+  "intro_en": "Automatically protected means the site is protected by law because it is so old. Everything from before 1537 is protected, and no one may dig in it, move it or damage it."
+ },
+ {
+  "id": "km-vern-vedtaksfredet",
+  "type": "vern",
+  "navn": "Vedtaksfredet",
+  "intro": "Vedtaksfredet betyr at staten har gjort et eget vedtak om å frede kulturminnet, fordi det er særlig verdifullt.",
+  "intro_en": "Protected by decision means the state has made a special decision to protect this site, because it is especially valuable."
+ },
+ {
+  "id": "km-vern-forskriftsfredet",
+  "type": "vern",
+  "navn": "Forskriftsfredet",
+  "intro": "Forskriftsfredet betyr at kulturminnet er fredet gjennom en egen forskrift, ofte fordi det har vært eid av staten.",
+  "intro_en": "Protected by regulation means the site is protected through a special regulation, often because it has been owned by the state."
+ },
+ {
+  "id": "km-vern-uavklart-vernestatus",
+  "type": "vern",
+  "navn": "Uavklart vernestatus",
+  "intro": "Uavklart vernestatus betyr at det ikke er avgjort om kulturminnet er fredet. For løse funn er det gjerne bare stedet der gjenstanden ble funnet.",
+  "intro_en": "Unclear protection status means it has not been decided whether the site is protected. For loose finds, it is often just the spot where the object was found."
+ },
+ {
+  "id": "km-vern-uten-vern",
+  "type": "vern",
+  "navn": "Uten vern",
+  "intro": "Uten vern betyr at kulturminnet er registrert, men ikke fredet. Det har likevel verdi og fortjener respekt.",
+  "intro_en": "Not protected means the site is registered but not protected by law. It still has value and deserves respect."
+ },
+ {
+  "id": "km-vern-fjernet-automatisk-fredet",
+  "type": "vern",
+  "navn": "Fjernet (automatisk fredet)",
+  "intro": "Fjernet betyr at kulturminnet var fredet, men er gravd ut av arkeologer, ofte før det ble bygd vei eller hus. Det som ble funnet, er tatt vare på.",
+  "intro_en": "Removed means the site was protected, but archaeologists have excavated it, often before a road or houses were built. What they found has been kept."
+ },
+ {
+  "id": "km-vern-statlig-listefort",
+  "type": "vern",
+  "navn": "Statlig listeført",
+  "intro": "Statlig listeført betyr at bygningen står på statens liste over verneverdige eiendommer.",
+  "intro_en": "State listed means the building is on the state's list of properties worth preserving."
+ },
+ {
+  "id": "km-vern-fredning-opphevet",
+  "type": "vern",
+  "navn": "Fredning opphevet",
+  "intro": "Fredning opphevet betyr at kulturminnet ikke lenger er fredet.",
+  "intro_en": "Protection lifted means the site is no longer protected."
+ },
+ {
+  "id": "km-vern-listefort-kirke",
+  "type": "vern",
+  "navn": "Listeført kirke",
+  "intro": "Listeført kirke betyr at kirka står på Riksantikvarens liste over verneverdige kirker.",
+  "intro_en": "Listed church means the church is on the national list of churches worth preserving."
+ }
+]
