@@ -39,14 +39,15 @@ small{color:var(--mut)}
 </style>
 <main id="velg" hidden>
   <h1>Kjentmann</h1>
-  <p class="lead">Lokalhistorie langs stien. En gammel kjentmann forteller om husmannsfolk, utvandrere, setrer og oldtid der du går.</p>
+  <div style="display:flex;justify-content:flex-end"><button class="sprakknapp" aria-label="Språk / Language"></button></div>
+  <p class="lead" data-s="lead"></p>
   <div id="turliste"></div>
   <ol class="slik">
-    <li>Velg turen og trykk «Last ned turen» – helst hjemme på wifi.</li>
-    <li>Trykk «Følg meg» når du går. Telefonen vibrerer når du nærmer deg et sted.</li>
-    <li>Trykk på prikken, lytt, og velg selv hva du vil høre mer om.</li>
+    <li data-s="steg1"></li>
+    <li data-s="steg2"></li>
+    <li data-s="steg3"></li>
   </ol>
-  <p><small>Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Gårdshistorie fra Gamle Gjerpen. Stier merket av Skien Turlag / DNT Telemark.</small></p>
+  <p><small data-s="kreditt"></small></p>
 </main>
 
 <style>
@@ -65,21 +66,22 @@ small{color:var(--mut)}
 <div id="kart" hidden>
   <div id="map"></div>
   <div id="top">
-    <button id="tilbake" aria-label="Alle turer">‹ Turer</button>
-    <button id="gps">📍 Følg meg</button>
+    <button id="tilbake" data-s="turer"></button>
+    <button id="gps" data-s="folg"></button>
     <select id="modus" aria-label="Hvordan du ferdes">
-      <option value="40">🚶 Gå</option>
-      <option value="80">🚲 Sykkel</option>
-      <option value="250">🚗 Bil</option>
+      <option value="40" data-s="ga"></option>
+      <option value="80" data-s="sykkel"></option>
+      <option value="250" data-s="bil"></option>
     </select>
+    <button class="sprakknapp" aria-label="Språk / Language"></button>
   </div>
   <section id="panel">
     <h2 id="pNavn"></h2>
     <small id="pKort"></small>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
       <button class="acc" id="lastNed">⬇ Last ned turen</button>
-      <button id="omTuren">Om turen</button>
-      <button id="installer" hidden>Legg til på startskjermen</button>
+      <button id="omTuren" data-s="omturen"></button>
+      <button id="installer" hidden data-s="installer"></button>
     </div>
     <div id="bar"><i></i></div>
     <small id="pStatus"></small>
@@ -106,9 +108,9 @@ small{color:var(--mut)}
   <div class="crumb" id="sCrumb"></div>
   <div class="txt" id="sTxt"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="acc" id="play">▶ Hør</button>
-    <button id="stop">■ Stopp</button>
-    <button id="back">‹ Tilbake</button>
+    <button class="acc" id="play" data-s="hor"></button>
+    <button id="stop" data-s="stopp"></button>
+    <button id="back" data-s="tilbake"></button>
   </div>
   <div class="choices" id="sChoices"></div>
   <small id="sKilde"></small>
@@ -118,15 +120,48 @@ small{color:var(--mut)}
 <script>
 {
 const KAT = {
-  ruin:{navn:"Ruin / tuft",farge:"#c0392b"}, seter:{navn:"Seter / støl",farge:"#e67e22"},
-  utvandring:{navn:"Utvandret til Amerika",farge:"#8e44ad"}, natur:{navn:"Natur / landskap",farge:"#27ae60"},
-  kulturminne:{navn:"Kulturminne",farge:"#2563eb"}, sagn:{navn:"Sagn",farge:"#d4a017"},
-  funn:{navn:"Funnsted",farge:"#8d5a2b"}, gard:{navn:"Gård / bygning",farge:"#546e7a"}
+  ruin:{navn:"Ruin / tuft",navn_en:"Ruin / remains",farge:"#c0392b"}, seter:{navn:"Seter / støl",navn_en:"Summer farm",farge:"#e67e22"},
+  utvandring:{navn:"Utvandret til Amerika",navn_en:"Emigrated to America",farge:"#8e44ad"}, natur:{navn:"Natur / landskap",navn_en:"Nature / landscape",farge:"#27ae60"},
+  kulturminne:{navn:"Kulturminne",navn_en:"Heritage site",farge:"#2563eb"}, sagn:{navn:"Sagn",navn_en:"Legend",farge:"#d4a017"},
+  funn:{navn:"Funnsted",navn_en:"Find site",farge:"#8d5a2b"}, gard:{navn:"Gård / bygning",navn_en:"Farm / building",farge:"#546e7a"}
 };
+// ---------- Språk: norsk / engelsk ----------
+const S = {
+ no:{lead:"Lokalhistorie langs stien. En gammel kjentmann forteller om husmannsfolk, utvandrere, setrer og oldtid der du går.",
+  steg1:"Velg turen og trykk «Last ned turen» – helst hjemme på wifi.", steg2:"Trykk «Følg meg» når du går. Telefonen vibrerer når du nærmer deg et sted.",
+  steg3:"Trykk på prikken, lytt, og velg selv hva du vil høre mer om.",
+  kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Gårdshistorie fra Gamle Gjerpen. Stier merket av Skien Turlag / DNT Telemark.",
+  turer:"‹ Turer", folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
+  hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
+  lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
+  lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ",
+  ingenTur:"Fant ikke turen. Er du uten nett og har ikke lastet den ned?", ingenGps:"GPS er ikke tilgjengelig her", gpsFeil:"GPS-feil: ",
+  ingenCache:"Nettleseren støtter ikke lagring for bruk uten nett.", laster:(a,b)=>`Laster ned ${a} kartbiter og ${b} lydklipp …`,
+  fullt:"Telefonen har ikke plass til hele kartet. Historiene virker likevel, og kartet vises der du har dekning.",
+  feil:n=>`Noe gikk galt (${n} feil). Sjekk nettet og prøv igjen.`, ferdig:"Turen er lastet ned. God tur!", stoppet:"Nedlastingen stoppet: ",
+  ingenTurer:"Fant ikke turene. Sjekk nettet.", tittel:"Kjentmann – lokalhistorie langs stien"},
+ en:{lead:"Local history along the trail. An old local guide tells you about crofters, emigrants, summer farms and prehistory as you walk.",
+  steg1:"Pick a tour and tap “Download tour” – ideally at home on wifi.", steg2:"Tap “Follow me” while you walk. Your phone vibrates when you get close to a place.",
+  steg3:"Tap a dot, listen, and choose what you want to hear more about.",
+  kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). Farm history from Gamle Gjerpen. Trails marked by Skien Turlag / DNT Telemark.",
+  turer:"‹ Tours", folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
+  hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
+  lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
+  lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ",
+  ingenTur:"Could not find the tour. Are you offline without having downloaded it?", ingenGps:"GPS is not available here", gpsFeil:"GPS error: ",
+  ingenCache:"This browser cannot store the tour for offline use.", laster:(a,b)=>`Downloading ${a} map tiles and ${b} audio clips …`,
+  fullt:"Your phone does not have room for the whole map. The stories still work, and the map shows where you have coverage.",
+  feil:n=>`Something went wrong (${n} errors). Check your connection and try again.`, ferdig:"The tour is downloaded. Enjoy your walk!", stoppet:"Download stopped: ",
+  ingenTurer:"Could not find the tours. Check your connection.", tittel:"Kjentmann – local history along the trail"}
+};
+const lsTidlig = k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let LANG = lsTidlig("kjentmann.sprak") || (/^(nb|nn|no)/i.test(navigator.language||"") ? "no" : "en");
+const s_ = k => S[LANG][k];
+const T = (o,k) => (o && LANG!=="no" && o[k+"_"+LANG]) || (o ? o[k] : "");
 const TILE = "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png";
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const kat = k => KAT[k] || {navn:k||"Annet",farge:"#555"};
+const kat = k => { const x=KAT[k] || {navn:k||"Annet",navn_en:k||"Other",farge:"#555"}; return {navn:T(x,"navn"),farge:x.farge}; };
 const ls = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
 let tt; const toast = m => { $("toast").textContent=m; $("toast").style.display="block"; clearTimeout(tt); tt=setTimeout(()=>$("toast").style.display="none",4000); };
 
@@ -138,8 +173,8 @@ let audio = null;
 function stopSpeak(){ if (audio){audio.pause();audio=null;} if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 function speakTTS(tekst){
   if (!("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance(tekst); u.lang="nb-NO"; u.rate=0.85; u.pitch=0.8;
-  const v = speechSynthesis.getVoices().filter(v=>/^(nb|no|nn)/i.test(v.lang));
+  const u = new SpeechSynthesisUtterance(tekst); u.lang = LANG==="en" ? "en-GB" : "nb-NO"; u.rate=0.85; u.pitch=0.8;
+  const v = speechSynthesis.getVoices().filter(v=> LANG==="en" ? /^en-GB/i.test(v.lang) : /^(nb|no|nn)/i.test(v.lang));
   if (v.length) u.voice = v.find(x=>/male|mann/i.test(x.name)) || v[0];
   speechSynthesis.speak(u);
 }
@@ -153,39 +188,39 @@ function speak(tekst, lyd){
 let cur=null, stack=[];
 function openStory(f, les=true){
   cur=f; const p=f.properties;
-  stack=[{tittel:p.navn,tekst:p.intro,lyd:p.lyd,meny:p.meny||[]}];
-  $("sNavn").textContent=p.navn;
-  $("sKat").innerHTML = p.kategori ? `<span class="dot" style="background:${kat(p.kategori).farge}"></span>${esc(kat(p.kategori).navn)}` : "";
-  $("sKilde").textContent = p.kilde ? "Kilde: "+p.kilde : "";
-  $("story").classList.add("open"); node(); if (les) speak(p.intro,p.lyd);
+  stack=[{tittel:p.navn,tittel_en:p.navn_en,tekst:p.intro,tekst_en:p.intro_en,lyd:p.lyd,lyd_en:p.lyd_en,meny:p.meny||[]}];
+  $("story").classList.add("open"); node(); if (les) speak(T(p,"intro"),T(p,"lyd"));
 }
 function node(){
-  const n=stack[stack.length-1];
-  $("sCrumb").textContent=stack.slice(1).map(s=>s.tittel).join(" › ");
-  $("sTxt").textContent=n.tekst||"";
+  if(!cur) return;
+  const p=cur.properties, n=stack[stack.length-1];
+  $("sNavn").textContent=T(p,"navn");
+  $("sKat").innerHTML = p.kategori ? `<span class="dot" style="background:${kat(p.kategori).farge}"></span>${esc(kat(p.kategori).navn)}` : "";
+  $("sKilde").textContent = p.kilde ? s_("kilde")+p.kilde : "";
+  $("sCrumb").textContent=stack.slice(1).map(x=>T(x,"tittel")).join(" › ");
+  $("sTxt").textContent=T(n,"tekst")||"";
   $("back").style.display=stack.length>1?"":"none";
-  $("sChoices").innerHTML=(n.meny||[]).map((m,i)=>`<button data-i="${i}">${esc(m.tittel)}</button>`).join("");
+  $("sChoices").innerHTML=(n.meny||[]).map((m,i)=>`<button data-i="${i}">${esc(T(m,"tittel"))}</button>`).join("");
 }
 $("sChoices").onclick=e=>{ const b=e.target.closest("button[data-i]"); if(!b) return;
-  const m=stack[stack.length-1].meny[+b.dataset.i]; stack.push(m); node(); speak(m.tittel+". "+(m.tekst||""), m.lyd); };
+  const m=stack[stack.length-1].meny[+b.dataset.i]; stack.push(m); node(); speak(T(m,"tittel")+". "+(T(m,"tekst")||""), T(m,"lyd")); };
 $("back").onclick=()=>{ if(stack.length>1){stack.pop();node();stopSpeak();} };
-$("play").onclick=()=>{ const n=stack[stack.length-1]; speak((stack.length>1?n.tittel+". ":"")+(n.tekst||""), n.lyd); };
+$("play").onclick=()=>{ const n=stack[stack.length-1]; speak((stack.length>1?T(n,"tittel")+". ":"")+(T(n,"tekst")||""), T(n,"lyd")); };
 $("stop").onclick=stopSpeak;
 document.querySelector("[data-close]").onclick=()=>{ $("story").classList.remove("open"); stopSpeak(); };
 
 // ---------- Turvalg ----------
 function visListe(){
-  $("velg").hidden=false; $("kart").hidden=true; document.title="Kjentmann – lokalhistorie langs stien";
-  $("turliste").innerHTML = turer.map(t=>`<article class="kort"><h2>${esc(t.navn)}</h2><small>${esc(t.kort)}</small><p>${esc(t.intro)}</p>
-    <button class="pri" data-tur="${esc(t.id)}">Åpne turen${ls.get("kjentmann.lastet."+t.id)?" · ✓ lastet ned":""}</button></article>`).join("");
+  $("velg").hidden=false; $("kart").hidden=true; document.title=s_("tittel");
+  $("turliste").innerHTML = turer.map(t=>`<article class="kort"><h2>${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
+    <button class="pri" data-tur="${esc(t.id)}">${s_("apne")}${ls.get("kjentmann.lastet."+t.id)?" · "+s_("lastet"):""}</button></article>`).join("");
 }
 $("turliste").onclick=e=>{ const b=e.target.closest("[data-tur]"); if(b) location.hash=b.dataset.tur; };
 $("tilbake").onclick=()=>{ history.pushState(null,"",location.pathname); stopGps(); visListe(); };
 
 async function visTur(id){
   tur = turer.find(t=>t.id===id); if(!tur) return visListe();
-  $("velg").hidden=true; $("kart").hidden=false; document.title="Kjentmann – "+tur.navn;
-  $("pNavn").textContent=tur.navn; $("pKort").textContent=tur.kort+" · Start: "+tur.start;
+  $("velg").hidden=true; $("kart").hidden=false; visTurTekst();
   oppdaterStatus();
   if (!map){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
@@ -195,7 +230,7 @@ async function visTur(id){
   bakgrunn.setUrl(flisUrl(tur));
   setTimeout(()=>map.invalidateSize(),50);
   try{ data = await (await fetch(tur.fil)).json(); }
-  catch(e){ toast("Fant ikke turen. Er du uten nett og har ikke lastet den ned?"); return; }
+  catch(e){ toast(s_("ingenTur")); return; }
   lag.clearLayers(); let nr=0;
   data.features.forEach(f=>{
     const p=f.properties;
@@ -204,14 +239,15 @@ async function visTur(id){
     }
     nr++; const [lon,lat]=f.geometry.coordinates;
     L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
-      html:`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:p.navn,keyboard:true})
+      html:`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:T(p,"navn"),keyboard:true})
       .on("click",()=>openStory(f)).addTo(lag);
   });
   map.fitBounds(L.featureGroup(lag.getLayers()).getBounds(),{padding:[40,40]});
 }
 $("omTuren").onclick=()=>{
   if(!tur) return;
-  openStory({properties:{navn:tur.navn,intro:tur.intro+" Start: "+tur.start+".",meny:tur.meny||[],kilde:"Kjentmann"}});
+  openStory({properties:{navn:tur.navn,navn_en:tur.navn_en,intro:tur.intro+" Start: "+tur.start+".",
+    intro_en:(tur.intro_en||tur.intro)+" Start: "+(tur.start_en||tur.start)+".",meny:tur.meny||[],kilde:"Kjentmann"}});
 };
 
 // ---------- GPS og varsel ----------
@@ -220,7 +256,7 @@ const dist=(a,b,c,d)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);con
 function stopGps(){ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); }
 $("gps").onclick=()=>{
   if (watch!==null) return stopGps();
-  if (!navigator.geolocation) return toast("GPS er ikke tilgjengelig her");
+  if (!navigator.geolocation) return toast(s_("ingenGps"));
   $("gps").classList.add("on"); let first=true;
   watch=navigator.geolocation.watchPosition(pos=>{
     const la=pos.coords.latitude, lo=pos.coords.longitude;
@@ -230,9 +266,9 @@ $("gps").onclick=()=>{
     (data?.features||[]).forEach(f=>{
       if(f.geometry.type!=="Point") return;
       const [flo,fla]=f.geometry.coordinates, id=f.properties.id;
-      if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast("Du nærmer deg: "+f.properties.navn); if(navigator.vibrate) navigator.vibrate([200,100,200]); if(autoLes) openStory(f); }
+      if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast(s_("naermer")+T(f.properties,"navn")); if(navigator.vibrate) navigator.vibrate([200,100,200]); if(autoLes) openStory(f); }
     });
-  }, err=>{ toast("GPS-feil: "+err.message); stopGps(); }, {enableHighAccuracy:true,maximumAge:5000});
+  }, err=>{ toast(s_("gpsFeil")+err.message); stopGps(); }, {enableHighAccuracy:true,maximumAge:5000});
 };
 
 // ---------- Nedlasting for bruk uten dekning ----------
@@ -251,25 +287,26 @@ function fliser(fc, mal){
   return [...set];
 }
 function lydfiler(fc){
-  const ut=new Set(); const gå=m=>(m||[]).forEach(x=>{ if(x.lyd) ut.add(x.lyd); gå(x.meny); });
-  fc.features.forEach(f=>{ if(f.properties.lyd) ut.add(f.properties.lyd); gå(f.properties.meny); });
+  const ut=new Set(), legg=x=>{ if(x.lyd) ut.add(x.lyd); if(x.lyd_en) ut.add(x.lyd_en); };
+  const gå=m=>(m||[]).forEach(x=>{ legg(x); gå(x.meny); });
+  fc.features.forEach(f=>{ legg(f.properties); gå(f.properties.meny); });
   return [...ut];
 }
 function oppdaterStatus(){
   const l=ls.get("kjentmann.lastet."+tur.id);
-  $("lastNed").textContent = l ? "✓ Klar uten nett" : "⬇ Last ned turen";
-  $("pStatus").textContent = l ? "Lastet ned "+l+". Trykk igjen for å oppdatere." : "Last ned før du går, så virker kart og historier uten dekning.";
+  $("lastNed").textContent = l ? s_("klar") : s_("lastned");
+  $("pStatus").textContent = l ? s_("lastetDato")(l) : s_("lastFor");
 }
 let laster=false;
 $("lastNed").onclick=async()=>{
   if (laster || !tur) return;
-  if (!("caches" in window)) return toast("Nettleseren støtter ikke lagring for bruk uten nett.");
+  if (!("caches" in window)) return toast(s_("ingenCache"));
   laster=true;
   try{
     if (!data) data=await (await fetch(tur.fil)).json();
     const lyd=lydfiler(data), fl=fliser(data, flisUrl(tur));
     const alle=[tur.fil, ...lyd, ...fl];
-    $("pStatus").textContent=`Laster ned ${fl.length} kartbiter og ${lyd.length} lydklipp …`;
+    $("pStatus").textContent=s_("laster")(fl.length,lyd.length);
     $("bar").style.display="block";
     if (navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
     const c=await caches.open("kjentmann-tur-"+tur.id);
@@ -282,10 +319,10 @@ $("lastNed").onclick=async()=>{
       catch(e){ feil++; console.warn("Kjentmann nedlasting:",u,e); if(e.name==="QuotaExceededError"){ kø.length=0; fullt=true; } }
       ferdig++; $("bar").firstElementChild.style.width=(100*ferdig/alle.length).toFixed(0)+"%"; } };
     await Promise.all(Array.from({length:6},arbeider));
-    if (fullt){ $("pStatus").textContent="Telefonen har ikke plass til hele kartet. Historiene virker likevel, og kartet vises der du har dekning."; }
-    else if (feil > alle.length*0.1){ $("pStatus").textContent=`Noe gikk galt (${feil} feil). Sjekk nettet og prøv igjen.`; }
-    else { ls.set("kjentmann.lastet."+tur.id, new Date().toLocaleDateString("no-NO")); oppdaterStatus(); toast("Turen er lastet ned. God tur!"); }
-  }catch(e){ $("pStatus").textContent="Nedlastingen stoppet: "+e.message; }
+    if (fullt){ $("pStatus").textContent=s_("fullt"); }
+    else if (feil > alle.length*0.1){ $("pStatus").textContent=s_("feil")(feil); }
+    else { ls.set("kjentmann.lastet."+tur.id, new Date().toLocaleDateString(LANG==="en"?"en-GB":"no-NO")); oppdaterStatus(); toast(s_("ferdig")); }
+  }catch(e){ $("pStatus").textContent=s_("stoppet")+e.message; }
   finally{ laster=false; setTimeout(()=>$("bar").style.display="none",1500); }
 };
 
@@ -295,6 +332,26 @@ addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; $(
 $("installer").onclick=async()=>{ if(!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt=null; $("installer").hidden=true; };
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 
+// ---------- Bytte språk ----------
+function visTurTekst(){
+  if(!tur) return;
+  document.title="Kjentmann – "+T(tur,"navn");
+  $("pNavn").textContent=T(tur,"navn"); $("pKort").textContent=T(tur,"kort")+" · "+s_("start")+": "+T(tur,"start");
+  oppdaterStatus();
+}
+function brukSprak(){
+  document.documentElement.lang = LANG==="en" ? "en" : "no";
+  document.querySelectorAll("[data-s]").forEach(el=>el.textContent=s_(el.dataset.s));
+  document.querySelectorAll(".sprakknapp").forEach(b=>b.textContent=s_("sprak"));
+  if(!$("velg").hidden && turer.length) visListe();
+  if(!$("kart").hidden) visTurTekst();
+  if($("story").classList.contains("open")) node();
+}
+document.querySelectorAll(".sprakknapp").forEach(b=>b.onclick=()=>{
+  LANG = LANG==="en" ? "no" : "en"; ls.set("kjentmann.sprak",LANG); stopSpeak(); brukSprak();
+});
+brukSprak();
+
 // ---------- Ruting: ?tur=tur1 eller #tur1 (fra QR-koden) ----------
 function rute(){
   const id=new URLSearchParams(location.search).get("tur") || location.hash.slice(1);
@@ -303,7 +360,7 @@ function rute(){
 addEventListener("hashchange",rute);
 addEventListener("popstate",rute);
 fetch("turer/index.json").then(r=>r.json()).then(t=>{ turer=t; rute(); })
-  .catch(()=>{ $("velg").hidden=false; $("turliste").innerHTML="<p>Fant ikke turene. Sjekk nettet.</p>"; });
+  .catch(()=>{ $("velg").hidden=false; $("turliste").innerHTML="<p>"+esc(s_("ingenTurer"))+"</p>"; });
 if ("speechSynthesis" in window) speechSynthesis.getVoices();
 }
 </script>
