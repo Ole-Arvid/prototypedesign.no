@@ -39,11 +39,11 @@ jobs:
           case "${{ inputs.sprak || 'begge' }}" in begge) SPRAK="no en";; *) SPRAK="${{ inputs.sprak || 'begge' }}";; esac
           for s in $SPRAK; do
             if [ -n "${{ inputs.test }}" ]; then
-              for f in kjentmann/turer/tur*.geojson kjentmann/turer/index.json; do
+              for f in kjentmann/turer/tur*.geojson kjentmann/turer/index.json kjentmann/lag/km_forklaring.json; do
                 python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --modell "${{ inputs.modell || 'eleven_multilingual_v2' }}" --test "${{ inputs.test }}" || true
               done
             else
-              for f in kjentmann/turer/tur*.geojson kjentmann/turer/index.json; do
+              for f in kjentmann/turer/tur*.geojson kjentmann/turer/index.json kjentmann/lag/km_forklaring.json; do
                 python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --modell "${{ inputs.modell || 'eleven_multilingual_v2' }}"
               done
             fi
@@ -53,6 +53,6 @@ jobs:
         run: |
           git config user.name "kjentmann-bot"
           git config user.email "kjentmann-bot@users.noreply.github.com"
-          git add kjentmann/lyd kjentmann/turer
+          git add kjentmann/lyd kjentmann/turer kjentmann/lag
           git diff --cached --quiet || git commit -m "Kjentmann: lyd (${{ inputs.sprak || 'månedlig' }})"
           git push
