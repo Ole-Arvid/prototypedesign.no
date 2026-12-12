@@ -13,11 +13,11 @@ on:
         required: false
         default: ""
       stemme:
-        description: "Voice ID i ElevenLabs. Norsk = Haldor GC1txXxPYDcfgO0KfuXm, engelsk = George JBFqnCBsd6RMkjVDRZzb (velg ett språk om gangen)"
+        description: "Voice ID i ElevenLabs (standard Haldor GC1txXxPYDcfgO0KfuXm for hele appen; George = JBFqnCBsd6RMkjVDRZzb)"
         required: false
         default: "GC1txXxPYDcfgO0KfuXm"
       modell:
-        description: "ElevenLabs-modell (eleven_v4 for norsk Haldor, eleven_multilingual_v2 for George)"
+        description: "ElevenLabs-modell (standard eleven_v4)"
         required: false
         default: "eleven_v4"
 permissions:
@@ -39,11 +39,11 @@ jobs:
           case "${{ inputs.sprak || 'begge' }}" in begge) SPRAK="no en";; *) SPRAK="${{ inputs.sprak || 'begge' }}";; esac
           for s in $SPRAK; do
             if [ -n "${{ inputs.test }}" ]; then
-              for f in kjentmann/turer/tur*.geojson; do
+              for f in kjentmann/turer/tur*.geojson kjentmann/turer/index.json; do
                 python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --modell "${{ inputs.modell || 'eleven_multilingual_v2' }}" --test "${{ inputs.test }}" || true
               done
             else
-              for f in kjentmann/turer/tur*.geojson; do
+              for f in kjentmann/turer/tur*.geojson kjentmann/turer/index.json; do
                 python kjentmann/verktoy/lag_lyd.py "$f" --mappe ../lyd --nettsti lyd --sprak $s --stemme "${{ inputs.stemme || 'JBFqnCBsd6RMkjVDRZzb' }}" --modell "${{ inputs.modell || 'eleven_multilingual_v2' }}"
               done
             fi
