@@ -56,10 +56,15 @@ def alle_tekster(fc, sprak="no"):
     sprak="en" bruker feltene intro_en / tittel_en / tekst_en og legger filene i undermappa en/."""
     suf = "" if sprak == "no" else "_" + sprak
     pre = "" if sprak == "no" else sprak + "/"
-    for f in fc["features"]:
-        p = f["properties"]
-        pid = p["id"]
-        if p.get("intro" + suf):
+    # index.json (liste over turer) gir lyd til «Om turen»; ellers et GeoJSON-lag
+    om = isinstance(fc, list)
+    for f in (fc if om else fc["features"]):
+        p = f if om else f["properties"]
+        pid = ("om-" if om else "") + p["id"]
+        if om and p.get("intro" + suf):
+            start = p.get("start" + suf) or p.get("start", "")
+            yield p, f"{pre}{pid}.mp3", f"{p['intro' + suf]} Start: {start}."
+        elif p.get("intro" + suf):
             yield p, f"{pre}{pid}.mp3", p["intro" + suf]
 
         def gå(meny, sti):
