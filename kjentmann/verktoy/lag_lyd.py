@@ -108,8 +108,8 @@ def finn_stemme(navn, nøkkel):
     return ny.get("voice_id", v["voice_id"])
 
 
-def lag_mp3(tekst, stemme, nøkkel, sprak="no"):
-    data = json.dumps({"text": tekst, "model_id": MODELL,
+def lag_mp3(tekst, stemme, nøkkel, sprak="no", modell=MODELL):
+    data = json.dumps({"text": tekst, "model_id": modell,
                        "language_code": sprak, "voice_settings": INNSTILLINGER}).encode()
     req = urllib.request.Request(API.format(stemme=stemme), data=data, method="POST",
                                  headers={"xi-api-key": nøkkel, "Content-Type": "application/json",
@@ -123,11 +123,12 @@ def lag_mp3(tekst, stemme, nøkkel, sprak="no"):
             if e.code in (429, 500, 502, 503) and forsøk < 3:
                 time.sleep(5 * (forsøk + 1))
                 continue
-            if "language_code" in melding:  # eldre modeller godtar ikke language_code
-                data2 = json.loads(data)
-                data2.pop("language_code", None)
-                req.data = json.dumps(data2).encode()
-                continue
+            if e.code in (400, 422) and forsøk < 3:
+                data2 = json.loads(req.data)
+                if "language_code" in data2 and "language" in melding:  # noen modeller godtar ikke language_code
+                    data2.pop("language_code", None); req.data = json.dumps(data2).encode(); continue
+                if "voice_settings" in data2 and ("setting" in melding or "speed" in melding or "style" in melding):
+                    data2.pop("voice_settings", None); req.data = json.dumps(data2).encode(); continue
             if e.code in (401, 402) and ("quota" in melding or "credits" in melding or "character" in melding):
                 raise TomForTegn(melding)
             sys.exit(f"Feil fra ElevenLabs ({e.code}): {melding}")
@@ -138,13 +139,14 @@ def main():
     ap.add_argument("geojson")
     ap.add_argument("--stemme", default="JBFqnCBsd6RMkjVDRZzb",
                     help="Voice ID eller stemmenavn (standard: George, en av ElevenLabs' egne stemmer – virker på gratisplanen)")
+    ap.add_argument("--modell", default=MODELL, help="ElevenLabs-modell (standard eleven_multilingual_v2; eleven_v4 er bedre på norsk)")
     ap.add_argument("--sprak", default="no", choices=["no", "en"], help="no = norsk (feltet lyd), en = engelsk (feltet lyd_en)")
     ap.add_argument("--test", help="lag lyd bare for dette punktet (id, f.eks. t1-03)")
     ap.add_argument("--mappe", default="lyd", help="mappe for MP3, relativt til GeoJSON-fila")
     ap.add_argument("--nettsti", help="sti appen bruker til lydfilene (standard = --mappe). For nettappen: --mappe ../lyd --nettsti lyd")
     ap.add_argument("--sjekk", action="store_true", help="bare tell tegn, lag ingen lyd")
     a = ap.parse_args()
-    stemmenavn = a.stemme  # brukes i hash, så samme navn gir samme filer neste gang
+    stemmenavn = a.stemme + ("" if a.modell == MODELL else "|" + a.modell)  # brukes i hash, så samme navn gir samme filer neste gang
 
     kilde = Path(a.geojson)
     fc = json.loads(kilde.read_text(encoding="utf-8"))
@@ -176,7 +178,7 @@ def main():
     for i, (node, fn, tekst) in enumerate(nye, 1):
         print(f"[{i}/{len(nye)}] {fn}: {tekst[:60]}…")
         try:
-            lyd = lag_mp3(tekst, a.stemme, nøkkel, a.sprak)
+            lyd = lag_mp3(tekst, a.stemme, nøkkel, a.sprak, a.modell)
         except TomForTegn as e:
             print(f"\nElevenLabs-kvoten er brukt opp ({e}).\n"
                   f"{i - 1} av {len(nye)} klipp ble laget. Kjør igjen når kvoten er fornyet – ferdige klipp hoppes over.")
