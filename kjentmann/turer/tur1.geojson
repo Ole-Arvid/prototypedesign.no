@@ -1660,28 +1660,38 @@
       "tittel": "Hva er ei verperøys?",
       "tekst": "Ei verperøys, eller et kast, er en steinhaug ved en gammel vei. Det var skikk at hver den som gikk forbi, skulle kaste en stein på haugen, gjerne der noen hadde omkommet. Slik vokste røysa år for år. Bygdehistorien forteller om slike kast langs veiene i Gjerpen.",
       "tittel_en": "What is a throwing cairn?",
-      "tekst_en": "A throwing cairn, or a kast, is a heap of stones by an old road. It was the custom that everyone passing by should throw a stone on the heap, often where someone had died. That is how the cairn grew, year after year. The local history tells of such cairns along the roads of Gjerpen."
+      "tekst_en": "A throwing cairn, or a kast, is a heap of stones by an old road. It was the custom that everyone passing by should throw a stone on the heap, often where someone had died. That is how the cairn grew, year after year. The local history tells of such cairns along the roads of Gjerpen.",
+      "lyd": "lyd/t1-02b_1.mp3",
+      "lyd_en": "lyd/en/t1-02b_1.mp3"
      },
      {
       "tittel": "Den gamle kløvveien",
       "tekst": "Før det kom kjørevei, ble varene båret på hesteryggen, i kløv, langs smale stier over åsene. Mellom Gjerpen og Siljan gikk ferdselen her oppe, og ved vestre Semseter tok de reisende seg en hvil på stedet som ble kalt Sovebotn.",
       "tittel_en": "The old pack-horse road",
-      "tekst_en": "Before there were cart roads, goods were carried on horseback along narrow paths over the ridges. Between Gjerpen and Siljan the traffic went up here, and at vestre Semseter the travellers rested at the place called Sovebotn."
+      "tekst_en": "Before there were cart roads, goods were carried on horseback along narrow paths over the ridges. Between Gjerpen and Siljan the traffic went up here, and at vestre Semseter the travellers rested at the place called Sovebotn.",
+      "lyd": "lyd/t1-02b_2.mp3",
+      "lyd_en": "lyd/en/t1-02b_2.mp3"
      },
      {
       "tittel": "Steinøksa fra Lund",
       "tekst": "Ikke langt herfra, på Lund, fant Olaf Haukeli ei stor steinøks da han grøftet rundt 1965. Den lå i matjorda og ble levert til fylkesmuseet i Skien. Det var også han som fant røysa.",
       "tittel_en": "The stone axe from Lund",
-      "tekst_en": "Not far from here, at Lund, Olaf Haukeli found a large stone axe while digging a ditch around 1965. It lay in the topsoil and was handed in to the county museum in Skien. He was also the one who found the cairn."
+      "tekst_en": "Not far from here, at Lund, Olaf Haukeli found a large stone axe while digging a ditch around 1965. It lay in the topsoil and was handed in to the county museum in Skien. He was also the one who found the cairn.",
+      "lyd": "lyd/t1-02b_3.mp3",
+      "lyd_en": "lyd/en/t1-02b_3.mp3"
      },
      {
       "tittel": "Hva skal jeg gjøre her?",
       "tekst": "Røysa er automatisk fredet. Se på den, men ikke legg til eller ta bort stein. Den er grodd til med mose og gress, så den kan være vanskelig å få øye på.",
       "tittel_en": "What should I do here?",
-      "tekst_en": "The cairn is protected by law. Look at it, but do not add or remove stones. It is overgrown with moss and grass, so it can be hard to spot."
+      "tekst_en": "The cairn is protected by law. Look at it, but do not add or remove stones. It is overgrown with moss and grass, so it can be hard to spot.",
+      "lyd": "lyd/t1-02b_4.mp3",
+      "lyd_en": "lyd/en/t1-02b_4.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk ID 43027 (røysa, https://kulturminnesok.no/ra/lokalitet/43027) og 13337 (steinøksa); Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 205–206"
+    "kilde": "Riksantikvaren, Kulturminnesøk ID 43027 (røysa, https://kulturminnesok.no/ra/lokalitet/43027) og 13337 (steinøksa); Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 205–206",
+    "lyd": "lyd/t1-02b.mp3",
+    "lyd_en": "lyd/en/t1-02b.mp3"
    }
   },
   {
