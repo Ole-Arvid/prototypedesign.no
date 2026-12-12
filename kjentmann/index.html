@@ -61,6 +61,10 @@ small{color:var(--mut)}
 #bar i{display:block;height:100%;width:0;background:var(--acc)}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:1200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;display:none;max-width:90vw}
 #me{width:16px;height:16px;border-radius:50%;background:#1e88e5;border:3px solid #fff;box-shadow:0 0 0 2px #1e88e555}
+#kmKnapp.on{background:#7c2d12;color:#fff}
+#kmLegende{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:950;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px #0004;font-size:14px;max-width:70vw}
+#kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
 .nr{width:26px;height:26px;border-radius:50%;border:3px solid #fff;color:#fff;font:600 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px #0006}
 </style>
 <div id="kart" hidden>
@@ -74,7 +78,9 @@ small{color:var(--mut)}
       <option value="250" data-s="bil"></option>
     </select>
     <button class="sprakknapp" aria-label="Språk / Language"></button>
+    <button id="kmKnapp" aria-pressed="false" data-s="kmknapp"></button>
   </div>
+  <div id="kmLegende" hidden></div>
   <section id="panel">
     <h2 id="pNavn"></h2>
     <small id="pKort"></small>
@@ -131,7 +137,8 @@ const S = {
   steg1:"Velg turen og trykk «Last ned turen» – helst hjemme på wifi.", steg2:"Trykk «Følg meg» når du går. Telefonen vibrerer når du nærmer deg et sted.",
   steg3:"Trykk på prikken, lytt, og velg selv hva du vil høre mer om.",
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Gårdshistorie fra Gamle Gjerpen. Stier merket av Skien Turlag / DNT Telemark.",
-  turer:"‹ Turer", folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
+  turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.",
+  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
   lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ",
@@ -144,7 +151,8 @@ const S = {
   steg1:"Pick a tour and tap “Download tour” – ideally at home on wifi.", steg2:"Tap “Follow me” while you walk. Your phone vibrates when you get close to a place.",
   steg3:"Tap a dot, listen, and choose what you want to hear more about.",
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). Farm history from Gamle Gjerpen. Trails marked by Skien Turlag / DNT Telemark.",
-  turer:"‹ Tours", folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
+  turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.",
+  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
   lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ",
@@ -226,6 +234,7 @@ async function visTur(id){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
     bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,attribution:"© Kartverket"}).addTo(map);
     lag=L.layerGroup().addTo(map);
+    if(kmPaa) kmSett(true);
   }
   bakgrunn.setUrl(flisUrl(tur));
   setTimeout(()=>map.invalidateSize(),50);
@@ -249,6 +258,46 @@ $("omTuren").onclick=()=>{
   openStory({properties:{navn:tur.navn,navn_en:tur.navn_en,intro:tur.intro+" Start: "+tur.start+".",
     intro_en:(tur.intro_en||tur.intro)+" Start: "+(tur.start_en||tur.start)+".",lyd:tur.lyd,lyd_en:tur.lyd_en,meny:tur.meny||[],kilde:"Kjentmann"}});
 };
+
+// ---------- Kartlag: kulturminner (Riksantikvaren), kan slås av og på ----------
+const KM_FIL="lag/kulturminner.geojson";
+const KM_FARGE={fredet:"#b91c1c",funn:"#8d5a2b",ark:"#ea580c",fjernet:"#9ca3af",bygning:"#2563eb"};
+let kmData=null, kmLag=null, kmPaa=ls.get("kjentmann.km")==="1";
+let kmSkjult=new Set((ls.get("kjentmann.kmSkjult")||"").split(",").filter(Boolean));
+const VERN_EN={"Automatisk fredet":"Automatically protected","Vedtaksfredet":"Protected by decision","Forskriftsfredet":"Protected by regulation","Uten vern":"Not protected","Uavklart vernestatus":"Protection status unclear","Fjernet (automatisk fredet)":"Removed (was automatically protected)"};
+function kmPopup(p){
+  const vern = LANG==="en" ? (VERN_EN[p.vern]||p.vern) : p.vern;
+  return `<div class="kmpop"><b>${esc(p.navn)}</b><small>${esc(p.art)} · <span style="color:${KM_FARGE[p.gruppe]}">${esc(vern)}</span></small>`+
+    (p.usikker?`<small>${esc(s_("kmUsikker")(p.usikker))}</small>`:"")+
+    (p.info?`<p>${esc(p.info)}</p>`:"")+
+    (p.lenke?`<a href="${esc(p.lenke)}" target="_blank" rel="noopener">${esc(s_("kmLes"))} ›</a>`:"")+`</div>`;
+}
+function kmTegn(){
+  if(!map||!kmData) return;
+  if(!kmLag) kmLag=L.layerGroup();
+  kmLag.clearLayers();
+  const r=L.canvas({padding:.5});
+  kmData.features.forEach(f=>{
+    const p=f.properties; if(kmSkjult.has(p.gruppe)) return;
+    const [lo,la]=f.geometry.coordinates;
+    L.circleMarker([la,lo],{renderer:r,radius:6,color:"#fff",weight:1.5,fillColor:KM_FARGE[p.gruppe]||"#555",fillOpacity:.85})
+      .bindPopup(()=>kmPopup(p),{maxWidth:280}).addTo(kmLag);
+  });
+  if(kmPaa) kmLag.addTo(map); else kmLag.remove();
+}
+function kmLegende(){
+  const el=$("kmLegende"); el.hidden=!kmPaa; if(!kmPaa) return;
+  el.innerHTML=Object.keys(KM_FARGE).map(g=>`<label><input type="checkbox" data-g="${g}" ${kmSkjult.has(g)?"":"checked"}><span class="dot" style="background:${KM_FARGE[g]}"></span>${esc(s_("kmGrupper")[g])}</label>`).join("");
+}
+$("kmLegende").onchange=e=>{ const g=e.target.dataset.g; if(!g) return;
+  e.target.checked?kmSkjult.delete(g):kmSkjult.add(g); ls.set("kjentmann.kmSkjult",[...kmSkjult].join(",")); kmTegn(); };
+async function kmSett(paa){
+  kmPaa=paa; ls.set("kjentmann.km",paa?"1":"0");
+  $("kmKnapp").classList.toggle("on",paa); $("kmKnapp").setAttribute("aria-pressed",paa);
+  if(paa && !kmData){ try{ kmData=await (await fetch(KM_FIL)).json(); }catch(e){ toast(s_("kmIngen")); kmPaa=false; $("kmKnapp").classList.remove("on"); return; } }
+  kmTegn(); kmLegende();
+}
+$("kmKnapp").onclick=()=>kmSett(!kmPaa);
 
 // ---------- GPS og varsel ----------
 let watch=null, meMarker=null, varslet=new Set(), autoLes=false;
@@ -305,7 +354,7 @@ $("lastNed").onclick=async()=>{
   try{
     if (!data) data=await (await fetch(tur.fil)).json();
     const lyd=[...new Set([...lydfiler(data), ...lydfiler({features:[{properties:tur}]})])], fl=fliser(data, flisUrl(tur));
-    const alle=[tur.fil, ...lyd, ...fl];
+    const alle=[tur.fil, KM_FIL, ...lyd, ...fl];
     $("pStatus").textContent=s_("laster")(fl.length,lyd.length);
     $("bar").style.display="block";
     if (navigator.storage?.persist) navigator.storage.persist().catch(()=>{});
@@ -346,6 +395,7 @@ function brukSprak(){
   if(!$("velg").hidden && turer.length) visListe();
   if(!$("kart").hidden) visTurTekst();
   if($("story").classList.contains("open")) node();
+  if(typeof kmLegende==="function"){ kmLegende(); }
 }
 document.querySelectorAll(".sprakknapp").forEach(b=>b.onclick=()=>{
   LANG = LANG==="en" ? "no" : "en"; ls.set("kjentmann.sprak",LANG); stopSpeak(); brukSprak();
