@@ -173,6 +173,22 @@ def main():
     nye = [(n, fn, t) for n, fn, t in jobber
            if hasher.get(fn) != hashlib.sha1((stemmenavn + t).encode()).hexdigest()
            or not (mappe / fn).exists()]
+    # Gjenbruk: finnes det alt et klipp med nøyaktig samme stemme + tekst (f.eks. en kort
+    # variant av en tur som deler poster med den lange), kopieres fila i stedet for å betale på nytt.
+    fra_hash = {h: f for f, h in hasher.items() if (mappe / f).exists()}
+    rest = []
+    for n, fn, t in nye:
+        h = hashlib.sha1((stemmenavn + t).encode()).hexdigest()
+        if not a.sjekk and h in fra_hash and fra_hash[h] != fn:
+            (mappe / fn).parent.mkdir(parents=True, exist_ok=True)
+            (mappe / fn).write_bytes((mappe / fra_hash[h]).read_bytes())
+            hasher[fn] = h
+            print(f"Gjenbrukt {fra_hash[h]} → {fn}")
+        else:
+            rest.append((n, fn, t))
+    if len(rest) != len(nye):
+        hfil.write_text(json.dumps(hasher, indent=1))
+    nye = rest
     tegn = sum(len(t) for _, _, t in nye)
     print(f"{len(jobber)} lydklipp i laget, {len(nye)} må lages ({tegn} tegn).")
     if a.sjekk:
