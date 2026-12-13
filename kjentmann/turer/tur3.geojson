@@ -1111,10 +1111,14 @@
       "tittel": "Bybrannen og den nye kirka",
       "tekst": "I atten åttiseks brant store deler av Skien. Den gamle kirka på torget gikk tapt i brannen. Den nye kirka ble tegnet av arkitekt Hagbarth Schytte-Berg i nygotisk stil, med tyske kirker som forbilde, og den ble innviet trettiførste august atten nittifire. Den regnes som en av de mest monumentale kirkene i landet.",
       "tittel_en": "The town fire and the new church",
-      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country."
+      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country.",
+      "lyd": "lyd/t3-u1_1.mp3",
+      "lyd_en": "lyd/en/t3-u1_1.mp3"
      }
     ],
-    "kilde": "Store norske leksikon: Skien kirke; lokalhistoriewiki.no: Kirkegata (Skien)"
+    "kilde": "Store norske leksikon: Skien kirke; lokalhistoriewiki.no: Kirkegata (Skien)",
+    "lyd": "lyd/t3-u1.mp3",
+    "lyd_en": "lyd/en/t3-u1.mp3"
    }
   },
   {
@@ -1140,10 +1144,14 @@
       "tittel": "Kunstgjødsel fra Herøya",
       "tekst": "Norsk Hydro kjøpte grunnen alt i nitten sytten. Fra februar nitten tjueåtte bygde de en salpeterfabrikk for kunstgjødsel, og bare seksten måneder senere sto den ferdig. Fabrikken vokste og vokste, og i nitten seksti arbeidet seks tusen fem hundre mennesker der. Herøya ble landets største industriarbeidsplass.",
       "tittel_en": "Fertiliser from Herøya",
-      "tekst_en": "Norsk Hydro bought the land as early as nineteen seventeen. From February nineteen twenty-eight they built a saltpetre factory for fertiliser, and only sixteen months later it was finished. The plant kept growing, and in nineteen sixty six thousand five hundred people worked there. Herøya became the largest industrial workplace in the country."
+      "tekst_en": "Norsk Hydro bought the land as early as nineteen seventeen. From February nineteen twenty-eight they built a saltpetre factory for fertiliser, and only sixteen months later it was finished. The plant kept growing, and in nineteen sixty six thousand five hundred people worked there. Herøya became the largest industrial workplace in the country.",
+      "lyd": "lyd/t3-u2_1.mp3",
+      "lyd_en": "lyd/en/t3-u2_1.mp3"
      }
     ],
-    "kilde": "lokalhistoriewiki.no: Eidanger Salpeterfabriker og Herøya (Porsgrunn); Hydro: 1928 – nær markedet"
+    "kilde": "lokalhistoriewiki.no: Eidanger Salpeterfabriker og Herøya (Porsgrunn); Hydro: 1928 – nær markedet",
+    "lyd": "lyd/t3-u2.mp3",
+    "lyd_en": "lyd/en/t3-u2.mp3"
    }
   },
   {
@@ -1169,10 +1177,14 @@
       "tittel": "En annen Kjentmann-tur",
       "tekst": "Kjentmann-tur én går dit opp, fra Toras hytte gjennom Gunnborgdalen, forbi husmannsplasser og familien som dro til Amerika i atten førtisju.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven."
+      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven.",
+      "lyd": "lyd/t3-u3_1.mp3",
+      "lyd_en": "lyd/en/t3-u3_1.mp3"
      }
     ],
-    "kilde": "Kjentmann tur 1; Kartverket stedsnavn"
+    "kilde": "Kjentmann tur 1; Kartverket stedsnavn",
+    "lyd": "lyd/t3-u3.mp3",
+    "lyd_en": "lyd/en/t3-u3.mp3"
    }
   }
  ]

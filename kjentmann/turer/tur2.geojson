@@ -511,10 +511,14 @@
       "tittel": "En annen Kjentmann-tur",
       "tekst": "Kjentmann-tur én går dit opp, fra Toras hytte gjennom Gunnborgdalen, forbi husmannsplasser og familien som dro til Amerika i atten førtisju.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven."
+      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven.",
+      "lyd": "lyd/t2-u1_1.mp3",
+      "lyd_en": "lyd/en/t2-u1_1.mp3"
      }
     ],
-    "kilde": "Kjentmann tur 1; Kartverket stedsnavn"
+    "kilde": "Kjentmann tur 1; Kartverket stedsnavn",
+    "lyd": "lyd/t2-u1.mp3",
+    "lyd_en": "lyd/en/t2-u1.mp3"
    }
   },
   {
@@ -540,10 +544,14 @@
       "tittel": "En annen Kjentmann-tur",
       "tekst": "Opp dit går Kjentmann-tur tre, fra Lensmannsseter forbi Vealøskapellet. Fra toppen ser man helt ut til fjordene i Grenland.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour three goes up there, from Lensmannsseter past the Vealøs chapel. From the top you can see all the way out to the Grenland fjords."
+      "tekst_en": "Kjentmann tour three goes up there, from Lensmannsseter past the Vealøs chapel. From the top you can see all the way out to the Grenland fjords.",
+      "lyd": "lyd/t2-u2_1.mp3",
+      "lyd_en": "lyd/en/t2-u2_1.mp3"
      }
     ],
-    "kilde": "Kjentmann tur 3; Kartverket stedsnavn"
+    "kilde": "Kjentmann tur 3; Kartverket stedsnavn",
+    "lyd": "lyd/t2-u2.mp3",
+    "lyd_en": "lyd/en/t2-u2.mp3"
    }
   },
   {
@@ -569,16 +577,22 @@
       "tittel": "Lystgården som ble hjemmet",
       "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i atten trettifem gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
       "tittel_en": "The country house that became home",
-      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite."
+      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite.",
+      "lyd": "lyd/t2-u3_1.mp3",
+      "lyd_en": "lyd/en/t2-u3_1.mp3"
      },
      {
       "tittel": "Tvangsauksjonen i atten førtitre",
       "tekst": "I atten førtitre kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte femten. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter atten femti. Gården ble gitt til museet i nitten femtiåtte, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i tjue-tjueåtte.",
       "tittel_en": "The forced sale in eighteen forty-three",
-      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight."
+      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight.",
+      "lyd": "lyd/t2-u3_2.mp3",
+      "lyd_en": "lyd/en/t2-u3_2.mp3"
      }
     ],
-    "kilde": "Telemark Museum: Henrik Ibsen Museum og «Utsikten fra Ibsens gutterom»; lokalhistoriewiki.no: Venstøphøgda; Kartverket stedsnavn"
+    "kilde": "Telemark Museum: Henrik Ibsen Museum og «Utsikten fra Ibsens gutterom»; lokalhistoriewiki.no: Venstøphøgda; Kartverket stedsnavn",
+    "lyd": "lyd/t2-u3.mp3",
+    "lyd_en": "lyd/en/t2-u3.mp3"
    }
   }
  ]

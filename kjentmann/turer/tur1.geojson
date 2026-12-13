@@ -2162,16 +2162,22 @@
       "tittel": "Lystgården som ble hjemmet",
       "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i atten trettifem gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
       "tittel_en": "The country house that became home",
-      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite."
+      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite.",
+      "lyd": "lyd/t1-u1_1.mp3",
+      "lyd_en": "lyd/en/t1-u1_1.mp3"
      },
      {
       "tittel": "Tvangsauksjonen i atten førtitre",
       "tekst": "I atten førtitre kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte femten. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter atten femti. Gården ble gitt til museet i nitten femtiåtte, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i tjue-tjueåtte.",
       "tittel_en": "The forced sale in eighteen forty-three",
-      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight."
+      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight.",
+      "lyd": "lyd/t1-u1_2.mp3",
+      "lyd_en": "lyd/en/t1-u1_2.mp3"
      }
     ],
-    "kilde": "Telemark Museum: Henrik Ibsen Museum og «Utsikten fra Ibsens gutterom»; lokalhistoriewiki.no: Venstøphøgda; Kartverket stedsnavn"
+    "kilde": "Telemark Museum: Henrik Ibsen Museum og «Utsikten fra Ibsens gutterom»; lokalhistoriewiki.no: Venstøphøgda; Kartverket stedsnavn",
+    "lyd": "lyd/t1-u1.mp3",
+    "lyd_en": "lyd/en/t1-u1.mp3"
    }
   },
   {
@@ -2197,10 +2203,14 @@
       "tittel": "Bybrannen og den nye kirka",
       "tekst": "I atten åttiseks brant store deler av Skien. Den gamle kirka på torget gikk tapt i brannen. Den nye kirka ble tegnet av arkitekt Hagbarth Schytte-Berg i nygotisk stil, med tyske kirker som forbilde, og den ble innviet trettiførste august atten nittifire. Den regnes som en av de mest monumentale kirkene i landet.",
       "tittel_en": "The town fire and the new church",
-      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country."
+      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country.",
+      "lyd": "lyd/t1-u2_1.mp3",
+      "lyd_en": "lyd/en/t1-u2_1.mp3"
      }
     ],
-    "kilde": "Store norske leksikon: Skien kirke; lokalhistoriewiki.no: Kirkegata (Skien)"
+    "kilde": "Store norske leksikon: Skien kirke; lokalhistoriewiki.no: Kirkegata (Skien)",
+    "lyd": "lyd/t1-u2.mp3",
+    "lyd_en": "lyd/en/t1-u2.mp3"
    }
   },
   {
@@ -2226,10 +2236,14 @@
       "tittel": "En annen Kjentmann-tur",
       "tekst": "Opp dit går Kjentmann-tur tre, fra Lensmannsseter forbi Vealøskapellet. Fra toppen ser man helt ut til fjordene i Grenland.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour three goes up there, from Lensmannsseter past the Vealøs chapel. From the top you can see all the way out to the Grenland fjords."
+      "tekst_en": "Kjentmann tour three goes up there, from Lensmannsseter past the Vealøs chapel. From the top you can see all the way out to the Grenland fjords.",
+      "lyd": "lyd/t1-u3_1.mp3",
+      "lyd_en": "lyd/en/t1-u3_1.mp3"
      }
     ],
-    "kilde": "Kjentmann tur 3; Kartverket stedsnavn"
+    "kilde": "Kjentmann tur 3; Kartverket stedsnavn",
+    "lyd": "lyd/t1-u3.mp3",
+    "lyd_en": "lyd/en/t1-u3.mp3"
    }
   },
   {
@@ -2255,10 +2269,14 @@
       "tittel": "En annen Kjentmann-tur",
       "tekst": "Kjentmann-tur to starter ved kirka og går gjennom tre tusen år med historie i Gjerpendalen: helleristninger, gravhauger og gamle gårder.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour two starts at the church and passes through three thousand years of history in the Gjerpen valley: rock carvings, burial mounds and old farms."
+      "tekst_en": "Kjentmann tour two starts at the church and passes through three thousand years of history in the Gjerpen valley: rock carvings, burial mounds and old farms.",
+      "lyd": "lyd/t1-u4_1.mp3",
+      "lyd_en": "lyd/en/t1-u4_1.mp3"
      }
     ],
-    "kilde": "Kjentmann tur 2; Kartverket stedsnavn"
+    "kilde": "Kjentmann tur 2; Kartverket stedsnavn",
+    "lyd": "lyd/t1-u4.mp3",
+    "lyd_en": "lyd/en/t1-u4.mp3"
    }
   },
   {
@@ -2284,10 +2302,14 @@
       "tittel": "Fem tusen på isen",
       "tekst": "To ganger, i atten åttifem og i nitten hundre og ti, sto rundt fem tusen mennesker på isen der nede og så på skøyteløp. I nitten ti vant selveste Oscar Mathisen. Hele historien om sjøen får du på Kjentmann-tur to.",
       "tittel_en": "Five thousand on the ice",
-      "tekst_en": "Twice, in eighteen eighty-five and in nineteen ten, about five thousand people stood on the ice down there watching speed skating. In nineteen ten the great Oscar Mathisen won. You get the whole story of the lake on Kjentmann tour two."
+      "tekst_en": "Twice, in eighteen eighty-five and in nineteen ten, about five thousand people stood on the ice down there watching speed skating. In nineteen ten the great Oscar Mathisen won. You get the whole story of the lake on Kjentmann tour two.",
+      "lyd": "lyd/t1-u5_1.mp3",
+      "lyd_en": "lyd/en/t1-u5_1.mp3"
      }
     ],
-    "kilde": "Kjentmann tur 2 (Kragerø Tidende 11.3.1885, Morgenbladet 9.2.1910)"
+    "kilde": "Kjentmann tur 2 (Kragerø Tidende 11.3.1885, Morgenbladet 9.2.1910)",
+    "lyd": "lyd/t1-u5.mp3",
+    "lyd_en": "lyd/en/t1-u5.mp3"
    }
   }
  ]
