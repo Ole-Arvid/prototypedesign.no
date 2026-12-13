@@ -138,7 +138,7 @@ const KAT = {
 // ---------- Språk: norsk / engelsk ----------
 const S = {
  no:{lead:"Lokalhistorie langs stien. En gammel kjentmann forteller om husmannsfolk, utvandrere, setrer og oldtid der du går.",
-  steg1:"Velg turen og trykk «Last ned turen» – helst hjemme på wifi.", steg2:"Trykk «Følg meg» når du går. Telefonen vibrerer når du nærmer deg et sted.",
+  steg1:"Velg turen og trykk «Last ned turen» – helst hjemme på wifi.", steg2:"Trykk «Følg meg» når du går. Telefonen vibrerer når du nærmer deg et sted. Skjermen holder seg på, så la appen være åpen i lomma.",
   steg3:"Trykk på prikken, lytt, og velg selv hva du vil høre mer om.",
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Kildene og hvem som merker stien, står under «Om turen» på hver tur.", naerKnapp:"📍 Vis nærmeste turer først", naerHent:"Finner posisjonen din …", unna:k=>k<1?"under 1 km unna":k<10?k.toFixed(1).replace(".",",")+" km unna":Math.round(k)+" km unna", naerFeil:"Fant ikke posisjonen. Turene står i vanlig rekkefølge.",
   turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.",
@@ -152,7 +152,7 @@ const S = {
   feil:n=>`Noe gikk galt (${n} feil). Sjekk nettet og prøv igjen.`, ferdig:"Turen er lastet ned. God tur!", stoppet:"Nedlastingen stoppet: ",
   ingenTurer:"Fant ikke turene. Sjekk nettet.", tittel:"Kjentmann – lokalhistorie langs stien"},
  en:{lead:"Local history along the trail. An old local guide tells you about crofters, emigrants, summer farms and prehistory as you walk.",
-  steg1:"Pick a tour and tap “Download tour” – ideally at home on wifi.", steg2:"Tap “Follow me” while you walk. Your phone vibrates when you get close to a place.",
+  steg1:"Pick a tour and tap “Download tour” – ideally at home on wifi.", steg2:"Tap “Follow me” while you walk. Your phone vibrates when you get close to a place. The screen stays on, so keep the app open in your pocket.",
   steg3:"Tap a dot, listen, and choose what you want to hear more about.",
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). The sources and who marks the trail are listed under “About the tour” for each tour.", naerKnapp:"📍 Show nearest tours first", naerHent:"Finding your position …", unna:k=>k<1?"less than 1 km away":k<10?k.toFixed(1)+" km away":Math.round(k)+" km away", naerFeil:"Could not find your position. The tours are shown in the usual order.",
   turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.",
@@ -343,7 +343,10 @@ $("kmKnapp").onclick=()=>kmSett(!kmPaa);
 // ---------- GPS og varsel ----------
 let watch=null, meMarker=null, varslet=new Set(), autoLes=false;
 const dist=(a,b,c,d)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
-function stopGps(){ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); }
+let vekk=null;
+async function holdVaaken(){ try{ if("wakeLock" in navigator && watch!==null && document.visibilityState==="visible" && !vekk){ vekk=await navigator.wakeLock.request("screen"); vekk.addEventListener("release",()=>{vekk=null;}); } }catch(e){} }
+document.addEventListener("visibilitychange",holdVaaken);
+function stopGps(){ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); if(vekk){vekk.release().catch(()=>{});vekk=null;} }
 $("gps").onclick=()=>{
   if (watch!==null) return stopGps();
   if (!navigator.geolocation) return toast(s_("ingenGps"));
@@ -357,9 +360,10 @@ $("gps").onclick=()=>{
     (data?.features||[]).forEach(f=>{
       if(f.geometry.type!=="Point") return;
       const [flo,fla]=f.geometry.coordinates, id=f.properties.id;
-      if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast(s_("naermer")+T(f.properties,"navn")); if(navigator.vibrate) navigator.vibrate([200,100,200]); if(autoLes) openStory(f); }
+      if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast(s_("naermer")+T(f.properties,"navn")); if(navigator.vibrate) navigator.vibrate([400,150,400,150,600]); if(autoLes) openStory(f); }
     });
   }, err=>{ toast(s_("gpsFeil")+err.message); stopGps(); }, {enableHighAccuracy:true,maximumAge:5000});
+  holdVaaken();
 };
 
 // ---------- Nedlasting for bruk uten dekning ----------
