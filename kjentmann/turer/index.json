@@ -217,7 +217,9 @@
   "fylke": "Telemark",
   "kilder": "Riksantikvaren (Kulturminnesøk), Kartverket, Nasjonalbiblioteket (Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord sogelag, Seljord kommune, Visit Telemark, Skagerak Kraft. Stiene er merket av de lokale turlagene.",
   "kilder_en": "Riksantikvaren (Kulturminnesøk), Kartverket, the National Library of Norway (the newspapers Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord local history society, Seljord municipality, Visit Telemark, Skagerak Kraft. The trails are marked by the local trekking associations.",
-  "fliser": "lokal"
+  "fliser": "lokal",
+  "lyd": "lyd/om-tur7.mp3",
+  "lyd_en": "lyd/en/om-tur7.mp3"
  },
  {
   "id": "tur8",
@@ -243,6 +245,8 @@
   "fylke": "Telemark",
   "kilder": "M. B. Landstad, Tov og Kjetil A. Flatin, Moltke Moe (Nasjonalbiblioteket), Riksantikvaren (Kulturminnesøk), Kartverket, Seljord sogelag, Seljord kommune, Skagerak Kraft. Stien er merket av DNT Telemark.",
   "kilder_en": "M. B. Landstad, Tov and Kjetil A. Flatin, Moltke Moe (National Library of Norway), Riksantikvaren (Kulturminnesøk), Kartverket, Seljord local history society, Seljord municipality, Skagerak Kraft. The trail is marked by DNT Telemark.",
-  "fliser": "lokal"
+  "fliser": "lokal",
+  "lyd": "lyd/om-tur8.mp3",
+  "lyd_en": "lyd/en/om-tur8.mp3"
  }
 ]
