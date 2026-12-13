@@ -112,14 +112,18 @@
   "type": "art",
   "navn": "Steinbrudd",
   "intro": "Et steinbrudd er et sted der folk har brutt løs stein fra fjellet, til bygging, til kvernsteiner eller for å lete etter malm.",
-  "intro_en": "A quarry is a place where people broke stone out of the rock, for building, for millstones or in search of ore."
+  "intro_en": "A quarry is a place where people broke stone out of the rock, for building, for millstones or in search of ore.",
+  "lyd": "lyd/km-art-steinbrudd.mp3",
+  "lyd_en": "lyd/en/km-art-steinbrudd.mp3"
  },
  {
   "id": "km-art-jernbaneanlegg",
   "type": "art",
   "navn": "Jernbaneanlegg",
   "intro": "Dette er et jernbaneanlegg, for eksempel en stasjon eller en del av en gammel jernbanelinje, som er registrert som kulturminne.",
-  "intro_en": "This is a railway site, such as a station or part of an old railway line, registered as part of our heritage."
+  "intro_en": "This is a railway site, such as a station or part of an old railway line, registered as part of our heritage.",
+  "lyd": "lyd/km-art-jernbaneanlegg.mp3",
+  "lyd_en": "lyd/en/km-art-jernbaneanlegg.mp3"
  },
  {
   "id": "km-art-veganlegg",
