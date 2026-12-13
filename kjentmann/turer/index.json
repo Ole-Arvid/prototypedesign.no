@@ -81,5 +81,22 @@
   "intro_en": "From Lensmannsseter through the lush summer-farm country, past the Vealøs chapel and Bjønnemyr, and all the way up to the mast on Vestre Vealøs with a view over all of Grenland.",
   "lyd": "lyd/om-tur3.mp3",
   "lyd_en": "lyd/en/om-tur3.mp3"
+ },
+ {
+  "id": "tur4",
+  "navn": "Storåsrunden – Kronene i Håvet",
+  "kort": "5 km rundtur · DNT-skiltet sti · start og slutt på parkeringen ved skisenteret",
+  "start": "Parkeringen ved Kongsberg skisenter, Funkelia",
+  "intro": "En lett rundtur fra skisenteret i Funkelia over Storåsen i sølvbyen Kongsberg: gamle løkker og steingjerder, hoppbakken på Persløkka, Rundetjern, utsikten fra Beckerkjøkkenet og kongemonogrammene i fjellveggen i Håvet.",
+  "fil": "turer/tur4.geojson",
+  "senter": [
+   59.6694,
+   9.624
+  ],
+  "fliser": "lokal",
+  "navn_en": "The Storås loop – the Crowns in Håvet",
+  "kort_en": "5 km loop · DNT-signposted trail · starts and ends at the ski centre car park",
+  "start_en": "Car park at Kongsberg ski centre, Funkelia",
+  "intro_en": "An easy loop from the ski centre at Funkelia over Storåsen in the silver town of Kongsberg: old meadows and stone walls, the ski jump at Persløkka, Rundetjern, the view from Beckerkjøkkenet and the royal monograms in the rock face at Håvet."
  }
 ]
