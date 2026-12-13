@@ -487,6 +487,99 @@
     "lyd": "lyd/t2-08.mp3",
     "lyd_en": "lyd/en/t2-08.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.64626,
+     59.27023
+    ]
+   },
+   "properties": {
+    "id": "t2-u1",
+    "navn": "Blåfjell",
+    "navn_en": "Blåfjell",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t2-01",
+    "intro": "Den skogkledde toppen i nord er Blåfjell, fire hundre og femtifire meter over havet.",
+    "intro_en": "The wooded summit to the north is Blåfjell, four hundred and fifty-four metres above sea level.",
+    "meny": [
+     {
+      "tittel": "En annen Kjentmann-tur",
+      "tekst": "Kjentmann-tur én går dit opp, fra Toras hytte gjennom Gunnborgdalen, forbi husmannsplasser og familien som dro til Amerika i atten førtisju.",
+      "tittel_en": "Another Kjentmann tour",
+      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven."
+     }
+    ],
+    "kilde": "Kjentmann tur 1; Kartverket stedsnavn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.69939,
+     59.236
+    ]
+   },
+   "properties": {
+    "id": "t2-u2",
+    "navn": "Antenna på Vestre Vealøs",
+    "navn_en": "The mast on Vestre Vealøs",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t2-01",
+    "intro": "Den høye masta på åsen i øst står på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Den kom opp i nitten sekstini.",
+    "intro_en": "The tall mast on the ridge to the east stands on top of Vestre Vealøs, almost five hundred metres above sea level. It went up in nineteen sixty-nine.",
+    "meny": [
+     {
+      "tittel": "En annen Kjentmann-tur",
+      "tekst": "Opp dit går Kjentmann-tur tre, fra Lensmannsseter forbi Vealøskapellet. Fra toppen ser man helt ut til fjordene i Grenland.",
+      "tittel_en": "Another Kjentmann tour",
+      "tekst_en": "Kjentmann tour three goes up there, from Lensmannsseter past the Vealøs chapel. From the top you can see all the way out to the Grenland fjords."
+     }
+    ],
+    "kilde": "Kjentmann tur 3; Kartverket stedsnavn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.57783,
+     59.23939
+    ]
+   },
+   "properties": {
+    "id": "t2-u3",
+    "navn": "Ibsens Venstøp",
+    "navn_en": "Ibsen's Venstøp",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t2-07",
+    "intro": "Der borte, på høydedraget vest for Gjerpendalen, ligger Venstøp. Her vokste Henrik Ibsen opp, fra han var sju til han var femten år gammel. I dag er gården Henrik Ibsen-museet.",
+    "intro_en": "Over there, on the ridge west of the Gjerpen valley, lies Venstøp. This is where Henrik Ibsen grew up, from the age of seven to fifteen. Today the farm is the Henrik Ibsen Museum.",
+    "meny": [
+     {
+      "tittel": "Lystgården som ble hjemmet",
+      "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i atten trettifem gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
+      "tittel_en": "The country house that became home",
+      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite."
+     },
+     {
+      "tittel": "Tvangsauksjonen i atten førtitre",
+      "tekst": "I atten førtitre kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte femten. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter atten femti. Gården ble gitt til museet i nitten femtiåtte, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i tjue-tjueåtte.",
+      "tittel_en": "The forced sale in eighteen forty-three",
+      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight."
+     }
+    ],
+    "kilde": "Telemark Museum: Henrik Ibsen Museum og «Utsikten fra Ibsens gutterom»; lokalhistoriewiki.no: Venstøphøgda; Kartverket stedsnavn"
+   }
   }
  ]
 }

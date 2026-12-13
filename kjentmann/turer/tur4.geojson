@@ -3425,6 +3425,35 @@
     "lyd": "lyd/t4-07.mp3",
     "lyd_en": "lyd/en/t4-07.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.64631,
+     59.66582
+    ]
+   },
+   "properties": {
+    "id": "t4-u1",
+    "navn": "Kongsberg kirke",
+    "navn_en": "Kongsberg Church",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t4-07",
+    "intro": "Mellom trærne nede i dalen kan du kanskje skimte det store taket på Kongsberg kirke, ved Lågen. Det er Norges største barokkirke.",
+    "intro_en": "Between the trees down in the valley you may glimpse the great roof of Kongsberg Church, by the river Lågen. It is the largest Baroque church in Norway.",
+    "meny": [
+     {
+      "tittel": "Sølvbyens kirke",
+      "tekst": "Da kirka ble bygd, fra sytten førti til sytten sekstien, var Kongsberg Norges nest største by, takket være sølvet. Kirka har plass til to tusen fire hundre mennesker. Inne er det et stort barokkorgel bygd av Gottfried Heinrich Gloger, og rett overfor alteret står landets rikest utsmykkede kongestol. Kanskje satt myntmester Meyer der inne og hørte på preken, før han ble avslørt.",
+      "tittel_en": "The silver town's church",
+      "tekst_en": "When the church was built, from seventeen forty to seventeen sixty-one, Kongsberg was the second largest town in Norway, thanks to the silver. The church seats two thousand four hundred people. Inside there is a great Baroque organ built by Gottfried Heinrich Gloger, and directly opposite the altar stands the most richly decorated royal pew in the country. Perhaps the mint master Meyer sat in there listening to the sermon, before he was found out."
+     }
+    ],
+    "kilde": "Store norske leksikon: Kongsberg kirke; lokalhistoriewiki.no: Kongsberg kirke"
+   }
   }
  ]
 }

@@ -2138,6 +2138,157 @@
     "lyd": "lyd/t1-09.mp3",
     "lyd_en": "lyd/en/t1-09.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.57783,
+     59.23939
+    ]
+   },
+   "properties": {
+    "id": "t1-u1",
+    "navn": "Ibsens Venstøp",
+    "navn_en": "Ibsen's Venstøp",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t1-09",
+    "intro": "Der borte, på høydedraget vest for Gjerpendalen, ligger Venstøp. Her vokste Henrik Ibsen opp, fra han var sju til han var femten år gammel. I dag er gården Henrik Ibsen-museet.",
+    "intro_en": "Over there, on the ridge west of the Gjerpen valley, lies Venstøp. This is where Henrik Ibsen grew up, from the age of seven to fifteen. Today the farm is the Henrik Ibsen Museum.",
+    "meny": [
+     {
+      "tittel": "Lystgården som ble hjemmet",
+      "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i atten trettifem gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
+      "tittel_en": "The country house that became home",
+      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite."
+     },
+     {
+      "tittel": "Tvangsauksjonen i atten førtitre",
+      "tekst": "I atten førtitre kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte femten. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter atten femti. Gården ble gitt til museet i nitten femtiåtte, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i tjue-tjueåtte.",
+      "tittel_en": "The forced sale in eighteen forty-three",
+      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight."
+     }
+    ],
+    "kilde": "Telemark Museum: Henrik Ibsen Museum og «Utsikten fra Ibsens gutterom»; lokalhistoriewiki.no: Venstøphøgda; Kartverket stedsnavn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.60605,
+     59.2105
+    ]
+   },
+   "properties": {
+    "id": "t1-u2",
+    "navn": "Skien kirke",
+    "navn_en": "Skien Church",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t1-09",
+    "intro": "Ser du de to spisse tårnene nede i byen? Det er Skien kirke, også kalt Grenlandskatedralen. Tårnene er sekstiåtte meter høye, og kirka ligger høyt over sentrum.",
+    "intro_en": "Can you see the two pointed towers down in the town? That is Skien Church, also called the Grenland Cathedral. The towers are sixty-eight metres tall, and the church stands high above the town centre.",
+    "meny": [
+     {
+      "tittel": "Bybrannen og den nye kirka",
+      "tekst": "I atten åttiseks brant store deler av Skien. Den gamle kirka på torget gikk tapt i brannen. Den nye kirka ble tegnet av arkitekt Hagbarth Schytte-Berg i nygotisk stil, med tyske kirker som forbilde, og den ble innviet trettiførste august atten nittifire. Den regnes som en av de mest monumentale kirkene i landet.",
+      "tittel_en": "The town fire and the new church",
+      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country."
+     }
+    ],
+    "kilde": "Store norske leksikon: Skien kirke; lokalhistoriewiki.no: Kirkegata (Skien)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.69939,
+     59.236
+    ]
+   },
+   "properties": {
+    "id": "t1-u3",
+    "navn": "Antenna på Vestre Vealøs",
+    "navn_en": "The mast on Vestre Vealøs",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t1-09",
+    "intro": "Den høye masta på åsen i øst står på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Den kom opp i nitten sekstini.",
+    "intro_en": "The tall mast on the ridge to the east stands on top of Vestre Vealøs, almost five hundred metres above sea level. It went up in nineteen sixty-nine.",
+    "meny": [
+     {
+      "tittel": "En annen Kjentmann-tur",
+      "tekst": "Opp dit går Kjentmann-tur tre, fra Lensmannsseter forbi Vealøskapellet. Fra toppen ser man helt ut til fjordene i Grenland.",
+      "tittel_en": "Another Kjentmann tour",
+      "tekst_en": "Kjentmann tour three goes up there, from Lensmannsseter past the Vealøs chapel. From the top you can see all the way out to the Grenland fjords."
+     }
+    ],
+    "kilde": "Kjentmann tur 3; Kartverket stedsnavn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.60764,
+     59.22418
+    ]
+   },
+   "properties": {
+    "id": "t1-u4",
+    "navn": "Gjerpen kirke",
+    "navn_en": "Gjerpen Church",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t1-02",
+    "intro": "Nede i dalen ser du Gjerpen kirke. Den første kirka her var av kalkstein og ble bygd rundt år elleve hundre og femti.",
+    "intro_en": "Down in the valley you can see Gjerpen Church. The first church here was built of limestone around the year eleven fifty.",
+    "meny": [
+     {
+      "tittel": "En annen Kjentmann-tur",
+      "tekst": "Kjentmann-tur to starter ved kirka og går gjennom tre tusen år med historie i Gjerpendalen: helleristninger, gravhauger og gamle gårder.",
+      "tittel_en": "Another Kjentmann tour",
+      "tekst_en": "Kjentmann tour two starts at the church and passes through three thousand years of history in the Gjerpen valley: rock carvings, burial mounds and old farms."
+     }
+    ],
+    "kilde": "Kjentmann tur 2; Kartverket stedsnavn"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.61614,
+     59.22871
+    ]
+   },
+   "properties": {
+    "id": "t1-u5",
+    "navn": "Børsesjø",
+    "navn_en": "Lake Børsesjø",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t1-02",
+    "intro": "Den grunne sjøen i bunnen av dalen er Børsesjø. I dag er den et naturreservat fullt av fugl, men den var en gang mye større, før folk tappet den for å få mer jord.",
+    "intro_en": "The shallow lake at the bottom of the valley is Børsesjø. Today it is a nature reserve full of birds, but it was once much larger, before people drained it to get more farmland.",
+    "meny": [
+     {
+      "tittel": "Fem tusen på isen",
+      "tekst": "To ganger, i atten åttifem og i nitten hundre og ti, sto rundt fem tusen mennesker på isen der nede og så på skøyteløp. I nitten ti vant selveste Oscar Mathisen. Hele historien om sjøen får du på Kjentmann-tur to.",
+      "tittel_en": "Five thousand on the ice",
+      "tekst_en": "Twice, in eighteen eighty-five and in nineteen ten, about five thousand people stood on the ice down there watching speed skating. In nineteen ten the great Oscar Mathisen won. You get the whole story of the lake on Kjentmann tour two."
+     }
+    ],
+    "kilde": "Kjentmann tur 2 (Kragerø Tidende 11.3.1885, Morgenbladet 9.2.1910)"
+   }
   }
  ]
 }

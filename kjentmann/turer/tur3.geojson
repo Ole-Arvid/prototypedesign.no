@@ -1087,6 +1087,93 @@
     "lyd": "lyd/t3-05.mp3",
     "lyd_en": "lyd/en/t3-05.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.60605,
+     59.2105
+    ]
+   },
+   "properties": {
+    "id": "t3-u1",
+    "navn": "Skien kirke",
+    "navn_en": "Skien Church",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t3-05",
+    "intro": "Ser du de to spisse tårnene nede i byen? Det er Skien kirke, også kalt Grenlandskatedralen. Tårnene er sekstiåtte meter høye, og kirka ligger høyt over sentrum.",
+    "intro_en": "Can you see the two pointed towers down in the town? That is Skien Church, also called the Grenland Cathedral. The towers are sixty-eight metres tall, and the church stands high above the town centre.",
+    "meny": [
+     {
+      "tittel": "Bybrannen og den nye kirka",
+      "tekst": "I atten åttiseks brant store deler av Skien. Den gamle kirka på torget gikk tapt i brannen. Den nye kirka ble tegnet av arkitekt Hagbarth Schytte-Berg i nygotisk stil, med tyske kirker som forbilde, og den ble innviet trettiførste august atten nittifire. Den regnes som en av de mest monumentale kirkene i landet.",
+      "tittel_en": "The town fire and the new church",
+      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country."
+     }
+    ],
+    "kilde": "Store norske leksikon: Skien kirke; lokalhistoriewiki.no: Kirkegata (Skien)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.63283,
+     59.11765
+    ]
+   },
+   "properties": {
+    "id": "t3-u2",
+    "navn": "Herøya",
+    "navn_en": "Herøya",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t3-05",
+    "intro": "Langt i sør, der elva møter Frierfjorden, ser du industrien på Herøya ved Porsgrunn. En gang var det bare noen små gårder her, og mange harer, som trolig ga øya navnet.",
+    "intro_en": "Far to the south, where the river meets the Frierfjord, you can see the industry on Herøya by Porsgrunn. Once there were only a few small farms here, and many hares, which probably gave the island its name.",
+    "meny": [
+     {
+      "tittel": "Kunstgjødsel fra Herøya",
+      "tekst": "Norsk Hydro kjøpte grunnen alt i nitten sytten. Fra februar nitten tjueåtte bygde de en salpeterfabrikk for kunstgjødsel, og bare seksten måneder senere sto den ferdig. Fabrikken vokste og vokste, og i nitten seksti arbeidet seks tusen fem hundre mennesker der. Herøya ble landets største industriarbeidsplass.",
+      "tittel_en": "Fertiliser from Herøya",
+      "tekst_en": "Norsk Hydro bought the land as early as nineteen seventeen. From February nineteen twenty-eight they built a saltpetre factory for fertiliser, and only sixteen months later it was finished. The plant kept growing, and in nineteen sixty six thousand five hundred people worked there. Herøya became the largest industrial workplace in the country."
+     }
+    ],
+    "kilde": "lokalhistoriewiki.no: Eidanger Salpeterfabriker og Herøya (Porsgrunn); Hydro: 1928 – nær markedet"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.64626,
+     59.27023
+    ]
+   },
+   "properties": {
+    "id": "t3-u3",
+    "navn": "Blåfjell",
+    "navn_en": "Blåfjell",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t3-05",
+    "intro": "Den skogkledde toppen i nord er Blåfjell, fire hundre og femtifire meter over havet.",
+    "intro_en": "The wooded summit to the north is Blåfjell, four hundred and fifty-four metres above sea level.",
+    "meny": [
+     {
+      "tittel": "En annen Kjentmann-tur",
+      "tekst": "Kjentmann-tur én går dit opp, fra Toras hytte gjennom Gunnborgdalen, forbi husmannsplasser og familien som dro til Amerika i atten førtisju.",
+      "tittel_en": "Another Kjentmann tour",
+      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven."
+     }
+    ],
+    "kilde": "Kjentmann tur 1; Kartverket stedsnavn"
+   }
   }
  ]
 }
