@@ -48,8 +48,8 @@
   "id": "km-art-bergkunst",
   "type": "art",
   "navn": "Bergkunst",
-  "intro": "Bergkunst er helleristninger, figurer som er hugget inn i berget. Her i Gjerpen er det mest skålgroper og skip fra bronsealderen. Ikke gå på dem, og ikke mal dem opp.",
-  "intro_en": "Rock art means carvings cut into the bedrock. Here in Gjerpen they are mostly cup marks and ships from the Bronze Age. Please do not walk on them or paint them.",
+  "intro": "Bergkunst er helleristninger, figurer som er hugget inn i berget. I Sør-Norge er det ofte skålgroper og skip fra bronsealderen. Ikke gå på dem, og ikke mal dem opp.",
+  "intro_en": "Rock art means carvings cut into the bedrock. In southern Norway they are often cup marks and ships from the Bronze Age. Please do not walk on them or paint them.",
   "lyd": "lyd/km-art-bergkunst.mp3",
   "lyd_en": "lyd/en/km-art-bergkunst.mp3"
  },
@@ -75,8 +75,8 @@
   "id": "km-art-prestegard",
   "type": "art",
   "navn": "Prestegård",
-  "intro": "Prestegården var gården der sognepresten bodde og drev gårdsbruk. Her i Gjerpen hørte den til kirka helt fra middelalderen.",
-  "intro_en": "The vicarage was the farm where the parish priest lived and farmed. Here in Gjerpen it has belonged to the church since the Middle Ages.",
+  "intro": "Prestegården var gården der sognepresten bodde og drev gårdsbruk. Mange prestegårder har hørt til kirka helt fra middelalderen.",
+  "intro_en": "The vicarage was the farm where the parish priest lived and farmed. Many vicarages have belonged to the church since the Middle Ages.",
   "lyd": "lyd/km-art-prestegard.mp3",
   "lyd_en": "lyd/en/km-art-prestegard.mp3"
  },
@@ -93,8 +93,8 @@
   "id": "km-art-kullfremstillingsanlegg",
   "type": "art",
   "navn": "Kullfremstillingsanlegg",
-  "intro": "Her har det vært en kullmile eller ei kullgrop. Folk brente ved til trekull, som gikk til jernverk og smeltehytter, i Gjerpen mest til Fossum jernverk. I dag ses stedet som en rund, flat plass eller ei grop med svart jord.",
-  "intro_en": "There was a charcoal kiln or charcoal pit here. People burned wood into charcoal, which went to ironworks and smelting works, in Gjerpen mostly to the Fossum ironworks. Today the spot shows as a round, flat place or a pit with black soil.",
+  "intro": "Her har det vært en kullmile eller ei kullgrop. Folk brente ved til trekull, som gikk til jernverk, gruver og smeltehytter. I dag ses stedet som en rund, flat plass eller ei grop med svart jord.",
+  "intro_en": "There was a charcoal kiln or charcoal pit here. People burned wood into charcoal, which went to ironworks, mines and smelting works. Today the spot shows as a round, flat place or a pit with black soil.",
   "lyd": "lyd/km-art-kullfremstillingsanlegg.mp3",
   "lyd_en": "lyd/en/km-art-kullfremstillingsanlegg.mp3"
  },
