@@ -64,6 +64,14 @@ small{color:var(--mut)}
 #bar i{display:block;height:100%;width:0;background:var(--acc)}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:1200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;display:none;max-width:90vw}
 #me{width:16px;height:16px;border-radius:50%;background:#1e88e5;border:3px solid #fff;box-shadow:0 0 0 2px #1e88e555}
+.meBox{position:relative;width:16px;height:16px}
+.kjegle{position:absolute;left:-42px;top:-42px;width:100px;height:100px;pointer-events:none;display:none;transform-origin:50% 50%}
+#neste{position:fixed;left:8px;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:940;max-width:420px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 1px 6px #0004;padding:6px 12px;display:flex;align-items:center;gap:10px;font-size:15px}
+#neste[hidden]{display:none}
+#kart:has(#neste:not([hidden])) #toast{top:calc(172px + env(safe-area-inset-top))}
+#kart:has(#neste:not([hidden])) #kmLegende{top:calc(170px + env(safe-area-inset-top))}
+#nPil{width:40px;height:40px;flex:none;transition:transform .2s}
+#nTekst{flex:1;line-height:1.25}#nTekst small{display:block;color:#4b534e;font-size:12px}
 #kmKnapp.on{background:#7c2d12;color:#fff}
 #kmLegende{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:950;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px #0004;font-size:14px;max-width:70vw}
 #kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
@@ -84,6 +92,7 @@ small{color:var(--mut)}
     <button id="kmKnapp" aria-pressed="false" data-s="kmknapp"></button>
   </div>
   <div id="kmLegende" hidden></div>
+  <div id="neste" hidden><svg id="nPil" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#16302b"/><path d="M20 6 L29 30 L20 25 L11 30 Z" fill="#e8a33d"/></svg><div id="nTekst"></div></div>
   <section id="panel">
     <h2 id="pNavn"></h2>
     <small id="pKort"></small>
@@ -145,7 +154,7 @@ const S = {
   kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
-  lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ",
+  lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ", nesteP:"Neste post: ", luft:"i luftlinje", pekTlf:"Pila viser retningen – hold telefonen flatt.", kartRetn:"Pila viser retningen på kartet (nord opp).", ferdig:"Alle postene er besøkt – fin tur!",
   ingenTur:"Fant ikke turen. Er du uten nett og har ikke lastet den ned?", ingenGps:"GPS er ikke tilgjengelig her", gpsFeil:"GPS-feil: ",
   ingenCache:"Nettleseren støtter ikke lagring for bruk uten nett.", laster:(a,b)=>`Laster ned ${a} kartbiter og ${b} lydklipp …`,
   fullt:"Telefonen har ikke plass til hele kartet. Historiene virker likevel, og kartet vises der du har dekning.",
@@ -159,7 +168,7 @@ const S = {
   kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
-  lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ",
+  lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ", nesteP:"Next stop: ", luft:"as the crow flies", pekTlf:"The arrow shows the way – hold the phone flat.", kartRetn:"The arrow shows the direction on the map (north up).", ferdig:"You have visited every stop – well done!",
   ingenTur:"Could not find the tour. Are you offline without having downloaded it?", ingenGps:"GPS is not available here", gpsFeil:"GPS error: ",
   ingenCache:"This browser cannot store the tour for offline use.", laster:(a,b)=>`Downloading ${a} map tiles and ${b} audio clips …`,
   fullt:"Your phone does not have room for the whole map. The stories still work, and the map shows where you have coverage.",
@@ -346,15 +355,15 @@ const dist=(a,b,c,d)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);con
 let vekk=null;
 async function holdVaaken(){ try{ if("wakeLock" in navigator && watch!==null && document.visibilityState==="visible" && !vekk){ vekk=await navigator.wakeLock.request("screen"); vekk.addEventListener("release",()=>{vekk=null;}); } }catch(e){} }
 document.addEventListener("visibilitychange",holdVaaken);
-function stopGps(){ if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); if(vekk){vekk.release().catch(()=>{});vekk=null;} }
+function stopGps(){ $("neste").hidden=true; if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); if(vekk){vekk.release().catch(()=>{});vekk=null;} }
 $("gps").onclick=()=>{
   if (watch!==null) return stopGps();
   if (!navigator.geolocation) return toast(s_("ingenGps"));
-  $("gps").classList.add("on"); let first=true;
+  $("gps").classList.add("on"); let first=true; startKompass();
   watch=navigator.geolocation.watchPosition(pos=>{
     const la=pos.coords.latitude, lo=pos.coords.longitude;
-    lagrePos(la,lo);
-    if(!meMarker) meMarker=L.marker([la,lo],{icon:L.divIcon({className:"",html:'<div id="me"></div>',iconSize:[16,16]})}).addTo(map); else meMarker.setLatLng([la,lo]);
+    lagrePos(la,lo); minLa=la; minLo=lo;
+    if(!meMarker) meMarker=L.marker([la,lo],{icon:L.divIcon({className:"",html:'<div class="meBox"><svg class="kjegle" id="kjegle" viewBox="0 0 100 100"><defs><radialGradient id="kg"><stop offset="0" stop-color="#1e88e5" stop-opacity=".55"/><stop offset="1" stop-color="#1e88e5" stop-opacity="0"/></radialGradient></defs><path d="M50 50 L32 4 A48 48 0 0 1 68 4 Z" fill="url(#kg)"/></svg><div id="me"></div></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map); else meMarker.setLatLng([la,lo]); visKjegle();
     if(first){ map.setView([la,lo],16); first=false; }
     const r=+$("modus").value;
     (data?.features||[]).forEach(f=>{
@@ -362,9 +371,45 @@ $("gps").onclick=()=>{
       const [flo,fla]=f.geometry.coordinates, id=f.properties.id;
       if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast(s_("naermer")+T(f.properties,"navn")); if(navigator.vibrate) navigator.vibrate([400,150,400,150,600]); if(autoLes) openStory(f); }
     });
+    oppdaterNeste();
   }, err=>{ toast(s_("gpsFeil")+err.message); stopGps(); }, {enableHighAccuracy:true,maximumAge:5000});
   holdVaaken();
 };
+
+// Misvisning (grader øst) fra World Magnetic Model 2025 for 2027.0, rutenett 57–72°N × 4–32°Ø (2° lengde). Endrer seg ca. 0,1–0,2°/år.
+const DEKL={la0:57,lo0:4,dlo:2,v:[[2.4,3.1,3.9,4.6,5.3,5.9,6.6,7.2,7.9,8.5,9.1,9.7,10.3,10.9,11.4],[2.4,3.2,3.9,4.6,5.4,6.1,6.8,7.5,8.1,8.8,9.4,10.1,10.7,11.3,11.9],[2.4,3.2,4.0,4.7,5.5,6.2,7.0,7.7,8.4,9.1,9.8,10.4,11.1,11.7,12.3],[2.3,3.2,4.0,4.8,5.6,6.4,7.2,7.9,8.7,9.4,10.1,10.8,11.5,12.2,12.8],[2.3,3.2,4.1,4.9,5.7,6.6,7.4,8.2,9.0,9.7,10.5,11.2,11.9,12.6,13.3],[2.3,3.2,4.1,5.0,5.9,6.7,7.6,8.4,9.2,10.1,10.8,11.6,12.4,13.1,13.9],[2.3,3.3,4.2,5.1,6.0,6.9,7.8,8.7,9.6,10.4,11.2,12.0,12.8,13.6,14.4],[2.3,3.3,4.3,5.3,6.2,7.1,8.1,9.0,9.9,10.8,11.6,12.5,13.3,14.1,14.9],[2.4,3.4,4.4,5.4,6.4,7.3,8.3,9.3,10.2,11.1,12.0,12.9,13.8,14.7,15.5],[2.4,3.5,4.5,5.5,6.6,7.6,8.6,9.6,10.5,11.5,12.5,13.4,14.3,15.2,16.1],[2.4,3.5,4.6,5.7,6.8,7.8,8.9,9.9,10.9,11.9,12.9,13.9,14.8,15.8,16.7],[2.5,3.6,4.8,5.9,7.0,8.1,9.1,10.2,11.3,12.3,13.3,14.4,15.4,16.3,17.3],[2.6,3.8,4.9,6.1,7.2,8.3,9.4,10.6,11.7,12.7,13.8,14.9,15.9,16.9,17.9],[2.7,3.9,5.1,6.3,7.4,8.6,9.8,10.9,12.1,13.2,14.3,15.4,16.4,17.5,18.5],[2.8,4.0,5.3,6.5,7.7,8.9,10.1,11.3,12.5,13.6,14.8,15.9,17.0,18.1,19.2],[3.0,4.2,5.5,6.7,8.0,9.2,10.5,11.7,12.9,14.1,15.3,16.4,17.6,18.7,19.8]]};
+
+function misvisning(la,lo){ const D=DEKL, y=Math.min(Math.max(la-D.la0,0),D.v.length-1.001), x=Math.min(Math.max((lo-D.lo0)/D.dlo,0),D.v[0].length-1.001);
+  const i=Math.floor(y), j=Math.floor(x), fy=y-i, fx=x-j, v=D.v;
+  return v[i][j]*(1-fx)*(1-fy)+v[i][j+1]*fx*(1-fy)+v[i+1][j]*(1-fx)*fy+v[i+1][j+1]*fx*fy; }
+let retning=null, minLa=null, minLo=null, kompassPaa=false;
+function skjermVinkel(){ return (screen.orientation&&screen.orientation.angle)||window.orientation||0; }
+function settRetning(magnetisk){ // magnetisk kurs (grader fra magnetisk nord) -> sann kurs
+  let h=magnetisk+skjermVinkel(); if(minLa!==null) h+=misvisning(minLa,minLo);
+  retning=((h%360)+360)%360; visKjegle(); oppdaterNeste(); }
+function visKjegle(){ const k=document.getElementById("kjegle"); if(!k) return; if(retning===null){k.style.display="none";return;} k.style.display="block"; k.style.transform=`rotate(${retning}deg)`; }
+function startKompass(){
+  if(kompassPaa) return; kompassPaa=true;
+  const lytt=()=>{
+    if("ondeviceorientationabsolute" in window) addEventListener("deviceorientationabsolute",e=>{ if(e.alpha!==null) settRetning(360-e.alpha); },true);
+    addEventListener("deviceorientation",e=>{ if(typeof e.webkitCompassHeading==="number") settRetning(e.webkitCompassHeading);
+      else if(!("ondeviceorientationabsolute" in window) && e.absolute && e.alpha!==null) settRetning(360-e.alpha); },true);
+  };
+  if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function")
+    DeviceOrientationEvent.requestPermission().then(lytt,lytt); else lytt();
+}
+function peiling(a,b,c,d){ const r=x=>x*Math.PI/180, y=Math.sin(r(d-b))*Math.cos(r(c)), x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b)); return (Math.atan2(y,x)*180/Math.PI+360)%360; }
+function oppdaterNeste(){
+  const box=$("neste"); if(watch===null||minLa===null||!data){ box.hidden=true; return; }
+  const poster=data.features.filter(f=>f.geometry.type==="Point");
+  const f=poster.find(f=>!varslet.has(f.properties.id));
+  box.hidden=false;
+  if(!f){ $("nPil").style.visibility="hidden"; $("nTekst").textContent=s_("ferdig"); return; }
+  const [flo,fla]=f.geometry.coordinates, m=dist(minLa,minLo,fla,flo), b=peiling(minLa,minLo,fla,flo);
+  const avst=m<1000?Math.round(m/10)*10+" m":(m/1000).toFixed(1).replace(".",LANG==="no"?",":".")+" km";
+  $("nPil").style.visibility="visible"; $("nPil").style.transform=`rotate(${retning===null?b:b-retning}deg)`;
+  $("nTekst").innerHTML=`<b>${s_("nesteP")}${T(f.properties,"navn")}</b> · ${avst} ${s_("luft")}<small>${retning===null?s_("kartRetn"):s_("pekTlf")}</small>`;
+}
 
 // ---------- Nedlasting for bruk uten dekning ----------
 function fliser(fc, mal){
