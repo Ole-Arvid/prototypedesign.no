@@ -17,7 +17,8 @@ def fliser(fc):
     for f in fc["features"]:
         c = f["geometry"]["coordinates"]
         if f["geometry"]["type"] == "Point":
-            pts.append(c)
+            if not f["properties"].get("utsikt"):
+                pts.append(c)
         else:
             pts += [p for i, p in enumerate(c) if i % 4 == 0 or i == len(c) - 1]
     ut = set()
