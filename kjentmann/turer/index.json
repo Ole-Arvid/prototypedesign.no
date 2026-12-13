@@ -16,7 +16,16 @@
   "start_en": "Car park at Toras hytte, Siljanvegen",
   "intro_en": "From Toras hytte up through Gunnborgdalen to the view from Blåfjell. Crofters, emigrants to America, an old summer farm, and the Blåfjell shelter at the top.",
   "lyd": "lyd/om-tur1.mp3",
-  "lyd_en": "lyd/en/om-tur1.mp3"
+  "lyd_en": "lyd/en/om-tur1.mp3",
+  "startpunkt": [
+   59.23777,
+   9.63413
+  ],
+  "sted": "Gjerpen, Skien",
+  "sted_en": "Gjerpen, Skien",
+  "fylke": "Telemark",
+  "kilder": "Gamle Gjerpen (gamlegjerpen.no), Terje Christensen: Gjerpen bygds historie, Gjerpen kirkebok, Riksantikvaren, Kartverket. Stien er merket av Skien Turlag (DNT).",
+  "kilder_en": "Gamle Gjerpen (gamlegjerpen.no), Terje Christensen: Gjerpen bygds historie, Gjerpen parish register, Riksantikvaren, Kartverket. The trail is marked by Skien Turlag (DNT)."
  },
  {
   "id": "tur2",
@@ -61,7 +70,16 @@
   "start_en": "Gjerpen church",
   "intro_en": "A round trip of about six kilometres on roads and gravel roads. We start and finish at Gjerpen church and walk through three thousand years of history: rock carvings, burial mounds, Viking Age finds and old farms.",
   "lyd": "lyd/om-tur2.mp3",
-  "lyd_en": "lyd/en/om-tur2.mp3"
+  "lyd_en": "lyd/en/om-tur2.mp3",
+  "startpunkt": [
+   59.2241,
+   9.60759
+  ],
+  "sted": "Gjerpen, Skien",
+  "sted_en": "Gjerpen, Skien",
+  "fylke": "Telemark",
+  "kilder": "Riksantikvaren (Kulturminnesøk), Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Nasjonalbiblioteket (gamle aviser), Gjerpen historielag, forvaltningsplanen for Børsesjø naturreservat.",
+  "kilder_en": "Riksantikvaren (Kulturminnesøk), Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, the National Library (old newspapers), Gjerpen historielag, the management plan for Børsesjø nature reserve."
  },
  {
   "id": "tur3",
@@ -80,7 +98,16 @@
   "start_en": "Car park at Lensmannsseter",
   "intro_en": "From Lensmannsseter through the lush summer-farm country, past the Vealøs chapel and Bjønnemyr, and all the way up to the mast on Vestre Vealøs with a view over all of Grenland.",
   "lyd": "lyd/om-tur3.mp3",
-  "lyd_en": "lyd/en/om-tur3.mp3"
+  "lyd_en": "lyd/en/om-tur3.mp3",
+  "startpunkt": [
+   59.22705,
+   9.66752
+  ],
+  "sted": "Gjerpen, Skien",
+  "sted_en": "Gjerpen, Skien",
+  "fylke": "Telemark",
+  "kilder": "Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Riksantikvaren, Visit Telemark, Kartverket. Stien er merket av Skien Turlag (DNT).",
+  "kilder_en": "Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Riksantikvaren, Visit Telemark, Kartverket. The trail is marked by Skien Turlag (DNT)."
  },
  {
   "id": "tur4",
@@ -99,6 +126,15 @@
   "start_en": "Car park at Kongsberg ski centre, Funkelia",
   "intro_en": "An easy loop from the ski centre at Funkelia over Storåsen in the silver town of Kongsberg: old meadows and stone walls, the ski jump at Persløkka, Rundetjern, the view from Beckerkjøkkenet and the royal monograms in the rock face at Håvet.",
   "lyd": "lyd/om-tur4.mp3",
-  "lyd_en": "lyd/en/om-tur4.mp3"
+  "lyd_en": "lyd/en/om-tur4.mp3",
+  "startpunkt": [
+   59.66255,
+   9.62297
+  ],
+  "sted": "Kongsberg",
+  "sted_en": "Kongsberg",
+  "fylke": "Buskerud",
+  "kilder": "Lågdalsmuseet og lokalhistoriewiki.no (Kulturminneløypa), Riksantikvaren, Store norske leksikon, Kartverket. Stien er skiltet av Kongsberg og Omegns Turistforening (DNT) og Kongsberg kommune.",
+  "kilder_en": "Lågdalsmuseet and lokalhistoriewiki.no (the heritage trail), Riksantikvaren, Store norske leksikon, Kartverket. The trail is signposted by the Kongsberg Trekking Association (DNT) and Kongsberg municipality."
  }
 ]
