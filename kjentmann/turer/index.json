@@ -192,5 +192,30 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur6.mp3",
   "lyd_en": "lyd/en/om-tur6.mp3"
+ },
+ {
+  "id": "tur7",
+  "navn": "Over Lifjell: Seljord – Bø",
+  "kort": "8,5 km bomvei med bil + 22,7 km til fots · ca. 900 høydemeter · én vei",
+  "start": "Lakshøl Bruk, Seljord (bil til Grimås, gå til Jønnbu)",
+  "intro": "Fra den gamle mølla i Seljord, opp bomveien gjennom Grunningsdalen der svartedauden tømte dalen, og til fots over Lifjell til Jønnbu. Laksen og sjøormen, soldatene med tyfus, kullgropene, et bogastelle for pil og bue, middelalderstøylen på Sonstul, grensestriden om Hollane og gjeterne på Øysteinnatten. Turen går én vei: ha en bil på Jønnbu.",
+  "fil": "turer/tur7.geojson",
+  "senter": [
+   59.505,
+   8.83
+  ],
+  "navn_en": "Across Lifjell: Seljord – Bø",
+  "kort_en": "8.5 km toll road by car + 22.7 km on foot · about 900 m of climbing · one way",
+  "start_en": "Lakshøl Bruk, Seljord (drive to Grimås, walk to Jønnbu)",
+  "intro_en": "From the old mill in Seljord, up the toll road through Grunningsdalen where the Black Death emptied the valley, then on foot across Lifjell to Jønnbu. The salmon and the lake serpent, the soldiers with typhus, the charcoal pits, a bow hunter's hide, the medieval summer farm at Sonstul, the boundary dispute over Hollane and the shepherds on Øysteinnatten. The tour goes one way: leave a car at Jønnbu.",
+  "startpunkt": [
+   59.49919,
+   8.63709
+  ],
+  "sted": "Seljord og Lifjell",
+  "sted_en": "Seljord and Lifjell",
+  "fylke": "Telemark",
+  "kilder": "Riksantikvaren (Kulturminnesøk), Kartverket, Nasjonalbiblioteket (Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord sogelag, Seljord kommune, Visit Telemark, Skagerak Kraft. Stiene er merket av de lokale turlagene.",
+  "kilder_en": "Riksantikvaren (Kulturminnesøk), Kartverket, the National Library of Norway (the newspapers Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord local history society, Seljord municipality, Visit Telemark, Skagerak Kraft. The trails are marked by the local trekking associations."
  }
 ]
