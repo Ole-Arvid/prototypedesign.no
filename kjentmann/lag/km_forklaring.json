@@ -93,8 +93,8 @@
   "id": "km-art-kullfremstillingsanlegg",
   "type": "art",
   "navn": "Kullfremstillingsanlegg",
-  "intro": "Her har det vært en kullmile. Folk brente ved til trekull, og mye av kullet i Gjerpen gikk til Fossum jernverk. I dag ses kullmila som en rund, flat plass med svart jord.",
-  "intro_en": "There was a charcoal kiln here. People burned wood into charcoal, and much of the charcoal in Gjerpen went to the Fossum ironworks. Today the kiln shows as a round, flat spot with black soil.",
+  "intro": "Her har det vært en kullmile eller ei kullgrop. Folk brente ved til trekull, som gikk til jernverk og smeltehytter, i Gjerpen mest til Fossum jernverk. I dag ses stedet som en rund, flat plass eller ei grop med svart jord.",
+  "intro_en": "There was a charcoal kiln or charcoal pit here. People burned wood into charcoal, which went to ironworks and smelting works, in Gjerpen mostly to the Fossum ironworks. Today the spot shows as a round, flat place or a pit with black soil.",
   "lyd": "lyd/km-art-kullfremstillingsanlegg.mp3",
   "lyd_en": "lyd/en/km-art-kullfremstillingsanlegg.mp3"
  },
@@ -106,6 +106,20 @@
   "intro_en": "There was mining here. People broke ore or stone out of the rock, and there may be prospecting pits, mine shafts or spoil heaps nearby.",
   "lyd": "lyd/km-art-bergverk-gruveanlegg.mp3",
   "lyd_en": "lyd/en/km-art-bergverk-gruveanlegg.mp3"
+ },
+ {
+  "id": "km-art-steinbrudd",
+  "type": "art",
+  "navn": "Steinbrudd",
+  "intro": "Et steinbrudd er et sted der folk har brutt løs stein fra fjellet, til bygging, til kvernsteiner eller for å lete etter malm.",
+  "intro_en": "A quarry is a place where people broke stone out of the rock, for building, for millstones or in search of ore."
+ },
+ {
+  "id": "km-art-jernbaneanlegg",
+  "type": "art",
+  "navn": "Jernbaneanlegg",
+  "intro": "Dette er et jernbaneanlegg, for eksempel en stasjon eller en del av en gammel jernbanelinje, som er registrert som kulturminne.",
+  "intro_en": "This is a railway site, such as a station or part of an old railway line, registered as part of our heritage."
  },
  {
   "id": "km-art-veganlegg",
