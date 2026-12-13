@@ -96,6 +96,7 @@ small{color:var(--mut)}
 #kmLegende{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:950;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px #0004;font-size:14px;max-width:70vw}
 #kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
 .kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
+.ut{width:30px;height:30px;border-radius:50%;border:3px dashed #0e7490;background:#fffffff0;font:16px/24px system-ui;text-align:center;box-shadow:0 1px 4px #0005}
 .nr{width:26px;height:26px;border-radius:50%;border:3px solid #fff;color:#fff;font:600 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px #0006}
 </style>
 <div id="kart" hidden>
@@ -162,7 +163,8 @@ const KAT = {
   ruin:{navn:"Ruin / tuft",navn_en:"Ruin / remains",farge:"#c0392b"}, seter:{navn:"Seter / støl",navn_en:"Summer farm",farge:"#e67e22"},
   utvandring:{navn:"Utvandret til Amerika",navn_en:"Emigrated to America",farge:"#8e44ad"}, natur:{navn:"Natur / landskap",navn_en:"Nature / landscape",farge:"#27ae60"},
   kulturminne:{navn:"Kulturminne",navn_en:"Heritage site",farge:"#2563eb"}, sagn:{navn:"Sagn",navn_en:"Legend",farge:"#d4a017"},
-  funn:{navn:"Funnsted",navn_en:"Find site",farge:"#8d5a2b"}, gard:{navn:"Gård / bygning",navn_en:"Farm / building",farge:"#546e7a"}
+  funn:{navn:"Funnsted",navn_en:"Find site",farge:"#8d5a2b"}, gard:{navn:"Gård / bygning",navn_en:"Farm / building",farge:"#546e7a"},
+  utsikt:{navn:"Utsikt – det du ser fra stien",navn_en:"View – what you see from the trail",farge:"#0e7490"}
 };
 // ---------- Språk: norsk / engelsk ----------
 const S = {
@@ -287,7 +289,8 @@ async function visTur(id){
   oppdaterStatus();
   if (!map){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
-    bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,attribution:"© Kartverket"}).addTo(map);
+    L.tileLayer(TILE,{maxZoom:18,zIndex:0}).addTo(map); // nettkart under, for områder uten lagrede kartbiter
+    bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,zIndex:1,attribution:"© Kartverket"}).addTo(map);
     lag=L.layerGroup().addTo(map);
     if(kmPaa) kmSett(true);
   }
@@ -295,18 +298,26 @@ async function visTur(id){
   setTimeout(()=>map.invalidateSize(),50);
   try{ data = await (await fetch(tur.fil)).json(); }
   catch(e){ toast(s_("ingenTur")); return; }
-  lag.clearLayers(); let nr=0;
+  lag.clearLayers(); let nr=0; const sti=[];
+  const pkt=id=>data.features.find(x=>x.properties&&x.properties.id===id);
   data.features.forEach(f=>{
     const p=f.properties;
     if (f.geometry.type==="LineString"){
-      L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{color:"#d62828",weight:5,opacity:.85,dashArray:"10 6"}).addTo(lag); return;
+      sti.push(L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{color:"#d62828",weight:5,opacity:.85,dashArray:"10 6"}).addTo(lag)); return;
     }
-    nr++; const [lon,lat]=f.geometry.coordinates;
-    L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
+    const [lon,lat]=f.geometry.coordinates;
+    if (p.utsikt){
+      const fra=pkt(p.fra); if(fra){ const [flo,fla]=fra.geometry.coordinates; L.polyline([[fla,flo],[lat,lon]],{color:"#0e7490",weight:2,opacity:.7,dashArray:"2 8"}).addTo(lag); }
+      L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[30,30],iconAnchor:[15,15],html:'<div class="ut">👁</div>'}),title:T(p,"navn"),keyboard:true})
+        .on("click",()=>openStory(f)).addTo(lag);
+      return;
+    }
+    nr++;
+    const m=L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
       html:`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:T(p,"navn"),keyboard:true})
-      .on("click",()=>openStory(f)).addTo(lag);
+      .on("click",()=>openStory(f)); sti.push(m); m.addTo(lag);
   });
-  map.fitBounds(L.featureGroup(lag.getLayers()).getBounds(),{padding:[40,40]});
+  map.fitBounds(L.featureGroup(sti).getBounds(),{padding:[40,40]});
 }
 $("omTuren").onclick=()=>{
   if(!tur) return;
@@ -389,7 +400,7 @@ $("gps").onclick=()=>{
     if(first){ map.setView([la,lo],16); first=false; }
     const r=+$("modus").value;
     (data?.features||[]).forEach(f=>{
-      if(f.geometry.type!=="Point") return;
+      if(f.geometry.type!=="Point"||f.properties.utsikt) return;
       const [flo,fla]=f.geometry.coordinates, id=f.properties.id;
       if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast(s_("naermer")+T(f.properties,"navn")); if(navigator.vibrate) navigator.vibrate([400,150,400,150,600]); if(autoLes) openStory(f); }
     });
@@ -423,7 +434,7 @@ function startKompass(){
 function peiling(a,b,c,d){ const r=x=>x*Math.PI/180, y=Math.sin(r(d-b))*Math.cos(r(c)), x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b)); return (Math.atan2(y,x)*180/Math.PI+360)%360; }
 function oppdaterNeste(){
   const box=$("neste"); if(watch===null||minLa===null||!data){ box.hidden=true; return; }
-  const poster=data.features.filter(f=>f.geometry.type==="Point");
+  const poster=data.features.filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt);
   const f=poster.find(f=>!varslet.has(f.properties.id));
   box.hidden=false;
   if(!f){ $("nPil").style.visibility="hidden"; $("nTekst").textContent=s_("ferdig"); return; }
@@ -447,7 +458,7 @@ $("forslag").onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target), v
 // ---------- Nedlasting for bruk uten dekning ----------
 function fliser(fc, mal){
   const pts=[]; fc.features.forEach(f=>{ const c=f.geometry.coordinates;
-    if(f.geometry.type==="Point") pts.push(c); else c.forEach((p,i)=>{ if(i%4===0||i===c.length-1) pts.push(p); }); });
+    if(f.geometry.type==="Point"){ if(!f.properties.utsikt) pts.push(c); } else c.forEach((p,i)=>{ if(i%4===0||i===c.length-1) pts.push(p); }); });
   const set=new Set();
   for (let z=12; z<=17; z++){
     const n=2**z, rad=z>=16?350:700;
