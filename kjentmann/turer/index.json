@@ -164,5 +164,30 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur5.mp3",
   "lyd_en": "lyd/en/om-tur5.mp3"
+ },
+ {
+  "id": "tur6",
+  "navn": "Preikestolen",
+  "kort": "4 km én vei · 8 km tur-retur · ca. 450 høydemeter · nasjonal turiststi",
+  "start": "Preikestolen fjellstue (Basecamp), Preikestolvegen",
+  "intro": "Norges mest kjente fjelltur, til fjellhylla 604 meter over Lysefjorden. Fjellet som het Hyvlatånnå og var landemerke for båtfolket, banksjefen som «oppdaget» det i 1896, sherpaenes steintrapper, sagnet om de sju brødrene og filmskurken på kanten.",
+  "fil": "turer/tur6.geojson",
+  "senter": [
+   58.9887,
+   6.162
+  ],
+  "navn_en": "Preikestolen (Pulpit Rock)",
+  "kort_en": "4 km one way · 8 km return · about 450 m of climbing · national hiking trail",
+  "start_en": "Preikestolen mountain lodge (Basecamp), Preikestolvegen",
+  "intro_en": "Norway's best-known mountain hike, to the rock shelf 604 metres above the Lysefjord. The mountain once called Hyvlatånnå and used as a landmark by boatmen, the bank manager who 'discovered' it in 1896, the Sherpas' stone steps, the legend of the seven brothers and the film villain on the edge.",
+  "startpunkt": [
+   58.99098,
+   6.137343
+  ],
+  "sted": "Lysefjorden, Strand",
+  "sted_en": "Lysefjord, Strand",
+  "fylke": "Rogaland",
+  "kilder": "Store norske leksikon, Fjord Norway, Preikestolen365.com, Stavanger Socialdemokrat, Strandbuen og Fjordingen (Nasjonalbiblioteket), Kartverket. Stien er merket av Stavanger Turistforening (DNT).",
+  "kilder_en": "Store norske leksikon, Fjord Norway, Preikestolen365.com, the newspapers Stavanger Socialdemokrat, Strandbuen and Fjordingen (National Library of Norway), Kartverket. The trail is marked by the Stavanger Trekking Association (DNT)."
  }
 ]
