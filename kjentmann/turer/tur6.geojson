@@ -4974,22 +4974,30 @@
       "tittel": "Hvor går vi?",
       "tekst": "Stien er merket av Stavanger Turistforening, og i tjue-tjue ble den godkjent som nasjonal turiststi. Det er rundt fire kilometer hver vei og vel fire hundre høydemeter opp, med noen bratte bakker. Regn med tre til fire timer tur-retur, og ha med vann, mat og noe varmt å ha på deg, for det kan blåse kaldt på toppen.",
       "tittel_en": "Where are we going?",
-      "tekst_en": "The trail is marked by the Stavanger Trekking Association, and in twenty twenty it was approved as a national hiking trail. It is about four kilometres each way and a little over four hundred metres of climbing, with some steep sections. Allow three to four hours there and back, and bring water, food and something warm, because it can be cold and windy at the top."
+      "tekst_en": "The trail is marked by the Stavanger Trekking Association, and in twenty twenty it was approved as a national hiking trail. It is about four kilometres each way and a little over four hundred metres of climbing, with some steep sections. Allow three to four hours there and back, and bring water, food and something warm, because it can be cold and windy at the top.",
+      "lyd": "lyd/t6-01_1.mp3",
+      "lyd_en": "lyd/en/t6-01_1.mp3"
      },
      {
       "tittel": "Gården Vatne og den gamle hytta",
       "tekst": "Vi står på gården Vatne. Turistforeningen innredet tre rom her alt i nitten tjue, og i nitten førtiseks kjøpte de hele gården. I nitten førtini sto Preikestolhytta ferdig, med førtifire senger. Materialene ble heist opp med taubane fra Refsa nede ved fjorden, to hundre og førti meter opp. Først i nitten sekstien kom det bilvei hit.",
       "tittel_en": "The farm Vatne and the old cabin",
-      "tekst_en": "We are standing on the farm Vatne. The Trekking Association furnished three rooms here as early as nineteen twenty, and in nineteen forty-six they bought the whole farm. In nineteen forty-nine the Preikestolen cabin was finished, with forty-four beds. The materials were hauled up by cableway from Refsa down by the fjord, two hundred and forty metres up. Only in nineteen sixty-one did a road reach this place."
+      "tekst_en": "We are standing on the farm Vatne. The Trekking Association furnished three rooms here as early as nineteen twenty, and in nineteen forty-six they bought the whole farm. In nineteen forty-nine the Preikestolen cabin was finished, with forty-four beds. The materials were hauled up by cableway from Refsa down by the fjord, two hundred and forty metres up. Only in nineteen sixty-one did a road reach this place.",
+      "lyd": "lyd/t6-01_2.mp3",
+      "lyd_en": "lyd/en/t6-01_2.mp3"
      },
      {
       "tittel": "Den gamle veien fra fjorden",
       "tekst": "De første turistene kom ikke med bil. De tok båten fra Stavanger innover Lysefjorden til kaia på Refsa, klatret opp den bratte stien til Refsvatnet, og gikk derfra omtrent den samme stien som vi går i dag.",
       "tittel_en": "The old way up from the fjord",
-      "tekst_en": "The first tourists did not come by car. They took the boat from Stavanger up the Lysefjord to the quay at Refsa, climbed the steep path up to Refsvatnet, and from there walked roughly the same trail we walk today."
+      "tekst_en": "The first tourists did not come by car. They took the boat from Stavanger up the Lysefjord to the quay at Refsa, climbed the steep path up to Refsvatnet, and from there walked roughly the same trail we walk today.",
+      "lyd": "lyd/t6-01_3.mp3",
+      "lyd_en": "lyd/en/t6-01_3.mp3"
      }
     ],
-    "kilde": "Store norske leksikon: Preikestolen; Preikestolen365.com (historie); Kartverket, Tur- og friluftsruter"
+    "kilde": "Store norske leksikon: Preikestolen; Preikestolen365.com (historie); Kartverket, Tur- og friluftsruter",
+    "lyd": "lyd/t6-01.mp3",
+    "lyd_en": "lyd/en/t6-01.mp3"
    }
   },
   {
@@ -5013,10 +5021,14 @@
       "tittel": "Hvorfor trengte stien steiner?",
       "tekst": "Folkemengden har vokst voldsomt. På nitten nittitallet gikk rundt femti tusen i året hit. I tjue-atten var det rundt tre hundre tusen. Så mange føtter sliter ned jorda og lager gjørme og grøfter. Alt i nitten nittitre til nittiseks forsterket lokale entreprenører stien med stein fra området, og så kom sherpaene og gjorde jobben ferdig.",
       "tittel_en": "Why did the trail need stones?",
-      "tekst_en": "The crowds have grown enormously. In the nineteen nineties about fifty thousand people a year walked here. By twenty eighteen it was about three hundred thousand. That many feet wear away the soil and make mud and gullies. As early as nineteen ninety-three to ninety-six local contractors reinforced the path with stone from the area, and then the Sherpas came and finished the job."
+      "tekst_en": "The crowds have grown enormously. In the nineteen nineties about fifty thousand people a year walked here. By twenty eighteen it was about three hundred thousand. That many feet wear away the soil and make mud and gullies. As early as nineteen ninety-three to ninety-six local contractors reinforced the path with stone from the area, and then the Sherpas came and finished the job.",
+      "lyd": "lyd/t6-02_1.mp3",
+      "lyd_en": "lyd/en/t6-02_1.mp3"
      }
     ],
-    "kilde": "Preikestolen365.com (historie)"
+    "kilde": "Preikestolen365.com (historie)",
+    "lyd": "lyd/t6-02.mp3",
+    "lyd_en": "lyd/en/t6-02.mp3"
    }
   },
   {
@@ -5040,16 +5052,22 @@
       "tittel": "Den første turen opp",
       "tekst": "Randulff ville være den første turisten der oppe. Sammen med bokholderen Ole Hausken gikk han opp, og de fikk hjelp av lokale karer som kjente heia: Elling og Guttorm, sønnene til enka på gården, og Fredrik Bratteli fra Neverdalen. Turen tok flere dager. Etter århundreskiftet kom de første turistene, og de syntes turen var både lang og tung.",
       "tittel_en": "The first climb",
-      "tekst_en": "Randulff wanted to be the first tourist up there. Together with the book-keeper Ole Hausken he climbed up, helped by local men who knew the hills: Elling and Guttorm, the sons of the widow on the farm, and Fredrik Bratteli from Neverdalen. The trip took several days. After the turn of the century the first tourists came, and they found the walk both long and hard."
+      "tekst_en": "Randulff wanted to be the first tourist up there. Together with the book-keeper Ole Hausken he climbed up, helped by local men who knew the hills: Elling and Guttorm, the sons of the widow on the farm, and Fredrik Bratteli from Neverdalen. The trip took several days. After the turn of the century the first tourists came, and they found the walk both long and hard.",
+      "lyd": "lyd/t6-03_1.mp3",
+      "lyd_en": "lyd/en/t6-03_1.mp3"
      },
      {
       "tittel": "Merkingen av stien",
       "tekst": "Stavanger Turistforening merket stien i nitten tjueen. Fra nitten tjuefem ble gården Torsnes nede ved fjorden turiststasjon, og den var i drift helt til nitten sekstitallet.",
       "tittel_en": "Marking the trail",
-      "tekst_en": "The Stavanger Trekking Association marked the trail in nineteen twenty-one. From nineteen twenty-five the farm Torsnes down by the fjord became a tourist station, and it stayed open right up to the nineteen sixties."
+      "tekst_en": "The Stavanger Trekking Association marked the trail in nineteen twenty-one. From nineteen twenty-five the farm Torsnes down by the fjord became a tourist station, and it stayed open right up to the nineteen sixties.",
+      "lyd": "lyd/t6-03_2.mp3",
+      "lyd_en": "lyd/en/t6-03_2.mp3"
      }
     ],
-    "kilde": "Preikestolen365.com (historie); Fjord Tours: Preikestolen – historie og turtips"
+    "kilde": "Preikestolen365.com (historie); Fjord Tours: Preikestolen – historie og turtips",
+    "lyd": "lyd/t6-03.mp3",
+    "lyd_en": "lyd/en/t6-03.mp3"
    }
   },
   {
@@ -5073,10 +5091,14 @@
       "tittel": "Gårdene ved Lysefjorden",
       "tekst": "Rundt Preikestolen lå det noen få små gårder: Vatne der vi startet, Torsnes og Neverdalen. Jorda var skrinn, og alt måtte bæres opp fra fjorden. Det meste av heia var beite, og folk levde av noen få dyr, fiske og det de kunne høste.",
       "tittel_en": "The farms by the Lysefjord",
-      "tekst_en": "Around Preikestolen there were only a few small farms: Vatne where we started, Torsnes and Neverdalen. The soil was thin, and everything had to be carried up from the fjord. Most of the moorland was pasture, and people lived from a few animals, fishing and what they could gather."
+      "tekst_en": "Around Preikestolen there were only a few small farms: Vatne where we started, Torsnes and Neverdalen. The soil was thin, and everything had to be carried up from the fjord. Most of the moorland was pasture, and people lived from a few animals, fishing and what they could gather.",
+      "lyd": "lyd/t6-04_1.mp3",
+      "lyd_en": "lyd/en/t6-04_1.mp3"
      }
     ],
-    "kilde": "Preikestolen365.com (historie); Kartverket stedsnavn"
+    "kilde": "Preikestolen365.com (historie); Kartverket stedsnavn",
+    "lyd": "lyd/t6-04.mp3",
+    "lyd_en": "lyd/en/t6-04.mp3"
    }
   },
   {
@@ -5100,10 +5122,14 @@
       "tittel": "Kjerringa med barnet",
       "tekst": "Samme skribent fortalte om fjellet Kjæringen på sørsida av fjorden. I godt lys lignet det en kone med et barn på armen. Og fjellet like innenfor Preikestolen er så forrevet at folk kalte toppene for Søstrene.",
       "tittel_en": "The old woman with the child",
-      "tekst_en": "The same writer described the mountain Kjæringen, the old woman, on the south side of the fjord. In good light it looked like a woman with a child on her arm. And the mountain just beyond Preikestolen is so jagged that people called its peaks the Sisters."
+      "tekst_en": "The same writer described the mountain Kjæringen, the old woman, on the south side of the fjord. In good light it looked like a woman with a child on her arm. And the mountain just beyond Preikestolen is so jagged that people called its peaks the Sisters.",
+      "lyd": "lyd/t6-05_1.mp3",
+      "lyd_en": "lyd/en/t6-05_1.mp3"
      }
     ],
-    "kilde": "Stavanger Socialdemokrat 14.5.1921 (Nasjonalbiblioteket); Kartverket stedsnavn"
+    "kilde": "Stavanger Socialdemokrat 14.5.1921 (Nasjonalbiblioteket); Kartverket stedsnavn",
+    "lyd": "lyd/t6-05.mp3",
+    "lyd_en": "lyd/en/t6-05.mp3"
    }
   },
   {
@@ -5127,34 +5153,46 @@
       "tittel": "Hyvlatånnå – landemerket for båtfolket",
       "tekst": "Lenge før turistene kom, hadde fjellet en jobb. Det het Hyvlatånnå, høveltanna, og for alle som rodde og seilte på Lysefjorden var det et kjent landemerke. Sett nedenfra fjorden ligner det nemlig tanna på en høvel. Navnet Prekestolen fikk det først rundt nitten hundre, da Stavanger Turistforening tok det i bruk som turmål. Og ordet preikestol er ikke sjeldent: bare i Sogn og Fjordane finnes det over sytti fjell og knauser med det navnet.",
       "tittel_en": "Hyvlatånnå – the boatmen's landmark",
-      "tekst_en": "Long before the tourists came, the mountain had a job. It was called Hyvlatånnå, the plane blade, and for everyone who rowed and sailed on the Lysefjord it was a well-known landmark. Seen from the fjord below, it really does look like the blade of a woodworking plane. It only got the name Prekestolen, the pulpit, around nineteen hundred, when the Stavanger Trekking Association made it a hiking destination. And the name pulpit rock is not rare: in Sogn og Fjordane alone there are more than seventy crags and knolls called that."
+      "tekst_en": "Long before the tourists came, the mountain had a job. It was called Hyvlatånnå, the plane blade, and for everyone who rowed and sailed on the Lysefjord it was a well-known landmark. Seen from the fjord below, it really does look like the blade of a woodworking plane. It only got the name Prekestolen, the pulpit, around nineteen hundred, when the Stavanger Trekking Association made it a hiking destination. And the name pulpit rock is not rare: in Sogn og Fjordane alone there are more than seventy crags and knolls called that.",
+      "lyd": "lyd/t6-06_1.mp3",
+      "lyd_en": "lyd/en/t6-06_1.mp3"
      },
      {
       "tittel": "Sagn: de sju brødrene",
       "tekst": "Det sies at Preikestolen en dag skal falle i fjorden. Det skjer den dagen sju brødre gifter seg med sju søstre, og bryllupsfølget ror forbi under fjellet på vei til kirka.",
       "tittel_en": "Legend: the seven brothers",
-      "tekst_en": "It is said that one day Preikestolen will fall into the fjord. It will happen on the day that seven brothers marry seven sisters, and the wedding party rows past beneath the mountain on its way to church."
+      "tekst_en": "It is said that one day Preikestolen will fall into the fjord. It will happen on the day that seven brothers marry seven sisters, and the wedding party rows past beneath the mountain on its way to church.",
+      "lyd": "lyd/t6-06_2.mp3",
+      "lyd_en": "lyd/en/t6-06_2.mp3"
      },
      {
       "tittel": "Sprekken – faller den ned?",
       "tekst": "Ser du den dype sprekka bakerst på platået? Frost og is har sprengt løs fjellet her i tusenvis av år, og slik fikk Preikestolen sine tre loddrette sider. Men geologene er rolige. En undersøkelse fra NTNU i tjue-atten konkluderte med at Preikestolen står trygt.",
       "tittel_en": "The crack – will it fall?",
-      "tekst_en": "Do you see the deep crack at the back of the plateau? Frost and ice have split the rock here for thousands of years, and that is how Preikestolen got its three sheer sides. But the geologists are calm. A study from NTNU in twenty eighteen concluded that Preikestolen is stable."
+      "tekst_en": "Do you see the deep crack at the back of the plateau? Frost and ice have split the rock here for thousands of years, and that is how Preikestolen got its three sheer sides. But the geologists are calm. A study from NTNU in twenty eighteen concluded that Preikestolen is stable.",
+      "lyd": "lyd/t6-06_3.mp3",
+      "lyd_en": "lyd/en/t6-06_3.mp3"
      },
      {
       "tittel": "Skurken: filmslaget på kanten",
       "tekst": "I november tjue-sytten kom Hollywood hit. Her ble sluttkampen i filmen Mission Impossible Fallout spilt inn, der Tom Cruise slåss mot skurken August Walker, spilt av Henry Cavill. I filmen skal stedet være Kashmir i India. Første august tjue-atten gikk over to tusen mennesker opp hit for å se filmen på et stort lerret, oppe på fjellet.",
       "tittel_en": "The villain: the film fight on the edge",
-      "tekst_en": "In November twenty seventeen Hollywood came here. The final fight of the film Mission Impossible Fallout was filmed here, with Tom Cruise fighting the villain August Walker, played by Henry Cavill. In the film the place is supposed to be Kashmir in India. On the first of August twenty eighteen more than two thousand people walked up here to watch the film on a big screen, up on the mountain."
+      "tekst_en": "In November twenty seventeen Hollywood came here. The final fight of the film Mission Impossible Fallout was filmed here, with Tom Cruise fighting the villain August Walker, played by Henry Cavill. In the film the place is supposed to be Kashmir in India. On the first of August twenty eighteen more than two thousand people walked up here to watch the film on a big screen, up on the mountain.",
+      "lyd": "lyd/t6-06_4.mp3",
+      "lyd_en": "lyd/en/t6-06_4.mp3"
      },
      {
       "tittel": "Heisen som aldri kom",
       "tekst": "I nitten nittitre ville en hotelldirektør bygge heis opp til Preikestolen, så turistene kunne komme fort opp og ned. Lokalpolitikerne i Ryfylke var imot. De mente turistene kom for den ekte naturen, ikke for å ta heis. Heisen ble aldri bygd, og du har nettopp gått hele veien selv.",
       "tittel_en": "The lift that never came",
-      "tekst_en": "In nineteen ninety-three a hotel director wanted to build a lift up to Preikestolen, so tourists could get up and down quickly. Local politicians in Ryfylke were against it. They said tourists came for the real nature, not to ride a lift. The lift was never built, and you have just walked the whole way yourself."
+      "tekst_en": "In nineteen ninety-three a hotel director wanted to build a lift up to Preikestolen, so tourists could get up and down quickly. Local politicians in Ryfylke were against it. They said tourists came for the real nature, not to ride a lift. The lift was never built, and you have just walked the whole way yourself.",
+      "lyd": "lyd/t6-06_5.mp3",
+      "lyd_en": "lyd/en/t6-06_5.mp3"
      }
     ],
-    "kilde": "Fjord Norway: Preikestolen; Store norske leksikon; Fjordingen 26.9.2017 og Strandbuen 5.11.1993 (Nasjonalbiblioteket); Preikestolen365.com (historie, sagnet, NTNU 2018, Mission Impossible)"
+    "kilde": "Fjord Norway: Preikestolen; Store norske leksikon; Fjordingen 26.9.2017 og Strandbuen 5.11.1993 (Nasjonalbiblioteket); Preikestolen365.com (historie, sagnet, NTNU 2018, Mission Impossible)",
+    "lyd": "lyd/t6-06.mp3",
+    "lyd_en": "lyd/en/t6-06.mp3"
    }
   }
  ]
