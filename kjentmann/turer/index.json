@@ -136,5 +136,30 @@
   "fylke": "Buskerud",
   "kilder": "Lågdalsmuseet og lokalhistoriewiki.no (Kulturminneløypa), Riksantikvaren, Store norske leksikon, Kartverket. Stien er skiltet av Kongsberg og Omegns Turistforening (DNT) og Kongsberg kommune.",
   "kilder_en": "Lågdalsmuseet and lokalhistoriewiki.no (the heritage trail), Riksantikvaren, Store norske leksikon, Kartverket. The trail is signposted by the Kongsberg Trekking Association (DNT) and Kongsberg municipality."
+ },
+ {
+  "id": "tur5",
+  "navn": "Aspeseter og Løkka – Lurdalen",
+  "kort": "7 km rundtur · DNT-merket sti og skogsvei · start og slutt ved Kjennerudvannet",
+  "start": "Parkeringen sør for Kjennerudvannet, Lurdalsveien",
+  "intro": "En rundtur fra badeplassen ved Kjennerudvannet, like nordøst for Kongsberg, opp gjennom Lurdalen til Aspeseter. Gamle gruver ved vannet, plassene der bergmenn bodde, kullgroper funnet med laserskanning, en hest gjennom isen og en brann som aldri ble oppklart.",
+  "fil": "turer/tur5.geojson",
+  "senter": [
+   59.692,
+   9.697
+  ],
+  "navn_en": "Aspeseter and Løkka – Lurdalen",
+  "kort_en": "7 km loop · DNT-marked trail and forest road · starts and ends at Lake Kjennerudvannet",
+  "start_en": "Car park south of Lake Kjennerudvannet, Lurdalsveien",
+  "intro_en": "A loop from the bathing spot at Lake Kjennerudvannet, just north-east of Kongsberg, up through the Lurdalen valley to Aspeseter. Old mines by the lake, the crofts where miners lived, charcoal pits found by laser scanning, a horse through the ice and a fire that was never solved.",
+  "startpunkt": [
+   59.681867,
+   9.68366
+  ],
+  "sted": "Lurdalen, Kongsberg og Øvre Eiker",
+  "sted_en": "Lurdalen, Kongsberg and Øvre Eiker",
+  "fylke": "Buskerud",
+  "kilder": "Lokalhistoriewiki.no (Lurdalen, Kjennerudvannet, Teigen gnr. 141 og kulturminneløypa Kjennerudvannet og Nedre Lurdalen), Kongsberg Tidende og Laagendalsposten (Nasjonalbiblioteket), Riksantikvaren, Kartverket. Stien er merket av Kongsberg og Omegns Turistforening (DNT).",
+  "kilder_en": "Lokalhistoriewiki.no (Lurdalen, Kjennerudvannet, Teigen farm no. 141 and the Kjennerudvannet heritage trail), the newspapers Kongsberg Tidende and Laagendalsposten (National Library of Norway), Riksantikvaren, Kartverket. The trail is marked by the Kongsberg Trekking Association (DNT)."
  }
 ]
