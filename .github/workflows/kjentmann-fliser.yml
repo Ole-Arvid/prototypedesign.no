@@ -15,10 +15,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python kjentmann/verktoy/hent_fliser.py
+      - name: Hent kulturminner rundt alle turer (samme lag for alle turer)
+        continue-on-error: true
+        run: python kjentmann/verktoy/hent_kulturminner.py
       - name: Lagre kartbitene
         run: |
           git config user.name "kjentmann-bot"
           git config user.email "kjentmann-bot@users.noreply.github.com"
-          git add kjentmann/fliser kjentmann/turer/index.json
-          git diff --cached --quiet || git commit -m "Kjentmann: oppdater kartbiter for turene"
+          git add kjentmann/fliser kjentmann/turer/index.json kjentmann/lag/kulturminner.geojson
+          git diff --cached --quiet || git commit -m "Kjentmann: oppdater kartbiter og kulturminner for turene"
           git push
