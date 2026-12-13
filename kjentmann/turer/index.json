@@ -216,9 +216,31 @@
   "sted_en": "Seljord and Lifjell",
   "fylke": "Telemark",
   "kilder": "Riksantikvaren (Kulturminnesøk), Kartverket, Nasjonalbiblioteket (Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord sogelag, Seljord kommune, Visit Telemark, Skagerak Kraft. Stiene er merket av de lokale turlagene.",
-  "kilder_en": "Riksantikvaren (Kulturminnesøk), Kartverket, the National Library of Norway (the newspapers Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord local history society, Seljord municipality, Visit Telemark, Skagerak Kraft. The trails are marked by the local trekking associations.",
-  "fliser": "lokal",
-  "lyd": "lyd/om-tur7.mp3",
-  "lyd_en": "lyd/en/om-tur7.mp3"
+  "kilder_en": "Riksantikvaren (Kulturminnesøk), Kartverket, the National Library of Norway (the newspapers Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord local history society, Seljord municipality, Visit Telemark, Skagerak Kraft. The trails are marked by the local trekking associations."
+ },
+ {
+  "id": "tur8",
+  "navn": "Kort tur: Grunningsdalen og Gråntjønn",
+  "kort": "8,5 km bomvei med bil + 5 km tur-retur til fots · ca. 300 høydemeter · 2–3 timer",
+  "start": "Lakshøl Bruk, Seljord (bil til Grimås, gå til Gråntjønn og tilbake)",
+  "intro": "Den korte varianten av turen over Lifjell. Kjør bomveien gjennom Grunningsdalen med røverhistoriene, svartedauden og kullgropene, og gå en kort tur opp til Gråntjønn forbi et gammelt bogastelle. Ståle Åsheim og de sju røverne, Tussejuv, Egeleiv på Gardvik og huldra på Lifjell.",
+  "fil": "turer/tur8.geojson",
+  "senter": [
+   59.505,
+   8.69
+  ],
+  "navn_en": "Short tour: Grunningsdalen and Gråntjønn",
+  "kort_en": "8.5 km toll road by car + 5 km return on foot · about 300 m of climbing · 2–3 hours",
+  "start_en": "Lakshøl Bruk, Seljord (drive to Grimås, walk to Gråntjønn and back)",
+  "intro_en": "The short version of the tour across Lifjell. Drive the toll road through Grunningsdalen with its robber stories, the Black Death and the charcoal pits, then take a short walk up to the tarn Gråntjønn past an old bow hunter's hide. Ståle Åsheim and the seven robbers, Tussejuv, Egeleiv of Gardvik and the hulder of Lifjell.",
+  "startpunkt": [
+   59.49919,
+   8.63709
+  ],
+  "sted": "Seljord og Lifjell",
+  "sted_en": "Seljord and Lifjell",
+  "fylke": "Telemark",
+  "kilder": "M. B. Landstad, Tov og Kjetil A. Flatin, Moltke Moe (Nasjonalbiblioteket), Riksantikvaren (Kulturminnesøk), Kartverket, Seljord sogelag, Seljord kommune, Skagerak Kraft. Stien er merket av DNT Telemark.",
+  "kilder_en": "M. B. Landstad, Tov and Kjetil A. Flatin, Moltke Moe (National Library of Norway), Riksantikvaren (Kulturminnesøk), Kartverket, Seljord local history society, Seljord municipality, Skagerak Kraft. The trail is marked by DNT Telemark."
  }
 ]
