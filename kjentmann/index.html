@@ -33,6 +33,13 @@ small{color:var(--mut)}
 .kort{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .kort h2{margin:0 0 4px;font-size:21px;line-height:1.2}
 .kort p{margin:6px 0 12px}
+.forslagK[hidden]{display:none}
+.forslagK{display:block;width:100%;margin:12px 0 4px;font-weight:600}
+.forslag{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.forslag h2{margin:0 0 4px;font-size:18px}.forslag .hjelp{font-size:13px;color:#4b534e;margin:4px 0 10px}
+.forslag label{display:block;margin:0 0 10px;font-size:14px}.forslag label span{display:block;margin-bottom:3px;font-weight:600}
+.forslag input,.forslag textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px}
+.fKnapper{display:flex;gap:8px}.forslag .send{background:var(--deep);color:#fff;border-color:var(--deep)}
 .naer{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;margin:0 0 4px;font-size:15px}
 .sted{display:block;font-weight:600;color:var(--deep);margin:0 0 2px;font-size:14px}
 .slik{counter-reset:s;list-style:none;padding:0;margin:20px 0}
@@ -45,6 +52,19 @@ small{color:var(--mut)}
   <p class="lead" data-s="lead"></p>
   <button id="naerKnapp" class="naer" hidden></button>
   <div id="turliste"></div>
+  <button id="forslagKnapp" class="naer forslagK" data-s="fKnapp"></button>
+  <form id="forslag" class="forslag" hidden>
+    <h2 data-s="fTittel"></h2>
+    <p class="hjelp" data-s="fHjelp"></p>
+    <label><span data-s="fSted"></span><input name="sted" required></label>
+    <label><span data-s="fStart"></span><input name="start" id="fStartFelt"></label>
+    <button type="button" id="fPos" class="naer" data-s="fPos"></button>
+    <label><span data-s="fOm"></span><textarea name="om" rows="5" required></textarea></label>
+    <label><span data-s="fKilder"></span><textarea name="kilder" rows="3"></textarea></label>
+    <label><span data-s="fNavn"></span><input name="navn"></label>
+    <div class="fKnapper"><button type="submit" class="naer send" data-s="fSend"></button><button type="button" id="fAvbryt" class="naer" data-s="fAvbryt"></button></div>
+    <p class="hjelp" data-s="fEpost"></p>
+  </form>
   <ol class="slik">
     <li data-s="steg1"></li>
     <li data-s="steg2"></li>
@@ -150,6 +170,7 @@ const S = {
   steg1:"Velg turen og trykk «Last ned turen» – helst hjemme på wifi.", steg2:"Trykk «Følg meg» når du går. Telefonen vibrerer når du nærmer deg et sted. Skjermen holder seg på, så la appen være åpen i lomma.",
   steg3:"Trykk på prikken, lytt, og velg selv hva du vil høre mer om.",
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Kildene og hvem som merker stien, står under «Om turen» på hver tur.", naerKnapp:"📍 Vis nærmeste turer først", naerHent:"Finner posisjonen din …", unna:k=>k<1?"under 1 km unna":k<10?k.toFixed(1).replace(".",",")+" km unna":Math.round(k)+" km unna", naerFeil:"Fant ikke posisjonen. Turene står i vanlig rekkefølge.",
+  fKnapp:"✍️ Foreslå en tur", fTittel:"Foreslå en tur", fHjelp:"Kjenner du en tur med historie langs veien? Fortell oss om den. Vi leser alle forslagene, og de beste blir nye turer i Kjentmann.", fSted:"Sted og navn på turen", fStart:"Hvor starter turen? (adresse, parkering eller koordinater)", fPos:"📍 Bruk der jeg står nå", fOm:"Hva er historien? Gamle hus, ruiner, sagn, folk som bodde der …", fKilder:"Kilder eller lenker (valgfritt)", fNavn:"Navnet ditt (valgfritt)", fSend:"Send forslaget", fAvbryt:"Avbryt", fEpost:"Når du trykker «Send forslaget», åpnes e-postappen din med forslaget ferdig utfylt til kjentmann@prototypedesign.no. Du trykker selv på send.", fEmne:"Turforslag til Kjentmann: ",
   turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.",
   kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
@@ -164,6 +185,7 @@ const S = {
   steg1:"Pick a tour and tap “Download tour” – ideally at home on wifi.", steg2:"Tap “Follow me” while you walk. Your phone vibrates when you get close to a place. The screen stays on, so keep the app open in your pocket.",
   steg3:"Tap a dot, listen, and choose what you want to hear more about.",
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). The sources and who marks the trail are listed under “About the tour” for each tour.", naerKnapp:"📍 Show nearest tours first", naerHent:"Finding your position …", unna:k=>k<1?"less than 1 km away":k<10?k.toFixed(1)+" km away":Math.round(k)+" km away", naerFeil:"Could not find your position. The tours are shown in the usual order.",
+  fKnapp:"✍️ Suggest a tour", fTittel:"Suggest a tour", fHjelp:"Do you know a walk with history along the way? Tell us about it. We read every suggestion, and the best ones become new Kjentmann tours.", fSted:"Place and name of the tour", fStart:"Where does the tour start? (address, car park or coordinates)", fPos:"📍 Use where I am now", fOm:"What is the story? Old houses, ruins, legends, people who lived there …", fKilder:"Sources or links (optional)", fNavn:"Your name (optional)", fSend:"Send suggestion", fAvbryt:"Cancel", fEpost:"When you tap “Send suggestion”, your e-mail app opens with the suggestion filled in, addressed to kjentmann@prototypedesign.no. You press send yourself.", fEmne:"Tour suggestion for Kjentmann: ",
   turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.",
   kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
@@ -411,6 +433,17 @@ function oppdaterNeste(){
   $("nTekst").innerHTML=`<b>${s_("nesteP")}${T(f.properties,"navn")}</b> · ${avst} ${s_("luft")}<small>${retning===null?s_("kartRetn"):s_("pekTlf")}</small>`;
 }
 
+
+// ---------- Foreslå en tur ----------
+const FORSLAG_TIL="kjentmann@prototypedesign.no";
+$("forslagKnapp").onclick=()=>{ $("forslag").hidden=false; $("forslagKnapp").hidden=true; $("forslag").scrollIntoView({behavior:"smooth"}); };
+$("fAvbryt").onclick=()=>{ $("forslag").hidden=true; $("forslagKnapp").hidden=false; };
+$("fPos").onclick=()=>{ if(!navigator.geolocation) return; $("fPos").textContent=s_("naerHent");
+  navigator.geolocation.getCurrentPosition(p=>{ $("fStartFelt").value=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5); $("fPos").textContent=s_("fPos"); },
+    ()=>{ $("fPos").textContent=s_("fPos"); toast(s_("naerFeil")); },{enableHighAccuracy:true,timeout:15000}); };
+$("forslag").onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target), v=k=>(f.get(k)||"").toString().trim();
+  const kropp=[s_("fSted")+":\n"+v("sted"), s_("fStart")+":\n"+v("start"), s_("fOm")+":\n"+v("om"), s_("fKilder")+":\n"+v("kilder"), s_("fNavn")+":\n"+v("navn"), "—\nKjentmann "+LANG].join("\n\n");
+  location.href="mailto:"+FORSLAG_TIL+"?subject="+encodeURIComponent(s_("fEmne")+v("sted"))+"&body="+encodeURIComponent(kropp); };
 // ---------- Nedlasting for bruk uten dekning ----------
 function fliser(fc, mal){
   const pts=[]; fc.features.forEach(f=>{ const c=f.geometry.coordinates;
