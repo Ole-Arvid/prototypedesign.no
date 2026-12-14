@@ -1503,12 +1503,16 @@
       "tittel": "Kirka under Murukleivens heimbygd",
       "tekst": "Heddal stavkyrkje ligger midt i bygda der Murukleiven vokste opp. Sagnet sier at trollet Finn bygde kirka, og at bonden Raud Rygi slapp unna betalingen fordi han gjettet navnet hans. Etterpå flyttet Finn til Himingen, fordi han ikke tålte kirkeklokkene. Hør hele sagnet på tur 13.",
       "tittel_en": "The church in Murukleiven's home valley",
-      "tekst_en": "Heddal stave church stands in the middle of the valley where Murukleiven grew up. Legend says the troll Finn built the church, and the farmer Raud Rygi escaped paying him by guessing his name. Afterwards Finn moved to Himingen, because he could not bear the church bells. Hear the whole legend on tour 13."
+      "tekst_en": "Heddal stave church stands in the middle of the valley where Murukleiven grew up. Legend says the troll Finn built the church, and the farmer Raud Rygi escaped paying him by guessing his name. Afterwards Finn moved to Himingen, because he could not bear the church bells. Hear the whole legend on tour 13.",
+      "lyd": "lyd/t9-u1_1.mp3",
+      "lyd_en": "lyd/en/t9-u1_1.mp3"
      }
     ],
     "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); Heddal stavkirke, «Sagnet om Heddal stavkirke»",
     "utsikt": true,
-    "fra": "t9-01"
+    "fra": "t9-01",
+    "lyd": "lyd/t9-u1.mp3",
+    "lyd_en": "lyd/en/t9-u1.mp3"
    }
   },
   {
@@ -1532,12 +1536,16 @@
       "tittel": "Trollets nye hjem",
       "tekst": "Himingen er 1065 meter høyt. Ifølge sagnet om Heddal stavkyrkje flyttet bergtrollet Finn hit med familien sin, fordi han ikke tålte lyden av kirkeklokkene nede i bygda. Fra Himingen ser man på klare dager store deler av Telemark.",
       "tittel_en": "The troll's new home",
-      "tekst_en": "Himingen is 1065 metres high. According to the legend of Heddal stave church, the mountain troll Finn moved here with his family because he could not bear the sound of the church bells down in the valley. On clear days you can see much of Telemark from Himingen."
+      "tekst_en": "Himingen is 1065 metres high. According to the legend of Heddal stave church, the mountain troll Finn moved here with his family because he could not bear the sound of the church bells down in the valley. On clear days you can see much of Telemark from Himingen.",
+      "lyd": "lyd/t9-u2_1.mp3",
+      "lyd_en": "lyd/en/t9-u2_1.mp3"
      }
     ],
     "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); Heddal stavkirke, «Sagnet om Heddal stavkirke»; Kartverket stedsnavn",
     "utsikt": true,
-    "fra": "t9-01"
+    "fra": "t9-01",
+    "lyd": "lyd/t9-u2.mp3",
+    "lyd_en": "lyd/en/t9-u2.mp3"
    }
   }
  ]
