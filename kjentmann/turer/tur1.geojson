@@ -1564,23 +1564,25 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Du parkerer ved Toras hytte på Siljanvegen. Bussen stopper like ved. Så følger du den blåmerkede stien til Skien Turlag opp gjennom Gunnborgdalen, forbi Stakamyr og helt til toppen av Blåfjell. Det er rundt seks kilometer én vei, og du stiger fra hundre og tjuefem til fire hundre og femtifire meter over havet. Du går samme vei tilbake. Regn med fire til fem timer tur-retur med stopp. Stien er stedvis våt og steinete, så ha gode sko, vann og noe å spise.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "You park at Toras hytte on Siljanvegen; the bus stops nearby. Then follow Skien Turlag's blue-marked trail up through Gunnborgdalen, past Stakamyr and all the way to the top of Blåfjell. It is about six kilometres one way, climbing from 125 to 454 metres above sea level. You return the same way. Allow four to five hours there and back, with stops. The trail is wet and rocky in places, so bring good shoes, water and something to eat."
+      "tekst_en": "You park at Toras hytte on Siljanvegen; the bus stops nearby. Then follow Skien Turlag's blue-marked trail up through Gunnborgdalen, past Stakamyr and all the way to the top of Blåfjell. It is about six kilometres one way, climbing from 125 to 454 metres above sea level. You return the same way. Allow four to five hours there and back, with stops. The trail is wet and rocky in places, so bring good shoes, water and something to eat.",
+      "lyd": "lyd/t1-01_1.mp3",
+      "lyd_en": "lyd/en/t1-01_1.mp3"
      },
      {
       "tittel": "Hvem drev kafeen?",
       "tekst": "Ingrid Myhre Witteveen drev kafeen fra 1962 til 2004. Den hadde mange stamgjester, og folk som kjørte forbi, stoppet gjerne her.",
       "tittel_en": "Who ran the café?",
       "tekst_en": "Ingrid Myhre Witteveen ran the café from 1962 to 2004. It had plenty of regulars, and people driving past were glad to stop here.",
-      "lyd": "lyd/t1-01_1.mp3",
-      "lyd_en": "lyd/en/t1-01_1.mp3"
+      "lyd": "lyd/t1-01_2.mp3",
+      "lyd_en": "lyd/en/t1-01_2.mp3"
      },
      {
       "tittel": "Den gamle veien til Siljan",
       "tekst": "Langs veien mellom Gjerpen og Siljan har folk ferdes i uminnelige tider. Ved vestre Semseter pleide de reisende å ta seg en pust i bakken, og gjerne en liten blund midt på dagen. Derfor fikk stedet navnet Sovebotn. Og der noen hadde omkommet langs veien, var det en uskreven lov at hver den som gikk forbi, skulle kaste en stein på røysa. Slike røyser ble kalt et kast, og noen av dem ble ganske store med årene.",
       "tittel_en": "The old road to Siljan",
       "tekst_en": "People have travelled the road between Gjerpen and Siljan since time out of mind. At vestre Semseter the travellers liked to stop for a breather, and often a short nap in the middle of the day. That is why the place got the name Sovebotn, the sleeping hollow. And where someone had died along the road, there was an unwritten law that everyone passing by should throw a stone onto the heap. Such heaps were called a kast, and some of them grew quite large over the years.",
-      "lyd": "lyd/t1-01_4.mp3",
-      "lyd_en": "lyd/en/t1-01_4.mp3"
+      "lyd": "lyd/t1-01_3.mp3",
+      "lyd_en": "lyd/en/t1-01_3.mp3"
      }
     ],
     "kilde": "Geocaching GC1YP6H (kafeens historie); DNT/Kartverket ruteinfopunkt; Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 205–206 (Sovebotn, kast)",

@@ -874,7 +874,9 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Du parkerer ved Lensmannsseter, der det står ei tavle med kart over stiene. Så følger du de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og helt opp til antenna på Vestre Vealøs, nesten fem hundre meter over havet. Det er rundt tre og en halv kilometer én vei, og du går samme vei tilbake. Regn med to og en halv til tre timer tur-retur med stopp. Over myra kan det være vått, så ha gode sko.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "You park at Lensmannsseter, where there is a board with a map of the trails. Then follow Skien Turlag's blue-marked trails past Vealøs chapel and across Bjønnemyr, all the way up to the antenna on Vestre Vealøs, almost five hundred metres above sea level. It is about three and a half kilometres one way, and you return the same way. Allow two and a half to three hours there and back, with stops. The bog can be wet, so wear good shoes."
+      "tekst_en": "You park at Lensmannsseter, where there is a board with a map of the trails. Then follow Skien Turlag's blue-marked trails past Vealøs chapel and across Bjønnemyr, all the way up to the antenna on Vestre Vealøs, almost five hundred metres above sea level. It is about three and a half kilometres one way, and you return the same way. Allow two and a half to three hours there and back, with stops. The bog can be wet, so wear good shoes.",
+      "lyd": "lyd/t3-01_1.mp3",
+      "lyd_en": "lyd/en/t3-01_1.mp3"
      },
      {
       "tittel": "Hvorfor heter det Lensmannsseter?",
