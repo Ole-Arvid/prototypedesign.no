@@ -2485,9 +2485,39 @@
       "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
       "lyd": "lyd/t3-b1_2.mp3",
       "lyd_en": "lyd/en/t3-b1_2.mp3"
+     },
+     {
+      "tittel": "Hvem fant borgen?",
+      "tekst": "Bygdeborgen ble kjent gjennom Torgeir Strand. Han fant den på en tur og skrev om oppdagelsen i årboka til Skien og Telemark Turistforening for 1977–78. Han beskriver en steinmur på 60 til 70 meter tvers over kollen, som ender i stup og bratte heng. Muren er mest rundt en meter høy, men har rast ut og var en gang større. Noen steder er steinene spredt over 8 til 10 meter. Hele borgområdet måler rundt 150 ganger 300 meter.",
+      "tittel_en": "Who found the fort?",
+      "tekst_en": "The hillfort became known through Torgeir Strand. He found it on a hike and wrote about the discovery in the yearbook of the Skien and Telemark Trekking Association for 1977–78. He describes a stone wall of 60 to 70 metres across the knoll, ending in cliffs and steep slopes. The wall is at most about a metre high, but it has collapsed and was once bigger. In places the stones are spread over 8 to 10 metres. The whole fort area measures about 150 by 300 metres."
+     },
+     {
+      "tittel": "Varden på «va'arn»",
+      "tekst": "Rustankollen kalles også «va'arn», varden. Ifølge Gjerpen historielag sto det en varde her som ble tent i ufredstider. Når bålet brant, kunne folk nede i Gjerpendalen se at fare var på vei. Seinere bygde Norges geografiske oppmåling et tårn på toppen, 13 til 14 meter høyt. Det ga en flott utsikt.",
+      "tittel_en": "The beacon on «va'arn»",
+      "tekst_en": "Rustankollen is also called «va'arn», the beacon. According to the Gjerpen historical society, a beacon stood here that was lit in times of unrest. When the fire burned, people down in the Gjerpen valley could see that danger was coming. Later the Norwegian mapping authority built a tower on the top, 13 to 14 metres high. It gave a fine view."
+     },
+     {
+      "tittel": "Røvere og tyver? Tyveborgene",
+      "tekst": "Vi har ikke funnet noen kjent røverhistorie fra Rustankollen. Men bygdeborger kalles ofte tyveborger eller tjuveborger. Seinere generasjoner trodde at det var røvere og tyver som hadde holdt til på de bratte toppene med murer. I virkeligheten var borgene trolig tilfluktssteder for vanlige folk når det var ufred.",
+      "tittel_en": "Robbers and thieves? The thieves' forts",
+      "tekst_en": "We have not found any known robber story from Rustankollen. But hillforts are often called thieves' forts. Later generations believed that robbers and thieves had lived on the steep summits with walls. In reality the forts were probably places of refuge for ordinary people in times of unrest."
+     },
+     {
+      "tittel": "Krigen 1945: overrasket ved Rustan",
+      "tekst": "Rett sør for Rustankollen lå setra på vestre Rustan. Ifølge Gjerpen historielag ble en flokk fra hjemmefronten overrasket av tyskerne her, rett før freden i 1945. Vi vet ennå ikke mer om hva som skjedde. Kjenner du historien, vil vi gjerne høre den.",
+      "tittel_en": "The war, 1945: surprised at Rustan",
+      "tekst_en": "Just south of Rustankollen lay the summer farm of western Rustan. According to the Gjerpen historical society, a group from the home front was surprised by the Germans here, just before peace came in 1945. We do not yet know more about what happened. If you know the story, we would love to hear it."
+     },
+     {
+      "tittel": "Navnet Gullkistekleivane",
+      "tekst": "Langs stien mot Rustansetra finner du et navn som lokker: Gullkistekleivane, kleivene med gullkista. Ingen av kildene vi har funnet, forklarer navnet. Kanskje skjuler det seg et gammelt sagn om en skatt?",
+      "tittel_en": "The name Gullkistekleivane",
+      "tekst_en": "Along the path towards the Rustan summer farm you find a name that tempts: Gullkistekleivane, the clefts of the gold chest. None of the sources we have found explain the name. Perhaps an old legend about a treasure lies behind it?"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073; Torgeir Strand: «Oppdagelsen av Rustankollen bygdeborg», Årbok STT 1977–78 (skiensatlas.org); Gjerpen historielag: Rustantur 26.5.2019; Halvor J. Sandsdalen i Varden 1.8.1959 (gamlegjerpen.no); Store norske leksikon: bygdeborg"
    }
   },
   {
@@ -2705,6 +2735,48 @@
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 90756",
     "lyd": "lyd/t3-f1.mp3",
     "lyd_en": "lyd/en/t3-f1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.606051,
+     59.210474
+    ]
+   },
+   "properties": {
+    "id": "t12-u1",
+    "navn": "Skien kirke",
+    "navn_en": "Skien church",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t12-05",
+    "intro": "Rundt 3,2 kilometer mot vest-sørvest står Skien kirke med de to tårnene. Den ble bygd i 1894, etter at den gamle kirka brant i bybrannen i 1886.",
+    "intro_en": "About 3.2 kilometres to the west-south-west stands Skien church with its two towers. It was built in 1894, after the old church burned in the town fire of 1886.",
+    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Skien kirkested"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.607675,
+     59.224018
+    ]
+   },
+   "properties": {
+    "id": "t12-u2",
+    "navn": "Gjerpen kirke",
+    "navn_en": "Gjerpen church",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t12-05",
+    "intro": "Rundt 3,1 kilometer mot vest ligger Gjerpen kirke. Den første steinkirka her ble bygd rundt 1150. Gjerpen har gitt navn til hele bygda.",
+    "intro_en": "About 3.1 kilometres to the west lies Gjerpen church. The first stone church here was built around 1150. Gjerpen has given its name to the whole district.",
+    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Gjerpen kirkested"
    }
   }
  ]
