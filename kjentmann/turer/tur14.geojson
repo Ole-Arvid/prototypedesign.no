@@ -1310,7 +1310,9 @@
       "tittel": "Gruver og industri: tømmer på vannet",
       "tittel_en": "Mines and industry: timber on the water",
       "tekst": "Tømmeret måtte fram til smelteovnene, og den letteste veien var vannet. På 1700-tallet ble det gravd en fløtingskanal fra Nordvika nord i Femunden til sjøen Feragen, slik at tømmer kunne fløtes videre mot Røros. Kanalen sender fortsatt litt Femund-vann nordover til Glåma. Små bekker ble demt opp, og når luka ble åpnet, tok flomvannet tømmeret med seg nedover. Rundt Femunden står det fortsatt 20 åpne buer som ble bygd som husvære for tømmerhoggere og fløtere.",
-      "tekst_en": "The timber had to reach the smelting furnaces, and the easiest route was by water. In the 1700s a floating canal was dug from Nordvika at the north end of Femunden to the lake Feragen, so timber could be floated on towards Røros. The canal still sends a little Femund water north to the Glåma river. Small streams were dammed, and when the gate was opened, the flood water carried the timber downstream. Around Femunden there are still 20 open huts that were built as shelter for loggers and timber floaters."
+      "tekst_en": "The timber had to reach the smelting furnaces, and the easiest route was by water. In the 1700s a floating canal was dug from Nordvika at the north end of Femunden to the lake Feragen, so timber could be floated on towards Røros. The canal still sends a little Femund water north to the Glåma river. Small streams were dammed, and when the gate was opened, the flood water carried the timber downstream. Around Femunden there are still 20 open huts that were built as shelter for loggers and timber floaters.",
+      "lyd": "lyd/t14-03_3.mp3",
+      "lyd_en": "lyd/en/t14-03_3.mp3"
      }
     ],
     "lyd": "lyd/t14-03.mp3",
@@ -1738,7 +1740,9 @@
     "poi": true,
     "intro": "Uverifisert: LiDAR viser ei slynget grøft, rundt 200 meter lang, 6 til 10 meter bred og opptil 2 meter dyp, bare rundt 150 meter fra kobberverkets damanlegg i Sagbekken. Den øvre delen er nesten flat, slik ei gravd vannrenne er, mens den nedre faller bratt mot bekken. Det kan være en kanal som ledet vann til dammene eller saga, men det kan også være en naturlig renne laget av smeltevann. Den er ikke registrert som kulturminne. Se etter jordvoller langs kanten.",
     "intro_en": "Unverified: LiDAR shows a winding trench, about 200 metres long, 6 to 10 metres wide and up to 2 metres deep, only about 150 metres from the copper works' dam system at Sagbekken. The upper part is almost level, as a dug water channel would be, while the lower part drops steeply to the stream. It may be a channel that led water to the dams or the sawmill, but it could also be a natural channel cut by meltwater. It is not recorded as a heritage site. Look for earth banks along the edge.",
-    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 15.12.2026; Riksantikvaren, Kulturminnesøk: Sagbekken"
+    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 15.12.2026; Riksantikvaren, Kulturminnesøk: Sagbekken",
+    "lyd": "lyd/t14-l2.mp3",
+    "lyd_en": "lyd/en/t14-l2.mp3"
    }
   },
   {
@@ -1758,7 +1762,9 @@
     "poi": true,
     "intro": "I lia like nord for Svukuriset viser LiDAR-kartet en rekke buede renner og rygger som ligger inni hverandre. De ligner smeltevannsrenner. Når isen ble tynnere, rant smeltevannet langs iskanten og gravde ei renne. Så sank isen litt, og en ny renne ble gravd lenger ned. Hver renne kan dermed vise hvor kanten av isen sto et øyeblikk mens den smeltet bort.",
     "intro_en": "On the slope just north of Svukuriset, the LiDAR map shows a series of curved channels and ridges nested inside each other. They look like meltwater channels. As the ice thinned, meltwater ran along the ice edge and cut a channel. Then the ice sank a little, and a new channel was cut further down. Each channel may therefore show where the edge of the ice stood for a moment as it melted away.",
-    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 15.12.2026; Store norske leksikon, «Femundsmarka nasjonalpark»"
+    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 15.12.2026; Store norske leksikon, «Femundsmarka nasjonalpark»",
+    "lyd": "lyd/t14-g3.mp3",
+    "lyd_en": "lyd/en/t14-g3.mp3"
    }
   },
   {
@@ -1778,7 +1784,9 @@
     "poi": true,
     "intro": "Her viser LiDAR lange, slyngede rygger av grus og sand. De ligner eskere: Under isen rant det elver i tunneler, og elvene la igjen grus og sand. Da isen forsvant, ble de gamle elveløpene liggende igjen som rygger i landskapet. Femundsmarka er kjent for noen av de flotteste eskerne i landet.",
     "intro_en": "Here LiDAR shows long, winding ridges of gravel and sand. They look like eskers: under the ice, rivers ran in tunnels and left gravel and sand behind. When the ice disappeared, the old riverbeds were left as ridges in the landscape. Femundsmarka is known for some of the finest eskers in the country.",
-    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 15.12.2026; Store norske leksikon, «Femundsmarka nasjonalpark»"
+    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 15.12.2026; Store norske leksikon, «Femundsmarka nasjonalpark»",
+    "lyd": "lyd/t14-g4.mp3",
+    "lyd_en": "lyd/en/t14-g4.mp3"
    }
   }
  ]
