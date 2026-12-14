@@ -1391,11 +1391,13 @@
       "tekst": "Blika gruver i Svartdal har gitt gull. Gruvene var i drift fra atten åttito til nitten hundre og én, og igjen fra nitten trettitre til krigen kom i nitten førti. I alt ble det tatt ut rundt tre hundre kilo sølv, tjuefem tonn vismut, åtti tonn kobber og hundre og sekstifem kilo gull. Det er ikke stort mer enn åtte melkekartonger med rent gull. I nitten førtitre undersøkte tyskerne om de skulle starte opp igjen, men det ble ikke noe av. Gruvene har seks stoller som går inn i fjellet, og malmen ble tatt ut mellom dem. Like ved, i Blengsdalen, er det også registrert vismut. Stortyven Murukleiven var ikke den eneste som lette etter skatter i Svartdal.",
       "tittel_en": "Mines and gold: the Blika mines",
       "tekst_en": "The Blika mines in Svartdal have produced gold. They were worked from eighteen eighty-two to nineteen hundred and one, and again from nineteen thirty-three until the war came in nineteen forty. In all, about three hundred kilos of silver, twenty-five tonnes of bismuth, eighty tonnes of copper and a hundred and sixty-five kilos of gold were taken out. That is not much more than eight milk cartons of pure gold. In nineteen forty-three the Germans looked into restarting the mines, but nothing came of it. The mines have six horizontal tunnels into the mountain, and the ore was taken out between them. Nearby, in Blengsdalen, bismuth is also recorded. The master thief Murukleiven was not the only one looking for treasure in Svartdal.",
-      "lyd": "lyd/t11-01_5.mp3",
-      "lyd_en": "lyd/en/t11-01_5.mp3"
+      "lyd": "lyd/t11-gru_1.mp3",
+      "lyd_en": "lyd/en/t11-gru_1.mp3"
      }
     ],
-    "kilde": "Streif langs Sogevegen: ein turguide for Flatdal, Svartdal og Åmotsdal (2023), kapitlet «Murukleivhola i Kvassfjøll»; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Streif langs Sogevegen (2023); NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "Streif langs Sogevegen: ein turguide for Flatdal, Svartdal og Åmotsdal (2023), kapitlet «Murukleivhola i Kvassfjøll»; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Streif langs Sogevegen (2023); NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t11-gru.mp3",
+    "lyd_en": "lyd/en/t11-gru.mp3"
    }
   },
   {
@@ -1419,10 +1421,14 @@
       "tittel": "Gamle veier: Skarsvegen",
       "tekst": "Skarsvegen er rundt sju og en halv kilometer lang og går mellom Svartdal og Åmotsdal. Den er lagt på steinfylling, stedvis med tørrmurer. Over myrene er det lagt kavlebruer, og langs veien er det mange tørrmurte stikkrenner. På flere store steiner er årstall hugget inn, og ved skjenkesteinene fikk de reisende servert brennevin. Over i Åmotsdal gikk den gamle postveien. Ved Knipedalen har folk hugget årstall og initialer i et svaberg like ved den.",
       "tittel_en": "Old roads: Skarsvegen",
-      "tekst_en": "Skarsvegen is about seven and a half kilometres long and runs between Svartdal and Åmotsdal. It is laid on stone fill, in places with dry-stone walls. Log causeways cross the bogs, and there are many dry-stone culverts along the road. Dates are carved on several large stones, and at the serving stones travellers were offered liquor. Over in Åmotsdal ran the old post road. At Knipedalen people have carved dates and initials in a rock beside it."
+      "tekst_en": "Skarsvegen is about seven and a half kilometres long and runs between Svartdal and Åmotsdal. It is laid on stone fill, in places with dry-stone walls. Log causeways cross the bogs, and there are many dry-stone culverts along the road. Dates are carved on several large stones, and at the serving stones travellers were offered liquor. Over in Åmotsdal ran the old post road. At Knipedalen people have carved dates and initials in a rock beside it.",
+      "lyd": "lyd/t11-v1_1.mp3",
+      "lyd_en": "lyd/en/t11-v1_1.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 176618 og 79623; Statens vegvesen, Nasjonal verneplan for veger, bruer og vegrelaterte kulturminner"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 176618 og 79623; Statens vegvesen, Nasjonal verneplan for veger, bruer og vegrelaterte kulturminner",
+    "lyd": "lyd/t11-v1.mp3",
+    "lyd_en": "lyd/en/t11-v1.mp3"
    }
   }
  ]

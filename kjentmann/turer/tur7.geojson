@@ -18455,7 +18455,9 @@
       "tittel": "Gamle veier: turistveien i nitten tjuefire",
       "tekst": "Hollane var også en stasjon på de gamle turistveiene. I nitten tjuefire anbefalte Telemarksposten folk fra Bø å gå opp over Lann, Viuls og Oksla til Hollane og videre til Gavlesjø. Eller de kunne gå over høyfjellet, fra Lifjell sanatorium over Torulstul og Skåråfjell, til Øysteinnatten. Det er dit vi skal nå.",
       "tittel_en": "Old roads: the tourist route of nineteen twenty-four",
-      "tekst_en": "Hollane was also a stop on the old tourist routes. In nineteen twenty-four the newspaper Telemarksposten advised people from Bø to walk up over Lann, Viuls and Oksla to Hollane and on to Gavlesjø. Or they could cross the high mountain, from the Lifjell sanatorium over Torulstul and Skåråfjell, to Øysteinnatten. That is where we are going now."
+      "tekst_en": "Hollane was also a stop on the old tourist routes. In nineteen twenty-four the newspaper Telemarksposten advised people from Bø to walk up over Lann, Viuls and Oksla to Hollane and on to Gavlesjø. Or they could cross the high mountain, from the Lifjell sanatorium over Torulstul and Skåråfjell, to Øysteinnatten. That is where we are going now.",
+      "lyd": "lyd/t7-10_2.mp3",
+      "lyd_en": "lyd/en/t7-10_2.mp3"
      },
      {
       "tittel": "Sagn: da huldra skremte Nils Smed",
@@ -18801,11 +18803,13 @@
       "tekst": "Berget i Grunningsdalen og nedover mot Seljord er ryolitt, ifølge Norges geologiske undersøkelse. Det er lava og aske fra vulkaner som var i utbrudd for over tusen millioner år siden, senere presset og omdannet. Høyere oppe, mot toppen av Lifjell, går berget over i kvartsitt, som en gang var sand på en strand eller i en elv. Kvartsitten er så hard at den står igjen som høye, runde fjell, og den knuses til store, kantete blokker i urene.",
       "tittel_en": "Geology: volcanoes and an ancient beach",
       "tekst_en": "The bedrock in Grunningsdalen and down towards Seljord is rhyolite, according to the Geological Survey of Norway. It is lava and ash from volcanoes that erupted more than a thousand million years ago, later squeezed and transformed. Higher up, towards the top of Lifjell, the bedrock turns into quartzite, which was once sand on a beach or in a river. Quartzite is so hard that it stands as high, rounded mountains, and it breaks into large, angular blocks in the scree.",
-      "lyd": "lyd/t7-06_3.mp3",
-      "lyd_en": "lyd/en/t7-06_3.mp3"
+      "lyd": "lyd/t7-geo_1.mp3",
+      "lyd_en": "lyd/en/t7-geo_1.mp3"
      }
     ],
-    "kilde": "Visit Norway / Vest-Telemark: Lifjell; Telemarksposten 11.4.1924 (Nasjonalbiblioteket); «Lamplight» – krig og motstand i Notodden/Øvre Telemark 1940–45 (2015); NGU, berggrunnskart over Norge (N1350)"
+    "kilde": "Visit Norway / Vest-Telemark: Lifjell; Telemarksposten 11.4.1924 (Nasjonalbiblioteket); «Lamplight» – krig og motstand i Notodden/Øvre Telemark 1940–45 (2015); NGU, berggrunnskart over Norge (N1350)",
+    "lyd": "lyd/t7-geo.mp3",
+    "lyd_en": "lyd/en/t7-geo.mp3"
    }
   },
   {
@@ -18830,11 +18834,13 @@
       "tekst": "Rett ovenfor Lakshøl, ved Eisand og Prestårhus, har Norges geologiske undersøkelse registrert små skjerp etter kobber. Lakshøl selv var bygdas industri, med mølle, sag og kraftverk. Gull er det ikke registrert her. Men nord for Seljord sentrum, rundt to mil unna, er det registrert gull. Blika gruver i Svartdal har gitt gull. Gruvene var i drift fra atten åttito til nitten hundre og én, og igjen fra nitten trettitre til krigen kom i nitten førti. I alt ble det tatt ut rundt tre hundre kilo sølv, tjuefem tonn vismut, åtti tonn kobber og hundre og sekstifem kilo gull. Det er ikke stort mer enn åtte melkekartonger med rent gull. I nitten førtitre undersøkte tyskerne om de skulle starte opp igjen, men det ble ikke noe av.",
       "tittel_en": "Mines and gold: copper prospects and the Blika gold",
       "tekst_en": "Just above Lakshøl, at Eisand and Prestårhus, the Geological Survey of Norway has recorded small prospects for copper. Lakshøl itself was the village's industry, with a mill, a sawmill and a power station. No gold is recorded here. But north of Seljord centre, about twenty kilometres away, gold is recorded. The Blika mines in Svartdal have produced gold. They were worked from eighteen eighty-two to nineteen hundred and one, and again from nineteen thirty-three until the war came in nineteen forty. In all, about three hundred kilos of silver, twenty-five tonnes of bismuth, eighty tonnes of copper and a hundred and sixty-five kilos of gold were taken out. That is not much more than eight milk cartons of pure gold. In nineteen forty-three the Germans looked into restarting the mines, but nothing came of it.",
-      "lyd": "lyd/t7-01_9.mp3",
-      "lyd_en": "lyd/en/t7-01_9.mp3"
+      "lyd": "lyd/t7-gru_1.mp3",
+      "lyd_en": "lyd/en/t7-gru_1.mp3"
      }
     ],
-    "kilde": "Seljord sogelag / Norig 1914 og 4.11.1918 (Nasjonalbiblioteket); H. J. Wille 1786 via NVE; Skagerak Kraft: Sundsbarm; Peter Fjågesund: Seljord og sjøormen (Seljord kommune); Riksantikvaren, Kulturminnesøk 11661; Riksantikvaren 11661, 139140–139144, 175392; Tov Flatin, Seljord III (1954); NGU, Mineralressursdatabasen (metaller); Streif langs Sogevegen (2023)"
+    "kilde": "Seljord sogelag / Norig 1914 og 4.11.1918 (Nasjonalbiblioteket); H. J. Wille 1786 via NVE; Skagerak Kraft: Sundsbarm; Peter Fjågesund: Seljord og sjøormen (Seljord kommune); Riksantikvaren, Kulturminnesøk 11661; Riksantikvaren 11661, 139140–139144, 175392; Tov Flatin, Seljord III (1954); NGU, Mineralressursdatabasen (metaller); Streif langs Sogevegen (2023)",
+    "lyd": "lyd/t7-gru.mp3",
+    "lyd_en": "lyd/en/t7-gru.mp3"
    }
   },
   {
@@ -18858,10 +18864,14 @@
       "tittel": "Gamle veier: kjerreveiene for kullet",
       "tekst": "Veiene er helt grodd igjen, men rundt to meter brede og bygd opp med stein mot sør. Ett sted ses tydelig steinlegging. De går langs sørsida av en ås, gjennom et felt med kullgroper. Trolig ble de lagt for å frakte trekullet ut av skogen.",
       "tittel_en": "Old roads: the cart tracks for the charcoal",
-      "tekst_en": "The tracks are completely overgrown, but about two metres wide and built up with stone on the south side. In one place stone paving is clearly visible. They run along the south side of a ridge, through a field of charcoal pits. They were probably built to carry the charcoal out of the forest."
+      "tekst_en": "The tracks are completely overgrown, but about two metres wide and built up with stone on the south side. In one place stone paving is clearly visible. They run along the south side of a ridge, through a field of charcoal pits. They were probably built to carry the charcoal out of the forest.",
+      "lyd": "lyd/t7-v1_1.mp3",
+      "lyd_en": "lyd/en/t7-v1_1.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 110694, 110695 og 110696"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 110694, 110695 og 110696",
+    "lyd": "lyd/t7-v1.mp3",
+    "lyd_en": "lyd/en/t7-v1.mp3"
    }
   }
  ]
