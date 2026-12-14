@@ -19798,6 +19798,26 @@
     "lyd": "lyd/t7-s01.mp3",
     "lyd_en": "lyd/en/t7-s01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.62119,
+     59.52884
+    ]
+   },
+   "properties": {
+    "id": "t7-h01",
+    "navn": "Ekstra: Helleren",
+    "navn_en": "Extra: Helleren",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "Helleren er et sted i Kartverkets stedsnavnregister registrert som heller, altså et overhengende berg eller en grunn hule der folk og dyr kunne søke ly. Slike steder ble brukt av gjetere, jegere og folk på ferde, og mange har sagn knyttet til seg.",
+    "intro_en": "Helleren is recorded in the Norwegian place-name register as a rock shelter, an overhanging rock or shallow cave where people and animals could take cover. Such places were used by herders, hunters and travellers, and many have legends attached to them.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister"
+   }
   }
  ]
 }
