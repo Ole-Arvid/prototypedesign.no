@@ -555,8 +555,8 @@
     "navn_en": "Tour 9: In the footsteps of Murukleiven",
     "farge": "#7f1d1d",
     "kilde": "Bygdevei og grusvei (Stivivegen, Håbergvegen), beregnet fra OpenStreetMap (routing.openstreetmap.de, gåprofil). Gå samme vei tilbake.",
-    "intro": "Rundt to kilometer hver vei på bygdevei og grusvei, fra Murukleiv til Turkeliåsen og tilbake.",
-    "intro_en": "About two kilometres each way on country road and gravel road, from Murukleiv to Turkeliåsen and back.",
+    "intro": "Rundt 2 kilometer hver vei på bygdevei og grusvei, fra Murukleiv til Turkeliåsen og tilbake.",
+    "intro_en": "About 2 kilometres each way on country road and gravel road, from Murukleiv to Turkeliåsen and back.",
     "lyd": "lyd/tur9.mp3",
     "lyd_en": "lyd/en/tur9.mp3"
    }
@@ -575,36 +575,36 @@
     "navn": "Start: Murukleiv",
     "navn_en": "Start: Murukleiv",
     "kategori": "gard",
-    "intro": "Velkommen til Murukleiv, øverst i Stivivegen i Heddal. Her, på en liten husmannsplass under Brekke, vokste Tov Johannesen opp. Han ble den mest beryktede tyven i Telemark, og bygdefolket kalte ham bare Murukleiven. Dette er turen i fotsporene hans, helt til plassen der han ble drept høsten atten fjorten. Hør først på det øverste valget i menyen.",
-    "intro_en": "Welcome to Murukleiv, at the top of Stivivegen in Heddal. Here, on a small crofter's holding under the farm Brekke, Tov Johannesen grew up. He became the most notorious thief in Telemark, and the people of the valley simply called him Murukleiven. This is the walk in his footsteps, all the way to the place where he was killed in the autumn of eighteen fourteen. First, listen to the top choice in the menu.",
+    "intro": "Velkommen til Murukleiv, øverst i Stivivegen i Heddal. Her, på en liten husmannsplass under Brekke, vokste Tov Johannesen opp. Han ble den mest beryktede tyven i Telemark, og bygdefolket kalte ham bare Murukleiven. Dette er turen i fotsporene hans, helt til plassen der han ble drept høsten 1814. Hør først på det øverste valget i menyen.",
+    "intro_en": "Welcome to Murukleiv, at the top of Stivivegen in Heddal. Here, on a small crofter's holding under the farm Brekke, Tov Johannesen grew up. He became the most notorious thief in Telemark, and the people of the valley simply called him Murukleiven. This is the walk in his footsteps, all the way to the place where he was killed in the autumn of 1814. First, listen to the top choice in the menu.",
     "meny": [
      {
       "tittel": "Hvordan går turen?",
-      "tekst": "Murukleiv ligger helt i enden av Stivivegen. Parker slik at du ikke stenger gårdsveien, og spør gjerne om lov. Herfra går du ned Stivivegen forbi Brekke og Stivi, og så opp Håbergvegen forbi Håberg, til veien slutter under Turkeliåsen. Det er rundt to kilometer hver vei på grusvei og bygdevei, og du går samme vei tilbake. Regn med to timer med stopp. Ruinene av Turkeli ligger oppe på åsen, inne i skogen uten merket sti. Dit går du bare om du er vant til å gå i terreng. Husk at det meste her er privat grunn og dyrket mark. Gå på veien og vis hensyn.",
+      "tekst": "Murukleiv ligger helt i enden av Stivivegen. Parker slik at du ikke stenger gårdsveien, og spør gjerne om lov. Herfra går du ned Stivivegen forbi Brekke og Stivi, og så opp Håbergvegen forbi Håberg, til veien slutter under Turkeliåsen. Det er rundt 2 kilometer hver vei på grusvei og bygdevei, og du går samme vei tilbake. Regn med 2 timer med stopp. Ruinene av Turkeli ligger oppe på åsen, inne i skogen uten merket sti. Dit går du bare om du er vant til å gå i terreng. Husk at det meste her er privat grunn og dyrket mark. Gå på veien og vis hensyn.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "Murukleiv lies at the very end of Stivivegen. Park so that you do not block the farm road, and feel free to ask permission. From here you walk down Stivivegen past Brekke and Stivi, and then up Håbergvegen past Håberg, until the road ends below the ridge Turkeliåsen. It is about two kilometres each way on gravel and country road, and you return the same way. Allow two hours with stops. The ruins of Turkeli lie up on the ridge, in the forest with no marked trail. Only go there if you are used to walking off the path. Remember that most of this is private land and farmland. Stay on the road and be considerate.",
+      "tekst_en": "Murukleiv lies at the very end of Stivivegen. Park so that you do not block the farm road, and feel free to ask permission. From here you walk down Stivivegen past Brekke and Stivi, and then up Håbergvegen past Håberg, until the road ends below the ridge Turkeliåsen. It is about 2 kilometres each way on gravel and country road, and you return the same way. Allow 2 hours with stops. The ruins of Turkeli lie up on the ridge, in the forest with no marked trail. Only go there if you are used to walking off the path. Remember that most of this is private land and farmland. Stay on the road and be considerate.",
       "lyd": "lyd/t9-01_1.mp3",
       "lyd_en": "lyd/en/t9-01_1.mp3"
      },
      {
       "tittel": "Gutten fra Murukleiv",
-      "tekst": "Ingen vet sikkert når Tov ble født. Presten glemte visst å skrive ham inn i kirkeboka. Selv sa han i et forhør at han var født på plassen Hagen under Holla, et stykke herfra. Trolig var det sent på sytten-syttitallet. Faren het Johannes Halvorsen og var fra Heddal. Moren, Åshild Tovsdatter, var fra Hjartdal. Det var fattigfolk. Tov hadde flere søsken, og to småbrødre døde mens de var små. Femten år gammel gikk han ut og tjente på gårdene i bygda.",
+      "tekst": "Ingen vet sikkert når Tov ble født. Presten glemte visst å skrive ham inn i kirkeboka. Selv sa han i et forhør at han var født på plassen Hagen under Holla, et stykke herfra. Trolig var det sent på 1770-tallet. Faren het Johannes Halvorsen og var fra Heddal. Moren, Åshild Tovsdatter, var fra Hjartdal. Det var fattigfolk. Tov hadde flere søsken, og to småbrødre døde mens de var små. 15 år gammel gikk han ut og tjente på gårdene i bygda.",
       "tittel_en": "The boy from Murukleiv",
-      "tekst_en": "No one knows for sure when Tov was born. The priest seems to have forgotten to write him into the parish register. He himself said under questioning that he was born on the croft Hagen under the farm Holla, not far from here. It was probably in the late seventeen-seventies. His father, Johannes Halvorsen, was from Heddal. His mother, Åshild Tovsdatter, was from Hjartdal. They were poor people. Tov had several brothers and sisters, and two little brothers died young. At fifteen he went out to work on the farms of the valley.",
+      "tekst_en": "No one knows for sure when Tov was born. The priest seems to have forgotten to write him into the parish register. He himself said under questioning that he was born on the croft Hagen under the farm Holla, not far from here. It was probably in the late 1770s. His father, Johannes Halvorsen, was from Heddal. His mother, Åshild Tovsdatter, was from Hjartdal. They were poor people. Tov had several brothers and sisters, and two little brothers died young. At 15 he went out to work on the farms of the valley.",
       "lyd": "lyd/t9-01_2.mp3",
       "lyd_en": "lyd/en/t9-01_2.mp3"
      },
      {
       "tittel": "Sagn: presten og messingen",
-      "tekst": "Det fortelles at presten Crøger og sorenskriveren en gang kom opp hit til Murukleiv for å snakke foreldrene til rette. De måtte passe bedre på gutten sin. Etterpå tok de Tov med seg, og han fikk sitte foran presten på hesteryggen ned til prestegården. Men på veien ned bakkene måtte presten stoppe og rette på seletøyet. Mens han holdt på med det, skar Tov løs messingbeslagene på bikselet og salen. Om det er sant, vet ingen. Men slik ble det fortalt i Heddal i to hundre år.",
+      "tekst": "Det fortelles at presten Crøger og sorenskriveren en gang kom opp hit til Murukleiv for å snakke foreldrene til rette. De måtte passe bedre på gutten sin. Etterpå tok de Tov med seg, og han fikk sitte foran presten på hesteryggen ned til prestegården. Men på veien ned bakkene måtte presten stoppe og rette på seletøyet. Mens han holdt på med det, skar Tov løs messingbeslagene på bikselet og salen. Om det er sant, vet ingen. Men slik ble det fortalt i Heddal i 200 år.",
       "tittel_en": "Legend: the priest and the brass",
-      "tekst_en": "It is said that the priest Crøger and the district judge once came up here to Murukleiv to talk sense into the parents. They had to keep a better eye on their boy. Afterwards they took Tov with them, and he got to sit in front of the priest on horseback down to the rectory. But on the way down the hills the priest had to stop and adjust the harness. While he was busy with that, Tov cut loose the brass fittings on the bit and the saddle. Whether it is true, no one knows. But that is how it was told in Heddal for two hundred years.",
+      "tekst_en": "It is said that the priest Crøger and the district judge once came up here to Murukleiv to talk sense into the parents. They had to keep a better eye on their boy. Afterwards they took Tov with them, and he got to sit in front of the priest on horseback down to the rectory. But on the way down the hills the priest had to stop and adjust the harness. While he was busy with that, Tov cut loose the brass fittings on the bit and the saddle. Whether it is true, no one knows. But that is how it was told in Heddal for 200 years.",
       "lyd": "lyd/t9-01_3.mp3",
       "lyd_en": "lyd/en/t9-01_3.mp3"
      },
      {
       "tittel": "Foreldrene på tukthuset",
-      "tekst": "Det gikk hardt ut over familien. I atten-sju ble både faren og moren dømt for å ha tatt imot tyvegods fra sønnen. De skulle sone på tukthuset i Kristiania. Moren døde der i atten-ni. Da Tov kom hjem den siste høsten, var begge foreldrene døde. På Murukleiv bodde da glassmesteren og skolelæreren Jens Trollerud. Og det var han som så Tov i skogen her oppe, med en hvit sekk og en kort ljå i hånda, bare åtte dager før det endte.",
+      "tekst": "Det gikk hardt ut over familien. I 1807 ble både faren og moren dømt for å ha tatt imot tyvegods fra sønnen. De skulle sone på tukthuset i Kristiania. Moren døde der i 1809. Da Tov kom hjem den siste høsten, var begge foreldrene døde. På Murukleiv bodde da glassmesteren og skolelæreren Jens Trollerud. Og det var han som så Tov i skogen her oppe, med en hvit sekk og en kort ljå i hånda, bare åtte dager før det endte.",
       "tittel_en": "The parents in the house of correction",
       "tekst_en": "The family paid a heavy price. In eighteen-seven both his father and his mother were convicted of receiving stolen goods from their son. They were to serve their time in the house of correction in Christiania. His mother died there in eighteen-nine. When Tov came home that last autumn, both parents were dead. Living at Murukleiv then was the glazier and schoolteacher Jens Trollerud. And it was he who saw Tov in the forest up here, with a white sack and a short scythe in his hand, just eight days before the end.",
       "lyd": "lyd/t9-01_4.mp3",
@@ -681,8 +681,8 @@
     "intro_en": "This is the farm Brekke. Murukleiv and Turkeli were crofts under Brekke, and Tov's sister Gunhild worked here on the farm. In the forest above Brekke, Tov hid for many nights. But before he became a thief, he was a soldier.",
     "meny": [
      {
-      "tittel": "Vervet soldat i atten-en",
-      "tekst": "Våren atten-en lot Tov seg verve som soldat i det søndenfjeldske infanteriregimentet, for åtte år. Det var urolige tider. Napoleon herjet i Europa, England stengte handelen til Norge, og det var uår og sult. Sommeren atten-åtte lå regimentet i Enningdalen ved Halden, på grensa mot Sverige. Da fikk Tov høre at tyveriene han hadde vært med på hjemme, var i ferd med å bli oppdaget. Sammen med to andre soldater rømte han. Å desertere i krigstid kunne gi dødsstraff.",
+      "tittel": "Vervet soldat i 1801",
+      "tekst": "Våren 1801 lot Tov seg verve som soldat i det søndenfjeldske infanteriregimentet, for åtte år. Det var urolige tider. Napoleon herjet i Europa, England stengte handelen til Norge, og det var uår og sult. Sommeren 1808 lå regimentet i Enningdalen ved Halden, på grensa mot Sverige. Da fikk Tov høre at tyveriene han hadde vært med på hjemme, var i ferd med å bli oppdaget. Sammen med to andre soldater rømte han. Å desertere i krigstid kunne gi dødsstraff.",
       "tittel_en": "Enlisted as a soldier in eighteen-one",
       "tekst_en": "In the spring of eighteen-one Tov enlisted as a soldier in the southern infantry regiment, for eight years. Those were troubled times. Napoleon was ravaging Europe, England cut off trade to Norway, and there were bad harvests and hunger. In the summer of eighteen-eight the regiment was stationed in Enningdalen near Halden, on the border with Sweden. Then Tov heard that the thefts he had taken part in at home were about to be discovered. Together with two other soldiers he deserted. Deserting in wartime could mean the death penalty.",
       "lyd": "lyd/t9-02_1.mp3",
@@ -698,9 +698,9 @@
      },
      {
       "tittel": "Slik så han ut",
-      "tekst": "Vi vet faktisk hvordan Tov så ut. Sommeren atten fjorten ble han etterlyst over hele Østlandet. Der står det at han var temmelig høy, med blå øyne og mørkt hår, men smal over skuldrene. Og så hadde han to merker som avslørte ham. Et arr etter et økshugg på venstre skulder. Og to kulehull gjennom det ene låret, like over kneet. Han bar på kroppen sin alle årene på flukt.",
+      "tekst": "Vi vet faktisk hvordan Tov så ut. Sommeren 1814 ble han etterlyst over hele Østlandet. Der står det at han var temmelig høy, med blå øyne og mørkt hår, men smal over skuldrene. Og så hadde han to merker som avslørte ham. Et arr etter et økshugg på venstre skulder. Og to kulehull gjennom det ene låret, like over kneet. Han bar på kroppen sin alle årene på flukt.",
       "tittel_en": "What he looked like",
-      "tekst_en": "We actually know what Tov looked like. In the summer of eighteen fourteen he was wanted all over eastern Norway. The notice says he was rather tall, with blue eyes and dark hair, but narrow in the shoulders. And he had two marks that gave him away. A scar from an axe blow on his left shoulder. And two bullet holes through one thigh, just above the knee. He carried all his years on the run on his own body.",
+      "tekst_en": "We actually know what Tov looked like. In the summer of 1814 he was wanted all over eastern Norway. The notice says he was rather tall, with blue eyes and dark hair, but narrow in the shoulders. And he had two marks that gave him away. A scar from an axe blow on his left shoulder. And two bullet holes through one thigh, just above the knee. He carried all his years on the run on his own body.",
       "lyd": "lyd/t9-02_3.mp3",
       "lyd_en": "lyd/en/t9-02_3.mp3"
      }
@@ -729,7 +729,7 @@
     "meny": [
      {
       "tittel": "Rømte gang på gang",
-      "tekst": "Ingen arrest kunne holde på Tov. I januar atten-ti filte han over bolten som holdt håndjernene sammen. Ved påsketider samme år kom han seg ut igjen, mens vakten sov. Mot slutten av året ble han tatt sammen med kjæresten Margit, som ble kalt Tusta. De ble satt i arresthuset på Klokkarud. Om natta forsvant Tov. Kjettingene var hogd over med et skarpt redskap. Noen netter senere ble Tusta syk og måtte ut bak huset. Vakten ble stående på den andre siden og vente. Da han gikk for å se, var hun borte. Vaktene fikk åtte dager på vann og brød.",
+      "tekst": "Ingen arrest kunne holde på Tov. I januar 1810 filte han over bolten som holdt håndjernene sammen. Ved påsketider samme år kom han seg ut igjen, mens vakten sov. Mot slutten av året ble han tatt sammen med kjæresten Margit, som ble kalt Tusta. De ble satt i arresthuset på Klokkarud. Om natta forsvant Tov. Kjettingene var hogd over med et skarpt redskap. Noen netter senere ble Tusta syk og måtte ut bak huset. Vakten ble stående på den andre siden og vente. Da han gikk for å se, var hun borte. Vaktene fikk åtte dager på vann og brød.",
       "tittel_en": "Escaping again and again",
       "tekst_en": "No jail could hold Tov. In January eighteen-ten he filed through the bolt that held his handcuffs together. Around Easter the same year he got out again while the guard was asleep. Towards the end of the year he was caught together with his sweetheart Margit, who was called Tusta. They were put in the lockup at Klokkarud. During the night Tov vanished. The chains had been cut with a sharp tool. A few nights later Tusta fell ill and had to go out behind the house. The guard stayed on the other side and waited. When he went to look, she was gone. The guards got eight days on bread and water.",
       "lyd": "lyd/t9-03_1.mp3",
@@ -737,7 +737,7 @@
      },
      {
       "tittel": "Slave på Marstrand",
-      "tekst": "Høsten atten-ti flyktet Tov over til Sverige med kjæresten Ingeborg. Midt på vinteren, mens de sov på en gård, banket det på døra. Utenfor sto landsfiskalen med en flokk bønder og ville se passet hans. Passet var falskt. Det ble slåssing, og Tov stakk landsfiskalen med kniven og rømte ut i snøen. Bøndene fulgte sporene til en annen gård, der han hadde gjemt seg i en snøfonn. Han ble dømt og satt som slave på Marstrand festning. Ingeborg kom hjem til Heddal og fødte en datter, Mari. Hun levde bare et halvt år. I kirkeboka står det at faren satt som slave på Marstrand. Men Tov rømte derfra også. Hjemme i Heddal var han allerede dømt til jern på livstid.",
+      "tekst": "Høsten 1810 flyktet Tov over til Sverige med kjæresten Ingeborg. Midt på vinteren, mens de sov på en gård, banket det på døra. Utenfor sto landsfiskalen med en flokk bønder og ville se passet hans. Passet var falskt. Det ble slåssing, og Tov stakk landsfiskalen med kniven og rømte ut i snøen. Bøndene fulgte sporene til en annen gård, der han hadde gjemt seg i en snøfonn. Han ble dømt og satt som slave på Marstrand festning. Ingeborg kom hjem til Heddal og fødte en datter, Mari. Hun levde bare et halvt år. I kirkeboka står det at faren satt som slave på Marstrand. Men Tov rømte derfra også. Hjemme i Heddal var han allerede dømt til jern på livstid.",
       "tittel_en": "A slave at Marstrand",
       "tekst_en": "In the autumn of eighteen-ten Tov fled to Sweden with his sweetheart Ingeborg. In the middle of winter, while they slept at a farm, there was a knock at the door. Outside stood the county constable with a crowd of farmers, wanting to see his passport. The passport was forged. There was a fight, and Tov stabbed the constable with his knife and fled into the snow. The farmers followed his tracks to another farm, where he had hidden in a snowdrift. He was sentenced and put to slave labour at Marstrand fortress. Ingeborg came home to Heddal and gave birth to a daughter, Mari. She lived only half a year. The parish register says the father was a slave at Marstrand. But Tov escaped from there too. At home in Heddal he had already been sentenced to irons for life.",
       "lyd": "lyd/t9-03_2.mp3",
@@ -745,17 +745,17 @@
      },
      {
       "tittel": "Bur fra middelalderen",
-      "tekst": "På Stivi står to gamle bur, stabbur for mat og klær. Det ene er trolig fra tretten-trettitallet, det andre fra tretten-femtitallet. De sto her da svartedauden kom, og de sto her da Murukleiven gikk forbi. Slike bur var akkurat det Tov brøt seg inn i over hele Telemark. Burene er fredet. Se på dem fra veien.",
+      "tekst": "På Stivi står to gamle bur, stabbur for mat og klær. Det ene er trolig fra 1330-tallet, det andre fra 1350-tallet. De sto her da svartedauden kom, og de sto her da Murukleiven gikk forbi. Slike bur var akkurat det Tov brøt seg inn i over hele Telemark. Burene er fredet. Se på dem fra veien.",
       "tittel_en": "Storehouses from the Middle Ages",
-      "tekst_en": "At Stivi stand two old storehouses, used for food and clothes. One is probably from the thirteen-thirties, the other from the thirteen-fifties. They stood here when the Black Death came, and they stood here when Murukleiven walked past. Storehouses like these were exactly what Tov broke into all over Telemark. They are protected buildings. Look at them from the road.",
+      "tekst_en": "At Stivi stand two old storehouses, used for food and clothes. One is probably from the 1330s, the other from the 1350s. They stood here when the Black Death came, and they stood here when Murukleiven walked past. Storehouses like these were exactly what Tov broke into all over Telemark. They are protected buildings. Look at them from the road.",
       "lyd": "lyd/t9-03_3.mp3",
       "lyd_en": "lyd/en/t9-03_3.mp3"
      },
      {
       "tittel": "Krigen: våpenlasta ved Frørenseriet",
-      "tekst": "I januar nitten førtifem skulle Adolf Rånman fra Heddal kjøre en lastebil full av ammunisjon og sprengstoff fra Gransherad. Lastebilen ble forsinket, og vaktene som skulle sikre veien, ble trukket hjem. Ved Frørenseriet i Heddal hadde tyskerne satt opp en kontrollpost. Da Rånman så dem, bråstoppet han, og alle tre i bilen la på sprang. Tyskerne skjøt med maskingevær. Georg Bjørndahl sprang i sikksakk inn i skogen, over Hollagardene, Spærud og Runningen, og hjem, der han tok en ryggsekk og forsvant til skogs. Rånman ble skutt i leggen og krøp videre på albuene til han ble tatt. Han ble torturert på Skoland og sendt til Grini, men han sa ikke et ord om hvem han hadde fått våpnene av. Han overlevde krigen.",
+      "tekst": "I januar 1945 skulle Adolf Rånman fra Heddal kjøre en lastebil full av ammunisjon og sprengstoff fra Gransherad. Lastebilen ble forsinket, og vaktene som skulle sikre veien, ble trukket hjem. Ved Frørenseriet i Heddal hadde tyskerne satt opp en kontrollpost. Da Rånman så dem, bråstoppet han, og alle tre i bilen la på sprang. Tyskerne skjøt med maskingevær. Georg Bjørndahl sprang i sikksakk inn i skogen, over Hollagardene, Spærud og Runningen, og hjem, der han tok en ryggsekk og forsvant til skogs. Rånman ble skutt i leggen og krøp videre på albuene til han ble tatt. Han ble torturert på Skoland og sendt til Grini, men han sa ikke et ord om hvem han hadde fått våpnene av. Han overlevde krigen.",
       "tittel_en": "The war: the weapons truck at Frørenseriet",
-      "tekst_en": "In January nineteen forty-five Adolf Rånman from Heddal was to drive a truck full of ammunition and explosives from Gransherad. The truck was delayed, and the guards who were to secure the road were called off. At Frørenseriet in Heddal the Germans had set up a checkpoint. When Rånman saw them, he slammed on the brakes, and all three in the truck ran for it. The Germans fired with a machine gun. Georg Bjørndahl ran zigzag into the forest, over the Holla farms, Spærud and Runningen, and home, where he grabbed a rucksack and disappeared into the woods. Rånman was shot in the leg and crawled on on his elbows until he was caught. He was tortured at Skoland and sent to Grini, but he said not a word about who had given him the weapons. He survived the war.",
+      "tekst_en": "In January 1945 Adolf Rånman from Heddal was to drive a truck full of ammunition and explosives from Gransherad. The truck was delayed, and the guards who were to secure the road were called off. At Frørenseriet in Heddal the Germans had set up a checkpoint. When Rånman saw them, he slammed on the brakes, and all three in the truck ran for it. The Germans fired with a machine gun. Georg Bjørndahl ran zigzag into the forest, over the Holla farms, Spærud and Runningen, and home, where he grabbed a rucksack and disappeared into the woods. Rånman was shot in the leg and crawled on on his elbows until he was caught. He was tortured at Skoland and sent to Grini, but he said not a word about who had given him the weapons. He survived the war.",
       "lyd": "lyd/t9-03_4.mp3",
       "lyd_en": "lyd/en/t9-03_4.mp3"
      }
@@ -792,15 +792,15 @@
      },
      {
       "tittel": "Spillemannen Kolsruden",
-      "tekst": "Broren Halvor var husmann på Kolsrud, like oppe i lia her. Datteren hans, Gunhild, fikk en sønn som het Ole Olsen Kolsrud. Han ble skredder og en av de store spillemennene på hardingfele i Heddal, og folk kalte ham Kolsruden. Mange spillemenn kom på besøk til Kolsrud for å lære slåtter av ham. Det lå musikk i familien. Tov selv spilte også fele og diktet viser. På Heddal bygdetun står et malt syskrin med hemmelige rom, som Kolsruden laget i atten-sekstiåtte.",
+      "tekst": "Broren Halvor var husmann på Kolsrud, like oppe i lia her. Datteren hans, Gunhild, fikk en sønn som het Ole Olsen Kolsrud. Han ble skredder og en av de store spillemennene på hardingfele i Heddal, og folk kalte ham Kolsruden. Mange spillemenn kom på besøk til Kolsrud for å lære slåtter av ham. Det lå musikk i familien. Tov selv spilte også fele og diktet viser. På Heddal bygdetun står et malt syskrin med hemmelige rom, som Kolsruden laget i 1868.",
       "tittel_en": "The fiddler Kolsruden",
-      "tekst_en": "Tov's brother Halvor was a crofter at Kolsrud, just up the hillside here. His daughter Gunhild had a son called Ole Olsen Kolsrud. He became a tailor and one of the great Hardanger fiddle players of Heddal, and people called him Kolsruden. Many fiddlers came to Kolsrud to learn tunes from him. There was music in the family. Tov himself also played the fiddle and made up songs. At Heddal folk museum there is a painted sewing box with secret compartments that Kolsruden made in eighteen sixty-eight.",
+      "tekst_en": "Tov's brother Halvor was a crofter at Kolsrud, just up the hillside here. His daughter Gunhild had a son called Ole Olsen Kolsrud. He became a tailor and one of the great Hardanger fiddle players of Heddal, and people called him Kolsruden. Many fiddlers came to Kolsrud to learn tunes from him. There was music in the family. Tov himself also played the fiddle and made up songs. At Heddal folk museum there is a painted sewing box with secret compartments that Kolsruden made in 1868.",
       "lyd": "lyd/t9-04_2.mp3",
       "lyd_en": "lyd/en/t9-04_2.mp3"
      },
      {
       "tittel": "Viser han diktet selv",
-      "tekst": "Tov laget viser om livet sitt, på heddalsmål, med enkle rim. I en av dem forteller han om alle gårdene han har stjålet fra, og om stedet der de jaget ham ut. I en annen synger han om Sverige, der han har vandret vidt omkring og sluppet inn. Og i en tredje lengter han etter Tusta, jenta som var med ham på flukt. Visene levde på folkemunne i over hundre år etter at han var død.",
+      "tekst": "Tov laget viser om livet sitt, på heddalsmål, med enkle rim. I en av dem forteller han om alle gårdene han har stjålet fra, og om stedet der de jaget ham ut. I en annen synger han om Sverige, der han har vandret vidt omkring og sluppet inn. Og i en tredje lengter han etter Tusta, jenta som var med ham på flukt. Visene levde på folkemunne i over 100 år etter at han var død.",
       "tittel_en": "Songs he made himself",
       "tekst_en": "Tov made songs about his own life, in the Heddal dialect, with simple rhymes. In one of them he tells of all the farms he has stolen from, and of the place where they chased him out. In another he sings of Sweden, where he wandered far and wide and slipped inside. And in a third he longs for Tusta, the girl who was on the run with him. The songs lived on in people's mouths for over a hundred years after he died.",
       "lyd": "lyd/t9-04_3.mp3",
@@ -826,14 +826,14 @@
     "navn": "Snupunkt: under Turkeliåsen",
     "navn_en": "Turning point: below Turkeliåsen",
     "kategori": "ruin",
-    "intro": "Her slutter veien. Oppe på åsen foran deg, Turkeliåsen, lå husmannsplassene Nord-Turkeli og Sud-Turkeli. Det var på Nord-Turkeli, hos broren Ole, at Murukleiven ble drept natt til femte oktober atten fjorten. Ruinene ligger inne i skogen, rundt fire hundre meter østover og oppover herfra, uten merket sti. Her snur vi og går samme vei tilbake. Men først skal du høre hva som skjedde den natta.",
-    "intro_en": "Here the road ends. Up on the ridge in front of you, Turkeliåsen, lay the crofts North Turkeli and South Turkeli. It was at North Turkeli, at the home of his brother Ole, that Murukleiven was killed on the night of the fifth of October eighteen fourteen. The ruins lie in the forest, about four hundred metres east and uphill from here, with no marked trail. Here we turn and walk back the same way. But first, hear what happened that night.",
+    "intro": "Her slutter veien. Oppe på åsen foran deg, Turkeliåsen, lå husmannsplassene Nord-Turkeli og Sud-Turkeli. Det var på Nord-Turkeli, hos broren Ole, at Murukleiven ble drept natt til 5. oktober 1814. Ruinene ligger inne i skogen, rundt 400 meter østover og oppover herfra, uten merket sti. Her snur vi og går samme vei tilbake. Men først skal du høre hva som skjedde den natta.",
+    "intro_en": "Here the road ends. Up on the ridge in front of you, Turkeliåsen, lay the crofts North Turkeli and South Turkeli. It was at North Turkeli, at the home of his brother Ole, that Murukleiven was killed on the night of 5 October 1814. The ruins lie in the forest, about 400 metres east and uphill from here, with no marked trail. Here we turn and walk back the same way. But first, hear what happened that night.",
     "meny": [
      {
       "tittel": "Skurken: den siste natta",
-      "tekst": "Sommeren atten fjorten ble Tov tatt igjen og satt i arresten på rådstua i Skien. I august var han borte. Om høsten holdt han seg i skogen ovenfor Brekke. Lensmannen visste at han før eller siden ville oppsøke en av brødrene, og Turkeli lå avsides inne i skogen. Han tok med seg fem karer. En av dem var Ellef Troldalen, en kjempekar som hadde vært med og tatt Tov før. Ved midnatt kom Tov til broren Ole. De satt ved bordet og drakk litt brennevin. Det eneste lyset kom fra glørne i peisen. Tov var urolig og gikk ut flere ganger for å se.",
+      "tekst": "Sommeren 1814 ble Tov tatt igjen og satt i arresten på rådstua i Skien. I august var han borte. Om høsten holdt han seg i skogen ovenfor Brekke. Lensmannen visste at han før eller siden ville oppsøke en av brødrene, og Turkeli lå avsides inne i skogen. Han tok med seg fem karer. En av dem var Ellef Troldalen, en kjempekar som hadde vært med og tatt Tov før. Ved midnatt kom Tov til broren Ole. De satt ved bordet og drakk litt brennevin. Det eneste lyset kom fra glørne i peisen. Tov var urolig og gikk ut flere ganger for å se.",
       "tittel_en": "The villain: the last night",
-      "tekst_en": "In the summer of eighteen fourteen Tov was caught again and put in the jail at the town hall in Skien. In August he was gone. That autumn he kept to the forest above Brekke. The sheriff knew that sooner or later he would visit one of his brothers, and Turkeli lay out of the way, deep in the forest. He took five men with him. One of them was Ellef Troldalen, a giant of a man who had helped catch Tov before. At midnight Tov came to his brother Ole. They sat at the table drinking a little spirits. The only light came from the embers in the fireplace. Tov was restless and went out several times to look.",
+      "tekst_en": "In the summer of 1814 Tov was caught again and put in the jail at the town hall in Skien. In August he was gone. That autumn he kept to the forest above Brekke. The sheriff knew that sooner or later he would visit one of his brothers, and Turkeli lay out of the way, deep in the forest. He took five men with him. One of them was Ellef Troldalen, a giant of a man who had helped catch Tov before. At midnight Tov came to his brother Ole. They sat at the table drinking a little spirits. The only light came from the embers in the fireplace. Tov was restless and went out several times to look.",
       "lyd": "lyd/t9-05_1.mp3",
       "lyd_en": "lyd/en/t9-05_1.mp3"
      },
@@ -847,33 +847,33 @@
      },
      {
       "tittel": "Rettssaken på Klokkarud",
-      "tekst": "Det var ikke lov å slå folk i hjel, heller ikke i atten fjorten. Den sekstende februar atten femten ble lensmannen og alle karene hans stilt for retten på Klokkarud, tiltalt for drap. Ljåen og en skarpslipt kniv fra lomma til Tov lå på rettens bord. Retten frikjente dem alle. Tov var en kjent voldsmann og hadde vært bevæpnet. Men det var ikke slutt med det. De som hadde gitt ham mat og husly, ble dømt, noen til tukthus og andre til vann og brød. Den siste som hadde tatt imot tyvegods, ble dømt så sent som i atten nitten.",
+      "tekst": "Det var ikke lov å slå folk i hjel, heller ikke i 1814. Den 16. februar 1815 ble lensmannen og alle karene hans stilt for retten på Klokkarud, tiltalt for drap. Ljåen og en skarpslipt kniv fra lomma til Tov lå på rettens bord. Retten frikjente dem alle. Tov var en kjent voldsmann og hadde vært bevæpnet. Men det var ikke slutt med det. De som hadde gitt ham mat og husly, ble dømt, noen til tukthus og andre til vann og brød. Den siste som hadde tatt imot tyvegods, ble dømt så sent som i 1819.",
       "tittel_en": "The trial at Klokkarud",
-      "tekst_en": "It was not legal to beat people to death, not even in eighteen fourteen. On the sixteenth of February eighteen fifteen the sheriff and all his men were put on trial at Klokkarud, charged with killing. The scythe and a razor-sharp knife from Tov's pocket lay on the court's table. The court acquitted them all. Tov was a known violent man and had been armed. But that was not the end of it. Those who had given him food and shelter were convicted, some to the house of correction and others to bread and water. The last receiver of stolen goods was sentenced as late as eighteen nineteen.",
+      "tekst_en": "It was not legal to beat people to death, not even in 1814. On 16 February 1815 the sheriff and all his men were put on trial at Klokkarud, charged with killing. The scythe and a razor-sharp knife from Tov's pocket lay on the court's table. The court acquitted them all. Tov was a known violent man and had been armed. But that was not the end of it. Those who had given him food and shelter were convicted, some to the house of correction and others to bread and water. The last receiver of stolen goods was sentenced as late as 1819.",
       "lyd": "lyd/t9-05_3.mp3",
       "lyd_en": "lyd/en/t9-05_3.mp3"
      },
      {
       "tittel": "Banditten Thow",
-      "tekst": "Tov ble begravet i Heddal den tjuende oktober, på fattigkassens regning, ved inngangen til den nye kirkegården. En major foreslo at liket skulle følges av lensmannen til hest, i en svart kiste med en galge og en strikk på lokket. Det fikk han ikke lov til. Men presten Crøger satte opp en stolpe på graven med en svart tavle. Der skrev han at banditten Thow lå her, at hans skammelige liv måtte glemmes snart, men at hans grufulle død skulle leve lenge, til skrekk for alle som gikk forbi. Det ble omvendt. Det er Murukleiven folk husker.",
+      "tekst": "Tov ble begravet i Heddal den 20. oktober, på fattigkassens regning, ved inngangen til den nye kirkegården. En major foreslo at liket skulle følges av lensmannen til hest, i en svart kiste med en galge og en strikk på lokket. Det fikk han ikke lov til. Men presten Crøger satte opp en stolpe på graven med en svart tavle. Der skrev han at banditten Thow lå her, at hans skammelige liv måtte glemmes snart, men at hans grufulle død skulle leve lenge, til skrekk for alle som gikk forbi. Det ble omvendt. Det er Murukleiven folk husker.",
       "tittel_en": "The bandit Thow",
-      "tekst_en": "Tov was buried in Heddal on the twentieth of October, paid for by the poor fund, by the entrance to the new churchyard. A major suggested that the body should be escorted by the sheriff on horseback, in a black coffin with a gallows and a noose on the lid. He was not allowed. But the priest Crøger put up a post on the grave with a black board. On it he wrote that the bandit Thow lay here, that his shameful life should soon be forgotten, but that his dreadful death should live long, as a terror to all who passed by. It turned out the other way round. It is Murukleiven people remember.",
+      "tekst_en": "Tov was buried in Heddal on 20 October, paid for by the poor fund, by the entrance to the new churchyard. A major suggested that the body should be escorted by the sheriff on horseback, in a black coffin with a gallows and a noose on the lid. He was not allowed. But the priest Crøger put up a post on the grave with a black board. On it he wrote that the bandit Thow lay here, that his shameful life should soon be forgotten, but that his dreadful death should live long, as a terror to all who passed by. It turned out the other way round. It is Murukleiven people remember.",
       "lyd": "lyd/t9-05_4.mp3",
       "lyd_en": "lyd/en/t9-05_4.mp3"
      },
      {
       "tittel": "Gutta på skauen på Turkeli",
-      "tekst": "Turkeli ble forlatt rundt nitten hundre, og stua på Sud-Turkeli ble flyttet ned i bygda i nitten tjueni. Men plassen fikk ett liv til. Under krigen, fra nitten førti til nitten førtifem, hadde gutta på skauen et godt skjult tilholdssted her oppe på Turkeli i noen år. Da historielaget gikk her rundt år to tusen, fant de en gammel, rusten kaffekjele, en kokekar og en dunk i ruinene. Kanskje var det etter de gamle husmannsfolka. Kanskje var det etter gutta på skauen.",
+      "tekst": "Turkeli ble forlatt rundt 1900, og stua på Sud-Turkeli ble flyttet ned i bygda i 1929. Men plassen fikk ett liv til. Under krigen, fra 1940 til 1945, hadde gutta på skauen et godt skjult tilholdssted her oppe på Turkeli i noen år. Da historielaget gikk her rundt år 2000, fant de en gammel, rusten kaffekjele, en kokekar og en dunk i ruinene. Kanskje var det etter de gamle husmannsfolka. Kanskje var det etter gutta på skauen.",
       "tittel_en": "Resistance men at Turkeli",
-      "tekst_en": "Turkeli was abandoned around nineteen hundred, and the cottage at South Turkeli was moved down to the valley in nineteen twenty-nine. But the place had one more life. During the war, from nineteen forty to nineteen forty-five, the resistance men, the boys in the forest, had a well-hidden hideout up here at Turkeli for a few years. When the local history society walked here around the year two thousand, they found an old, rusty coffee kettle, a cooking pot and a can in the ruins. Perhaps they belonged to the old crofters. Perhaps to the boys in the forest.",
+      "tekst_en": "Turkeli was abandoned around 1900, and the cottage at South Turkeli was moved down to the valley in 1929. But the place had one more life. During the war, from 1940 to 1945, the resistance men, the boys in the forest, had a well-hidden hideout up here at Turkeli for a few years. When the local history society walked here around the year 2000, they found an old, rusty coffee kettle, a cooking pot and a can in the ruins. Perhaps they belonged to the old crofters. Perhaps to the boys in the forest.",
       "lyd": "lyd/t9-05_5.mp3",
       "lyd_en": "lyd/en/t9-05_5.mp3"
      },
      {
       "tittel": "Turkelililjene",
-      "tekst": "Husmannsfolka på Sud-Turkeli plantet gammeldagse liljer i hagen sin på slutten av atten-hundretallet. Lenge etter at husene var borte, sto liljene der fortsatt. Folk i bygda hentet røtter og satte dem i egne hager, og der blomstret de gult, Turkelililjene. Det hadde også vært eple- og kirsebærtrær på Turkeli, og et kjempestort kirsebærtre som blomstret hvitt hver vår. Nå er alt hogd ned og grodd igjen.",
+      "tekst": "Husmannsfolka på Sud-Turkeli plantet gammeldagse liljer i hagen sin på slutten av 1800-tallet. Lenge etter at husene var borte, sto liljene der fortsatt. Folk i bygda hentet røtter og satte dem i egne hager, og der blomstret de gult, Turkelililjene. Det hadde også vært eple- og kirsebærtrær på Turkeli, og et kjempestort kirsebærtre som blomstret hvitt hver vår. Nå er alt hogd ned og grodd igjen.",
       "tittel_en": "The Turkeli lilies",
-      "tekst_en": "The crofters at South Turkeli planted old-fashioned lilies in their garden at the end of the eighteen-hundreds. Long after the houses were gone, the lilies were still there. People in the valley took roots and planted them in their own gardens, where they bloomed yellow: the Turkeli lilies. There had also been apple and cherry trees at Turkeli, including a huge cherry tree that blossomed white every spring. Now it has all been felled and overgrown.",
+      "tekst_en": "The crofters at South Turkeli planted old-fashioned lilies in their garden at the end of the 1800s. Long after the houses were gone, the lilies were still there. People in the valley took roots and planted them in their own gardens, where they bloomed yellow: the Turkeli lilies. There had also been apple and cherry trees at Turkeli, including a huge cherry tree that blossomed white every spring. Now it has all been felled and overgrown.",
       "lyd": "lyd/t9-05_6.mp3",
       "lyd_en": "lyd/en/t9-05_6.mp3"
      }
@@ -910,9 +910,9 @@
      },
      {
       "tittel": "Folka på Turkeli",
-      "tekst": "Etter Tovs tid bodde det husmannsfolk på Turkeli i nesten hundre år til. Den siste var tømmerhuggeren Halvor Nilsen, fra Lisleherad, og kona Bergit. To døtre og en sønn reiste til Amerika. To sønner fikk begge navnet Johannes, og ble kalt Store-Johannes og Vesle-Johannes. Rundt nitten hundre flyttet de ned til Notodden.",
+      "tekst": "Etter Tovs tid bodde det husmannsfolk på Turkeli i nesten 100 år til. Den siste var tømmerhuggeren Halvor Nilsen, fra Lisleherad, og kona Bergit. To døtre og en sønn reiste til Amerika. To sønner fikk begge navnet Johannes, og ble kalt Store-Johannes og Vesle-Johannes. Rundt 1900 flyttet de ned til Notodden.",
       "tittel_en": "The people of Turkeli",
-      "tekst_en": "After Tov's time crofters lived at Turkeli for almost another hundred years. The last was the lumberjack Halvor Nilsen from Lisleherad and his wife Bergit. Two daughters and a son went to America. Two sons were both named Johannes, and were called Big Johannes and Little Johannes. Around nineteen hundred they moved down to Notodden.",
+      "tekst_en": "After Tov's time crofters lived at Turkeli for almost another hundred years. The last was the lumberjack Halvor Nilsen from Lisleherad and his wife Bergit. Two daughters and a son went to America. Two sons were both named Johannes, and were called Big Johannes and Little Johannes. Around 1900 they moved down to Notodden.",
       "lyd": "lyd/t9-06_2.mp3",
       "lyd_en": "lyd/en/t9-06_2.mp3"
      }
@@ -936,14 +936,14 @@
     "navn": "Ekstra: Heddal stavkyrkje – graven",
     "navn_en": "Extra: Heddal stave church – the grave",
     "kategori": "kulturminne",
-    "intro": "Du sitter kanskje i bil nå. La passasjeren styre telefonen. Dette er Heddal stavkyrkje, den største stavkirka i Norge. Her, ved inngangen til det som da var den nye kirkegården, ble Murukleiven begravet i oktober atten fjorten. Graven er ikke merket i dag.",
-    "intro_en": "You may be in a car now. Let a passenger handle the phone. This is Heddal stave church, the largest stave church in Norway. Here, by the entrance to what was then the new churchyard, Murukleiven was buried in October eighteen fourteen. The grave is not marked today.",
+    "intro": "Du sitter kanskje i bil nå. La passasjeren styre telefonen. Dette er Heddal stavkyrkje, den største stavkirka i Norge. Her, ved inngangen til det som da var den nye kirkegården, ble Murukleiven begravet i oktober 1814. Graven er ikke merket i dag.",
+    "intro_en": "You may be in a car now. Let a passenger handle the phone. This is Heddal stave church, the largest stave church in Norway. Here, by the entrance to what was then the new churchyard, Murukleiven was buried in October 1814. The grave is not marked today.",
     "meny": [
      {
       "tittel": "Presten Crøger",
-      "tekst": "Johannes Crøger kom til Heddal som prest i sytten nittifire og ble her i over tretti år. Det var han som konfirmerte Tov i sytten nittifem, og det var han som skrev den svarte tavla på graven. Mange i bygda var nok lettet. Men noen hadde nok andre minner om Tov, fra da han var gutt, eller fra en kveld han spilte fele. Det er ikke sikkert alle sørget like lite.",
+      "tekst": "Johannes Crøger kom til Heddal som prest i 1794 og ble her i over 30 år. Det var han som konfirmerte Tov i 1795, og det var han som skrev den svarte tavla på graven. Mange i bygda var nok lettet. Men noen hadde nok andre minner om Tov, fra da han var gutt, eller fra en kveld han spilte fele. Det er ikke sikkert alle sørget like lite.",
       "tittel_en": "The priest Crøger",
-      "tekst_en": "Johannes Crøger came to Heddal as priest in seventeen ninety-four and stayed for over thirty years. He was the one who confirmed Tov in seventeen ninety-five, and he was the one who wrote the black board on the grave. Many in the valley were surely relieved. But some may have had other memories of Tov, from when he was a boy, or from an evening when he played the fiddle. Not everyone may have grieved as little.",
+      "tekst_en": "Johannes Crøger came to Heddal as priest in 1794 and stayed for over 30 years. He was the one who confirmed Tov in 1795, and he was the one who wrote the black board on the grave. Many in the valley were surely relieved. But some may have had other memories of Tov, from when he was a boy, or from an evening when he played the fiddle. Not everyone may have grieved as little.",
       "lyd": "lyd/t9-x1_1.mp3",
       "lyd_en": "lyd/en/t9-x1_1.mp3"
      }
@@ -972,9 +972,9 @@
     "meny": [
      {
       "tittel": "Syskrinet med hemmelige rom",
-      "tekst": "I andre etasje i Rambergstugu på bygdetunet står et praktfullt syskrin med flere hemmelige rom, laget og malt av Kolsruden. Med malte bokstaver har han skrevet: Arbeidet av mig, Ole Olsen Kolsrud, atten sekstiåtte. Skrinet har stått der siden bygdetunet åpnet i nitten seksti. Ingen vet hvem som eide det.",
+      "tekst": "I andre etasje i Rambergstugu på bygdetunet står et praktfullt syskrin med flere hemmelige rom, laget og malt av Kolsruden. Med malte bokstaver har han skrevet: Arbeidet av mig, Ole Olsen Kolsrud, 1868. Skrinet har stått der siden bygdetunet åpnet i 1960. Ingen vet hvem som eide det.",
       "tittel_en": "The sewing box with secret compartments",
-      "tekst_en": "On the first floor of the Ramberg house at the museum stands a splendid sewing box with several secret compartments, made and painted by Kolsruden. In painted letters he wrote: Made by me, Ole Olsen Kolsrud, eighteen sixty-eight. The box has stood there since the museum opened in nineteen sixty. No one knows who owned it.",
+      "tekst_en": "On the first floor of the Ramberg house at the museum stands a splendid sewing box with several secret compartments, made and painted by Kolsruden. In painted letters he wrote: Made by me, Ole Olsen Kolsrud, 1868. The box has stood there since the museum opened in 1960. No one knows who owned it.",
       "lyd": "lyd/t9-x2_1.mp3",
       "lyd_en": "lyd/en/t9-x2_1.mp3"
      }
@@ -1003,17 +1003,17 @@
     "meny": [
      {
       "tittel": "Kassa i bunnen",
-      "tekst": "Fangstgropa er nesten firkantet og rundt halvannen meter dyp. Med jordbor har arkeologer funnet rester av ei trekasse i bunnen, rundt førti centimeter under overflaten. Kassa gjorde at dyret satt fast. Like ved ligger en grop til, og en tredje som trolig ble brukt som kullgrop senere. Lenger sør, ved den gamle kirkeveien, ligger enda ei mulig dyregrav, Kjørkjejuvet. Det viser at elgen har gått her i lang tid.",
+      "tekst": "Fangstgropa er nesten firkantet og rundt halvannen meter dyp. Med jordbor har arkeologer funnet rester av ei trekasse i bunnen, rundt 40 centimeter under overflaten. Kassa gjorde at dyret satt fast. Like ved ligger en grop til, og en tredje som trolig ble brukt som kullgrop senere. Lenger sør, ved den gamle kirkeveien, ligger enda ei mulig dyregrav, Kjørkjejuvet. Det viser at elgen har gått her i lang tid.",
       "tittel_en": "The box at the bottom",
-      "tekst_en": "The trapping pit is almost square and about one and a half metres deep. Using a soil auger, archaeologists found the remains of a wooden box at the bottom, about forty centimetres below the surface. The box trapped the animal. Close by is another pit, and a third that was probably later used for making charcoal. Further south, by the old church road, lies yet another possible trapping pit, Kjørkjejuvet. It shows that elk have passed here for a very long time.",
+      "tekst_en": "The trapping pit is almost square and about one and a half metres deep. Using a soil auger, archaeologists found the remains of a wooden box at the bottom, about 40 centimetres below the surface. The box trapped the animal. Close by is another pit, and a third that was probably later used for making charcoal. Further south, by the old church road, lies yet another possible trapping pit, Kjørkjejuvet. It shows that elk have passed here for a very long time.",
       "lyd": "lyd/t9-f1_1.mp3",
       "lyd_en": "lyd/en/t9-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
-      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
       "lyd": "lyd/t9-f1_2.mp3",
       "lyd_en": "lyd/en/t9-f1_2.mp3"
      }
@@ -1037,8 +1037,8 @@
     "navn": "Avstikker: Borja bygdeborg",
     "navn_en": "Detour: Borja hillfort",
     "kategori": "borg",
-    "intro": "Rundt to kilometer vest for Murukleiv ligger Borja, der Rekåa møter Gransheradbekken. Navnet betyr borgen.",
-    "intro_en": "About two kilometres west of Murukleiv lies Borja, where the river Rekåa meets the stream Gransheradbekken. The name means the fort.",
+    "intro": "Rundt 2 kilometer vest for Murukleiv ligger Borja, der Rekåa møter Gransheradbekken. Navnet betyr borgen.",
+    "intro_en": "About 2 kilometres west of Murukleiv lies Borja, where the river Rekåa meets the stream Gransheradbekken. The name means the fort.",
     "meny": [
      {
       "tittel": "Borgen mellom elvene",
@@ -1050,9 +1050,9 @@
      },
      {
       "tittel": "Hva er en bygdeborg?",
-      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
       "lyd": "lyd/t9-b1_2.mp3",
       "lyd_en": "lyd/en/t9-b1_2.mp3"
      }
@@ -1081,9 +1081,9 @@
     "meny": [
      {
       "tittel": "Geologi: puddingsteinen i Heddal",
-      "tekst": "Berget her er omdannet sandstein, glimmerskifer og konglomerat, mellom ti og elleve hundre millioner år gammelt, ifølge Norges geologiske undersøkelse. Konglomerat kalles også puddingstein. Det er runde småstein fra gamle elver, kittet sammen til fjell. Kan du finne en stein med små, runde steiner inni?",
+      "tekst": "Berget her er omdannet sandstein, glimmerskifer og konglomerat, mellom 1000 og 1100 millioner år gammelt, ifølge Norges geologiske undersøkelse. Konglomerat kalles også puddingstein. Det er runde småstein fra gamle elver, kittet sammen til fjell. Kan du finne en stein med små, runde steiner inni?",
       "tittel_en": "Geology: the pudding stone of Heddal",
-      "tekst_en": "The bedrock here is altered sandstone, mica schist and conglomerate, between one thousand and one thousand one hundred million years old, according to the Geological Survey of Norway. Conglomerate is also called pudding stone. It is rounded pebbles from ancient rivers, cemented together into rock. Can you find a stone with small, round pebbles inside it?",
+      "tekst_en": "The bedrock here is altered sandstone, mica schist and conglomerate, between 1000 and 1100 million years old, according to the Geological Survey of Norway. Conglomerate is also called pudding stone. It is rounded pebbles from ancient rivers, cemented together into rock. Can you find a stone with small, round pebbles inside it?",
       "lyd": "lyd/t9-geo_1.mp3",
       "lyd_en": "lyd/en/t9-geo_1.mp3"
      }
@@ -1112,9 +1112,9 @@
     "meny": [
      {
       "tittel": "Gruver og gull: kobberet i Heddal",
-      "tekst": "Ved Rekåa, under en kilometer vest for Murukleiv, har Norges geologiske undersøkelse registrert en liten kobberforekomst. Det samme gjelder Glittenberg, Dalskåta og Hollaåsen. Alle er av liten, lokal betydning. Rundt tolv kilometer sørøst, ved Simonesvihus, er det registrert gull, også det av liten betydning. Kanskje var det ikke bare Murukleiven som drømte om skatter i disse åsene.",
+      "tekst": "Ved Rekåa, under en kilometer vest for Murukleiv, har Norges geologiske undersøkelse registrert en liten kobberforekomst. Det samme gjelder Glittenberg, Dalskåta og Hollaåsen. Alle er av liten, lokal betydning. Rundt 12 kilometer sørøst, ved Simonesvihus, er det registrert gull, også det av liten betydning. Kanskje var det ikke bare Murukleiven som drømte om skatter i disse åsene.",
       "tittel_en": "Mines and gold: the copper of Heddal",
-      "tekst_en": "By the river Rekåa, less than a kilometre west of Murukleiv, the Geological Survey of Norway has recorded a small copper deposit. The same applies to Glittenberg, Dalskåta and Hollaåsen. All are of little, local importance. About twelve kilometres south-east, at Simonesvihus, gold is recorded, also of little importance. Perhaps Murukleiven was not the only one dreaming of treasure in these hills.",
+      "tekst_en": "By the river Rekåa, less than a kilometre west of Murukleiv, the Geological Survey of Norway has recorded a small copper deposit. The same applies to Glittenberg, Dalskåta and Hollaåsen. All are of little, local importance. About 12 kilometres south-east, at Simonesvihus, gold is recorded, also of little importance. Perhaps Murukleiven was not the only one dreaming of treasure in these hills.",
       "lyd": "lyd/t9-gru_1.mp3",
       "lyd_en": "lyd/en/t9-gru_1.mp3"
      }
