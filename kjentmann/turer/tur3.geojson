@@ -1194,6 +1194,72 @@
     "lyd": "lyd/t3-u3.mp3",
     "lyd_en": "lyd/en/t3-u3.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.66057,
+     59.219221
+    ]
+   },
+   "properties": {
+    "id": "t3-b1",
+    "navn": "Avstikker: Rustadkollen bygdeborg",
+    "navn_en": "Detour: Rustadkollen hillfort",
+    "kategori": "borg",
+    "intro": "Under en kilometer fra turen ligger Rustadkollen. På toppen er det en bygdeborg.",
+    "intro_en": "Less than a kilometre from the walk lies Rustadkollen. On the top there is a hillfort.",
+    "meny": [
+     {
+      "tittel": "Muren på Rustadkollen",
+      "tekst": "Kollen faller bratt av mot vest, sør og øst, dels i stup. Mot nord er det slakere, og der går borgmuren tvers over, fra øst til vest. Den er bygd av rund stein og bruddstein, og er opp til seks meter bred og over en meter høy. I dag er den dekket av mose og bregner, og den østligste delen har rast ut. Det er ingen merket sti opp.",
+      "tittel_en": "The wall on Rustadkollen",
+      "tekst_en": "The knoll drops steeply to the west, south and east, partly in cliffs. To the north it is gentler, and there the fort wall runs straight across, from east to west. It is built of round stones and broken rock, and is up to six metres wide and more than a metre high. Today it is covered in moss and ferns, and the easternmost part has collapsed. There is no marked path up."
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.750289,
+     59.259123
+    ]
+   },
+   "properties": {
+    "id": "t3-f1",
+    "navn": "Ekstra: fangstgropa ved Vollbrekk",
+    "navn_en": "Extra: the trapping pit at Vollbrekk",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Vollbrekk ligger ei uvanlig godt bygd fangstgrop.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. At Vollbrekk there is an unusually well-built trapping pit.",
+    "meny": [
+     {
+      "tittel": "Gropa med steingulv",
+      "tekst": "Gropa er rundt sju meter på tvers og to og en halv meter dyp. Øverst er den rund som en trakt, men nede i bunnen er den firkantet, to og en halv ganger to og en halv meter, og dekket med stein. Den er vanskelig å datere, men er trolig fra før reformasjonen i femten trettisju. Et dyr som falt ned her, kom seg ikke opp igjen.",
+      "tittel_en": "The pit with a stone floor",
+      "tekst_en": "The pit is about seven metres across and two and a half metres deep. At the top it is round like a funnel, but at the bottom it is square, two and a half by two and a half metres, and paved with stone. It is hard to date, but probably predates the Reformation in fifteen thirty-seven. An animal that fell in here could not get out again."
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 90756"
+   }
   }
  ]
 }

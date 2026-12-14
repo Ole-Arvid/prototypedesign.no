@@ -3378,6 +3378,78 @@
     "lyd": "lyd/t5-06.mp3",
     "lyd_en": "lyd/en/t5-06.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.773652,
+     59.744603
+    ]
+   },
+   "properties": {
+    "id": "t5-b1",
+    "navn": "Ekstra: Tvillingborgene og Veiborgen",
+    "navn_en": "Extra: the Twin Forts and the Road Fort",
+    "kategori": "borg",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Jungerbekken ligger hele tre bygdeborger tett sammen: Tvillingborgene på to koller, og Veiborgen like nordøst for dem.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. By the stream Jungerbekken there are three hillforts close together: the Twin Forts on two knolls, and the Road Fort just north-east of them.",
+    "meny": [
+     {
+      "tittel": "Tre borger ved Jungerbekken",
+      "tekst": "Den ene tvillingborgen ligger lengst nordvest på kollen, som faller bratt ned mot Jungerbekken. De slakeste sidene har en sammenhengende mur med nesten rette hjørner, og den står fortsatt godt. Veiborgen ligger rundt to hundre og femti meter nordøst for østre tvilling, og Jungerveien går i søkket mellom kollene. Fra foten av Tvillingborgene går også et gammelt veifar over myra og bekken. Tre borger så nær hverandre er sjeldent. Kanskje voktet de en gammel ferdselsvei.",
+      "tittel_en": "Three forts by Jungerbekken",
+      "tekst_en": "One of the twin forts lies at the far north-west of the knoll, which drops steeply towards Jungerbekken. The gentlest sides have a continuous wall with almost square corners, and it still stands well. The Road Fort lies about two hundred and fifty metres north-east of the eastern twin, and the road Jungerveien runs in the hollow between the knolls. From the foot of the Twin Forts an old track also crosses the marsh and the stream. Three forts so close together is rare. Perhaps they guarded an old route."
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 19372 og 177498"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.788453,
+     59.709708
+    ]
+   },
+   "properties": {
+    "id": "t5-f1",
+    "navn": "Ekstra: bogastellet ved Dunsrud",
+    "navn_en": "Extra: the hunting blind at Dunsrud",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Dunsrud ligger et bogastelle, et skjul av stein der jegeren ventet på dyra.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. At Dunsrud there is a hunting blind, a stone hide where the hunter waited for the animals.",
+    "meny": [
+     {
+      "tittel": "Steinene på svaberget",
+      "tekst": "Steinene er lagt opp i halvmåneform rett på berget, på en lav bergrygg med furuskog, lyng og mose rundt. Skjulet er knapt to meter langt og en halv meter høyt. Mer trengte ikke jegeren. Han satt lavt bak steinene og så ned mot dyretråkket.",
+      "tittel_en": "The stones on the bare rock",
+      "tekst_en": "The stones are laid in a half-moon shape directly on the rock, on a low ridge with pine forest, heather and moss around it. The hide is barely two metres long and half a metre high. The hunter needed no more. He sat low behind the stones and looked down at the animal trail."
+     },
+     {
+      "tittel": "Hva er et bogastelle?",
+      "tekst": "Et bogastelle er et lite skjul av stein, ofte formet som en hestesko. Her satt jegeren gjemt og ventet ved et dyretråkk, først med pil og bue, senere med børse. Bogastellene ligger gjerne med berg i ryggen og fri utsikt ned mot stedet der dyra pleide å gå. De fleste er vanskelige å datere. Noen kan være flere hundre år gamle, andre ble brukt av jegere i nyere tid.",
+      "tittel_en": "What is a hunting blind?",
+      "tekst_en": "A bogastelle is a small hide of stone, often shaped like a horseshoe. Here the hunter sat hidden and waited by an animal trail, first with bow and arrow, later with a gun. Hunting blinds often lie with rock behind them and a clear view down to where the animals used to pass. Most are hard to date. Some may be several hundred years old, others were used by hunters in more recent times."
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 111751"
+   }
   }
  ]
 }

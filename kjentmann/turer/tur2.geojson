@@ -2854,6 +2854,84 @@
     "lyd": "lyd/t2-u3.mp3",
     "lyd_en": "lyd/en/t2-u3.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.583706,
+     59.201068
+    ]
+   },
+   "properties": {
+    "id": "t2-b1",
+    "navn": "Ekstra: Kjempeåsen bygdeborg",
+    "navn_en": "Extra: Kjempeåsen hillfort",
+    "kategori": "borg",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Kjempeåsen, eller Kjempa, ligger ved Farelva, like øst for der Elstrøm camping lå. På toppen er en bygdeborg med en gravrøys inne på borgområdet.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. Kjempeåsen, or Kjempa, lies by the river Farelva, just east of where Elstrøm campsite used to be. On the top is a hillfort with a burial cairn inside it.",
+    "meny": [
+     {
+      "tittel": "Borgen som vernet Falkum",
+      "tekst": "En gammel, gjengrodd ferdselsvei går opp langs berget på sørsida. Oppe ser du restene av to murer av gråstein. Det har trolig stått palisader av tre på dem, og anlegget var hundre til hundre og femti meter langt. Borgen er trolig fra folkevandringstida, og har vernet bygda rundt Falkum. Mot elva var det bratte skrenter, og mot Falkum myr og villnis. Kom fienden fra Solum-sida, måtte de ha båt, eller vade over i stryka ved Elstrøm. Fra toppen ser du over til Galgebakken, det gamle rettersstedet i distriktet.",
+      "tittel_en": "The fort that protected Falkum",
+      "tekst_en": "An old, overgrown track climbs along the rock on the south side. At the top you see the remains of two walls of grey stone. They probably carried wooden palisades, and the fort was a hundred to a hundred and fifty metres long. It probably dates from the Migration Period and protected the settlement around Falkum. Towards the river were steep slopes, and towards Falkum marsh and wilderness. Enemies coming from the Solum side needed a boat, or had to wade across the rapids at Elstrøm. From the top you look across to Galgebakken, the old place of execution in the district."
+     },
+     {
+      "tittel": "Kjempa eller Kjempeåsen?",
+      "tekst": "Begge navnene brukes. Kanskje kommer navnet av å kjempe, og forteller om borgen. Navn som dette finnes ofte på åser med bygdeborger. På samme knaus ligger restene av en gravrøys fra bronsealderen, og i berget i sørhellinga er det jettegryter, gravd ut av isen. Litt lenger vest, på Røverkollen, ligger enda en bygdeborg, med to murer.",
+      "tittel_en": "Kjempa or Kjempeåsen?",
+      "tekst_en": "Both names are used. Perhaps the name comes from the verb to fight, kjempe, and refers to the fort. Names like this are common on ridges with hillforts. On the same knoll lie the remains of a Bronze Age burial cairn, and in the rock of the south slope there are potholes carved out by the ice. A little further west, on Røverkollen, the Robbers' Knoll, lies another hillfort, with two walls."
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 52633 og 13647; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); Fornminner i Grenland (1991)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.534881,
+     59.204796
+    ]
+   },
+   "properties": {
+    "id": "t2-f1",
+    "navn": "Ekstra: skyttarstillinga i Vestmarka",
+    "navn_en": "Extra: the hunting blind in Vestmarka",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Vest i Vestmarka, i skogen nord for Kjempa, ligger ei skyttarstilling av tørrmurt stein ved et gammelt dyretråkk.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. In Vestmarka, in the forest north of Kjempa, there is a hunting blind of dry stone by an old animal trail.",
+    "meny": [
+     {
+      "tittel": "Jegeren som satt og ventet",
+      "tekst": "Muren er bygd som en hestesko mot sør, rundt seksti til sytti centimeter høy. En større stein står på høykant og holder oppe de mindre. Den er laget slik at jegeren kunne sitte i stilling og hvile børsa på steinene, mens han fulgte med på dyra som kom forbi.",
+      "tittel_en": "The hunter who sat and waited",
+      "tekst_en": "The wall is built like a horseshoe facing south, about sixty to seventy centimetres high. A larger stone stands on edge and holds up the smaller ones. It is made so that the hunter could sit in position and rest his gun on the stones while he watched the animals coming past."
+     },
+     {
+      "tittel": "Hva er et bogastelle?",
+      "tekst": "Et bogastelle er et lite skjul av stein, ofte formet som en hestesko. Her satt jegeren gjemt og ventet ved et dyretråkk, først med pil og bue, senere med børse. Bogastellene ligger gjerne med berg i ryggen og fri utsikt ned mot stedet der dyra pleide å gå. De fleste er vanskelige å datere. Noen kan være flere hundre år gamle, andre ble brukt av jegere i nyere tid.",
+      "tittel_en": "What is a hunting blind?",
+      "tekst_en": "A bogastelle is a small hide of stone, often shaped like a horseshoe. Here the hunter sat hidden and waited by an animal trail, first with bow and arrow, later with a gun. Hunting blinds often lie with rock behind them and a clear view down to where the animals used to pass. Most are hard to date. Some may be several hundred years old, others were used by hunters in more recent times."
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 222881"
+   }
   }
  ]
 }

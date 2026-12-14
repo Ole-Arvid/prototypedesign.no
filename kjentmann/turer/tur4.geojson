@@ -3482,6 +3482,72 @@
     "lyd": "lyd/t4-u1.mp3",
     "lyd_en": "lyd/en/t4-u1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.77967,
+     59.617579
+    ]
+   },
+   "properties": {
+    "id": "t4-b1",
+    "navn": "Ekstra: Tjuvberget – Tjubørje",
+    "navn_en": "Extra: Tjuvberget – Tjubørje",
+    "kategori": "borg",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Tjuvberget, eller Tjubørje, er en bygdeborg med to murer. Navnet betyr tyveberget.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. Tjuvberget, or Tjubørje, is a hillfort with two walls. The name means the thieves' rock.",
+    "meny": [
+     {
+      "tittel": "Tyveberget",
+      "tekst": "Den øvre muren begynner der skråningen er bratt, og svinger nordover langs fjellkanten. Den er rundt førtifem meter lang, fem meter bred og en meter høy. Lenger nede ligger en mur til, helt rast ut. Hvorfor stedet heter Tjuvberget, vet ingen sikkert. Når folk senere fant gamle murer på en ås, tenkte de ofte at tyver eller røvere hadde holdt til der.",
+      "tittel_en": "The thieves' rock",
+      "tekst_en": "The upper wall starts where the slope is steep and curves north along the edge of the cliff. It is about forty-five metres long, five metres wide and a metre high. Further down lies another wall, completely collapsed. Nobody knows for sure why the place is called Tjuvberget. When people later found old walls on a ridge, they often thought thieves or robbers had lived there."
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 41946"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.75215,
+     59.634611
+    ]
+   },
+   "properties": {
+    "id": "t4-f1",
+    "navn": "Ekstra: dyregravene i Finnlia",
+    "navn_en": "Extra: the trapping pits at Finnlia",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. I Finnlia ligger to dyregraver, én på hver side av et lite pass.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. At Finnlia there are two trapping pits, one on each side of a small pass.",
+    "meny": [
+     {
+      "tittel": "Fella i passet",
+      "tekst": "Et pass mellom to høyder er et typisk sted for et dyretråkk. Dyra går der det er lettest. Her gravde fangstfolket ei grav på hver side, slik at dyra ikke kom forbi. Gravene er avlange, rundt tre og en halv meter lange og en meter brede, og delvis rast igjen. De ble tegnet inn av Harald Ulleberg på Hostveit.",
+      "tittel_en": "The trap in the pass",
+      "tekst_en": "A pass between two hills is a typical place for an animal trail. Animals go where it is easiest. Here the trappers dug a pit on each side so that the animals could not get past. The pits are oblong, about three and a half metres long and one metre wide, and partly filled in. They were recorded by Harald Ulleberg of Hostveit."
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 32074"
+   }
   }
  ]
 }
