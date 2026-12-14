@@ -167,7 +167,7 @@ const KAT = {
   kulturminne:{navn:"Kulturminne",navn_en:"Heritage site",farge:"#2563eb"}, sagn:{navn:"Sagn",navn_en:"Legend",farge:"#d4a017"},
   funn:{navn:"Funnsted",navn_en:"Find site",farge:"#8d5a2b"}, gard:{navn:"Gård / bygning",navn_en:"Farm / building",farge:"#546e7a"},
   borg:{navn:"Bygdeborg",navn_en:"Hillfort",farge:"#7c2d12",ikon:"🏰"}, fangst:{navn:"Fangstgrop / dyretråkk",navn_en:"Trapping pit / animal trail",farge:"#3f6212",ikon:"🦌"}, kull:{navn:"Kullgrop / kullmile",navn_en:"Charcoal pit",farge:"#44403c",ikon:"🔥"}, slag:{navn:"Slag og stridigheter",navn_en:"Battles and conflicts",farge:"#991b1b",ikon:"⚔️"},
-  geologi:{navn:"Geologi",navn_en:"Geology",farge:"#6b7280",ikon:"🪨"}, gruve:{navn:"Gruve / gammel industri",navn_en:"Mine / old industry",farge:"#a16207",ikon:"⚒️"}, ferdsel:{navn:"Gammel vei / ferdselsåre",navn_en:"Old road / route",farge:"#9a3412",ikon:"🛤️"},
+  geologi:{navn:"Geologi",navn_en:"Geology",farge:"#6b7280",ikon:"🪨"}, gruve:{navn:"Gruve / gammel industri",navn_en:"Mine / old industry",farge:"#a16207",ikon:"⚒️"}, ferdsel:{navn:"Gammel vei / ferdselsåre",navn_en:"Old road / route",farge:"#9a3412",ikon:"🛤️"}, lidar:{navn:"LiDAR-spor",navn_en:"LiDAR clue",farge:"#0f766e",ikon:"🔍"},
   utsikt:{navn:"Utsikt – det du ser fra stien",navn_en:"View – what you see from the trail",farge:"#0e7490"}
 };
 // ---------- Språk: norsk / engelsk ----------
@@ -177,8 +177,8 @@ const S = {
   steg3:"Trykk på prikken, lytt, og velg selv hva du vil høre mer om.",
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Kildene og hvem som merker stien, står under «Om turen» på hver tur.", naerKnapp:"📍 Vis nærmeste turer først", naerHent:"Finner posisjonen din …", unna:k=>k<1?"under 1 km unna":k<10?k.toFixed(1).replace(".",",")+" km unna":Math.round(k)+" km unna", naerFeil:"Fant ikke posisjonen. Turene står i vanlig rekkefølge.",
   fKnapp:"✍️ Foreslå en tur", fTittel:"Foreslå en tur", fHjelp:"Kjenner du en tur med historie langs veien? Fortell oss om den. Vi leser alle forslagene, og de beste blir nye turer i Kjentmann.", fSted:"Sted og navn på turen", fStart:"Hvor starter turen? (adresse, parkering eller koordinater)", fPos:"📍 Bruk der jeg står nå", fOm:"Hva er historien? Gamle hus, ruiner, sagn, folk som bodde der …", fKilder:"Kilder eller lenker (valgfritt)", fNavn:"Navnet ditt (valgfritt)", fSend:"Send forslaget", fAvbryt:"Avbryt", fEpost:"Når du trykker «Send forslaget», åpnes e-postappen din med forslaget ferdig utfylt til kjentmann@prototypedesign.no. Du trykker selv på send.", fEmne:"Turforslag til Kjentmann: ",
-  turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.", lagKm:"Kulturminner (prikker)", lagLinjer:"Linjer", lagVei:"Gamle veier", lagKonge:"Kongeveien", lagPoi:"Interessepunkter",
-  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
+  turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.", lagKm:"Kulturminner (prikker)", lagLinjer:"Linjer", lagVei:"Gamle veier", lagKonge:"Kongeveien", lagPoi:"Interessepunkter", lagBg:"Bakgrunnskart", bgTopo:"Topokart", bgAmt:"Amtskart (1800-tallet)", bgLidar:"LiDAR – terrenget uten skog", bgNett:"Amtskart og LiDAR krever dekning.",
+  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",metall:"🪙 Metallsøkerfunn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
   lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ", nesteP:"Neste post: ", luft:"i luftlinje", pekTlf:"Pila viser retningen – hold telefonen flatt.", kartRetn:"Pila viser retningen på kartet (nord opp).", ferdig:"Alle postene er besøkt – fin tur!",
@@ -192,8 +192,8 @@ const S = {
   steg3:"Tap a dot, listen, and choose what you want to hear more about.",
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). The sources and who marks the trail are listed under “About the tour” for each tour.", naerKnapp:"📍 Show nearest tours first", naerHent:"Finding your position …", unna:k=>k<1?"less than 1 km away":k<10?k.toFixed(1)+" km away":Math.round(k)+" km away", naerFeil:"Could not find your position. The tours are shown in the usual order.",
   fKnapp:"✍️ Suggest a tour", fTittel:"Suggest a tour", fHjelp:"Do you know a walk with history along the way? Tell us about it. We read every suggestion, and the best ones become new Kjentmann tours.", fSted:"Place and name of the tour", fStart:"Where does the tour start? (address, car park or coordinates)", fPos:"📍 Use where I am now", fOm:"What is the story? Old houses, ruins, legends, people who lived there …", fKilder:"Sources or links (optional)", fNavn:"Your name (optional)", fSend:"Send suggestion", fAvbryt:"Cancel", fEpost:"When you tap “Send suggestion”, your e-mail app opens with the suggestion filled in, addressed to kjentmann@prototypedesign.no. You press send yourself.", fEmne:"Tour suggestion for Kjentmann: ",
-  turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.", lagKm:"Heritage sites (dots)", lagLinjer:"Lines", lagVei:"Old roads", lagKonge:"The King's Road", lagPoi:"Points of interest",
-  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
+  turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.", lagKm:"Heritage sites (dots)", lagLinjer:"Lines", lagVei:"Old roads", lagKonge:"The King's Road", lagPoi:"Points of interest", lagBg:"Background map", bgTopo:"Topographic map", bgAmt:"County map (1800s)", bgLidar:"LiDAR – the ground without trees", bgNett:"County map and LiDAR need coverage.",
+  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",metall:"🪙 Metal-detector find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
   lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ", nesteP:"Next stop: ", luft:"as the crow flies", pekTlf:"The arrow shows the way – hold the phone flat.", kartRetn:"The arrow shows the direction on the map (north up).", ferdig:"You have visited every stop – well done!",
@@ -296,6 +296,7 @@ async function visTur(id){
     L.tileLayer(TILE,{maxZoom:18,zIndex:0}).addTo(map); // nettkart under, for områder uten lagrede kartbiter
     bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,zIndex:1,attribution:"© Kartverket"}).addTo(map);
     lag=L.layerGroup().addTo(map);
+    settBg(ls.get("kjentmann.bg")||"topo");
     if(kmPaa) kmSett(true);
   }
   bakgrunn.setUrl(flisUrl(tur));
@@ -346,7 +347,7 @@ $("omTuren").onclick=()=>{
 
 // ---------- Kartlag: kulturminner (Riksantikvaren), kan slås av og på ----------
 const KM_FIL="lag/kulturminner.geojson", KM_FORKL="lag/km_forklaring.json";
-const KM_FARGE={fredet:"#b91c1c",funn:"#8d5a2b",ark:"#ea580c",fjernet:"#9ca3af",bygning:"#2563eb"};
+const KM_FARGE={fredet:"#b91c1c",funn:"#8d5a2b",metall:"#ca8a04",ark:"#ea580c",fjernet:"#9ca3af",bygning:"#2563eb"};
 let kmData=null, kmLag=null, kmPaa=ls.get("kjentmann.km")==="1";
 let kmSkjult=new Set((ls.get("kjentmann.kmSkjult")||"").split(",").filter(Boolean));
 const VERN_EN={"Automatisk fredet":"Automatically protected","Vedtaksfredet":"Protected by decision","Forskriftsfredet":"Protected by regulation","Uten vern":"Not protected","Uavklart vernestatus":"Protection status unclear","Fjernet (automatisk fredet)":"Removed (was automatically protected)","Statlig listeført":"State listed","Fredning opphevet":"Protection lifted","Listeført kirke":"Listed church"};
@@ -388,12 +389,18 @@ async function kmApne(p){
 }
 window.kjentmannKM=kmApne;
 let kmApen=false;
+const BG={amt:()=>L.tileLayer.wms("https://wms.geonorge.no/skwms1/wms.historiskekart",{layers:"amt1",format:"image/png",maxZoom:18,zIndex:2,attribution:"Amtskart © Kartverket"}),
+ lidar:()=>L.tileLayer.wms("https://wms.geonorge.no/skwms1/wms.hoyde-dtm-lokal-hoyde-graatone",{layers:"DTM_lokalhoyde_graatone",format:"image/png",maxZoom:18,zIndex:2,opacity:.85,attribution:"Høydedata © Kartverket"})};
+let bgLag=null, bgValg="topo";
+function settBg(v){ if(!map) return; if(bgLag){ map.removeLayer(bgLag); bgLag=null; } bgValg=BG[v]?v:"topo"; if(BG[bgValg]) bgLag=BG[bgValg]().addTo(map); ls.set("kjentmann.bg",bgValg); }
 function kmLegende(){
   const el=$("kmLegende"); el.hidden=!kmApen;
   $("kmKnapp").classList.toggle("on",kmApen||kmPaa); $("kmKnapp").setAttribute("aria-pressed",kmApen);
   if(!kmApen) return;
   const cb=(attr,paa,inn)=>`<label><input type="checkbox" ${attr} ${paa?"checked":""}>${inn}</label>`;
-  let h=cb('data-k="km"',kmPaa,`🏺 ${esc(s_("lagKm"))}`);
+  const rb=(v,inn)=>`<label><input type="radio" name="bg" data-bg="${v}" ${bgValg===v?"checked":""}>${inn}</label>`;
+  let h=`<h4>${esc(s_("lagBg"))}</h4>`+rb("topo",esc(s_("bgTopo")))+rb("amt",esc(s_("bgAmt")))+rb("lidar",esc(s_("bgLidar")))+(bgValg!=="topo"?`<small>${esc(s_("bgNett"))}</small>`:"")+"<h4></h4>";
+  h+=cb('data-k="km"',kmPaa,`🏺 ${esc(s_("lagKm"))}`);
   if(kmPaa) h+='<div class="ind">'+Object.keys(KM_FARGE).map(g=>cb(`data-g="${g}"`,!kmSkjult.has(g),`<span class="dot" style="background:${KM_FARGE[g]}"></span>${esc(s_("kmGrupper")[g])}`)).join("")+'</div>';
   h+=`<h4>${esc(s_("lagLinjer"))}</h4>`+cb('data-l="vei"',!skjult.has("vei"),`<span class="ln" style="border-color:#111"></span>${esc(s_("lagVei"))}`)
     +cb('data-l="konge"',!skjult.has("konge"),`<span class="ln" style="border-color:#d4a017"></span>${esc(s_("lagKonge"))}`);
@@ -401,6 +408,7 @@ function kmLegende(){
   el.innerHTML=h;
 }
 $("kmLegende").onchange=e=>{ const t=e.target, g=t.dataset.g, l=t.dataset.l;
+  if(t.dataset.bg){ settBg(t.dataset.bg); kmLegende(); return; }
   if(t.dataset.k==="km"){ kmSett(t.checked); return; }
   if(g){ t.checked?kmSkjult.delete(g):kmSkjult.add(g); ls.set("kjentmann.kmSkjult",[...kmSkjult].join(",")); kmTegn(); return; }
   if(l){ t.checked?skjult.delete(l):skjult.add(l); ls.set("kjentmann.lagSkjult",[...skjult].join(",")); tegnTur(false); } };
