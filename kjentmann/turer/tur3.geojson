@@ -1414,6 +1414,328 @@
     "lyd": "lyd/t3-v1.mp3",
     "lyd_en": "lyd/en/t3-v1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.683109,
+     59.252846
+    ]
+   },
+   "properties": {
+    "id": "t3-p01",
+    "navn": "Gamle veier: ridevegen Skien–Siljan",
+    "navn_en": "Old roads: the bridle path Skien–Siljan",
+    "kategori": "ferdsel",
+    "poi": true,
+    "intro": "Her går en bit av den gamle ridevegen mellom Skien og Siljan. Før det fantes kjøreveier, gikk folk og hester her med varer og post. Den vestre delen er i dag en smal traktorvei.",
+    "intro_en": "A stretch of the old bridle path between Skien and Siljan runs here. Before there were carriage roads, people and horses travelled here with goods and mail. The western part is now a narrow tractor track.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.67075,
+     59.25827
+    ]
+   },
+   "properties": {
+    "id": "t3-p02",
+    "navn": "Gruve: Lundsæter",
+    "navn_en": "Mine: Lundsæter",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Lundsæter er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Lundsæter is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.687321,
+      59.253463
+     ],
+     [
+      9.687294,
+      59.253449
+     ],
+     [
+      9.687251,
+      59.253435
+     ],
+     [
+      9.687209,
+      59.253421
+     ],
+     [
+      9.687167,
+      59.253407
+     ],
+     [
+      9.687125,
+      59.253393
+     ],
+     [
+      9.687082,
+      59.253379
+     ],
+     [
+      9.68704,
+      59.253365
+     ],
+     [
+      9.687,
+      59.25335
+     ],
+     [
+      9.686973,
+      59.253328
+     ],
+     [
+      9.686946,
+      59.253307
+     ],
+     [
+      9.686919,
+      59.253285
+     ],
+     [
+      9.686892,
+      59.253263
+     ],
+     [
+      9.686865,
+      59.253241
+     ],
+     [
+      9.686838,
+      59.25322
+     ],
+     [
+      9.686812,
+      59.253198
+     ],
+     [
+      9.686785,
+      59.253176
+     ],
+     [
+      9.686758,
+      59.253154
+     ],
+     [
+      9.686731,
+      59.253133
+     ],
+     [
+      9.686705,
+      59.253111
+     ],
+     [
+      9.68668,
+      59.253088
+     ],
+     [
+      9.686655,
+      59.253066
+     ],
+     [
+      9.686631,
+      59.253043
+     ],
+     [
+      9.686606,
+      59.253021
+     ],
+     [
+      9.686581,
+      59.252999
+     ],
+     [
+      9.686556,
+      59.252976
+     ],
+     [
+      9.686532,
+      59.252954
+     ],
+     [
+      9.686507,
+      59.252931
+     ],
+     [
+      9.686482,
+      59.252909
+     ],
+     [
+      9.686457,
+      59.252887
+     ],
+     [
+      9.686437,
+      59.252869
+     ]
+    ]
+   },
+   "properties": {
+    "id": "t3-l01",
+    "linje": "gammelvei",
+    "navn": "Gamle veier: gammel vei",
+    "navn_en": "Old roads: old road",
+    "info": "Veien vises i dag som en sti ned mot Fiskebekk. Det er satt opp opplysningsskilt langs vegen.",
+    "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 137156"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.680862,
+      59.2522
+     ],
+     [
+      9.681038,
+      59.252248
+     ],
+     [
+      9.681223,
+      59.252298
+     ],
+     [
+      9.681391,
+      59.252355
+     ],
+     [
+      9.681455,
+      59.252457
+     ],
+     [
+      9.681518,
+      59.252558
+     ],
+     [
+      9.681614,
+      59.252649
+     ],
+     [
+      9.681772,
+      59.252719
+     ],
+     [
+      9.68193,
+      59.252789
+     ],
+     [
+      9.68211,
+      59.252838
+     ],
+     [
+      9.68231,
+      59.25287
+     ],
+     [
+      9.682491,
+      59.252923
+     ],
+     [
+      9.682671,
+      59.252977
+     ],
+     [
+      9.682852,
+      59.253031
+     ],
+     [
+      9.683032,
+      59.253084
+     ],
+     [
+      9.683213,
+      59.253138
+     ],
+     [
+      9.683389,
+      59.253195
+     ],
+     [
+      9.683565,
+      59.253253
+     ],
+     [
+      9.68374,
+      59.253311
+     ],
+     [
+      9.683915,
+      59.25337
+     ],
+     [
+      9.684092,
+      59.253424
+     ],
+     [
+      9.684301,
+      59.253426
+     ],
+     [
+      9.684507,
+      59.253417
+     ],
+     [
+      9.684709,
+      59.25339
+     ],
+     [
+      9.684911,
+      59.253363
+     ],
+     [
+      9.685099,
+      59.253319
+     ],
+     [
+      9.685273,
+      59.25326
+     ],
+     [
+      9.685447,
+      59.253201
+     ],
+     [
+      9.685621,
+      59.253142
+     ],
+     [
+      9.685795,
+      59.253083
+     ],
+     [
+      9.685961,
+      59.253035
+     ]
+    ]
+   },
+   "properties": {
+    "id": "t3-l02",
+    "linje": "gammelvei",
+    "navn": "Gamle veier: gammel vei",
+    "navn_en": "Old roads: old road",
+    "info": "Vegen er en del av den gamle ridevegen mellom Skien og Siljan. Den vestre delen av vegen vises nå som smal traktorveg.",
+    "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 137157"
+   }
   }
  ]
 }

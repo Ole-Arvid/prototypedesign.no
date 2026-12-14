@@ -3049,6 +3049,428 @@
     "lyd": "lyd/t2-v1.mp3",
     "lyd_en": "lyd/en/t2-v1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.53882,
+     59.20322
+    ]
+   },
+   "properties": {
+    "id": "t2-p01",
+    "navn": "Geologi: skjellbanken på Åfoss",
+    "navn_en": "Geology: the shell bank at Åfoss",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Her, rundt 33 meter over havet, ligger en skjellbank. Da havet sto høyere etter istida, var dette et sund mellom holmer, og strømmen førte med seg mat til muslinger og snegler. Lagene med skall er opptil 2 meter tykke og trolig rundt 6000 år gamle. Området ble tørt land for omtrent 5800 år siden. Før i tida ble skjellsanden gravd ut og spredd på åkrene.",
+    "intro_en": "Here, about 33 metres above sea level, lies a shell bank. When the sea stood higher after the Ice Age, this was a strait between islets, and the current carried food to mussels and snails. The layers of shells are up to 2 metres thick and probably about 6000 years old. The area became dry land roughly 5800 years ago. In the past the shell sand was dug out and spread on the fields.",
+    "kilde": "NGU, Geologisk arv"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.50734,
+     59.21454
+    ]
+   },
+   "properties": {
+    "id": "t2-p02",
+    "navn": "Geologi: skjellbankene ved Omdalsbekken",
+    "navn_en": "Geology: the shell banks by Omdalsbekken",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Langs Omdalsbekken, 25 til 30 meter over havet, ligger rike skjellbanker etter skjell som levde i havet her. Lagene er 1 til 2 meter tykke. Dalen ble hevet over havet for rundt 4500 år siden, og også her er det tatt ut skjellsand til jordbruket.",
+    "intro_en": "Along Omdalsbekken, 25 to 30 metres above sea level, lie rich banks of shells from creatures that lived in the sea here. The layers are 1 to 2 metres thick. The valley rose above the sea about 4500 years ago, and here too shell sand was taken for farming.",
+    "kilde": "NGU, Geologisk arv"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.56687,
+     59.24946
+    ]
+   },
+   "properties": {
+    "id": "t2-p03",
+    "navn": "Geologi: Venstøp-skiferen",
+    "navn_en": "Geology: the Venstøp shale",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "I de gamle bruddene ved Venstøp har en egen bergart fått navnet sitt: Venstøp-skiferen. Når geologer beskriver denne skiferen, er det stedet her de viser til.",
+    "intro_en": "In the old quarries at Venstøp, a rock type got its name: the Venstøp shale. When geologists describe this shale, this is the place they refer to.",
+    "kilde": "NGU, Geologisk arv"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.546197,
+     59.212209
+    ]
+   },
+   "properties": {
+    "id": "t2-p04",
+    "navn": "Gruve: gammelt skjerp",
+    "navn_en": "Mine: old prospecting pit",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Et gammelt skjerp, stedvis ganske dypt. Det er drevet med fyrsetting: Berget ble varmet med bål og kjølt med vann til det sprakk. Hold deg på kanten.",
+    "intro_en": "An old prospecting pit, quite deep in places. It was worked by fire-setting: the rock was heated with fire and cooled with water until it cracked. Stay at the edge.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.55285,
+     59.21022
+    ]
+   },
+   "properties": {
+    "id": "t2-p05",
+    "navn": "Gruve: Einaren",
+    "navn_en": "Mine: Einaren",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Einaren er registrert som jernforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Einaren is recorded as a iron deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.55219,
+     59.19605
+    ]
+   },
+   "properties": {
+    "id": "t2-p06",
+    "navn": "Gruve: Tangeråsen",
+    "navn_en": "Mine: Tangeråsen",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Tangeråsen er registrert som sulfidforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Tangeråsen is recorded as a sulphide deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.55306,
+     59.22279
+    ]
+   },
+   "properties": {
+    "id": "t2-p07",
+    "navn": "Gruve: Stigeråsen",
+    "navn_en": "Mine: Stigeråsen",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Stigeråsen er registrert som jernforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Stigeråsen is recorded as a iron deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.532538,
+      59.204869
+     ],
+     [
+      9.532695,
+      59.204818
+     ],
+     [
+      9.532866,
+      59.204771
+     ],
+     [
+      9.533045,
+      59.204732
+     ],
+     [
+      9.533223,
+      59.204692
+     ],
+     [
+      9.533392,
+      59.204644
+     ],
+     [
+      9.533557,
+      59.204592
+     ],
+     [
+      9.53373,
+      59.204546
+     ],
+     [
+      9.533914,
+      59.204516
+     ],
+     [
+      9.534107,
+      59.204517
+     ],
+     [
+      9.534295,
+      59.204542
+     ],
+     [
+      9.53448,
+      59.204573
+     ],
+     [
+      9.534672,
+      59.204573
+     ],
+     [
+      9.534856,
+      59.204541
+     ],
+     [
+      9.535039,
+      59.204508
+     ],
+     [
+      9.535223,
+      59.204475
+     ],
+     [
+      9.535404,
+      59.20444
+     ],
+     [
+      9.535571,
+      59.204388
+     ],
+     [
+      9.535758,
+      59.204381
+     ],
+     [
+      9.535948,
+      59.204403
+     ],
+     [
+      9.536131,
+      59.204377
+     ],
+     [
+      9.536307,
+      59.204335
+     ],
+     [
+      9.53647,
+      59.20428
+     ],
+     [
+      9.536608,
+      59.204212
+     ],
+     [
+      9.536675,
+      59.20412
+     ],
+     [
+      9.536785,
+      59.204043
+     ],
+     [
+      9.536938,
+      59.203981
+     ],
+     [
+      9.53705,
+      59.203903
+     ],
+     [
+      9.537156,
+      59.203823
+     ],
+     [
+      9.537317,
+      59.203767
+     ],
+     [
+      9.53749,
+      59.203738
+     ]
+    ]
+   },
+   "properties": {
+    "id": "t2-l01",
+    "linje": "gammelvei",
+    "navn": "Gamle veier: Kværnveien",
+    "navn_en": "Old roads: Kværnveien",
+    "info": "Ca. halvannen meter bred delvis opparbeidet ferdselsvei. Ferdselsveien utgjør deler av Åfossstien og er skiltet i vestenden. På skiltet står det blanta annet om Kværnvegen: \"Kvernvegen var vegen til Hågja mølle som i sin tid lå der laksetrappa under Skotfossen er i dag. Mølla ble trolig bygget etter 1800, som var tørkeår. Den ble bygget i samarbeid mellom Åfos og Elsetgårdene.",
+    "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 223077"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.5717,
+      59.245476
+     ],
+     [
+      9.571686,
+      59.245478
+     ],
+     [
+      9.571673,
+      59.245481
+     ],
+     [
+      9.571667,
+      59.245492
+     ],
+     [
+      9.571661,
+      59.245502
+     ],
+     [
+      9.571655,
+      59.245513
+     ],
+     [
+      9.571649,
+      59.245523
+     ],
+     [
+      9.571641,
+      59.245533
+     ],
+     [
+      9.571631,
+      59.245543
+     ],
+     [
+      9.571621,
+      59.245553
+     ],
+     [
+      9.571611,
+      59.245562
+     ],
+     [
+      9.5716,
+      59.245571
+     ],
+     [
+      9.57159,
+      59.245581
+     ],
+     [
+      9.571579,
+      59.24559
+     ],
+     [
+      9.571568,
+      59.2456
+     ],
+     [
+      9.571556,
+      59.245609
+     ],
+     [
+      9.571545,
+      59.245618
+     ],
+     [
+      9.571532,
+      59.245627
+     ],
+     [
+      9.571519,
+      59.245635
+     ],
+     [
+      9.571506,
+      59.245644
+     ],
+     [
+      9.57149,
+      59.245651
+     ],
+     [
+      9.571473,
+      59.245657
+     ],
+     [
+      9.571457,
+      59.245664
+     ],
+     [
+      9.571437,
+      59.245667
+     ],
+     [
+      9.571417,
+      59.245671
+     ],
+     [
+      9.571396,
+      59.245674
+     ],
+     [
+      9.571375,
+      59.245676
+     ],
+     [
+      9.571354,
+      59.245678
+     ],
+     [
+      9.571347,
+      59.245683
+     ],
+     [
+      9.571346,
+      59.245689
+     ],
+     [
+      9.571344,
+      59.245694
+     ]
+    ]
+   },
+   "properties": {
+    "id": "t2-l02",
+    "linje": "gammelvei",
+    "navn": "Gamle veier: Hulvei Venstøp",
+    "navn_en": "Old roads: Hulvei Venstøp",
+    "info": "Rester etter en tydelig hulvei i utkanten av einedommsparsellen.",
+    "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 212559"
+   }
   }
  ]
 }

@@ -1154,6 +1154,247 @@
     "lyd": "lyd/t9-v1.mp3",
     "lyd_en": "lyd/en/t9-v1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.16214,
+     59.57235
+    ]
+   },
+   "properties": {
+    "id": "t9-p01",
+    "navn": "Gruve: Glittenberg",
+    "navn_en": "Mine: Glittenberg",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Glittenberg er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Glittenberg is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.19236,
+     59.5865
+    ]
+   },
+   "properties": {
+    "id": "t9-p02",
+    "navn": "Gruve: Dalskåta",
+    "navn_en": "Mine: Dalskåta",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Dalskåta er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Dalskåta is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.20701,
+     59.59343
+    ]
+   },
+   "properties": {
+    "id": "t9-p03",
+    "navn": "Gruve: Hollaåsen",
+    "navn_en": "Mine: Hollaåsen",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Hollaåsen er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Hollaåsen is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.183671,
+     59.580694
+    ]
+   },
+   "properties": {
+    "id": "t9-p04",
+    "navn": "Gamle veier: mulig hulvei ved Ryen",
+    "navn_en": "Old roads: possible sunken lane at Ryen",
+    "kategori": "ferdsel",
+    "poi": true,
+    "intro": "Laserskanning fra fly viser det som kan være en hulvei her, en vei som er slitt ned i terrenget av folk, hester og vann gjennom hundrevis av år. Den er ennå ikke sjekket i felt.",
+    "intro_en": "Airborne laser scanning shows what may be a sunken lane here, a track worn down into the ground by people, horses and water over hundreds of years. It has not yet been checked on the ground.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.125957,
+     59.602938
+    ]
+   },
+   "properties": {
+    "id": "t9-p05",
+    "navn": "Fangst: mulig fangstgrop",
+    "navn_en": "Trapping: possible trapping pit",
+    "kategori": "fangst",
+    "poi": true,
+    "intro": "Her kan det ligge en fangstgrop, men den er så sammenrast at det er usikkert. Den er rundt 1,2 meter dyp. Fangstgroper ble gravd der dyra trakk forbi, og dekket til med kvister så elg og rein falt ned.",
+    "intro_en": "There may be a trapping pit here, but it has collapsed so much that it is uncertain. It is about 1.2 metres deep. Trapping pits were dug where animals passed, and covered with branches so elk and reindeer fell in.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.181168,
+      59.581551
+     ],
+     [
+      9.181195,
+      59.581425
+     ],
+     [
+      9.181205,
+      59.581301
+     ],
+     [
+      9.181295,
+      59.581186
+     ],
+     [
+      9.181473,
+      59.581097
+     ],
+     [
+      9.18167,
+      59.58102
+     ],
+     [
+      9.181874,
+      59.580947
+     ],
+     [
+      9.182074,
+      59.580871
+     ],
+     [
+      9.18228,
+      59.580799
+     ],
+     [
+      9.182505,
+      59.580748
+     ],
+     [
+      9.182751,
+      59.580732
+     ],
+     [
+      9.183,
+      59.580725
+     ],
+     [
+      9.18325,
+      59.580721
+     ],
+     [
+      9.1835,
+      59.58072
+     ],
+     [
+      9.183749,
+      59.58071
+     ],
+     [
+      9.183991,
+      59.58068
+     ],
+     [
+      9.184234,
+      59.580652
+     ],
+     [
+      9.18448,
+      59.580628
+     ],
+     [
+      9.184728,
+      59.580624
+     ],
+     [
+      9.184973,
+      59.580637
+     ],
+     [
+      9.185213,
+      59.580605
+     ],
+     [
+      9.185402,
+      59.580526
+     ],
+     [
+      9.185557,
+      59.580427
+     ],
+     [
+      9.185703,
+      59.580324
+     ],
+     [
+      9.185832,
+      59.580216
+     ],
+     [
+      9.185956,
+      59.580106
+     ],
+     [
+      9.186083,
+      59.579997
+     ],
+     [
+      9.186212,
+      59.579889
+     ],
+     [
+      9.186365,
+      59.57979
+     ],
+     [
+      9.186569,
+      59.579726
+     ],
+     [
+      9.186815,
+      59.579707
+     ]
+    ]
+   },
+   "properties": {
+    "id": "t9-l01",
+    "linje": "gammelvei",
+    "navn": "Gamle veier: Ryen søndre",
+    "navn_en": "Old roads: Ryen søndre",
+    "info": "Hulveg. Usikker tolkning fra Lidar, må sjekkes i felt.",
+    "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 299554"
+   }
   }
  ]
 }
