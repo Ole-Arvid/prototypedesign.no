@@ -2413,6 +2413,26 @@
     "lyd": "lyd/t10-tm.mp3",
     "lyd_en": "lyd/en/t10-tm.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.85842,
+     59.00921
+    ]
+   },
+   "properties": {
+    "id": "t10-o01",
+    "navn": "Ekstra: bøndene og grevens jernverk",
+    "navn_en": "Extra: the farmers and the count's ironworks",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Dette stedet ligger et stykke unna turen. Fra 1671 var Brunlanes en del av Larvik grevskap. Fritzøe jernverk ble Norges største, fordi bøndene i grevskapet var pålagt å levere trekull. Innenfor fire norske mil fra verket hadde greven forrett til skogen, og skogridere og skogløpere passet på at bøndene ikke brukte den til noe annet. Her i Barkevik i Brunlanes var det masovn fra 1740 til 1845. Tvangsleveransene skapte misnøye blant bøndene i Hedrum og omegn, og noen svarte med ulovlig hogst og salg av tømmer bak ryggen på greven. Det var en stille strid som varte i generasjoner.",
+    "intro_en": "This place lies some way from the walk. From 1671 Brunlanes was part of the County of Larvik. Fritzøe ironworks became the largest in Norway because the farmers of the county were obliged to deliver charcoal. Within four Norwegian miles of the works the count had first rights to the forest, and forest wardens made sure the farmers did not use it for anything else. Here at Barkevik in Brunlanes there was a blast furnace from 1740 to 1845. The forced deliveries bred discontent among the farmers of Hedrum and the surrounding area, and some responded with illegal felling and selling timber behind the count's back. It was a quiet struggle that lasted for generations.",
+    "kilde": "lokalhistoriewiki.no, «Larvik grevskap»; Larvik kommune, plan for kulturminner (høringsutkast); USN, masteroppgave om Hagnes hammerverk"
+   }
   }
  ]
 }
