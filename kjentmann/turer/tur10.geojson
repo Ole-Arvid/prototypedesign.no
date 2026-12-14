@@ -2337,6 +2337,46 @@
     "lyd": "lyd/t10-s01.mp3",
     "lyd_en": "lyd/en/t10-s01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.806329,
+     59.029686
+    ]
+   },
+   "properties": {
+    "id": "t10-h01",
+    "navn": "Ekstra: helleren på Håøya",
+    "navn_en": "Extra: the rock shelter on Håøya",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "På Håøya ligger en heller, 24 meter over havet, som arkeologen Sverre Marstrander delvis gravde ut sommeren 1940. Funnene er datert til dolktida, rundt 2300 til 1800 år før Kristus. Da sto havet mye høyere, og helleren lå nær stranda. Den er automatisk fredet.",
+    "intro_en": "On Håøya there is a rock shelter, 24 metres above sea level, which the archaeologist Sverre Marstrander partly excavated in the summer of 1940. The finds are dated to the Dagger Period, around 2300 to 1800 BC. The sea stood much higher then, and the shelter lay close to the shore. It is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 69671; Viking 1946"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.864586,
+     58.997192
+    ]
+   },
+   "properties": {
+    "id": "t10-h02",
+    "navn": "Ekstra: helleren ved Torp",
+    "navn_en": "Extra: the rock shelter at Torp",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "Ved Torp ligger en godt skjult heller, eller liten hule, på et lite platå med åpning mot sør-sørøst. Den er rundt 5 meter lang og 2 meter bred der den er bredest, og smalner av innover. Den er registrert som et sted der folk har holdt til, og er automatisk fredet.",
+    "intro_en": "At Torp there is a well-hidden rock shelter, or small cave, on a small plateau opening to the south-south-east. It is about 5 metres long and 2 metres wide at its widest, narrowing towards the back. It is recorded as a place where people stayed, and it is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 50293"
+   }
   }
  ]
 }
