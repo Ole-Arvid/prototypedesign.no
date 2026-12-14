@@ -1540,7 +1540,7 @@
     "kilde": "DNT-merket sti (Skien Turlag): Gunnborgdalen, Blåfjell–Stakamyr via Havretjennstua, Skrehelle via Havretjenn – Setertjenn. Kartverket, Tur- og friluftsruter.",
     "intro": "6,2 kilometer én vei, blåmerket hele veien. Fra 125 til 454 meter over havet.",
     "navn_en": "Tour 1: Toras hytte – Gunnborgdalen – Blåfjell",
-    "intro_en": "Six point two kilometres one way, marked in blue the whole way. From one hundred and twenty-five to four hundred and fifty-four metres above sea level.",
+    "intro_en": "Six point 2 kilometres one way, marked in blue the whole way. From 125 to 454 metres above sea level.",
     "lyd": "lyd/tur1.mp3",
     "lyd_en": "lyd/en/tur1.mp3"
    }
@@ -1562,9 +1562,9 @@
     "meny": [
      {
       "tittel": "Hvordan går turen?",
-      "tekst": "Du parkerer ved Toras hytte på Siljanvegen. Bussen stopper like ved. Så følger du den blåmerkede stien til Skien Turlag opp gjennom Gunnborgdalen, forbi Stakamyr og helt til toppen av Blåfjell. Det er rundt seks kilometer én vei, og du stiger fra hundre og tjuefem til fire hundre og femtifire meter over havet. Du går samme vei tilbake. Regn med fire til fem timer tur-retur med stopp. Stien er stedvis våt og steinete, så ha gode sko, vann og noe å spise.",
+      "tekst": "Du parkerer ved Toras hytte på Siljanvegen. Bussen stopper like ved. Så følger du den blåmerkede stien til Skien Turlag opp gjennom Gunnborgdalen, forbi Stakamyr og helt til toppen av Blåfjell. Det er rundt 6 kilometer én vei, og du stiger fra 125 til 454 meter over havet. Du går samme vei tilbake. Regn med 4 til 5 timer tur-retur med stopp. Stien er stedvis våt og steinete, så ha gode sko, vann og noe å spise.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "You park at Toras hytte on Siljanvegen; the bus stops nearby. Then follow Skien Turlag's blue-marked trail up through Gunnborgdalen, past Stakamyr and all the way to the top of Blåfjell. It is about six kilometres one way, climbing from 125 to 454 metres above sea level. You return the same way. Allow four to five hours there and back, with stops. The trail is wet and rocky in places, so bring good shoes, water and something to eat.",
+      "tekst_en": "You park at Toras hytte on Siljanvegen; the bus stops nearby. Then follow Skien Turlag's blue-marked trail up through Gunnborgdalen, past Stakamyr and all the way to the top of Blåfjell. It is about 6 kilometres one way, climbing from 125 to 454 metres above sea level. You return the same way. Allow 4 to 5 hours there and back, with stops. The trail is wet and rocky in places, so bring good shoes, water and something to eat.",
       "lyd": "lyd/t1-01_1.mp3",
       "lyd_en": "lyd/en/t1-01_1.mp3"
      },
@@ -1609,9 +1609,9 @@
     "meny": [
      {
       "tittel": "Hva ser jeg?",
-      "tekst": "Dalen under deg er gammel jordbruksbygd. Gjerpen kirke fra rundt elleve hundre og femti står der nede, og rundt i dalen ligger gravhauger og helleristninger.",
+      "tekst": "Dalen under deg er gammel jordbruksbygd. Gjerpen kirke fra rundt 1150 står der nede, og rundt i dalen ligger gravhauger og helleristninger.",
       "tittel_en": "What am I looking at?",
-      "tekst_en": "The valley below you is old farming country. Gjerpen church, from around eleven fifty, stands down there, and burial mounds and rock carvings lie all around the valley.",
+      "tekst_en": "The valley below you is old farming country. Gjerpen church, from around 1150, stands down there, and burial mounds and rock carvings lie all around the valley.",
       "lyd": "lyd/t1-02_1.mp3",
       "lyd_en": "lyd/en/t1-02_1.mp3"
      },
@@ -1645,8 +1645,8 @@
     "navn": "Sidesprang: Røysa ved Lund",
     "navn_en": "Detour: The cairn at Lund",
     "kategori": "sagn",
-    "intro": "Ta et lite sidesprang hit til Lund, et stykke vest for stien. På ei gresslette i skogen ligger ei rund steinrøys, rundt fire meter bred. Det fortelles at den gamle kløvveien mellom Gjerpen og Siljan gikk like her forbi, og kanskje er dette ei verperøys.",
-    "intro_en": "Take a short detour here to Lund, a little west of the trail. On a grassy clearing in the forest lies a round cairn, about four metres across. It is said that the old pack-horse road between Gjerpen and Siljan passed right by here, and this may be a throwing cairn.",
+    "intro": "Ta et lite sidesprang hit til Lund, et stykke vest for stien. På ei gresslette i skogen ligger ei rund steinrøys, rundt 4 meter bred. Det fortelles at den gamle kløvveien mellom Gjerpen og Siljan gikk like her forbi, og kanskje er dette ei verperøys.",
+    "intro_en": "Take a short detour here to Lund, a little west of the trail. On a grassy clearing in the forest lies a round cairn, about 4 metres across. It is said that the old pack-horse road between Gjerpen and Siljan passed right by here, and this may be a throwing cairn.",
     "meny": [
      {
       "tittel": "Hva er ei verperøys?",
@@ -1699,23 +1699,23 @@
     "id": "t1-03",
     "navn": "Gunnborgdalen naturreservat",
     "kategori": "ruin",
-    "intro": "Nå er vi i Gunnborgdalen. I hundre og femti år bodde det husmannsfolk her inne i dalen. I dag er det naturreservat, men hør nå hva de gamle bøkene forteller.",
+    "intro": "Nå er vi i Gunnborgdalen. I 150 år bodde det husmannsfolk her inne i dalen. I dag er det naturreservat, men hør nå hva de gamle bøkene forteller.",
     "meny": [
      {
       "tittel": "Hvem bodde her?",
-      "tekst": "Dalen var husmannsplass under Midtre Sem fra slutten av sekstenhundretallet. I 1764 ble den solgt til Christian Nilsen Limi, og i 1801 ble den egen gård, nummer hundre og tretti.",
+      "tekst": "Dalen var husmannsplass under Midtre Sem fra slutten av 1600-tallet. I 1764 ble den solgt til Christian Nilsen Limi, og i 1801 ble den egen gård, nummer 130.",
       "meny": [
        {
         "tittel": "Gunborg som ga navn til dalen",
-        "tekst": "Navnet kommer trolig av kvinner som het Gunborg og bodde her. En av dem, Gunborg, var født i Tinn rundt 1639 og døde i 1729. Hun var fattig og levde i dalen i over seksti år.",
+        "tekst": "Navnet kommer trolig av kvinner som het Gunborg og bodde her. En av dem, Gunborg, var født i Tinn rundt 1639 og døde i 1729. Hun var fattig og levde i dalen i over 60 år.",
         "tittel_en": "The Gunborg who named the valley",
-        "tekst_en": "The name probably comes from women called Gunborg who lived here. One of them was born in Tinn around 1639 and died in 1729. She was poor, and she lived in the valley for more than sixty years.",
+        "tekst_en": "The name probably comes from women called Gunborg who lived here. One of them was born in Tinn around 1639 and died in 1729. She was poor, and she lived in the valley for more than 60 years.",
         "lyd": "lyd/t1-03_1_1.mp3",
         "lyd_en": "lyd/en/t1-03_1_1.mp3"
        },
        {
-        "tittel": "Hun som ble hundre og tre år",
-        "tekst": "Gunborg Brynildsdatter skal ha blitt hundre og tre år da hun døde i 1697. Men skal du vite, presten den gangen hadde for vane å gjøre de gamle litt eldre i kirkeboka.",
+        "tittel": "Hun som ble 103 år",
+        "tekst": "Gunborg Brynildsdatter skal ha blitt 103 år da hun døde i 1697. Men skal du vite, presten den gangen hadde for vane å gjøre de gamle litt eldre i kirkeboka.",
         "tittel_en": "The woman who lived to a hundred and three",
         "tekst_en": "Gunborg Brynildsdatter is said to have been a hundred and three when she died in 1697. But mind you, the parish priest back then had a habit of making the old folks a little older in the church book.",
         "lyd": "lyd/t1-03_1_2.mp3",
@@ -1731,7 +1731,7 @@
        }
       ],
       "tittel_en": "Who lived here?",
-      "tekst_en": "The valley was a croft under the farm Midtre Sem from the late sixteen hundreds. In 1764 it was sold to Christian Nilsen Limi, and in 1801 it became a farm of its own, number one hundred and thirty.",
+      "tekst_en": "The valley was a croft under the farm Midtre Sem from the late 1600s. In 1764 it was sold to Christian Nilsen Limi, and in 1801 it became a farm of its own, number 130.",
       "lyd": "lyd/t1-03_1.mp3",
       "lyd_en": "lyd/en/t1-03_1.mp3"
      },
@@ -1759,7 +1759,7 @@
         "tittel": "Gaupa",
         "tekst": "Han som skrev bygdeboka, så en gaupe her på nittitallet, to–tre hundre meter unna. Den ble stående og se på ham, og så var den borte. Hold øynene åpne, du.",
         "tittel_en": "The lynx",
-        "tekst_en": "The man who wrote the local history book saw a lynx here in the nineties, two or three hundred metres away. It stood still and looked at him, and then it was gone. Keep your eyes open, friend.",
+        "tekst_en": "The man who wrote the local history book saw a lynx here in the nineties, 2 or 300 metres away. It stood still and looked at him, and then it was gone. Keep your eyes open, friend.",
         "lyd": "lyd/t1-03_4_1.mp3",
         "lyd_en": "lyd/en/t1-03_4_1.mp3"
        }
@@ -1820,19 +1820,19 @@
      },
      {
       "tittel": "Reisen",
-      "tekst": "Gården ble solgt til Thorsten Olsen den nittende april 1847, og den tjuesjuende april står de innført i kirkeboka som utflyttet til Amerika. Even og Inger var sekstiseks år, Anders tjueåtte.",
+      "tekst": "Gården ble solgt til Thorsten Olsen den 19. april 1847, og den 27. april står de innført i kirkeboka som utflyttet til Amerika. Even og Inger var 66 år, Anders 28.",
       "meny": [
        {
         "tittel": "Barken Jupiter",
-        "tekst": "Jupiter seilte via Le Havre i Frankrike og kom til Boston den niende august 1847. Andre fra Gjerpen på samme skip reiste videre til Manitowoc i Wisconsin.",
+        "tekst": "Jupiter seilte via Le Havre i Frankrike og kom til Boston den 9. august 1847. Andre fra Gjerpen på samme skip reiste videre til Manitowoc i Wisconsin.",
         "tittel_en": "The barque Jupiter",
-        "tekst_en": "The Jupiter sailed by way of Le Havre in France and reached Boston on the ninth of August 1847. Others from Gjerpen on the same ship travelled on to Manitowoc in Wisconsin.",
+        "tekst_en": "The Jupiter sailed by way of Le Havre in France and reached Boston on 9 August 1847. Others from Gjerpen on the same ship travelled on to Manitowoc in Wisconsin.",
         "lyd": "lyd/t1-04_2_1.mp3",
         "lyd_en": "lyd/en/t1-04_2_1.mp3"
        }
       ],
       "tittel_en": "The journey",
-      "tekst_en": "The farm was sold to Thorsten Olsen on the nineteenth of April 1847, and on the twenty-seventh of April they were entered in the church book as emigrated to America. Even and Inger were sixty-six, Anders was twenty-eight.",
+      "tekst_en": "The farm was sold to Thorsten Olsen on 19 April 1847, and on 27 April they were entered in the church book as emigrated to America. Even and Inger were 66, Anders was 28.",
       "lyd": "lyd/t1-04_2.mp3",
       "lyd_en": "lyd/en/t1-04_2.mp3"
      },
@@ -1850,9 +1850,9 @@
       "meny": [
        {
         "tittel": "Flere fra Kleven",
-        "tekst": "Samme vår reiste naboen Sigurd Zachariassen Kleven med kona Anne og barna. De slo seg ned i Ashippun i Dodge County, Wisconsin. Datteren Gurine ble født underveis, den tjueniende juni 1847.",
+        "tekst": "Samme vår reiste naboen Sigurd Zachariassen Kleven med kona Anne og barna. De slo seg ned i Ashippun i Dodge County, Wisconsin. Datteren Gurine ble født underveis, den 29. juni 1847.",
         "tittel_en": "More from Kleven",
-        "tekst_en": "That same spring their neighbour Sigurd Zachariassen Kleven left with his wife Anne and their children. They settled in Ashippun in Dodge County, Wisconsin. Their daughter Gurine was born on the way, on the twenty-ninth of June 1847.",
+        "tekst_en": "That same spring their neighbour Sigurd Zachariassen Kleven left with his wife Anne and their children. They settled in Ashippun in Dodge County, Wisconsin. Their daughter Gurine was born on the way, on 29 June 1847.",
         "lyd": "lyd/t1-04_4_1.mp3",
         "lyd_en": "lyd/en/t1-04_4_1.mp3"
        },
@@ -1911,9 +1911,9 @@
      },
      {
       "tittel": "Gården Kleven",
-      "tekst": "Kleven, gård nummer hundre og førtien i Gjerpen, ble delt i mange bruk. I folketellinga 1910 bodde det flere Kleven-familier her, bønder og tømmermenn.",
+      "tekst": "Kleven, gård nummer 141 i Gjerpen, ble delt i mange bruk. I folketellinga 1910 bodde det flere Kleven-familier her, bønder og tømmermenn.",
       "tittel_en": "The farm Kleven",
-      "tekst_en": "Kleven, farm number one hundred and forty-one in Gjerpen, was split into many holdings. In the 1910 census several Kleven families lived here, farmers and lumbermen.",
+      "tekst_en": "Kleven, farm number 141 in Gjerpen, was split into many holdings. In the 1910 census several Kleven families lived here, farmers and lumbermen.",
       "lyd": "lyd/t1-05_2.mp3",
       "lyd_en": "lyd/en/t1-05_2.mp3"
      },
@@ -2097,7 +2097,7 @@
     "id": "t1-09",
     "navn": "Mål: Blåfjell 454 moh",
     "kategori": "natur",
-    "intro": "Ja, nå er vi oppe på Blåfjell, fire hundre og femtifire meter over havet. Sett deg ned og se ut over det hele.",
+    "intro": "Ja, nå er vi oppe på Blåfjell, 454 meter over havet. Sett deg ned og se ut over det hele.",
     "meny": [
      {
       "tittel": "Hva ser jeg?",
@@ -2117,24 +2117,24 @@
      },
      {
       "tittel": "Ti-topper'n",
-      "tekst": "Blåfjell er en av femten topper i Ti-topper'n i Grenland. Husk å registrere turen.",
+      "tekst": "Blåfjell er en av 15 topper i Ti-topper'n i Grenland. Husk å registrere turen.",
       "tittel_en": "The Ten Peaks challenge",
-      "tekst_en": "Blåfjell is one of the fifteen summits in the Ten Peaks challenge in Grenland. Remember to register your hike.",
+      "tekst_en": "Blåfjell is one of the 15 summits in the Ten Peaks challenge in Grenland. Remember to register your hike.",
       "lyd": "lyd/t1-09_3.mp3",
       "lyd_en": "lyd/en/t1-09_3.mp3"
      },
      {
       "tittel": "Krigen: våpnene fra himmelen",
-      "tekst": "En måneskinnskveld en vinter under krigen kom et stort, firemotors fly lavt inn over Siljan, bare hundre og femti meter over bakken. Det svingte og kom tilbake, og så dalte seksten lange beholdere ned i fallskjerm over jordene på Austad. Det var tre og et halvt tonn rifler, maskingevær, maskinpistoler og en radiosender, sluppet fra England. Den kvelden var det fest på bedehuset i grenda. Før morgenen hadde bygdefolket ryddet jordet, og det var som om ingenting hadde skjedd. Etter en uke heiste Milorg-gutta de tunge beholderne opp med tau og håndkraft, en etter en på over to hundre kilo. Med lastebil, og så med hest og slede, ble våpnene fraktet til et hemmelig depot i liene mot Middagskollane og Blåfjell, rett nord for der du står nå. Noen av de tomme beholderne ligger ennå i skogen ved Heivannet.",
+      "tekst": "En måneskinnskveld en vinter under krigen kom et stort, firemotors fly lavt inn over Siljan, bare 150 meter over bakken. Det svingte og kom tilbake, og så dalte 16 lange beholdere ned i fallskjerm over jordene på Austad. Det var tre og et halvt tonn rifler, maskingevær, maskinpistoler og en radiosender, sluppet fra England. Den kvelden var det fest på bedehuset i grenda. Før morgenen hadde bygdefolket ryddet jordet, og det var som om ingenting hadde skjedd. Etter en uke heiste Milorg-gutta de tunge beholderne opp med tau og håndkraft, en etter en på over 200 kilo. Med lastebil, og så med hest og slede, ble våpnene fraktet til et hemmelig depot i liene mot Middagskollane og Blåfjell, rett nord for der du står nå. Noen av de tomme beholderne ligger ennå i skogen ved Heivannet.",
       "tittel_en": "The war: weapons from the sky",
-      "tekst_en": "One moonlit evening, one winter during the war, a large four-engined plane came in low over Siljan, just a hundred and fifty metres above the ground. It circled and came back, and then sixteen long containers floated down on parachutes over the fields at Austad. It was three and a half tonnes of rifles, machine guns, submachine guns and a radio transmitter, dropped from England. That evening there was a party at the chapel in the hamlet. By morning the villagers had cleared the field, and it was as if nothing had happened. A week later the resistance men hauled the heavy containers up by rope and muscle, one by one, each over two hundred kilos. By truck, and then by horse and sledge, the weapons were taken to a secret store on the slopes towards Middagskollane and Blåfjell, just north of where you are standing now. Some of the empty containers still lie in the forest by Heivannet.",
+      "tekst_en": "One moonlit evening, one winter during the war, a large four-engined plane came in low over Siljan, just a hundred and fifty metres above the ground. It circled and came back, and then 16 long containers floated down on parachutes over the fields at Austad. It was three and a half tonnes of rifles, machine guns, submachine guns and a radio transmitter, dropped from England. That evening there was a party at the chapel in the hamlet. By morning the villagers had cleared the field, and it was as if nothing had happened. A week later the resistance men hauled the heavy containers up by rope and muscle, one by one, each over 200 kilos. By truck, and then by horse and sledge, the weapons were taken to a secret store on the slopes towards Middagskollane and Blåfjell, just north of where you are standing now. Some of the empty containers still lie in the forest by Heivannet.",
       "lyd": "lyd/t1-09_4.mp3",
       "lyd_en": "lyd/en/t1-09_4.mp3"
      }
     ],
     "kilde": "UT.no turforslag (Blåfjell fra Solvika og Haugerød); Kartverket stedsnavn; Otto Austad og Terje Kristoffersen, Hendelser i Sør-Siljan under krigen 1940–1945 (2018); Nye Grenlandsboka (2008); NGU, berggrunnskart over Norge (N1350)",
     "navn_en": "Summit: Blåfjell, 454 m",
-    "intro_en": "There we are, on top of Blåfjell, four hundred and fifty-four metres above sea level. Sit down and take it all in.",
+    "intro_en": "There we are, on top of Blåfjell, 454 metres above sea level. Sit down and take it all in.",
     "lyd": "lyd/t1-09.mp3",
     "lyd_en": "lyd/en/t1-09.mp3"
    }
@@ -2155,22 +2155,22 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t1-09",
-    "intro": "Der borte, på høydedraget vest for Gjerpendalen, ligger Venstøp. Her vokste Henrik Ibsen opp, fra han var sju til han var femten år gammel. I dag er gården Henrik Ibsen-museet.",
-    "intro_en": "Over there, on the ridge west of the Gjerpen valley, lies Venstøp. This is where Henrik Ibsen grew up, from the age of seven to fifteen. Today the farm is the Henrik Ibsen Museum.",
+    "intro": "Der borte, på høydedraget vest for Gjerpendalen, ligger Venstøp. Her vokste Henrik Ibsen opp, fra han var sju til han var 15 år gammel. I dag er gården Henrik Ibsen-museet.",
+    "intro_en": "Over there, on the ridge west of the Gjerpen valley, lies Venstøp. This is where Henrik Ibsen grew up, from the age of 7 to 15. Today the farm is the Henrik Ibsen Museum.",
     "meny": [
      {
       "tittel": "Lystgården som ble hjemmet",
-      "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i atten trettifem gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
+      "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i 1835 gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
       "tittel_en": "The country house that became home",
-      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite.",
+      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in 1835 business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite.",
       "lyd": "lyd/t1-u1_1.mp3",
       "lyd_en": "lyd/en/t1-u1_1.mp3"
      },
      {
-      "tittel": "Tvangsauksjonen i atten førtitre",
-      "tekst": "I atten førtitre kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte femten. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter atten femti. Gården ble gitt til museet i nitten femtiåtte, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i tjue-tjueåtte.",
-      "tittel_en": "The forced sale in eighteen forty-three",
-      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight.",
+      "tittel": "Tvangsauksjonen i 1843",
+      "tekst": "I 1843 kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte 15. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter 1850. Gården ble gitt til museet i 1958, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i 2028.",
+      "tittel_en": "The forced sale in 1843",
+      "tekst_en": "In 1843 came the final blow. Venstøp was put up for forced auction, two days before Henrik turned 15. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after 1850. The farm was given to the museum in 1958, and the childhood home reopens after restoration for the Ibsen anniversary in 2028.",
       "lyd": "lyd/t1-u1_2.mp3",
       "lyd_en": "lyd/en/t1-u1_2.mp3"
      }
@@ -2196,14 +2196,14 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t1-09",
-    "intro": "Ser du de to spisse tårnene nede i byen? Det er Skien kirke, også kalt Grenlandskatedralen. Tårnene er sekstiåtte meter høye, og kirka ligger høyt over sentrum.",
-    "intro_en": "Can you see the two pointed towers down in the town? That is Skien Church, also called the Grenland Cathedral. The towers are sixty-eight metres tall, and the church stands high above the town centre.",
+    "intro": "Ser du de to spisse tårnene nede i byen? Det er Skien kirke, også kalt Grenlandskatedralen. Tårnene er 68 meter høye, og kirka ligger høyt over sentrum.",
+    "intro_en": "Can you see the two pointed towers down in the town? That is Skien Church, also called the Grenland Cathedral. The towers are 68 metres tall, and the church stands high above the town centre.",
     "meny": [
      {
       "tittel": "Bybrannen og den nye kirka",
-      "tekst": "I atten åttiseks brant store deler av Skien. Den gamle kirka på torget gikk tapt i brannen. Den nye kirka ble tegnet av arkitekt Hagbarth Schytte-Berg i nygotisk stil, med tyske kirker som forbilde, og den ble innviet trettiførste august atten nittifire. Den regnes som en av de mest monumentale kirkene i landet.",
+      "tekst": "I 1886 brant store deler av Skien. Den gamle kirka på torget gikk tapt i brannen. Den nye kirka ble tegnet av arkitekt Hagbarth Schytte-Berg i nygotisk stil, med tyske kirker som forbilde, og den ble innviet 31. august 1894. Den regnes som en av de mest monumentale kirkene i landet.",
       "tittel_en": "The town fire and the new church",
-      "tekst_en": "In eighteen eighty-six much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on the thirty-first of August eighteen ninety-four. It is counted among the most monumental churches in the country.",
+      "tekst_en": "In 1886 much of Skien burned. The old church on the square was lost in the fire. The new church was designed by the architect Hagbarth Schytte-Berg in Neo-Gothic style, inspired by German churches, and it was consecrated on 31 August 1894. It is counted among the most monumental churches in the country.",
       "lyd": "lyd/t1-u2_1.mp3",
       "lyd_en": "lyd/en/t1-u2_1.mp3"
      }
@@ -2229,8 +2229,8 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t1-09",
-    "intro": "Den høye masta på åsen i øst står på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Den kom opp i nitten sekstini.",
-    "intro_en": "The tall mast on the ridge to the east stands on top of Vestre Vealøs, almost five hundred metres above sea level. It went up in nineteen sixty-nine.",
+    "intro": "Den høye masta på åsen i øst står på toppen av Vestre Vealøs, nesten 500 meter over havet. Den kom opp i 1969.",
+    "intro_en": "The tall mast on the ridge to the east stands on top of Vestre Vealøs, almost 500 metres above sea level. It went up in 1969.",
     "meny": [
      {
       "tittel": "En annen Kjentmann-tur",
@@ -2262,14 +2262,14 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t1-02",
-    "intro": "Nede i dalen ser du Gjerpen kirke. Den første kirka her var av kalkstein og ble bygd rundt år elleve hundre og femti.",
-    "intro_en": "Down in the valley you can see Gjerpen Church. The first church here was built of limestone around the year eleven fifty.",
+    "intro": "Nede i dalen ser du Gjerpen kirke. Den første kirka her var av kalkstein og ble bygd rundt år 1150.",
+    "intro_en": "Down in the valley you can see Gjerpen Church. The first church here was built of limestone around the year 1150.",
     "meny": [
      {
       "tittel": "En annen Kjentmann-tur",
-      "tekst": "Kjentmann-tur to starter ved kirka og går gjennom tre tusen år med historie i Gjerpendalen: helleristninger, gravhauger og gamle gårder.",
+      "tekst": "Kjentmann-tur to starter ved kirka og går gjennom 3000 år med historie i Gjerpendalen: helleristninger, gravhauger og gamle gårder.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour two starts at the church and passes through three thousand years of history in the Gjerpen valley: rock carvings, burial mounds and old farms.",
+      "tekst_en": "Kjentmann tour two starts at the church and passes through 3000 years of history in the Gjerpen valley: rock carvings, burial mounds and old farms.",
       "lyd": "lyd/t1-u4_1.mp3",
       "lyd_en": "lyd/en/t1-u4_1.mp3"
      }
@@ -2299,10 +2299,10 @@
     "intro_en": "The shallow lake at the bottom of the valley is Børsesjø. Today it is a nature reserve full of birds, but it was once much larger, before people drained it to get more farmland.",
     "meny": [
      {
-      "tittel": "Fem tusen på isen",
-      "tekst": "To ganger, i atten åttifem og i nitten hundre og ti, sto rundt fem tusen mennesker på isen der nede og så på skøyteløp. I nitten ti vant selveste Oscar Mathisen. Hele historien om sjøen får du på Kjentmann-tur to.",
-      "tittel_en": "Five thousand on the ice",
-      "tekst_en": "Twice, in eighteen eighty-five and in nineteen ten, about five thousand people stood on the ice down there watching speed skating. In nineteen ten the great Oscar Mathisen won. You get the whole story of the lake on Kjentmann tour two.",
+      "tittel": "5000 på isen",
+      "tekst": "To ganger, i 1885 og i 1910, sto rundt 5000 mennesker på isen der nede og så på skøyteløp. I 1910 vant selveste Oscar Mathisen. Hele historien om sjøen får du på Kjentmann-tur to.",
+      "tittel_en": "5000 on the ice",
+      "tekst_en": "Twice, in 1885 and in 1910, about 5000 people stood on the ice down there watching speed skating. In 1910 the great Oscar Mathisen won. You get the whole story of the lake on Kjentmann tour two.",
       "lyd": "lyd/t1-u5_1.mp3",
       "lyd_en": "lyd/en/t1-u5_1.mp3"
      }
@@ -2326,22 +2326,22 @@
     "navn": "Avstikker: Knip bygdeborg",
     "navn_en": "Detour: Knip hillfort",
     "kategori": "borg",
-    "intro": "Rundt fem hundre meter fra stien ligger kollen Knip, på gården Fjelldalen nord for Børsesjø. På toppen var det en gang en bygdeborg.",
-    "intro_en": "About five hundred metres from the trail lies the knoll Knip, on the farm Fjelldalen north of Børsesjø. On the top there was once a hillfort.",
+    "intro": "Rundt 500 meter fra stien ligger kollen Knip, på gården Fjelldalen nord for Børsesjø. På toppen var det en gang en bygdeborg.",
+    "intro_en": "About 500 metres from the trail lies the knoll Knip, on the farm Fjelldalen north of Børsesjø. On the top there was once a hillfort.",
     "meny": [
      {
       "tittel": "Borgen på Knip",
-      "tekst": "Kollen er stupbratt mot vest og sør. Fra nord og øst kommer du opp, og på østsida går det et lavt steingjerde som for det meste er grodd igjen. Det er restene av borgmuren. Platået innenfor er stort, rundt seksti meter den ene veien og hundre og åtti meter den andre. Her var det plass til mange folk og dyr når det var ufred. Det er ingen merket sti opp, så gå bare dit om du er vant til terreng.",
+      "tekst": "Kollen er stupbratt mot vest og sør. Fra nord og øst kommer du opp, og på østsida går det et lavt steingjerde som for det meste er grodd igjen. Det er restene av borgmuren. Platået innenfor er stort, rundt 60 meter den ene veien og 180 meter den andre. Her var det plass til mange folk og dyr når det var ufred. Det er ingen merket sti opp, så gå bare dit om du er vant til terreng.",
       "tittel_en": "The hillfort on Knip",
-      "tekst_en": "The knoll is a sheer drop to the west and south. From the north and east you can get up, and on the east side there is a low stone wall, mostly overgrown. These are the remains of the fort wall. The plateau inside is large, about sixty metres one way and a hundred and eighty the other. There was room for many people and animals in times of unrest. There is no marked path up, so only go there if you are used to rough ground.",
+      "tekst_en": "The knoll is a sheer drop to the west and south. From the north and east you can get up, and on the east side there is a low stone wall, mostly overgrown. These are the remains of the fort wall. The plateau inside is large, about 60 metres one way and a hundred and eighty the other. There was room for many people and animals in times of unrest. There is no marked path up, so only go there if you are used to rough ground.",
       "lyd": "lyd/t1-b1_1.mp3",
       "lyd_en": "lyd/en/t1-b1_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
-      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
       "lyd": "lyd/t1-b1_2.mp3",
       "lyd_en": "lyd/en/t1-b1_2.mp3"
      }
@@ -2370,17 +2370,17 @@
     "meny": [
      {
       "tittel": "To groper i dyretråkket",
-      "tekst": "Gropene er store, over åtte meter på tvers med vollen rundt, og nesten to meter dype. De er formet som en trakt, med store steiner i bunnen. Jorda som ble gravd ut, ligger som en voll rundt kanten. At de ligger to sammen, viser at her gikk et dyretråkk. Dyr som smatt forbi den ene gropa, gikk rett i den andre. En skogsbilvei har skåret av kanten på den ene.",
+      "tekst": "Gropene er store, over 8 meter på tvers med vollen rundt, og nesten 2 meter dype. De er formet som en trakt, med store steiner i bunnen. Jorda som ble gravd ut, ligger som en voll rundt kanten. At de ligger to sammen, viser at her gikk et dyretråkk. Dyr som smatt forbi den ene gropa, gikk rett i den andre. En skogsbilvei har skåret av kanten på den ene.",
       "tittel_en": "Two pits in the animal trail",
-      "tekst_en": "The pits are big, more than eight metres across including the bank around them, and almost two metres deep. They are funnel-shaped, with large stones at the bottom. The soil that was dug out lies as a bank around the edge. The fact that there are two together shows that an animal trail ran here. An animal that slipped past one pit went straight into the other. A forest road has cut off the edge of one of them.",
+      "tekst_en": "The pits are big, more than 8 metres across including the bank around them, and almost 2 metres deep. They are funnel-shaped, with large stones at the bottom. The soil that was dug out lies as a bank around the edge. The fact that there are two together shows that an animal trail ran here. An animal that slipped past one pit went straight into the other. A forest road has cut off the edge of one of them.",
       "lyd": "lyd/t1-f1_1.mp3",
       "lyd_en": "lyd/en/t1-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
-      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
       "lyd": "lyd/t1-f1_2.mp3",
       "lyd_en": "lyd/en/t1-f1_2.mp3"
      }
@@ -2442,9 +2442,9 @@
     "meny": [
      {
       "tittel": "Geologi: flyttblokka under varden",
-      "tekst": "Varden på Blåfjell er murt oppå en stor flyttblokk som isen førte med seg mot slutten av istida. Blokka er sandstein, som ikke hører hjemme her. Geologer mener den trolig kommer fra Meheia ved Kongsberg. Skuringsstripene i berget viser hvilken vei isen gikk. Selve Blåfjell er bygd av syenitt, en dypbergart fra den gangen jordskorpa revnet i Oslofeltet, for rundt tre hundre millioner år siden. Varden ble reist i nitten åttisju, da Telemark Turistforening fylte hundre år. Steinene i den kommer fra kommunene i fylket: kvartsitt fra Eidsborg, som ble brukt til brynestein helt fra vikingtida, mylonitt fra Seljord, skifer og tamasonitt fra Drangedal, kalkstein med fossiler fra Porsgrunn og granitt fra Fyresdal. Noen av dem er rundt ni hundre millioner år gamle.",
+      "tekst": "Varden på Blåfjell er murt oppå en stor flyttblokk som isen førte med seg mot slutten av istida. Blokka er sandstein, som ikke hører hjemme her. Geologer mener den trolig kommer fra Meheia ved Kongsberg. Skuringsstripene i berget viser hvilken vei isen gikk. Selve Blåfjell er bygd av syenitt, en dypbergart fra den gangen jordskorpa revnet i Oslofeltet, for rundt 300 millioner år siden. Varden ble reist i 1987, da Telemark Turistforening fylte 100 år. Steinene i den kommer fra kommunene i fylket: kvartsitt fra Eidsborg, som ble brukt til brynestein helt fra vikingtida, mylonitt fra Seljord, skifer og tamasonitt fra Drangedal, kalkstein med fossiler fra Porsgrunn og granitt fra Fyresdal. Noen av dem er rundt 900 millioner år gamle.",
       "tittel_en": "Geology: the erratic boulder under the cairn",
-      "tekst_en": "The cairn on Blåfjell is built on top of a large erratic boulder that the ice carried here towards the end of the Ice Age. The boulder is sandstone, which does not belong here. Geologists believe it probably comes from Meheia near Kongsberg. The glacial striations in the rock show which way the ice moved. Blåfjell itself is made of syenite, a deep-seated rock from the time when the earth's crust split open in the Oslo Rift, around three hundred million years ago. The cairn was raised in nineteen eighty-seven, when the Telemark Trekking Association turned one hundred. Its stones come from the municipalities of the county: quartzite from Eidsborg, used for whetstones since the Viking Age, mylonite from Seljord, slate and tamasonite from Drangedal, limestone with fossils from Porsgrunn and granite from Fyresdal. Some of them are around nine hundred million years old.",
+      "tekst_en": "The cairn on Blåfjell is built on top of a large erratic boulder that the ice carried here towards the end of the Ice Age. The boulder is sandstone, which does not belong here. Geologists believe it probably comes from Meheia near Kongsberg. The glacial striations in the rock show which way the ice moved. Blåfjell itself is made of syenite, a deep-seated rock from the time when the earth's crust split open in the Oslo Rift, around 300 million years ago. The cairn was raised in 1987, when the Telemark Trekking Association turned 100. Its stones come from the municipalities of the county: quartzite from Eidsborg, used for whetstones since the Viking Age, mylonite from Seljord, slate and tamasonite from Drangedal, limestone with fossils from Porsgrunn and granite from Fyresdal. Some of them are around 900 million years old.",
       "lyd": "lyd/t1-geo_1.mp3",
       "lyd_en": "lyd/en/t1-geo_1.mp3"
      }
@@ -2468,14 +2468,14 @@
     "navn": "Avstikker: Eiriks gruve",
     "navn_en": "Detour: Eirik's mine",
     "kategori": "gruve",
-    "intro": "Rundt sju hundre meter fra stien ligger et lite skjerp etter jern og titan.",
-    "intro_en": "About seven hundred metres from the path lies a small prospecting pit for iron and titanium.",
+    "intro": "Rundt 700 meter fra stien ligger et lite skjerp etter jern og titan.",
+    "intro_en": "About 700 metres from the path lies a small prospecting pit for iron and titanium.",
     "meny": [
      {
       "tittel": "Gruver og gull: skjerpene i Blåfjell-skogen",
-      "tekst": "Rundt sju hundre meter nordøst for stien har Norges geologiske undersøkelse registrert Eiriks gruve, et lite skjerp etter jern og titan. Ved Heivassliene, Heivannet og i Fjelldalen er det registrert skjerp etter kobber. Det er små hull der folk har lett etter malm, ikke store gruver. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet er ved Notodden, rundt tre og en halv mil unna. Den store industrien her var Fossum jernverk. Verket trengte enorme mengder trekull, og skogene i Gjerpen ble hogd ned for kullbrenning helt til jernproduksjonen stoppet i atten sekstisju.",
+      "tekst": "Rundt 700 meter nordøst for stien har Norges geologiske undersøkelse registrert Eiriks gruve, et lite skjerp etter jern og titan. Ved Heivassliene, Heivannet og i Fjelldalen er det registrert skjerp etter kobber. Det er små hull der folk har lett etter malm, ikke store gruver. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet er ved Notodden, rundt tre og en halv mil unna. Den store industrien her var Fossum jernverk. Verket trengte enorme mengder trekull, og skogene i Gjerpen ble hogd ned for kullbrenning helt til jernproduksjonen stoppet i 1867.",
       "tittel_en": "Mines and gold: the prospecting pits in the Blåfjell forest",
-      "tekst_en": "About seven hundred metres north-east of the path, the Geological Survey of Norway has recorded Eirik's mine, a small prospecting pit for iron and titanium. At Heivassliene, Heivannet and in Fjelldalen there are recorded prospects for copper. These are small holes where people searched for ore, not large mines. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. The nearest recorded gold find is near Notodden, about thirty-five kilometres away. The big industry here was Fossum ironworks. It needed enormous amounts of charcoal, and the forests of Gjerpen were cut down for charcoal burning until iron production stopped in eighteen sixty-seven.",
+      "tekst_en": "About 700 metres north-east of the path, the Geological Survey of Norway has recorded Eirik's mine, a small prospecting pit for iron and titanium. At Heivassliene, Heivannet and in Fjelldalen there are recorded prospects for copper. These are small holes where people searched for ore, not large mines. The Geological Survey of Norway's database records no gold within 15 kilometres of here. The nearest recorded gold find is near Notodden, about 35 kilometres away. The big industry here was Fossum ironworks. It needed enormous amounts of charcoal, and the forests of Gjerpen were cut down for charcoal burning until iron production stopped in 1867.",
       "lyd": "lyd/t1-gru_1.mp3",
       "lyd_en": "lyd/en/t1-gru_1.mp3"
      }

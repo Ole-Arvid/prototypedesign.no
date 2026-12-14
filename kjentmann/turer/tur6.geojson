@@ -4967,22 +4967,22 @@
     "navn": "Start: Preikestolen fjellstue",
     "navn_en": "Start: Preikestolen mountain lodge",
     "kategori": "natur",
-    "intro": "Velkommen til Preikestolen. Herfra går stien rundt fire kilometer innover heia til fjellhylla som henger seks hundre og fire meter over Lysefjorden. Vi går samme vei fram og tilbake.",
-    "intro_en": "Welcome to Preikestolen. From here the trail runs about four kilometres across the hills to the rock shelf that hangs six hundred and four metres above the Lysefjord. We walk the same way there and back.",
+    "intro": "Velkommen til Preikestolen. Herfra går stien rundt 4 kilometer innover heia til fjellhylla som henger 604 meter over Lysefjorden. Vi går samme vei fram og tilbake.",
+    "intro_en": "Welcome to Preikestolen. From here the trail runs about 4 kilometres across the hills to the rock shelf that hangs 604 metres above the Lysefjord. We walk the same way there and back.",
     "meny": [
      {
       "tittel": "Hvordan går turen?",
-      "tekst": "Du parkerer ved Preikestolen fjellstue på Preikestolvegen. Parkeringa koster penger. Så følger du stien til Stavanger Turistforening, som i tjue-tjue ble godkjent som nasjonal turiststi. Det er rundt fire kilometer hver vei og vel fire hundre høydemeter opp, med noen bratte bakker og steintrapper. Du går samme vei tilbake. Regn med tre til fire timer tur-retur. Ha med vann, mat og noe varmt å ha på deg, for det kan blåse kaldt på toppen. Hold god avstand til kanten.",
+      "tekst": "Du parkerer ved Preikestolen fjellstue på Preikestolvegen. Parkeringa koster penger. Så følger du stien til Stavanger Turistforening, som i 2020 ble godkjent som nasjonal turiststi. Det er rundt 4 kilometer hver vei og vel 400 høydemeter opp, med noen bratte bakker og steintrapper. Du går samme vei tilbake. Regn med 3 til 4 timer tur-retur. Ha med vann, mat og noe varmt å ha på deg, for det kan blåse kaldt på toppen. Hold god avstand til kanten.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "You park at Preikestolen fjellstue on Preikestolvegen; parking is paid. Then follow Stavanger Turistforening's trail, which became an approved national hiking trail in 2020. It is about four kilometres each way with just over four hundred metres of climbing, including some steep slopes and stone steps. You return the same way. Allow three to four hours there and back. Bring water, food and something warm to wear, as it can be cold and windy at the top. Keep well back from the edge.",
+      "tekst_en": "You park at Preikestolen fjellstue on Preikestolvegen; parking is paid. Then follow Stavanger Turistforening's trail, which became an approved national hiking trail in 2020. It is about 4 kilometres each way with just over 400 metres of climbing, including some steep slopes and stone steps. You return the same way. Allow 3 to 4 hours there and back. Bring water, food and something warm to wear, as it can be cold and windy at the top. Keep well back from the edge.",
       "lyd": "lyd/t6-01_1.mp3",
       "lyd_en": "lyd/en/t6-01_1.mp3"
      },
      {
       "tittel": "Gården Vatne og den gamle hytta",
-      "tekst": "Vi står på gården Vatne. Turistforeningen innredet tre rom her alt i nitten tjue, og i nitten førtiseks kjøpte de hele gården. I nitten førtini sto Preikestolhytta ferdig, med førtifire senger. Materialene ble heist opp med taubane fra Refsa nede ved fjorden, to hundre og førti meter opp. Først i nitten sekstien kom det bilvei hit.",
+      "tekst": "Vi står på gården Vatne. Turistforeningen innredet tre rom her alt i 1920, og i 1946 kjøpte de hele gården. I 1949 sto Preikestolhytta ferdig, med 44 senger. Materialene ble heist opp med taubane fra Refsa nede ved fjorden, 240 meter opp. Først i 1961 kom det bilvei hit.",
       "tittel_en": "The farm Vatne and the old cabin",
-      "tekst_en": "We are standing on the farm Vatne. The Trekking Association furnished three rooms here as early as nineteen twenty, and in nineteen forty-six they bought the whole farm. In nineteen forty-nine the Preikestolen cabin was finished, with forty-four beds. The materials were hauled up by cableway from Refsa down by the fjord, two hundred and forty metres up. Only in nineteen sixty-one did a road reach this place.",
+      "tekst_en": "We are standing on the farm Vatne. The Trekking Association furnished three rooms here as early as 1920, and in 1946 they bought the whole farm. In 1949 the Preikestolen cabin was finished, with 44 beds. The materials were hauled up by cableway from Refsa down by the fjord, 240 metres up. Only in 1961 did a road reach this place.",
       "lyd": "lyd/t6-01_2.mp3",
       "lyd_en": "lyd/en/t6-01_2.mp3"
      }
@@ -5006,14 +5006,14 @@
     "navn": "Sherpatrappene",
     "navn_en": "The Sherpa steps",
     "kategori": "kulturminne",
-    "intro": "Legg merke til steinene du går på. Mye av stien hit er bygd av sherpaer fra Nepal. Mellom tjue-tretten og tjue-atten la de store deler av stien med granittheller og trapper, slik de bygger stier i Himalaya.",
-    "intro_en": "Notice the stones under your feet. Much of the trail here was built by Sherpas from Nepal. Between twenty thirteen and twenty eighteen they paved large parts of the trail with granite slabs and steps, the way they build paths in the Himalayas.",
+    "intro": "Legg merke til steinene du går på. Mye av stien hit er bygd av sherpaer fra Nepal. Mellom 2013 og 2018 la de store deler av stien med granittheller og trapper, slik de bygger stier i Himalaya.",
+    "intro_en": "Notice the stones under your feet. Much of the trail here was built by Sherpas from Nepal. Between 2013 and 2018 they paved large parts of the trail with granite slabs and steps, the way they build paths in the Himalayas.",
     "meny": [
      {
       "tittel": "Hvorfor trengte stien steiner?",
-      "tekst": "Folkemengden har vokst voldsomt. På nitten nittitallet gikk rundt femti tusen i året hit. I tjue-atten var det rundt tre hundre tusen. Så mange føtter sliter ned jorda og lager gjørme og grøfter. Alt i nitten nittitre til nittiseks forsterket lokale entreprenører stien med stein fra området, og så kom sherpaene og gjorde jobben ferdig.",
+      "tekst": "Folkemengden har vokst voldsomt. På 1990-tallet gikk rundt 50000 i året hit. I 2018 var det rundt 300000. Så mange føtter sliter ned jorda og lager gjørme og grøfter. Alt i 1993 til 1996 forsterket lokale entreprenører stien med stein fra området, og så kom sherpaene og gjorde jobben ferdig.",
       "tittel_en": "Why did the trail need stones?",
-      "tekst_en": "The crowds have grown enormously. In the nineteen nineties about fifty thousand people a year walked here. By twenty eighteen it was about three hundred thousand. That many feet wear away the soil and make mud and gullies. As early as nineteen ninety-three to ninety-six local contractors reinforced the path with stone from the area, and then the Sherpas came and finished the job.",
+      "tekst_en": "The crowds have grown enormously. In the 1990s about 50000 people a year walked here. By 2018 it was about 300000. That many feet wear away the soil and make mud and gullies. As early as 1993 to 1996 local contractors reinforced the path with stone from the area, and then the Sherpas came and finished the job.",
       "lyd": "lyd/t6-02_1.mp3",
       "lyd_en": "lyd/en/t6-02_1.mp3"
      }
@@ -5037,8 +5037,8 @@
     "navn": "Oppdageren fra Stavanger",
     "navn_en": "The discoverer from Stavanger",
     "kategori": "natur",
-    "intro": "Sommeren atten nittiseks sto banksjefen Thomas Peter Randulff fra Stavanger på dampskipet Oscar den andre i Lysefjorden. Han fikk øye på en merkelig fjellhylle høyt oppe på nordsida. Kapteinen visste hva den het. Den lignet tanna på en høvel, sa han, og derfor kalte folk her den Hyvlatånnå.",
-    "intro_en": "In the summer of eighteen ninety-six the bank manager Thomas Peter Randulff from Stavanger stood on the steamer Oscar the Second in the Lysefjord. He spotted a strange rock shelf high up on the north side. The captain knew its name. It looked like the blade of a woodworking plane, he said, and so people here called it Hyvlatånnå.",
+    "intro": "Sommeren 1896 sto banksjefen Thomas Peter Randulff fra Stavanger på dampskipet Oscar den andre i Lysefjorden. Han fikk øye på en merkelig fjellhylle høyt oppe på nordsida. Kapteinen visste hva den het. Den lignet tanna på en høvel, sa han, og derfor kalte folk her den Hyvlatånnå.",
+    "intro_en": "In the summer of 1896 the bank manager Thomas Peter Randulff from Stavanger stood on the steamer Oscar the Second in the Lysefjord. He spotted a strange rock shelf high up on the north side. The captain knew its name. It looked like the blade of a woodworking plane, he said, and so people here called it Hyvlatånnå.",
     "meny": [
      {
       "tittel": "Den første turen opp",
@@ -5050,9 +5050,9 @@
      },
      {
       "tittel": "Merkingen av stien",
-      "tekst": "Stavanger Turistforening merket stien i nitten tjueen. Fra nitten tjuefem ble gården Torsnes nede ved fjorden turiststasjon, og den var i drift helt til nitten sekstitallet.",
+      "tekst": "Stavanger Turistforening merket stien i 1921. Fra 1925 ble gården Torsnes nede ved fjorden turiststasjon, og den var i drift helt til 1960-tallet.",
       "tittel_en": "Marking the trail",
-      "tekst_en": "The Stavanger Trekking Association marked the trail in nineteen twenty-one. From nineteen twenty-five the farm Torsnes down by the fjord became a tourist station, and it stayed open right up to the nineteen sixties.",
+      "tekst_en": "The Stavanger Trekking Association marked the trail in 1921. From 1925 the farm Torsnes down by the fjord became a tourist station, and it stayed open right up to the 1960s.",
       "lyd": "lyd/t6-03_2.mp3",
       "lyd_en": "lyd/en/t6-03_2.mp3"
      }
@@ -5076,8 +5076,8 @@
     "navn": "Neverdalsskaret",
     "navn_en": "Neverdalsskaret pass",
     "kategori": "gard",
-    "intro": "Vi er i Neverdalsskaret. Nedenfor, mot fjorden, ligger Neverdalen. Der var det en gård en gang, men livet her ute mellom heia og stupet var hardt, og gården ble forlatt. Det var Fredrik Bratteli fra Neverdalen som viste Randulff veien i atten nittiseks.",
-    "intro_en": "We are in the Neverdalsskaret pass. Below, towards the fjord, lies Neverdalen. There was once a farm there, but life out here between the moor and the cliffs was hard, and the farm was abandoned. It was Fredrik Bratteli from Neverdalen who showed Randulff the way in eighteen ninety-six.",
+    "intro": "Vi er i Neverdalsskaret. Nedenfor, mot fjorden, ligger Neverdalen. Der var det en gård en gang, men livet her ute mellom heia og stupet var hardt, og gården ble forlatt. Det var Fredrik Bratteli fra Neverdalen som viste Randulff veien i 1896.",
+    "intro_en": "We are in the Neverdalsskaret pass. Below, towards the fjord, lies Neverdalen. There was once a farm there, but life out here between the moor and the cliffs was hard, and the farm was abandoned. It was Fredrik Bratteli from Neverdalen who showed Randulff the way in 1896.",
     "meny": [
      {
       "tittel": "Gårdene ved Lysefjorden",
@@ -5107,14 +5107,14 @@
     "navn": "Hengjane",
     "navn_en": "Hengjane",
     "kategori": "natur",
-    "intro": "Snart er vi framme. Her ved Hengjane ser du ut over Lysefjorden. I nitten tjueen skrev en turgåer i Stavanger Socialdemokrat at de merkelige Hænganenibbene var noe av det mest imponerende man så fra dampskipet.",
-    "intro_en": "We are nearly there. Here at Hengjane you look out over the Lysefjord. In nineteen twenty-one a hiker wrote in the Stavanger Socialdemokrat newspaper that the strange Hængane peaks were among the most impressive things you could see from the steamer.",
+    "intro": "Snart er vi framme. Her ved Hengjane ser du ut over Lysefjorden. I 1921 skrev en turgåer i Stavanger Socialdemokrat at de merkelige Hænganenibbene var noe av det mest imponerende man så fra dampskipet.",
+    "intro_en": "We are nearly there. Here at Hengjane you look out over the Lysefjord. In 1921 a hiker wrote in the Stavanger Socialdemokrat newspaper that the strange Hængane peaks were among the most impressive things you could see from the steamer.",
     "meny": [
      {
       "tittel": "Sagn: gygra Gissjå og barnet",
-      "tekst": "Se innover fjorden på sørsida. Høyt oppe i lia står en fjellstøtte som ligner en kvinne med et barn på armen. Folk i Lysefjorden kalte henne Gissjå. Sagnet forteller at en stor rise og ei gygr bodde på en flat berghammer nede ved sjøen, Giskasæte. En morgen, svært tidlig, tok Gissjå barnet sitt på armen og la i vei over fjellet for å besøke slekta si. Men før hun kom fram, rant sola, og både hun og barnet ble til stein, bare noen hundre meter fra målet. Rundt år nitten hundre klatret noen Lysefjord-gutter opp og målte henne. Hun var tjue meter høy. Byfolket kalte henne Kjerringa.",
+      "tekst": "Se innover fjorden på sørsida. Høyt oppe i lia står en fjellstøtte som ligner en kvinne med et barn på armen. Folk i Lysefjorden kalte henne Gissjå. Sagnet forteller at en stor rise og ei gygr bodde på en flat berghammer nede ved sjøen, Giskasæte. En morgen, svært tidlig, tok Gissjå barnet sitt på armen og la i vei over fjellet for å besøke slekta si. Men før hun kom fram, rant sola, og både hun og barnet ble til stein, bare noen hundre meter fra målet. Rundt år 1900 klatret noen Lysefjord-gutter opp og målte henne. Hun var 20 meter høy. Byfolket kalte henne Kjerringa.",
       "tittel_en": "Legend: the giantess Gissjå and her child",
-      "tekst_en": "Look up the fjord on the south side. High on the slope stands a rock pillar that looks like a woman with a child on her arm. People in the Lysefjord called her Gissjå. The legend says that a great giant and a giantess lived on a flat rock shelf down by the sea, Giskasæte. One morning, very early, Gissjå took her child on her arm and set off over the mountain to visit her family. But before she got there, the sun rose, and both she and the child were turned to stone, only a few hundred metres from her goal. Around nineteen hundred some Lysefjord lads climbed up and measured her. She was twenty metres tall. The townsfolk called her the Old Woman.",
+      "tekst_en": "Look up the fjord on the south side. High on the slope stands a rock pillar that looks like a woman with a child on her arm. People in the Lysefjord called her Gissjå. The legend says that a great giant and a giantess lived on a flat rock shelf down by the sea, Giskasæte. One morning, very early, Gissjå took her child on her arm and set off over the mountain to visit her family. But before she got there, the sun rose, and both she and the child were turned to stone, only a few hundred metres from her goal. Around 1900 some Lysefjord lads climbed up and measured her. She was 20 metres tall. The townsfolk called her the Old Woman.",
       "lyd": "lyd/t6-05_1.mp3",
       "lyd_en": "lyd/en/t6-05_1.mp3"
      },
@@ -5146,14 +5146,14 @@
     "navn": "Mål: Preikestolen",
     "navn_en": "Goal: Preikestolen",
     "kategori": "natur",
-    "intro": "Vi er framme på Preikestolen, et nesten flatt platå på rundt tjuefem ganger tjuefem meter, seks hundre og fire meter rett over Lysefjorden. Gå varsomt. Det er ikke noe gjerde her.",
-    "intro_en": "We have reached Preikestolen, an almost flat plateau about twenty-five by twenty-five metres, six hundred and four metres straight above the Lysefjord. Take care. There is no fence here.",
+    "intro": "Vi er framme på Preikestolen, et nesten flatt platå på rundt 25 ganger 25 meter, 604 meter rett over Lysefjorden. Gå varsomt. Det er ikke noe gjerde her.",
+    "intro_en": "We have reached Preikestolen, an almost flat plateau about 25 by 25 metres, 604 metres straight above the Lysefjord. Take care. There is no fence here.",
     "meny": [
      {
       "tittel": "Hyvlatånnå – landemerket for båtfolket",
-      "tekst": "Lenge før turistene kom, hadde fjellet en jobb. Det het Hyvlatånnå, høveltanna, og for alle som rodde og seilte på Lysefjorden var det et kjent landemerke. Sett nedenfra fjorden ligner det nemlig tanna på en høvel. Navnet Prekestolen fikk det først rundt nitten hundre, da Stavanger Turistforening tok det i bruk som turmål. Og ordet preikestol er ikke sjeldent: bare i Sogn og Fjordane finnes det over sytti fjell og knauser med det navnet.",
+      "tekst": "Lenge før turistene kom, hadde fjellet en jobb. Det het Hyvlatånnå, høveltanna, og for alle som rodde og seilte på Lysefjorden var det et kjent landemerke. Sett nedenfra fjorden ligner det nemlig tanna på en høvel. Navnet Prekestolen fikk det først rundt 1900, da Stavanger Turistforening tok det i bruk som turmål. Og ordet preikestol er ikke sjeldent: bare i Sogn og Fjordane finnes det over 70 fjell og knauser med det navnet.",
       "tittel_en": "Hyvlatånnå – the boatmen's landmark",
-      "tekst_en": "Long before the tourists came, the mountain had a job. It was called Hyvlatånnå, the plane blade, and for everyone who rowed and sailed on the Lysefjord it was a well-known landmark. Seen from the fjord below, it really does look like the blade of a woodworking plane. It only got the name Prekestolen, the pulpit, around nineteen hundred, when the Stavanger Trekking Association made it a hiking destination. And the name pulpit rock is not rare: in Sogn og Fjordane alone there are more than seventy crags and knolls called that.",
+      "tekst_en": "Long before the tourists came, the mountain had a job. It was called Hyvlatånnå, the plane blade, and for everyone who rowed and sailed on the Lysefjord it was a well-known landmark. Seen from the fjord below, it really does look like the blade of a woodworking plane. It only got the name Prekestolen, the pulpit, around 1900, when the Stavanger Trekking Association made it a hiking destination. And the name pulpit rock is not rare: in Sogn og Fjordane alone there are more than 70 crags and knolls called that.",
       "lyd": "lyd/t6-06_1.mp3",
       "lyd_en": "lyd/en/t6-06_1.mp3"
      },
@@ -5167,17 +5167,17 @@
      },
      {
       "tittel": "Skurken: filmslaget på kanten",
-      "tekst": "I november tjue-sytten kom Hollywood hit. Her ble sluttkampen i filmen Mission Impossible Fallout spilt inn, der Tom Cruise slåss mot skurken August Walker, spilt av Henry Cavill. I filmen skal stedet være Kashmir i India. Første august tjue-atten gikk over to tusen mennesker opp hit for å se filmen på et stort lerret, oppe på fjellet.",
+      "tekst": "I november 2017 kom Hollywood hit. Her ble sluttkampen i filmen Mission Impossible Fallout spilt inn, der Tom Cruise slåss mot skurken August Walker, spilt av Henry Cavill. I filmen skal stedet være Kashmir i India. 1. august 2018 gikk over 2000 mennesker opp hit for å se filmen på et stort lerret, oppe på fjellet.",
       "tittel_en": "The villain: the film fight on the edge",
-      "tekst_en": "In November twenty seventeen Hollywood came here. The final fight of the film Mission Impossible Fallout was filmed here, with Tom Cruise fighting the villain August Walker, played by Henry Cavill. In the film the place is supposed to be Kashmir in India. On the first of August twenty eighteen more than two thousand people walked up here to watch the film on a big screen, up on the mountain.",
+      "tekst_en": "In November 2017 Hollywood came here. The final fight of the film Mission Impossible Fallout was filmed here, with Tom Cruise fighting the villain August Walker, played by Henry Cavill. In the film the place is supposed to be Kashmir in India. On 1 August 2018 more than 2000 people walked up here to watch the film on a big screen, up on the mountain.",
       "lyd": "lyd/t6-06_3.mp3",
       "lyd_en": "lyd/en/t6-06_3.mp3"
      },
      {
       "tittel": "Heisen som aldri kom",
-      "tekst": "I nitten nittitre ville en hotelldirektør bygge heis opp til Preikestolen, så turistene kunne komme fort opp og ned. Lokalpolitikerne i Ryfylke var imot. De mente turistene kom for den ekte naturen, ikke for å ta heis. Heisen ble aldri bygd, og du har nettopp gått hele veien selv.",
+      "tekst": "I 1993 ville en hotelldirektør bygge heis opp til Preikestolen, så turistene kunne komme fort opp og ned. Lokalpolitikerne i Ryfylke var imot. De mente turistene kom for den ekte naturen, ikke for å ta heis. Heisen ble aldri bygd, og du har nettopp gått hele veien selv.",
       "tittel_en": "The lift that never came",
-      "tekst_en": "In nineteen ninety-three a hotel director wanted to build a lift up to Preikestolen, so tourists could get up and down quickly. Local politicians in Ryfylke were against it. They said tourists came for the real nature, not to ride a lift. The lift was never built, and you have just walked the whole way yourself.",
+      "tekst_en": "In 1993 a hotel director wanted to build a lift up to Preikestolen, so tourists could get up and down quickly. Local politicians in Ryfylke were against it. They said tourists came for the real nature, not to ride a lift. The lift was never built, and you have just walked the whole way yourself.",
       "lyd": "lyd/t6-06_4.mp3",
       "lyd_en": "lyd/en/t6-06_4.mp3"
      },
@@ -5199,17 +5199,17 @@
      },
      {
       "tittel": "Sagn: forbannelsen over Fløyrlid",
-      "tekst": "Midt inne i Lysefjorden ligger den bratte gården Fløyrlid, som i dag kalles Flørli. Sagnet forteller at sommeren sytten hundre kom en fremmed vandrer ned fra fjellet og ba om mat og husly for natta. Enka på gården ga ham mat, men hun var alene med en liten gjetergutt og torde ikke la ham sove der. Da truet han med at hun skulle få angre. Om høsten, en natt med øsende regn, løsnet en stor stein høyt oppe i lia og tok med seg jord og stein rett over husene. Kona berget seg i bare serken til nabogården Kallalid. Folk trodde siden at vandreren hadde lagt kvikksølv under steinen for å få den til å løsne. Gården lå øde i hundre år. Slik ble ofte fremmede gjort til syndebukker i gamle sagn.",
+      "tekst": "Midt inne i Lysefjorden ligger den bratte gården Fløyrlid, som i dag kalles Flørli. Sagnet forteller at sommeren 1700 kom en fremmed vandrer ned fra fjellet og ba om mat og husly for natta. Enka på gården ga ham mat, men hun var alene med en liten gjetergutt og torde ikke la ham sove der. Da truet han med at hun skulle få angre. Om høsten, en natt med øsende regn, løsnet en stor stein høyt oppe i lia og tok med seg jord og stein rett over husene. Kona berget seg i bare serken til nabogården Kallalid. Folk trodde siden at vandreren hadde lagt kvikksølv under steinen for å få den til å løsne. Gården lå øde i 100 år. Slik ble ofte fremmede gjort til syndebukker i gamle sagn.",
       "tittel_en": "Legend: the curse on Fløyrlid",
-      "tekst_en": "Halfway up the Lysefjord lies the steep farm Fløyrlid, today called Flørli. The legend says that in the summer of seventeen hundred a stranger came down from the mountains and asked for food and shelter for the night. The widow on the farm gave him food, but she was alone with a little shepherd boy and did not dare let him sleep there. Then he threatened that she would regret it. In the autumn, on a night of pouring rain, a great boulder broke loose high on the slope and swept earth and stones straight over the houses. The woman escaped in nothing but her shift to the neighbouring farm Kallalid. People later believed the stranger had put quicksilver under the boulder to loosen it. The farm lay deserted for a hundred years. In old legends, strangers were often made the scapegoats like this.",
+      "tekst_en": "Halfway up the Lysefjord lies the steep farm Fløyrlid, today called Flørli. The legend says that in the summer of 1700 a stranger came down from the mountains and asked for food and shelter for the night. The widow on the farm gave him food, but she was alone with a little shepherd boy and did not dare let him sleep there. Then he threatened that she would regret it. In the autumn, on a night of pouring rain, a great boulder broke loose high on the slope and swept earth and stones straight over the houses. The woman escaped in nothing but her shift to the neighbouring farm Kallalid. People later believed the stranger had put quicksilver under the boulder to loosen it. The farm lay deserted for a hundred years. In old legends, strangers were often made the scapegoats like this.",
       "lyd": "lyd/t6-06_7.mp3",
       "lyd_en": "lyd/en/t6-06_7.mp3"
      },
      {
       "tittel": "Krigen: planen om å sprenge Preikestolen",
-      "tekst": "Under krigen hadde motstandsbevegelsen mange gjemmesteder i heiene rundt Lysefjorden. Radiosendere ble gjemt under lemmer, og det var til og med en trykkpresse som laget falske papirer til flyktninger. Folk var redde for at tyskerne skulle sende krigsskip inn i Lysefjorden. Da ville det være nesten umulig for allierte fly å treffe dem, for flyene måtte komme inn på langs av fjorden. Da fikk noen en dristig idé. Kunne man sprenge Preikestolen ned i fjorden? Fjellet skulle lades med tjue kilo dynamitt, og den enorme flodbølgen skulle senke skipene. Det var en desperat plan, og den kunne skadet like mye for folk langs fjorden. Heldigvis sendte tyskerne aldri noe skip inn i Lysefjorden, og Preikestolen står her ennå.",
+      "tekst": "Under krigen hadde motstandsbevegelsen mange gjemmesteder i heiene rundt Lysefjorden. Radiosendere ble gjemt under lemmer, og det var til og med en trykkpresse som laget falske papirer til flyktninger. Folk var redde for at tyskerne skulle sende krigsskip inn i Lysefjorden. Da ville det være nesten umulig for allierte fly å treffe dem, for flyene måtte komme inn på langs av fjorden. Da fikk noen en dristig idé. Kunne man sprenge Preikestolen ned i fjorden? Fjellet skulle lades med 20 kilo dynamitt, og den enorme flodbølgen skulle senke skipene. Det var en desperat plan, og den kunne skadet like mye for folk langs fjorden. Heldigvis sendte tyskerne aldri noe skip inn i Lysefjorden, og Preikestolen står her ennå.",
       "tittel_en": "The war: the plan to blow up Preikestolen",
-      "tekst_en": "During the war the resistance had many hiding places in the hills around Lysefjorden. Radio transmitters were hidden under floorboards, and there was even a printing press making false papers for refugees. People feared that the Germans would send warships into Lysefjorden. Then it would be almost impossible for Allied planes to hit them, because the planes would have to fly in along the length of the fjord. Then someone had a daring idea. Could Preikestolen be blasted down into the fjord? The rock was to be charged with twenty kilos of dynamite, and the enormous wave would sink the ships. It was a desperate plan, and it could have done just as much harm to the people along the fjord. Luckily the Germans never sent a ship into Lysefjorden, and Preikestolen still stands here.",
+      "tekst_en": "During the war the resistance had many hiding places in the hills around Lysefjorden. Radio transmitters were hidden under floorboards, and there was even a printing press making false papers for refugees. People feared that the Germans would send warships into Lysefjorden. Then it would be almost impossible for Allied planes to hit them, because the planes would have to fly in along the length of the fjord. Then someone had a daring idea. Could Preikestolen be blasted down into the fjord? The rock was to be charged with 20 kilos of dynamite, and the enormous wave would sink the ships. It was a desperate plan, and it could have done just as much harm to the people along the fjord. Luckily the Germans never sent a ship into Lysefjorden, and Preikestolen still stands here.",
       "lyd": "lyd/t6-06_8.mp3",
       "lyd_en": "lyd/en/t6-06_8.mp3"
      }
@@ -5240,9 +5240,9 @@
     "meny": [
      {
       "tittel": "Sagn: gygra Gissjå og barnet",
-      "tekst": "Se innover fjorden på sørsida. Høyt oppe i lia står en fjellstøtte som ligner en kvinne med et barn på armen. Folk i Lysefjorden kalte henne Gissjå. Sagnet forteller at en stor rise og ei gygr bodde på en flat berghammer nede ved sjøen, Giskasæte. En morgen, svært tidlig, tok Gissjå barnet sitt på armen og la i vei over fjellet for å besøke slekta si. Men før hun kom fram, rant sola, og både hun og barnet ble til stein, bare noen hundre meter fra målet. Rundt år nitten hundre klatret noen Lysefjord-gutter opp og målte henne. Hun var tjue meter høy. Byfolket kalte henne Kjerringa.",
+      "tekst": "Se innover fjorden på sørsida. Høyt oppe i lia står en fjellstøtte som ligner en kvinne med et barn på armen. Folk i Lysefjorden kalte henne Gissjå. Sagnet forteller at en stor rise og ei gygr bodde på en flat berghammer nede ved sjøen, Giskasæte. En morgen, svært tidlig, tok Gissjå barnet sitt på armen og la i vei over fjellet for å besøke slekta si. Men før hun kom fram, rant sola, og både hun og barnet ble til stein, bare noen hundre meter fra målet. Rundt år 1900 klatret noen Lysefjord-gutter opp og målte henne. Hun var 20 meter høy. Byfolket kalte henne Kjerringa.",
       "tittel_en": "Legend: the giantess Gissjå and her child",
-      "tekst_en": "Look up the fjord on the south side. High on the slope stands a rock pillar that looks like a woman with a child on her arm. People in the Lysefjord called her Gissjå. The legend says that a great giant and a giantess lived on a flat rock shelf down by the sea, Giskasæte. One morning, very early, Gissjå took her child on her arm and set off over the mountain to visit her family. But before she got there, the sun rose, and both she and the child were turned to stone, only a few hundred metres from her goal. Around nineteen hundred some Lysefjord lads climbed up and measured her. She was twenty metres tall. The townsfolk called her the Old Woman.",
+      "tekst_en": "Look up the fjord on the south side. High on the slope stands a rock pillar that looks like a woman with a child on her arm. People in the Lysefjord called her Gissjå. The legend says that a great giant and a giantess lived on a flat rock shelf down by the sea, Giskasæte. One morning, very early, Gissjå took her child on her arm and set off over the mountain to visit her family. But before she got there, the sun rose, and both she and the child were turned to stone, only a few hundred metres from her goal. Around 1900 some Lysefjord lads climbed up and measured her. She was 20 metres tall. The townsfolk called her the Old Woman.",
       "lyd": "lyd/t6-u1_1.mp3",
       "lyd_en": "lyd/en/t6-u1_1.mp3"
      }
@@ -5268,7 +5268,7 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t6-06",
-    "intro": "Utsikt innover fjorden. Langt der inne, nesten ved Lysebotn, reiser Kjerag seg rundt tusen meter rett opp fra fjorden. Det er her den berømte Kjeragbolten sitter fast mellom to fjellvegger.",
+    "intro": "Utsikt innover fjorden. Langt der inne, nesten ved Lysebotn, reiser Kjerag seg rundt 1000 meter rett opp fra fjorden. Det er her den berømte Kjeragbolten sitter fast mellom to fjellvegger.",
     "intro_en": "View up the fjord. Far inside, almost at Lysebotn, Kjerag rises about a thousand metres straight up from the fjord. This is where the famous Kjeragbolten boulder is wedged between two rock walls.",
     "meny": [
      {
@@ -5301,14 +5301,14 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t6-06",
-    "intro": "Utsikt innover fjorden. Midt inne i Lysefjorden ligger Flørli, i gamle dager skrevet Fløyrlid. I nitten tjueen skrev en turgåer at Stavanger fikk det meste av strømmen sin fra kraftverket her. I dag kan du gå trappa langs den gamle rørgata, med over fire tusen trinn.",
-    "intro_en": "View up the fjord. Halfway up the Lysefjord lies Flørli, in old times written Fløyrlid. In nineteen twenty-one a hiker wrote that Stavanger got most of its electricity from the power station here. Today you can climb the staircase along the old pipeline, with more than four thousand steps.",
+    "intro": "Utsikt innover fjorden. Midt inne i Lysefjorden ligger Flørli, i gamle dager skrevet Fløyrlid. I 1921 skrev en turgåer at Stavanger fikk det meste av strømmen sin fra kraftverket her. I dag kan du gå trappa langs den gamle rørgata, med over 4000 trinn.",
+    "intro_en": "View up the fjord. Halfway up the Lysefjord lies Flørli, in old times written Fløyrlid. In 1921 a hiker wrote that Stavanger got most of its electricity from the power station here. Today you can climb the staircase along the old pipeline, with more than 4000 steps.",
     "meny": [
      {
       "tittel": "Sagn: forbannelsen over Fløyrlid",
-      "tekst": "Midt inne i Lysefjorden ligger den bratte gården Fløyrlid, som i dag kalles Flørli. Sagnet forteller at sommeren sytten hundre kom en fremmed vandrer ned fra fjellet og ba om mat og husly for natta. Enka på gården ga ham mat, men hun var alene med en liten gjetergutt og torde ikke la ham sove der. Da truet han med at hun skulle få angre. Om høsten, en natt med øsende regn, løsnet en stor stein høyt oppe i lia og tok med seg jord og stein rett over husene. Kona berget seg i bare serken til nabogården Kallalid. Folk trodde siden at vandreren hadde lagt kvikksølv under steinen for å få den til å løsne. Gården lå øde i hundre år. Slik ble ofte fremmede gjort til syndebukker i gamle sagn.",
+      "tekst": "Midt inne i Lysefjorden ligger den bratte gården Fløyrlid, som i dag kalles Flørli. Sagnet forteller at sommeren 1700 kom en fremmed vandrer ned fra fjellet og ba om mat og husly for natta. Enka på gården ga ham mat, men hun var alene med en liten gjetergutt og torde ikke la ham sove der. Da truet han med at hun skulle få angre. Om høsten, en natt med øsende regn, løsnet en stor stein høyt oppe i lia og tok med seg jord og stein rett over husene. Kona berget seg i bare serken til nabogården Kallalid. Folk trodde siden at vandreren hadde lagt kvikksølv under steinen for å få den til å løsne. Gården lå øde i 100 år. Slik ble ofte fremmede gjort til syndebukker i gamle sagn.",
       "tittel_en": "Legend: the curse on Fløyrlid",
-      "tekst_en": "Halfway up the Lysefjord lies the steep farm Fløyrlid, today called Flørli. The legend says that in the summer of seventeen hundred a stranger came down from the mountains and asked for food and shelter for the night. The widow on the farm gave him food, but she was alone with a little shepherd boy and did not dare let him sleep there. Then he threatened that she would regret it. In the autumn, on a night of pouring rain, a great boulder broke loose high on the slope and swept earth and stones straight over the houses. The woman escaped in nothing but her shift to the neighbouring farm Kallalid. People later believed the stranger had put quicksilver under the boulder to loosen it. The farm lay deserted for a hundred years. In old legends, strangers were often made the scapegoats like this.",
+      "tekst_en": "Halfway up the Lysefjord lies the steep farm Fløyrlid, today called Flørli. The legend says that in the summer of 1700 a stranger came down from the mountains and asked for food and shelter for the night. The widow on the farm gave him food, but she was alone with a little shepherd boy and did not dare let him sleep there. Then he threatened that she would regret it. In the autumn, on a night of pouring rain, a great boulder broke loose high on the slope and swept earth and stones straight over the houses. The woman escaped in nothing but her shift to the neighbouring farm Kallalid. People later believed the stranger had put quicksilver under the boulder to loosen it. The farm lay deserted for a hundred years. In old legends, strangers were often made the scapegoats like this.",
       "lyd": "lyd/t6-u3_1.mp3",
       "lyd_en": "lyd/en/t6-u3_1.mp3"
      }
@@ -5370,17 +5370,17 @@
     "meny": [
      {
       "tittel": "Borgfjellet",
-      "tekst": "Borgfjellet faller bratt av på alle kanter, unntatt mot nord og nordøst. Der går en mur fra øst til vest, rundt førti meter lang og opp til ni meter bred, bygd mest av flate heller. Ved vestkanten står en varde, nesten to meter høy. Herfra kunne folk følge med på båter på fjorden.",
+      "tekst": "Borgfjellet faller bratt av på alle kanter, unntatt mot nord og nordøst. Der går en mur fra øst til vest, rundt 40 meter lang og opp til 9 meter bred, bygd mest av flate heller. Ved vestkanten står en varde, nesten 2 meter høy. Herfra kunne folk følge med på båter på fjorden.",
       "tittel_en": "The fort mountain",
-      "tekst_en": "The fort mountain drops steeply on all sides except to the north and north-east. There a wall runs from east to west, about forty metres long and up to nine metres wide, built mostly of flat slabs. By the western edge stands a cairn, almost two metres tall. From here people could watch boats on the fjord.",
+      "tekst_en": "The fort mountain drops steeply on all sides except to the north and north-east. There a wall runs from east to west, about 40 metres long and up to 9 metres wide, built mostly of flat slabs. By the western edge stands a cairn, almost 2 metres tall. From here people could watch boats on the fjord.",
       "lyd": "lyd/t6-b1_1.mp3",
       "lyd_en": "lyd/en/t6-b1_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
-      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
       "lyd": "lyd/t6-b1_2.mp3",
       "lyd_en": "lyd/en/t6-b1_2.mp3"
      }
@@ -5409,17 +5409,17 @@
     "meny": [
      {
       "tittel": "Grava ved steinen",
-      "tekst": "Dyregrava er nesten firkantet, bygd opp med steinvegger, og ligger inntil en stor jordfast stein. I dag er den grodd til med gress, mose og blåbærlyng, og bare rundt sytti centimeter dyp. Den søraustre veggen er best bevart.",
+      "tekst": "Dyregrava er nesten firkantet, bygd opp med steinvegger, og ligger inntil en stor jordfast stein. I dag er den grodd til med gress, mose og blåbærlyng, og bare rundt 70 centimeter dyp. Den søraustre veggen er best bevart.",
       "tittel_en": "The pit by the stone",
-      "tekst_en": "The trapping pit is almost square, lined with stone walls, and lies against a large boulder. Today it is overgrown with grass, moss and bilberry, and only about seventy centimetres deep. The south-east wall is the best preserved.",
+      "tekst_en": "The trapping pit is almost square, lined with stone walls, and lies against a large boulder. Today it is overgrown with grass, moss and bilberry, and only about 70 centimetres deep. The south-east wall is the best preserved.",
       "lyd": "lyd/t6-f1_1.mp3",
       "lyd_en": "lyd/en/t6-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
-      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
       "lyd": "lyd/t6-f1_2.mp3",
       "lyd_en": "lyd/en/t6-f1_2.mp3"
      }
@@ -5443,22 +5443,22 @@
     "navn": "Geologi: steinen som sprakk",
     "navn_en": "Geology: the rock that cracked",
     "kategori": "geologi",
-    "intro": "Preikestolen ble trolig formet ved frostsprengning for rundt ti tusen år siden.",
-    "intro_en": "Preikestolen was probably shaped by frost shattering about ten thousand years ago.",
+    "intro": "Preikestolen ble trolig formet ved frostsprengning for rundt 10000 år siden.",
+    "intro_en": "Preikestolen was probably shaped by frost shattering about 10000 years ago.",
     "meny": [
      {
       "tittel": "Geologi: sprekken – faller den ned?",
-      "tekst": "Ser du den dype sprekka bakerst på platået? Frost og is har sprengt løs fjellet her i tusenvis av år, og slik fikk Preikestolen sine tre loddrette sider. Men geologene er rolige. En undersøkelse fra NTNU i tjue-atten konkluderte med at Preikestolen står trygt.",
+      "tekst": "Ser du den dype sprekka bakerst på platået? Frost og is har sprengt løs fjellet her i tusenvis av år, og slik fikk Preikestolen sine tre loddrette sider. Men geologene er rolige. En undersøkelse fra NTNU i 2018 konkluderte med at Preikestolen står trygt.",
       "tittel_en": "Geology: the crack – will it fall?",
-      "tekst_en": "Do you see the deep crack at the back of the plateau? Frost and ice have split the rock here for thousands of years, and that is how Preikestolen got its three sheer sides. But the geologists are calm. A study from NTNU in twenty eighteen concluded that Preikestolen is stable.",
+      "tekst_en": "Do you see the deep crack at the back of the plateau? Frost and ice have split the rock here for thousands of years, and that is how Preikestolen got its three sheer sides. But the geologists are calm. A study from NTNU in 2018 concluded that Preikestolen is stable.",
       "lyd": "lyd/t6-geo_1.mp3",
       "lyd_en": "lyd/en/t6-geo_1.mp3"
      },
      {
       "tittel": "Geologi: hvordan stolen ble til",
-      "tekst": "Preikestolen er granittisk gneis, rundt tusen millioner år gammel, ifølge Norges geologiske undersøkelse. Platået er rundt tjuefem ganger tjuefem meter. Det ble trolig formet ved frostsprengning for rundt ti tusen år siden, da isen trakk seg tilbake. Vann frøs i sprekkene i berget og sprengte dem videre. Tre sider av platået falt bort langs store sprekker, og igjen sto den firkantede stolen. Sprekken du ser på toppen, er av samme slag, og geologer følger med på den.",
+      "tekst": "Preikestolen er granittisk gneis, rundt 1000 millioner år gammel, ifølge Norges geologiske undersøkelse. Platået er rundt 25 ganger 25 meter. Det ble trolig formet ved frostsprengning for rundt 10000 år siden, da isen trakk seg tilbake. Vann frøs i sprekkene i berget og sprengte dem videre. Tre sider av platået falt bort langs store sprekker, og igjen sto den firkantede stolen. Sprekken du ser på toppen, er av samme slag, og geologer følger med på den.",
       "tittel_en": "Geology: how the pulpit was formed",
-      "tekst_en": "Preikestolen is granitic gneiss, about a thousand million years old, according to the Geological Survey of Norway. The plateau is roughly twenty-five by twenty-five metres. It was probably shaped by frost shattering around ten thousand years ago, when the ice retreated. Water froze in the cracks in the rock and split them further. Three sides of the plateau fell away along large cracks, leaving the square pulpit standing. The crack you see on top is of the same kind, and geologists keep an eye on it.",
+      "tekst_en": "Preikestolen is granitic gneiss, about a thousand million years old, according to the Geological Survey of Norway. The plateau is roughly 25 by 25 metres. It was probably shaped by frost shattering around 10000 years ago, when the ice retreated. Water froze in the cracks in the rock and split them further. Three sides of the plateau fell away along large cracks, leaving the square pulpit standing. The crack you see on top is of the same kind, and geologists keep an eye on it.",
       "lyd": "lyd/t6-geo_2.mp3",
       "lyd_en": "lyd/en/t6-geo_2.mp3"
      }
@@ -5487,9 +5487,9 @@
     "meny": [
      {
       "tittel": "Gruver og gull: kobber og nikkel ved fjorden",
-      "tekst": "Ved Lastebotn, rundt seks kilometer sør for turen, og ved Levik er det registrert små forekomster av kobber og nikkel. Ved Ormakammen lenger nord er det funnet jern og titan. Ingen av dem har hatt stor betydning. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet er på Åmøy ved Stavanger, nesten tre mil unna.",
+      "tekst": "Ved Lastebotn, rundt 6 kilometer sør for turen, og ved Levik er det registrert små forekomster av kobber og nikkel. Ved Ormakammen lenger nord er det funnet jern og titan. Ingen av dem har hatt stor betydning. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet er på Åmøy ved Stavanger, nesten 3 mil unna.",
       "tittel_en": "Mines and gold: copper and nickel by the fjord",
-      "tekst_en": "At Lastebotn, about six kilometres south of the walk, and at Levik, small deposits of copper and nickel are recorded. At Ormakammen further north, iron and titanium have been found. None of them has been of great importance. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. The nearest recorded gold find is on Åmøy near Stavanger, almost thirty kilometres away.",
+      "tekst_en": "At Lastebotn, about 6 kilometres south of the walk, and at Levik, small deposits of copper and nickel are recorded. At Ormakammen further north, iron and titanium have been found. None of them has been of great importance. The Geological Survey of Norway's database records no gold within 15 kilometres of here. The nearest recorded gold find is on Åmøy near Stavanger, almost 30 kilometres away.",
       "lyd": "lyd/t6-gru_1.mp3",
       "lyd_en": "lyd/en/t6-gru_1.mp3"
      }

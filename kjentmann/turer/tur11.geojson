@@ -971,8 +971,8 @@
     "navn_en": "Tour 11: Murukleiven's cave in Kvassfjell",
     "farge": "#4a2c0b",
     "kilde": "Skarsvegen, beregnet fra OpenStreetMap (routing.openstreetmap.de, gåprofil). Kvassfjell og hula ligger utenfor vegen.",
-    "intro": "Knapt fire kilometer opp den gamle Skarsvegen fra Svartdal til Bitustaultjønn.",
-    "intro_en": "Just under four kilometres up the old road Skarsvegen from Svartdal to Bitustaultjønn.",
+    "intro": "Knapt 4 kilometer opp den gamle Skarsvegen fra Svartdal til Bitustaultjønn.",
+    "intro_en": "Just under 4 kilometres up the old road Skarsvegen from Svartdal to Bitustaultjønn.",
     "lyd": "lyd/tur11.mp3",
     "lyd_en": "lyd/en/tur11.mp3"
    }
@@ -996,33 +996,33 @@
     "meny": [
      {
       "tittel": "Hvordan går turen?",
-      "tekst": "Parker langs Svartdalsvegen der du ikke er til hinder, ved nedre ende av Skarsvegen, og spør gjerne på gårdene. Turen følger den gamle vegen opp forbi Primkleiv, Hitås og Skardet til Bitustaultjønn under Skardsnuten. Det er knapt fire kilometer hver vei og rundt tre hundre høydemeter. Regn med tre til fire timer tur-retur. Vegen er stedvis bratt og stenete, så ha gode sko. Kvassfjell og Murukleivhola ligger utenfor vegen, i bratt og ulendt terreng. Hula er ikke merket på kart, og du må krype ned i et trangt hull. Gå bare dit med en lokal kjentmann, og aldri alene.",
+      "tekst": "Parker langs Svartdalsvegen der du ikke er til hinder, ved nedre ende av Skarsvegen, og spør gjerne på gårdene. Turen følger den gamle vegen opp forbi Primkleiv, Hitås og Skardet til Bitustaultjønn under Skardsnuten. Det er knapt 4 kilometer hver vei og rundt 300 høydemeter. Regn med 3 til 4 timer tur-retur. Vegen er stedvis bratt og stenete, så ha gode sko. Kvassfjell og Murukleivhola ligger utenfor vegen, i bratt og ulendt terreng. Hula er ikke merket på kart, og du må krype ned i et trangt hull. Gå bare dit med en lokal kjentmann, og aldri alene.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "Park along Svartdalsvegen where you are not in the way, at the lower end of Skarsvegen, and feel free to ask at the farms. The walk follows the old road up past Primkleiv, Hitås and Skardet to the tarn Bitustaultjønn below Skardsnuten. It is just under four kilometres each way and about three hundred metres of climbing. Allow three to four hours there and back. The road is steep and stony in places, so wear good shoes. Kvassfjell and Murukleivhola lie off the road, in steep and rough terrain. The cave is not marked on any map, and you have to crawl down through a narrow hole. Only go there with a local guide, and never alone.",
+      "tekst_en": "Park along Svartdalsvegen where you are not in the way, at the lower end of Skarsvegen, and feel free to ask at the farms. The walk follows the old road up past Primkleiv, Hitås and Skardet to the tarn Bitustaultjønn below Skardsnuten. It is just under 4 kilometres each way and about 300 metres of climbing. Allow 3 to 4 hours there and back. The road is steep and stony in places, so wear good shoes. Kvassfjell and Murukleivhola lie off the road, in steep and rough terrain. The cave is not marked on any map, and you have to crawl down through a narrow hole. Only go there with a local guide, and never alone.",
       "lyd": "lyd/t11-01_1.mp3",
       "lyd_en": "lyd/en/t11-01_1.mp3"
      },
      {
       "tittel": "Skarsvegen – vegen til Hardanger",
-      "tekst": "Skarsvegen er eldgammel, kanskje helt fra steinalderen. Lenge var den hovedvegen til Hardanger, og det var mye ferdsel her. Den var i bruk til atten sekstifem. Da ble det bygd ny veg gjennom Dyrlandsdalen, og Skarsvegen ble stille. På syttenhundretallet var dette en slags europaveg, og det er vanskelig å forstå at kjerrer kom seg opp de bratteste bakkene.",
+      "tekst": "Skarsvegen er eldgammel, kanskje helt fra steinalderen. Lenge var den hovedvegen til Hardanger, og det var mye ferdsel her. Den var i bruk til 1865. Da ble det bygd ny veg gjennom Dyrlandsdalen, og Skarsvegen ble stille. På 1700-tallet var dette en slags europaveg, og det er vanskelig å forstå at kjerrer kom seg opp de bratteste bakkene.",
       "tittel_en": "Skarsvegen – the road to Hardanger",
-      "tekst_en": "Skarsvegen is ancient, perhaps dating back to the Stone Age. For a long time it was the main road to Hardanger, and there was a lot of traffic here. It was in use until eighteen sixty-five. Then a new road was built through Dyrlandsdalen, and Skarsvegen fell quiet. In the seventeen hundreds this was a kind of European highway, and it is hard to understand how carts made it up the steepest slopes.",
+      "tekst_en": "Skarsvegen is ancient, perhaps dating back to the Stone Age. For a long time it was the main road to Hardanger, and there was a lot of traffic here. It was in use until 1865. Then a new road was built through Dyrlandsdalen, and Skarsvegen fell quiet. In the 1700s this was a kind of European highway, and it is hard to understand how carts made it up the steepest slopes.",
       "lyd": "lyd/t11-01_2.mp3",
       "lyd_en": "lyd/en/t11-01_2.mp3"
      },
      {
       "tittel": "Skurk: stortyven Murukleiven",
-      "tekst": "Tov Johannesen Murukleiv vokste opp i Heddal, og foreldrene kom trolig fra plassen Primkleiv her i Svartdal. Han ble soldat, rømte fra hæren, og levde halve livet som fredløs. Han stjal mat, klær, penger, gevær og feler, og rømte fra jern og fengsler gang på gang. Murukleiven har de kalt meg, sier han i en vise han selv skal ha diktet, fordi jeg var på Eiker og stjal. Det navnet skal jeg ha til jeg legges i grav. Høsten atten fjorten ble han slått i hjel i Heddal. Om ham har Kjentmann en egen tur, tur ni.",
+      "tekst": "Tov Johannesen Murukleiv vokste opp i Heddal, og foreldrene kom trolig fra plassen Primkleiv her i Svartdal. Han ble soldat, rømte fra hæren, og levde halve livet som fredløs. Han stjal mat, klær, penger, gevær og feler, og rømte fra jern og fengsler gang på gang. Murukleiven har de kalt meg, sier han i en vise han selv skal ha diktet, fordi jeg var på Eiker og stjal. Det navnet skal jeg ha til jeg legges i grav. Høsten 1814 ble han slått i hjel i Heddal. Om ham har Kjentmann en egen tur, tur ni.",
       "tittel_en": "Villain: the master thief Murukleiven",
-      "tekst_en": "Tov Johannesen Murukleiv grew up in Heddal, and his parents probably came from the croft Primkleiv here in Svartdal. He became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money, guns and fiddles, and escaped from irons and prisons again and again. They have called me Murukleiven, he says in a ballad he is said to have written himself, because I was in Eiker and stole. That name I shall keep until I am laid in my grave. In the autumn of eighteen fourteen he was beaten to death in Heddal. Kjentmann has a separate tour about him, tour nine.",
+      "tekst_en": "Tov Johannesen Murukleiv grew up in Heddal, and his parents probably came from the croft Primkleiv here in Svartdal. He became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money, guns and fiddles, and escaped from irons and prisons again and again. They have called me Murukleiven, he says in a ballad he is said to have written himself, because I was in Eiker and stole. That name I shall keep until I am laid in my grave. In the autumn of 1814 he was beaten to death in Heddal. Kjentmann has a separate tour about him, tour nine.",
       "lyd": "lyd/t11-01_3.mp3",
       "lyd_en": "lyd/en/t11-01_3.mp3"
      },
      {
       "tittel": "Krigen: gruvene og flyet på Skorve",
-      "tekst": "Like ved Svartdal ligger Blika gruver. Her ble det tatt ut sølv, vismut, kobber og litt gull. Drifta stoppet da krigen kom i nitten førti. I nitten førtitre undersøkte tyskerne om de skulle starte gruvene igjen, men det ble ikke noe av. Og seint om kvelden niende september nitten førtifire, like etter at kinoen i Seljord var ferdig, fløy et amerikansk B-24 Liberator-fly inn i fjelltoppen Gøysen på Skorve, sør for Seljord sentrum. Om bord var elleve unge menn, ledet av tjue år gamle John O'Hara. Flyet skulle til Sperillen med våpen og ammunisjon til motstandsfolkene. Ammunisjonen eksploderte i brannen, og i bygda hørtes det ut som maskingeværskudd. Vrakdelene ligger fortsatt i ura under Gøysen.",
+      "tekst": "Like ved Svartdal ligger Blika gruver. Her ble det tatt ut sølv, vismut, kobber og litt gull. Drifta stoppet da krigen kom i 1940. I 1943 undersøkte tyskerne om de skulle starte gruvene igjen, men det ble ikke noe av. Og seint om kvelden 9. september 1944, like etter at kinoen i Seljord var ferdig, fløy et amerikansk B-24 Liberator-fly inn i fjelltoppen Gøysen på Skorve, sør for Seljord sentrum. Om bord var elleve unge menn, ledet av 20 år gamle John O'Hara. Flyet skulle til Sperillen med våpen og ammunisjon til motstandsfolkene. Ammunisjonen eksploderte i brannen, og i bygda hørtes det ut som maskingeværskudd. Vrakdelene ligger fortsatt i ura under Gøysen.",
       "tittel_en": "The war: the mines and the plane on Skorve",
-      "tekst_en": "Close to Svartdal lie the Blika mines. Silver, bismuth, copper and a little gold were taken out here. Mining stopped when the war came in nineteen forty. In nineteen forty-three the Germans looked into restarting the mines, but nothing came of it. And late in the evening of the ninth of September nineteen forty-four, just after the cinema in Seljord had finished, an American B-24 Liberator flew into the peak Gøysen on Skorve, south of Seljord centre. On board were eleven young men, led by twenty-year-old John O'Hara. The plane was bound for Sperillen with weapons and ammunition for the resistance. The ammunition exploded in the fire, and in the village it sounded like machine-gun fire. The wreckage still lies in the scree below Gøysen.",
+      "tekst_en": "Close to Svartdal lie the Blika mines. Silver, bismuth, copper and a little gold were taken out here. Mining stopped when the war came in 1940. In 1943 the Germans looked into restarting the mines, but nothing came of it. And late in the evening of 9 September 1944, just after the cinema in Seljord had finished, an American B-24 Liberator flew into the peak Gøysen on Skorve, south of Seljord centre. On board were eleven young men, led by 20-year-old John O'Hara. The plane was bound for Sperillen with weapons and ammunition for the resistance. The ammunition exploded in the fire, and in the village it sounded like machine-gun fire. The wreckage still lies in the scree below Gøysen.",
       "lyd": "lyd/t11-01_4.mp3",
       "lyd_en": "lyd/en/t11-01_4.mp3"
      }
@@ -1051,9 +1051,9 @@
     "meny": [
      {
       "tittel": "Lensmannen i skogen",
-      "tekst": "Fordi Murukleiven hadde slekt på Primkleiv, lå lensmannen lenge gjemt her i skogen og speidet etter noen som passet med etterlysningen. Den ble sendt ut i august atten fjorten. Der står det at Murukleiven var mørkhåret, med blå øyne og spinkel kropp. Han hadde fått to skudd gjennom det ene låret, og hadde arr etter et øksehogg på venstre skulder.",
+      "tekst": "Fordi Murukleiven hadde slekt på Primkleiv, lå lensmannen lenge gjemt her i skogen og speidet etter noen som passet med etterlysningen. Den ble sendt ut i august 1814. Der står det at Murukleiven var mørkhåret, med blå øyne og spinkel kropp. Han hadde fått to skudd gjennom det ene låret, og hadde arr etter et øksehogg på venstre skulder.",
       "tittel_en": "The sheriff in the forest",
-      "tekst_en": "Because Murukleiven had family at Primkleiv, the sheriff lay hidden in the forest here for a long time, watching for anyone who matched the wanted notice. It was sent out in August eighteen fourteen. It says that Murukleiven had dark hair, blue eyes and a slight build. He had been shot twice through one thigh, and had a scar from an axe blow on his left shoulder.",
+      "tekst_en": "Because Murukleiven had family at Primkleiv, the sheriff lay hidden in the forest here for a long time, watching for anyone who matched the wanted notice. It was sent out in August 1814. It says that Murukleiven had dark hair, blue eyes and a slight build. He had been shot twice through one thigh, and had a scar from an axe blow on his left shoulder.",
       "lyd": "lyd/t11-02_1.mp3",
       "lyd_en": "lyd/en/t11-02_1.mp3"
      },
@@ -1085,14 +1085,14 @@
     "navn": "Hitås – maleren i skogen",
     "navn_en": "Hitås – the painter in the forest",
     "kategori": "gard",
-    "intro": "Inne i skogen til høyre ligger Hitås. Her levde maleren og spillemannen Alfred Steinskogen alene på nittenførtitallet.",
-    "intro_en": "In the forest to the right lies Hitås. Here the painter and fiddler Alfred Steinskogen lived alone in the nineteen forties.",
+    "intro": "Inne i skogen til høyre ligger Hitås. Her levde maleren og spillemannen Alfred Steinskogen alene på 1940-tallet.",
+    "intro_en": "In the forest to the right lies Hitås. Here the painter and fiddler Alfred Steinskogen lived alone in the 1940s.",
     "meny": [
      {
       "tittel": "Tobakk og altertavle",
-      "tekst": "Steinskogen kom flyttende til Svartdal etter å ha forlatt kona og et ettårig barn. Han klarte seg ved å bytte malerier og urter mot mat, mest tobakk som han dyrket i et lurt drivhus. Derfor henger det ofte bilder av ham på veggene i Svartdals-gårdene. I nitten førtifire malte han altertavla i Svartdal bedehus. Ved vegen her ligger også saueklypa, et lite rom under noen steiner. Der gjemte Margit på Hitås lammene sine når gjetere kom forbi med saueflokken.",
+      "tekst": "Steinskogen kom flyttende til Svartdal etter å ha forlatt kona og et ettårig barn. Han klarte seg ved å bytte malerier og urter mot mat, mest tobakk som han dyrket i et lurt drivhus. Derfor henger det ofte bilder av ham på veggene i Svartdals-gårdene. I 1944 malte han altertavla i Svartdal bedehus. Ved vegen her ligger også saueklypa, et lite rom under noen steiner. Der gjemte Margit på Hitås lammene sine når gjetere kom forbi med saueflokken.",
       "tittel_en": "Tobacco and an altarpiece",
-      "tekst_en": "Steinskogen moved to Svartdal after leaving his wife and a one-year-old child. He got by trading paintings and herbs for food, mostly tobacco that he grew in a clever greenhouse. That is why his pictures often hang on the walls of the Svartdal farms. In nineteen forty-four he painted the altarpiece in Svartdal chapel house. By the road here is also the sheep hide, a small space under some rocks. Margit at Hitås hid her lambs there when shepherds came past with their flocks.",
+      "tekst_en": "Steinskogen moved to Svartdal after leaving his wife and a one-year-old child. He got by trading paintings and herbs for food, mostly tobacco that he grew in a clever greenhouse. That is why his pictures often hang on the walls of the Svartdal farms. In 1944 he painted the altarpiece in Svartdal chapel house. By the road here is also the sheep hide, a small space under some rocks. Margit at Hitås hid her lambs there when shepherds came past with their flocks.",
       "lyd": "lyd/t11-03_1.mp3",
       "lyd_en": "lyd/en/t11-03_1.mp3"
      }
@@ -1121,9 +1121,9 @@
     "meny": [
      {
       "tittel": "Geologi: kvartsitt – stein fra en eldgammel strand",
-      "tekst": "Fjellene rundt deg, Kvassfjell og Skardsnuten, er bygd av kvartsitt. Ifølge Norges geologiske undersøkelse er berget her mellom tretten og femten hundre millioner år gammelt. Kvartsitt var en gang sand på en strand eller i en elv. Sanden ble presset sammen til sandstein, og så varmet og presset så hardt at den ble til en av de hardeste bergartene vi har. Den forvitrer seint, og derfor står nutene her så bratte. Når den først sprekker, faller den i store, kantete blokker. Det er slike blokker som danner ura og hulene under Kvassfjell, også Murukleivhola.",
+      "tekst": "Fjellene rundt deg, Kvassfjell og Skardsnuten, er bygd av kvartsitt. Ifølge Norges geologiske undersøkelse er berget her mellom 1300 og 1500 millioner år gammelt. Kvartsitt var en gang sand på en strand eller i en elv. Sanden ble presset sammen til sandstein, og så varmet og presset så hardt at den ble til en av de hardeste bergartene vi har. Den forvitrer seint, og derfor står nutene her så bratte. Når den først sprekker, faller den i store, kantete blokker. Det er slike blokker som danner ura og hulene under Kvassfjell, også Murukleivhola.",
       "tittel_en": "Geology: quartzite – stone from an ancient beach",
-      "tekst_en": "The mountains around you, Kvassfjell and Skardsnuten, are made of quartzite. According to the Geological Survey of Norway the bedrock here is between thirteen and fifteen hundred million years old. Quartzite was once sand on a beach or in a river. The sand was pressed into sandstone, then heated and squeezed so hard that it became one of the hardest rocks we have. It weathers slowly, which is why the peaks here are so steep. When it does crack, it breaks into large, angular blocks. Blocks like these form the scree and the caves below Kvassfjell, including Murukleivhola.",
+      "tekst_en": "The mountains around you, Kvassfjell and Skardsnuten, are made of quartzite. According to the Geological Survey of Norway the bedrock here is between 1300 and 1500 million years old. Quartzite was once sand on a beach or in a river. The sand was pressed into sandstone, then heated and squeezed so hard that it became one of the hardest rocks we have. It weathers slowly, which is why the peaks here are so steep. When it does crack, it breaks into large, angular blocks. Blocks like these form the scree and the caves below Kvassfjell, including Murukleivhola.",
       "lyd": "lyd/t11-04_1.mp3",
       "lyd_en": "lyd/en/t11-04_1.mp3"
      }
@@ -1160,9 +1160,9 @@
      },
      {
       "tittel": "Slåtten Skardsnuten",
-      "tekst": "En gang på attentjuetallet la to spillemenn seg til å hvile under Skardsnuten. Det var Olav Soterud og Øystein Langedrag fra Seljord, på vei hjem fra marked på Rauland. De sov med feleskrinene under hodet, og da de våknet, hadde begge hørt den samme musikken i drømme. De spilte den for hverandre, og slik ble slåtten Skardsnuten til. Den spilles fortsatt.",
+      "tekst": "En gang på 1820-tallet la to spillemenn seg til å hvile under Skardsnuten. Det var Olav Soterud og Øystein Langedrag fra Seljord, på vei hjem fra marked på Rauland. De sov med feleskrinene under hodet, og da de våknet, hadde begge hørt den samme musikken i drømme. De spilte den for hverandre, og slik ble slåtten Skardsnuten til. Den spilles fortsatt.",
       "tittel_en": "The tune Skardsnuten",
-      "tekst_en": "Once in the eighteen twenties two fiddlers lay down to rest below Skardsnuten. They were Olav Soterud and Øystein Langedrag from Seljord, on their way home from the market at Rauland. They slept with their fiddle cases under their heads, and when they woke, both had heard the same music in a dream. They played it for each other, and that is how the tune Skardsnuten was born. It is still played today.",
+      "tekst_en": "Once in the 1820s two fiddlers lay down to rest below Skardsnuten. They were Olav Soterud and Øystein Langedrag from Seljord, on their way home from the market at Rauland. They slept with their fiddle cases under their heads, and when they woke, both had heard the same music in a dream. They played it for each other, and that is how the tune Skardsnuten was born. It is still played today.",
       "lyd": "lyd/t11-05_2.mp3",
       "lyd_en": "lyd/en/t11-05_2.mp3"
      },
@@ -1202,22 +1202,22 @@
     "navn": "Avstikker: Kvassfjell og Murukleivhola",
     "navn_en": "Detour: Kvassfjell and Murukleivhola",
     "kategori": "ruin",
-    "intro": "Kvassfjell er nesten tusen meter høyt. Et sted i fjellsida under toppen, på ei hylle med store steiner, ligger Murukleivhola. Hula er ikke merket på kart. Gå bare hit med en lokal kjentmann.",
+    "intro": "Kvassfjell er nesten 1000 meter høyt. Et sted i fjellsida under toppen, på ei hylle med store steiner, ligger Murukleivhola. Hula er ikke merket på kart. Gå bare hit med en lokal kjentmann.",
     "intro_en": "Kvassfjell is almost a thousand metres high. Somewhere in the mountainside below the summit, on a ledge with large boulders, lies Murukleivhola. The cave is not marked on any map. Only come here with a local guide.",
     "meny": [
      {
       "tittel": "Ned i Murukleivhola",
-      "tekst": "Hula har to innganger, én ovenfra og én nedenfra. Den nedre er svært trang, men Murukleiven skal ha vært spinkel og smidig som en rev. Gjennom den øvre må man åle seg baklengs ned i mørket, gjerne med et tau. Så blir gangen videre, og man kommer ned i et lavt, men romslig holrom. Gulvet er dekket av småstein, bortsett fra en firkantet flate med finere, organisk masse. Kanskje var det senga hans. Der er også funnet en halvbrent trebit, rester etter et bål. Og midt på nittenhundretallet ble det funnet et spenne i hula, trolig Murukleivens eget.",
+      "tekst": "Hula har to innganger, én ovenfra og én nedenfra. Den nedre er svært trang, men Murukleiven skal ha vært spinkel og smidig som en rev. Gjennom den øvre må man åle seg baklengs ned i mørket, gjerne med et tau. Så blir gangen videre, og man kommer ned i et lavt, men romslig holrom. Gulvet er dekket av småstein, bortsett fra en firkantet flate med finere, organisk masse. Kanskje var det senga hans. Der er også funnet en halvbrent trebit, rester etter et bål. Og midt på 1900-tallet ble det funnet et spenne i hula, trolig Murukleivens eget.",
       "tittel_en": "Down into Murukleivhola",
-      "tekst_en": "The cave has two entrances, one from above and one from below. The lower one is very narrow, but Murukleiven is said to have been slight and nimble as a fox. Through the upper one you have to wriggle down backwards into the dark, preferably with a rope. Then the passage widens, and you come down into a low but roomy chamber. The floor is covered with small stones, except for a rectangular patch of finer, organic material. Perhaps it was his bed. A half-burnt piece of wood has also been found there, the remains of a fire. And in the middle of the nineteen hundreds a buckle was found in the cave, probably Murukleiven's own.",
+      "tekst_en": "The cave has two entrances, one from above and one from below. The lower one is very narrow, but Murukleiven is said to have been slight and nimble as a fox. Through the upper one you have to wriggle down backwards into the dark, preferably with a rope. Then the passage widens, and you come down into a low but roomy chamber. The floor is covered with small stones, except for a rectangular patch of finer, organic material. Perhaps it was his bed. A half-burnt piece of wood has also been found there, the remains of a fire. And in the middle of the 1900s a buckle was found in the cave, probably Murukleiven's own.",
       "lyd": "lyd/t11-06_1.mp3",
       "lyd_en": "lyd/en/t11-06_1.mp3"
      },
      {
       "tittel": "Sagn: skatten under raset",
-      "tekst": "På nittentjuetallet bodde det en synsk mann på Notodden som het Halvorsen. Han skal ha sagt at det hadde gått et ras der pengene til Murukleiven lå, og at det kunne rase mer om noen grov der. Skatten er aldri funnet.",
+      "tekst": "På 1920-tallet bodde det en synsk mann på Notodden som het Halvorsen. Han skal ha sagt at det hadde gått et ras der pengene til Murukleiven lå, og at det kunne rase mer om noen grov der. Skatten er aldri funnet.",
       "tittel_en": "Legend: the treasure under the rockfall",
-      "tekst_en": "In the nineteen twenties a clairvoyant man named Halvorsen lived in Notodden. He is said to have claimed that a rockfall had buried the place where Murukleiven's money lay, and that more rock could come down if anyone dug there. The treasure has never been found.",
+      "tekst_en": "In the 1920s a clairvoyant man named Halvorsen lived in Notodden. He is said to have claimed that a rockfall had buried the place where Murukleiven's money lay, and that more rock could come down if anyone dug there. The treasure has never been found.",
       "lyd": "lyd/t11-06_2.mp3",
       "lyd_en": "lyd/en/t11-06_2.mp3"
      }
@@ -1279,9 +1279,9 @@
     "meny": [
      {
       "tittel": "Sagn: de tre kjempene som kastet stein",
-      "tekst": "Sagnet forteller om tre kjemper, Roland Høidal, Sloe Mandal og Glom Sudbø. En gang tok de med seg hver sin stein og gikk opp på høyden over Høydal for å se hvem som kastet lengst. Rolands stein havnet rett over gården hans. Sloes stein traff fjellryggen i Mandalen, og det ble ei svær steinrøys, men en bit spratt over dalen og ble liggende her. Glom kastet helt ned til Sudbø i Flatdal. De tre kjempene skal være gravlagt der steinene falt ned. Derfor heter de Rollandshella, Sloehella og Glomshaugen. I ei grop ved hella ble det i nitten tjueni funnet ei øks av jern og et spinnehjul av kleberstein fra vikingtida.",
+      "tekst": "Sagnet forteller om tre kjemper, Roland Høidal, Sloe Mandal og Glom Sudbø. En gang tok de med seg hver sin stein og gikk opp på høyden over Høydal for å se hvem som kastet lengst. Rolands stein havnet rett over gården hans. Sloes stein traff fjellryggen i Mandalen, og det ble ei svær steinrøys, men en bit spratt over dalen og ble liggende her. Glom kastet helt ned til Sudbø i Flatdal. De tre kjempene skal være gravlagt der steinene falt ned. Derfor heter de Rollandshella, Sloehella og Glomshaugen. I ei grop ved hella ble det i 1929 funnet ei øks av jern og et spinnehjul av kleberstein fra vikingtida.",
       "tittel_en": "Legend: the three giants who threw stones",
-      "tekst_en": "The legend tells of three giants, Roland Høidal, Sloe Mandal and Glom Sudbø. One day each of them took a stone and climbed the hill above Høydal to see who could throw furthest. Roland's stone landed right above his farm. Sloe's stone hit the ridge in Mandalen, where it made a huge pile of rocks, but a piece bounced across the valley and landed here. Glom threw all the way down to Sudbø in Flatdal. The three giants are said to be buried where the stones fell. That is why they are called Rollandshella, Sloehella and Glomshaugen. In a hollow beside the slab an iron axe and a soapstone spindle whorl from the Viking Age were found in nineteen twenty-nine.",
+      "tekst_en": "The legend tells of three giants, Roland Høidal, Sloe Mandal and Glom Sudbø. One day each of them took a stone and climbed the hill above Høydal to see who could throw furthest. Roland's stone landed right above his farm. Sloe's stone hit the ridge in Mandalen, where it made a huge pile of rocks, but a piece bounced across the valley and landed here. Glom threw all the way down to Sudbø in Flatdal. The three giants are said to be buried where the stones fell. That is why they are called Rollandshella, Sloehella and Glomshaugen. In a hollow beside the slab an iron axe and a soapstone spindle whorl from the Viking Age were found in 1929.",
       "lyd": "lyd/t11-x1_1.mp3",
       "lyd_en": "lyd/en/t11-x1_1.mp3"
      }
@@ -1305,22 +1305,22 @@
     "navn": "Ekstra: elggrava ved Breikvam",
     "navn_en": "Extra: the elk pit at Breikvam",
     "kategori": "fangst",
-    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Høyt oppe ved Breikvam, rundt ni hundre og tretti meter over havet, ligger ei murt fangstgrav i et dalsøkk.",
-    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. High up at Breikvam, about nine hundred and thirty metres above sea level, there is a stone-lined trapping pit in a hollow.",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Høyt oppe ved Breikvam, rundt 930 meter over havet, ligger ei murt fangstgrav i et dalsøkk.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. High up at Breikvam, about 930 metres above sea level, there is a stone-lined trapping pit in a hollow.",
     "meny": [
      {
       "tittel": "Grava i dalsøkket",
-      "tekst": "Grava er murt med stein, og bunnen er nesten to meter lang og en halv meter bred. Den er godt synlig, men forfalt. Den ligger i et dalsøkk med bjørkeskog, akkurat der elgen ville følge terrenget. Trolig er det ei elggrav.",
+      "tekst": "Grava er murt med stein, og bunnen er nesten 2 meter lang og en halv meter bred. Den er godt synlig, men forfalt. Den ligger i et dalsøkk med bjørkeskog, akkurat der elgen ville følge terrenget. Trolig er det ei elggrav.",
       "tittel_en": "The pit in the hollow",
-      "tekst_en": "The pit is lined with stone, and the bottom is almost two metres long and half a metre wide. It is clearly visible but has fallen into disrepair. It lies in a hollow with birch forest, exactly where the elk would follow the lie of the land. It is probably an elk pit.",
+      "tekst_en": "The pit is lined with stone, and the bottom is almost 2 metres long and half a metre wide. It is clearly visible but has fallen into disrepair. It lies in a hollow with birch forest, exactly where the elk would follow the lie of the land. It is probably an elk pit.",
       "lyd": "lyd/t11-f1_1.mp3",
       "lyd_en": "lyd/en/t11-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
-      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
       "lyd": "lyd/t11-f1_2.mp3",
       "lyd_en": "lyd/en/t11-f1_2.mp3"
      }
@@ -1344,8 +1344,8 @@
     "navn": "Ekstra: Steingardsnuten bygdeborg",
     "navn_en": "Extra: Steingardsnuten hillfort",
     "kategori": "borg",
-    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Det er ingen kjente bygdeborger i nærheten av Svartdal. Den nærmeste er Steingardsnuten i Bø, rundt tre mil unna.",
-    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. There are no known hillforts near Svartdal. The nearest is Steingardsnuten in Bø, about thirty kilometres away.",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Det er ingen kjente bygdeborger i nærheten av Svartdal. Den nærmeste er Steingardsnuten i Bø, rundt 3 mil unna.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. There are no known hillforts near Svartdal. The nearest is Steingardsnuten in Bø, about 30 kilometres away.",
     "meny": [
      {
       "tittel": "Nuten med muren",
@@ -1357,9 +1357,9 @@
      },
      {
       "tittel": "Hva er en bygdeborg?",
-      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
       "lyd": "lyd/t11-b1_2.mp3",
       "lyd_en": "lyd/en/t11-b1_2.mp3"
      }
@@ -1388,9 +1388,9 @@
     "meny": [
      {
       "tittel": "Gruver og gull: Blika gruver",
-      "tekst": "Blika gruver i Svartdal har gitt gull. Gruvene var i drift fra atten åttito til nitten hundre og én, og igjen fra nitten trettitre til krigen kom i nitten førti. I alt ble det tatt ut rundt tre hundre kilo sølv, tjuefem tonn vismut, åtti tonn kobber og hundre og sekstifem kilo gull. Det er ikke stort mer enn åtte melkekartonger med rent gull. I nitten førtitre undersøkte tyskerne om de skulle starte opp igjen, men det ble ikke noe av. Gruvene har seks stoller som går inn i fjellet, og malmen ble tatt ut mellom dem. Like ved, i Blengsdalen, er det også registrert vismut. Stortyven Murukleiven var ikke den eneste som lette etter skatter i Svartdal.",
+      "tekst": "Blika gruver i Svartdal har gitt gull. Gruvene var i drift fra 1882 til 1901, og igjen fra 1933 til krigen kom i 1940. I alt ble det tatt ut rundt 300 kilo sølv, 25 tonn vismut, 80 tonn kobber og 165 kilo gull. Det er ikke stort mer enn åtte melkekartonger med rent gull. I 1943 undersøkte tyskerne om de skulle starte opp igjen, men det ble ikke noe av. Gruvene har seks stoller som går inn i fjellet, og malmen ble tatt ut mellom dem. Like ved, i Blengsdalen, er det også registrert vismut. Stortyven Murukleiven var ikke den eneste som lette etter skatter i Svartdal.",
       "tittel_en": "Mines and gold: the Blika mines",
-      "tekst_en": "The Blika mines in Svartdal have produced gold. They were worked from eighteen eighty-two to nineteen hundred and one, and again from nineteen thirty-three until the war came in nineteen forty. In all, about three hundred kilos of silver, twenty-five tonnes of bismuth, eighty tonnes of copper and a hundred and sixty-five kilos of gold were taken out. That is not much more than eight milk cartons of pure gold. In nineteen forty-three the Germans looked into restarting the mines, but nothing came of it. The mines have six horizontal tunnels into the mountain, and the ore was taken out between them. Nearby, in Blengsdalen, bismuth is also recorded. The master thief Murukleiven was not the only one looking for treasure in Svartdal.",
+      "tekst_en": "The Blika mines in Svartdal have produced gold. They were worked from 1882 to 1901, and again from 1933 until the war came in 1940. In all, about 300 kilos of silver, 25 tonnes of bismuth, 80 tonnes of copper and a hundred and sixty-five kilos of gold were taken out. That is not much more than eight milk cartons of pure gold. In 1943 the Germans looked into restarting the mines, but nothing came of it. The mines have six horizontal tunnels into the mountain, and the ore was taken out between them. Nearby, in Blengsdalen, bismuth is also recorded. The master thief Murukleiven was not the only one looking for treasure in Svartdal.",
       "lyd": "lyd/t11-gru_1.mp3",
       "lyd_en": "lyd/en/t11-gru_1.mp3"
      }

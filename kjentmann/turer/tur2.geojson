@@ -2258,21 +2258,21 @@
     "id": "t2-01",
     "navn": "1 · Gjerpen kirke",
     "kategori": "kulturminne",
-    "intro": "Dette er Gjerpen kirke, Sankt Peter og Sankt Paulus. Den første kirka her var av kalkstein og ble bygd rundt år elleve hundre og femti.",
+    "intro": "Dette er Gjerpen kirke, Sankt Peter og Sankt Paulus. Den første kirka her var av kalkstein og ble bygd rundt år 1150.",
     "meny": [
      {
       "tittel": "Hvordan går turen?",
-      "tekst": "Du parkerer ved Gjerpen kirke. Derfra går du en rundtur på rundt ni og en halv kilometer, på bilvei og grusvei, og ender tilbake ved kirka. Det er nesten flatt hele veien. Regn med tre til fire timer med stopp. Mange av postene ligger på privat grunn eller i dyrket mark, så gå på veien og se fra kanten. Gå langs kanten av veien og pass på trafikken, særlig langs Siljanvegen.",
+      "tekst": "Du parkerer ved Gjerpen kirke. Derfra går du en rundtur på rundt ni og en halv kilometer, på bilvei og grusvei, og ender tilbake ved kirka. Det er nesten flatt hele veien. Regn med 3 til 4 timer med stopp. Mange av postene ligger på privat grunn eller i dyrket mark, så gå på veien og se fra kanten. Gå langs kanten av veien og pass på trafikken, særlig langs Siljanvegen.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "You park at Gjerpen church. From there you walk a loop of about nine and a half kilometres on roads and gravel tracks, ending back at the church. It is nearly flat all the way. Allow three to four hours with stops. Many of the stops are on private land or in farmland, so stay on the road and look from the edge. Walk at the side of the road and watch for traffic, especially along Siljanvegen.",
+      "tekst_en": "You park at Gjerpen church. From there you walk a loop of about nine and a half kilometres on roads and gravel tracks, ending back at the church. It is nearly flat all the way. Allow 3 to 4 hours with stops. Many of the stops are on private land or in farmland, so stay on the road and look from the edge. Walk at the side of the road and watch for traffic, especially along Siljanvegen.",
       "lyd": "lyd/t2-01_1.mp3",
       "lyd_en": "lyd/en/t2-01_1.mp3"
      },
      {
       "tittel": "Hva er igjen fra middelalderen?",
-      "tekst": "Kirka ble kraftig bygd om på sytten- og attenhundretallet. Bare det gamle koret står igjen fra middelalderen.",
+      "tekst": "Kirka ble kraftig bygd om på 1700- og 1800-tallet. Bare det gamle koret står igjen fra middelalderen.",
       "tittel_en": "What is left from the Middle Ages?",
-      "tekst_en": "The church was heavily rebuilt in the seventeen and eighteen hundreds. Only the old chancel still stands from the Middle Ages.",
+      "tekst_en": "The church was heavily rebuilt in the 1700s and 1800s. Only the old chancel still stands from the Middle Ages.",
       "lyd": "lyd/t2-01_2.mp3",
       "lyd_en": "lyd/en/t2-01_2.mp3"
      },
@@ -2282,9 +2282,9 @@
       "meny": [
        {
         "tittel": "Embedsgården og hagen",
-        "tekst": "Den gamle embedsgården hadde en stor hage på rundt tjue mål. Øverst en regelmessig hage med blomster og frukttrær, nederst en landskapshage med dam og lysthus. Det ble senere Gjerpen pleiehjem.",
+        "tekst": "Den gamle embedsgården hadde en stor hage på rundt 20 mål. Øverst en regelmessig hage med blomster og frukttrær, nederst en landskapshage med dam og lysthus. Det ble senere Gjerpen pleiehjem.",
         "tittel_en": "The vicarage and its garden",
-        "tekst_en": "The old vicarage had a large garden of around twenty decares. At the top a formal garden with flowers and fruit trees, and at the bottom a landscape garden with a pond and a summer house. It later became Gjerpen nursing home.",
+        "tekst_en": "The old vicarage had a large garden of around 20 decares. At the top a formal garden with flowers and fruit trees, and at the bottom a landscape garden with a pond and a summer house. It later became Gjerpen nursing home.",
         "lyd": "lyd/t2-01_3_1.mp3",
         "lyd_en": "lyd/en/t2-01_3_1.mp3"
        }
@@ -2310,9 +2310,9 @@
        },
        {
         "tittel": "Dommedagsprofeten og de underjordiske",
-        "tekst": "Mot slutten av sytten hundretallet vandret det profeter rundt her i distriktet. De sa at verden snart skulle gå under, og at de underjordiske først skulle komme fram og døpes i Eidanger kirke. En av dem, Anne Pedersdatter, som ble kalt Anne Enigheden, kom også til Gjerpen. Men sognepresten Blom fikk henne vist ut av bygda. Folk strømmet til fra nær og fjern for å høre spådommene. Men ingen underjordiske kom for å bli døpt, og verden gikk ikke under den gangen heller.",
+        "tekst": "Mot slutten av 1700-tallet vandret det profeter rundt her i distriktet. De sa at verden snart skulle gå under, og at de underjordiske først skulle komme fram og døpes i Eidanger kirke. En av dem, Anne Pedersdatter, som ble kalt Anne Enigheden, kom også til Gjerpen. Men sognepresten Blom fikk henne vist ut av bygda. Folk strømmet til fra nær og fjern for å høre spådommene. Men ingen underjordiske kom for å bli døpt, og verden gikk ikke under den gangen heller.",
         "tittel_en": "The doomsday prophet and the underground folk",
-        "tekst_en": "Towards the end of the seventeen hundreds, prophets wandered about in this district. They said the world would soon end, and that first the underground folk would come out and be baptised in Eidanger church. One of them, Anne Pedersdatter, known as Anne Enigheden, came to Gjerpen as well. But the parish priest, Blom, had her sent out of the parish. People flocked from near and far to hear the prophecies. But no underground folk came to be baptised, and the world did not end that time either.",
+        "tekst_en": "Towards the end of the 1700s, prophets wandered about in this district. They said the world would soon end, and that first the underground folk would come out and be baptised in Eidanger church. One of them, Anne Pedersdatter, known as Anne Enigheden, came to Gjerpen as well. But the parish priest, Blom, had her sent out of the parish. People flocked from near and far to hear the prophecies. But no underground folk came to be baptised, and the world did not end that time either.",
         "lyd": "lyd/t2-01_4_2.mp3",
         "lyd_en": "lyd/en/t2-01_4_2.mp3"
        }
@@ -2322,16 +2322,16 @@
      },
      {
       "tittel": "Skurkene som ikke fantes",
-      "tekst": "Leter du etter røvere og mordere i Gjerpen, blir du skuffet. Bygdebokforfatteren Qvisling gikk gjennom rettsprotokollene fram til sytten hundre og tretti og fant ingen mord, ingen drap, ingen røverier og ingen store tyverier. Det verste var bøter for småsynder. Kirka hadde sin egen straff: den som hadde syndet, måtte stå skrifte foran hele menigheten her i kirka. Qvisling skrev også at det var lite sagn og folketradisjon i Gjerpen, så de få fortellingene vi har, er verdt å ta vare på.",
+      "tekst": "Leter du etter røvere og mordere i Gjerpen, blir du skuffet. Bygdebokforfatteren Qvisling gikk gjennom rettsprotokollene fram til 1730 og fant ingen mord, ingen drap, ingen røverier og ingen store tyverier. Det verste var bøter for småsynder. Kirka hadde sin egen straff: den som hadde syndet, måtte stå skrifte foran hele menigheten her i kirka. Qvisling skrev også at det var lite sagn og folketradisjon i Gjerpen, så de få fortellingene vi har, er verdt å ta vare på.",
       "tittel_en": "The villains who never were",
-      "tekst_en": "If you are looking for robbers and murderers in Gjerpen, you will be disappointed. The local historian Qvisling went through the court records up to seventeen thirty and found no murders, no killings, no robberies and no big thefts. The worst were fines for small sins. The church had its own punishment: anyone who had sinned had to make public confession before the whole congregation here in the church. Qvisling also wrote that Gjerpen had few legends and folk traditions, so the few stories we have are worth keeping.",
+      "tekst_en": "If you are looking for robbers and murderers in Gjerpen, you will be disappointed. The local historian Qvisling went through the court records up to 1730 and found no murders, no killings, no robberies and no big thefts. The worst were fines for small sins. The church had its own punishment: anyone who had sinned had to make public confession before the whole congregation here in the church. Qvisling also wrote that Gjerpen had few legends and folk traditions, so the few stories we have are worth keeping.",
       "lyd": "lyd/t2-01_5.mp3",
       "lyd_en": "lyd/en/t2-01_5.mp3"
      }
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 84252 – https://kulturminnesok.no/ra/lokalitet/84252; Sagn: Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 223–224 (garpene) og bd. 2 (1978) s. 287–288 (Anne Enigheden); J. Qvisling: Gjerpen. En bygdebok, bd. 1 (1917), s. 58 og 132; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); NGU, Mineralressursdatabasen (metaller)",
     "navn_en": "1 · Gjerpen church",
-    "intro_en": "This is Gjerpen church, dedicated to Saint Peter and Saint Paul. The first church here was built of limestone, around the year eleven fifty.",
+    "intro_en": "This is Gjerpen church, dedicated to Saint Peter and Saint Paul. The first church here was built of limestone, around the year 1150.",
     "lyd": "lyd/t2-01.mp3",
     "lyd_en": "lyd/en/t2-01.mp3"
    }
@@ -2350,38 +2350,38 @@
     "navn": "Sidesprang: Børsesjø",
     "navn_en": "Detour: Lake Børsesjø",
     "kategori": "natur",
-    "intro": "Følg stien fra prestegården og ned til fugletårnet, så ser du Børsesjø, den grunne sjøen i bunnen av Gjerpendalen. I dag er det et naturreservat fullt av fugl. Men sjøen var en gang mye større, før folk tappet den for å få mer jord å dyrke. Og to ganger, i attenhundre og åttifem og i nitten hundre og ti, sto rundt fem tusen mennesker på isen her.",
-    "intro_en": "Follow the path from the vicarage down to the bird tower, and you will see Børsesjø, the shallow lake at the bottom of the Gjerpen valley. Today it is a nature reserve full of birds. But the lake was once much bigger, before people drained it to get more land to farm. And twice, in eighteen eighty-five and in nineteen ten, around five thousand people stood on the ice here.",
+    "intro": "Følg stien fra prestegården og ned til fugletårnet, så ser du Børsesjø, den grunne sjøen i bunnen av Gjerpendalen. I dag er det et naturreservat fullt av fugl. Men sjøen var en gang mye større, før folk tappet den for å få mer jord å dyrke. Og to ganger, i 1885 og i 1910, sto rundt 5000 mennesker på isen her.",
+    "intro_en": "Follow the path from the vicarage down to the bird tower, and you will see Børsesjø, the shallow lake at the bottom of the Gjerpen valley. Today it is a nature reserve full of birds. But the lake was once much bigger, before people drained it to get more land to farm. And twice, in 1885 and in 1910, around 5000 people stood on the ice here.",
     "meny": [
      {
       "tittel": "Hvorfor sjøen ble tappet",
-      "tekst": "Rundt Børsesjø lå det store myrer som sto under vann store deler av året. Allerede i attenhundre og førtifire tok amtmann Falsen til orde for å senke sjøen, så myrene kunne tørkes ut og bli til åker og eng. I attenhundre og førtisju målte en svensk ingeniør opp dalen og foreslo å senke vannet åtte fot, det er rundt to og en halv meter. Arbeidet ble satt bort til løytnant Sissener, og i attenhundre og femtitre og femtifire gravde to hundre mann, mest med spader, en kanal på over tre kilometer ut gjennom Gjerpendalen. I attenhundre og femtifire var den første senkingen ferdig, og rundt fire tusen mål vannsyk mark kunne bli dyrket.",
+      "tekst": "Rundt Børsesjø lå det store myrer som sto under vann store deler av året. Allerede i 1844 tok amtmann Falsen til orde for å senke sjøen, så myrene kunne tørkes ut og bli til åker og eng. I 1847 målte en svensk ingeniør opp dalen og foreslo å senke vannet 8 fot, det er rundt to og en halv meter. Arbeidet ble satt bort til løytnant Sissener, og i 1853 og 1854 gravde 200 mann, mest med spader, en kanal på over 3 kilometer ut gjennom Gjerpendalen. I 1854 var den første senkingen ferdig, og rundt 4000 mål vannsyk mark kunne bli dyrket.",
       "tittel_en": "Why the lake was drained",
-      "tekst_en": "Around Børsesjø lay great bogs that stood under water for much of the year. As early as eighteen forty-four, the county governor Falsen argued for lowering the lake, so the bogs could dry out and become fields and meadows. In eighteen forty-seven a Swedish engineer surveyed the valley and proposed lowering the water by eight feet, about two and a half metres. The work was given to Lieutenant Sissener, and in eighteen fifty-three and fifty-four two hundred men, mostly with spades, dug a canal more than three kilometres long through the Gjerpen valley. In eighteen fifty-four the first lowering was finished, and around four thousand decares of waterlogged land could be farmed.",
+      "tekst_en": "Around Børsesjø lay great bogs that stood under water for much of the year. As early as 1844, the county governor Falsen argued for lowering the lake, so the bogs could dry out and become fields and meadows. In 1847 a Swedish engineer surveyed the valley and proposed lowering the water by 8 feet, about two and a half metres. The work was given to Lieutenant Sissener, and in 1853 and 1854, 200 men, mostly with spades, dug a canal more than 3 kilometres long through the Gjerpen valley. In 1854 the first lowering was finished, and around 4000 decares of waterlogged land could be farmed.",
       "lyd": "lyd/t2-01b_1.mp3",
       "lyd_en": "lyd/en/t2-01b_1.mp3"
      },
      {
-      "tittel": "Fem tusen på isen",
-      "tekst": "Søndag den åttende mars attenhundre og åttifem kom skøytekongen Axel Paulsen og broren Edvin hit og viste seg fram på isen. Fra middagstid var alle veiene fra byen opp til Børsesjø og Gjerpen kirke fulle av folk, og dampbåtene og jernbanen kom med lass på lass fra nabobyene. Avisene skrev at mellom fire og fem tusen mennesker så på. Og i februar nitten hundre og ti skjedde det igjen. Da gikk internasjonale skøyteløp her under et stort vinterstevne i Skien. Et musikkorps marsjerte fra byen, minst fem tusen sto rundt banen, og Oscar Mathisen, han som i dag står i bronse ved Frogner stadion i Oslo, vant overlegent.",
-      "tittel_en": "Five thousand on the ice",
-      "tekst_en": "On Sunday the eighth of March eighteen eighty-five, the king of skating, Axel Paulsen, and his brother Edvin came here to perform on the ice. From midday every road from the town up to Børsesjø and Gjerpen church was full of people, and the steamboats and the railway brought load after load from the neighbouring towns. The newspapers wrote that between four and five thousand people watched. And in February nineteen ten it happened again. International skating races were held here during a great winter festival in Skien. A brass band marched from the town, at least five thousand stood around the track, and Oscar Mathisen, the one who today stands in bronze by Frogner stadium in Oslo, won with ease.",
+      "tittel": "5000 på isen",
+      "tekst": "Søndag den 8. mars 1885 kom skøytekongen Axel Paulsen og broren Edvin hit og viste seg fram på isen. Fra middagstid var alle veiene fra byen opp til Børsesjø og Gjerpen kirke fulle av folk, og dampbåtene og jernbanen kom med lass på lass fra nabobyene. Avisene skrev at mellom 4000 og 5000 mennesker så på. Og i februar 1910 skjedde det igjen. Da gikk internasjonale skøyteløp her under et stort vinterstevne i Skien. Et musikkorps marsjerte fra byen, minst 5000 sto rundt banen, og Oscar Mathisen, han som i dag står i bronse ved Frogner stadion i Oslo, vant overlegent.",
+      "tittel_en": "5000 on the ice",
+      "tekst_en": "On Sunday 8 March 1885, the king of skating, Axel Paulsen, and his brother Edvin came here to perform on the ice. From midday every road from the town up to Børsesjø and Gjerpen church was full of people, and the steamboats and the railway brought load after load from the neighbouring towns. The newspapers wrote that between 4000 and 5000 people watched. And in February 1910 it happened again. International skating races were held here during a great winter festival in Skien. A brass band marched from the town, at least 5000 stood around the track, and Oscar Mathisen, the one who today stands in bronze by Frogner stadium in Oslo, won with ease.",
       "lyd": "lyd/t2-01b_2.mp3",
       "lyd_en": "lyd/en/t2-01b_2.mp3"
      },
      {
       "tittel": "Senket igjen og igjen",
-      "tekst": "Den første senkingen var ikke den siste. I attenhundre og nittiseks ga Stortinget penger til å rense og grave ut kanalen langs Leirkup. Rundt nitten hundre og tretti gikk grunneierne sammen i Børsesjøkanalen, og staten betalte halvparten av en ny senking som ble ferdig i nitten hundre og trettito. I nitten hundre og førtifire ble det til og med snakket om å tappe ut hele sjøen, men det ble det ikke noe av. Senkingene ga også flom. Folk klaget alt før krigen, og i nitten hundre og førtiseks og femtien gikk vannet over jordene. Så sent som i nitten hundre og åtti ble utløpet renset igjen, og det laveste vannet sank en halv meter. I dag har sjøen ingen demning, bare en terskel ved Sneltvedt bru, og det er forbudt å senke den mer.",
+      "tekst": "Den første senkingen var ikke den siste. I 1896 ga Stortinget penger til å rense og grave ut kanalen langs Leirkup. Rundt 1930 gikk grunneierne sammen i Børsesjøkanalen, og staten betalte halvparten av en ny senking som ble ferdig i 1932. I 1944 ble det til og med snakket om å tappe ut hele sjøen, men det ble det ikke noe av. Senkingene ga også flom. Folk klaget alt før krigen, og i 1946 og 1951 gikk vannet over jordene. Så sent som i 1980 ble utløpet renset igjen, og det laveste vannet sank en halv meter. I dag har sjøen ingen demning, bare en terskel ved Sneltvedt bru, og det er forbudt å senke den mer.",
       "tittel_en": "Lowered again and again",
-      "tekst_en": "The first lowering was not the last. In eighteen ninety-six the Storting granted money to clear and deepen the canal along the Leirkup stream. Around nineteen thirty the landowners joined together in the Børsesjø Canal company, and the state paid half of a new lowering that was finished in nineteen thirty-two. In nineteen forty-four there was even talk of draining the whole lake, but nothing came of it. The lowerings also brought floods. People complained before the war, and in nineteen forty-six and fifty-one the water flooded the fields. As late as nineteen eighty the outlet was cleared again, and the lowest water level dropped by half a metre. Today the lake has no dam, only a sill at Sneltvedt bridge, and it is forbidden to lower it any further.",
+      "tekst_en": "The first lowering was not the last. In 1896 the Storting granted money to clear and deepen the canal along the Leirkup stream. Around 1930 the landowners joined together in the Børsesjø Canal company, and the state paid half of a new lowering that was finished in 1932. In 1944 there was even talk of draining the whole lake, but nothing came of it. The lowerings also brought floods. People complained before the war, and in 1946 and 1951 the water flooded the fields. As late as 1980 the outlet was cleared again, and the lowest water level dropped by half a metre. Today the lake has no dam, only a sill at Sneltvedt bridge, and it is forbidden to lower it any further.",
       "lyd": "lyd/t2-01b_3.mp3",
       "lyd_en": "lyd/en/t2-01b_3.mp3"
      },
      {
       "tittel": "Fuglesjøen",
-      "tekst": "I nitten hundre og sekstiåtte begynte Norsk Ornitologisk Forening kampen for å frede sjøen, og i nitten hundre og syttiseks ble Børsesjø naturreservat. Det er registrert over to hundre og tretti fuglearter her, og sjøen er en av de viktigste rasteplassene for trekkfugl i Telemark. Fra femtende april til første juli er det bare lov å gå på de merkede stiene, så fuglene får hekke i fred.",
+      "tekst": "I 1968 begynte Norsk Ornitologisk Forening kampen for å frede sjøen, og i 1976 ble Børsesjø naturreservat. Det er registrert over 230 fuglearter her, og sjøen er en av de viktigste rasteplassene for trekkfugl i Telemark. Fra 15. april til 1. juli er det bare lov å gå på de merkede stiene, så fuglene får hekke i fred.",
       "tittel_en": "The bird lake",
-      "tekst_en": "In nineteen sixty-eight the Norwegian Ornithological Society began the fight to protect the lake, and in nineteen seventy-six Børsesjø became a nature reserve. More than two hundred and thirty bird species have been recorded here, and the lake is one of the most important resting places for migrating birds in Telemark. From the fifteenth of April to the first of July you may only walk on the marked paths, so the birds can nest in peace.",
+      "tekst_en": "In 1968 the Norwegian Ornithological Society began the fight to protect the lake, and in 1976 Børsesjø became a nature reserve. More than 230 bird species have been recorded here, and the lake is one of the most important resting places for migrating birds in Telemark. From 15 April to 1 July you may only walk on the marked paths, so the birds can nest in peace.",
       "lyd": "lyd/t2-01b_4.mp3",
       "lyd_en": "lyd/en/t2-01b_4.mp3"
      },
@@ -2395,9 +2395,9 @@
      },
      {
       "tittel": "Is, travløp og halmluting",
-      "tekst": "Isen på Børsesjø var også til nytte. Fra attenhundre og syttifire solgte eierne is som ble skåret ut av sjøen. Fra åttitallet og helt fram til nitten hundre og sekstitallet ble det kjørt travløp på isen. I nitten hundre og ti brukte de åtte hester bare for å rydde banen for nysnø. Og i nitten hundre og femtisju fikk bøndene sitt eget anlegg for halmluting ved sjøen, men fra nitten hundre og åttitre fikk de ikke lenger slippe skyllevannet ut i sjøen.",
+      "tekst": "Isen på Børsesjø var også til nytte. Fra 1874 solgte eierne is som ble skåret ut av sjøen. Fra åttitallet og helt fram til 1960-tallet ble det kjørt travløp på isen. I 1910 brukte de åtte hester bare for å rydde banen for nysnø. Og i 1957 fikk bøndene sitt eget anlegg for halmluting ved sjøen, men fra 1983 fikk de ikke lenger slippe skyllevannet ut i sjøen.",
       "tittel_en": "Ice, trotting and straw treatment",
-      "tekst_en": "The ice on Børsesjø was useful too. From eighteen seventy-four the owners sold ice cut from the lake. From the eighteen eighties right up to the nineteen sixties, harness races were driven on the ice. In nineteen ten they used eight horses just to clear the track of fresh snow. And in nineteen fifty-seven the farmers got their own plant for treating straw with lye beside the lake, but from nineteen eighty-three they were no longer allowed to let the rinse water out into the lake.",
+      "tekst_en": "The ice on Børsesjø was useful too. From 1874 the owners sold ice cut from the lake. From the 1880s right up to the 1960s, harness races were driven on the ice. In 1910 they used eight horses just to clear the track of fresh snow. And in 1957 the farmers got their own plant for treating straw with lye beside the lake, but from 1983 they were no longer allowed to let the rinse water out into the lake.",
       "lyd": "lyd/t2-01b_6.mp3",
       "lyd_en": "lyd/en/t2-01b_6.mp3"
      }
@@ -2420,7 +2420,7 @@
     "id": "t2-02",
     "navn": "2 · Helleristningene ved Gjerpen skole",
     "kategori": "kulturminne",
-    "intro": "Nå skal du høre. På basaltryggen ved skolegården er det hugget to skip og nesten tretti skålgroper inn i berget, for flere tusen år siden.",
+    "intro": "Nå skal du høre. På basaltryggen ved skolegården er det hugget to skip og nesten 30 skålgroper inn i berget, for flere tusen år siden.",
     "meny": [
      {
       "tittel": "Hva viser de?",
@@ -2428,9 +2428,9 @@
       "meny": [
        {
         "tittel": "Hva er skålgroper?",
-        "tekst": "Små runde groper i berget, fra to til sju centimeter. Mange var så grunne at de bare ble funnet med lykt i mørket, når skyggene falt riktig.",
+        "tekst": "Små runde groper i berget, fra 2 til 7 centimeter. Mange var så grunne at de bare ble funnet med lykt i mørket, når skyggene falt riktig.",
         "tittel_en": "What are cup marks?",
-        "tekst_en": "Small round hollows in the rock, from two to seven centimetres across. Many were so shallow they were only found with a lamp in the dark, when the shadows fell just right.",
+        "tekst_en": "Small round hollows in the rock, from 2 to 7 centimetres across. Many were so shallow they were only found with a lamp in the dark, when the shadows fell just right.",
         "lyd": "lyd/t2-02_1_1.mp3",
         "lyd_en": "lyd/en/t2-02_1_1.mp3"
        }
@@ -2459,7 +2459,7 @@
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 32856-1 – https://kulturminnesok.no/ra/lokalitet/32856",
     "navn_en": "2 · The rock carvings at Gjerpen school",
-    "intro_en": "Now listen. On the basalt ridge by the schoolyard, two ships and almost thirty cup marks were carved into the rock, several thousand years ago.",
+    "intro_en": "Now listen. On the basalt ridge by the schoolyard, two ships and almost 30 cup marks were carved into the rock, several thousand years ago.",
     "lyd": "lyd/t2-02.mp3",
     "lyd_en": "lyd/en/t2-02.mp3"
    }
@@ -2610,7 +2610,7 @@
     "id": "t2-06",
     "navn": "6 · Rundhaugen i enga",
     "kategori": "kulturminne",
-    "intro": "Her i enga, på kanten av skråningen, ligger en rundhaug. Sju meter bred og en meter høy, med gress og markblomster.",
+    "intro": "Her i enga, på kanten av skråningen, ligger en rundhaug. 7 meter bred og en meter høy, med gress og markblomster.",
     "meny": [
      {
       "tittel": "Er den urørt?",
@@ -2631,7 +2631,7 @@
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 3927-1 – https://kulturminnesok.no/ra/lokalitet/3927",
     "navn_en": "6 · The round mound in the meadow",
-    "intro_en": "Here in the meadow, at the edge of the slope, lies a round mound. Seven metres across and one metre high, with grass and wild flowers.",
+    "intro_en": "Here in the meadow, at the edge of the slope, lies a round mound. 7 metres across and one metre high, with grass and wild flowers.",
     "lyd": "lyd/t2-06.mp3",
     "lyd_en": "lyd/en/t2-06.mp3"
    }
@@ -2649,7 +2649,7 @@
     "id": "t2-07",
     "navn": "7 · Gravhaugene på bergknatten",
     "kategori": "kulturminne",
-    "intro": "Se opp på toppen av bergknatten der. To runde gravhauger ligger der, og de er automatisk fredet. Den største er femten meter bred.",
+    "intro": "Se opp på toppen av bergknatten der. To runde gravhauger ligger der, og de er automatisk fredet. Den største er 15 meter bred.",
     "meny": [
      {
       "tittel": "Hvem ligger her?",
@@ -2678,7 +2678,7 @@
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 43026 – https://kulturminnesok.no/ra/lokalitet/43026",
     "navn_en": "7 · The burial mounds on the rocky knoll",
-    "intro_en": "Look up at the top of that rocky knoll. Two round burial mounds lie there, and they are protected by law. The largest is fifteen metres across.",
+    "intro_en": "Look up at the top of that rocky knoll. Two round burial mounds lie there, and they are protected by law. The largest is 15 metres across.",
     "lyd": "lyd/t2-07.mp3",
     "lyd_en": "lyd/en/t2-07.mp3"
    }
@@ -2702,7 +2702,7 @@
       "tittel": "Hva står på tunet?",
       "tekst": "Hovedbygningen ligger sør på tunet. Driftsbygningen er fra sent på 1800-tallet. Gården er registrert som et verneverdig bygningsmiljø.",
       "tittel_en": "What stands in the farmyard?",
-      "tekst_en": "The main house stands on the south side of the yard. The barn is from the late eighteen hundreds. The farm is listed as a building group worthy of preservation.",
+      "tekst_en": "The main house stands on the south side of the yard. The barn is from the late 1800s. The farm is listed as a building group worthy of preservation.",
       "lyd": "lyd/t2-08_1.mp3",
       "lyd_en": "lyd/en/t2-08_1.mp3"
      },
@@ -2712,9 +2712,9 @@
       "meny": [
        {
         "tittel": "Mynten fra Dortmund",
-        "tekst": "På dyrket mark i nærheten fant de ved metallsøk en liten sølvmynt, en penning slått i Dortmund under kong Heinrich den andre, mellom år tusen og to og tusen og tjuefire. Tenk det, en tysk mynt fra vikingtida, her på Sem.",
+        "tekst": "På dyrket mark i nærheten fant de ved metallsøk en liten sølvmynt, en penning slått i Dortmund under kong Heinrich den andre, mellom år 1002 og 1024. Tenk det, en tysk mynt fra vikingtida, her på Sem.",
         "tittel_en": "The coin from Dortmund",
-        "tekst_en": "On farmland nearby, a metal detector found a small silver coin, a penny struck in Dortmund under King Heinrich the Second, between the year one thousand and two and one thousand and twenty-four. Imagine that, a German coin from the Viking Age, right here at Sem.",
+        "tekst_en": "On farmland nearby, a metal detector found a small silver coin, a penny struck in Dortmund under King Heinrich the Second, between the year 1002 and 1024. Imagine that, a German coin from the Viking Age, right here at Sem.",
         "lyd": "lyd/t2-08_2_1.mp3",
         "lyd_en": "lyd/en/t2-08_2_1.mp3"
        }
@@ -2734,9 +2734,9 @@
      },
      {
       "tittel": "Krigen: rådyr og fasaner i Gjerpensdalen",
-      "tekst": "Under krigen var maten rasjonert, og kjøtt var det lite av. Høsten nitten førtitre hadde jegeren Harald Christoffersen og kameraten Hans Lillefjære sett at fem rådyr beitet nede i dalen. En tidlig søndag morgen, før folk var ute, drev de dyrene mot skytteren, og Hans felte en fin bukk. Smellet var stygt i søndagsstillheten, men ingen kom. De hengte bukken godt skjult i et tre og hentet den i mørket om kvelden. Før krigen hadde de også satt ut fasaner her, og fuglene trivdes, selv om vinteren var førti kuldegrader. Men så oppdaget noen jaktglade tyskere fasanene. Da krigen var over, var det ingen fasaner igjen i Gjerpensdalen.",
+      "tekst": "Under krigen var maten rasjonert, og kjøtt var det lite av. Høsten 1943 hadde jegeren Harald Christoffersen og kameraten Hans Lillefjære sett at fem rådyr beitet nede i dalen. En tidlig søndag morgen, før folk var ute, drev de dyrene mot skytteren, og Hans felte en fin bukk. Smellet var stygt i søndagsstillheten, men ingen kom. De hengte bukken godt skjult i et tre og hentet den i mørket om kvelden. Før krigen hadde de også satt ut fasaner her, og fuglene trivdes, selv om vinteren var 40 kuldegrader. Men så oppdaget noen jaktglade tyskere fasanene. Da krigen var over, var det ingen fasaner igjen i Gjerpensdalen.",
       "tittel_en": "The war: deer and pheasants in Gjerpensdalen",
-      "tekst_en": "During the war food was rationed, and there was little meat. In the autumn of nineteen forty-three the hunter Harald Christoffersen and his friend Hans Lillefjære had seen five roe deer grazing down in the valley. Early one Sunday morning, before people were about, they drove the animals towards the shooter, and Hans brought down a fine buck. The shot rang out horribly in the Sunday quiet, but no one came. They hung the buck well hidden in a tree and fetched it after dark. Before the war they had also released pheasants here, and the birds thrived, even through a winter of forty below. But then some keen German hunters discovered the pheasants. When the war was over, there were no pheasants left in Gjerpensdalen.",
+      "tekst_en": "During the war food was rationed, and there was little meat. In the autumn of 1943 the hunter Harald Christoffersen and his friend Hans Lillefjære had seen five roe deer grazing down in the valley. Early one Sunday morning, before people were about, they drove the animals towards the shooter, and Hans brought down a fine buck. The shot rang out horribly in the Sunday quiet, but no one came. They hung the buck well hidden in a tree and fetched it after dark. Before the war they had also released pheasants here, and the birds thrived, even through a winter of 40 below. But then some keen German hunters discovered the pheasants. When the war was over, there were no pheasants left in Gjerpensdalen.",
       "lyd": "lyd/t2-08_4.mp3",
       "lyd_en": "lyd/en/t2-08_4.mp3"
      }
@@ -2764,14 +2764,14 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t2-01",
-    "intro": "Den skogkledde toppen i nord er Blåfjell, fire hundre og femtifire meter over havet.",
-    "intro_en": "The wooded summit to the north is Blåfjell, four hundred and fifty-four metres above sea level.",
+    "intro": "Den skogkledde toppen i nord er Blåfjell, 454 meter over havet.",
+    "intro_en": "The wooded summit to the north is Blåfjell, 454 metres above sea level.",
     "meny": [
      {
       "tittel": "En annen Kjentmann-tur",
-      "tekst": "Kjentmann-tur én går dit opp, fra Toras hytte gjennom Gunnborgdalen, forbi husmannsplasser og familien som dro til Amerika i atten førtisju.",
+      "tekst": "Kjentmann-tur én går dit opp, fra Toras hytte gjennom Gunnborgdalen, forbi husmannsplasser og familien som dro til Amerika i 1847.",
       "tittel_en": "Another Kjentmann tour",
-      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in eighteen forty-seven.",
+      "tekst_en": "Kjentmann tour one goes up there, from Toras hytte through Gunnborgdalen, past crofts and the family that left for America in 1847.",
       "lyd": "lyd/t2-u1_1.mp3",
       "lyd_en": "lyd/en/t2-u1_1.mp3"
      }
@@ -2797,8 +2797,8 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t2-01",
-    "intro": "Den høye masta på åsen i øst står på toppen av Vestre Vealøs, nesten fem hundre meter over havet. Den kom opp i nitten sekstini.",
-    "intro_en": "The tall mast on the ridge to the east stands on top of Vestre Vealøs, almost five hundred metres above sea level. It went up in nineteen sixty-nine.",
+    "intro": "Den høye masta på åsen i øst står på toppen av Vestre Vealøs, nesten 500 meter over havet. Den kom opp i 1969.",
+    "intro_en": "The tall mast on the ridge to the east stands on top of Vestre Vealøs, almost 500 metres above sea level. It went up in 1969.",
     "meny": [
      {
       "tittel": "En annen Kjentmann-tur",
@@ -2830,22 +2830,22 @@
     "kategori": "utsikt",
     "utsikt": true,
     "fra": "t2-07",
-    "intro": "Der borte, på høydedraget vest for Gjerpendalen, ligger Venstøp. Her vokste Henrik Ibsen opp, fra han var sju til han var femten år gammel. I dag er gården Henrik Ibsen-museet.",
-    "intro_en": "Over there, on the ridge west of the Gjerpen valley, lies Venstøp. This is where Henrik Ibsen grew up, from the age of seven to fifteen. Today the farm is the Henrik Ibsen Museum.",
+    "intro": "Der borte, på høydedraget vest for Gjerpendalen, ligger Venstøp. Her vokste Henrik Ibsen opp, fra han var sju til han var 15 år gammel. I dag er gården Henrik Ibsen-museet.",
+    "intro_en": "Over there, on the ridge west of the Gjerpen valley, lies Venstøp. This is where Henrik Ibsen grew up, from the age of 7 to 15. Today the farm is the Henrik Ibsen Museum.",
     "meny": [
      {
       "tittel": "Lystgården som ble hjemmet",
-      "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i atten trettifem gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
+      "tekst": "Faren, Knud Ibsen, var en rik kjøpmann i Skien. Venstøp var familiens lystgård, et landsted for sommeren. Men i 1835 gikk forretningene dårlig, byhuset ble solgt, og familien flyttet ut hit for å bo her hele året. I sju år levde de fortsatt som byens fine folk og holdt selskaper for de andre i eliten.",
       "tittel_en": "The country house that became home",
-      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in eighteen thirty-five business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite.",
+      "tekst_en": "His father, Knud Ibsen, was a wealthy merchant in Skien. Venstøp was the family's country house, a place for the summer. But in 1835 business went badly, the town house was sold, and the family moved out here to live all year. For seven years they still lived as the town's fine people and gave parties for the rest of the elite.",
       "lyd": "lyd/t2-u3_1.mp3",
       "lyd_en": "lyd/en/t2-u3_1.mp3"
      },
      {
-      "tittel": "Tvangsauksjonen i atten førtitre",
-      "tekst": "I atten førtitre kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte femten. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter atten femti. Gården ble gitt til museet i nitten femtiåtte, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i tjue-tjueåtte.",
-      "tittel_en": "The forced sale in eighteen forty-three",
-      "tekst_en": "In eighteen forty-three came the final blow. Venstøp was put up for forced auction, two days before Henrik turned fifteen. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after eighteen fifty. The farm was given to the museum in nineteen fifty-eight, and the childhood home reopens after restoration for the Ibsen anniversary in twenty twenty-eight.",
+      "tittel": "Tvangsauksjonen i 1843",
+      "tekst": "I 1843 kom det endelige slaget. Venstøp ble satt på tvangsauksjon, to dager før Henrik fylte 15. Samme år reiste han til Grimstad for å gå i apotekerlære, og resten av familien flyttet inn i Snipetorp i Skien. Så vidt man vet, besøkte han aldri familien i Skien igjen etter 1850. Gården ble gitt til museet i 1958, og barndomshjemmet åpner igjen etter restaurering til Ibsen-jubileet i 2028.",
+      "tittel_en": "The forced sale in 1843",
+      "tekst_en": "In 1843 came the final blow. Venstøp was put up for forced auction, two days before Henrik turned 15. That same year he went to Grimstad to train as a pharmacist, and the rest of the family moved into Snipetorp in Skien. As far as we know, he never visited his family in Skien again after 1850. The farm was given to the museum in 1958, and the childhood home reopens after restoration for the Ibsen anniversary in 2028.",
       "lyd": "lyd/t2-u3_2.mp3",
       "lyd_en": "lyd/en/t2-u3_2.mp3"
      }
@@ -2874,7 +2874,7 @@
     "meny": [
      {
       "tittel": "Borgen som vernet Falkum",
-      "tekst": "En gammel, gjengrodd ferdselsvei går opp langs berget på sørsida. Oppe ser du restene av to murer av gråstein. Det har trolig stått palisader av tre på dem, og anlegget var hundre til hundre og femti meter langt. Borgen er trolig fra folkevandringstida, og har vernet bygda rundt Falkum. Mot elva var det bratte skrenter, og mot Falkum myr og villnis. Kom fienden fra Solum-sida, måtte de ha båt, eller vade over i stryka ved Elstrøm. Fra toppen ser du over til Galgebakken, det gamle rettersstedet i distriktet.",
+      "tekst": "En gammel, gjengrodd ferdselsvei går opp langs berget på sørsida. Oppe ser du restene av to murer av gråstein. Det har trolig stått palisader av tre på dem, og anlegget var 100 til 150 meter langt. Borgen er trolig fra folkevandringstida, og har vernet bygda rundt Falkum. Mot elva var det bratte skrenter, og mot Falkum myr og villnis. Kom fienden fra Solum-sida, måtte de ha båt, eller vade over i stryka ved Elstrøm. Fra toppen ser du over til Galgebakken, det gamle rettersstedet i distriktet.",
       "tittel_en": "The fort that protected Falkum",
       "tekst_en": "An old, overgrown track climbs along the rock on the south side. At the top you see the remains of two walls of grey stone. They probably carried wooden palisades, and the fort was a hundred to a hundred and fifty metres long. It probably dates from the Migration Period and protected the settlement around Falkum. Towards the river were steep slopes, and towards Falkum marsh and wilderness. Enemies coming from the Solum side needed a boat, or had to wade across the rapids at Elstrøm. From the top you look across to Galgebakken, the old place of execution in the district.",
       "lyd": "lyd/t2-b1_1.mp3",
@@ -2890,9 +2890,9 @@
      },
      {
       "tittel": "Hva er en bygdeborg?",
-      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
       "lyd": "lyd/t2-b1_3.mp3",
       "lyd_en": "lyd/en/t2-b1_3.mp3"
      },
@@ -2929,9 +2929,9 @@
     "meny": [
      {
       "tittel": "Jegeren som satt og ventet",
-      "tekst": "Muren er bygd som en hestesko mot sør, rundt seksti til sytti centimeter høy. En større stein står på høykant og holder oppe de mindre. Den er laget slik at jegeren kunne sitte i stilling og hvile børsa på steinene, mens han fulgte med på dyra som kom forbi.",
+      "tekst": "Muren er bygd som en hestesko mot sør, rundt 60 til 70 centimeter høy. En større stein står på høykant og holder oppe de mindre. Den er laget slik at jegeren kunne sitte i stilling og hvile børsa på steinene, mens han fulgte med på dyra som kom forbi.",
       "tittel_en": "The hunter who sat and waited",
-      "tekst_en": "The wall is built like a horseshoe facing south, about sixty to seventy centimetres high. A larger stone stands on edge and holds up the smaller ones. It is made so that the hunter could sit in position and rest his gun on the stones while he watched the animals coming past.",
+      "tekst_en": "The wall is built like a horseshoe facing south, about 60 to 70 centimetres high. A larger stone stands on edge and holds up the smaller ones. It is made so that the hunter could sit in position and rest his gun on the stones while he watched the animals coming past.",
       "lyd": "lyd/t2-f1_1.mp3",
       "lyd_en": "lyd/en/t2-f1_1.mp3"
      },
@@ -2945,9 +2945,9 @@
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
-      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
       "lyd": "lyd/t2-f1_3.mp3",
       "lyd_en": "lyd/en/t2-f1_3.mp3"
      }
@@ -2976,9 +2976,9 @@
     "meny": [
      {
       "tittel": "Geologi: kalkbunnen i dalen",
-      "tekst": "Under åkrene i Gjerpendalen ligger kalkstein og leirskifer, ifølge Norges geologiske undersøkelse. Bergartene ble avsatt på bunnen av et grunt hav for fire hundre og tjue til fire hundre og førti millioner år siden, fulle av skjell og små dyr. Kalken gjør jorda næringsrik og lett å dyrke. Derfor har folk dyrket og bodd her i tusenvis av år, og derfor er dalen så full av gravhauger og helleristninger.",
+      "tekst": "Under åkrene i Gjerpendalen ligger kalkstein og leirskifer, ifølge Norges geologiske undersøkelse. Bergartene ble avsatt på bunnen av et grunt hav for 420 til 440 millioner år siden, fulle av skjell og små dyr. Kalken gjør jorda næringsrik og lett å dyrke. Derfor har folk dyrket og bodd her i tusenvis av år, og derfor er dalen så full av gravhauger og helleristninger.",
       "tittel_en": "Geology: the limestone floor of the valley",
-      "tekst_en": "Beneath the fields of Gjerpendalen lie limestone and shale, according to the Geological Survey of Norway. These rocks were laid down on the floor of a shallow sea four hundred and twenty to four hundred and forty million years ago, full of shells and small creatures. The lime makes the soil rich and easy to farm. That is why people have farmed and lived here for thousands of years, and why the valley is so full of burial mounds and rock carvings.",
+      "tekst_en": "Beneath the fields of Gjerpendalen lie limestone and shale, according to the Geological Survey of Norway. These rocks were laid down on the floor of a shallow sea 420 to 440 million years ago, full of shells and small creatures. The lime makes the soil rich and easy to farm. That is why people have farmed and lived here for thousands of years, and why the valley is so full of burial mounds and rock carvings.",
       "lyd": "lyd/t2-geo_1.mp3",
       "lyd_en": "lyd/en/t2-geo_1.mp3"
      }
@@ -3007,9 +3007,9 @@
     "meny": [
      {
       "tittel": "Gruver og industri: Glasergruva og Fossum",
-      "tekst": "Vest for dalen, ved Glaseren, ligger Glasergruva. Allerede i femten førtitre nevnes vedhoggere, kullbrennere og tyske fagfolk som smeltet jernet ut av malmen. Først brukte de enkle ovner, og senere masovn, som ga støpejern. Det fortelles at gruvearbeiderne gikk med et langt reip slepende etter seg i gruvegangene, så de ikke skulle bli overrasket av ulv. På slutten av attenhundretallet klaget bøndene over at kuene satte seg fast i gruva når de gikk inn for å svale seg. Norges geologiske undersøkelse har registrert flere små jerngruver i åsene vest for dalen, ved Meierkollen, Einaren og Stigeråsen. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra.",
+      "tekst": "Vest for dalen, ved Glaseren, ligger Glasergruva. Allerede i 1543 nevnes vedhoggere, kullbrennere og tyske fagfolk som smeltet jernet ut av malmen. Først brukte de enkle ovner, og senere masovn, som ga støpejern. Det fortelles at gruvearbeiderne gikk med et langt reip slepende etter seg i gruvegangene, så de ikke skulle bli overrasket av ulv. På slutten av 1800-tallet klaget bøndene over at kuene satte seg fast i gruva når de gikk inn for å svale seg. Norges geologiske undersøkelse har registrert flere små jerngruver i åsene vest for dalen, ved Meierkollen, Einaren og Stigeråsen. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra.",
       "tittel_en": "Mines and industry: the Glaser mine and Fossum",
-      "tekst_en": "West of the valley, by the lake Glaseren, lies the Glaser mine. As early as fifteen forty-three there are records of woodcutters, charcoal burners and German specialists who smelted iron from the ore. At first they used simple furnaces, and later a blast furnace that produced cast iron. It is said that the miners walked with a long rope trailing behind them in the tunnels, so that they would not be surprised by wolves. At the end of the eighteen hundreds farmers complained that their cows got stuck in the mine when they went in to cool off. The Geological Survey of Norway has recorded several small iron mines in the hills west of the valley, at Meierkollen, Einaren and Stigeråsen. The Geological Survey of Norway's database records no gold within fifteen kilometres of here.",
+      "tekst_en": "West of the valley, by the lake Glaseren, lies the Glaser mine. As early as 1543 there are records of woodcutters, charcoal burners and German specialists who smelted iron from the ore. At first they used simple furnaces, and later a blast furnace that produced cast iron. It is said that the miners walked with a long rope trailing behind them in the tunnels, so that they would not be surprised by wolves. At the end of the 1800s farmers complained that their cows got stuck in the mine when they went in to cool off. The Geological Survey of Norway has recorded several small iron mines in the hills west of the valley, at Meierkollen, Einaren and Stigeråsen. The Geological Survey of Norway's database records no gold within 15 kilometres of here.",
       "lyd": "lyd/t2-gru_1.mp3",
       "lyd_en": "lyd/en/t2-gru_1.mp3"
      }
@@ -3038,9 +3038,9 @@
     "meny": [
      {
       "tittel": "Gamle veier: Kvernvegen",
-      "tekst": "Kvernvegen var veien til Hågja mølle, som lå der laksetrappa under Skotfossen er i dag. Mølla ble trolig bygd etter atten hundre, som var et tørkeår, i samarbeid mellom gårdene Åfoss og Elset. Veien er rundt halvannen meter bred. På Kjempa går også en gammel, gjengrodd ferdselsvei opp til bygdeborgen, langs berget på sørsida.",
+      "tekst": "Kvernvegen var veien til Hågja mølle, som lå der laksetrappa under Skotfossen er i dag. Mølla ble trolig bygd etter 1800, som var et tørkeår, i samarbeid mellom gårdene Åfoss og Elset. Veien er rundt halvannen meter bred. På Kjempa går også en gammel, gjengrodd ferdselsvei opp til bygdeborgen, langs berget på sørsida.",
       "tittel_en": "Old roads: the Mill Road",
-      "tekst_en": "The Mill Road led to Hågja mill, which stood where the salmon ladder below Skotfossen is today. The mill was probably built after eighteen hundred, which was a year of drought, as a joint effort between the farms Åfoss and Elset. The road is about one and a half metres wide. On Kjempa an old, overgrown track also climbs to the hillfort along the rock on the south side.",
+      "tekst_en": "The Mill Road led to Hågja mill, which stood where the salmon ladder below Skotfossen is today. The mill was probably built after 1800, which was a year of drought, as a joint effort between the farms Åfoss and Elset. The road is about one and a half metres wide. On Kjempa an old, overgrown track also climbs to the hillfort along the rock on the south side.",
       "lyd": "lyd/t2-v1_1.mp3",
       "lyd_en": "lyd/en/t2-v1_1.mp3"
      }
