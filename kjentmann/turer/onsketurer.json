@@ -1,5 +1,5 @@
 [
  {"id": "o1", "navn": "Løberg", "navn_en": "Løberg", "sted": "Skien", "sted_en": "Skien", "start": [59.24324, 9.65387], "kr": 50, "foreslatt": "2026-12-14", "start_kr": 50},
- {"id": "o2", "navn": "Femundsmarka", "navn_en": "Femundsmarka", "sted": "Engerdal, Innlandet", "sted_en": "Engerdal, Innlandet", "kr": 250, "foreslatt": "2026-12-14", "start_kr": 250},
+ {"id": "o2", "navn": "Femundsmarka", "navn_en": "Femundsmarka", "sted": "Engerdal, Innlandet", "sted_en": "Engerdal, Innlandet", "kr": 250, "foreslatt": "2026-12-14", "start_kr": 250, "status": "arbeid"},
  {"id": "o3", "navn": "Oldtidsbyen Tønsberg", "navn_en": "Tønsberg, the ancient town", "sted": "Tønsberg, Vestfold", "sted_en": "Tønsberg, Vestfold", "kr": 160, "foreslatt": "2026-12-14", "start_kr": 160}
 ]
