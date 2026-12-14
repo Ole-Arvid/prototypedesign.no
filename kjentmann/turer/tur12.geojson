@@ -1,0 +1,2711 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.639771,
+      59.220438
+     ],
+     [
+      9.639802,
+      59.220448
+     ],
+     [
+      9.63983,
+      59.220468
+     ],
+     [
+      9.639856,
+      59.220491
+     ],
+     [
+      9.639874,
+      59.220515
+     ],
+     [
+      9.639886,
+      59.220545
+     ],
+     [
+      9.639893,
+      59.220571
+     ],
+     [
+      9.639906,
+      59.220597
+     ],
+     [
+      9.639931,
+      59.220621
+     ],
+     [
+      9.63997,
+      59.220649
+     ],
+     [
+      9.640014,
+      59.220671
+     ],
+     [
+      9.640071,
+      59.220698
+     ],
+     [
+      9.640133,
+      59.220722
+     ],
+     [
+      9.640202,
+      59.220746
+     ],
+     [
+      9.640275,
+      59.220766
+     ],
+     [
+      9.640372,
+      59.220794
+     ],
+     [
+      9.640466,
+      59.220817
+     ],
+     [
+      9.640536,
+      59.220831
+     ],
+     [
+      9.64062,
+      59.220844
+     ],
+     [
+      9.640692,
+      59.220853
+     ],
+     [
+      9.640752,
+      59.220854
+     ],
+     [
+      9.640814,
+      59.220849
+     ],
+     [
+      9.640886,
+      59.220839
+     ],
+     [
+      9.640942,
+      59.220826
+     ],
+     [
+      9.641005,
+      59.220804
+     ],
+     [
+      9.641061,
+      59.22078
+     ],
+     [
+      9.641147,
+      59.220735
+     ],
+     [
+      9.641227,
+      59.220693
+     ],
+     [
+      9.641281,
+      59.220663
+     ],
+     [
+      9.64152,
+      59.220637
+     ],
+     [
+      9.641719,
+      59.220661
+     ],
+     [
+      9.641955,
+      59.220703
+     ],
+     [
+      9.641945,
+      59.220799
+     ],
+     [
+      9.641796,
+      59.22096
+     ],
+     [
+      9.641711,
+      59.22109
+     ],
+     [
+      9.641706,
+      59.221135
+     ],
+     [
+      9.641824,
+      59.221249
+     ],
+     [
+      9.642042,
+      59.221181
+     ],
+     [
+      9.642077,
+      59.22117
+     ],
+     [
+      9.642373,
+      59.221152
+     ],
+     [
+      9.642754,
+      59.221175
+     ],
+     [
+      9.643117,
+      59.221105
+     ],
+     [
+      9.643244,
+      59.221103
+     ],
+     [
+      9.643321,
+      59.221114
+     ],
+     [
+      9.64343,
+      59.221131
+     ],
+     [
+      9.643447,
+      59.221133
+     ],
+     [
+      9.643789,
+      59.22116
+     ],
+     [
+      9.644174,
+      59.221277
+     ],
+     [
+      9.644253,
+      59.221316
+     ],
+     [
+      9.64443,
+      59.22144
+     ],
+     [
+      9.644463,
+      59.221452
+     ],
+     [
+      9.644727,
+      59.22157
+     ],
+     [
+      9.644772,
+      59.221602
+     ],
+     [
+      9.644827,
+      59.221613
+     ],
+     [
+      9.645002,
+      59.221607
+     ],
+     [
+      9.645133,
+      59.221637
+     ],
+     [
+      9.645261,
+      59.221668
+     ],
+     [
+      9.645385,
+      59.221819
+     ],
+     [
+      9.645415,
+      59.221861
+     ],
+     [
+      9.645522,
+      59.222003
+     ],
+     [
+      9.645591,
+      59.222077
+     ],
+     [
+      9.645614,
+      59.2221
+     ],
+     [
+      9.645681,
+      59.222181
+     ],
+     [
+      9.645702,
+      59.222215
+     ],
+     [
+      9.645726,
+      59.222247
+     ],
+     [
+      9.645783,
+      59.222307
+     ],
+     [
+      9.645849,
+      59.222369
+     ],
+     [
+      9.645959,
+      59.222433
+     ],
+     [
+      9.646066,
+      59.222496
+     ],
+     [
+      9.64621,
+      59.22257
+     ],
+     [
+      9.646251,
+      59.222593
+     ],
+     [
+      9.64631,
+      59.222626
+     ],
+     [
+      9.646407,
+      59.222694
+     ],
+     [
+      9.646461,
+      59.22273
+     ],
+     [
+      9.646552,
+      59.222781
+     ],
+     [
+      9.646655,
+      59.222846
+     ],
+     [
+      9.646735,
+      59.222895
+     ],
+     [
+      9.646846,
+      59.22296
+     ],
+     [
+      9.646992,
+      59.223027
+     ],
+     [
+      9.647104,
+      59.223079
+     ],
+     [
+      9.647184,
+      59.223108
+     ],
+     [
+      9.647327,
+      59.22306
+     ],
+     [
+      9.647464,
+      59.223027
+     ],
+     [
+      9.647641,
+      59.222969
+     ],
+     [
+      9.6477,
+      59.222929
+     ],
+     [
+      9.647774,
+      59.222876
+     ],
+     [
+      9.647798,
+      59.222836
+     ],
+     [
+      9.647796,
+      59.222761
+     ],
+     [
+      9.647789,
+      59.222751
+     ],
+     [
+      9.647795,
+      59.222734
+     ],
+     [
+      9.647811,
+      59.222701
+     ],
+     [
+      9.647832,
+      59.222676
+     ],
+     [
+      9.647866,
+      59.22265
+     ],
+     [
+      9.647922,
+      59.222604
+     ],
+     [
+      9.647974,
+      59.222564
+     ],
+     [
+      9.648011,
+      59.222508
+     ],
+     [
+      9.648025,
+      59.22249
+     ],
+     [
+      9.648062,
+      59.222465
+     ],
+     [
+      9.648109,
+      59.222439
+     ],
+     [
+      9.648193,
+      59.2224
+     ],
+     [
+      9.648288,
+      59.222365
+     ],
+     [
+      9.648386,
+      59.222314
+     ],
+     [
+      9.64843,
+      59.222282
+     ],
+     [
+      9.648475,
+      59.222235
+     ],
+     [
+      9.64854,
+      59.222184
+     ],
+     [
+      9.648584,
+      59.222155
+     ],
+     [
+      9.648616,
+      59.222128
+     ],
+     [
+      9.648645,
+      59.22209
+     ],
+     [
+      9.648663,
+      59.222032
+     ],
+     [
+      9.648694,
+      59.221999
+     ],
+     [
+      9.648717,
+      59.221976
+     ],
+     [
+      9.648758,
+      59.221947
+     ],
+     [
+      9.648786,
+      59.221931
+     ],
+     [
+      9.648815,
+      59.221918
+     ],
+     [
+      9.648866,
+      59.221886
+     ],
+     [
+      9.648887,
+      59.221841
+     ],
+     [
+      9.648909,
+      59.221787
+     ],
+     [
+      9.648915,
+      59.221783
+     ],
+     [
+      9.649048,
+      59.221689
+     ],
+     [
+      9.649068,
+      59.221683
+     ],
+     [
+      9.649095,
+      59.221674
+     ],
+     [
+      9.649141,
+      59.221681
+     ],
+     [
+      9.649171,
+      59.221674
+     ],
+     [
+      9.649299,
+      59.221596
+     ],
+     [
+      9.64935,
+      59.221546
+     ],
+     [
+      9.649379,
+      59.221513
+     ],
+     [
+      9.649415,
+      59.221482
+     ],
+     [
+      9.649453,
+      59.221455
+     ],
+     [
+      9.649504,
+      59.221429
+     ],
+     [
+      9.649547,
+      59.221399
+     ],
+     [
+      9.649594,
+      59.221351
+     ],
+     [
+      9.649628,
+      59.221316
+     ],
+     [
+      9.649695,
+      59.221265
+     ],
+     [
+      9.649748,
+      59.22123
+     ],
+     [
+      9.649809,
+      59.221171
+     ],
+     [
+      9.649875,
+      59.221113
+     ],
+     [
+      9.649908,
+      59.22108
+     ],
+     [
+      9.649956,
+      59.221027
+     ],
+     [
+      9.649998,
+      59.220994
+     ],
+     [
+      9.650035,
+      59.220946
+     ],
+     [
+      9.650054,
+      59.220902
+     ],
+     [
+      9.650074,
+      59.220848
+     ],
+     [
+      9.650093,
+      59.220804
+     ],
+     [
+      9.650103,
+      59.220762
+     ],
+     [
+      9.650099,
+      59.220729
+     ],
+     [
+      9.650092,
+      59.220685
+     ],
+     [
+      9.650073,
+      59.220652
+     ],
+     [
+      9.650072,
+      59.220636
+     ],
+     [
+      9.650092,
+      59.220605
+     ],
+     [
+      9.650127,
+      59.220578
+     ],
+     [
+      9.65015,
+      59.220556
+     ],
+     [
+      9.65017,
+      59.220541
+     ],
+     [
+      9.650202,
+      59.220527
+     ],
+     [
+      9.650256,
+      59.22051
+     ],
+     [
+      9.650296,
+      59.220498
+     ],
+     [
+      9.650347,
+      59.220479
+     ],
+     [
+      9.650388,
+      59.220462
+     ],
+     [
+      9.650458,
+      59.220417
+     ],
+     [
+      9.650545,
+      59.220361
+     ],
+     [
+      9.650686,
+      59.220315
+     ],
+     [
+      9.650781,
+      59.220278
+     ],
+     [
+      9.650865,
+      59.220201
+     ],
+     [
+      9.650957,
+      59.22011
+     ],
+     [
+      9.651054,
+      59.220011
+     ],
+     [
+      9.651082,
+      59.219955
+     ],
+     [
+      9.651133,
+      59.219899
+     ],
+     [
+      9.65128,
+      59.219822
+     ],
+     [
+      9.651367,
+      59.219793
+     ],
+     [
+      9.651475,
+      59.219768
+     ],
+     [
+      9.651624,
+      59.219753
+     ],
+     [
+      9.651703,
+      59.219747
+     ],
+     [
+      9.651831,
+      59.219729
+     ],
+     [
+      9.651854,
+      59.219726
+     ],
+     [
+      9.651874,
+      59.219744
+     ],
+     [
+      9.651936,
+      59.219809
+     ],
+     [
+      9.651989,
+      59.219875
+     ],
+     [
+      9.652034,
+      59.219938
+     ],
+     [
+      9.652068,
+      59.219978
+     ],
+     [
+      9.652076,
+      59.220002
+     ],
+     [
+      9.652077,
+      59.220035
+     ],
+     [
+      9.652073,
+      59.220071
+     ],
+     [
+      9.652066,
+      59.220096
+     ],
+     [
+      9.652051,
+      59.220117
+     ],
+     [
+      9.652024,
+      59.220144
+     ],
+     [
+      9.651982,
+      59.220179
+     ],
+     [
+      9.651971,
+      59.220197
+     ],
+     [
+      9.651965,
+      59.22023
+     ],
+     [
+      9.65197,
+      59.220243
+     ],
+     [
+      9.651979,
+      59.220258
+     ],
+     [
+      9.651988,
+      59.220268
+     ],
+     [
+      9.652001,
+      59.220278
+     ],
+     [
+      9.652014,
+      59.220288
+     ],
+     [
+      9.65203,
+      59.220299
+     ],
+     [
+      9.652045,
+      59.220308
+     ],
+     [
+      9.652069,
+      59.220319
+     ],
+     [
+      9.652092,
+      59.220329
+     ],
+     [
+      9.652131,
+      59.220341
+     ],
+     [
+      9.652155,
+      59.220348
+     ],
+     [
+      9.652183,
+      59.220356
+     ],
+     [
+      9.652203,
+      59.220363
+     ],
+     [
+      9.652229,
+      59.220373
+     ],
+     [
+      9.652253,
+      59.220381
+     ],
+     [
+      9.65228,
+      59.22039
+     ],
+     [
+      9.6523,
+      59.220398
+     ],
+     [
+      9.652317,
+      59.220405
+     ],
+     [
+      9.652341,
+      59.220415
+     ],
+     [
+      9.652363,
+      59.220424
+     ],
+     [
+      9.65238,
+      59.220432
+     ],
+     [
+      9.652401,
+      59.220443
+     ],
+     [
+      9.652432,
+      59.220462
+     ],
+     [
+      9.65245,
+      59.220476
+     ],
+     [
+      9.652466,
+      59.220487
+     ],
+     [
+      9.652481,
+      59.220501
+     ],
+     [
+      9.652493,
+      59.220512
+     ],
+     [
+      9.652504,
+      59.220523
+     ],
+     [
+      9.652521,
+      59.220537
+     ],
+     [
+      9.652535,
+      59.220549
+     ],
+     [
+      9.652561,
+      59.22057
+     ],
+     [
+      9.652578,
+      59.220584
+     ],
+     [
+      9.652591,
+      59.220595
+     ],
+     [
+      9.652606,
+      59.220606
+     ],
+     [
+      9.65262,
+      59.220618
+     ],
+     [
+      9.652636,
+      59.220633
+     ],
+     [
+      9.652646,
+      59.220648
+     ],
+     [
+      9.652655,
+      59.220664
+     ],
+     [
+      9.652666,
+      59.220693
+     ],
+     [
+      9.65267,
+      59.220709
+     ],
+     [
+      9.652679,
+      59.220734
+     ],
+     [
+      9.652686,
+      59.22075
+     ],
+     [
+      9.652692,
+      59.220766
+     ],
+     [
+      9.652703,
+      59.220792
+     ],
+     [
+      9.652714,
+      59.220817
+     ],
+     [
+      9.652726,
+      59.220843
+     ],
+     [
+      9.652734,
+      59.220871
+     ],
+     [
+      9.652739,
+      59.220896
+     ],
+     [
+      9.652743,
+      59.220926
+     ],
+     [
+      9.652744,
+      59.220968
+     ],
+     [
+      9.65274,
+      59.220996
+     ],
+     [
+      9.652733,
+      59.221026
+     ],
+     [
+      9.652727,
+      59.221068
+     ],
+     [
+      9.652728,
+      59.221094
+     ],
+     [
+      9.652731,
+      59.221106
+     ],
+     [
+      9.652736,
+      59.221122
+     ],
+     [
+      9.652741,
+      59.221136
+     ],
+     [
+      9.652749,
+      59.221161
+     ],
+     [
+      9.652759,
+      59.221192
+     ],
+     [
+      9.652773,
+      59.221235
+     ],
+     [
+      9.65278,
+      59.221266
+     ],
+     [
+      9.652784,
+      59.221296
+     ],
+     [
+      9.652787,
+      59.22133
+     ],
+     [
+      9.65279,
+      59.221358
+     ],
+     [
+      9.65279,
+      59.221375
+     ],
+     [
+      9.652789,
+      59.221388
+     ],
+     [
+      9.652788,
+      59.221402
+     ],
+     [
+      9.652787,
+      59.221414
+     ],
+     [
+      9.652785,
+      59.221427
+     ],
+     [
+      9.652783,
+      59.221442
+     ],
+     [
+      9.65278,
+      59.221459
+     ],
+     [
+      9.652778,
+      59.221473
+     ],
+     [
+      9.652775,
+      59.22149
+     ],
+     [
+      9.652772,
+      59.221506
+     ],
+     [
+      9.652775,
+      59.221523
+     ],
+     [
+      9.652781,
+      59.221581
+     ],
+     [
+      9.652786,
+      59.221607
+     ],
+     [
+      9.652788,
+      59.221636
+     ],
+     [
+      9.652788,
+      59.221664
+     ],
+     [
+      9.652793,
+      59.221696
+     ],
+     [
+      9.652808,
+      59.221737
+     ],
+     [
+      9.65282,
+      59.221763
+     ],
+     [
+      9.652832,
+      59.22179
+     ],
+     [
+      9.652856,
+      59.221816
+     ],
+     [
+      9.652876,
+      59.22184
+     ],
+     [
+      9.652896,
+      59.221865
+     ],
+     [
+      9.652932,
+      59.221889
+     ],
+     [
+      9.652965,
+      59.221911
+     ],
+     [
+      9.652995,
+      59.221932
+     ],
+     [
+      9.653052,
+      59.221961
+     ],
+     [
+      9.653157,
+      59.221988
+     ],
+     [
+      9.65317,
+      59.221987
+     ],
+     [
+      9.653179,
+      59.221983
+     ],
+     [
+      9.653283,
+      59.221959
+     ],
+     [
+      9.653377,
+      59.221947
+     ],
+     [
+      9.653455,
+      59.221909
+     ],
+     [
+      9.653762,
+      59.22186
+     ],
+     [
+      9.653993,
+      59.22179
+     ],
+     [
+      9.654192,
+      59.221717
+     ],
+     [
+      9.654332,
+      59.221678
+     ],
+     [
+      9.654825,
+      59.221602
+     ],
+     [
+      9.654866,
+      59.221583
+     ],
+     [
+      9.655009,
+      59.221575
+     ],
+     [
+      9.655153,
+      59.221557
+     ],
+     [
+      9.655597,
+      59.221476
+     ],
+     [
+      9.655804,
+      59.221431
+     ],
+     [
+      9.655895,
+      59.22145
+     ],
+     [
+      9.655963,
+      59.221516
+     ],
+     [
+      9.656075,
+      59.221658
+     ],
+     [
+      9.656227,
+      59.221835
+     ],
+     [
+      9.65666,
+      59.221774
+     ],
+     [
+      9.656818,
+      59.221727
+     ],
+     [
+      9.656956,
+      59.221669
+     ],
+     [
+      9.656957,
+      59.221622
+     ],
+     [
+      9.656962,
+      59.221587
+     ],
+     [
+      9.65697,
+      59.221567
+     ],
+     [
+      9.656987,
+      59.221537
+     ],
+     [
+      9.657012,
+      59.221507
+     ],
+     [
+      9.65704,
+      59.221479
+     ],
+     [
+      9.657071,
+      59.22145
+     ],
+     [
+      9.657109,
+      59.22142
+     ],
+     [
+      9.657134,
+      59.221387
+     ],
+     [
+      9.657168,
+      59.221331
+     ],
+     [
+      9.657241,
+      59.221265
+     ],
+     [
+      9.657326,
+      59.221126
+     ],
+     [
+      9.657293,
+      59.220948
+     ],
+     [
+      9.657267,
+      59.220897
+     ],
+     [
+      9.657168,
+      59.220828
+     ],
+     [
+      9.657122,
+      59.220787
+     ],
+     [
+      9.657107,
+      59.220743
+     ],
+     [
+      9.657084,
+      59.220655
+     ],
+     [
+      9.657077,
+      59.220613
+     ],
+     [
+      9.657081,
+      59.22058
+     ],
+     [
+      9.657097,
+      59.220541
+     ],
+     [
+      9.657124,
+      59.220498
+     ],
+     [
+      9.65715,
+      59.220458
+     ],
+     [
+      9.657164,
+      59.220411
+     ],
+     [
+      9.657162,
+      59.220356
+     ],
+     [
+      9.657159,
+      59.220282
+     ],
+     [
+      9.65716,
+      59.220213
+     ],
+     [
+      9.657142,
+      59.22015
+     ],
+     [
+      9.657131,
+      59.220104
+     ],
+     [
+      9.657131,
+      59.220085
+     ],
+     [
+      9.657142,
+      59.220058
+     ],
+     [
+      9.657189,
+      59.220008
+     ],
+     [
+      9.657247,
+      59.219941
+     ],
+     [
+      9.657276,
+      59.219896
+     ],
+     [
+      9.657291,
+      59.219856
+     ],
+     [
+      9.657306,
+      59.219811
+     ],
+     [
+      9.657307,
+      59.219754
+     ],
+     [
+      9.657325,
+      59.219734
+     ],
+     [
+      9.657347,
+      59.219696
+     ],
+     [
+      9.657357,
+      59.219655
+     ],
+     [
+      9.657368,
+      59.219612
+     ],
+     [
+      9.657382,
+      59.21955
+     ],
+     [
+      9.657371,
+      59.219524
+     ],
+     [
+      9.657333,
+      59.219498
+     ],
+     [
+      9.657328,
+      59.219484
+     ],
+     [
+      9.657345,
+      59.219455
+     ],
+     [
+      9.657395,
+      59.219407
+     ],
+     [
+      9.657432,
+      59.219364
+     ],
+     [
+      9.657463,
+      59.219313
+     ],
+     [
+      9.657474,
+      59.219234
+     ],
+     [
+      9.657485,
+      59.219198
+     ]
+    ]
+   },
+   "properties": {
+    "id": "tur12",
+    "rute": true,
+    "navn": "Tur 12: Skjult historie – Rustadkollen",
+    "navn_en": "Tour 12: Hidden history – Rustadkollen",
+    "farge": "#0f766e",
+    "kilde": "Kartverket, Tur- og friluftsruter: «Sneltvedt – Rustadkollen» (Skien Turlag/DNT).",
+    "intro": "Knapt 2 kilometer opp fra Sneltvedt og en runde på 1,6 kilometer rundt Rustadkollen.",
+    "intro_en": "Just under 2 kilometres up from Sneltvedt and a 1.6 kilometre loop around Rustadkollen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.657485,
+      59.219198
+     ],
+     [
+      9.657801,
+      59.219129
+     ],
+     [
+      9.657913,
+      59.219085
+     ],
+     [
+      9.658095,
+      59.219063
+     ],
+     [
+      9.658314,
+      59.219106
+     ],
+     [
+      9.658358,
+      59.21913
+     ],
+     [
+      9.658602,
+      59.219234
+     ],
+     [
+      9.658836,
+      59.219287
+     ],
+     [
+      9.658979,
+      59.219316
+     ],
+     [
+      9.659092,
+      59.21933
+     ],
+     [
+      9.659265,
+      59.219425
+     ],
+     [
+      9.65938,
+      59.219559
+     ],
+     [
+      9.659515,
+      59.21964
+     ],
+     [
+      9.659561,
+      59.219739
+     ],
+     [
+      9.659551,
+      59.219741
+     ],
+     [
+      9.659588,
+      59.219803
+     ],
+     [
+      9.65968,
+      59.219899
+     ],
+     [
+      9.659779,
+      59.219981
+     ],
+     [
+      9.659916,
+      59.220044
+     ],
+     [
+      9.659923,
+      59.220071
+     ],
+     [
+      9.659919,
+      59.220098
+     ],
+     [
+      9.660005,
+      59.22015
+     ],
+     [
+      9.660076,
+      59.220164
+     ],
+     [
+      9.660172,
+      59.220038
+     ],
+     [
+      9.66028,
+      59.219897
+     ],
+     [
+      9.660245,
+      59.219765
+     ],
+     [
+      9.660223,
+      59.219656
+     ],
+     [
+      9.660157,
+      59.219531
+     ],
+     [
+      9.660227,
+      59.219404
+     ],
+     [
+      9.660303,
+      59.219308
+     ],
+     [
+      9.66028,
+      59.219182
+     ],
+     [
+      9.660269,
+      59.219105
+     ],
+     [
+      9.660255,
+      59.219096
+     ],
+     [
+      9.660256,
+      59.219039
+     ],
+     [
+      9.660302,
+      59.218995
+     ],
+     [
+      9.660202,
+      59.218841
+     ],
+     [
+      9.660338,
+      59.218759
+     ],
+     [
+      9.66044,
+      59.218573
+     ],
+     [
+      9.660381,
+      59.218481
+     ],
+     [
+      9.660296,
+      59.21838
+     ],
+     [
+      9.660371,
+      59.218319
+     ],
+     [
+      9.660474,
+      59.218229
+     ],
+     [
+      9.660636,
+      59.218064
+     ],
+     [
+      9.660911,
+      59.217998
+     ],
+     [
+      9.661172,
+      59.217991
+     ],
+     [
+      9.661395,
+      59.218059
+     ],
+     [
+      9.661659,
+      59.218232
+     ],
+     [
+      9.661793,
+      59.218395
+     ],
+     [
+      9.661869,
+      59.218542
+     ],
+     [
+      9.661899,
+      59.218638
+     ],
+     [
+      9.662046,
+      59.218707
+     ],
+     [
+      9.662142,
+      59.218789
+     ],
+     [
+      9.662211,
+      59.218894
+     ],
+     [
+      9.662211,
+      59.219001
+     ],
+     [
+      9.662285,
+      59.21909
+     ],
+     [
+      9.662398,
+      59.219086
+     ],
+     [
+      9.662499,
+      59.219048
+     ],
+     [
+      9.662527,
+      59.218975
+     ],
+     [
+      9.662579,
+      59.218997
+     ],
+     [
+      9.662749,
+      59.218939
+     ],
+     [
+      9.662881,
+      59.218938
+     ],
+     [
+      9.663097,
+      59.218952
+     ],
+     [
+      9.663168,
+      59.218933
+     ],
+     [
+      9.663229,
+      59.218872
+     ],
+     [
+      9.663463,
+      59.218703
+     ],
+     [
+      9.663665,
+      59.218532
+     ],
+     [
+      9.663806,
+      59.218489
+     ],
+     [
+      9.663934,
+      59.218408
+     ],
+     [
+      9.664026,
+      59.218357
+     ],
+     [
+      9.664139,
+      59.218233
+     ],
+     [
+      9.664398,
+      59.218097
+     ],
+     [
+      9.664485,
+      59.217991
+     ],
+     [
+      9.664578,
+      59.21781
+     ],
+     [
+      9.664622,
+      59.217606
+     ],
+     [
+      9.664667,
+      59.217469
+     ],
+     [
+      9.66457,
+      59.217363
+     ],
+     [
+      9.664259,
+      59.217262
+     ],
+     [
+      9.664057,
+      59.217227
+     ],
+     [
+      9.663953,
+      59.217236
+     ],
+     [
+      9.663866,
+      59.217215
+     ],
+     [
+      9.663716,
+      59.217239
+     ],
+     [
+      9.663505,
+      59.217327
+     ],
+     [
+      9.663261,
+      59.217417
+     ],
+     [
+      9.662846,
+      59.217491
+     ],
+     [
+      9.662817,
+      59.217493
+     ],
+     [
+      9.662522,
+      59.21748
+     ],
+     [
+      9.662314,
+      59.21745
+     ],
+     [
+      9.662109,
+      59.217355
+     ],
+     [
+      9.661552,
+      59.216983
+     ],
+     [
+      9.66144,
+      59.216924
+     ],
+     [
+      9.661339,
+      59.216887
+     ],
+     [
+      9.661295,
+      59.216866
+     ],
+     [
+      9.661261,
+      59.216845
+     ],
+     [
+      9.661079,
+      59.216731
+     ],
+     [
+      9.661029,
+      59.216699
+     ],
+     [
+      9.661007,
+      59.216688
+     ],
+     [
+      9.660568,
+      59.216603
+     ],
+     [
+      9.660534,
+      59.216591
+     ],
+     [
+      9.660444,
+      59.216562
+     ],
+     [
+      9.660382,
+      59.216534
+     ],
+     [
+      9.660324,
+      59.216507
+     ],
+     [
+      9.660266,
+      59.21648
+     ],
+     [
+      9.660151,
+      59.216445
+     ],
+     [
+      9.660076,
+      59.216432
+     ],
+     [
+      9.66003,
+      59.216425
+     ],
+     [
+      9.659973,
+      59.216421
+     ],
+     [
+      9.659929,
+      59.216422
+     ],
+     [
+      9.659894,
+      59.216421
+     ],
+     [
+      9.659852,
+      59.21642
+     ],
+     [
+      9.659818,
+      59.216421
+     ],
+     [
+      9.659757,
+      59.216431
+     ],
+     [
+      9.659688,
+      59.216446
+     ],
+     [
+      9.659632,
+      59.216458
+     ],
+     [
+      9.659572,
+      59.216475
+     ],
+     [
+      9.659534,
+      59.216491
+     ],
+     [
+      9.659481,
+      59.216513
+     ],
+     [
+      9.659449,
+      59.216533
+     ],
+     [
+      9.659431,
+      59.216552
+     ],
+     [
+      9.65942,
+      59.216558
+     ],
+     [
+      9.659388,
+      59.216565
+     ],
+     [
+      9.659361,
+      59.216566
+     ],
+     [
+      9.659341,
+      59.216569
+     ],
+     [
+      9.659284,
+      59.216592
+     ],
+     [
+      9.659252,
+      59.216604
+     ],
+     [
+      9.659231,
+      59.216617
+     ],
+     [
+      9.659212,
+      59.216634
+     ],
+     [
+      9.659206,
+      59.216642
+     ],
+     [
+      9.659187,
+      59.216649
+     ],
+     [
+      9.659156,
+      59.216663
+     ],
+     [
+      9.659131,
+      59.216679
+     ],
+     [
+      9.659103,
+      59.21671
+     ],
+     [
+      9.659085,
+      59.216728
+     ],
+     [
+      9.659058,
+      59.216747
+     ],
+     [
+      9.65904,
+      59.216772
+     ],
+     [
+      9.65902,
+      59.216801
+     ],
+     [
+      9.659007,
+      59.216818
+     ],
+     [
+      9.658985,
+      59.216839
+     ],
+     [
+      9.65896,
+      59.216857
+     ],
+     [
+      9.658931,
+      59.216872
+     ],
+     [
+      9.65891,
+      59.216887
+     ],
+     [
+      9.658882,
+      59.216912
+     ],
+     [
+      9.658864,
+      59.216928
+     ],
+     [
+      9.658843,
+      59.216941
+     ],
+     [
+      9.658825,
+      59.216961
+     ],
+     [
+      9.658802,
+      59.216986
+     ],
+     [
+      9.658795,
+      59.217005
+     ],
+     [
+      9.658796,
+      59.217017
+     ],
+     [
+      9.658796,
+      59.217032
+     ],
+     [
+      9.65878,
+      59.217068
+     ],
+     [
+      9.658766,
+      59.217086
+     ],
+     [
+      9.658741,
+      59.217102
+     ],
+     [
+      9.65867,
+      59.217135
+     ],
+     [
+      9.65864,
+      59.217149
+     ],
+     [
+      9.6586,
+      59.217163
+     ],
+     [
+      9.658595,
+      59.217164
+     ],
+     [
+      9.658554,
+      59.217183
+     ],
+     [
+      9.658519,
+      59.217201
+     ],
+     [
+      9.658449,
+      59.217241
+     ],
+     [
+      9.658416,
+      59.21727
+     ],
+     [
+      9.658379,
+      59.217304
+     ],
+     [
+      9.65835,
+      59.217328
+     ],
+     [
+      9.658314,
+      59.217351
+     ],
+     [
+      9.658276,
+      59.217376
+     ],
+     [
+      9.658246,
+      59.217391
+     ],
+     [
+      9.658209,
+      59.217414
+     ],
+     [
+      9.658175,
+      59.217434
+     ],
+     [
+      9.658142,
+      59.217446
+     ],
+     [
+      9.658131,
+      59.21745
+     ],
+     [
+      9.658125,
+      59.217458
+     ],
+     [
+      9.658125,
+      59.217469
+     ],
+     [
+      9.658127,
+      59.217478
+     ],
+     [
+      9.658118,
+      59.217486
+     ],
+     [
+      9.658084,
+      59.217506
+     ],
+     [
+      9.658049,
+      59.217525
+     ],
+     [
+      9.658019,
+      59.217544
+     ],
+     [
+      9.657986,
+      59.217571
+     ],
+     [
+      9.657956,
+      59.217597
+     ],
+     [
+      9.657935,
+      59.217619
+     ],
+     [
+      9.65791,
+      59.217636
+     ],
+     [
+      9.65789,
+      59.21766
+     ],
+     [
+      9.657878,
+      59.217682
+     ],
+     [
+      9.657862,
+      59.217709
+     ],
+     [
+      9.657843,
+      59.217732
+     ],
+     [
+      9.657825,
+      59.217748
+     ],
+     [
+      9.657793,
+      59.217772
+     ],
+     [
+      9.657742,
+      59.217802
+     ],
+     [
+      9.657704,
+      59.217824
+     ],
+     [
+      9.657665,
+      59.21785
+     ],
+     [
+      9.657654,
+      59.217859
+     ],
+     [
+      9.657649,
+      59.217868
+     ],
+     [
+      9.65764,
+      59.217882
+     ],
+     [
+      9.657624,
+      59.217896
+     ],
+     [
+      9.657596,
+      59.217919
+     ],
+     [
+      9.657578,
+      59.217935
+     ],
+     [
+      9.657565,
+      59.217951
+     ],
+     [
+      9.657546,
+      59.217994
+     ],
+     [
+      9.657531,
+      59.21803
+     ],
+     [
+      9.657524,
+      59.218051
+     ],
+     [
+      9.657523,
+      59.218077
+     ],
+     [
+      9.657524,
+      59.218116
+     ],
+     [
+      9.657531,
+      59.218152
+     ],
+     [
+      9.65755,
+      59.218194
+     ],
+     [
+      9.657564,
+      59.218247
+     ],
+     [
+      9.657577,
+      59.218293
+     ],
+     [
+      9.657593,
+      59.218328
+     ],
+     [
+      9.65761,
+      59.218359
+     ],
+     [
+      9.657623,
+      59.218403
+     ],
+     [
+      9.657618,
+      59.218425
+     ],
+     [
+      9.657607,
+      59.218446
+     ],
+     [
+      9.657558,
+      59.218509
+     ],
+     [
+      9.657523,
+      59.218552
+     ],
+     [
+      9.657485,
+      59.218611
+     ],
+     [
+      9.65748,
+      59.218633
+     ],
+     [
+      9.657486,
+      59.218694
+     ],
+     [
+      9.657509,
+      59.218776
+     ],
+     [
+      9.65753,
+      59.218862
+     ],
+     [
+      9.657546,
+      59.218992
+     ],
+     [
+      9.657537,
+      59.219064
+     ],
+     [
+      9.657526,
+      59.219118
+     ],
+     [
+      9.657511,
+      59.219153
+     ],
+     [
+      9.657485,
+      59.219198
+     ]
+    ]
+   },
+   "properties": {
+    "id": "tur12-2",
+    "rute": true,
+    "navn": "Tur 12: Skjult historie – Rustadkollen",
+    "navn_en": "Tour 12: Hidden history – Rustadkollen",
+    "farge": "#0f766e",
+    "kilde": "Kartverket, Tur- og friluftsruter: «Sneltvedt – Rustadkollen» (Skien Turlag/DNT).",
+    "intro": "Runden rundt Rustadkollen.",
+    "intro_en": "The loop around Rustadkollen."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.639771,
+     59.220438
+    ]
+   },
+   "properties": {
+    "id": "t12-01",
+    "navn": "Start: Sneltvedt",
+    "navn_en": "Start: Sneltvedt",
+    "kategori": "kulturminne",
+    "intro": "Velkommen til Sneltvedt. Herfra går den merkede stien opp til bygdeborgen på Rustadkollen. På denne turen bruker vi LiDAR, laserskanning fra fly, til å se det skogen skjuler. Hør først på det øverste valget i menyen.",
+    "intro_en": "Welcome to Sneltvedt. From here the marked path climbs to the hillfort on Rustadkollen. On this tour we use LiDAR, laser scanning from the air, to see what the forest hides. First, listen to the top choice in the menu.",
+    "kilde": "Kartverket, Nasjonal høydemodell og Tur- og friluftsruter; Kulturminneloven § 4",
+    "meny": [
+     {
+      "tittel": "Hvordan går turen?",
+      "tekst": "Turen følger den merkede stien «Sneltvedt – Rustadkollen» fra Skien Turlag. Det er knapt 2 kilometer opp, en runde på 1,6 kilometer rundt Rustadkollen og samme vei ned, til sammen rundt 5,5 kilometer. Du stiger fra rundt 70 til 298 meter over havet, så regn med rundt 300 høydemeter og 2,5 til 3 timer med stopp. Gravfeltet og hula er korte avstikkere på 300 til 400 meter fra stien, uten sti. Parker hensynsfullt, ikke på gårdsplasser.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "The walk follows the marked path «Sneltvedt – Rustadkollen» from Skien Turlag. It is just under 2 kilometres up, a 1.6 kilometre loop around Rustadkollen and the same way down, about 5.5 kilometres in all. You climb from about 70 to 298 metres above sea level, so allow about 300 metres of climbing and 2.5 to 3 hours with stops. The burial ground and the cave are short detours of 300 to 400 metres from the path, without a path. Park considerately, not in farmyards."
+     },
+     {
+      "tittel": "Hva er LiDAR?",
+      "tekst": "Et fly sender ut hundretusenvis av laserpulser i sekundet. Noen treffer trærne, men noen går helt ned til bakken mellom greinene. Når trærne fjernes i datamaskinen, står det igjen et kart over selve bakken, med 1 meters nøyaktighet. Der ser du groper, murer, hauger og gamle veier som er nesten usynlige når du står i skogen. Trykk på kulturminneknappen og velg «LiDAR» som bakgrunnskart, så ser du terrenget uten skog.",
+      "tittel_en": "What is LiDAR?",
+      "tekst_en": "An aircraft sends out hundreds of thousands of laser pulses every second. Some hit the trees, but some reach the ground between the branches. When the trees are removed in the computer, what remains is a map of the ground itself, accurate to 1 metre. It shows pits, walls, mounds and old roads that are almost invisible when you stand in the forest. Tap the heritage button and choose «LiDAR» as the background map to see the terrain without the forest."
+     },
+     {
+      "tittel": "Reglene for LiDAR-detektiver",
+      "tekst": "Kulturminner som er eldre enn 1537, er automatisk fredet. Ikke grav, ikke flytt stein og ikke bruk metallsøker ved dem. Tror du at du har funnet noe nytt? Ta bilder, noter hvor det er, og meld fra til Vestfold og Telemark fylkeskommune.",
+      "tittel_en": "The rules for LiDAR detectives",
+      "tekst_en": "Heritage sites older than 1537 are automatically protected. Do not dig, do not move stones and do not use a metal detector near them. Think you have found something new? Take photos, note where it is, and report it to Vestfold and Telemark county council."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.642513,
+     59.21698
+    ]
+   },
+   "properties": {
+    "id": "t12-02",
+    "navn": "Gravfeltet på terrassen",
+    "navn_en": "The burial ground on the terrace",
+    "kategori": "kulturminne",
+    "intro": "Rundt 400 meter sør for stien, på en terrasse i den bratte bergskrenten, ligger 6 gravhauger på rekke fra nord til sør.",
+    "intro_en": "About 400 metres south of the path, on a terrace in the steep rock face, lie 6 burial mounds in a row from north to south.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Sneltvet, gravfelt",
+    "meny": [
+     {
+      "tittel": "Hva er registrert?",
+      "tekst": "Haugene er blandet med stein og flate på toppen, men ser urørte ut. Bare den nordligste er det gravd et hull ned i, kanskje av noen som lette etter skatter for lenge siden. Gravfeltet er automatisk fredet.",
+      "tittel_en": "What is recorded?",
+      "tekst_en": "The mounds are mixed with stone and flat on top, but look untouched. Only the northernmost has a hole dug into it, perhaps by someone looking for treasure long ago. The burial ground is automatically protected."
+     },
+     {
+      "tittel": "Se det med LiDAR",
+      "tekst": "Velg LiDAR som bakgrunnskart og zoom inn. Gravhauger vises som runde knuter. Bergryggene rundt er lange og smale. Det runde er laget av mennesker, det lange er naturen.",
+      "tittel_en": "See it with LiDAR",
+      "tekst_en": "Choose LiDAR as the background map and zoom in. Burial mounds appear as round knobs. The rock ridges around are long and narrow. The round shapes are made by people, the long ones by nature."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.649524,
+     59.221415
+    ]
+   },
+   "properties": {
+    "id": "t12-03",
+    "navn": "Geologi: åsene som står på skrå",
+    "navn_en": "Geology: the tilted ridges",
+    "kategori": "geologi",
+    "intro": "Se deg rundt: Åsen er full av lange rygger som går fra nordvest mot sørøst, kuttet av rette kløfter.",
+    "intro_en": "Look around: the hill is full of long ridges running from north-west to south-east, cut by straight clefts.",
+    "kilde": "Per Storemyr (2023): Gjerpen – bergkunst, geologi og forvitring; NGU berggrunnskart",
+    "meny": [
+     {
+      "tittel": "Geologi: havbunn som ble rygger",
+      "tekst": "Gjerpen ligger i en smal stripe med bergarter som ble avsatt på havbunnen i kambrium og silur, for over 400 millioner år siden. Like ved ligger Oslofeltets bergarter fra perm. Lagene står på skrå. De harde lagene står igjen som rygger, mens de bløte er gravd ut til smale daler. De rette kløftene er trolig sprekker i berget. På LiDAR-kartet ser åsen ut som den er stripete.",
+      "tittel_en": "Geology: seabed turned into ridges",
+      "tekst_en": "Gjerpen lies in a narrow strip of rocks laid down on the seabed in the Cambrian and Silurian, more than 400 million years ago. Close by are the Permian rocks of the Oslo Rift. The layers are tilted. The hard layers stand out as ridges, while the soft ones have been worn into narrow valleys. The straight clefts are probably cracks in the rock. On the LiDAR map the hill looks striped."
+     }
+    ],
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.65118,
+     59.216749
+    ]
+   },
+   "properties": {
+    "id": "t12-04",
+    "navn": "Gruve: hula i fjellsida",
+    "navn_en": "Mine: the cave in the rock face",
+    "kategori": "gruve",
+    "intro": "Rundt 330 meter sør for stien, 40 meter oppe i en furukledd fjellside, er det ei hule med åpning mot vest. Den ble trolig hugget ut av noen som lette etter malm.",
+    "intro_en": "About 330 metres south of the path, 40 metres up a pine-clad rock face, there is a cave opening to the west. It was probably cut by someone searching for ore.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Sneltvet, prøveskjerp; Visit Telemark: Glasergruva",
+    "meny": [
+     {
+      "tittel": "Gruver: et prøveskjerp",
+      "tekst": "I bunnen av hula ligger små bruddsteiner blandet med jord. Riksantikvaren regner den som et sannsynlig prøveskjerp, der noen prøvde ut berget for å finne malm. Gjerpen var tidlig ute: Glasergruva i Skien ble ferdig i 1543 og er Norges eldste daterte jerngruve. Det er ikke registrert gull i nærheten. Gå aldri langt inn i gamle gruveganger.",
+      "tittel_en": "Mines: a prospecting pit",
+      "tekst_en": "At the bottom of the cave lie small broken stones mixed with soil. Riksantikvaren regards it as a likely prospecting pit, where someone tested the rock to find ore. Gjerpen was early: the Glaser mine in Skien was completed in 1543 and is Norway's oldest dated iron mine. No gold is recorded nearby. Never go far into old mine workings."
+     }
+    ],
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.660756,
+     59.219188
+    ]
+   },
+   "properties": {
+    "id": "t12-05",
+    "navn": "Rustadkollen bygdeborg",
+    "navn_en": "Rustadkollen hillfort",
+    "kategori": "borg",
+    "intro": "Du står på en bygdeborg, 298 meter over havet. Kollen faller bratt av på tre kanter. Bare mot nord var den lett å angripe, og der bygde folk en mur.",
+    "intro_en": "You are standing on a hillfort, 298 metres above sea level. The knoll drops steeply on three sides. Only from the north was it easy to attack, and there people built a wall.",
+    "meny": [
+     {
+      "tittel": "Muren på Rustadkollen",
+      "tekst": "Kollen faller bratt av mot vest, sør og øst, dels i stup. Mot nord er det slakere, og der går borgmuren tvers over, fra øst til vest. Den er bygd av rund stein og bruddstein, og er opp til 6 meter bred og over en meter høy. I dag er den dekket av mose og bregner, og den østligste delen har rast ut. Det er ingen merket sti opp.",
+      "tittel_en": "The wall on Rustadkollen",
+      "tekst_en": "The knoll drops steeply to the west, south and east, partly in cliffs. To the north it is gentler, and there the fort wall runs straight across, from east to west. It is built of round stones and broken rock, and is up to 6 metres wide and more than a metre high. Today it is covered in moss and ferns, and the easternmost part has collapsed. There is no marked path up.",
+      "lyd": "lyd/t3-b1_1.mp3",
+      "lyd_en": "lyd/en/t3-b1_1.mp3"
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "lyd": "lyd/t3-b1_2.mp3",
+      "lyd_en": "lyd/en/t3-b1_2.mp3"
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.660591,
+     59.219719
+    ]
+   },
+   "properties": {
+    "id": "t12-06",
+    "navn": "LiDAR-sporet: muren og firkanten",
+    "navn_en": "The LiDAR clue: the wall and the square",
+    "kategori": "kulturminne",
+    "intro": "På LiDAR-kartet ser du en lys, rett strek tvers over kollen fra øst mot vest. Det er borgmuren, funnet av laseren gjennom skogen.",
+    "intro_en": "On the LiDAR map you can see a pale, straight line across the knoll from east to west. That is the fort wall, found by the laser through the forest.",
+    "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; Riksantikvaren, lokalitet 23073",
+    "meny": [
+     {
+      "tittel": "Firkanten i nord – et uløst spor",
+      "tekst": "Like nordøst for muren viser LiDAR en tydelig firkantet form, rundt 15 ganger 15 meter. Den er ikke registrert hos Riksantikvaren. Det kan være berg, noe moderne, eller noe eldre. Gå dit, ta bilder og fortell hva du ser. Ikke grav.",
+      "tittel_en": "The square to the north – an unsolved clue",
+      "tekst_en": "Just north-east of the wall, LiDAR shows a clear square shape, about 15 by 15 metres. It is not recorded by Riksantikvaren. It may be bedrock, something modern, or something older. Go there, take photos and tell us what you see. Do not dig."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.663344,
+     59.215349
+    ]
+   },
+   "properties": {
+    "id": "t12-07",
+    "navn": "Røysa ved bergknausen",
+    "navn_en": "The cairn by the rock knoll",
+    "kategori": "kulturminne",
+    "intro": "I skogen sør for kollen, rundt 200 meter fra runden, ligger en rund røys, 6 meter bred og 1 meter høy. En bergknaus stikker opp i nordkanten.",
+    "intro_en": "In the forest south of the knoll, about 200 metres from the loop, lies a round cairn, 6 metres across and 1 metre high. A rock knoll sticks up at its northern edge.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Løberg, rundrøys",
+    "meny": [
+     {
+      "tittel": "Grav eller rydningsrøys?",
+      "tekst": "Røysa er tydelig og blandet med jord, og det vokser bregner og gran på den. Røyser på slike steder er ofte graver fra bronsealder eller jernalder, men rydningsrøyser etter gammel åkerdrift kan ligne. Den er automatisk fredet.",
+      "tittel_en": "Grave or clearance cairn?",
+      "tekst_en": "The cairn is clear and mixed with soil, and ferns and spruce grow on it. Cairns in places like this are often graves from the Bronze Age or Iron Age, but clearance cairns from old fields can look similar. It is automatically protected."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.660895,
+     59.220058
+    ]
+   },
+   "properties": {
+    "id": "t12-l1",
+    "navn": "Ekstra: LiDAR-spor – firkanten",
+    "navn_en": "Extra: LiDAR clue – the square",
+    "kategori": "lidar",
+    "intro": "Uverifisert: en firkantet form på rundt 15 ganger 15 meter som laseren fant. Den er ikke registrert. Sjekk den, men ikke grav.",
+    "intro_en": "Unverified: a square shape of about 15 by 15 metres found by the laser. It is not recorded. Check it, but do not dig.",
+    "kilde": "Egen LiDAR-analyse, 14.12.2026",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.63929,
+     59.221487
+    ]
+   },
+   "properties": {
+    "id": "t12-l2",
+    "navn": "Ekstra: LiDAR-spor – haugen ved jordet",
+    "navn_en": "Extra: LiDAR clue – the mound by the field",
+    "kategori": "lidar",
+    "intro": "Uverifisert: en markert haug, rundt 15 meter bred og nesten 2 meter høy, like ved starten. Den er ikke registrert. Det kan være en bergknaus eller en rydningsrøys.",
+    "intro_en": "Unverified: a distinct mound, about 15 metres across and almost 2 metres high, close to the start. It is not recorded. It may be a rock knoll or a clearance cairn.",
+    "kilde": "Egen LiDAR-analyse, 14.12.2026",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.668853,
+     59.214046
+    ]
+   },
+   "properties": {
+    "id": "t12-l3",
+    "navn": "Ekstra: røysa på kollen",
+    "navn_en": "Extra: the cairn on the knoll",
+    "kategori": "lidar",
+    "intro": "På toppen av en skogkledd kolle ligger en rundrøys, 4 meter bred og en halv meter høy. Den ser urørt ut. Prøv å finne den på LiDAR-kartet.",
+    "intro_en": "On top of a wooded knoll lies a round cairn, 4 metres across and half a metre high. It looks untouched. Try to find it on the LiDAR map.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Løberg, rundrøys",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.654626,
+     59.209179
+    ]
+   },
+   "properties": {
+    "id": "t12-l4",
+    "navn": "Ekstra: haugen med krateret",
+    "navn_en": "Extra: the mound with the crater",
+    "kategori": "lidar",
+    "intro": "En rundhaug, 8 meter bred og 1,3 meter høy, med et krater i toppen. Et slikt krater tyder ofte på at noen har gravd etter skatter for lenge siden. På LiDAR ser du ringen.",
+    "intro_en": "A round mound, 8 metres across and 1.3 metres high, with a crater in the top. A crater like this often means someone dug for treasure long ago. On LiDAR you can see the ring.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Løberg, rundhaug",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.683109,
+     59.252846
+    ]
+   },
+   "properties": {
+    "id": "t12-p01",
+    "navn": "Gamle veier: ridevegen Skien–Siljan",
+    "navn_en": "Old roads: the bridle path Skien–Siljan",
+    "kategori": "ferdsel",
+    "poi": true,
+    "intro": "Her går en bit av den gamle ridevegen mellom Skien og Siljan. Før det fantes kjøreveier, gikk folk og hester her med varer og post. Den vestre delen er i dag en smal traktorvei.",
+    "intro_en": "A stretch of the old bridle path between Skien and Siljan runs here. Before there were carriage roads, people and horses travelled here with goods and mail. The western part is now a narrow tractor track.",
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t3-p01.mp3",
+    "lyd_en": "lyd/en/t3-p01.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.70216,
+     59.27401
+    ]
+   },
+   "properties": {
+    "id": "t12-s01",
+    "navn": "Ekstra: våpentransporten over heia 1943–45",
+    "navn_en": "Extra: the weapons route over the moor, 1943–45",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Under krigen bar motstandsfolk våpen om natta fra Mofjell i Gjerpen over heia til Siljan, med væpnede vakter på begge sider av veien. Heia var sperret helt fram til Stomperudbua ved enden av Holtesletta, her nordøst for turen. Derfra bar de våpnene videre inn til Galtetjernbrua. Bruene i Siljan var gjort klare til å sprenges, blant annet i Austadkleiva, for å stanse tyskerne hvis det kom til kamp. På Austad gikk et våpenslipp fra fly feil, men utstyret ble gjemt i skogen. Det kom aldri til kamp, og freden kom 8. mai 1945.",
+    "intro_en": "During the war, resistance men carried weapons at night from Mofjell in Gjerpen over the moor to Siljan, with armed guards on both sides of the road. The moor was closed off all the way to Stomperudbua at the end of Holtesletta, north-east of this walk. From there they carried the weapons on to Galtetjernbrua. The bridges in Siljan were made ready to be blown up, among other places at Austadkleiva, to stop the Germans if fighting broke out. At Austad an air drop went astray, but the equipment was hidden in the forest. It never came to fighting, and peace came on 8 May 1945.",
+    "kilde": "Siljan historielag, «Fra Skrim til Farris» bind IV: Utferd og ufred (1995), Arne Hagen intervjuet 15.12.1994 av Ragnar Bøyesen",
+    "lyd": "lyd/t3-s01.mp3",
+    "lyd_en": "lyd/en/t3-s01.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.750289,
+     59.259123
+    ]
+   },
+   "properties": {
+    "id": "t12-f1",
+    "navn": "Ekstra: fangstgropa ved Vollbrekk",
+    "navn_en": "Extra: the trapping pit at Vollbrekk",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Vollbrekk ligger ei uvanlig godt bygd fangstgrop.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. At Vollbrekk there is an unusually well-built trapping pit.",
+    "meny": [
+     {
+      "tittel": "Gropa med steingulv",
+      "tekst": "Gropa er rundt 7 meter på tvers og to og en halv meter dyp. Øverst er den rund som en trakt, men nede i bunnen er den firkantet, to og en halv ganger to og en halv meter, og dekket med stein. Den er vanskelig å datere, men er trolig fra før reformasjonen i 1537. Et dyr som falt ned her, kom seg ikke opp igjen.",
+      "tittel_en": "The pit with a stone floor",
+      "tekst_en": "The pit is about 7 metres across and two and a half metres deep. At the top it is round like a funnel, but at the bottom it is square, two and a half by two and a half metres, and paved with stone. It is hard to date, but probably predates the Reformation in 1537. An animal that fell in here could not get out again.",
+      "lyd": "lyd/t3-f1_1.mp3",
+      "lyd_en": "lyd/en/t3-f1_1.mp3"
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
+      "lyd": "lyd/t3-f1_2.mp3",
+      "lyd_en": "lyd/en/t3-f1_2.mp3"
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 90756",
+    "lyd": "lyd/t3-f1.mp3",
+    "lyd_en": "lyd/en/t3-f1.mp3"
+   }
+  }
+ ]
+}

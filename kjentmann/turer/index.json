@@ -332,5 +332,31 @@
   "lyd": "lyd/om-tur11.mp3",
   "fliser": "lokal",
   "lyd_en": "lyd/en/om-tur11.mp3"
+ },
+ {
+  "id": "tur12",
+  "navn": "Skjult historie – Rustadkollen",
+  "kort": "Ca. 5,5 km tur-retur · merket sti, ca. 300 høydemeter · start på Sneltvedt",
+  "start": "Sneltvedt, der stien «Sneltvedt – Rustadkollen» starter",
+  "intro": "LiDAR-tur: laserskanning fra fly viser det skogen skjuler. Gravhauger på en terrasse, ei hule der noen lette etter malm, åser som står på skrå og bygdeborgen på Rustadkollen, der laseren finner muren gjennom skogen. Og to spor som ingen har registrert ennå.",
+  "fil": "turer/tur12.geojson",
+  "senter": [
+   59.2185,
+   9.652
+  ],
+  "navn_en": "Hidden history – Rustadkollen",
+  "kort_en": "About 5.5 km return · marked path, about 300 m of climbing · start at Sneltvedt",
+  "start_en": "Sneltvedt, where the path «Sneltvedt – Rustadkollen» begins",
+  "intro_en": "A LiDAR tour: laser scanning from the air reveals what the forest hides. Burial mounds on a terrace, a cave where someone searched for ore, tilted ridges and the hillfort on Rustadkollen, where the laser finds the wall through the trees. And two clues nobody has recorded yet.",
+  "startpunkt": [
+   59.220438,
+   9.639771
+  ],
+  "sted": "Sneltvedt, Gjerpen (Skien)",
+  "sted_en": "Sneltvedt, Gjerpen (Skien)",
+  "fylke": "Telemark",
+  "kilder": "Kartverket (Nasjonal høydemodell, Tur- og friluftsruter, amtskart); Riksantikvaren (Kulturminnesøk); Per Storemyr (2023); NGU berggrunnskart; Siljan historielag, «Fra Skrim til Farris» bind IV (1995).",
+  "kilder_en": "Kartverket (National elevation model, hiking routes, county maps); Riksantikvaren (Kulturminnesøk); Per Storemyr (2023); Geological Survey of Norway bedrock map; Siljan historielag, «Fra Skrim til Farris» vol. IV (1995).",
+  "fliser": "lokal"
  }
 ]
