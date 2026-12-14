@@ -1444,7 +1444,9 @@
     "farge": "#0f766e",
     "kilde": "Kyststien, beregnet fra OpenStreetMap (routing.openstreetmap.de, gåprofil). Gå samme vei tilbake eller ordne henting i Nevlunghavn.",
     "intro": "Rundt fire og en halv kilometer én vei langs kyststien fra Mølen til Nevlunghavn.",
-    "intro_en": "About four and a half kilometres one way along the coastal path from Mølen to Nevlunghavn."
+    "intro_en": "About four and a half kilometres one way along the coastal path from Mølen to Nevlunghavn.",
+    "lyd": "lyd/tur10.mp3",
+    "lyd_en": "lyd/en/tur10.mp3"
    }
   },
   {
@@ -1468,22 +1470,30 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Parker på parkeringsplassen ved Mølen. Gå først rundt åtte hundre meter vestover ut til røysene og tilbake. Så følger du kyststien østover forbi Saltstein, Nevlungstranda og Oddane Sand til Havneberget og Nevlunghavn. Fra Mølen til Nevlunghavn er det rundt fire og en halv kilometer. Går du samme vei tilbake, blir det rundt ti kilometer, med lite stigning. Regn med tre til fire timer med stopp, eller ordne henting i Nevlunghavn. Stien går over rullestein, svaberg og strand. Ha gode sko, og vær forsiktig på glatt berg. Mølen er fuglefredningsområde, så hold hunden i bånd og gå ikke opp på røysene.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "Park at the car park by Mølen. First walk about eight hundred metres west out to the cairns and back. Then follow the coastal path east past Saltstein, Nevlungstranda and Oddane Sand to Havneberget and Nevlunghavn. From Mølen to Nevlunghavn is about four and a half kilometres. If you return the same way, it is about ten kilometres, with little climbing. Allow three to four hours with stops, or arrange to be picked up in Nevlunghavn. The path crosses beach pebbles, bare rock and sand. Wear good shoes and take care on slippery rock. Mølen is a bird sanctuary, so keep your dog on a lead and do not climb on the cairns."
+      "tekst_en": "Park at the car park by Mølen. First walk about eight hundred metres west out to the cairns and back. Then follow the coastal path east past Saltstein, Nevlungstranda and Oddane Sand to Havneberget and Nevlunghavn. From Mølen to Nevlunghavn is about four and a half kilometres. If you return the same way, it is about ten kilometres, with little climbing. Allow three to four hours with stops, or arrange to be picked up in Nevlunghavn. The path crosses beach pebbles, bare rock and sand. Wear good shoes and take care on slippery rock. Mølen is a bird sanctuary, so keep your dog on a lead and do not climb on the cairns.",
+      "lyd": "lyd/t10-01_1.mp3",
+      "lyd_en": "lyd/en/t10-01_1.mp3"
      },
      {
       "tittel": "Steinene fra istida",
       "tekst": "Alle de runde steinene rundt deg kom hit med isen. Da isbreen lå stille en lang stund på slutten av istida, skjøv den foran seg en vegg av stein og grus. Det er Raet, som går gjennom hele Østlandet. På Mølen vasket havet bort sanden og leira, og igjen ble bare de runde steinene. Stormene har lagt dem i voller og terrasser, én for hvert nivå havet sto på mens landet steg.",
       "tittel_en": "The stones from the Ice Age",
-      "tekst_en": "All the round stones around you came here with the ice. When the glacier stood still for a long time at the end of the Ice Age, it pushed a wall of stone and gravel in front of it. That is Raet, which runs through the whole of Eastern Norway. At Mølen the sea washed away the sand and clay, leaving only the round stones. Storms have laid them in ridges and terraces, one for each level the sea stood at while the land rose."
+      "tekst_en": "All the round stones around you came here with the ice. When the glacier stood still for a long time at the end of the Ice Age, it pushed a wall of stone and gravel in front of it. That is Raet, which runs through the whole of Eastern Norway. At Mølen the sea washed away the sand and clay, leaving only the round stones. Storms have laid them in ridges and terraces, one for each level the sea stood at while the land rose.",
+      "lyd": "lyd/t10-01_2.mp3",
+      "lyd_en": "lyd/en/t10-01_2.mp3"
      },
      {
       "tittel": "Rotary reddet Mølen",
       "tekst": "På trettitallet sto to steinknusere på Mølen og knuste steinene til singel. Maskinene slo stygge sår i landskapet. Staten fant ikke pengene til å kjøpe området. Da samlet Rotary i Larvik nesten hundre mennesker til et møte i mai nitten trettiåtte, med blant andre arkeologen A. W. Brøgger. Etter tre uker var pengene samlet inn, og en del av Mølen var kjøpt fri. I dag eies området av Oldsaksamlingen og er fredet.",
       "tittel_en": "Rotary saved Mølen",
-      "tekst_en": "In the nineteen thirties two stone crushers stood at Mølen, crushing the stones into gravel. The machines left ugly scars in the landscape. The state could not find the money to buy the area. So the Rotary club in Larvik gathered almost a hundred people for a meeting in May nineteen thirty-eight, among them the archaeologist A. W. Brøgger. Three weeks later the money had been raised and part of Mølen was bought free. Today the area belongs to the Museum of Cultural History and is protected."
+      "tekst_en": "In the nineteen thirties two stone crushers stood at Mølen, crushing the stones into gravel. The machines left ugly scars in the landscape. The state could not find the money to buy the area. So the Rotary club in Larvik gathered almost a hundred people for a meeting in May nineteen thirty-eight, among them the archaeologist A. W. Brøgger. Three weeks later the money had been raised and part of Mølen was bought free. Today the area belongs to the Museum of Cultural History and is protected.",
+      "lyd": "lyd/t10-01_3.mp3",
+      "lyd_en": "lyd/en/t10-01_3.mp3"
      }
     ],
-    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); A.W. Brøgger, Mølen i Brunlanes (1938)"
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); A.W. Brøgger, Mølen i Brunlanes (1938)",
+    "lyd": "lyd/t10-01.mp3",
+    "lyd_en": "lyd/en/t10-01.mp3"
    }
   },
   {
@@ -1507,22 +1517,30 @@
       "tittel": "Sjøkongenes graver",
       "tekst": "De eldste og største røysene ligger høyest, og er trolig fra bronsealderen, rundt ni hundre til seks hundre år før Kristus. De lengst ned mot havet kan være mye yngre, kanskje fra vikingtida. Arkeologen Brøgger mente at de store røysene langs kysten var gravene til mektige skippere, en slags sjøkonger, som levde av sjøen og leden langs land. Det krevde mange folk å bygge dem.",
       "tittel_en": "The graves of the sea kings",
-      "tekst_en": "The oldest and largest cairns lie highest, and probably date from the Bronze Age, around nine hundred to six hundred years before Christ. Those furthest down towards the sea may be much younger, perhaps from the Viking Age. The archaeologist Brøgger believed that the great cairns along the coast were the graves of powerful skippers, a kind of sea kings, who lived from the sea and the sailing route along the coast. It took many people to build them."
+      "tekst_en": "The oldest and largest cairns lie highest, and probably date from the Bronze Age, around nine hundred to six hundred years before Christ. Those furthest down towards the sea may be much younger, perhaps from the Viking Age. The archaeologist Brøgger believed that the great cairns along the coast were the graves of powerful skippers, a kind of sea kings, who lived from the sea and the sailing route along the coast. It took many people to build them.",
+      "lyd": "lyd/t10-02_1.mp3",
+      "lyd_en": "lyd/en/t10-02_1.mp3"
      },
      {
       "tittel": "Skipshaugen og krateret",
       "tekst": "Den største røysa er avlang, og ble kalt skipshaugen. Den ble målt til hundre og seksti meter lang og sju meter høy. Mange av røysene har et krater på toppen. Noen er spor etter folk som lette etter skatter. Andre ble laget av jegere som tok stein for å bygge skjul der de lå og skjøt sjøfugl om høsten. Bare én røys er så vidt undersøkt. I nitten fem fant en doktor Augstad en liten steinkiste i en av de mindre.",
       "tittel_en": "The ship mound and the crater",
-      "tekst_en": "The largest cairn is oblong and was called the ship mound. It was measured at a hundred and sixty metres long and seven metres high. Many of the cairns have a crater on top. Some are traces of people looking for treasure. Others were made by hunters who took stones to build hides where they lay and shot seabirds in the autumn. Only one cairn has been examined at all. In nineteen five a doctor Augstad found a small stone cist in one of the smaller ones."
+      "tekst_en": "The largest cairn is oblong and was called the ship mound. It was measured at a hundred and sixty metres long and seven metres high. Many of the cairns have a crater on top. Some are traces of people looking for treasure. Others were made by hunters who took stones to build hides where they lay and shot seabirds in the autumn. Only one cairn has been examined at all. In nineteen five a doctor Augstad found a small stone cist in one of the smaller ones.",
+      "lyd": "lyd/t10-02_2.mp3",
+      "lyd_en": "lyd/en/t10-02_2.mp3"
      },
      {
       "tittel": "Slaget ved Nesjar",
       "tekst": "Palmesøndag i tusen og seksten møttes to flåter her ute. Olav Haraldsson, som senere ble Olav den hellige, kjempet mot Svein jarl og stormennene Einar Tambarskjelve og Erling Skjalgsson. Olav vant, og ble konge over Norge. Slaget sto trolig i Helgeroafjorden, like innenfor Mølen.",
       "tittel_en": "The battle of Nesjar",
-      "tekst_en": "On Palm Sunday in ten sixteen two fleets met out here. Olav Haraldsson, who later became Saint Olav, fought against Earl Svein and the chieftains Einar Tambarskjelve and Erling Skjalgsson. Olav won and became king of Norway. The battle was probably fought in the Helgeroa fjord, just inside Mølen."
+      "tekst_en": "On Palm Sunday in ten sixteen two fleets met out here. Olav Haraldsson, who later became Saint Olav, fought against Earl Svein and the chieftains Einar Tambarskjelve and Erling Skjalgsson. Olav won and became king of Norway. The battle was probably fought in the Helgeroa fjord, just inside Mølen.",
+      "lyd": "lyd/t10-02_3.mp3",
+      "lyd_en": "lyd/en/t10-02_3.mp3"
      }
     ],
-    "kilde": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Riksantikvaren, Kulturminnesøk, lokalitet Mølen"
+    "kilde": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Riksantikvaren, Kulturminnesøk, lokalitet Mølen",
+    "lyd": "lyd/t10-02.mp3",
+    "lyd_en": "lyd/en/t10-02.mp3"
    }
   },
   {
@@ -1546,12 +1564,16 @@
       "tittel": "Festningen på Fugløya",
       "tekst": "Under krigen mot England, fra atten sju til atten fjorten, skulle Fugløya verne innseilingen til marinebasen Fredriksvern i Stavern. Steinene til festningen ble hentet fra Skitnerødtangen, og slaggstein kom fra Barkevik. Festningen ble lagt ned rundt atten tretti. Forfatteren Karen Sundt har skrevet en roman om livet på øya i krigsårene.",
       "tittel_en": "The fortress on Fugløya",
-      "tekst_en": "During the war against England, from eighteen seven to eighteen fourteen, Fugløya was to protect the approach to the naval base Fredriksvern in Stavern. The stones for the fortress were taken from Skitnerødtangen, and slag stone came from Barkevik. The fortress was abandoned around eighteen thirty. The author Karen Sundt has written a novel about life on the island in the war years."
+      "tekst_en": "During the war against England, from eighteen seven to eighteen fourteen, Fugløya was to protect the approach to the naval base Fredriksvern in Stavern. The stones for the fortress were taken from Skitnerødtangen, and slag stone came from Barkevik. The fortress was abandoned around eighteen thirty. The author Karen Sundt has written a novel about life on the island in the war years.",
+      "lyd": "lyd/t10-u1_1.mp3",
+      "lyd_en": "lyd/en/t10-u1_1.mp3"
      }
     ],
     "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999)",
     "utsikt": true,
-    "fra": "t10-02"
+    "fra": "t10-02",
+    "lyd": "lyd/t10-u1.mp3",
+    "lyd_en": "lyd/en/t10-u1.mp3"
    }
   },
   {
@@ -1575,10 +1597,14 @@
       "tittel": "Lava med blærer",
       "tekst": "Saltstein er basalt, en lavabergart som rant ut for rundt to hundre og femti millioner år siden. Se etter små hull i steinen. Det er blærer etter gass som boblet i den varme lavaen. I fjæra kan du også finne larvikitt, den blanke steinen med blå glans som Larvik er kjent for.",
       "tittel_en": "Lava with bubbles",
-      "tekst_en": "Saltstein is basalt, a volcanic rock that flowed out about two hundred and fifty million years ago. Look for small holes in the stone. They are bubbles left by gas in the hot lava. On the shore you can also find larvikite, the shiny stone with a blue sheen that Larvik is known for."
+      "tekst_en": "Saltstein is basalt, a volcanic rock that flowed out about two hundred and fifty million years ago. Look for small holes in the stone. They are bubbles left by gas in the hot lava. On the shore you can also find larvikite, the shiny stone with a blue sheen that Larvik is known for.",
+      "lyd": "lyd/t10-03_1.mp3",
+      "lyd_en": "lyd/en/t10-03_1.mp3"
      }
     ],
-    "kilde": "Kyststien i Larvik (1991)"
+    "kilde": "Kyststien i Larvik (1991)",
+    "lyd": "lyd/t10-03.mp3",
+    "lyd_en": "lyd/en/t10-03.mp3"
    }
   },
   {
@@ -1602,10 +1628,14 @@
       "tittel": "Kullmila og steinalderfolket",
       "tekst": "Navnet Milebakken forteller om ei kullmile, der ved ble brent sakte til trekull. Kullet var brensel for smier og jernverk. På gården Nevlungen er det funnet en boplass fra steinalderen, med redskaper av flint. Den gang lå havet høyere, og her var det strand. Skogen langs Nevlungstranda er en sjelden strandskog med svartor, og er naturreservat.",
       "tittel_en": "The charcoal kiln and the Stone Age people",
-      "tekst_en": "The name Milebakken tells of a charcoal kiln, where wood was burned slowly into charcoal. The charcoal was fuel for smithies and ironworks. On the farm Nevlungen a Stone Age settlement has been found, with tools of flint. Back then the sea was higher, and this was a beach. The forest along Nevlungstranda is a rare shore forest of black alder, and is a nature reserve."
+      "tekst_en": "The name Milebakken tells of a charcoal kiln, where wood was burned slowly into charcoal. The charcoal was fuel for smithies and ironworks. On the farm Nevlungen a Stone Age settlement has been found, with tools of flint. Back then the sea was higher, and this was a beach. The forest along Nevlungstranda is a rare shore forest of black alder, and is a nature reserve.",
+      "lyd": "lyd/t10-04_1.mp3",
+      "lyd_en": "lyd/en/t10-04_1.mp3"
      }
     ],
-    "kilde": "Kyststien i Larvik (1991)"
+    "kilde": "Kyststien i Larvik (1991)",
+    "lyd": "lyd/t10-04.mp3",
+    "lyd_en": "lyd/en/t10-04.mp3"
    }
   },
   {
@@ -1629,22 +1659,30 @@
       "tittel": "Krigen: minefeltet på stranda",
       "tekst": "Tyskerne var redde for at de allierte skulle gå i land her. Under krigen var hele Oddane Sand minelagt, og tvers over Gurvika bygde de en mur. Rester av den ses ved Sandsberget. Badegjestene kom ikke tilbake før minene var ryddet etter freden.",
       "tittel_en": "The war: the minefield on the beach",
-      "tekst_en": "The Germans feared that the Allies would land here. During the war the whole of Oddane Sand was mined, and they built a wall right across Gurvika. Remains of it can be seen by Sandsberget. Bathers did not return until the mines had been cleared after the peace."
+      "tekst_en": "The Germans feared that the Allies would land here. During the war the whole of Oddane Sand was mined, and they built a wall right across Gurvika. Remains of it can be seen by Sandsberget. Bathers did not return until the mines had been cleared after the peace.",
+      "lyd": "lyd/t10-05_1.mp3",
+      "lyd_en": "lyd/en/t10-05_1.mp3"
      },
      {
       "tittel": "Hula i Kramla",
       "tekst": "Der veien går gjennom fjellskjæringen Kramla, skjøt tyskerne ut ei stor hule inn i berget. Det sies at de ville bygge et sykehus inne i Svaraberget, og de begynte også på en inngang fra nordsida. Sykehuset ble aldri ferdig.",
       "tittel_en": "The cave in Kramla",
-      "tekst_en": "Where the road passes through the rock cutting Kramla, the Germans blasted a large cave into the rock. It is said that they wanted to build a hospital inside the mountain Svaraberget, and they also started an entrance from the north side. The hospital was never finished."
+      "tekst_en": "Where the road passes through the rock cutting Kramla, the Germans blasted a large cave into the rock. It is said that they wanted to build a hospital inside the mountain Svaraberget, and they also started an entrance from the north side. The hospital was never finished.",
+      "lyd": "lyd/t10-05_2.mp3",
+      "lyd_en": "lyd/en/t10-05_2.mp3"
      },
      {
       "tittel": "Sagn: berget som svarer",
       "tekst": "Svaraberget betyr berget som svarer. Rop mot berget, og det svarer deg. Folk har lurt på om det er ekkoet, eller om det er de underjordiske inne i berget som svarer.",
       "tittel_en": "Legend: the rock that answers",
-      "tekst_en": "Svaraberget means the rock that answers. Shout towards the rock, and it answers you. People have wondered whether it is the echo, or the hidden people inside the rock who reply."
+      "tekst_en": "Svaraberget means the rock that answers. Shout towards the rock, and it answers you. People have wondered whether it is the echo, or the hidden people inside the rock who reply.",
+      "lyd": "lyd/t10-05_3.mp3",
+      "lyd_en": "lyd/en/t10-05_3.mp3"
      }
     ],
-    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991)"
+    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991)",
+    "lyd": "lyd/t10-05.mp3",
+    "lyd_en": "lyd/en/t10-05.mp3"
    }
   },
   {
@@ -1668,16 +1706,22 @@
       "tittel": "Losenes utkikk",
       "tekst": "Losene satt her oppe og speidet etter seil. Så snart de så en skute, gjaldt det å komme først ut i losbåten, for losen som kom først, fikk jobben. Du ser fortsatt muren etter utkikkshytta. Fra atten åtte, da Danmark og Norge var i krig med Sverige og England, var berget også en del av en signallinje langs kysten. Med flagg og standere sendte de meldinger fra berg til berg.",
       "tittel_en": "The pilots' lookout",
-      "tekst_en": "The pilots sat up here watching for sails. As soon as they saw a ship, the race was on to get out first in the pilot boat, because the pilot who came first got the job. You can still see the wall of the lookout hut. From eighteen eight, when Denmark and Norway were at war with Sweden and England, the rock was also part of a signal line along the coast. With flags and pennants they sent messages from rock to rock."
+      "tekst_en": "The pilots sat up here watching for sails. As soon as they saw a ship, the race was on to get out first in the pilot boat, because the pilot who came first got the job. You can still see the wall of the lookout hut. From eighteen eight, when Denmark and Norway were at war with Sweden and England, the rock was also part of a signal line along the coast. With flags and pennants they sent messages from rock to rock.",
+      "lyd": "lyd/t10-06_1.mp3",
+      "lyd_en": "lyd/en/t10-06_1.mp3"
      },
      {
       "tittel": "Krigen: tyskernes vaktpost",
       "tekst": "Under krigen bygde tyskerne bunkere og en utkikkspost her, og de holdt vakt dag og natt under hele okkupasjonen. Herfra så de vestover til Jomfruland og Langesundsfjorden, og inn mot Larvik. Bygningene de satte opp, ble brent i nitten åttini. Og i Nevlunghavn startet en fabrikk sommeren nitten førti å lage fiskepølser, for kjøtt var det lite av.",
       "tittel_en": "The war: the German lookout",
-      "tekst_en": "During the war the Germans built bunkers and a lookout here, and kept watch day and night throughout the occupation. From here they could see west to Jomfruland and the Langesund fjord, and in towards Larvik. The buildings they put up were burned in nineteen eighty-nine. And in Nevlunghavn a factory started making fish sausages in the summer of nineteen forty, because meat was scarce."
+      "tekst_en": "During the war the Germans built bunkers and a lookout here, and kept watch day and night throughout the occupation. From here they could see west to Jomfruland and the Langesund fjord, and in towards Larvik. The buildings they put up were burned in nineteen eighty-nine. And in Nevlunghavn a factory started making fish sausages in the summer of nineteen forty, because meat was scarce.",
+      "lyd": "lyd/t10-06_2.mp3",
+      "lyd_en": "lyd/en/t10-06_2.mp3"
      }
     ],
-    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991); En spion går i land: brødrene Snefjellå"
+    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991); En spion går i land: brødrene Snefjellå",
+    "lyd": "lyd/t10-06.mp3",
+    "lyd_en": "lyd/en/t10-06.mp3"
    }
   },
   {
@@ -1701,12 +1745,16 @@
       "tittel": "Øya fra samme morene",
       "tekst": "Jomfruland er en fortsettelse av den samme moreneryggen som du har gått på i dag. Fra Havneberget kunne losene se seilene komme inn fra Skagerrak lenge før de nådde land.",
       "tittel_en": "The island from the same moraine",
-      "tekst_en": "Jomfruland is a continuation of the same moraine ridge you have walked on today. From Havneberget the pilots could see the sails coming in from the Skagerrak long before they reached land."
+      "tekst_en": "Jomfruland is a continuation of the same moraine ridge you have walked on today. From Havneberget the pilots could see the sails coming in from the Skagerrak long before they reached land.",
+      "lyd": "lyd/t10-u2_1.mp3",
+      "lyd_en": "lyd/en/t10-u2_1.mp3"
      }
     ],
     "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991)",
     "utsikt": true,
-    "fra": "t10-06"
+    "fra": "t10-06",
+    "lyd": "lyd/t10-u2.mp3",
+    "lyd_en": "lyd/en/t10-u2.mp3"
    }
   },
   {
@@ -1730,22 +1778,30 @@
       "tittel": "Losbyen",
       "tekst": "Den første losen i Nevlunghavn nevnes rundt seksten åttifem. I sytten førtitre var det fem loser her, og tidlig på attenhundretallet bodde nittien familier i bare sytten hus. Åtte av mennene var loser. Folk levde av losing, sjøfart og fiske. Losyrket var farlig. I atten åttiåtte druknet flere loser fra Nevlunghavn, og folk over hele landet samlet inn over sju tusen kroner til de etterlatte.",
       "tittel_en": "The pilot village",
-      "tekst_en": "The first pilot in Nevlunghavn is mentioned around sixteen eighty-five. In seventeen forty-three there were five pilots here, and early in the eighteen hundreds ninety-one families lived in just seventeen houses. Eight of the men were pilots. People lived from piloting, shipping and fishing. Piloting was dangerous. In eighteen eighty-eight several pilots from Nevlunghavn drowned, and people all over the country collected more than seven thousand kroner for the families left behind."
+      "tekst_en": "The first pilot in Nevlunghavn is mentioned around sixteen eighty-five. In seventeen forty-three there were five pilots here, and early in the eighteen hundreds ninety-one families lived in just seventeen houses. Eight of the men were pilots. People lived from piloting, shipping and fishing. Piloting was dangerous. In eighteen eighty-eight several pilots from Nevlunghavn drowned, and people all over the country collected more than seven thousand kroner for the families left behind.",
+      "lyd": "lyd/t10-07_1.mp3",
+      "lyd_en": "lyd/en/t10-07_1.mp3"
      },
      {
       "tittel": "Skurken: den falske losen",
       "tekst": "Ute i havet ligger Finnebåene, en undervannsrygg på åtte hundre meter med tre grunner der sjøen bryter. Den har blitt kalt en skipskirkegård. I seksten nittiseks tok en matros på seg å lose det svenske skipet Cron fra Stockholm inn. Han var ingen los, og skipet forliste ved Stavern. Matrosen møtte aldri opp i sjøretten. Han rømte om bord på et av skipene til stattholder Gyldenløve og forsvant til København. Det var slike ulykker som gjorde at losvesenet ble ordnet bedre fra sytten tjue.",
       "tittel_en": "The villain: the false pilot",
-      "tekst_en": "Out at sea lies Finnebåene, an underwater ridge eight hundred metres long with three shoals where the sea breaks. It has been called a ship graveyard. In sixteen ninety-six a sailor offered to pilot the Swedish ship Cron from Stockholm into harbour. He was no pilot, and the ship was wrecked near Stavern. The sailor never turned up at the maritime court. He fled aboard one of the ships of Governor Gyldenløve and disappeared to Copenhagen. Accidents like this were why piloting was better organised from about seventeen twenty."
+      "tekst_en": "Out at sea lies Finnebåene, an underwater ridge eight hundred metres long with three shoals where the sea breaks. It has been called a ship graveyard. In sixteen ninety-six a sailor offered to pilot the Swedish ship Cron from Stockholm into harbour. He was no pilot, and the ship was wrecked near Stavern. The sailor never turned up at the maritime court. He fled aboard one of the ships of Governor Gyldenløve and disappeared to Copenhagen. Accidents like this were why piloting was better organised from about seventeen twenty.",
+      "lyd": "lyd/t10-07_2.mp3",
+      "lyd_en": "lyd/en/t10-07_2.mp3"
      },
      {
       "tittel": "Sagn: Humlesekken",
       "tekst": "På skjæret Munken utenfor Nevlunghavn ligger en stor stein som heter Humlesekken. Sagnet forteller om to jutuler som ble uenige om en jomfru på Jomfruland. Den som kastet en stein lengst fra Jomfruland, skulle få henne. Den ene jutulens stein, Humlesekken, falt ned her ved Nevlunghavn. Men den andre jutulen var sluere, og det var ham jomfruen likte best. Han tok en mindre stein, og den fløy litt lenger øst. Noen sier det er tre slike steiner: Humlesekken, Karibakken bak Gjestgiveriet, og en innenfor Hella øst for Havnefjorden.",
       "tittel_en": "Legend: the Hop Sack",
-      "tekst_en": "On the skerry Munken outside Nevlunghavn lies a large stone called Humlesekken, the Hop Sack. The legend tells of two giants who quarrelled over a maiden on Jomfruland. Whoever threw a stone furthest from Jomfruland would win her. One giant's stone, the Hop Sack, came down here at Nevlunghavn. But the other giant was more cunning, and he was the one the maiden liked best. He took a smaller stone, and it flew a little further east. Some say there are three such stones: the Hop Sack, Karibakken behind the inn, and one inside Hella east of the harbour."
+      "tekst_en": "On the skerry Munken outside Nevlunghavn lies a large stone called Humlesekken, the Hop Sack. The legend tells of two giants who quarrelled over a maiden on Jomfruland. Whoever threw a stone furthest from Jomfruland would win her. One giant's stone, the Hop Sack, came down here at Nevlunghavn. But the other giant was more cunning, and he was the one the maiden liked best. He took a smaller stone, and it flew a little further east. Some say there are three such stones: the Hop Sack, Karibakken behind the inn, and one inside Hella east of the harbour.",
+      "lyd": "lyd/t10-07_3.mp3",
+      "lyd_en": "lyd/en/t10-07_3.mp3"
      }
     ],
-    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); Norske historiske Fortællinger, bind 1 (1897); Fredrik Jensen, Nevlunghavn – serr'u (1988)"
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); Norske historiske Fortællinger, bind 1 (1897); Fredrik Jensen, Nevlunghavn – serr'u (1988)",
+    "lyd": "lyd/t10-07.mp3",
+    "lyd_en": "lyd/en/t10-07.mp3"
    }
   },
   {
@@ -1767,7 +1823,9 @@
     "meny": [],
     "kilde": "Kyststien i Larvik (1991)",
     "utsikt": true,
-    "fra": "t10-07"
+    "fra": "t10-07",
+    "lyd": "lyd/t10-u3.mp3",
+    "lyd_en": "lyd/en/t10-u3.mp3"
    }
   },
   {
@@ -1791,16 +1849,22 @@
       "tittel": "Borgen på Haugeneåsen",
       "tekst": "Kjør fram mot Haugene østre og spør om lov. Gå langs gårdsveien rundt åsen, følg stien opp gjennom et skar til toppen av en gammel strandvoll, og ta til høyre. Snart står du ved murrestene. På nordsida ligger ti til tolv biter av muren, dels nede i kløftene, dels oppe på knausene. Murene var grunnmur for et festningsverk av stokker og staur. På de andre sidene stengte naturen selv. Fra det store platået ser du fra vest til øst over kysten av Brunlanes, Larviksfjorden og Skagerrak.",
       "tittel_en": "The fort on Haugeneåsen",
-      "tekst_en": "Drive towards Haugene østre and ask permission. Walk along the farm road round the ridge, follow the path up through a gap to the top of an old beach ridge, and turn right. Soon you reach the remains of the wall. On the north side lie ten to twelve sections of wall, some down in the clefts, some up on the knolls. The walls were foundations for a fortification of logs and stakes. On the other sides nature itself kept enemies out. From the large plateau you can see from west to east across the coast of Brunlanes, the Larvik fjord and the Skagerrak."
+      "tekst_en": "Drive towards Haugene østre and ask permission. Walk along the farm road round the ridge, follow the path up through a gap to the top of an old beach ridge, and turn right. Soon you reach the remains of the wall. On the north side lie ten to twelve sections of wall, some down in the clefts, some up on the knolls. The walls were foundations for a fortification of logs and stakes. On the other sides nature itself kept enemies out. From the large plateau you can see from west to east across the coast of Brunlanes, the Larvik fjord and the Skagerrak.",
+      "lyd": "lyd/t10-b1_1.mp3",
+      "lyd_en": "lyd/en/t10-b1_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
       "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "lyd": "lyd/t10-b1_2.mp3",
+      "lyd_en": "lyd/en/t10-b1_2.mp3"
      }
     ],
-    "kilde": "Oldtidsreiser i søndre Vestfold (1996); Riksantikvaren, Kulturminnesøk, lokalitet 22882"
+    "kilde": "Oldtidsreiser i søndre Vestfold (1996); Riksantikvaren, Kulturminnesøk, lokalitet 22882",
+    "lyd": "lyd/t10-b1.mp3",
+    "lyd_en": "lyd/en/t10-b1.mp3"
    }
   },
   {
@@ -1824,16 +1888,22 @@
       "tittel": "To groper på rad",
       "tekst": "Begge gropene er avlange og ligger i retning nord–sør, med en voll rundt. De er rundt to meter lange og en halv til tre kvart meter dype i dag. At de ligger i samme retning, tyder på at de lå i et dyretråkk der elgen gikk på langs.",
       "tittel_en": "Two pits in a row",
-      "tekst_en": "Both pits are oblong and lie north to south, with a bank around them. They are about two metres long and half to three quarters of a metre deep today. That they point in the same direction suggests they lay in an animal trail where the elk walked lengthwise."
+      "tekst_en": "Both pits are oblong and lie north to south, with a bank around them. They are about two metres long and half to three quarters of a metre deep today. That they point in the same direction suggests they lay in an animal trail where the elk walked lengthwise.",
+      "lyd": "lyd/t10-f1_1.mp3",
+      "lyd_en": "lyd/en/t10-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
       "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "lyd": "lyd/t10-f1_2.mp3",
+      "lyd_en": "lyd/en/t10-f1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 51909"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 51909",
+    "lyd": "lyd/t10-f1.mp3",
+    "lyd_en": "lyd/en/t10-f1.mp3"
    }
   }
  ]

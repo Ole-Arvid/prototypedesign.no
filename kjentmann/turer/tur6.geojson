@@ -5388,16 +5388,22 @@
       "tittel": "Borgfjellet",
       "tekst": "Borgfjellet faller bratt av på alle kanter, unntatt mot nord og nordøst. Der går en mur fra øst til vest, rundt førti meter lang og opp til ni meter bred, bygd mest av flate heller. Ved vestkanten står en varde, nesten to meter høy. Herfra kunne folk følge med på båter på fjorden.",
       "tittel_en": "The fort mountain",
-      "tekst_en": "The fort mountain drops steeply on all sides except to the north and north-east. There a wall runs from east to west, about forty metres long and up to nine metres wide, built mostly of flat slabs. By the western edge stands a cairn, almost two metres tall. From here people could watch boats on the fjord."
+      "tekst_en": "The fort mountain drops steeply on all sides except to the north and north-east. There a wall runs from east to west, about forty metres long and up to nine metres wide, built mostly of flat slabs. By the western edge stands a cairn, almost two metres tall. From here people could watch boats on the fjord.",
+      "lyd": "lyd/t6-b1_1.mp3",
+      "lyd_en": "lyd/en/t6-b1_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
       "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "lyd": "lyd/t6-b1_2.mp3",
+      "lyd_en": "lyd/en/t6-b1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 44925"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 44925",
+    "lyd": "lyd/t6-b1.mp3",
+    "lyd_en": "lyd/en/t6-b1.mp3"
    }
   },
   {
@@ -5421,16 +5427,22 @@
       "tittel": "Grava ved steinen",
       "tekst": "Dyregrava er nesten firkantet, bygd opp med steinvegger, og ligger inntil en stor jordfast stein. I dag er den grodd til med gress, mose og blåbærlyng, og bare rundt sytti centimeter dyp. Den søraustre veggen er best bevart.",
       "tittel_en": "The pit by the stone",
-      "tekst_en": "The trapping pit is almost square, lined with stone walls, and lies against a large boulder. Today it is overgrown with grass, moss and bilberry, and only about seventy centimetres deep. The south-east wall is the best preserved."
+      "tekst_en": "The trapping pit is almost square, lined with stone walls, and lies against a large boulder. Today it is overgrown with grass, moss and bilberry, and only about seventy centimetres deep. The south-east wall is the best preserved.",
+      "lyd": "lyd/t6-f1_1.mp3",
+      "lyd_en": "lyd/en/t6-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
       "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "lyd": "lyd/t6-f1_2.mp3",
+      "lyd_en": "lyd/en/t6-f1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 5457"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 5457",
+    "lyd": "lyd/t6-f1.mp3",
+    "lyd_en": "lyd/en/t6-f1.mp3"
    }
   }
  ]
