@@ -5689,7 +5689,9 @@
     "poi": true,
     "intro": "Dette stedet ligger et stykke unna turen. Et gammelt sagn fra Strand forteller om en konge på Tau som het Geirmund. Han lå i strid med kongen på Talje. For å verne seg og folket sitt bygde han ei borg på Borgåsen, og ei vaktstue på Rossåsen. En gang sto ei jente som het Gon vakt der, og hun ble drept. Etter henne heter lia Gonlia. På Holta bodde kong Grim, som rådde over Bjørheimsbygd. Han kom i hard strid med Geirmund, og slaget sto i Skredalen. Begge kongene falt. Taukongen ble gravlagt i Skredalen, mens Holtakongen ble lagt ned under åsen som siden har hett Grimsåsen.",
     "intro_en": "This place lies some way from the walk. An old legend from Strand tells of a king at Tau named Geirmund. He was at odds with the king at Talje. To protect himself and his people he built a fort on Borgåsen and a watch hut on Rossåsen. Once a girl named Gon stood guard there, and she was killed. The hillside Gonlia is named after her. At Holta lived King Grim, who ruled over Bjørheimsbygd. He fell into bitter conflict with Geirmund, and the battle was fought in Skredalen. Both kings fell. The king of Tau was buried in Skredalen, while the king of Holta was laid beneath the ridge that has been called Grimsåsen ever since.",
-    "kilde": "Strand historielag, strandhistorie.no, «Kongar i Strand»"
+    "kilde": "Strand historielag, strandhistorie.no, «Kongar i Strand»",
+    "lyd": "lyd/t6-o01.mp3",
+    "lyd_en": "lyd/en/t6-o01.mp3"
    }
   }
  ]

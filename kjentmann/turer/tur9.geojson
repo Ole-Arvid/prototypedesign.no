@@ -1455,7 +1455,9 @@
     "poi": true,
     "intro": "Dette stedet ligger et stykke unna turen. På Hovdejord bodde Ole Olsen, kalt Olav Tinne, Tinnemannen eller Ola Lensmann. Han levde fra rundt 1680 til 1765, og ble lensmann i Heddal. I 1727 var han eier av Heddal stavkirke. Navnet hans har levd i folketradisjonen på grunn av en lang og dramatisk strid med en tysk kaptein som het Nægler. Sagnet forteller at kapteinen tok hevn ved å hogge av ham den ene handa, og kastet den etter ham med ordene: Der, ta med deg labben din, Olav Tinne. For å døyve smerten trallet han på en slått, som siden ble kalt Tinnemannen. Bevarte rettsprotokoller tyder på at mye av fortellingen stemmer.",
     "intro_en": "This place lies some way from the walk. At Hovdejord lived Ole Olsen, known as Olav Tinne, Tinnemannen or Ola the Sheriff. He lived from around 1680 to 1765, and became the sheriff of Heddal. In 1727 he owned Heddal stave church. His name has lived on in folk tradition because of a long and dramatic feud with a German captain named Nægler. The legend says the captain took his revenge by cutting off one of his hands, and threw it after him with the words: There, take your paw with you, Olav Tinne. To dull the pain he hummed a fiddle tune, which has since been called Tinnemannen. Surviving court records suggest that much of the story is true.",
-    "kilde": "Store norske leksikon, «Olav Olavsson Hovdejord»; Notodden historielag, «Tinnemannen eller Ole Olsen Hovdejord-Tinne» (2022); Wikipedia (nynorsk), «Olav Hovdejord»"
+    "kilde": "Store norske leksikon, «Olav Olavsson Hovdejord»; Notodden historielag, «Tinnemannen eller Ole Olsen Hovdejord-Tinne» (2022); Wikipedia (nynorsk), «Olav Hovdejord»",
+    "lyd": "lyd/t9-o01.mp3",
+    "lyd_en": "lyd/en/t9-o01.mp3"
    }
   },
   {
@@ -1475,7 +1477,9 @@
     "poi": true,
     "intro": "Dette stedet ligger et stykke unna turen. Da kongen sendte soldater mot opprørsbøndene i 1540, forskanset bøndene seg i den trange Ambjørndalen mellom Svartdal og Hjartdal, og gikk til bakholdsangrep på soldatene. Så kom det bud om at de skulle få forhandle om fred dersom de la ned våpnene. Det gjorde de, der det i dag heter Bågalia. Men da de gikk soldatene i møte, ble de omringet, tatt til fange og ført til Hjartdal prestegård. 3. august 1540 ble 16 menn stilt for retten. 5 ble dømt til døden, og en sjette ble tvunget til å utføre henrettelsene på Bråråker. Sagnet sier at det er funnet bein der under pløying, og at folk rundt olsok har sett blå lys og skikkelser som svinger sverd.",
     "intro_en": "This place lies some way from the walk. When the king sent soldiers against the rebel farmers in 1540, the farmers dug in in the narrow valley Ambjørndalen between Svartdal and Hjartdal, and ambushed the soldiers. Then word came that they could negotiate peace if they laid down their weapons. They did so, at the place now called Bågalia. But when they went to meet the soldiers, they were surrounded, taken prisoner and led to the Hjartdal vicarage. On the 3rd of August 1540, 16 men were put on trial. 5 were sentenced to death, and a sixth was forced to carry out the executions at Bråråker. Legend says bones have been found there while ploughing, and that around St Olav's Day people have seen blue lights and figures swinging swords.",
-    "kilde": "lokalhistoriewiki.no, «Bondeopprøret 1540»; Dag Aanderaa, «Telebondens ære og kongens makt» (Hjartdal kommune 1990)"
+    "kilde": "lokalhistoriewiki.no, «Bondeopprøret 1540»; Dag Aanderaa, «Telebondens ære og kongens makt» (Hjartdal kommune 1990)",
+    "lyd": "lyd/t9-o02.mp3",
+    "lyd_en": "lyd/en/t9-o02.mp3"
    }
   }
  ]
