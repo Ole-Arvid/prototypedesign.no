@@ -8823,6 +8823,26 @@
     "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 216245"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.45265,
+     59.53182
+    ]
+   },
+   "properties": {
+    "id": "t8-s01",
+    "navn": "Ekstra: bondeopprøret i 1540",
+    "navn_en": "Extra: the peasant uprising of 1540",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Ved Gullnes i Seljord ble det i 1537 funnet kobbermalm med sølv. Kong Christian den tredje sendte tyske bergmenn fra Sachsen, ledet av bergmester Hans Glaser, for å sette i gang gruvedrift her og ved Moisberg i Fyresdal. Bøndene ble pålagt å selge varer til bergmennene, og det kom raskt til konflikt. I 1540 reiste bønder fra hele Vest-Telemark seg i opprør. Ved en rettssak på prestegården i Hjartdal 3. august 1540 ble 16 menn fra Seljord og Hjartdal stilt for retten, og 5 ble dømt til døden. Opprøret regnes som et av de blodigste bondeopprørene i Norge. Sølv fra Gullnes ble likevel brukt til den første norske daleren i 1546.",
+    "intro_en": "At Gullnes in Seljord, copper ore containing silver was found in 1537. King Christian the Third sent German miners from Saxony, led by the mining master Hans Glaser, to start mining here and at Moisberg in Fyresdal. The farmers were ordered to sell goods to the miners, and conflict soon broke out. In 1540 farmers from all over West Telemark rose in revolt. At a trial at the vicarage in Hjartdal on 3 August 1540, 16 men from Seljord and Hjartdal were brought to court, and 5 were sentenced to death. The uprising is regarded as one of the bloodiest peasant revolts in Norway. Silver from Gullnes was nevertheless used for the first Norwegian thaler in 1546.",
+    "kilde": "lokalhistoriewiki.no, «Bondeopprøret 1540» og «Gullnes kobberverk»; Store norske leksikon, «Hans Glaser»"
+   }
   }
  ]
 }
