@@ -5174,12 +5174,10 @@
       "lyd_en": "lyd/en/t6-06_2.mp3"
      },
      {
-      "tittel": "Sprekken – faller den ned?",
+      "tittel": "Geologi: sprekken – faller den ned?",
       "tekst": "Ser du den dype sprekka bakerst på platået? Frost og is har sprengt løs fjellet her i tusenvis av år, og slik fikk Preikestolen sine tre loddrette sider. Men geologene er rolige. En undersøkelse fra NTNU i tjue-atten konkluderte med at Preikestolen står trygt.",
-      "tittel_en": "The crack – will it fall?",
-      "tekst_en": "Do you see the deep crack at the back of the plateau? Frost and ice have split the rock here for thousands of years, and that is how Preikestolen got its three sheer sides. But the geologists are calm. A study from NTNU in twenty eighteen concluded that Preikestolen is stable.",
-      "lyd": "lyd/t6-06_3.mp3",
-      "lyd_en": "lyd/en/t6-06_3.mp3"
+      "tittel_en": "Geology: the crack – will it fall?",
+      "tekst_en": "Do you see the deep crack at the back of the plateau? Frost and ice have split the rock here for thousands of years, and that is how Preikestolen got its three sheer sides. But the geologists are calm. A study from NTNU in twenty eighteen concluded that Preikestolen is stable."
      },
      {
       "tittel": "Skurken: filmslaget på kanten",
@@ -5228,9 +5226,15 @@
       "tekst_en": "During the war the resistance had many hiding places in the hills around Lysefjorden. Radio transmitters were hidden under floorboards, and there was even a printing press making false papers for refugees. People feared that the Germans would send warships into Lysefjorden. Then it would be almost impossible for Allied planes to hit them, because the planes would have to fly in along the length of the fjord. Then someone had a daring idea. Could Preikestolen be blasted down into the fjord? The rock was to be charged with twenty kilos of dynamite, and the enormous wave would sink the ships. It was a desperate plan, and it could have done just as much harm to the people along the fjord. Luckily the Germans never sent a ship into Lysefjorden, and Preikestolen still stands here.",
       "lyd": "lyd/t6-06_9.mp3",
       "lyd_en": "lyd/en/t6-06_9.mp3"
+     },
+     {
+      "tittel": "Geologi: hvordan stolen ble til",
+      "tekst": "Preikestolen er granittisk gneis, rundt tusen millioner år gammel, ifølge Norges geologiske undersøkelse. Platået er rundt tjuefem ganger tjuefem meter. Det ble trolig formet ved frostsprengning for rundt ti tusen år siden, da isen trakk seg tilbake. Vann frøs i sprekkene i berget og sprengte dem videre. Tre sider av platået falt bort langs store sprekker, og igjen sto den firkantede stolen. Sprekken du ser på toppen, er av samme slag, og geologer følger med på den.",
+      "tittel_en": "Geology: how the pulpit was formed",
+      "tekst_en": "Preikestolen is granitic gneiss, about a thousand million years old, according to the Geological Survey of Norway. The plateau is roughly twenty-five by twenty-five metres. It was probably shaped by frost shattering around ten thousand years ago, when the ice retreated. Water froze in the cracks in the rock and split them further. Three sides of the plateau fell away along large cracks, leaving the square pulpit standing. The crack you see on top is of the same kind, and geologists keep an eye on it."
      }
     ],
-    "kilde": "Fjord Norway: Preikestolen; Store norske leksikon; Fjordingen 26.9.2017 og Strandbuen 5.11.1993 (Nasjonalbiblioteket); Preikestolen365.com (historie, sagnet, NTNU 2018, Mission Impossible); Fjord Norway: Vikingtid møter middelalder (Vikings sesong 2); Aamund Salveson: Folkeminne (1924), Nasjonalbiblioteket; Preikestolen – historien, folket, naturen (2008)",
+    "kilde": "Fjord Norway: Preikestolen; Store norske leksikon; Fjordingen 26.9.2017 og Strandbuen 5.11.1993 (Nasjonalbiblioteket); Preikestolen365.com (historie, sagnet, NTNU 2018, Mission Impossible); Fjord Norway: Vikingtid møter middelalder (Vikings sesong 2); Aamund Salveson: Folkeminne (1924), Nasjonalbiblioteket; Preikestolen – historien, folket, naturen (2008); NGU, berggrunnskart over Norge (N1350); Fjord Norway, «Preikestolen»; Preikestolen365, «The history of Norway's number 1 hiking icon»",
     "lyd": "lyd/t6-06.mp3",
     "lyd_en": "lyd/en/t6-06.mp3"
    }
