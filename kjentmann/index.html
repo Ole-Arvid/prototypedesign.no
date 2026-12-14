@@ -97,6 +97,7 @@ small{color:var(--mut)}
 #kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
 .kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
 .ut{width:30px;height:30px;border-radius:50%;border:3px dashed #0e7490;background:#fffffff0;font:16px/24px system-ui;text-align:center;box-shadow:0 1px 4px #0005}
+.nr.ik{font-size:14px;line-height:20px}
 .nr{width:26px;height:26px;border-radius:50%;border:3px solid #fff;color:#fff;font:600 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px #0006}
 </style>
 <div id="kart" hidden>
@@ -165,6 +166,7 @@ const KAT = {
   kulturminne:{navn:"Kulturminne",navn_en:"Heritage site",farge:"#2563eb"}, sagn:{navn:"Sagn",navn_en:"Legend",farge:"#d4a017"},
   funn:{navn:"Funnsted",navn_en:"Find site",farge:"#8d5a2b"}, gard:{navn:"Gård / bygning",navn_en:"Farm / building",farge:"#546e7a"},
   borg:{navn:"Bygdeborg",navn_en:"Hillfort",farge:"#7c2d12"}, fangst:{navn:"Fangstgrop / dyretråkk",navn_en:"Trapping pit / animal trail",farge:"#3f6212"},
+  geologi:{navn:"Geologi",navn_en:"Geology",farge:"#6b7280",ikon:"🪨"}, gruve:{navn:"Gruve / gammel industri",navn_en:"Mine / old industry",farge:"#a16207",ikon:"⚒️"}, ferdsel:{navn:"Gammel vei / ferdselsåre",navn_en:"Old road / route",farge:"#9a3412",ikon:"🛤️"},
   utsikt:{navn:"Utsikt – det du ser fra stien",navn_en:"View – what you see from the trail",farge:"#0e7490"}
 };
 // ---------- Språk: norsk / engelsk ----------
@@ -207,7 +209,7 @@ const T = (o,k) => (o && LANG!=="no" && o[k+"_"+LANG]) || (o ? o[k] : "");
 const TILE = "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png";
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const kat = k => { const x=KAT[k] || {navn:k||"Annet",navn_en:k||"Other",farge:"#555"}; return {navn:T(x,"navn"),farge:x.farge}; };
+const kat = k => { const x=KAT[k] || {navn:k||"Annet",navn_en:k||"Other",farge:"#555"}; return {navn:T(x,"navn"),farge:x.farge,ikon:x.ikon}; };
 const ls = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
 let tt; const toast = m => { $("toast").textContent=m; $("toast").style.display="block"; clearTimeout(tt); tt=setTimeout(()=>$("toast").style.display="none",4000); };
 
@@ -315,7 +317,7 @@ async function visTur(id){
     }
     nr++;
     const m=L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
-      html:`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:T(p,"navn"),keyboard:true})
+      html:`<div class="nr${kat(p.kategori).ikon?" ik":""}" style="background:${kat(p.kategori).farge}">${kat(p.kategori).ikon||nr}</div>`}),title:T(p,"navn"),keyboard:true})
       .on("click",()=>openStory(f)); if(!/^Ekstra/.test(p.navn||"")) sti.push(m); m.addTo(lag);
   });
   map.fitBounds(L.featureGroup(sti).getBounds(),{padding:[40,40]});
