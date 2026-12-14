@@ -229,8 +229,8 @@ function speakTTS(tekst){
 }
 function speak(tekst, lyd){
   stopSpeak();
-  if (lyd){ audio = new Audio(lyd); audio.play().catch(()=>speakTTS(tekst)); return; }
-  speakTTS(tekst);
+  // Bare Haldor: ingen robotstemme. Mangler lydfila, er det stille.
+  if (lyd){ audio = new Audio(lyd); audio.play().catch(()=>{}); }
 }
 
 // ---------- Fortelling i flere nivåer ----------
@@ -249,6 +249,7 @@ function node(){
   $("sCrumb").textContent=stack.slice(1).map(x=>T(x,"tittel")).join(" › ");
   $("sTxt").textContent=T(n,"tekst")||"";
   $("back").style.display=stack.length>1?"":"none";
+  $("play").style.display=T(n,"lyd")?"":"none";
   const harLyd=!n.stum || T(n,"lyd"); $("play").style.display=harLyd?"":"none"; $("stop").style.display=harLyd?"":"none";
   $("sChoices").innerHTML=(n.meny||[]).map((m,i)=>`<button data-i="${i}"${m.lenke?' class="lenke"':''}>${esc(T(m,"tittel"))}</button>`).join("");
 }
