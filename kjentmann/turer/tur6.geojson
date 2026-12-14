@@ -5529,6 +5529,66 @@
     "lyd": "lyd/t6-v1.mp3",
     "lyd_en": "lyd/en/t6-v1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.13761,
+     58.99426
+    ]
+   },
+   "properties": {
+    "id": "t6-p01",
+    "navn": "Geologi: Revsvatnmorenen",
+    "navn_en": "Geology: the Revsvatn moraine",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Den hesteskoformede ryggen nord for Revsvatnet er en endemorene. Den ble skjøvet opp av en tunge fra breen i Lysefjorden for rundt 12 000 år siden, samtidig med Raet på Østlandet. Veien inn til Preikestolhytta er skåret gjennom morenen, og her er ryggen 8 til 10 meter høy.",
+    "intro_en": "The horseshoe-shaped ridge north of Revsvatnet is an end moraine. It was pushed up by a tongue of the glacier in Lysefjorden about 12 000 years ago, at the same time as the Ra moraine in eastern Norway. The road to the Preikestolen lodge cuts through the moraine, where the ridge is 8 to 10 metres high.",
+    "kilde": "NGU, Geologisk arv"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.19695,
+     58.98986
+    ]
+   },
+   "properties": {
+    "id": "t6-p02",
+    "navn": "Geologi: Ångjuvet",
+    "navn_en": "Geology: Ångjuvet",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Ångjuvet er et juv, en trang kløft i fjellet. Grunnfjellet her er gjennomsatt av store sprekker som står nesten vinkelrett på hverandre. Langs slike sprekker har is og vann gravd ut kløfter, og det er de samme sprekkene som har gitt Preikestolen den firkantede formen.",
+    "intro_en": "Ångjuvet is a gorge, a narrow cleft in the rock. The bedrock here is cut by large fractures almost at right angles to each other. Ice and water have carved gorges along such fractures, and the same fractures gave Preikestolen its square shape.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.13906,
+     58.99867
+    ]
+   },
+   "properties": {
+    "id": "t6-p03",
+    "navn": "Geologi: Gjeldasteinen",
+    "navn_en": "Geology: Gjeldasteinen",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Gjeldasteinen er en stor stein med eget navn. Mange slike store, frittliggende steiner her i landet er flyttblokker, fraktet av isen og liggende igjen da breen smeltet.",
+    "intro_en": "Gjeldasteinen is a large boulder with its own name. Many large free-standing boulders like this in Norway are erratics, carried by the ice and left behind when the glacier melted.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister"
+   }
   }
  ]
 }
