@@ -1401,14 +1401,6 @@
     "kilde": "Fleire sagn frå fjellheimen (2006), «Haukvarpet»; Stor-Hans: eneboeren i Femundsmarka (1996), kapittel «Overtro», etter Mikkjel Fønhus, «Rein og varg»",
     "meny": [
      {
-      "tittel": "Sagn: «vårt folk» på Røvollen",
-      "tekst": "Lenger nord i marka ligger Røvollen. En sen kveld kom en mor og datter hjem dit. Utenfor sto to karer, en grå hest og en slede på skaren. Da de spurte hvem de var, var svaret bare «vårt folk». Så var alt borte, både karene, hesten og sleden. Bare høyet de hadde hatt med seg, lå igjen.",
-      "tittel_en": "Legend: «our people» at Røvollen",
-      "tekst_en": "Further north in the forest lies Røvollen. Late one evening a mother and daughter came home there. Outside stood two men, a grey horse and a sledge on the frozen snow. When they asked who they were, the only answer was «our people». Then everything vanished, the men, the horse and the sledge. Only the hay they had brought was left behind.",
-      "lyd": "lyd/t14-05_1.mp3",
-      "lyd_en": "lyd/en/t14-05_1.mp3"
-     },
-     {
       "tittel": "Sagn: kniven over senga",
       "tekst": "På ei seter i marka satt det en kniv stukket inn i veggen over senga. Forklaringen var enkel: Det var torsdag, og stål over senga holdt de underjordiske unna. Mange steder i fjellbygdene trodde folk at stål og jern var det beste vernet mot dem som bodde under jorda.",
       "tittel_en": "Legend: the knife above the bed",
@@ -1561,17 +1553,15 @@
     "navn": "Mål: Svukuriset",
     "navn_en": "Destination: Svukuriset",
     "kategori": "kulturminne",
-    "intro": "Du er framme ved Svukuriset, ved foten av Svukuen. Tidsreisen er nesten ved veis ende. Huset her har selv flyttet gjennom historien.",
-    "intro_en": "You have reached Svukuriset, at the foot of Svukuen. The time journey is nearly over. The house here has itself moved through history.",
-    "kilde": "Store norske leksikon, «Svukuriset»; Riksantikvaren, Kulturminnesøk: Lars Danielsens og Nils Danielsens boplass; Miljødirektoratet, Femundsmarka nasjonalpark; NRK, «På tur med Lars Monsen» (2005)",
+    "intro": "Du er framme ved Svukuriset, ved foten av Stor-Svuku. Tidsreisen er nesten ved veis ende. Gården her har vært seter, fjellgård og turisthytte.",
+    "intro_en": "You have reached Svukuriset, at the foot of Stor-Svuku. The time journey is nearly over. This place has been a summer farm, a mountain farm and a tourist lodge.",
+    "kilde": "DNT, «Svukuriset 100 år» (2026); Store norske leksikon, «Svukuriset»; Riksantikvaren, Kulturminnesøk: Lars Danielsens og Nils Danielsens boplass; Miljødirektoratet, Femundsmarka nasjonalpark; NRK, «På tur med Lars Monsen» (2005)",
     "meny": [
      {
-      "tittel": "Huset som flyttet hit",
-      "tekst": "Da smeltehytta ved Femundshytta ble lagt ned i 1822, ble mange av husene flyttet. Småbruket Ryen ble tatt ned og satt opp igjen her av Ole Eriksen. Navnet Svukuriset kommer av fjellet Svukuen og ordet «ris», som betyr krattskog. Senere ble stedet kjøpt av Den Norske Turistforening.",
-      "tittel_en": "The house that moved here",
-      "tekst_en": "When the smelting works at Femundshytta closed in 1822, many of the houses were moved. The smallholding Ryen was taken down and put up again here by Ole Eriksen. The name Svukuriset comes from the mountain Svukuen and the word «ris», meaning scrub forest. Later the place was bought by the Norwegian Trekking Association.",
-      "lyd": "lyd/t14-08_1.mp3",
-      "lyd_en": "lyd/en/t14-08_1.mp3"
+      "tittel": "Fra seter til turisthytte",
+      "tekst": "Svukuriset var opprinnelig seteren til Ole Eriksen, som bodde på Ryen-gården ved Femundshytta. I 1834 flyttet han hit for godt og gjorde setra om til gård. Senere ble eiendommen delt i nordre og søndre Svukuriset. I 1926 kjøpte Den Norske Turistforening Søndre Svukuriset for 12 000 kroner, fordi Jotunheimen og Hardangervidda ble for fulle om sommeren. I 2026 er det 100 år siden. Navnet kommer av fjellet Svukuen og ordet «ris», som betyr krattskog.",
+      "tittel_en": "From summer farm to tourist lodge",
+      "tekst_en": "Svukuriset was originally the summer farm of Ole Eriksen, who lived on the Ryen farm at Femundshytta. In 1834 he moved here for good and turned the summer farm into a proper farm. Later the property was divided into northern and southern Svukuriset. In 1926 the Norwegian Trekking Association bought Southern Svukuriset for 12,000 kroner, because Jotunheimen and Hardangervidda were getting too crowded in summer. In 2026 that was 100 years ago. The name comes from the mountain Svukuen and the word «ris», meaning scrub forest."
      },
      {
       "tittel": "Daniel Mortenson og Svahke",
@@ -1597,9 +1587,7 @@
       "lyd": "lyd/t14-08_4.mp3",
       "lyd_en": "lyd/en/t14-08_4.mp3"
      }
-    ],
-    "lyd": "lyd/t14-08.mp3",
-    "lyd_en": "lyd/en/t14-08.mp3"
+    ]
    }
   },
   {
