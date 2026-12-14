@@ -2505,19 +2505,19 @@
       "tekst_en": "We have not found any known robber story from Rustankollen. But hillforts are often called thieves' forts. Later generations believed that robbers and thieves had lived on the steep summits with walls. In reality the forts were probably places of refuge for ordinary people in times of unrest."
      },
      {
-      "tittel": "Krigen 1945: overrasket ved Rustan",
-      "tekst": "Rett sør for Rustankollen lå setra på vestre Rustan. Ifølge Gjerpen historielag ble en flokk fra hjemmefronten overrasket av tyskerne her, rett før freden i 1945. Vi vet ennå ikke mer om hva som skjedde. Kjenner du historien, vil vi gjerne høre den.",
-      "tittel_en": "The war, 1945: surprised at Rustan",
-      "tekst_en": "Just south of Rustankollen lay the summer farm of western Rustan. According to the Gjerpen historical society, a group from the home front was surprised by the Germans here, just before peace came in 1945. We do not yet know more about what happened. If you know the story, we would love to hear it."
-     },
-     {
       "tittel": "Navnet Gullkistekleivane",
       "tekst": "Langs stien mot Rustansetra finner du et navn som lokker: Gullkistekleivane, kleivene med gullkista. Ingen av kildene vi har funnet, forklarer navnet. Kanskje skjuler det seg et gammelt sagn om en skatt?",
       "tittel_en": "The name Gullkistekleivane",
       "tekst_en": "Along the path towards the Rustan summer farm you find a name that tempts: Gullkistekleivane, the clefts of the gold chest. None of the sources we have found explain the name. Perhaps an old legend about a treasure lies behind it?"
+     },
+     {
+      "tittel": "Våren på Rustan",
+      "tekst": "Kom hit i mai. Da er liene opp mot Gaupåsen dekket av hvitveis som et hvitt teppe, og langs bekken lyser gule bekkeblom. Ved den gamle husmannsplassen på Gaupåsen vokser marianøkleblom, og langs stien står fioler og maigull. Fra toppen ser du Børsesjø og hele Gjerpendalen.",
+      "tittel_en": "Spring at Rustan",
+      "tekst_en": "Come here in May. Then the slopes up towards Gaupåsen are covered in wood anemones like a white carpet, and yellow marsh marigolds shine along the stream. By the old crofter's holding at Gaupåsen grow cowslips, and violets and golden saxifrage line the path. From the top you can see Børsesjø and the whole Gjerpen valley."
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073; Torgeir Strand: «Oppdagelsen av Rustankollen bygdeborg», Årbok STT 1977–78 (skiensatlas.org); Gjerpen historielag: Rustantur 26.5.2019; Halvor J. Sandsdalen i Varden 1.8.1959 (gamlegjerpen.no); Store norske leksikon: bygdeborg"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073; Torgeir Strand: «Oppdagelsen av Rustankollen bygdeborg», Årbok STT 1977–78 (skiensatlas.org); Gjerpen historielag: Rustantur 26.5.2019; Halvor J. Sandsdalen i Varden 1.8.1959 (gamlegjerpen.no); Store norske leksikon: bygdeborg; Øyvind Valle: «Blomsterrapport fra Rustan», Telemarksavisa 1.6.1996 (Nasjonalbiblioteket)"
    }
   },
   {
@@ -2777,6 +2777,40 @@
     "intro": "Rundt 3,1 kilometer mot vest ligger Gjerpen kirke. Den første steinkirka her ble bygd rundt 1150. Gjerpen har gitt navn til hele bygda.",
     "intro_en": "About 3.1 kilometres to the west lies Gjerpen church. The first stone church here was built around 1150. Gjerpen has given its name to the whole district.",
     "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Gjerpen kirkested"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.662262,
+     59.217357
+    ]
+   },
+   "properties": {
+    "id": "t12-k1",
+    "navn": "Ekstra: krigen ved Rustaden",
+    "navn_en": "Extra: the war at Rustaden",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Her, rett sør for Rustankollen, lå setra på vestre Rustan, også kalt Rustaden. I de siste dagene av krigen i mai 1945 ble en flokk fra hjemmefronten overrasket av tyskerne her.",
+    "intro_en": "Here, just south of Rustankollen, lay the summer farm of western Rustan, also called Rustaden. In the last days of the war in May 1945, a group from the home front was surprised by the Germans here.",
+    "meny": [
+     {
+      "tittel": "Krigen 1945: overrasket ved Rustan",
+      "tekst": "Gjerpen historielag forteller at en flokk fra hjemmefronten ble overrasket av tyskerne ved setra på vestre Rustan, rett før freden i 1945. Vi vet ennå ikke mer om hva som skjedde her. Kjenner du historien, vil vi gjerne høre den.",
+      "tittel_en": "The war, 1945: surprised at Rustan",
+      "tekst_en": "The Gjerpen historical society tells that a group from the home front was surprised by the Germans at the summer farm of western Rustan, just before peace came in 1945. We do not yet know more about what happened here. If you know the story, we would love to hear it."
+     },
+     {
+      "tittel": "Krigen: den siste krigshandlingen i Norge",
+      "tekst": "Inne på Mofjellet i Gjerpen hadde sabotasjegruppa i Milorg D 17 basen sin på Mofjellstulen fra høsten 1944. Lederen var Kjell Staal Eggen. Herfra sprengte gruppa jernbanebrua på Nisterud i mars 1945, som en del av «Operasjon Betongblanding». Natt til 5. mai 1945, klokka fire om morgenen, ble skogsarbeideren Harald Aas vekket av SS-soldater og fikk et geværmunning i ryggen. Han skulle vise vei til stulen. Først lurte han dem til ei annen, tom hytte. Så ventet han med å si fra til tyskerne sto helt inne på vollen, så de ikke rakk å omringe hytta. De 4 mennene inne så hjelmene over bakkekammen, skjøt ei kraftig salve og kom seg unna. En SS-soldat ble drept, og tyskerne brente hytta. Dette regnes som den siste virkelige krigshandlingen på norsk jord. 3 dager seinere var Norge fritt.",
+      "tittel_en": "The war: the last act of war in Norway",
+      "tekst_en": "Up on Mofjellet in Gjerpen, the Milorg D 17 sabotage group had its base at Mofjellstulen from the autumn of 1944. The leader was Kjell Staal Eggen. From here the group blew up the railway bridge at Nisterud in March 1945, as part of «Operation Concrete Mix». On the night of 5 May 1945, at four in the morning, the forest worker Harald Aas was woken by SS soldiers and felt a rifle barrel in his back. He was to show them the way to the hut. First he tricked them to another, empty hut. Then he waited to give warning until the Germans were right on the meadow, so they had no time to surround the hut. The 4 men inside saw the helmets above the ridge, fired a heavy volley and got away. One SS soldier was killed, and the Germans burned the hut. This is regarded as the last real act of war on Norwegian soil. 3 days later Norway was free."
+     }
+    ],
+    "kilde": "Gjerpen historielag: Rustantur 26.5.2019; Trond Røsand: «Den siste krigshandling i Norge», Telemark Arbeiderblad 17.4.1985 (Nasjonalbiblioteket); Kartverket stedsnavn: Rustaden"
    }
   }
  ]
