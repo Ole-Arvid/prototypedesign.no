@@ -1795,6 +1795,12 @@
     "intro_en": "Just west of you, the steep slopes below Helgenotra rise towards Tåråfjell. These are mountains that poets and legends have dwelt on for hundreds of years.",
     "meny": [
      {
+      "tittel": "Sagn: Helga som ble bergtatt",
+      "tekst": "På nordre Tveiten sto det ei svær eik som folk så på som hellig. Julaften bar de mat ut til rota, for å stå på god fot med haugfolket. Tveiten hadde bare ei datter, Helga, den vakreste jenta i bygda. Mange rike gardsgutter fridde, men hun sa nei. En sommerkveld hørte hun en underlig, lokkende klang fra eika. Der sto en ung mann i fin drakt og spilte harpe. Han gikk opp over tunet, liene og heia, og spilte hele veien. Helga fulgte etter som i trance. Faren våknet, fulgte sporene i duggen opp til fjellet med stridsøksa, og så henne gå inn gjennom en høy dør i fjellet. Døra smalt igjen. Han hogg et merke i berget med øksa. Presten lånte ham ei kirkeklokke, og naboene hjalp ham å henge den opp ved merket. Da de ringte, hylte trollene inne i fjellet. Fjellet åpnet seg, og Helga kom ut, blek, med ei gyllen brudekrone med edelsteiner. Hun løp hjem uten et ord. Men i det samme brast tauet, klokka falt ned i ura og knustes, og Helga forsvant igjen. Siden har fjellet hett Helgenotra, og fjellet der klokka hang, heter Klokksfjell. Sagnet sier at Helga fortsatt er inne i fjellet.",
+      "tittel_en": "Legend: Helga who was taken into the mountain",
+      "tekst_en": "At northern Tveiten stood a huge oak that people regarded as sacred. On Christmas Eve they carried food out to its roots to stay on good terms with the mound folk. Tveiten had only one daughter, Helga, the most beautiful girl in the valley. Many rich farm boys proposed, but she said no. One summer evening she heard a strange, alluring sound from the oak. A young man in fine clothes stood there playing a harp. He walked up across the farmyard, the slopes and the moor, playing all the way. Helga followed as if in a trance. Her father woke, followed the tracks in the dew up to the mountain with his battle-axe, and saw her walk in through a tall door in the rock. The door slammed shut. He cut a mark in the rock with his axe. The priest lent him a church bell, and the neighbours helped him hang it by the mark. When they rang it, the trolls howled inside the mountain. The mountain opened, and Helga came out, pale, wearing a golden bridal crown set with jewels. She ran home without a word. But at that moment the rope broke, the bell fell into the scree and shattered, and Helga vanished again. Ever since, the mountain has been called Helgenotra, and the mountain where the bell hung is called Klokksfjell. The legend says Helga is still inside the mountain."
+     },
+     {
       "tittel": "Sagn: trollet Finn og Heddal stavkirke",
       "tekst": "Sagnet forteller at 5 bønder i Heddal ville bygge kirke. En fremmed mann tilbød seg å bygge den. Som lønn måtte bonden Raud Rygi enten hente sola og månen ned fra himmelen, gi ham hjerteblodet sitt, eller gjette navnet hans. Raud valgte navnet. Kirka vokste fort, natt etter natt. Den siste dagen gikk Raud fortvilet rundt på jordene. Ved Svintruberget hørte han ei kvinne synge om Finn, som snart skulle komme med månen. Da den fremmede kom for å vise fram kirka, ropte Raud navnet hans: Finn! Det var et bergtroll. Fordi Finn ikke tålte lyden av kirkeklokker, flyttet han med familien sin til Himingen på Lifjell.",
       "tittel_en": "Legend: the troll Finn and Heddal stave church",
@@ -1811,7 +1817,7 @@
       "lyd_en": "lyd/en/t13-05_2.mp3"
      }
     ],
-    "kilde": "Heddal stavkirke, «Sagnet om Heddal stavkirke» (heddalstavkirke.no); Ingrid S. Rodahl, «I skuggen av Tåråfjell», Notodden historielag årsskrift 2005",
+    "kilde": "Heddal stavkirke, «Sagnet om Heddal stavkirke» (heddalstavkirke.no); Ingrid S. Rodahl, «I skuggen av Tåråfjell», Notodden historielag årsskrift 2005; Notodden historielag: «Helgenotra – sagn fra Heddal» (etter Norske Sagn 1888 og 1902)",
     "lyd": "lyd/t13-05.mp3",
     "lyd_en": "lyd/en/t13-05.mp3"
    }
@@ -2180,6 +2186,46 @@
     "kilde": "skisprungschanzen.com (Tveitanbakken, Notodden); DNT, Kjentmannsmerket Notodden 2020–2021; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Store norske leksikon, «tungtvannsaksjonen»; lokalhistoriewiki.no, «DF Hydro» og «Marie Hillestad»; «Lamplight»: krig og motstand i Notodden/Øvre Telemark 1940–45 (Notodden & omegn heimefrontmuseum, 2015)",
     "lyd": "lyd/t13-tm.mp3",
     "lyd_en": "lyd/en/t13-tm.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.19129,
+     59.51619
+    ]
+   },
+   "properties": {
+    "id": "t13-l1",
+    "navn": "Ekstra: Krystallhula? LiDAR-spor 1",
+    "navn_en": "Extra: The crystal cave? LiDAR clue 1",
+    "kategori": "lidar",
+    "poi": true,
+    "intro": "Uverifisert. Lokalkjente forteller om ei krystallhule ved Helgenotra, men den er ikke beskrevet i noen kilde vi har funnet. Laseren viser en dyp, mørk lomme i den bratte fjellsida her, rundt 3,5 meter dyp. Det kan være ei hule, en nisje under et overheng eller bare ei kløft. Gå forsiktig, fjellsida er bratt.",
+    "intro_en": "Unverified. Local people tell of a crystal cave by Helgenotra, but it is not described in any source we have found. The laser shows a deep, dark pocket in the steep rock face here, about 3.5 metres deep. It may be a cave, a niche under an overhang or just a cleft. Take care, the slope is steep.",
+    "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; lokalkjente i Heddal"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.18968,
+     59.51539
+    ]
+   },
+   "properties": {
+    "id": "t13-l2",
+    "navn": "Ekstra: Krystallhula? LiDAR-spor 2",
+    "navn_en": "Extra: The crystal cave? LiDAR clue 2",
+    "kategori": "lidar",
+    "poi": true,
+    "intro": "Uverifisert. En smal, dyp sprekk i stupet, rundt 3 meter dyp ifølge laseren. Kanskje er det her inngangen til krystallhula ligger, eller døra som Helga gikk inn gjennom i sagnet? Gå forsiktig, og aldri alene inn i ei hule.",
+    "intro_en": "Unverified. A narrow, deep crack in the cliff, about 3 metres deep according to the laser. Perhaps this is where the entrance to the crystal cave lies, or the door Helga walked through in the legend? Take care, and never enter a cave alone.",
+    "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; lokalkjente i Heddal"
    }
   }
  ]
