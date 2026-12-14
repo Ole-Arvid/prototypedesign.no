@@ -94,6 +94,7 @@ small{color:var(--mut)}
 #nTekst{flex:1;line-height:1.25}#nTekst small{display:block;color:#4b534e;font-size:12px}
 #kmKnapp.on{background:#7c2d12;color:#fff}
 #kmLegende{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:950;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px #0004;font-size:14px;max-width:70vw}
+#kmLegende h4{margin:6px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#555}#kmLegende .ln{display:inline-block;width:22px;height:0;border-top:3px dashed}#kmLegende .ind{padding-left:18px}#kmLegende{max-height:70vh;overflow:auto}
 #kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
 .kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
 .ut{width:30px;height:30px;border-radius:50%;border:3px dashed #0e7490;background:#fffffff0;font:16px/24px system-ui;text-align:center;box-shadow:0 1px 4px #0005}
@@ -176,7 +177,7 @@ const S = {
   steg3:"Trykk på prikken, lytt, og velg selv hva du vil høre mer om.",
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Kildene og hvem som merker stien, står under «Om turen» på hver tur.", naerKnapp:"📍 Vis nærmeste turer først", naerHent:"Finner posisjonen din …", unna:k=>k<1?"under 1 km unna":k<10?k.toFixed(1).replace(".",",")+" km unna":Math.round(k)+" km unna", naerFeil:"Fant ikke posisjonen. Turene står i vanlig rekkefølge.",
   fKnapp:"✍️ Foreslå en tur", fTittel:"Foreslå en tur", fHjelp:"Kjenner du en tur med historie langs veien? Fortell oss om den. Vi leser alle forslagene, og de beste blir nye turer i Kjentmann.", fSted:"Sted og navn på turen", fStart:"Hvor starter turen? (adresse, parkering eller koordinater)", fPos:"📍 Bruk der jeg står nå", fOm:"Hva er historien? Gamle hus, ruiner, sagn, folk som bodde der …", fKilder:"Kilder eller lenker (valgfritt)", fNavn:"Navnet ditt (valgfritt)", fSend:"Send forslaget", fAvbryt:"Avbryt", fEpost:"Når du trykker «Send forslaget», åpnes e-postappen din med forslaget ferdig utfylt til kjentmann@prototypedesign.no. Du trykker selv på send.", fEmne:"Turforslag til Kjentmann: ",
-  turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.",
+  turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.", lagKm:"Kulturminner (prikker)", lagLinjer:"Linjer", lagVei:"Gamle veier", lagKonge:"Kongeveien", lagPoi:"Interessepunkter",
   kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
@@ -191,7 +192,7 @@ const S = {
   steg3:"Tap a dot, listen, and choose what you want to hear more about.",
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). The sources and who marks the trail are listed under “About the tour” for each tour.", naerKnapp:"📍 Show nearest tours first", naerHent:"Finding your position …", unna:k=>k<1?"less than 1 km away":k<10?k.toFixed(1)+" km away":Math.round(k)+" km away", naerFeil:"Could not find your position. The tours are shown in the usual order.",
   fKnapp:"✍️ Suggest a tour", fTittel:"Suggest a tour", fHjelp:"Do you know a walk with history along the way? Tell us about it. We read every suggestion, and the best ones become new Kjentmann tours.", fSted:"Place and name of the tour", fStart:"Where does the tour start? (address, car park or coordinates)", fPos:"📍 Use where I am now", fOm:"What is the story? Old houses, ruins, legends, people who lived there …", fKilder:"Sources or links (optional)", fNavn:"Your name (optional)", fSend:"Send suggestion", fAvbryt:"Cancel", fEpost:"When you tap “Send suggestion”, your e-mail app opens with the suggestion filled in, addressed to kjentmann@prototypedesign.no. You press send yourself.", fEmne:"Tour suggestion for Kjentmann: ",
-  turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.",
+  turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.", lagKm:"Heritage sites (dots)", lagLinjer:"Lines", lagVei:"Old roads", lagKonge:"The King's Road", lagPoi:"Points of interest",
   kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
@@ -301,11 +302,22 @@ async function visTur(id){
   setTimeout(()=>map.invalidateSize(),50);
   try{ data = await (await fetch(tur.fil)).json(); }
   catch(e){ toast(s_("ingenTur")); return; }
+  tegnTur(true);
+}
+let skjult=new Set((ls.get("kjentmann.lagSkjult")||"").split(",").filter(Boolean));
+const LINJE={gammelvei:{nokkel:"vei",farge:"#111",vekt:3,strek:"2 7"},kongevei:{nokkel:"konge",farge:"#d4a017",vekt:5,strek:"3 9"}};
+function tegnTur(tilpass){
+  if(!data) return;
   lag.clearLayers(); let nr=0; const sti=[];
   const pkt=id=>data.features.find(x=>x.properties&&x.properties.id===id);
   data.features.forEach(f=>{
     const p=f.properties;
     if (f.geometry.type==="LineString"){
+      const lt=LINJE[p.linje];
+      if(lt){ if(skjult.has(lt.nokkel)) return;
+        L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{color:lt.farge,weight:lt.vekt,opacity:.9,dashArray:lt.strek,lineCap:"round"})
+          .on("click",()=>openStory({properties:{navn:p.navn,navn_en:p.navn_en||p.navn,intro:p.info,intro_en:p.info_en||p.info,lyd:p.lyd,lyd_en:p.lyd_en,kilde:p.kilde,kategori:"ferdsel"}})).addTo(lag);
+        return; }
       sti.push(L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{color:"#d62828",weight:5,opacity:.85,dashArray:"10 6"}).addTo(lag)); return;
     }
     const [lon,lat]=f.geometry.coordinates;
@@ -317,13 +329,14 @@ async function visTur(id){
     }
     const ik=kat(p.kategori).ikon;
     if(!ik) nr++;
+    if(ik && skjult.has("poi:"+p.kategori)) return;
     const st=ik?36:26;
     const m=L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[st,st],iconAnchor:ik?[18,43]:[13,13],
       html:ik?`<div class="poi" style="border-color:${kat(p.kategori).farge}"><span>${ik}</span></div>`
              :`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:T(p,"navn"),keyboard:true,zIndexOffset:ik?1000:0})
       .on("click",()=>openStory(f)); if(!/^Ekstra/.test(p.navn||"")) sti.push(m); m.addTo(lag);
   });
-  map.fitBounds(L.featureGroup(sti).getBounds(),{padding:[40,40]});
+  if(tilpass && sti.length) map.fitBounds(L.featureGroup(sti).getBounds(),{padding:[40,40]});
 }
 $("omTuren").onclick=()=>{
   if(!tur) return;
@@ -374,19 +387,29 @@ async function kmApne(p){
     katHtml:()=>`<span class="dot" style="background:${KM_FARGE[p.gruppe]}"></span>${esc(p.art)} · ${esc(LANG==="en"?(VERN_EN[p.vern]||p.vern):p.vern)}`}});
 }
 window.kjentmannKM=kmApne;
+let kmApen=false;
 function kmLegende(){
-  const el=$("kmLegende"); el.hidden=!kmPaa; if(!kmPaa) return;
-  el.innerHTML=Object.keys(KM_FARGE).map(g=>`<label><input type="checkbox" data-g="${g}" ${kmSkjult.has(g)?"":"checked"}><span class="dot" style="background:${KM_FARGE[g]}"></span>${esc(s_("kmGrupper")[g])}</label>`).join("");
+  const el=$("kmLegende"); el.hidden=!kmApen;
+  $("kmKnapp").classList.toggle("on",kmApen||kmPaa); $("kmKnapp").setAttribute("aria-pressed",kmApen);
+  if(!kmApen) return;
+  const cb=(attr,paa,inn)=>`<label><input type="checkbox" ${attr} ${paa?"checked":""}>${inn}</label>`;
+  let h=cb('data-k="km"',kmPaa,`🏺 ${esc(s_("lagKm"))}`);
+  if(kmPaa) h+='<div class="ind">'+Object.keys(KM_FARGE).map(g=>cb(`data-g="${g}"`,!kmSkjult.has(g),`<span class="dot" style="background:${KM_FARGE[g]}"></span>${esc(s_("kmGrupper")[g])}`)).join("")+'</div>';
+  h+=`<h4>${esc(s_("lagLinjer"))}</h4>`+cb('data-l="vei"',!skjult.has("vei"),`<span class="ln" style="border-color:#111"></span>${esc(s_("lagVei"))}`)
+    +cb('data-l="konge"',!skjult.has("konge"),`<span class="ln" style="border-color:#d4a017"></span>${esc(s_("lagKonge"))}`);
+  h+=`<h4>${esc(s_("lagPoi"))}</h4>`+Object.keys(KAT).filter(k=>KAT[k].ikon).map(k=>cb(`data-l="poi:${k}"`,!skjult.has("poi:"+k),`${KAT[k].ikon} ${esc(kat(k).navn)}`)).join("");
+  el.innerHTML=h;
 }
-$("kmLegende").onchange=e=>{ const g=e.target.dataset.g; if(!g) return;
-  e.target.checked?kmSkjult.delete(g):kmSkjult.add(g); ls.set("kjentmann.kmSkjult",[...kmSkjult].join(",")); kmTegn(); };
+$("kmLegende").onchange=e=>{ const t=e.target, g=t.dataset.g, l=t.dataset.l;
+  if(t.dataset.k==="km"){ kmSett(t.checked); return; }
+  if(g){ t.checked?kmSkjult.delete(g):kmSkjult.add(g); ls.set("kjentmann.kmSkjult",[...kmSkjult].join(",")); kmTegn(); return; }
+  if(l){ t.checked?skjult.delete(l):skjult.add(l); ls.set("kjentmann.lagSkjult",[...skjult].join(",")); tegnTur(false); } };
 async function kmSett(paa){
   kmPaa=paa; ls.set("kjentmann.km",paa?"1":"0");
-  $("kmKnapp").classList.toggle("on",paa); $("kmKnapp").setAttribute("aria-pressed",paa);
-  if(paa && !kmData){ try{ kmData=await (await fetch(KM_FIL)).json(); }catch(e){ toast(s_("kmIngen")); kmPaa=false; $("kmKnapp").classList.remove("on"); return; } }
+  if(paa && !kmData){ try{ kmData=await (await fetch(KM_FIL)).json(); }catch(e){ toast(s_("kmIngen")); kmPaa=false; kmLegende(); return; } }
   kmTegn(); kmLegende();
 }
-$("kmKnapp").onclick=()=>kmSett(!kmPaa);
+$("kmKnapp").onclick=()=>{ kmApen=!kmApen; kmLegende(); };
 
 // ---------- GPS og varsel ----------
 let watch=null, meMarker=null, varslet=new Set(), autoLes=false;
