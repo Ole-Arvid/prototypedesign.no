@@ -1475,12 +1475,10 @@
       "lyd_en": "lyd/en/t10-01_1.mp3"
      },
      {
-      "tittel": "Steinene fra istida",
+      "tittel": "Geologi: steinene fra istida",
       "tekst": "Alle de runde steinene rundt deg kom hit med isen. Da isbreen lå stille en lang stund på slutten av istida, skjøv den foran seg en vegg av stein og grus. Det er Raet, som går gjennom hele Østlandet. På Mølen vasket havet bort sanden og leira, og igjen ble bare de runde steinene. Stormene har lagt dem i voller og terrasser, én for hvert nivå havet sto på mens landet steg.",
-      "tittel_en": "The stones from the Ice Age",
-      "tekst_en": "All the round stones around you came here with the ice. When the glacier stood still for a long time at the end of the Ice Age, it pushed a wall of stone and gravel in front of it. That is Raet, which runs through the whole of Eastern Norway. At Mølen the sea washed away the sand and clay, leaving only the round stones. Storms have laid them in ridges and terraces, one for each level the sea stood at while the land rose.",
-      "lyd": "lyd/t10-01_2.mp3",
-      "lyd_en": "lyd/en/t10-01_2.mp3"
+      "tittel_en": "Geology: the stones from the Ice Age",
+      "tekst_en": "All the round stones around you came here with the ice. When the glacier stood still for a long time at the end of the Ice Age, it pushed a wall of stone and gravel in front of it. That is Raet, which runs through the whole of Eastern Norway. At Mølen the sea washed away the sand and clay, leaving only the round stones. Storms have laid them in ridges and terraces, one for each level the sea stood at while the land rose."
      },
      {
       "tittel": "Rotary reddet Mølen",
@@ -1594,12 +1592,10 @@
     "intro_en": "The rock here is called Saltstein. It is not granite or gneiss like elsewhere on this coast, but lava.",
     "meny": [
      {
-      "tittel": "Lava med blærer",
+      "tittel": "Geologi: lava med blærer",
       "tekst": "Saltstein er basalt, en lavabergart som rant ut for rundt to hundre og femti millioner år siden. Se etter små hull i steinen. Det er blærer etter gass som boblet i den varme lavaen. I fjæra kan du også finne larvikitt, den blanke steinen med blå glans som Larvik er kjent for.",
-      "tittel_en": "Lava with bubbles",
-      "tekst_en": "Saltstein is basalt, a volcanic rock that flowed out about two hundred and fifty million years ago. Look for small holes in the stone. They are bubbles left by gas in the hot lava. On the shore you can also find larvikite, the shiny stone with a blue sheen that Larvik is known for.",
-      "lyd": "lyd/t10-03_1.mp3",
-      "lyd_en": "lyd/en/t10-03_1.mp3"
+      "tittel_en": "Geology: lava with bubbles",
+      "tekst_en": "Saltstein is basalt, a volcanic rock that flowed out about two hundred and fifty million years ago. Look for small holes in the stone. They are bubbles left by gas in the hot lava. On the shore you can also find larvikite, the shiny stone with a blue sheen that Larvik is known for."
      }
     ],
     "kilde": "Kyststien i Larvik (1991)",

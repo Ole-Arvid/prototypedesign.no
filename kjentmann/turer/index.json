@@ -304,5 +304,30 @@
   "lyd": "lyd/om-tur10.mp3",
   "lyd_en": "lyd/en/om-tur10.mp3",
   "fliser": "lokal"
+ },
+ {
+  "id": "tur11",
+  "navn": "Murukleivhola i Kvassfjell",
+  "kort": "Ca. 7,8 km tur-retur · gammel ferdselsveg, ca. 300 høydemeter · start nederst på Skarsvegen i Svartdal",
+  "start": "Nedre ende av Skarsvegen ved Svartdalsvegen, Svartdal (Seljord)",
+  "intro": "I stortyven Murukleivens fotspor opp den eldgamle Skarsvegen, vegen til Hardanger. Lensmannen i skogen ved Primkleiv, maleren på Hitås, slåtten fra Skardsnuten, Satanskviten, flyet på Skorve og hula under Kvassfjell der Murukleiven gjemte seg – og kanskje skatten sin.",
+  "fil": "turer/tur11.geojson",
+  "senter": [
+   59.607,
+   8.5
+  ],
+  "navn_en": "Murukleiven's cave in Kvassfjell",
+  "kort_en": "About 7.8 km return · old track, about 300 m of climbing · start at the lower end of Skarsvegen in Svartdal",
+  "start_en": "Lower end of Skarsvegen by Svartdalsvegen, Svartdal (Seljord)",
+  "intro_en": "In the footsteps of the master thief Murukleiven up the ancient Skarsvegen, the road to Hardanger. The sheriff in the forest at Primkleiv, the painter at Hitås, the fiddle tune from Skardsnuten, Satanskviten, the plane on Skorve and the cave below Kvassfjell where Murukleiven hid – and perhaps his treasure.",
+  "startpunkt": [
+   59.5976,
+   8.52614
+  ],
+  "sted": "Svartdal, Seljord",
+  "sted_en": "Svartdal, Seljord",
+  "fylke": "Telemark",
+  "kilder": "Streif langs Sogevegen (2023); Blefjell (2004) etter Svein T. Lande (1961); Kjell Kleivane i Notodden historielags årsskrift 2014; Kjetil A. Flatin (1923); NGU berggrunnskart; Riksantikvaren; Kartverket. Lest via Nasjonalbiblioteket.",
+  "kilder_en": "Streif langs Sogevegen (2023); Blefjell (2004) after Svein T. Lande (1961); Kjell Kleivane in the Notodden history society yearbook 2014; Kjetil A. Flatin (1923); Geological Survey of Norway bedrock map; Riksantikvaren; Kartverket. Read via the National Library of Norway."
  }
 ]
