@@ -3507,6 +3507,46 @@
     "lyd": "lyd/t2-s01.mp3",
     "lyd_en": "lyd/en/t2-s01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.651181,
+     59.216746
+    ]
+   },
+   "properties": {
+    "id": "t2-h01",
+    "navn": "Ekstra: hulen ved Sneltvet",
+    "navn_en": "Extra: the cave at Sneltvet",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "Rundt 40 meter oppe i fjellsiden ved Sneltvet går en hule inn i berget, med åpning mot vest. I bunnen ligger et lag med små bruddsteiner blandet med jord og aske, og utenfor ligger større bruddstein. Trolig er dette et gammelt prøveskjerp der noen har lett etter malm. Hulen er automatisk fredet.",
+    "intro_en": "About 40 metres up the hillside at Sneltvet a cave runs into the rock, opening to the west. On the floor lies a layer of small broken stones mixed with soil and ash, and larger broken stone lies outside. It is probably an old prospecting pit where someone searched for ore. The cave is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23122"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.60876,
+     59.22299
+    ]
+   },
+   "properties": {
+    "id": "t2-s02",
+    "navn": "Stridigheter: Hovund og sagatidas krigere",
+    "navn_en": "Conflicts: Hovund and the warriors of the sagas",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Hovund er det gamle navnet på gården Gjerpen, her ved prestegården vest for Børsesjø. Herfra kom Torstein Oksefot, den første historisk kjente personen fra bygda. Han kjempet på Ormen lange sammen med Einar Tambarskjelve i slaget ved Svolder år 1000, kong Olav Tryggvasons siste kamp. 161 år senere falt lendmannen Gregorius Dagsson fra Bratsberg i en kamp på isen ved Konghelle mot Håkon Herdebrei. Ifølge sagaen ble liket hans ført opp til Hovund før han ble gravlagt i Gimsøy kloster i Skien.",
+    "intro_en": "Hovund is the old name of the Gjerpen farm, here by the vicarage west of Børsesjø. From here came Torstein Oksefot, the first historically known person from the parish. He fought on the Long Serpent alongside Einar Tambarskjelve at the Battle of Svolder in the year 1000, King Olav Tryggvason's last battle. 161 years later the nobleman Gregorius Dagsson of Bratsberg fell in a fight on the ice near Konghelle against Håkon Herdebrei. According to the saga, his body was carried up to Hovund before he was buried at Gimsøy convent in Skien.",
+    "kilde": "Gjerpen bygds historie bind 1 (1971); Store norske leksikon og lokalhistoriewiki.no, «Gregorius Dagsson»; Snorre, Håkon Herdebreis saga"
+   }
   }
  ]
 }

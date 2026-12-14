@@ -1762,6 +1762,26 @@
     "lyd": "lyd/t3-s01.mp3",
     "lyd_en": "lyd/en/t3-s01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.651181,
+     59.216746
+    ]
+   },
+   "properties": {
+    "id": "t3-h01",
+    "navn": "Hule: Sneltvet",
+    "navn_en": "Cave: Sneltvet",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "Rundt 40 meter oppe i fjellsiden ved Sneltvet går en hule inn i berget, med åpning mot vest. I bunnen ligger et lag med små bruddsteiner blandet med jord og aske, og utenfor ligger større bruddstein. Trolig er dette et gammelt prøveskjerp der noen har lett etter malm. Hulen er automatisk fredet.",
+    "intro_en": "About 40 metres up the hillside at Sneltvet a cave runs into the rock, opening to the west. On the floor lies a layer of small broken stones mixed with soil and ash, and larger broken stone lies outside. It is probably an old prospecting pit where someone searched for ore. The cave is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23122"
+   }
   }
  ]
 }
