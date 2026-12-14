@@ -97,7 +97,7 @@ small{color:var(--mut)}
 #kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
 .kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
 .ut{width:30px;height:30px;border-radius:50%;border:3px dashed #0e7490;background:#fffffff0;font:16px/24px system-ui;text-align:center;box-shadow:0 1px 4px #0005}
-.nr.ik{font-size:14px;line-height:20px}
+.poi{width:36px;height:36px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:3px solid;background:#fff;box-shadow:0 2px 6px #0007;display:flex;align-items:center;justify-content:center}.poi span{transform:rotate(45deg);font:20px/1 system-ui}
 .nr{width:26px;height:26px;border-radius:50%;border:3px solid #fff;color:#fff;font:600 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px #0006}
 </style>
 <div id="kart" hidden>
@@ -315,9 +315,12 @@ async function visTur(id){
         .on("click",()=>openStory(f)).addTo(lag);
       return;
     }
-    nr++;
-    const m=L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
-      html:`<div class="nr${kat(p.kategori).ikon?" ik":""}" style="background:${kat(p.kategori).farge}">${kat(p.kategori).ikon||nr}</div>`}),title:T(p,"navn"),keyboard:true})
+    const ik=kat(p.kategori).ikon;
+    if(!ik) nr++;
+    const st=ik?36:26;
+    const m=L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[st,st],iconAnchor:ik?[18,43]:[13,13],
+      html:ik?`<div class="poi" style="border-color:${kat(p.kategori).farge}"><span>${ik}</span></div>`
+             :`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:T(p,"navn"),keyboard:true,zIndexOffset:ik?1000:0})
       .on("click",()=>openStory(f)); if(!/^Ekstra/.test(p.navn||"")) sti.push(m); m.addTo(lag);
   });
   map.fitBounds(L.featureGroup(sti).getBounds(),{padding:[40,40]});
