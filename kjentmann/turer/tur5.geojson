@@ -3189,7 +3189,7 @@
     "id": "t5-02",
     "navn": "Gruvesporene ved vannet",
     "navn_en": "The old mines by the lake",
-    "kategori": "kulturminne",
+    "kategori": "gruve",
     "intro": "Rundt Kjennerudvannet har det vært gruvedrift i flere omganger. Alt tidlig på sytten hundre-tallet ble det drevet gruver ved nordenden av vannet, og seinere har Kjennerudvannsgruvene vært i drift flere ganger, både under Kongsberg Sølvverk og for private selskaper. Langs østsida av vannet kan du fortsatt se spor etter dem.",
     "intro_en": "Around Lake Kjennerudvannet there has been mining several times over. As early as the beginning of the seventeen hundreds there were mines at the north end of the lake, and later the Kjennerudvannet mines were worked again and again, both by the Kongsberg Silver Works and by private companies. Along the east side of the lake you can still see traces of them.",
     "meny": [
@@ -3216,14 +3216,6 @@
       "tekst_en": "In the summer of sixteen twenty-three two shepherd children, Helga Verp and Jakob Grosvold, were out with the animals in the hills of Sandsvær. The legend says an ox scraped its horns against the rock, and shining silver appeared. The children showed the find to their mothers, and soon the whole valley knew. It is said that the farmers secretly took out silver before the authorities found out. But the news reached the king, and in December sixteen twenty-three Christian the Fourth warned of severe punishment for anyone who did not hand over the silver. The year after, he founded Kongsberg. An old saying goes that the silver calf lies at Kongsberg, but the cow lies somewhere else. She was never found.",
       "lyd": "lyd/t5-02_3.mp3",
       "lyd_en": "lyd/en/t5-02_3.mp3"
-     },
-     {
-      "tittel": "Geologi: sølvet i kryssene",
-      "tekst": "Berget her er gneis, mellom femten og seksten hundre millioner år gammel, ifølge Norges geologiske undersøkelse. Gjennom gneisen går fahlbånd. Det er bergmannsord for soner med finfordelt svovelkis og magnetkis, som gir berget en rustbrun farge. Fahlbåndene går fra nord mot sør. Senere ble de krysset av yngre årer av kalkspat, som går fra øst mot vest. Bergmennene lærte at sølvet bare fantes der en kalkspatåre krysset et fahlbånd. Fant de en kalkspatåre, fulgte de den til den traff et fahlbånd. Ikke alle krysninger ga sølv, men alt sølvet lå i slike krysninger. Sølvet fra Kongsberg er så rent at det finnes som tråder og klumper av rent metall, og det ligger på museer over hele verden.",
-      "tittel_en": "Geology: the silver at the crossings",
-      "tekst_en": "The bedrock here is gneiss, between fifteen and sixteen hundred million years old, according to the Geological Survey of Norway. Running through the gneiss are fahlbands. That is a miners' word for zones with finely spread iron sulphides, which give the rock a rusty brown colour. The fahlbands run from north to south. Later they were crossed by younger veins of calcite running from east to west. The miners learned that silver was only found where a calcite vein crossed a fahlband. If they found a calcite vein, they followed it until it met a fahlband. Not every crossing held silver, but all the silver lay at such crossings. Kongsberg silver is so pure that it occurs as wires and lumps of the native metal, and it is found in museums all over the world.",
-      "lyd": "lyd/t5-02_4.mp3",
-      "lyd_en": "lyd/en/t5-02_4.mp3"
      }
     ],
     "kilde": "Lokalhistoriewiki: Kjennerudvannet; Kjennerudvannet og Nedre Lurdalen (kulturminneløype, Eiker Historielag og DOT 2009); ut.no: Byggmesteråsen rundt; Store norske leksikon, «Kongsberg Sølvverk»; Norsk Bergverksmuseum; 100 norske sagn (2009); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350)",
@@ -3271,14 +3263,6 @@
       "tekst_en": "From eighteen eighty-three to nineteen sixty Lurdalen had its own school. The valley had a sports club called Luringen, and in the nineteen seventies some local patriots declared the valley a state of its own: the Free State of Lurdalen.",
       "lyd": "lyd/t5-03_3.mp3",
       "lyd_en": "lyd/en/t5-03_3.mp3"
-     },
-     {
-      "tittel": "Gruver og gull: malmen ved Kjennerudvannet",
-      "tekst": "Turen går rett gjennom et gammelt gruvefelt. Norges geologiske undersøkelse har registrert malm ved Rud, Midnatten og Bomplassen, der det er funnet sink, og ved Løkka, der det er funnet bly. Noen av punktene ligger bare ti, tjue meter fra stien. Her ble det lett etter kobber, bly og sink, ikke gull. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Hold deg unna gamle sjakter og stoller.",
-      "tittel_en": "Mines and gold: the ore at Kjennerudvannet",
-      "tekst_en": "The walk passes straight through an old mining field. The Geological Survey of Norway has recorded ore at Rud, Midnatten and Bomplassen, where zinc has been found, and at Løkka, where lead has been found. Some of the sites lie just ten or twenty metres from the path. People searched here for copper, lead and zinc, not gold. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. Keep away from old shafts and tunnels.",
-      "lyd": "lyd/t5-03_4.mp3",
-      "lyd_en": "lyd/en/t5-03_4.mp3"
      }
     ],
     "kilde": "Lokalhistoriewiki: Lurdalen; Laagendalsposten 9.6.1926 (Nasjonalbiblioteket); NGU, Mineralressursdatabasen (metaller)",
@@ -3520,6 +3504,91 @@
     "kilde": "Kartverket stedsnavn og høydedata (siktlinje kontrollert mot terrengmodellen)",
     "lyd": "lyd/t5-u1.mp3",
     "lyd_en": "lyd/en/t5-u1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.684047,
+     59.683051
+    ]
+   },
+   "properties": {
+    "id": "t5-geo",
+    "navn": "Geologi: fahlbåndene",
+    "navn_en": "Geology: the fahlbands",
+    "kategori": "geologi",
+    "intro": "Rustbrune bånd i berget viste bergmennene hvor de skulle lete.",
+    "intro_en": "Rusty brown bands in the rock showed the miners where to search.",
+    "meny": [
+     {
+      "tittel": "Geologi: sølvet i kryssene",
+      "tekst": "Berget her er gneis, mellom femten og seksten hundre millioner år gammel, ifølge Norges geologiske undersøkelse. Gjennom gneisen går fahlbånd. Det er bergmannsord for soner med finfordelt svovelkis og magnetkis, som gir berget en rustbrun farge. Fahlbåndene går fra nord mot sør. Senere ble de krysset av yngre årer av kalkspat, som går fra øst mot vest. Bergmennene lærte at sølvet bare fantes der en kalkspatåre krysset et fahlbånd. Fant de en kalkspatåre, fulgte de den til den traff et fahlbånd. Ikke alle krysninger ga sølv, men alt sølvet lå i slike krysninger. Sølvet fra Kongsberg er så rent at det finnes som tråder og klumper av rent metall, og det ligger på museer over hele verden.",
+      "tittel_en": "Geology: the silver at the crossings",
+      "tekst_en": "The bedrock here is gneiss, between fifteen and sixteen hundred million years old, according to the Geological Survey of Norway. Running through the gneiss are fahlbands. That is a miners' word for zones with finely spread iron sulphides, which give the rock a rusty brown colour. The fahlbands run from north to south. Later they were crossed by younger veins of calcite running from east to west. The miners learned that silver was only found where a calcite vein crossed a fahlband. If they found a calcite vein, they followed it until it met a fahlband. Not every crossing held silver, but all the silver lay at such crossings. Kongsberg silver is so pure that it occurs as wires and lumps of the native metal, and it is found in museums all over the world.",
+      "lyd": "lyd/t5-02_4.mp3",
+      "lyd_en": "lyd/en/t5-02_4.mp3"
+     }
+    ],
+    "kilde": "Lokalhistoriewiki: Kjennerudvannet; Kjennerudvannet og Nedre Lurdalen (kulturminneløype, Eiker Historielag og DOT 2009); ut.no: Byggmesteråsen rundt; Store norske leksikon, «Kongsberg Sølvverk»; Norsk Bergverksmuseum; 100 norske sagn (2009); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.68703,
+     59.68278
+    ]
+   },
+   "properties": {
+    "id": "t5-gru",
+    "navn": "Gruve: malmen ved Midnatten",
+    "navn_en": "Mine: the ore at Midnatten",
+    "kategori": "gruve",
+    "intro": "Her ligger en av mange registrerte malmforekomster langs vannet.",
+    "intro_en": "Here lies one of many recorded ore deposits along the lake.",
+    "meny": [
+     {
+      "tittel": "Gruver og gull: malmen ved Kjennerudvannet",
+      "tekst": "Turen går rett gjennom et gammelt gruvefelt. Norges geologiske undersøkelse har registrert malm ved Rud, Midnatten og Bomplassen, der det er funnet sink, og ved Løkka, der det er funnet bly. Noen av punktene ligger bare ti, tjue meter fra stien. Her ble det lett etter kobber, bly og sink, ikke gull. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Hold deg unna gamle sjakter og stoller.",
+      "tittel_en": "Mines and gold: the ore at Kjennerudvannet",
+      "tekst_en": "The walk passes straight through an old mining field. The Geological Survey of Norway has recorded ore at Rud, Midnatten and Bomplassen, where zinc has been found, and at Løkka, where lead has been found. Some of the sites lie just ten or twenty metres from the path. People searched here for copper, lead and zinc, not gold. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. Keep away from old shafts and tunnels.",
+      "lyd": "lyd/t5-03_4.mp3",
+      "lyd_en": "lyd/en/t5-03_4.mp3"
+     }
+    ],
+    "kilde": "Lokalhistoriewiki: Lurdalen; Laagendalsposten 9.6.1926 (Nasjonalbiblioteket); NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.671792,
+     59.671031
+    ]
+   },
+   "properties": {
+    "id": "t5-v1",
+    "navn": "Ekstra: Sølvveien",
+    "navn_en": "Extra: the Silver Road",
+    "kategori": "ferdsel",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Her i utkanten av Kongsberg er en bit av Sølvveien bevart, Norges første kjørevei.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. Here on the edge of Kongsberg a section of the Silver Road, Norway's first road for wheeled traffic, has been preserved.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: Sølvveien – landets første kjørevei",
+      "tekst": "Sølvveien fra Kongsberg til Drammen, og senere til Christiania, ble påbegynt i seksten tjuefire, samme år som byen ble grunnlagt. Det var Norges første kjørevei. På den ble sølvet fraktet på vei til København. Her er rundt hundre meter av den gamle veien bevart, som en gjengrodd sti. Den står i Statens vegvesens nasjonale verneplan. Lenger øst, langs Eikerveien, står Smebruene, ei hvelvbru av tørrmurt stein med over åtte meters spenn. Veien over Numedalslågen gikk over Nybrua fra seksten førtien.",
+      "tittel_en": "Old roads: the Silver Road – the country's first carriage road",
+      "tekst_en": "The Silver Road from Kongsberg to Drammen, and later to Christiania, was begun in sixteen twenty-four, the same year the town was founded. It was Norway's first road for wheeled traffic. Along it the silver was carried on its way to Copenhagen. Here about a hundred metres of the old road survive as an overgrown path. It is listed in the Norwegian Public Roads Administration's national conservation plan. Further east, along Eikerveien, stand the Smebruene, a dry-stone arch bridge with a span of more than eight metres. The road crossed the Numedalslågen river on Nybrua from sixteen forty-one."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 176634, 86469 og 31287; Statens vegvesen, Nasjonal verneplan for veger, bruer og vegrelaterte kulturminner; Jo. Sellæg, Sølvveien: landets første kjørevei (2002)"
    }
   }
  ]

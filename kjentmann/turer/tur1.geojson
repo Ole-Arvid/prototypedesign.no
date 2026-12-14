@@ -1997,14 +1997,6 @@
       "tekst_en": "The teacher Andreas Ballestad wrote down and drew the summer-farm life of Østmarka in the sixties, in his book Seterliv i Østmarka.",
       "lyd": "lyd/t1-06_4.mp3",
       "lyd_en": "lyd/en/t1-06_4.mp3"
-     },
-     {
-      "tittel": "Gruver og gull: skjerpene i Blåfjell-skogen",
-      "tekst": "Rundt sju hundre meter nordøst for stien har Norges geologiske undersøkelse registrert Eiriks gruve, et lite skjerp etter jern og titan. Ved Heivassliene, Heivannet og i Fjelldalen er det registrert skjerp etter kobber. Det er små hull der folk har lett etter malm, ikke store gruver. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet er ved Notodden, rundt tre og en halv mil unna. Den store industrien her var Fossum jernverk. Verket trengte enorme mengder trekull, og skogene i Gjerpen ble hogd ned for kullbrenning helt til jernproduksjonen stoppet i atten sekstisju.",
-      "tittel_en": "Mines and gold: the prospecting pits in the Blåfjell forest",
-      "tekst_en": "About seven hundred metres north-east of the path, the Geological Survey of Norway has recorded Eirik's mine, a small prospecting pit for iron and titanium. At Heivassliene, Heivannet and in Fjelldalen there are recorded prospects for copper. These are small holes where people searched for ore, not large mines. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. The nearest recorded gold find is near Notodden, about thirty-five kilometres away. The big industry here was Fossum ironworks. It needed enormous amounts of charcoal, and the forests of Gjerpen were cut down for charcoal burning until iron production stopped in eighteen sixty-seven.",
-      "lyd": "lyd/t1-06_5.mp3",
-      "lyd_en": "lyd/en/t1-06_5.mp3"
      }
     ],
     "kilde": "Gamle Gjerpen (Gamle Holm, Holm midtre); Kartverket stedsnavn; lokalhistoriewiki.no; NGU, Mineralressursdatabasen (metaller); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017)",
@@ -2138,14 +2130,6 @@
       "tekst_en": "One moonlit evening, one winter during the war, a large four-engined plane came in low over Siljan, just a hundred and fifty metres above the ground. It circled and came back, and then sixteen long containers floated down on parachutes over the fields at Austad. It was three and a half tonnes of rifles, machine guns, submachine guns and a radio transmitter, dropped from England. That evening there was a party at the chapel in the hamlet. By morning the villagers had cleared the field, and it was as if nothing had happened. A week later the resistance men hauled the heavy containers up by rope and muscle, one by one, each over two hundred kilos. By truck, and then by horse and sledge, the weapons were taken to a secret store on the slopes towards Middagskollane and Blåfjell, just north of where you are standing now. Some of the empty containers still lie in the forest by Heivannet.",
       "lyd": "lyd/t1-09_4.mp3",
       "lyd_en": "lyd/en/t1-09_4.mp3"
-     },
-     {
-      "tittel": "Geologi: flyttblokka under varden",
-      "tekst": "Varden på Blåfjell er murt oppå en stor flyttblokk som isen førte med seg mot slutten av istida. Blokka er sandstein, som ikke hører hjemme her. Geologer mener den trolig kommer fra Meheia ved Kongsberg. Skuringsstripene i berget viser hvilken vei isen gikk. Selve Blåfjell er bygd av syenitt, en dypbergart fra den gangen jordskorpa revnet i Oslofeltet, for rundt tre hundre millioner år siden. Varden ble reist i nitten åttisju, da Telemark Turistforening fylte hundre år. Steinene i den kommer fra kommunene i fylket: kvartsitt fra Eidsborg, som ble brukt til brynestein helt fra vikingtida, mylonitt fra Seljord, skifer og tamasonitt fra Drangedal, kalkstein med fossiler fra Porsgrunn og granitt fra Fyresdal. Noen av dem er rundt ni hundre millioner år gamle.",
-      "tittel_en": "Geology: the erratic boulder under the cairn",
-      "tekst_en": "The cairn on Blåfjell is built on top of a large erratic boulder that the ice carried here towards the end of the Ice Age. The boulder is sandstone, which does not belong here. Geologists believe it probably comes from Meheia near Kongsberg. The glacial striations in the rock show which way the ice moved. Blåfjell itself is made of syenite, a deep-seated rock from the time when the earth's crust split open in the Oslo Rift, around three hundred million years ago. The cairn was raised in nineteen eighty-seven, when the Telemark Trekking Association turned one hundred. Its stones come from the municipalities of the county: quartzite from Eidsborg, used for whetstones since the Viking Age, mylonite from Seljord, slate and tamasonite from Drangedal, limestone with fossils from Porsgrunn and granite from Fyresdal. Some of them are around nine hundred million years old.",
-      "lyd": "lyd/t1-09_5.mp3",
-      "lyd_en": "lyd/en/t1-09_5.mp3"
      }
     ],
     "kilde": "UT.no turforslag (Blåfjell fra Solvika og Haugerød); Kartverket stedsnavn; Otto Austad og Terje Kristoffersen, Hendelser i Sør-Siljan under krigen 1940–1945 (2018); Nye Grenlandsboka (2008); NGU, berggrunnskart over Norge (N1350)",
@@ -2437,6 +2421,97 @@
     "kilde": "Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); Nye Grenlandsboka (2008)",
     "lyd": "lyd/t1-u6.mp3",
     "lyd_en": "lyd/en/t1-u6.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.64676,
+     59.27048
+    ]
+   },
+   "properties": {
+    "id": "t1-geo",
+    "navn": "Geologi: flyttblokka på Blåfjell",
+    "navn_en": "Geology: the erratic on Blåfjell",
+    "kategori": "geologi",
+    "intro": "Varden på toppen står på en flyttblokk som isen bar hit.",
+    "intro_en": "The cairn on the summit stands on an erratic boulder carried here by the ice.",
+    "meny": [
+     {
+      "tittel": "Geologi: flyttblokka under varden",
+      "tekst": "Varden på Blåfjell er murt oppå en stor flyttblokk som isen førte med seg mot slutten av istida. Blokka er sandstein, som ikke hører hjemme her. Geologer mener den trolig kommer fra Meheia ved Kongsberg. Skuringsstripene i berget viser hvilken vei isen gikk. Selve Blåfjell er bygd av syenitt, en dypbergart fra den gangen jordskorpa revnet i Oslofeltet, for rundt tre hundre millioner år siden. Varden ble reist i nitten åttisju, da Telemark Turistforening fylte hundre år. Steinene i den kommer fra kommunene i fylket: kvartsitt fra Eidsborg, som ble brukt til brynestein helt fra vikingtida, mylonitt fra Seljord, skifer og tamasonitt fra Drangedal, kalkstein med fossiler fra Porsgrunn og granitt fra Fyresdal. Noen av dem er rundt ni hundre millioner år gamle.",
+      "tittel_en": "Geology: the erratic boulder under the cairn",
+      "tekst_en": "The cairn on Blåfjell is built on top of a large erratic boulder that the ice carried here towards the end of the Ice Age. The boulder is sandstone, which does not belong here. Geologists believe it probably comes from Meheia near Kongsberg. The glacial striations in the rock show which way the ice moved. Blåfjell itself is made of syenite, a deep-seated rock from the time when the earth's crust split open in the Oslo Rift, around three hundred million years ago. The cairn was raised in nineteen eighty-seven, when the Telemark Trekking Association turned one hundred. Its stones come from the municipalities of the county: quartzite from Eidsborg, used for whetstones since the Viking Age, mylonite from Seljord, slate and tamasonite from Drangedal, limestone with fossils from Porsgrunn and granite from Fyresdal. Some of them are around nine hundred million years old.",
+      "lyd": "lyd/t1-09_5.mp3",
+      "lyd_en": "lyd/en/t1-09_5.mp3"
+     }
+    ],
+    "kilde": "UT.no turforslag (Blåfjell fra Solvika og Haugerød); Kartverket stedsnavn; Otto Austad og Terje Kristoffersen, Hendelser i Sør-Siljan under krigen 1940–1945 (2018); Nye Grenlandsboka (2008); NGU, berggrunnskart over Norge (N1350)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.66651,
+     59.29318
+    ]
+   },
+   "properties": {
+    "id": "t1-gru",
+    "navn": "Avstikker: Eiriks gruve",
+    "navn_en": "Detour: Eirik's mine",
+    "kategori": "gruve",
+    "intro": "Rundt sju hundre meter fra stien ligger et lite skjerp etter jern og titan.",
+    "intro_en": "About seven hundred metres from the path lies a small prospecting pit for iron and titanium.",
+    "meny": [
+     {
+      "tittel": "Gruver og gull: skjerpene i Blåfjell-skogen",
+      "tekst": "Rundt sju hundre meter nordøst for stien har Norges geologiske undersøkelse registrert Eiriks gruve, et lite skjerp etter jern og titan. Ved Heivassliene, Heivannet og i Fjelldalen er det registrert skjerp etter kobber. Det er små hull der folk har lett etter malm, ikke store gruver. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet er ved Notodden, rundt tre og en halv mil unna. Den store industrien her var Fossum jernverk. Verket trengte enorme mengder trekull, og skogene i Gjerpen ble hogd ned for kullbrenning helt til jernproduksjonen stoppet i atten sekstisju.",
+      "tittel_en": "Mines and gold: the prospecting pits in the Blåfjell forest",
+      "tekst_en": "About seven hundred metres north-east of the path, the Geological Survey of Norway has recorded Eirik's mine, a small prospecting pit for iron and titanium. At Heivassliene, Heivannet and in Fjelldalen there are recorded prospects for copper. These are small holes where people searched for ore, not large mines. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. The nearest recorded gold find is near Notodden, about thirty-five kilometres away. The big industry here was Fossum ironworks. It needed enormous amounts of charcoal, and the forests of Gjerpen were cut down for charcoal burning until iron production stopped in eighteen sixty-seven.",
+      "lyd": "lyd/t1-06_5.mp3",
+      "lyd_en": "lyd/en/t1-06_5.mp3"
+     }
+    ],
+    "kilde": "Gamle Gjerpen (Gamle Holm, Holm midtre); Kartverket stedsnavn; lokalhistoriewiki.no; NGU, Mineralressursdatabasen (metaller); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.669335,
+     59.270834
+    ]
+   },
+   "properties": {
+    "id": "t1-v1",
+    "navn": "Avstikker: hulveien ved Høgset",
+    "navn_en": "Detour: the sunken road at Høgset",
+    "kategori": "ferdsel",
+    "intro": "Ved Høgset, rundt halvannen kilometer øst for stien, går en gammel hulvei forbi en gravhaug.",
+    "intro_en": "At Høgset, about one and a half kilometres east of the path, an old sunken road runs past a burial mound.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: hulveien",
+      "tekst": "Hulveien er rundt en meter bred og en halv meter dyp, formet som en U. Den ble trådd ned av folk, hester og kløvdyr gjennom hundrevis av år. At den går forbi en gravhaug, er ikke tilfeldig. Gravene ble ofte lagt langs veiene, der alle som gikk forbi kunne se dem.",
+      "tittel_en": "Old roads: the sunken road",
+      "tekst_en": "The sunken road is about a metre wide and half a metre deep, shaped like a U. It was worn down by people, horses and pack animals over hundreds of years. That it runs past a burial mound is no coincidence. Graves were often placed along roads, where everyone passing could see them."
+     },
+     {
+      "tittel": "Gamle veier: Kongeveien over heia",
+      "tekst": "Nord for Blåfjell, over heia mellom Skien og Kongsberg, går Kongeveien. Den har navnet etter kong Oscar den andre, som reiste denne veien med hest. Han ble rodd over Fjellvannet, og fortsatte mot Bløyene seter. Før kongeferden ble det sendt folk for å legge kavler over de bløte myrene, så hesten ikke skulle gå seg ned. Herfra gikk ferden videre ned mot Lågendalen og Kongsberg.",
+      "tittel_en": "Old roads: the King's Road over the moor",
+      "tekst_en": "North of Blåfjell, across the moors between Skien and Kongsberg, runs Kongeveien, the King's Road. It is named after King Oscar the Second, who travelled this way on horseback. He was rowed across Fjellvannet and continued towards Bløyene summer farm. Before the royal journey, men were sent out to lay logs across the soft bogs so the horse would not sink. From there the journey continued down to Lågendalen and Kongsberg."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 127643; Livet i fjellskogene: Sauheradfjella, Luksefjell, Meheia (2008)"
    }
   }
  ]

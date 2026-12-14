@@ -2327,14 +2327,6 @@
       "tekst_en": "If you are looking for robbers and murderers in Gjerpen, you will be disappointed. The local historian Qvisling went through the court records up to seventeen thirty and found no murders, no killings, no robberies and no big thefts. The worst were fines for small sins. The church had its own punishment: anyone who had sinned had to make public confession before the whole congregation here in the church. Qvisling also wrote that Gjerpen had few legends and folk traditions, so the few stories we have are worth keeping.",
       "lyd": "lyd/t2-01_5.mp3",
       "lyd_en": "lyd/en/t2-01_5.mp3"
-     },
-     {
-      "tittel": "Gruver og industri: Glasergruva og Fossum",
-      "tekst": "Vest for dalen, ved Glaseren, ligger Glasergruva. Allerede i femten førtitre nevnes vedhoggere, kullbrennere og tyske fagfolk som smeltet jernet ut av malmen. Først brukte de enkle ovner, og senere masovn, som ga støpejern. Det fortelles at gruvearbeiderne gikk med et langt reip slepende etter seg i gruvegangene, så de ikke skulle bli overrasket av ulv. På slutten av attenhundretallet klaget bøndene over at kuene satte seg fast i gruva når de gikk inn for å svale seg. Norges geologiske undersøkelse har registrert flere små jerngruver i åsene vest for dalen, ved Meierkollen, Einaren og Stigeråsen. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra.",
-      "tittel_en": "Mines and industry: the Glaser mine and Fossum",
-      "tekst_en": "West of the valley, by the lake Glaseren, lies the Glaser mine. As early as fifteen forty-three there are records of woodcutters, charcoal burners and German specialists who smelted iron from the ore. At first they used simple furnaces, and later a blast furnace that produced cast iron. It is said that the miners walked with a long rope trailing behind them in the tunnels, so that they would not be surprised by wolves. At the end of the eighteen hundreds farmers complained that their cows got stuck in the mine when they went in to cool off. The Geological Survey of Norway has recorded several small iron mines in the hills west of the valley, at Meierkollen, Einaren and Stigeråsen. The Geological Survey of Norway's database records no gold within fifteen kilometres of here.",
-      "lyd": "lyd/t2-01_6.mp3",
-      "lyd_en": "lyd/en/t2-01_6.mp3"
      }
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 84252 – https://kulturminnesok.no/ra/lokalitet/84252; Sagn: Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 223–224 (garpene) og bd. 2 (1978) s. 287–288 (Anne Enigheden); J. Qvisling: Gjerpen. En bygdebok, bd. 1 (1917), s. 58 og 132; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); NGU, Mineralressursdatabasen (metaller)",
@@ -2549,14 +2541,6 @@
       "tekst_en": "The field was turned over to Christmas trees. Not many piles of cleared stones were found, so it was probably good soil.",
       "lyd": "lyd/t2-04_2.mp3",
       "lyd_en": "lyd/en/t2-04_2.mp3"
-     },
-     {
-      "tittel": "Geologi: kalkbunnen i dalen",
-      "tekst": "Under åkrene i Gjerpendalen ligger kalkstein og leirskifer, ifølge Norges geologiske undersøkelse. Bergartene ble avsatt på bunnen av et grunt hav for fire hundre og tjue til fire hundre og førti millioner år siden, fulle av skjell og små dyr. Kalken gjør jorda næringsrik og lett å dyrke. Derfor har folk dyrket og bodd her i tusenvis av år, og derfor er dalen så full av gravhauger og helleristninger.",
-      "tittel_en": "Geology: the limestone floor of the valley",
-      "tekst_en": "Beneath the fields of Gjerpendalen lie limestone and shale, according to the Geological Survey of Norway. These rocks were laid down on the floor of a shallow sea four hundred and twenty to four hundred and forty million years ago, full of shells and small creatures. The lime makes the soil rich and easy to farm. That is why people have farmed and lived here for thousands of years, and why the valley is so full of burial mounds and rock carvings.",
-      "lyd": "lyd/t2-04_3.mp3",
-      "lyd_en": "lyd/en/t2-04_3.mp3"
      }
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 112219-1 – https://kulturminnesok.no/ra/lokalitet/112219; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); NGU, berggrunnskart over Norge (N1350)",
@@ -2971,6 +2955,91 @@
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 222881",
     "lyd": "lyd/t2-f1.mp3",
     "lyd_en": "lyd/en/t2-f1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.605519,
+     59.232732
+    ]
+   },
+   "properties": {
+    "id": "t2-geo",
+    "navn": "Geologi: kalkdalen",
+    "navn_en": "Geology: the limestone valley",
+    "kategori": "geologi",
+    "intro": "Under åkrene her ligger kalkstein og leirskifer fra et eldgammelt hav.",
+    "intro_en": "Beneath these fields lie limestone and shale from an ancient sea.",
+    "meny": [
+     {
+      "tittel": "Geologi: kalkbunnen i dalen",
+      "tekst": "Under åkrene i Gjerpendalen ligger kalkstein og leirskifer, ifølge Norges geologiske undersøkelse. Bergartene ble avsatt på bunnen av et grunt hav for fire hundre og tjue til fire hundre og førti millioner år siden, fulle av skjell og små dyr. Kalken gjør jorda næringsrik og lett å dyrke. Derfor har folk dyrket og bodd her i tusenvis av år, og derfor er dalen så full av gravhauger og helleristninger.",
+      "tittel_en": "Geology: the limestone floor of the valley",
+      "tekst_en": "Beneath the fields of Gjerpendalen lie limestone and shale, according to the Geological Survey of Norway. These rocks were laid down on the floor of a shallow sea four hundred and twenty to four hundred and forty million years ago, full of shells and small creatures. The lime makes the soil rich and easy to farm. That is why people have farmed and lived here for thousands of years, and why the valley is so full of burial mounds and rock carvings.",
+      "lyd": "lyd/t2-04_3.mp3",
+      "lyd_en": "lyd/en/t2-04_3.mp3"
+     }
+    ],
+    "kilde": "Riksantikvaren / Kulturminnesøk, ID 112219-1 – https://kulturminnesok.no/ra/lokalitet/112219; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); NGU, berggrunnskart over Norge (N1350)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.54049,
+     59.21349
+    ]
+   },
+   "properties": {
+    "id": "t2-gru",
+    "navn": "Ekstra: jerngruvene vest for dalen",
+    "navn_en": "Extra: the iron mines west of the valley",
+    "kategori": "gruve",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Meierkollen og Glaseren lette folk etter jern i hundrevis av år.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. At Meierkollen and Glaseren people searched for iron for hundreds of years.",
+    "meny": [
+     {
+      "tittel": "Gruver og industri: Glasergruva og Fossum",
+      "tekst": "Vest for dalen, ved Glaseren, ligger Glasergruva. Allerede i femten førtitre nevnes vedhoggere, kullbrennere og tyske fagfolk som smeltet jernet ut av malmen. Først brukte de enkle ovner, og senere masovn, som ga støpejern. Det fortelles at gruvearbeiderne gikk med et langt reip slepende etter seg i gruvegangene, så de ikke skulle bli overrasket av ulv. På slutten av attenhundretallet klaget bøndene over at kuene satte seg fast i gruva når de gikk inn for å svale seg. Norges geologiske undersøkelse har registrert flere små jerngruver i åsene vest for dalen, ved Meierkollen, Einaren og Stigeråsen. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra.",
+      "tittel_en": "Mines and industry: the Glaser mine and Fossum",
+      "tekst_en": "West of the valley, by the lake Glaseren, lies the Glaser mine. As early as fifteen forty-three there are records of woodcutters, charcoal burners and German specialists who smelted iron from the ore. At first they used simple furnaces, and later a blast furnace that produced cast iron. It is said that the miners walked with a long rope trailing behind them in the tunnels, so that they would not be surprised by wolves. At the end of the eighteen hundreds farmers complained that their cows got stuck in the mine when they went in to cool off. The Geological Survey of Norway has recorded several small iron mines in the hills west of the valley, at Meierkollen, Einaren and Stigeråsen. The Geological Survey of Norway's database records no gold within fifteen kilometres of here.",
+      "lyd": "lyd/t2-01_6.mp3",
+      "lyd_en": "lyd/en/t2-01_6.mp3"
+     }
+    ],
+    "kilde": "Riksantikvaren / Kulturminnesøk, ID 84252 – https://kulturminnesok.no/ra/lokalitet/84252; Sagn: Terje Christensen, Gjerpen bygds historie bd. 1 (1971) s. 223–224 (garpene) og bd. 2 (1978) s. 287–288 (Anne Enigheden); J. Qvisling: Gjerpen. En bygdebok, bd. 1 (1917), s. 58 og 132; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.535084,
+     59.204376
+    ]
+   },
+   "properties": {
+    "id": "t2-v1",
+    "navn": "Ekstra: Kvernvegen ved Åfoss",
+    "navn_en": "Extra: the Mill Road at Åfoss",
+    "kategori": "ferdsel",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Åfoss går en gammel ferdselsvei, Kvernvegen, som i dag er en del av Åfosstien.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. At Åfoss an old track, the Mill Road, is now part of the Åfoss path.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: Kvernvegen",
+      "tekst": "Kvernvegen var veien til Hågja mølle, som lå der laksetrappa under Skotfossen er i dag. Mølla ble trolig bygd etter atten hundre, som var et tørkeår, i samarbeid mellom gårdene Åfoss og Elset. Veien er rundt halvannen meter bred. På Kjempa går også en gammel, gjengrodd ferdselsvei opp til bygdeborgen, langs berget på sørsida.",
+      "tittel_en": "Old roads: the Mill Road",
+      "tekst_en": "The Mill Road led to Hågja mill, which stood where the salmon ladder below Skotfossen is today. The mill was probably built after eighteen hundred, which was a year of drought, as a joint effort between the farms Åfoss and Elset. The road is about one and a half metres wide. On Kjempa an old, overgrown track also climbs to the hillfort along the rock on the south side."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 223077; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008)"
    }
   }
  ]

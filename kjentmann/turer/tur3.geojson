@@ -893,14 +893,6 @@
       "tekst_en": "Before the war there was no road up here to the summer farms. People walked, or drove a horse along cart tracks. When peace came in May nineteen forty-five, many German and Russian prisoners of war sat in a camp at Gimsøy waiting to be sent home. Some of them were put to work building the road from Roligheten up here to Lensmannsseter. It was called Setervegen. They were tired, thin men, far from home. The children at Stensåsen felt sorry for them and often went down with a little food. Thanks to the road, the Vealøs chapel could be built in nineteen fifty-seven. So you are walking on a road the war left behind.",
       "lyd": "lyd/t3-01_3.mp3",
       "lyd_en": "lyd/en/t3-01_3.mp3"
-     },
-     {
-      "tittel": "Geologi: lavaen under føttene",
-      "tekst": "Berget her ved Lensmannsseter er basalt, ifølge Norges geologiske undersøkelse. Det er størknet lava fra den gangen jordskorpa revnet i Oslofeltet, for rundt tre hundre millioner år siden. Lavastrøm etter lavastrøm la seg over landskapet. Basalten forvitrer til næringsrik jord. Derfor er det så frodig i liene her, med vakker vårflora, og på de gamle setervollene vokser marianøkleblom.",
-      "tittel_en": "Geology: the lava under your feet",
-      "tekst_en": "The rock here at Lensmannsseter is basalt, according to the Geological Survey of Norway. It is solidified lava from the time the earth's crust split open in the Oslo Rift, around three hundred million years ago. Lava flow after lava flow spread across the landscape. Basalt weathers into rich soil. That is why the slopes here are so lush, with lovely spring flowers, and early purple orchids grow on the old summer pastures.",
-      "lyd": "lyd/t3-01_4.mp3",
-      "lyd_en": "lyd/en/t3-01_4.mp3"
      }
     ],
     "kilde": "DNT/Kartverket ruteinfopunkt (parkering, kart); Kartverket stedsnavn; skiensatlas.org (setermarka); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Nye Grenlandsboka (2008); NGU, berggrunnskart over Norge (N1350)",
@@ -956,14 +948,6 @@
       "tekst_en": "Just before peace came in May nineteen forty-five, the resistance men from Kleiva were to gather on the meadow below Rustansetra, not far from here, to learn to use their weapons. The instructor Thorleif Normann had just come home from a course in Sweden. One morning Rolf Svendsen from Kleiva stood at the door of Hans Grønnerød at Løberg, with a revolver tucked into his waistband. Look, he said. Three troops of German soldiers, ready for battle, were marching along the road towards Sørbø! Hans took off straight up the steep slope, while the Germans went the long way round. He got there before them, and the men scattered into the forest. Normann was carrying weapons and did not know the terrain. The Germans fired bursts from their submachine guns after him, but he got away. If Hans had not run so fast, it could have ended with a firing squad.",
       "lyd": "lyd/t3-02_4.mp3",
       "lyd_en": "lyd/en/t3-02_4.mp3"
-     },
-     {
-      "tittel": "Gruver og industri: skogen som ble til kull",
-      "tekst": "I sytten femtitre ble det slått fast i et skjønn for gården Hauen på østsida av dalen at skogen var så uthogd til kullved at det ikke lenger fantes tømmer til husene, knapt nok til brensel og gjerdefang. Likevel måtte gården levere førti lester kull i året til jernverket. Per Mustvedt fortalte i avisa Varden i nitten femtini at det på et lite område her finnes over tjue kullbunner. I sytten syttitre var liene i Rustankollen så snauhogde at folk på Frognerhøyda kunne se dyra beite her inne. Da jernproduksjonen på Fossum stoppet i atten sekstisju, var skogen borte. Norges geologiske undersøkelse har registrert små kobberskjerp i Risingskogen og ved Lundsæter, rundt to kilometer herfra. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra.",
-      "tittel_en": "Mines and industry: the forest that became charcoal",
-      "tekst_en": "In seventeen fifty-three an official assessment of the farm Hauen on the east side of the valley found that its forest was so cut down for charcoal wood that there was no longer timber for the houses, barely enough for firewood and fencing. Even so, the farm had to deliver forty loads of charcoal a year to the ironworks. Per Mustvedt told the newspaper Varden in nineteen fifty-nine that there are more than twenty charcoal pits in a small area here. In seventeen seventy-three the slopes of Rustankollen were so bare that people on Frognerhøyda could see the animals grazing in here. When iron production at Fossum stopped in eighteen sixty-seven, the forest was gone. The Geological Survey of Norway has recorded small copper prospects in Risingskogen and at Lundsæter, about two kilometres from here. The Geological Survey of Norway's database records no gold within fifteen kilometres of here.",
-      "lyd": "lyd/t3-02_5.mp3",
-      "lyd_en": "lyd/en/t3-02_5.mp3"
      }
     ],
     "kilde": "Gamle Gjerpen: «Seterliv i Østmarka (i Gjerpen) ca. 1910–1920»; DNT ruteinfopunkt Gamlestulen; skiensatlas.org; Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); NGU, Mineralressursdatabasen (metaller)",
@@ -1336,6 +1320,91 @@
     "kilde": "Magne Kortner, «Det var en gang en kullbrenner …», Skien-Telemark turistforenings årbok 1983/84",
     "lyd": "lyd/t3-u4.mp3",
     "lyd_en": "lyd/en/t3-u4.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.668024,
+     59.227298
+    ]
+   },
+   "properties": {
+    "id": "t3-geo",
+    "navn": "Geologi: lavaen ved Lensmannsseter",
+    "navn_en": "Geology: the lava at Lensmannsseter",
+    "kategori": "geologi",
+    "intro": "Berget her er basalt, størknet lava fra rundt tre hundre millioner år siden.",
+    "intro_en": "The rock here is basalt, lava that solidified about three hundred million years ago.",
+    "meny": [
+     {
+      "tittel": "Geologi: lavaen under føttene",
+      "tekst": "Berget her ved Lensmannsseter er basalt, ifølge Norges geologiske undersøkelse. Det er størknet lava fra den gangen jordskorpa revnet i Oslofeltet, for rundt tre hundre millioner år siden. Lavastrøm etter lavastrøm la seg over landskapet. Basalten forvitrer til næringsrik jord. Derfor er det så frodig i liene her, med vakker vårflora, og på de gamle setervollene vokser marianøkleblom.",
+      "tittel_en": "Geology: the lava under your feet",
+      "tekst_en": "The rock here at Lensmannsseter is basalt, according to the Geological Survey of Norway. It is solidified lava from the time the earth's crust split open in the Oslo Rift, around three hundred million years ago. Lava flow after lava flow spread across the landscape. Basalt weathers into rich soil. That is why the slopes here are so lush, with lovely spring flowers, and early purple orchids grow on the old summer pastures.",
+      "lyd": "lyd/t3-01_4.mp3",
+      "lyd_en": "lyd/en/t3-01_4.mp3"
+     }
+    ],
+    "kilde": "DNT/Kartverket ruteinfopunkt (parkering, kart); Kartverket stedsnavn; skiensatlas.org (setermarka); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Nye Grenlandsboka (2008); NGU, berggrunnskart over Norge (N1350)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.66677,
+     59.24656
+    ]
+   },
+   "properties": {
+    "id": "t3-gru",
+    "navn": "Avstikker: Risingskogen skjerp",
+    "navn_en": "Detour: the Risingskogen prospect",
+    "kategori": "gruve",
+    "intro": "I Risingskogen er det registrert et lite kobberskjerp.",
+    "intro_en": "A small copper prospect is recorded in Risingskogen.",
+    "meny": [
+     {
+      "tittel": "Gruver og industri: skogen som ble til kull",
+      "tekst": "I sytten femtitre ble det slått fast i et skjønn for gården Hauen på østsida av dalen at skogen var så uthogd til kullved at det ikke lenger fantes tømmer til husene, knapt nok til brensel og gjerdefang. Likevel måtte gården levere førti lester kull i året til jernverket. Per Mustvedt fortalte i avisa Varden i nitten femtini at det på et lite område her finnes over tjue kullbunner. I sytten syttitre var liene i Rustankollen så snauhogde at folk på Frognerhøyda kunne se dyra beite her inne. Da jernproduksjonen på Fossum stoppet i atten sekstisju, var skogen borte. Norges geologiske undersøkelse har registrert små kobberskjerp i Risingskogen og ved Lundsæter, rundt to kilometer herfra. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra.",
+      "tittel_en": "Mines and industry: the forest that became charcoal",
+      "tekst_en": "In seventeen fifty-three an official assessment of the farm Hauen on the east side of the valley found that its forest was so cut down for charcoal wood that there was no longer timber for the houses, barely enough for firewood and fencing. Even so, the farm had to deliver forty loads of charcoal a year to the ironworks. Per Mustvedt told the newspaper Varden in nineteen fifty-nine that there are more than twenty charcoal pits in a small area here. In seventeen seventy-three the slopes of Rustankollen were so bare that people on Frognerhøyda could see the animals grazing in here. When iron production at Fossum stopped in eighteen sixty-seven, the forest was gone. The Geological Survey of Norway has recorded small copper prospects in Risingskogen and at Lundsæter, about two kilometres from here. The Geological Survey of Norway's database records no gold within fifteen kilometres of here.",
+      "lyd": "lyd/t3-02_5.mp3",
+      "lyd_en": "lyd/en/t3-02_5.mp3"
+     }
+    ],
+    "kilde": "Gamle Gjerpen: «Seterliv i Østmarka (i Gjerpen) ca. 1910–1920»; DNT ruteinfopunkt Gamlestulen; skiensatlas.org; Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.686881,
+     59.253195
+    ]
+   },
+   "properties": {
+    "id": "t3-v1",
+    "navn": "Avstikker: den gamle veien mot Fiskebekk",
+    "navn_en": "Detour: the old road to Fiskebekk",
+    "kategori": "ferdsel",
+    "intro": "Nord for Vealøs går en gammel vei, som i dag er en sti ned mot Fiskebekk. Det står opplysningsskilt langs den.",
+    "intro_en": "North of Vealøs an old road, today a path, leads down to Fiskebekk. There are information signs along it.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: veien forbi røysene",
+      "tekst": "Like ved den gamle veien ligger en stor rydningsrøys, over elleve meter på tvers og nesten to meter høy. Den er plassert slik at alle som gikk veien, måtte se den. Veiene fulgte gjerne de samme sporene i hundrevis av år, fra gård til seter og fra bygd til by.",
+      "tittel_en": "Old roads: the road past the cairns",
+      "tekst_en": "Right by the old road lies a large clearance cairn, more than eleven metres across and almost two metres high. It is placed so that everyone walking the road had to see it. Roads often followed the same tracks for hundreds of years, from farm to summer farm and from village to town."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 137156 og 91017"
    }
   }
  ]

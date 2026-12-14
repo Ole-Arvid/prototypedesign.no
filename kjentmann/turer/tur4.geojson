@@ -3177,22 +3177,6 @@
       "tekst_en": "And don't think silver thieves belong only to the old days. The mines closed in nineteen fifty-eight and were later protected, but a man from Drammen had made himself a secret entrance, with a hatch he had built himself, leading down into a huge shaft. For twenty years he crept into that dark underground kingdom with food and a sleeping bag, and he slept in a chamber down there. He brought out silver and rare crystals, and he carried explosives too. They called him the Spider. One warm spring day in May twenty twelve the alarm went off, and he was caught red-handed. At his home the police found stones and silver worth more than two million kroner. In twenty thirteen he was sentenced to prison and had to pay damages to the Mining Museum. Afterwards the entrance was blocked with a huge boulder, but only four years later new thieves had dug their way past it. Kongsberg silver still tempts people, my friend. But remember that the mines are deadly dangerous, and everything inside them is protected.",
       "lyd": "lyd/t4-01_5.mp3",
       "lyd_en": "lyd/en/t4-01_5.mp3"
-     },
-     {
-      "tittel": "Geologi: sølvet i kryssene",
-      "tekst": "Berget her er gneis, mellom femten og seksten hundre millioner år gammel, ifølge Norges geologiske undersøkelse. Gjennom gneisen går fahlbånd. Det er bergmannsord for soner med finfordelt svovelkis og magnetkis, som gir berget en rustbrun farge. Fahlbåndene går fra nord mot sør. Senere ble de krysset av yngre årer av kalkspat, som går fra øst mot vest. Bergmennene lærte at sølvet bare fantes der en kalkspatåre krysset et fahlbånd. Fant de en kalkspatåre, fulgte de den til den traff et fahlbånd. Ikke alle krysninger ga sølv, men alt sølvet lå i slike krysninger. Sølvet fra Kongsberg er så rent at det finnes som tråder og klumper av rent metall, og det ligger på museer over hele verden.",
-      "tittel_en": "Geology: the silver at the crossings",
-      "tekst_en": "The bedrock here is gneiss, between fifteen and sixteen hundred million years old, according to the Geological Survey of Norway. Running through the gneiss are fahlbands. That is a miners' word for zones with finely spread iron sulphides, which give the rock a rusty brown colour. The fahlbands run from north to south. Later they were crossed by younger veins of calcite running from east to west. The miners learned that silver was only found where a calcite vein crossed a fahlband. If they found a calcite vein, they followed it until it met a fahlband. Not every crossing held silver, but all the silver lay at such crossings. Kongsberg silver is so pure that it occurs as wires and lumps of the native metal, and it is found in museums all over the world.",
-      "lyd": "lyd/t4-01_6.mp3",
-      "lyd_en": "lyd/en/t4-01_6.mp3"
-     },
-     {
-      "tittel": "Gruver og gull: sølvgruvene rett ved stien",
-      "tekst": "Bare tre hundre meter fra stien ligger Underbergstollen, og litt lenger borte Kvartsdal gruve, Hellige Trefoldighets gruve og Prinsen av Augustenborg grube. Alle er registrert som sølvforekomster av Norges geologiske undersøkelse. I hele området rundt Kongsberg er det registrert over to hundre slike punkter. Her var det sølv, ikke gull. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter.",
-      "tittel_en": "Mines and gold: the silver mines right by the path",
-      "tekst_en": "Only three hundred metres from the path lies Underbergstollen, and a little further away Kvartsdal mine, the Holy Trinity mine and the Prince of Augustenborg mine. All are recorded as silver deposits by the Geological Survey of Norway. Around Kongsberg more than two hundred such sites are recorded. Here it was silver, not gold. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. Never go into old mine tunnels, and keep away from open shafts.",
-      "lyd": "lyd/t4-01_7.mp3",
-      "lyd_en": "lyd/en/t4-01_7.mp3"
      }
     ],
     "kilde": "Lokalhistoriewiki: Kongsberg Sølvverk; Store norske leksikon: Kongsberg sølvverk; DNT Kongsberg (Storåsrunden); Udvalgte Eventyr og Sagn for Børn (1877), «Sølvhulderen og Smørhulderen»; Bjørn Ivar Berg i Aftenposten Historie (myntmester Meyer); NRK Buskerud 2013, Aftenposten 18.10.2013, VG 18.10.2013, Klikk/Vi Menn 2020 og Dagbladet/NRK 2017 (sølvtyven «Edderkoppen»); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350); Store norske leksikon, «sølv – forekomst i naturen»; NGU, Mineralressursdatabasen (metaller)",
@@ -3575,6 +3559,91 @@
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 32074",
     "lyd": "lyd/t4-f1.mp3",
     "lyd_en": "lyd/en/t4-f1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.623467,
+     59.662802
+    ]
+   },
+   "properties": {
+    "id": "t4-geo",
+    "navn": "Geologi: sølvet i kryssene",
+    "navn_en": "Geology: the silver at the crossings",
+    "kategori": "geologi",
+    "intro": "Sølvet på Kongsberg finnes der kalkspatårer krysser fahlbåndene i gneisen.",
+    "intro_en": "The Kongsberg silver occurs where calcite veins cross the fahlbands in the gneiss.",
+    "meny": [
+     {
+      "tittel": "Geologi: sølvet i kryssene",
+      "tekst": "Berget her er gneis, mellom femten og seksten hundre millioner år gammel, ifølge Norges geologiske undersøkelse. Gjennom gneisen går fahlbånd. Det er bergmannsord for soner med finfordelt svovelkis og magnetkis, som gir berget en rustbrun farge. Fahlbåndene går fra nord mot sør. Senere ble de krysset av yngre årer av kalkspat, som går fra øst mot vest. Bergmennene lærte at sølvet bare fantes der en kalkspatåre krysset et fahlbånd. Fant de en kalkspatåre, fulgte de den til den traff et fahlbånd. Ikke alle krysninger ga sølv, men alt sølvet lå i slike krysninger. Sølvet fra Kongsberg er så rent at det finnes som tråder og klumper av rent metall, og det ligger på museer over hele verden.",
+      "tittel_en": "Geology: the silver at the crossings",
+      "tekst_en": "The bedrock here is gneiss, between fifteen and sixteen hundred million years old, according to the Geological Survey of Norway. Running through the gneiss are fahlbands. That is a miners' word for zones with finely spread iron sulphides, which give the rock a rusty brown colour. The fahlbands run from north to south. Later they were crossed by younger veins of calcite running from east to west. The miners learned that silver was only found where a calcite vein crossed a fahlband. If they found a calcite vein, they followed it until it met a fahlband. Not every crossing held silver, but all the silver lay at such crossings. Kongsberg silver is so pure that it occurs as wires and lumps of the native metal, and it is found in museums all over the world.",
+      "lyd": "lyd/t4-01_6.mp3",
+      "lyd_en": "lyd/en/t4-01_6.mp3"
+     }
+    ],
+    "kilde": "Lokalhistoriewiki: Kongsberg Sølvverk; Store norske leksikon: Kongsberg sølvverk; DNT Kongsberg (Storåsrunden); Udvalgte Eventyr og Sagn for Børn (1877), «Sølvhulderen og Smørhulderen»; Bjørn Ivar Berg i Aftenposten Historie (myntmester Meyer); NRK Buskerud 2013, Aftenposten 18.10.2013, VG 18.10.2013, Klikk/Vi Menn 2020 og Dagbladet/NRK 2017 (sølvtyven «Edderkoppen»); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350); Store norske leksikon, «sølv – forekomst i naturen»; NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.62431,
+     59.67748
+    ]
+   },
+   "properties": {
+    "id": "t4-gru",
+    "navn": "Gruve: Underbergstollen",
+    "navn_en": "Mine: Underbergstollen",
+    "kategori": "gruve",
+    "intro": "Bare tre hundre meter fra stien går Underbergstollen inn i fjellet.",
+    "intro_en": "Only three hundred metres from the path, the Underberg adit leads into the mountain.",
+    "meny": [
+     {
+      "tittel": "Gruver og gull: sølvgruvene rett ved stien",
+      "tekst": "Bare tre hundre meter fra stien ligger Underbergstollen, og litt lenger borte Kvartsdal gruve, Hellige Trefoldighets gruve og Prinsen av Augustenborg grube. Alle er registrert som sølvforekomster av Norges geologiske undersøkelse. I hele området rundt Kongsberg er det registrert over to hundre slike punkter. Her var det sølv, ikke gull. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter.",
+      "tittel_en": "Mines and gold: the silver mines right by the path",
+      "tekst_en": "Only three hundred metres from the path lies Underbergstollen, and a little further away Kvartsdal mine, the Holy Trinity mine and the Prince of Augustenborg mine. All are recorded as silver deposits by the Geological Survey of Norway. Around Kongsberg more than two hundred such sites are recorded. Here it was silver, not gold. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. Never go into old mine tunnels, and keep away from open shafts.",
+      "lyd": "lyd/t4-01_7.mp3",
+      "lyd_en": "lyd/en/t4-01_7.mp3"
+     }
+    ],
+    "kilde": "Lokalhistoriewiki: Kongsberg Sølvverk; Store norske leksikon: Kongsberg sølvverk; DNT Kongsberg (Storåsrunden); Udvalgte Eventyr og Sagn for Børn (1877), «Sølvhulderen og Smørhulderen»; Bjørn Ivar Berg i Aftenposten Historie (myntmester Meyer); NRK Buskerud 2013, Aftenposten 18.10.2013, VG 18.10.2013, Klikk/Vi Menn 2020 og Dagbladet/NRK 2017 (sølvtyven «Edderkoppen»); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350); Store norske leksikon, «sølv – forekomst i naturen»; NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.620388,
+     59.668747
+    ]
+   },
+   "properties": {
+    "id": "t4-v1",
+    "navn": "Gamleveien over Håvet",
+    "navn_en": "The Old Road over Håvet",
+    "kategori": "ferdsel",
+    "intro": "Her går du på Gamleveien, den gamle veien over Håvet fra Kongsberg mot Jondalen.",
+    "intro_en": "Here you are walking on Gamleveien, the old road over Håvet from Kongsberg towards Jondalen.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: kongenes vei",
+      "tekst": "Gamleveien stiger bratt opp lia fra jernbanen og går gjennom Skjeggetrengselet, et smalt pass mellom loddrette bergvegger. Like ved, på en høy bergvegg, er Kronene hugget inn: monogrammene til konger fra Christian den fjerde i seksten tjuefire og framover. Kongene som besøkte sølvbyen, red eller kjørte denne veien. Videre går veien forbi plassen Persløkka og ned mot Saggrenda og Jondalen. Lenger fram ligger rester etter et gammelt gruveanlegg med en kunsthjulstue, der et vannhjul drev pukkverket.",
+      "tittel_en": "Old roads: the kings' road",
+      "tekst_en": "Gamleveien climbs steeply from the railway and passes through Skjeggetrengselet, a narrow pass between sheer rock walls. Close by, on a high rock face, the Crowns are carved: the monograms of kings from Christian the Fourth in sixteen twenty-four onwards. The kings who visited the silver town rode or drove along this road. Further on the road passes the croft Persløkka and goes down towards Saggrenda and Jondalen. Further still are the remains of an old mine complex with a wheel house, where a water wheel drove the stamp mill."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 79542"
    }
   }
  ]
