@@ -508,7 +508,7 @@ function visOnsker(){
 }
 $("onskeListe").onclick=e=>{ const b=e.target.closest("[data-onske]"); if(!b||!KOFI) return;
   toast(s_("oMelding")(b.dataset.onske)); setTimeout(()=>window.open("https://ko-fi.com/"+encodeURIComponent(KOFI),"_blank","noopener"),1200); };
-fetch("turer/onsketurer.json").then(r=>r.json()).then(o=>{ onsker=Array.isArray(o)?o:[]; visOnsker(); }).catch(()=>visOnsker());
+fetch("turer/onsketurer.json",{cache:"no-cache"}).then(r=>r.json()).then(o=>{ onsker=Array.isArray(o)?o:[]; visOnsker(); }).catch(()=>visOnsker());
 // ---------- Foreslå en tur ----------
 const FORSLAG_TIL="kjentmann@prototypedesign.no";
 $("forslagKnapp").onclick=()=>{ $("forslag").hidden=false; $("forslagKnapp").hidden=true; $("forslag").scrollIntoView({behavior:"smooth"}); };

@@ -1,5 +1,5 @@
 // Kjentmann service worker: appen og nedlastede turer virker uten dekning.
-const SKALL = "kjentmann-skall-v11";
+const SKALL = "kjentmann-skall-v12";
 const FILER = ["./", "index.html", "manifest.webmanifest", "ikon-192.png", "ikon-512.png",
   "lib/leaflet.js", "lib/leaflet.css", "turer/index.json"];
 
@@ -28,7 +28,7 @@ self.addEventListener("fetch", e => {
   }
   // Turdata og turliste: nett først, så lagret
   if (egen && (url.pathname.includes("/turer/") || url.pathname.includes("/lag/"))) {
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(r => {
       const kopi = r.clone(); caches.open(SKALL).then(c => c.put(req, kopi)); return r;
     }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
