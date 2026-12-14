@@ -141,3 +141,8 @@ footer {
 @media (max-width: 640px) {
   .nav { flex-direction: column; align-items: flex-start; }
 }
+
+.app-card { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+.app-card img { border-radius: 22px; flex: none; }
+.app-card > div { flex: 1 1 18rem; }
+.app-card .actions { margin-top: 1.2rem; }
