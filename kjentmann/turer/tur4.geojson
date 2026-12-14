@@ -3184,9 +3184,15 @@
       "tittel_en": "Geology: the silver at the crossings",
       "tekst_en": "The bedrock here is gneiss, between fifteen and sixteen hundred million years old, according to the Geological Survey of Norway. Running through the gneiss are fahlbands. That is a miners' word for zones with finely spread iron sulphides, which give the rock a rusty brown colour. The fahlbands run from north to south. Later they were crossed by younger veins of calcite running from east to west. The miners learned that silver was only found where a calcite vein crossed a fahlband. If they found a calcite vein, they followed it until it met a fahlband. Not every crossing held silver, but all the silver lay at such crossings. Kongsberg silver is so pure that it occurs as wires and lumps of the native metal, and it is found in museums all over the world.",
       "lyd": "lyd/t4-01_6.mp3"
+     },
+     {
+      "tittel": "Gruver og gull: sølvgruvene rett ved stien",
+      "tekst": "Bare tre hundre meter fra stien ligger Underbergstollen, og litt lenger borte Kvartsdal gruve, Hellige Trefoldighets gruve og Prinsen av Augustenborg grube. Alle er registrert som sølvforekomster av Norges geologiske undersøkelse. I hele området rundt Kongsberg er det registrert over to hundre slike punkter. Her var det sølv, ikke gull. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter.",
+      "tittel_en": "Mines and gold: the silver mines right by the path",
+      "tekst_en": "Only three hundred metres from the path lies Underbergstollen, and a little further away Kvartsdal mine, the Holy Trinity mine and the Prince of Augustenborg mine. All are recorded as silver deposits by the Geological Survey of Norway. Around Kongsberg more than two hundred such sites are recorded. Here it was silver, not gold. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. Never go into old mine tunnels, and keep away from open shafts."
      }
     ],
-    "kilde": "Lokalhistoriewiki: Kongsberg Sølvverk; Store norske leksikon: Kongsberg sølvverk; DNT Kongsberg (Storåsrunden); Udvalgte Eventyr og Sagn for Børn (1877), «Sølvhulderen og Smørhulderen»; Bjørn Ivar Berg i Aftenposten Historie (myntmester Meyer); NRK Buskerud 2013, Aftenposten 18.10.2013, VG 18.10.2013, Klikk/Vi Menn 2020 og Dagbladet/NRK 2017 (sølvtyven «Edderkoppen»); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350); Store norske leksikon, «sølv – forekomst i naturen»",
+    "kilde": "Lokalhistoriewiki: Kongsberg Sølvverk; Store norske leksikon: Kongsberg sølvverk; DNT Kongsberg (Storåsrunden); Udvalgte Eventyr og Sagn for Børn (1877), «Sølvhulderen og Smørhulderen»; Bjørn Ivar Berg i Aftenposten Historie (myntmester Meyer); NRK Buskerud 2013, Aftenposten 18.10.2013, VG 18.10.2013, Klikk/Vi Menn 2020 og Dagbladet/NRK 2017 (sølvtyven «Edderkoppen»); geo365.no, «Kongsberg by er bygget på sølv» og «Sølvfunnet i 1623»; NGU, berggrunnskart over Norge (N1350); Store norske leksikon, «sølv – forekomst i naturen»; NGU, Mineralressursdatabasen (metaller)",
     "lyd": "lyd/t4-01.mp3",
     "lyd_en": "lyd/en/t4-01.mp3"
    }
