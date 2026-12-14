@@ -2915,6 +2915,34 @@
     "lyd": "lyd/t1-h01.mp3",
     "lyd_en": "lyd/en/t1-h01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.64626,
+     59.27041
+    ]
+   },
+   "properties": {
+    "id": "t1-tm",
+    "navn": "Tidsmaskin: Våpnene fra himmelen",
+    "navn_en": "Time machine: Weapons from the sky",
+    "kategori": "tidsmaskin",
+    "poi": true,
+    "intro": "Still tida tilbake til en måneskinnskveld under krigen. Hør flyet komme. Alt i denne fortellingen bygger på kildene.",
+    "intro_en": "Turn back time to a moonlit evening during the war. Listen to the plane coming. Everything in this story is based on the sources.",
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er en vinterkveld under krigen, og månen lyser over Siljan. Nede på bedehuset i grenda er det fest. Så hører du det: en dyp dur fra et stort, firemotors fly. Det kommer lavt inn, bare 150 meter over bakken. Det svinger, og kommer tilbake. Så dukker fallskjermer opp i måneskinnet. 16 lange beholdere daler ned over jordene på Austad. I dem ligger tre og et halvt tonn rifler, maskingevær, maskinpistoler og en radiosender, sendt fra England. Før det lysner, har bygdefolket ryddet jordet. Om morgenen ser det ut som ingenting har skjedd. En uke senere heiser Milorg-gutta beholderne opp med tau og håndkraft, en etter en, over 200 kilo hver. Med lastebil, og så med hest og slede, går våpnene til et hemmelig depot i liene mot Middagskollane og Blåfjell. Rett nord for der du står nå.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is a winter evening during the war, and the moon shines over Siljan. Down at the chapel in the hamlet there is a party. Then you hear it: a deep drone from a big four-engined plane. It comes in low, just 150 metres above the ground. It turns, and comes back. Then parachutes appear in the moonlight. 16 long containers drift down over the fields at Austad. Inside are three and a half tonnes of rifles, machine guns, submachine guns and a radio transmitter, sent from England. Before dawn the villagers have cleared the field. In the morning it looks as if nothing happened. A week later the Milorg men haul the containers up with rope and muscle, one by one, over 200 kilos each. By lorry, then by horse and sledge, the weapons go to a secret depot on the slopes towards Middagskollane and Blåfjell. Just north of where you are standing now."
+     }
+    ],
+    "kilde": "UT.no turforslag (Blåfjell fra Solvika og Haugerød); Kartverket stedsnavn; Otto Austad og Terje Kristoffersen, Hendelser i Sør-Siljan under krigen 1940–1945 (2018); Nye Grenlandsboka (2008); NGU, berggrunnskart over Norge (N1350)"
+   }
   }
  ]
 }

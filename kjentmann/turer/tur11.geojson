@@ -2528,6 +2528,34 @@
     "lyd": "lyd/t11-s01.mp3",
     "lyd_en": "lyd/en/t11-s01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.51323,
+     59.6041
+    ]
+   },
+   "properties": {
+    "id": "t11-tm",
+    "navn": "Tidsmaskin: Lensmannen i skogen",
+    "navn_en": "Time machine: The sheriff in the forest",
+    "kategori": "tidsmaskin",
+    "poi": true,
+    "intro": "Still tida tilbake til høsten 1814. Lensmannen ligger gjemt i skogen og venter. Alt i denne fortellingen bygger på kildene.",
+    "intro_en": "Turn back time to the autumn of 1814. The sheriff lies hidden in the forest, waiting. Everything in this story is based on the sources.",
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er høsten 1814. Her i skogen ved Primkleiv ligger lensmannen gjemt. Han har ligget her lenge. Murukleiven har slekt på gården, og før eller siden kommer han kanskje hit. I lomma har lensmannen etterlysningen som ble sendt ut i august: mørkhåret, blå øyne, spinkel kropp. To skudd gjennom det ene låret. Arr etter et øksehogg på venstre skulder. Hver gang det knaker i skogen, stivner han. Men Murukleiven er smidig som en rev. Oppe under Kvassfjell har han ei hule, med en inngang så trang at bare en spinkel mann kommer gjennom. Der inne er det funnet spor etter ei mulig seng og rester etter et bål. Mange år seinere ble det funnet et spenne der inne. Kanskje var det hans.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is the autumn of 1814. Here in the forest at Primkleiv the sheriff lies hidden. He has been here a long time. Murukleiven has family on the farm, and sooner or later he may come here. In his pocket the sheriff has the wanted notice sent out in August: dark hair, blue eyes, slight build. Shot twice through one thigh. A scar from an axe blow on his left shoulder. Every time something creaks in the forest, he freezes. But Murukleiven is as nimble as a fox. Up below Kvassfjell he has a cave, with an entrance so narrow that only a slight man can get through. Inside, traces of what may have been a bed and the remains of a fire have been found. Many years later a brooch was found in there. Perhaps it was his."
+     }
+    ],
+    "kilde": "Streif langs Sogevegen: ein turguide for Flatdal, Svartdal og Åmotsdal (2023), kapitlet «Murukleivhola i Kvassfjøll»; Kjetil A. Flatin, Ættir fraa Selgjord (1923)"
+   }
   }
  ]
 }

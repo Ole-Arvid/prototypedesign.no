@@ -7022,6 +7022,34 @@
     "lyd": "lyd/t5-h01.mp3",
     "lyd_en": "lyd/en/t5-h01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.68366,
+     59.682047
+    ]
+   },
+   "properties": {
+    "id": "t5-tm",
+    "navn": "Tidsmaskin: Hesten gjennom isen",
+    "navn_en": "Time machine: The horse through the ice",
+    "kategori": "tidsmaskin",
+    "poi": true,
+    "intro": "Still tida tilbake til en mandag i november 1915. En 16-åring kjører ut på isen. Alt i denne fortellingen bygger på kildene.",
+    "intro_en": "Turn back time to a Monday in November 1915. A 16-year-old drives out onto the ice. Everything in this story is based on the sources.",
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er en mandag i november 1915. En 16 år gammel gutt fra Kongsberg skal kjøre en sofa til Lurdalen med hest og slede. Han har fått beskjed om at isen på Kjennerudvannet er trygg. Sleden glir utover. Et godt stykke ute smeller det. Isen brister, og hesten går gjennom. Det iskalde vannet fosser rundt den. Gutten holder hodet kaldt. Han spenner hesten fra sleden og binder opp hodet dens, så den holder seg flytende. Så roper han om hjelp. Fra plassene rundt vannet kommer folk løpende. Isen er for svak til å dra hesten opp, så de hogger en råk inn mot land og trekker den gjennom vannet. Hesten er stiv og frossen, men uskadd. Kongsberg Tidende skriver at det var gutten som reddet den.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is a Monday in November 1915. A 16-year-old boy from Kongsberg is to take a sofa to Lurdalen by horse and sledge. He has been told the ice on Kjennerudvannet is safe. The sledge glides out. A good way out there is a crack. The ice breaks, and the horse goes through. Ice-cold water surges around it. The boy keeps a cool head. He unhitches the horse from the sledge and ties up its head so it stays afloat. Then he shouts for help. People come running from the smallholdings around the lake. The ice is too weak to haul the horse up, so they cut a channel towards the shore and pull it through the water. The horse is stiff and frozen, but unhurt. Kongsberg Tidende writes that it was the boy who saved it."
+     }
+    ],
+    "kilde": "Lokalhistoriewiki: Kjennerudvannet og Lurdalen; Kongsberg Tidende 24.11.1915, 19.7.1915 og 19.2.1925; Laagendalsposten 12.12.1927 (Nasjonalbiblioteket); DNT Kongsberg og Omegns Turistforening; Glimt fra motstandskampen i Kongsberg og Numedal (1995)"
+   }
   }
  ]
 }

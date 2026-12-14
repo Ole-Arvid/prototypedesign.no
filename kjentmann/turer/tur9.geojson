@@ -1405,6 +1405,34 @@
     "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 299554"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.14291,
+     59.60576
+    ]
+   },
+   "properties": {
+    "id": "t9-tm",
+    "navn": "Tidsmaskin: Den siste natta på Turkeli",
+    "navn_en": "Time machine: The last night at Turkeli",
+    "kategori": "tidsmaskin",
+    "poi": true,
+    "intro": "Still tida tilbake til en høstnatt i 1814. Det eneste lyset kommer fra glørne i peisen. Alt i denne fortellingen bygger på kildene.",
+    "intro_en": "Turn back time to an autumn night in 1814. The only light comes from the embers in the hearth. Everything in this story is based on the sources.",
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er høsten 1814. Stortyven Tov Murukleiv har rømt fra arresten på rådstua i Skien og holder seg i skogen ovenfor Brekke. Lensmannen vet at han før eller siden vil oppsøke en av brødrene. Han tar med seg fem karer, blant dem kjempekaren Ellef Troldalen. Ved midnatt kommer Tov til broren Ole på Turkeli. De sitter ved bordet og drikker litt brennevin. Det eneste lyset kommer fra glørne i peisen. Tov er urolig og går ut flere ganger for å se. Plutselig hører han folk utenfor. Han spretter opp. I døråpningen står Ellef Troldalen. De tar tak i hverandre og tumler overende. De andre stormer inn og slår med geværkolbene, i mørket, uten å se hvem de treffer. Så blir det stille. Tov ligger død. Ljåen hans ligger på benken ved døra. Han rakk aldri å få tak i den.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is the autumn of 1814. The master thief Tov Murukleiv has escaped from the cells at the town hall in Skien and is hiding in the forest above Brekke. The sheriff knows that sooner or later he will seek out one of his brothers. He takes five men with him, among them the giant Ellef Troldalen. At midnight Tov comes to his brother Ole at Turkeli. They sit at the table drinking a little spirits. The only light comes from the embers in the hearth. Tov is restless and goes out several times to look. Suddenly he hears people outside. He leaps up. In the doorway stands Ellef Troldalen. They grab each other and tumble to the floor. The others storm in and strike with their rifle butts, in the dark, without seeing whom they hit. Then it goes quiet. Tov lies dead. His scythe lies on the bench by the door. He never managed to reach it."
+     }
+    ],
+    "kilde": "Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Historielagstur i Brekkeskogen, Notodden historielag årsskrift 2000; Nasjonalarkivet, «Mestertyven Tov Murukleiv»"
+   }
   }
  ]
 }

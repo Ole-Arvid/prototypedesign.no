@@ -1784,6 +1784,34 @@
     "lyd": "lyd/t3-h01.mp3",
     "lyd_en": "lyd/en/t3-h01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.677225,
+     59.226961
+    ]
+   },
+   "properties": {
+    "id": "t3-tm",
+    "navn": "Tidsmaskin: Tyskerne kommer!",
+    "navn_en": "Time machine: The Germans are coming!",
+    "kategori": "tidsmaskin",
+    "poi": true,
+    "intro": "Still tida tilbake til mai 1945. En mann med revolver i bukselinningen banker på døra. Alt i denne fortellingen bygger på kildene.",
+    "intro_en": "Turn back time to May 1945. A man with a revolver tucked into his belt knocks on the door. Everything in this story is based on the sources.",
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er mai 1945, og freden er like rundt hjørnet. Milorg-gutta fra Kleiva skal samles på vollen nedenfor Rustansetra for å lære å bruke våpnene. Instruktøren Thorleif Normann er nettopp kommet hjem fra et kurs i Sverige. En morgen står Rolf Svendsen fra Kleiva på døra hos Hans Grønnerød på Løberg. En revolver stikker opp fra bukselinningen hans. «Se,» sier han. Langs bygdeveien mot Sørbø marsjerer tre tropper kampklare tyskere. Hans løper. Rett opp den bratte lia, mens tyskerne tar omveien. Han når fram før dem, og karene på vollen sprer seg i skogen. Men Normann bærer på våpen og kjenner ikke terrenget. Maskinpistolsalvene smeller mellom trærne bak ham. Han kommer seg unna. Hadde ikke Hans løpt så fort den morgenen, kunne det endt med en eksekusjonspatrulje.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is May 1945, and peace is just around the corner. The Milorg men from Kleiva are to gather on the meadow below the Rustan summer farm to learn to use their weapons. The instructor Thorleif Normann has just come home from a course in Sweden. One morning Rolf Svendsen from Kleiva stands at the door of Hans Grønnerød at Løberg. A revolver sticks out of his waistband. «Look,» he says. Along the village road towards Sørbø, three troops of battle-ready Germans are marching. Hans runs. Straight up the steep slope, while the Germans take the long way round. He gets there before them, and the men on the meadow scatter into the forest. But Normann is carrying weapons and does not know the terrain. Submachine-gun bursts crack between the trees behind him. He gets away. Had Hans not run so fast that morning, it could have ended with a firing squad."
+     }
+    ],
+    "kilde": "Gamle Gjerpen: «Seterliv i Østmarka (i Gjerpen) ca. 1910–1920»; DNT ruteinfopunkt Gamlestulen; skiensatlas.org; Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); NGU, Mineralressursdatabasen (metaller)"
+   }
   }
  ]
 }

@@ -2852,14 +2852,14 @@
     "navn_en": "Extra: the war at Rustaden",
     "kategori": "slag",
     "poi": true,
-    "intro": "Her, rett sør for Rustankollen, lå setra på vestre Rustan, også kalt Rustaden. I de siste dagene av krigen i mai 1945 ble en flokk fra hjemmefronten overrasket av tyskerne her.",
-    "intro_en": "Here, just south of Rustankollen, lay the summer farm of western Rustan, also called Rustaden. In the last days of the war in May 1945, a group from the home front was surprised by the Germans here.",
+    "intro": "Her, rett sør for Rustankollen, lå setra på vestre Rustan, også kalt Rustaden. I mai 1945 holdt tyskerne på å overraske Milorg-gutta her.",
+    "intro_en": "Here, just south of Rustankollen, lay the summer farm of western Rustan, also called Rustaden. In May 1945 the Germans nearly surprised the Milorg men here.",
     "meny": [
      {
-      "tittel": "Krigen 1945: overrasket ved Rustan",
-      "tekst": "Gjerpen historielag forteller at en flokk fra hjemmefronten ble overrasket av tyskerne ved setra på vestre Rustan, rett før freden i 1945. Vi vet ennå ikke mer om hva som skjedde her. Kjenner du historien, vil vi gjerne høre den.",
-      "tittel_en": "The war, 1945: surprised at Rustan",
-      "tekst_en": "The Gjerpen historical society tells that a group from the home front was surprised by the Germans at the summer farm of western Rustan, just before peace came in 1945. We do not yet know more about what happened here. If you know the story, we would love to hear it.",
+      "tittel": "Krigen 1945: tyskerne mot Rustan",
+      "tekst": "Like før freden i mai 1945 skulle Milorg-gutta fra Kleiva samles på vollen nedenfor Rustansetra for å lære å bruke våpnene. En morgen kom Rolf Svendsen fra Kleiva til Hans Grønnerød på Løberg og varslet: tre tropper kampklare tyskere marsjerte langs bygdeveien mot Sørbø. Hans løp rett opp den bratte lia og rakk fram før tyskerne, så karene fikk spredt seg i skogen. Instruktøren Thorleif Normann ble skutt etter med maskinpistol, men kom seg unna. Hør hele historien i Tidsmaskinen.",
+      "tittel_en": "The war, 1945: Germans heading for Rustan",
+      "tekst_en": "Just before peace in May 1945, the Milorg men from Kleiva were to gather on the meadow below the Rustan summer farm to learn to use their weapons. One morning Rolf Svendsen from Kleiva came to Hans Grønnerød at Løberg with a warning: three troops of battle-ready Germans were marching along the village road towards Sørbø. Hans ran straight up the steep slope and got there before the Germans, so the men could scatter into the forest. The instructor Thorleif Normann was fired at with a submachine gun, but got away. Hear the whole story in the Time machine.",
       "lyd": "lyd/t12-k1_1.mp3",
       "lyd_en": "lyd/en/t12-k1_1.mp3"
      },
@@ -2872,9 +2872,37 @@
       "lyd_en": "lyd/en/t12-k1_2.mp3"
      }
     ],
-    "kilde": "Gjerpen historielag: Rustantur 26.5.2019; Trond Røsand: «Den siste krigshandling i Norge», Telemark Arbeiderblad 17.4.1985 (Nasjonalbiblioteket); Kartverket stedsnavn: Rustaden",
+    "kilde": "Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Gamle Gjerpen: «Seterliv i Østmarka»; Trond Røsand, Telemark Arbeiderblad 17.4.1985 (Nasjonalbiblioteket)",
     "lyd": "lyd/t12-k1.mp3",
     "lyd_en": "lyd/en/t12-k1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.662262,
+     59.217537
+    ]
+   },
+   "properties": {
+    "id": "t12-tm",
+    "navn": "Tidsmaskin: Tyskerne i lia",
+    "navn_en": "Time machine: The Germans on the slope",
+    "kategori": "tidsmaskin",
+    "poi": true,
+    "intro": "Still tida tilbake til mai 1945. En mann løper opp lia under deg så lungene brenner. Alt i denne fortellingen bygger på kildene.",
+    "intro_en": "Turn back time to May 1945. A man runs up the slope below you until his lungs burn. Everything in this story is based on the sources.",
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er mai 1945, få dager før freden. På vollen her ved Rustansetra skal Milorg-gutta fra Kleiva lære å bruke våpnene sine. Instruktøren Thorleif Normann er akkurat kommet hjem fra et kurs i Sverige. Nede på Løberg banker Rolf Svendsen fra Kleiva på døra hos Hans Grønnerød, med en revolver i bukselinningen. «Se,» sier han. Tre tropper kampklare tyskere marsjerer langs bygdeveien mot Sørbø. Hans løper rett opp den bratte lia under deg. Tyskerne tar omveien. Han når vollen før dem, og karene sprer seg i skogen. Normann bærer på våpen og kjenner ikke terrenget. Maskinpistolsalver smeller mellom trærne bak ham, men han kommer seg unna. I de samme dagene, inne på Mofjellet, skyter fire Milorg-karer seg ut av ei hytte omringet av SS. Få dager seinere er Norge fritt.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is May 1945, a few days before peace. On the meadow here by the Rustan summer farm the Milorg men from Kleiva are to learn to use their weapons. The instructor Thorleif Normann has just come home from a course in Sweden. Down at Løberg, Rolf Svendsen from Kleiva knocks on the door of Hans Grønnerød, with a revolver in his waistband. «Look,» he says. Three troops of battle-ready Germans are marching along the village road towards Sørbø. Hans runs straight up the steep slope below you. The Germans take the long way round. He reaches the meadow before them, and the men scatter into the forest. Normann is carrying weapons and does not know the terrain. Submachine-gun bursts crack between the trees behind him, but he gets away. Around the same days, up on Mofjellet, four Milorg men shoot their way out of a hut surrounded by the SS. A few days later Norway is free."
+     }
+    ],
+    "kilde": "Thorbjørn Wahlstrøm, Gjerpensdalen – mellom natur og kultur (2017); Gamle Gjerpen: «Seterliv i Østmarka»; Trond Røsand, Telemark Arbeiderblad 17.4.1985 (Nasjonalbiblioteket)"
    }
   }
  ]
