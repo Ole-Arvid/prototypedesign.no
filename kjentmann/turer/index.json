@@ -389,5 +389,32 @@
   "lyd": "lyd/om-tur13.mp3",
   "lyd_en": "lyd/en/om-tur13.mp3",
   "fliser": "lokal"
+ },
+ {
+  "id": "tur14",
+  "navn": "Tidsreise – Femundsmarka",
+  "kort": "Ca. 8 km én vei · merket DNT-sti, ca. 240 høydemeter · start i Elgå",
+  "start": "Elgå ved Femunden, der den merkede stien mot Svukuriset starter",
+  "intro": "Gå gjennom over 10 000 år på 8 kilometer: fra dødisgropene etter istida, forbi steinalderboplassen, kobberverkets dammer, sagnene om «vårt folk», grensa som flyttet seg og flyktningene under krigen, til Svukuriset og nasjonalparken. Med LiDAR-funn og sørsamisk historie fra Svahke.",
+  "fil": "turer/tur14.geojson",
+  "senter": [
+   62.194,
+   11.978
+  ],
+  "navn_en": "Time journey – Femundsmarka",
+  "kort_en": "About 8 km one way · marked DNT path, about 240 m of climbing · start in Elgå",
+  "start_en": "Elgå by Lake Femunden, where the marked path to Svukuriset begins",
+  "intro_en": "Walk through more than 10,000 years in 8 kilometres: from the kettle holes left by the Ice Age, past the Stone Age camp, the copper works' dams, the legends of «our people», the border that moved and the refugees of the war, to Svukuriset and the national park. With LiDAR finds and Southern Sami history from Svahke.",
+  "startpunkt": [
+   62.166949,
+   11.941653
+  ],
+  "sted": "Elgå, Engerdal",
+  "sted_en": "Elgå, Engerdal",
+  "fylke": "Innlandet",
+  "kilder": "Kartverket (Nasjonal høydemodell, Tur- og friluftsruter, stedsnavn); Riksantikvaren, Kulturminnesøk og fredningsdokumentasjon Femundshytten; Store norske leksikon; lokalhistoriewiki.no; NGU; Fleire sagn frå fjellheimen (2006); Stor-Hans: eneboeren i Femundsmarka (1996); Bjarne Grandum i Årbok for Nord-Østerdalen; NRK",
+  "kilder_en": "Kartverket (National elevation model, hiking routes, place names); Riksantikvaren, Kulturminnesøk and listing documentation for Femundshytten; Store norske leksikon; lokalhistoriewiki.no; Geological Survey of Norway; Fleire sagn frå fjellheimen (2006); Stor-Hans: eneboeren i Femundsmarka (1996); Bjarne Grandum in Årbok for Nord-Østerdalen; NRK",
+  "lyd": "lyd/om-tur14.mp3",
+  "lyd_en": "lyd/en/om-tur14.mp3"
  }
 ]

@@ -1,0 +1,1627 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      11.941653,
+      62.166949
+     ],
+     [
+      11.942842,
+      62.167494
+     ],
+     [
+      11.942962,
+      62.167518
+     ],
+     [
+      11.943306,
+      62.167555
+     ],
+     [
+      11.94341,
+      62.167559
+     ],
+     [
+      11.943485,
+      62.167563
+     ],
+     [
+      11.943755,
+      62.167561
+     ],
+     [
+      11.944076,
+      62.167554
+     ],
+     [
+      11.944281,
+      62.167553
+     ],
+     [
+      11.944461,
+      62.167549
+     ],
+     [
+      11.944588,
+      62.167545
+     ],
+     [
+      11.944739,
+      62.167538
+     ],
+     [
+      11.944897,
+      62.167527
+     ],
+     [
+      11.945114,
+      62.167595
+     ],
+     [
+      11.945427,
+      62.167746
+     ],
+     [
+      11.94556,
+      62.16781
+     ],
+     [
+      11.945693,
+      62.167865
+     ],
+     [
+      11.945923,
+      62.167949
+     ],
+     [
+      11.946014,
+      62.167995
+     ],
+     [
+      11.946144,
+      62.168009
+     ],
+     [
+      11.946337,
+      62.16802
+     ],
+     [
+      11.946493,
+      62.168057
+     ],
+     [
+      11.946708,
+      62.168154
+     ],
+     [
+      11.946884,
+      62.168205
+     ],
+     [
+      11.947033,
+      62.168233
+     ],
+     [
+      11.94719,
+      62.168247
+     ],
+     [
+      11.947444,
+      62.168246
+     ],
+     [
+      11.947496,
+      62.168239
+     ],
+     [
+      11.947733,
+      62.168181
+     ],
+     [
+      11.948078,
+      62.168088
+     ],
+     [
+      11.948238,
+      62.168058
+     ],
+     [
+      11.948481,
+      62.168049
+     ],
+     [
+      11.948658,
+      62.168053
+     ],
+     [
+      11.948738,
+      62.168059
+     ],
+     [
+      11.948872,
+      62.16807
+     ],
+     [
+      11.949142,
+      62.16818
+     ],
+     [
+      11.949215,
+      62.16822
+     ],
+     [
+      11.949352,
+      62.168271
+     ],
+     [
+      11.949449,
+      62.168363
+     ],
+     [
+      11.949544,
+      62.168446
+     ],
+     [
+      11.949722,
+      62.168531
+     ],
+     [
+      11.949861,
+      62.168594
+     ],
+     [
+      11.950058,
+      62.16869
+     ],
+     [
+      11.95024,
+      62.168775
+     ],
+     [
+      11.950444,
+      62.168863
+     ],
+     [
+      11.950681,
+      62.168929
+     ],
+     [
+      11.950888,
+      62.168991
+     ],
+     [
+      11.951119,
+      62.169041
+     ],
+     [
+      11.951252,
+      62.169058
+     ],
+     [
+      11.951598,
+      62.169081
+     ],
+     [
+      11.951927,
+      62.169165
+     ],
+     [
+      11.952196,
+      62.169231
+     ],
+     [
+      11.952764,
+      62.169333
+     ],
+     [
+      11.95307,
+      62.169394
+     ],
+     [
+      11.95339,
+      62.169446
+     ],
+     [
+      11.953599,
+      62.169455
+     ],
+     [
+      11.953913,
+      62.169511
+     ],
+     [
+      11.954344,
+      62.169627
+     ],
+     [
+      11.954625,
+      62.169715
+     ],
+     [
+      11.954849,
+      62.169787
+     ],
+     [
+      11.955169,
+      62.169894
+     ],
+     [
+      11.955392,
+      62.169974
+     ],
+     [
+      11.955495,
+      62.17
+     ],
+     [
+      11.95581,
+      62.170035
+     ],
+     [
+      11.955925,
+      62.170057
+     ],
+     [
+      11.955975,
+      62.170084
+     ],
+     [
+      11.956188,
+      62.170151
+     ],
+     [
+      11.956396,
+      62.170198
+     ],
+     [
+      11.956615,
+      62.170218
+     ],
+     [
+      11.956724,
+      62.170233
+     ],
+     [
+      11.956964,
+      62.170319
+     ],
+     [
+      11.957081,
+      62.170354
+     ],
+     [
+      11.957175,
+      62.170388
+     ],
+     [
+      11.957425,
+      62.170481
+     ],
+     [
+      11.957541,
+      62.170519
+     ],
+     [
+      11.957657,
+      62.170548
+     ],
+     [
+      11.957817,
+      62.170573
+     ],
+     [
+      11.957951,
+      62.170599
+     ],
+     [
+      11.958065,
+      62.170651
+     ],
+     [
+      11.958177,
+      62.170718
+     ],
+     [
+      11.95835,
+      62.170849
+     ],
+     [
+      11.958447,
+      62.170929
+     ],
+     [
+      11.958507,
+      62.170981
+     ],
+     [
+      11.958626,
+      62.17108
+     ],
+     [
+      11.958812,
+      62.171229
+     ],
+     [
+      11.958925,
+      62.171348
+     ],
+     [
+      11.959039,
+      62.171473
+     ],
+     [
+      11.959162,
+      62.171607
+     ],
+     [
+      11.959209,
+      62.17167
+     ],
+     [
+      11.959391,
+      62.171784
+     ],
+     [
+      11.959475,
+      62.17183
+     ],
+     [
+      11.959588,
+      62.171919
+     ],
+     [
+      11.95968,
+      62.172043
+     ],
+     [
+      11.959722,
+      62.172124
+     ],
+     [
+      11.959773,
+      62.172204
+     ],
+     [
+      11.959813,
+      62.172231
+     ],
+     [
+      11.959898,
+      62.1723
+     ],
+     [
+      11.959952,
+      62.172346
+     ],
+     [
+      11.960025,
+      62.172421
+     ],
+     [
+      11.960077,
+      62.172482
+     ],
+     [
+      11.960145,
+      62.172555
+     ],
+     [
+      11.960233,
+      62.172626
+     ],
+     [
+      11.960336,
+      62.172746
+     ],
+     [
+      11.960433,
+      62.172899
+     ],
+     [
+      11.960488,
+      62.172983
+     ],
+     [
+      11.960534,
+      62.173084
+     ],
+     [
+      11.960533,
+      62.173175
+     ],
+     [
+      11.960536,
+      62.173298
+     ],
+     [
+      11.960503,
+      62.173348
+     ],
+     [
+      11.960523,
+      62.173415
+     ],
+     [
+      11.960564,
+      62.173457
+     ],
+     [
+      11.960744,
+      62.173546
+     ],
+     [
+      11.960943,
+      62.17366
+     ],
+     [
+      11.961097,
+      62.173727
+     ],
+     [
+      11.961222,
+      62.173775
+     ],
+     [
+      11.961463,
+      62.173876
+     ],
+     [
+      11.961622,
+      62.173954
+     ],
+     [
+      11.961762,
+      62.17409
+     ],
+     [
+      11.961822,
+      62.174142
+     ],
+     [
+      11.961891,
+      62.174177
+     ],
+     [
+      11.962018,
+      62.174229
+     ],
+     [
+      11.962156,
+      62.174293
+     ],
+     [
+      11.962282,
+      62.174352
+     ],
+     [
+      11.96244,
+      62.174404
+     ],
+     [
+      11.962611,
+      62.174457
+     ],
+     [
+      11.962753,
+      62.174545
+     ],
+     [
+      11.962877,
+      62.174617
+     ],
+     [
+      11.963056,
+      62.17472
+     ],
+     [
+      11.963222,
+      62.174805
+     ],
+     [
+      11.963382,
+      62.174869
+     ],
+     [
+      11.963558,
+      62.174935
+     ],
+     [
+      11.963641,
+      62.174975
+     ],
+     [
+      11.963768,
+      62.175044
+     ],
+     [
+      11.963874,
+      62.175103
+     ],
+     [
+      11.963969,
+      62.175184
+     ],
+     [
+      11.964103,
+      62.175224
+     ],
+     [
+      11.964325,
+      62.175268
+     ],
+     [
+      11.964574,
+      62.175415
+     ],
+     [
+      11.964677,
+      62.175472
+     ],
+     [
+      11.964836,
+      62.175575
+     ],
+     [
+      11.965238,
+      62.175849
+     ],
+     [
+      11.965518,
+      62.176041
+     ],
+     [
+      11.966137,
+      62.176601
+     ],
+     [
+      11.966523,
+      62.177106
+     ],
+     [
+      11.966716,
+      62.177234
+     ],
+     [
+      11.967578,
+      62.177758
+     ],
+     [
+      11.967865,
+      62.177978
+     ],
+     [
+      11.968301,
+      62.178144
+     ],
+     [
+      11.968717,
+      62.178295
+     ],
+     [
+      11.968845,
+      62.178386
+     ],
+     [
+      11.969183,
+      62.178454
+     ],
+     [
+      11.969467,
+      62.178535
+     ],
+     [
+      11.969828,
+      62.178604
+     ],
+     [
+      11.970162,
+      62.178597
+     ],
+     [
+      11.970554,
+      62.178624
+     ],
+     [
+      11.970703,
+      62.178637
+     ],
+     [
+      11.970989,
+      62.178685
+     ],
+     [
+      11.971286,
+      62.178897
+     ],
+     [
+      11.971522,
+      62.179004
+     ],
+     [
+      11.971786,
+      62.17907
+     ],
+     [
+      11.972324,
+      62.179376
+     ],
+     [
+      11.972554,
+      62.17942
+     ],
+     [
+      11.973017,
+      62.179598
+     ],
+     [
+      11.973969,
+      62.18008
+     ],
+     [
+      11.97498,
+      62.180458
+     ],
+     [
+      11.975151,
+      62.180717
+     ],
+     [
+      11.975453,
+      62.181339
+     ],
+     [
+      11.975925,
+      62.181799
+     ],
+     [
+      11.976157,
+      62.182127
+     ],
+     [
+      11.976194,
+      62.182179
+     ],
+     [
+      11.976255,
+      62.182313
+     ],
+     [
+      11.976449,
+      62.182434
+     ],
+     [
+      11.976687,
+      62.182479
+     ],
+     [
+      11.976821,
+      62.182558
+     ],
+     [
+      11.976966,
+      62.182603
+     ],
+     [
+      11.977228,
+      62.182688
+     ],
+     [
+      11.977642,
+      62.18271
+     ],
+     [
+      11.977999,
+      62.182826
+     ],
+     [
+      11.978443,
+      62.182966
+     ],
+     [
+      11.978927,
+      62.183167
+     ],
+     [
+      11.979089,
+      62.183526
+     ],
+     [
+      11.979333,
+      62.183801
+     ],
+     [
+      11.979222,
+      62.184234
+     ],
+     [
+      11.978862,
+      62.184493
+     ],
+     [
+      11.981447,
+      62.185636
+     ],
+     [
+      11.982119,
+      62.185932
+     ],
+     [
+      11.982459,
+      62.186069
+     ],
+     [
+      11.982473,
+      62.186281
+     ],
+     [
+      11.982498,
+      62.186661
+     ],
+     [
+      11.982513,
+      62.186697
+     ],
+     [
+      11.982779,
+      62.187365
+     ],
+     [
+      11.983174,
+      62.188057
+     ],
+     [
+      11.983396,
+      62.188555
+     ],
+     [
+      11.984166,
+      62.188952
+     ],
+     [
+      11.984986,
+      62.189361
+     ],
+     [
+      11.985218,
+      62.189477
+     ],
+     [
+      11.986064,
+      62.19007
+     ],
+     [
+      11.986402,
+      62.190763
+     ],
+     [
+      11.986781,
+      62.191294
+     ],
+     [
+      11.98746,
+      62.191935
+     ],
+     [
+      11.988307,
+      62.192528
+     ],
+     [
+      11.988674,
+      62.192788
+     ],
+     [
+      11.9887,
+      62.192806
+     ],
+     [
+      11.989321,
+      62.193063
+     ],
+     [
+      11.989993,
+      62.193443
+     ],
+     [
+      11.990719,
+      62.193976
+     ],
+     [
+      11.991153,
+      62.194487
+     ],
+     [
+      11.99122,
+      62.194567
+     ],
+     [
+      11.991184,
+      62.195178
+     ],
+     [
+      11.991209,
+      62.195755
+     ],
+     [
+      11.991213,
+      62.19586
+     ],
+     [
+      11.991589,
+      62.196553
+     ],
+     [
+      11.992062,
+      62.196857
+     ],
+     [
+      11.992398,
+      62.197146
+     ],
+     [
+      11.992774,
+      62.19783
+     ],
+     [
+      11.992856,
+      62.198466
+     ],
+     [
+      11.992869,
+      62.199184
+     ],
+     [
+      11.992823,
+      62.199886
+     ],
+     [
+      11.992822,
+      62.2
+     ],
+     [
+      11.992817,
+      62.200605
+     ],
+     [
+      11.992869,
+      62.201314
+     ],
+     [
+      11.992882,
+      62.202032
+     ],
+     [
+      11.992642,
+      62.202334
+     ],
+     [
+      11.99211,
+      62.202868
+     ],
+     [
+      11.99203,
+      62.202949
+     ],
+     [
+      11.991462,
+      62.203617
+     ],
+     [
+      11.99147,
+      62.204093
+     ],
+     [
+      11.992092,
+      62.204744
+     ],
+     [
+      11.992489,
+      62.205059
+     ],
+     [
+      11.99263,
+      62.205316
+     ],
+     [
+      11.992821,
+      62.205501
+     ],
+     [
+      11.993703,
+      62.206048
+     ],
+     [
+      11.993957,
+      62.206473
+     ],
+     [
+      11.994823,
+      62.207065
+     ],
+     [
+      11.995724,
+      62.207226
+     ],
+     [
+      11.996066,
+      62.20738
+     ],
+     [
+      11.996229,
+      62.207439
+     ],
+     [
+      11.996485,
+      62.207533
+     ],
+     [
+      11.996873,
+      62.207749
+     ],
+     [
+      11.997793,
+      62.208106
+     ],
+     [
+      11.999188,
+      62.208399
+     ],
+     [
+      11.999752,
+      62.208657
+     ],
+     [
+      11.999848,
+      62.208843
+     ],
+     [
+      12.0,
+      62.208936
+     ],
+     [
+      12.00036,
+      62.209156
+     ],
+     [
+      12.001438,
+      62.209743
+     ],
+     [
+      12.001846,
+      62.209788
+     ],
+     [
+      12.00324,
+      62.210647
+     ],
+     [
+      12.00439,
+      62.211188
+     ],
+     [
+      12.005018,
+      62.211498
+     ],
+     [
+      12.004968,
+      62.211966
+     ],
+     [
+      12.005139,
+      62.212717
+     ],
+     [
+      12.006167,
+      62.213962
+     ],
+     [
+      12.006321,
+      62.214156
+     ],
+     [
+      12.006686,
+      62.214534
+     ],
+     [
+      12.006932,
+      62.214691
+     ],
+     [
+      12.007196,
+      62.214928
+     ],
+     [
+      12.007297,
+      62.215019
+     ],
+     [
+      12.00789,
+      62.215415
+     ],
+     [
+      12.008117,
+      62.215512
+     ],
+     [
+      12.008352,
+      62.215612
+     ],
+     [
+      12.008615,
+      62.215839
+     ],
+     [
+      12.009252,
+      62.216149
+     ],
+     [
+      12.009547,
+      62.216601
+     ],
+     [
+      12.009604,
+      62.216637
+     ],
+     [
+      12.009917,
+      62.216836
+     ],
+     [
+      12.0108,
+      62.217194
+     ],
+     [
+      12.011136,
+      62.217869
+     ],
+     [
+      12.01142,
+      62.218204
+     ],
+     [
+      12.011323,
+      62.218306
+     ],
+     [
+      12.011226,
+      62.218424
+     ],
+     [
+      12.011024,
+      62.21873
+     ],
+     [
+      12.011456,
+      62.219168
+     ],
+     [
+      12.01116,
+      62.219574
+     ],
+     [
+      12.010854,
+      62.220148
+     ],
+     [
+      12.011578,
+      62.220398
+     ],
+     [
+      12.011782,
+      62.220623
+     ],
+     [
+      12.011626,
+      62.221134
+     ],
+     [
+      12.011785,
+      62.221473
+     ],
+     [
+      12.012024,
+      62.221448
+     ],
+     [
+      12.01215,
+      62.221446
+     ],
+     [
+      12.012349,
+      62.221452
+     ],
+     [
+      12.012736,
+      62.221482
+     ],
+     [
+      12.013027,
+      62.221494
+     ],
+     [
+      12.013362,
+      62.221493
+     ],
+     [
+      12.013655,
+      62.221485
+     ],
+     [
+      12.014031,
+      62.221461
+     ],
+     [
+      12.014459,
+      62.221428
+     ],
+     [
+      12.014593,
+      62.221428
+     ],
+     [
+      12.014759,
+      62.221451
+     ],
+     [
+      12.014848,
+      62.221481
+     ]
+    ]
+   },
+   "properties": {
+    "id": "rute14",
+    "navn": "Tidsreise – Elgå til Svukuriset",
+    "farge": "#0e7490"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.941653,
+     62.166949
+    ]
+   },
+   "properties": {
+    "id": "t14-01",
+    "navn": "Start: Elgå – Svahke",
+    "navn_en": "Start: Elgå – Svahke",
+    "kategori": "kulturminne",
+    "intro": "Velkommen til Elgå ved Femunden. På sørsamisk heter stedet Svahke. Denne turen er en tidsreise: Hver post langs stien tar deg et steg nærmere vår egen tid, fra isen smeltet og helt fram til i dag.",
+    "intro_en": "Welcome to Elgå by Lake Femunden. In Southern Sami the place is called Svahke. This walk is a journey through time: each post along the path takes you one step closer to our own day, from the melting of the ice right up to the present.",
+    "kilde": "Kartverket, Tur- og friluftsruter og Nasjonal høydemodell; Store norske leksikon, «Engerdal»; Riksantikvaren, Kulturminnesøk",
+    "meny": [
+     {
+      "tittel": "Hvordan går turen?",
+      "tekst": "Turen følger den merkede DNT-stien fra Elgå til Svukuriset. Den er rundt 8 kilometer én vei og stiger rundt 240 høydemeter, fra 671 til 873 meter over havet. Det høyeste punktet ligger etter knapt 5 kilometer. Regn med 2,5 til 3 timer hver vei. Turen er én vei: Gå samme vei tilbake, eller planlegg overnatting på Svukuriset, som er en betjent DNT-hytte. Sjekk åpningstider hos DNT før du drar. Parker i Elgå og følg skiltene mot Svukuriset. Mobildekningen er dårlig innover i marka, så last ned turen før du går. Dette er reinbeiteland: Hold hunden i bånd, og gå rolig forbi rein.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "The walk follows the marked DNT path from Elgå to Svukuriset. It is about 8 kilometres one way and climbs about 240 metres, from 671 to 873 metres above sea level. The highest point comes after almost 5 kilometres. Allow 2.5 to 3 hours each way. The route is one way: walk back the same way, or plan a night at Svukuriset, which is a staffed DNT lodge. Check DNT's opening times before you go. Park in Elgå and follow the signs for Svukuriset. Mobile coverage is poor further in, so download the tour before you set off. This is reindeer grazing land: keep dogs on a lead, and pass reindeer calmly."
+     },
+     {
+      "tittel": "Tidsreisen: slik virker turen",
+      "tekst": "Postene står i tidsrekkefølge. Først istida, da isen smeltet bort og etterlot groper og rygger. Så steinalderfolket ved strandkanten. Deretter samene, grensa som flyttet seg på 1600-tallet, kobberverket på 1700-tallet, sagnene, huset som ble flyttet til Svukuriset, krigen 1940–45 og til slutt nasjonalparken. Når du står på Svukuriset, har du gått gjennom over 10 000 år.",
+      "tittel_en": "The time journey: how the walk works",
+      "tekst_en": "The posts stand in time order. First the Ice Age, when the ice melted away and left hollows and ridges. Then the Stone Age people by the shore. Next the Sami, the border that moved in the 1600s, the copper works of the 1700s, the legends, the house that was moved to Svukuriset, the war of 1940–45 and finally the national park. When you stand at Svukuriset, you have walked through more than 10,000 years."
+     },
+     {
+      "tittel": "Svahke: en levende samisk boplass",
+      "tekst": "Elgå er den sørligste faste samiske bosettingen i Norge. Her har sørsamiske familier drevet med rein i generasjoner, og reinen beiter fortsatt i hele området du skal gå gjennom. Dette er ikke historie som er over, men et levende samfunn. Vis hensyn, særlig om våren når simlene kalver.",
+      "tittel_en": "Svahke: a living Sami settlement",
+      "tekst_en": "Elgå is the southernmost permanent Sami settlement in Norway. Southern Sami families have herded reindeer here for generations, and the reindeer still graze the whole area you are about to walk through. This is not history that has ended, but a living community. Show consideration, especially in spring when the females are calving."
+     },
+     {
+      "tittel": "Hva er LiDAR?",
+      "tekst": "Et fly sender ut hundretusenvis av laserpulser i sekundet. Noen treffer bakken mellom trærne, og ut fra dem lager datamaskinen et kart over terrenget uten skog. Vi har gransket LiDAR-kartet langs hele ruta for å se etter spor av mennesker. Du får se hva vi fant lenger inne.",
+      "tittel_en": "What is LiDAR?",
+      "tekst_en": "An aircraft sends out hundreds of thousands of laser pulses every second. Some reach the ground between the trees, and from these a computer builds a map of the terrain without the forest. We have examined the LiDAR map along the whole route to look for traces of people. Further in you will see what we found."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.942962,
+     62.167518
+    ]
+   },
+   "properties": {
+    "id": "t14-02",
+    "navn": "Steinalderen ved Østre Båtstø",
+    "navn_en": "The Stone Age at Østre Båtstø",
+    "kategori": "kulturminne",
+    "intro": "Rundt 190 meter fra stien, nede ved Femunden, ligger en automatisk fredet steinalderboplass. Her slo folk opp leiren sin for flere tusen år siden, like ved vannet.",
+    "intro_en": "About 190 metres from the path, down by Lake Femunden, lies a protected Stone Age site. People set up camp here thousands of years ago, right by the water.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Østre Båtstø (steinalderboplass), Elgå steinalderlokalitet og «Flekke i grå kvarts»",
+    "meny": [
+     {
+      "tittel": "Steinalderen: de første ved Femunden",
+      "tekst": "Da isen var borte, kom de første menneskene inn i landet. De fulgte vannet, fisket og jaktet rein og elg. Langs Femunden og Elgå er det registrert flere steinalderlokaliteter, og Østre Båtstø er en av dem. Boplassene ligger nesten alltid lavt og nær strandkanten, der det var lett å legge til med båt og fiske.",
+      "tittel_en": "The Stone Age: the first people by Femunden",
+      "tekst_en": "Once the ice was gone, the first people came into the land. They followed the water, fished and hunted reindeer and elk. Several Stone Age sites are recorded along Femunden and at Elgå, and Østre Båtstø is one of them. The camps almost always lie low and close to the shore, where it was easy to land a boat and fish."
+     },
+     {
+      "tittel": "Funnet: en flekke i grå kvarts",
+      "tekst": "Litt lenger nord, rundt 1,3 kilometer fra starten, er det funnet en flekke i grå kvarts. En flekke er et langt, smalt avslag som ble slått av en steinkjerne og brukt som kniv eller pilspiss. Kvarts var vanlig råstoff her, der flint ikke fantes. Ser du en skarp, glassaktig stein, la den ligge: Alle løse funn fra steinalderen er fredet og skal meldes til kommunen eller fylket.",
+      "tittel_en": "The find: a blade of grey quartz",
+      "tekst_en": "A little further north, about 1.3 kilometres from the start, a blade of grey quartz has been found. A blade is a long, narrow flake struck from a stone core and used as a knife or arrowhead. Quartz was the common raw material here, where there was no flint. If you see a sharp, glassy stone, leave it where it is: all loose finds from the Stone Age are protected and should be reported to the municipality or county."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.965238,
+     62.175849
+    ]
+   },
+   "properties": {
+    "id": "t14-03",
+    "navn": "Sagbekken: kobberverkets dammer",
+    "navn_en": "Sagbekken: the copper works' dams",
+    "kategori": "gruve",
+    "intro": "Her krysser du Sagbekken. Rundt 900 meter nedover bekken ligger restene etter et damanlegg og ei sag fra Røros Kobberverk. Anlegget er under fredning.",
+    "intro_en": "Here you cross Sagbekken. About 900 metres down the stream lie the remains of a dam system and a sawmill built by Røros Copper Works. The site is in the process of being protected.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Sagbekken (Damanlegg og sag under Røros Kopperverk, fredningssak pågår); Riksantikvaren, fredningsdokumentasjon Femundshytten; lokalhistoriewiki.no, «Femundsmarka»; Store norske leksikon, «Drevsjø»",
+    "meny": [
+     {
+      "tittel": "Gruver og industri: kobberverket ved Femunden",
+      "tekst": "Kobbermalmen ble brutt ved Røros, men det trengtes enorme mengder ved og kull for å smelte den. Det var lettere å frakte malmen til skogen enn skogen til malmen. Derfor bygde kobberverket smeltehytter ved Femunden. Femundshytta lenger nord ved sjøen ble satt i drift i 1743 og smeltet malm fram til 1822. Da ble smeltinga flyttet til Drevsjø, der den holdt på fram til 1834.",
+      "tittel_en": "Mines and industry: the copper works by Femunden",
+      "tekst_en": "The copper ore was mined at Røros, but huge amounts of wood and charcoal were needed to smelt it. It was easier to carry the ore to the forest than the forest to the ore. So the copper works built smelting huts by Lake Femunden. Femundshytta, further north by the lake, began work in 1743 and smelted ore until 1822. Smelting then moved to Drevsjø, where it continued until 1834."
+     },
+     {
+      "tittel": "Gruver og industri: kull fra hele marka",
+      "tekst": "Utover på 1700-tallet hogg kobberverket skog i hele Femundsmarka og brente den til kull i kullmiler. Dammene ved Sagbekken ble brukt til å samle vann, og vannet drev saga og hjalp til å fløte tømmer. Mye av den glisne, gamle furuskogen du går gjennom, er preget av den tida.",
+      "tittel_en": "Mines and industry: charcoal from the whole forest",
+      "tekst_en": "Through the 1700s the copper works felled timber all over Femundsmarka and burned it to charcoal in kilns. The dams at Sagbekken collected water, which drove the sawmill and helped float timber. Much of the sparse old pine forest you are walking through still bears the marks of that time."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.975925,
+     62.181799
+    ]
+   },
+   "properties": {
+    "id": "t14-04",
+    "navn": "Geologi: der isen døde",
+    "navn_en": "Geology: where the ice died",
+    "kategori": "geologi",
+    "intro": "Se deg rundt: Terrenget er fullt av groper, hauger og rygger uten system. Det er spor etter de siste restene av innlandsisen, som ble liggende igjen her og smeltet sakte bort.",
+    "intro_en": "Look around: the ground is full of hollows, mounds and ridges with no pattern. These are traces of the last remnants of the ice sheet, which stayed behind here and slowly melted away.",
+    "kilde": "Norges geologiske undersøkelse (NGU), løsmassekart; Store norske leksikon, «dødis» og «Rogenmorene»",
+    "meny": [
+     {
+      "tittel": "Geologi: dødisgroper",
+      "tekst": "Mot slutten av istida lå store isklumper igjen, dekket av grus og stein. Isen var død, den beveget seg ikke lenger. Da klumpene endelig smeltet, sank bakken over dem sammen og laget groper. Mange av de små tjerna og myrene her er slike dødisgroper.",
+      "tittel_en": "Geology: kettle holes",
+      "tekst_en": "Towards the end of the Ice Age, large blocks of ice were left behind, buried under gravel and stone. The ice was dead: it no longer moved. When the blocks finally melted, the ground above them collapsed and formed hollows. Many of the small tarns and bogs here are such kettle holes."
+     },
+     {
+      "tittel": "Geologi: Rogen-morenene",
+      "tekst": "Like øst for Femundsmarka ligger sjøen Rogen på svensk side. Den har gitt navn til en egen type morene: Rogen-morene. Det er lange rygger som ligger på tvers av isens bevegelse, som bølger i et frossent hav. Geologer fra hele verden bruker navnet. Isskillet, der isen fløt ut til hver side, lå i disse traktene.",
+      "tittel_en": "Geology: the Rogen moraines",
+      "tekst_en": "Just east of Femundsmarka, on the Swedish side, lies Lake Rogen. It has given its name to a type of moraine: the Rogen moraine. These are long ridges lying across the direction the ice moved, like waves in a frozen sea. Geologists around the world use the name. The ice divide, where the ice flowed out to each side, lay in these parts."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.981447,
+     62.185636
+    ]
+   },
+   "properties": {
+    "id": "t14-l1",
+    "navn": "LiDAR: 614 groper – og nesten alle er naturlige",
+    "navn_en": "LiDAR: 614 hollows – and nearly all are natural",
+    "kategori": "lidar",
+    "intro": "Vi lot datamaskinen lete etter groper og hauger innenfor 250 meter fra stien. Den fant 614. Nesten alle er dødisgroper laget av naturen. Her lærer LiDAR oss noe viktig: Ikke alle spor er menneskeskapt.",
+    "intro_en": "We let a computer search for hollows and mounds within 250 metres of the path. It found 614. Nearly all are kettle holes made by nature. Here LiDAR teaches us something important: not every trace is made by people.",
+    "kilde": "Egen LiDAR-analyse av Kartverkets høydemodell (DTM 1 m), 14.12.2026; Riksantikvaren, Kulturminnesøk: Fangstanlegg Femunden–Nedre Roasten",
+    "poi": true,
+    "meny": [
+     {
+      "tittel": "LiDAR: hvordan skiller vi fangstgrop fra dødisgrop?",
+      "tekst": "En fangstgrop er som regel 3 til 5 meter bred, rund og har en tydelig voll rundt kanten, der jorda ble lagt da gropa ble gravd. Gropene ligger ofte på rad over et dyretråkk. En dødisgrop har sjelden voll og kan være mye større eller mer uregelmessig. Lenger nord ved Femunden er det registrert et fangstanlegg med rundt 60 groper, og noen av dem er bare sett på LiDAR. Langs denne stien fant vi ingen rader som ligner. Ved Sagbekken viser LiDAR derimot tydelige dammer og kanaler fra kobberverket.",
+      "tittel_en": "LiDAR: how do we tell a trapping pit from a kettle hole?",
+      "tekst_en": "A trapping pit is usually 3 to 5 metres across, round, with a clear bank around the edge where the earth was piled when it was dug. The pits often lie in a row across an animal trail. A kettle hole rarely has a bank and can be much larger or more irregular. Further north by Femunden a trapping system of about 60 pits is recorded, and some of them have only been seen on LiDAR. Along this path we found no rows like that. At Sagbekken, however, LiDAR clearly shows dams and channels from the copper works."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.98746,
+     62.191935
+    ]
+   },
+   "properties": {
+    "id": "t14-05",
+    "navn": "Sagn: nøkk og alver i marka",
+    "navn_en": "Legends: water spirits and elves",
+    "kategori": "sagn",
+    "intro": "Femundsmarka er stor og stille. Her har folk alltid fortalt om de som bodde under jorda og i vannet. Fiskere fra Tylldalen som dro østover til Femund-vatna, ba om vern mot nøkker og alver før de la ut.",
+    "intro_en": "Femundsmarka is vast and quiet. People here have always told of those who lived under the ground and in the water. Fishermen from Tylldalen who travelled east to the Femund lakes prayed for protection against water spirits and elves before setting out.",
+    "kilde": "Fleire sagn frå fjellheimen (2006), «Haukvarpet»; Stor-Hans: eneboeren i Femundsmarka (1996), kapittel «Overtro», etter Mikkjel Fønhus, «Rein og varg»",
+    "meny": [
+     {
+      "tittel": "Sagn: «vårt folk» på Røvollen",
+      "tekst": "Lenger nord i marka ligger Røvollen. En sen kveld kom en mor og datter hjem dit. Utenfor sto to karer, en grå hest og en slede på skaren. Da de spurte hvem de var, var svaret bare «vårt folk». Så var alt borte, både karene, hesten og sleden. Bare høyet de hadde hatt med seg, lå igjen.",
+      "tittel_en": "Legend: «our people» at Røvollen",
+      "tekst_en": "Further north in the forest lies Røvollen. Late one evening a mother and daughter came home there. Outside stood two men, a grey horse and a sledge on the frozen snow. When they asked who they were, the only answer was «our people». Then everything vanished, the men, the horse and the sledge. Only the hay they had brought was left behind."
+     },
+     {
+      "tittel": "Sagn: kniven over senga",
+      "tekst": "På ei seter i marka satt det en kniv stukket inn i veggen over senga. Forklaringen var enkel: Det var torsdag, og stål over senga holdt de underjordiske unna. Mange steder i fjellbygdene trodde folk at stål og jern var det beste vernet mot dem som bodde under jorda.",
+      "tittel_en": "Legend: the knife above the bed",
+      "tekst_en": "At a summer farm in the forest, a knife was stuck into the wall above the bed. The explanation was simple: it was Thursday, and steel above the bed kept the underground folk away. In many mountain villages people believed steel and iron were the best protection against those who lived beneath the earth."
+     },
+     {
+      "tittel": "Skurker og røvere: hvorfor nesten ingen her?",
+      "tekst": "Vi har lett etter røverhistorier fra Femundsmarka, men marka var for tynt befolket til at røvere kunne leve av å rane folk. Det nærmeste vi kommer, er eneboeren Stor-Hans, som etter det som fortelles brente sitt eget brennevin innover i Rødalen. Det var ulovlig, men han ranet ingen. Skurkene her var heller vinteren, sulten og ulven.",
+      "tittel_en": "Villains and robbers: why almost none here?",
+      "tekst_en": "We have searched for robber stories from Femundsmarka, but the forest was too thinly settled for robbers to live off robbing people. The nearest we come is the hermit Stor-Hans, who, as the story goes, distilled his own spirits up in Rødalen. That was illegal, but he robbed no one. The villains here were winter, hunger and the wolf."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.988674,
+     62.192788
+    ]
+   },
+   "properties": {
+    "id": "t14-tm",
+    "navn": "Tidsmaskin: Kvelden da «vårt folk» kom",
+    "navn_en": "Time machine: The evening «our people» came",
+    "kategori": "tidsmaskin",
+    "intro": "Still tida tilbake til en vinterkveld i Femundsmarka for lenge siden. Ei jente og mora hennes går hjem i mørket. Alt bygger på sagnet slik det er gjenfortalt i kildene.",
+    "intro_en": "Turn back time to a winter evening in Femundsmarka long ago. A girl and her mother are walking home in the dark. Everything is based on the legend as it is retold in the sources.",
+    "kilde": "Stor-Hans: eneboeren i Femundsmarka (1996), kapittel «Overtro», etter Mikkjel Fønhus, «Rein og varg»",
+    "poi": true,
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er kaldt, og skaren knaser under føttene. Jenta og mora har vært lenge ute, og nå skimter de huset på Røvollen. Men noe er galt. Foran døra står to karer de aldri har sett før. Ved siden av dem står en grå hest spent for en slede, og sleden er lastet med høy. Mora roper og spør hvem de er. Svaret kommer lavt: «Vårt folk.» Jenta holder pusten. I neste øyeblikk er det ingen der. Ingen karer, ingen hest, ingen slede, ingen spor i snøen. Bare høyet ligger igjen på skaren. Ingen av dem sa mye den kvelden. Men døra ble stengt godt, og stålet ble hengt over senga.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is cold, and the frozen snow crunches underfoot. The girl and her mother have been out for a long time, and now they glimpse the house at Røvollen. But something is wrong. In front of the door stand two men they have never seen before. Beside them stands a grey horse harnessed to a sledge loaded with hay. The mother calls out and asks who they are. The answer comes softly: «Our people.» The girl holds her breath. The next moment there is no one there. No men, no horse, no sledge, no tracks in the snow. Only the hay lies on the crust. Neither of them said much that evening. But the door was shut tight, and steel was hung above the bed."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.992869,
+     62.199184
+    ]
+   },
+   "properties": {
+    "id": "t14-06",
+    "navn": "Toppen av stien: landet som ble delt",
+    "navn_en": "The top of the path: the land that was divided",
+    "kategori": "ferdsel",
+    "intro": "Du står på turens høyeste punkt, 873 meter over havet. Herfra og østover lå det en gang norsk land helt inn i det som nå er Sverige.",
+    "intro_en": "You are at the highest point of the walk, 873 metres above sea level. From here eastwards, Norwegian land once stretched right into what is now Sweden.",
+    "kilde": "lokalhistoriewiki.no, «Femunden»; Store norske leksikon, «Idre», «Särna» og «Brömsebrofreden»; grensetraktaten 1751; Riksantikvaren, Kulturminnesøk: Vinterleden",
+    "meny": [
+     {
+      "tittel": "Gamle veier: Femunden som landevei",
+      "tekst": "Før det fantes bilveier, var Femunden selve hovedveien. Om sommeren rodde og seilte folk, og om vinteren kjørte de med hest og slede på isen. Sørsamiske familier fulgte reinens flyttleier gjennom marka. Lenger vest gikk vinterleden mellom Falun i Sverige og Røros, der kobber og varer ble fraktet på slede. Dampbåten Fæmund II har gått på sjøen siden 1905 og legger fortsatt til i Elgå.",
+      "tittel_en": "Old roads: Femunden as a highway",
+      "tekst_en": "Before there were roads for cars, Lake Femunden was the main highway. In summer people rowed and sailed, and in winter they drove horse and sledge across the ice. Southern Sami families followed the reindeer's migration routes through the forest. Further west ran the winter route between Falun in Sweden and Røros, where copper and goods were carried by sledge. The steamer Fæmund II has sailed the lake since 1905 and still calls at Elgå."
+     },
+     {
+      "tittel": "Gamle veier: 1644 – da Idre og Særna ble svenske",
+      "tekst": "Bygdene Idre og Særna øst for grensa hørte til Norge. I 1644, under krigen mellom Danmark-Norge og Sverige, ble de tatt av rundt 200 bønder fra Mora og Älvdalen. Året etter, ved freden i Brömsebro i 1645, ble de svenske for godt.",
+      "tittel_en": "Old roads: 1644 – when Idre and Särna became Swedish",
+      "tekst_en": "The villages of Idre and Särna east of the border belonged to Norway. In 1644, during the war between Denmark-Norway and Sweden, they were taken by about 200 farmers from Mora and Älvdalen. The next year, at the Peace of Brömsebro in 1645, they became Swedish for good."
+     },
+     {
+      "tittel": "Gamle veier: 1751 – grensa trekkes",
+      "tekst": "I over 100 år var det uklart nøyaktig hvor grensa gikk. Først i 1751 ble den trukket opp i en traktat mellom Norge og Sverige. Gamle menn ble kalt inn for å vitne om hvor folk hadde hatt fiske og beite. Kompromisset ga Norge en del av det gamle Idre sogn øst for Femunden, og derfor ligger landet du går på i dag i Norge.",
+      "tittel_en": "Old roads: 1751 – the border is drawn",
+      "tekst_en": "For over 100 years it was unclear exactly where the border ran. Only in 1751 was it drawn in a treaty between Norway and Sweden. Old men were called to testify where people had fished and grazed their animals. The compromise gave Norway part of the old Idre parish east of Femunden, which is why the land you walk on today lies in Norway."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.005139,
+     62.212717
+    ]
+   },
+   "properties": {
+    "id": "t14-07",
+    "navn": "Krigen: grensa som fluktvei",
+    "navn_en": "The war: the border as an escape route",
+    "kategori": "slag",
+    "intro": "Under krigen 1940–45 var Sverige nøytralt, og grensa bare noen mil østover ble en vei til frihet. Gjennom Femund-traktene gikk både flyktninger, kurerer og våpen.",
+    "intro_en": "During the war of 1940–45 Sweden was neutral, and the border just a few dozen kilometres east became a route to freedom. Refugees, couriers and weapons all passed through the Femund area.",
+    "kilde": "Bjarne Grandum, artikler i Årbok for Nord-Østerdalen om Grøtådalen-basen; Grenselosmuseet; Nordøsterdalsmuseet",
+    "meny": [
+     {
+      "tittel": "Krigen 1940–45: over grensa til Sverige",
+      "tekst": "Tusenvis av nordmenn flyktet til Sverige under krigen. Mange kom gjennom skogene og fjellene i Østerdalen, ofte med hjelp fra grenseloser som kjente terrenget. Flyktningene gikk helst om natta og om vinteren, når sporene ble dekket av snø. I Hodalen nord for Femunden fikk 8 flyktninger husly på vesle-julekvelden.",
+      "tittel_en": "The war 1940–45: across the border to Sweden",
+      "tekst_en": "Thousands of Norwegians fled to Sweden during the war. Many came through the forests and mountains of Østerdalen, often helped by border guides who knew the terrain. The refugees preferred to travel at night and in winter, when the snow covered their tracks. In Hodalen, north of Femunden, 8 refugees were given shelter on the day before Christmas Eve."
+     },
+     {
+      "tittel": "Krigen: Grøtådalen-basen",
+      "tekst": "Fra høsten 1944 ble det bygd opp en hemmelig base i Grøtådalen i Nord-Østerdalen. Vinteren 1945 var den den viktigste basen for transport av våpen og kurerer mellom Norge og Sverige i dette området. Våpnene kom fra Sverige og ble fraktet videre til motstandsfolk i Norge.",
+      "tittel_en": "The war: the Grøtådalen base",
+      "tekst_en": "From the autumn of 1944 a secret base was built up in Grøtådalen in northern Østerdalen. In the winter of 1945 it was the most important base in this area for moving weapons and couriers between Norway and Sweden. The weapons came from Sweden and were carried on to resistance fighters in Norway."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.014848,
+     62.221481
+    ]
+   },
+   "properties": {
+    "id": "t14-08",
+    "navn": "Mål: Svukuriset",
+    "navn_en": "Destination: Svukuriset",
+    "kategori": "kulturminne",
+    "intro": "Du er framme ved Svukuriset, ved foten av Svukuen. Tidsreisen er nesten ved veis ende. Huset her har selv flyttet gjennom historien.",
+    "intro_en": "You have reached Svukuriset, at the foot of Svukuen. The time journey is nearly over. The house here has itself moved through history.",
+    "kilde": "Store norske leksikon, «Svukuriset»; Riksantikvaren, Kulturminnesøk: Lars Danielsens og Nils Danielsens boplass; Miljødirektoratet, Femundsmarka nasjonalpark; NRK, «På tur med Lars Monsen» (2005)",
+    "meny": [
+     {
+      "tittel": "Huset som flyttet hit",
+      "tekst": "Da smeltehytta ved Femundshytta ble lagt ned i 1822, ble mange av husene flyttet. Småbruket Ryen ble tatt ned og satt opp igjen her av Ole Eriksen. Navnet Svukuriset kommer av fjellet Svukuen og ordet «ris», som betyr krattskog. Senere ble stedet kjøpt av Den Norske Turistforening.",
+      "tittel_en": "The house that moved here",
+      "tekst_en": "When the smelting works at Femundshytta closed in 1822, many of the houses were moved. The smallholding Ryen was taken down and put up again here by Ole Eriksen. The name Svukuriset comes from the mountain Svukuen and the word «ris», meaning scrub forest. Later the place was bought by the Norwegian Trekking Association."
+     },
+     {
+      "tittel": "Daniel Mortenson og Svahke",
+      "tekst": "Fra 1905 til 1920 eide Daniel Mortenson Svukuriset. Han levde fra 1860 til 1924 og var lærer, reineier, avisredaktør og en av pionerene i det sørsamiske organisasjonsarbeidet. Etter at han døde, kom tre av sønnene tilbake og bygde boplasser like i nærheten. Restene etter boplassene til Lars og Nils Danielsen ligger noen hundre meter herfra.",
+      "tittel_en": "Daniel Mortenson and Svahke",
+      "tekst_en": "From 1905 to 1920 Daniel Mortenson owned Svukuriset. He lived from 1860 to 1924 and was a teacher, reindeer owner, newspaper editor and one of the pioneers of Southern Sami organisation. After his death, three of his sons came back and built homes close by. The remains of the homes of Lars and Nils Danielsen lie a few hundred metres from here."
+     },
+     {
+      "tittel": "Nasjonalparken og fiskeørna",
+      "tekst": "Femundsmarka ble nasjonalpark i 1971. Her lever alle de fire store rovdyrene: bjørn, ulv, jerv og gaupe. Fiskeørna er områdets kjennetegn. Den hekker i høye furutopper og overvintrer i Vest-Afrika. I vatna finnes ørret, røye, harr, sik, gjedde, abbor og lake. Femunden selv ligger 662 meter over havet og er rundt 150 meter på det dypeste.",
+      "tittel_en": "The national park and the osprey",
+      "tekst_en": "Femundsmarka became a national park in 1971. All four large predators live here: bear, wolf, wolverine and lynx. The osprey is the symbol of the area. It nests in tall pine tops and winters in West Africa. The lakes hold trout, Arctic char, grayling, whitefish, pike, perch and burbot. Femunden itself lies 662 metres above sea level and is about 150 metres deep at its deepest."
+     },
+     {
+      "tittel": "Femundsmarka på TV",
+      "tekst": "Femundsmarka er kjent fra skjermen. I NRK-serien «På tur med Lars Monsen» fra 2005 gikk episodene «Femunden» og «Femundsmarka» gjennom disse traktene. Allerede i 1977 viste NRK Femunden i serien «Langs landeveien», og dokumentaren «Høst ved Femund» kom i 1984. Mange har fått lyst til å gå akkurat denne stien etter å ha sett marka på TV.",
+      "tittel_en": "Femundsmarka on TV",
+      "tekst_en": "Femundsmarka is well known from the screen. In the NRK series «På tur med Lars Monsen» from 2005, the episodes «Femunden» and «Femundsmarka» passed through these parts. As early as 1977, NRK showed Femunden in the series «Langs landeveien», and the documentary «Høst ved Femund» came in 1984. Many people have wanted to walk this very path after seeing the forest on TV."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.023827,
+     62.222357
+    ]
+   },
+   "properties": {
+    "id": "t14-09",
+    "navn": "Danielsen-boplassene",
+    "navn_en": "The Danielsen homesteads",
+    "kategori": "kulturminne",
+    "intro": "Her lå boplassene til Lars og Nils Danielsen, sønner av Daniel Mortenson. Etter farens død i 1924 kom de tilbake til Svukuriset og bygde seg hjem her. Vis respekt: Dette er spor etter en samisk familie som fortsatt har slekt i området.",
+    "intro_en": "Here stood the homesteads of Lars and Nils Danielsen, sons of Daniel Mortenson. After their father's death in 1924 they returned to Svukuriset and built homes here. Please show respect: these are the traces of a Sami family whose descendants still live in the area.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Lars Danielsens boplass og Nils Danielsens boplass",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.944076,
+     62.167554
+    ]
+   },
+   "properties": {
+    "id": "t14-b1",
+    "navn": "Ekstra: Hvorfor finnes ingen bygdeborg her?",
+    "navn_en": "Extra: Why is there no hillfort here?",
+    "kategori": "borg",
+    "intro": "Vi har lett i Riksantikvarens register i en radius på over 20 kilometer rundt turen, og det finnes ingen bygdeborg. Bygdeborgene ligger i jordbruksbygdene lenger sør, der det var gårder og avlinger å forsvare. Her ved Femunden levde folk av fangst, fiske og rein og flyttet med årstidene. Vernet deres var den store, ukjente marka selv.",
+    "intro_en": "We searched Riksantikvaren's register within a radius of more than 20 kilometres around the walk, and there is no hillfort. The hillforts lie in the farming districts further south, where there were farms and crops to defend. Here by Femunden people lived from hunting, fishing and reindeer and moved with the seasons. Their protection was the vast, unknown forest itself.",
+    "kilde": "Riksantikvaren, Kulturminnesøk (søk i området rundt Femunden, 14.12.2026)",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.024014,
+     62.350302
+    ]
+   },
+   "properties": {
+    "id": "t14-f1",
+    "navn": "Ekstra: 60 fangstgroper fra Femunden til Roasten",
+    "navn_en": "Extra: 60 trapping pits from Femunden to Roasten",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger rundt 13 kilometer nord for turen og passer best som egen tur. Fra Femunden til Nedre Roasten går et fangstanlegg med rundt 60 groper. Noen er registrert i felt, andre er bare sett på LiDAR.",
+    "intro_en": "This place lies about 13 kilometres north of the walk and is best visited as a separate trip. From Femunden to Nedre Roasten runs a trapping system of about 60 pits. Some have been recorded in the field, others have only been seen on LiDAR.",
+    "kilde": "Riksantikvaren, Kulturminnesøk: Fangstanlegg (Femunden–Nedre Roasten) og Sylen (skyteskjul/bogastelle)",
+    "poi": true,
+    "meny": [
+     {
+      "tittel": "Fangst: villreinen i gropene",
+      "tekst": "Fangstgropene ble gravd i rader på tvers av trekkveiene til villreinen. Dyra ble ledet mot gropene, som var dekket med kvister og mose, og falt ned. Slik fangst er flere tusen år gammel og ble drevet helt til villreinen nesten forsvant. Øst for Elgå, ved fjellgården Sylen, ligger også et bogastelle, et lite skyteskjul av stein der jegeren lå i skjul med pil og bue.",
+      "tittel_en": "Hunting: the wild reindeer in the pits",
+      "tekst_en": "The trapping pits were dug in rows across the wild reindeer's migration routes. The animals were driven towards the pits, which were covered with twigs and moss, and fell in. This kind of hunting is thousands of years old and went on until the wild reindeer almost disappeared. East of Elgå, at the mountain farm Sylen, there is also a shooting hide, a small stone shelter where the hunter lay hidden with bow and arrow."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.05683,
+     62.25231
+    ]
+   },
+   "properties": {
+    "id": "t14-u1",
+    "navn": "Stor-Svuku",
+    "navn_en": "Stor-Svuku",
+    "kategori": "utsikt",
+    "intro": "Rundt 4 kilometer mot nordøst reiser Stor-Svuku seg, rundt 1420 meter over havet og en av de høyeste toppene sør i Femundsmarka. Herfra ser du sørskulderen. Selve toppen skjules bak fjellet.",
+    "intro_en": "About 4 kilometres to the north-east rises Stor-Svuku, about 1,420 metres above sea level and one of the highest peaks in southern Femundsmarka. From here you see its southern shoulder. The summit itself is hidden behind the mountain.",
+    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Kartverket, stedsnavn: Stor-Svuku",
+    "utsikt": true,
+    "fra": "t14-08"
+   }
+  }
+ ]
+}
