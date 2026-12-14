@@ -2315,6 +2315,26 @@
     "info_en": "An old road recorded by the Norwegian Directorate for Cultural Heritage. The detailed description is in Norwegian.",
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 20174"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8272,
+     58.9916
+    ]
+   },
+   "properties": {
+    "id": "t10-s01",
+    "navn": "Slag: slaget ved Nesjar",
+    "navn_en": "Battle: the Battle of Nesjar",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Palmesøndag 1016 møttes to flåter her ute. Olav Haraldsson kjempet mot Svein jarl, Erling Skjalgsson og Einar Tambarskjelve. Olav vant, og seieren ble starten på hans tid som konge. Nesjar er det gamle navnet på kysten av Brunlanes mellom Larviksfjorden og Langesundsfjorden. Hvor slaget sto nøyaktig, er omstridt, men terrenget tyder på fjorden utenfor Helgeroa. Skalden Sigvat diktet om slaget i kvadet Nesjavísur.",
+    "intro_en": "On Palm Sunday 1016 two fleets met out here. Olav Haraldsson fought against Earl Svein, Erling Skjalgsson and Einar Tambarskjelve. Olav won, and the victory marked the start of his reign as king. Nesjar is the old name for the coast of Brunlanes between Larviksfjorden and Langesundsfjorden. Exactly where the battle took place is disputed, but the terrain points to the fjord off Helgeroa. The skald Sigvat composed a poem about the battle, the Nesjavísur.",
+    "kilde": "Store norske leksikon, «Nesjar»; lokalhistoriewiki.no, «Slaget ved Nesjar»; Snorre, Olav den helliges saga"
+   }
   }
  ]
 }
