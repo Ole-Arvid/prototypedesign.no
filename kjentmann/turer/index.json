@@ -30,9 +30,9 @@
  {
   "id": "tur2",
   "navn": "Oldtid i Gjerpendalen",
-  "kort": "Rundtur ca. 6 km · vei og grusvei · start Gjerpen kirke",
+  "kort": "Rundtur ca. 9,5 km · vei og grusvei · start Gjerpen kirke",
   "start": "Gjerpen kirke",
-  "intro": "Rundtur på rundt seks kilometer, på vei og grusvei. Vi starter og slutter ved Gjerpen kirke og går gjennom tre tusen år med historie: helleristninger, gravhauger, funn fra vikingtida og gamle gårder.",
+  "intro": "Rundtur på rundt ni og en halv kilometer, på vei og grusvei. Vi starter og slutter ved Gjerpen kirke og går gjennom tre tusen år med historie: helleristninger, gravhauger, funn fra vikingtida og gamle gårder.",
   "fil": "turer/tur2.geojson",
   "senter": [
    59.232,
@@ -66,9 +66,9 @@
   ],
   "fliser": "lokal",
   "navn_en": "Prehistory in Gjerpendalen",
-  "kort_en": "Round trip about 6 km · road and gravel road · start at Gjerpen church",
+  "kort_en": "Round trip about 9.5 km · road and gravel road · start at Gjerpen church",
   "start_en": "Gjerpen church",
-  "intro_en": "A round trip of about six kilometres on roads and gravel roads. We start and finish at Gjerpen church and walk through three thousand years of history: rock carvings, burial mounds, Viking Age finds and old farms.",
+  "intro_en": "A round trip of about nine and a half kilometres on roads and gravel roads. We start and finish at Gjerpen church and walk through three thousand years of history: rock carvings, burial mounds, Viking Age finds and old farms.",
   "lyd": "lyd/om-tur2.mp3",
   "lyd_en": "lyd/en/om-tur2.mp3",
   "startpunkt": [
