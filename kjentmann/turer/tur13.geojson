@@ -1616,7 +1616,9 @@
     "farge": "#0f766e",
     "kilde": "Ruta er beregnet fra OpenStreetMap (routing.openstreetmap.de, gåprofil). Tåråfjelltoppen ligger utenfor ruta.",
     "intro": "Knapt 6 kilometer fra Tveitanbakken opp til Vassbua under Tåråfjell.",
-    "intro_en": "Just under 6 kilometres from Tveitanbakken up to Vassbua below Tåråfjell."
+    "intro_en": "Just under 6 kilometres from Tveitanbakken up to Vassbua below Tåråfjell.",
+    "lyd": "lyd/tur13.mp3",
+    "lyd_en": "lyd/en/tur13.mp3"
    }
   },
   {
@@ -1640,28 +1642,38 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Kjør fra Notodden over flyplassen og ta til venstre i Yli-krysset. Kjør sørover, og ta Tåråfjellvegen til høyre ved den nedlagte Hefre-butikken. Følg så skiltene til Tveitanbakken, og parker der. Turen går først ned forbi gårdene på Tveitan og Hefre, og så sørover og opp gjennom skogen til Vassbua. Det er knapt 6 kilometer hver vei, og rundt 280 høydemeter opp. Regn med 3 til 4 timer tur-retur, og gå samme vei tilbake. Det meste går på grusveg og skogsbilveg. Toppen av Tåråfjell ligger et godt stykke lenger vest, og er en egen avstikker.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "From Notodden, drive across the airport and turn left at the Yli junction. Drive south, and take Tåråfjellvegen to the right at the closed Hefre shop. Then follow the signs to Tveitanbakken, and park there. The tour first goes down past the farms at Tveitan and Hefre, then south and up through the forest to Vassbua. It is just under 6 kilometres each way, with about 280 metres of climbing. Allow 3 to 4 hours there and back, returning the same way. Most of it is on gravel and forest roads. The summit of Tåråfjell lies a good way further west, and is a separate detour."
+      "tekst_en": "From Notodden, drive across the airport and turn left at the Yli junction. Drive south, and take Tåråfjellvegen to the right at the closed Hefre shop. Then follow the signs to Tveitanbakken, and park there. The tour first goes down past the farms at Tveitan and Hefre, then south and up through the forest to Vassbua. It is just under 6 kilometres each way, with about 280 metres of climbing. Allow 3 to 4 hours there and back, returning the same way. Most of it is on gravel and forest roads. The summit of Tåråfjell lies a good way further west, and is a separate detour.",
+      "lyd": "lyd/t13-01_1.mp3",
+      "lyd_en": "lyd/en/t13-01_1.mp3"
      },
      {
       "tittel": "Tveitanbakken – hoppbakken i Heddal",
       "tekst": "Den første hoppbakken i Heddal ble bygd i 1946. I 1979 begynte planleggingen av en ny, stor bakke, og den sto ferdig i 1984. Senere er den modernisert i 1993 og 2002. Det er en normalbakke med K-punkt på 90 meter, og ved siden av ligger tre småbakker for de yngste. Klubben er Heddal IL. I 2006 gikk norgesmesterskapet i normalbakke her, og fra desember samme år har bakken hatt kontinentalcup for kvinner. Bakkerekorden er 104 meter, satt av Marius Lindvik i 2014. Året etter hoppet Maren Lundby 103,5 meter, rekorden for kvinner. Begge ble senere olympiske mestere.",
       "tittel_en": "Tveitanbakken – the ski jump in Heddal",
-      "tekst_en": "The first ski jump in Heddal was built in 1946. In 1979 planning began for a new, large hill, and it was finished in 1984. It was later modernised in 1993 and 2002. It is a normal hill with a K-point of 90 metres, and beside it lie three small hills for the youngest jumpers. The club is Heddal IL. In 2006 the Norwegian championship on the normal hill was held here, and from December that year the hill has hosted Continental Cup events for women. The hill record is 104 metres, set by Marius Lindvik in 2014. The year after, Maren Lundby jumped 103.5 metres, the women's record. Both later became Olympic champions."
+      "tekst_en": "The first ski jump in Heddal was built in 1946. In 1979 planning began for a new, large hill, and it was finished in 1984. It was later modernised in 1993 and 2002. It is a normal hill with a K-point of 90 metres, and beside it lie three small hills for the youngest jumpers. The club is Heddal IL. In 2006 the Norwegian championship on the normal hill was held here, and from December that year the hill has hosted Continental Cup events for women. The hill record is 104 metres, set by Marius Lindvik in 2014. The year after, Maren Lundby jumped 103.5 metres, the women's record. Both later became Olympic champions.",
+      "lyd": "lyd/t13-01_2.mp3",
+      "lyd_en": "lyd/en/t13-01_2.mp3"
      },
      {
       "tittel": "Skurk: stortyven Murukleiven fra Heddal",
       "tekst": "Nede i dalen under deg vokste den mest berømte tyven i Telemark opp. Tov Johannesen Murukleiv ble soldat, rømte fra hæren, og levde halve livet som fredløs. Han stjal mat, klær, penger og gevær, og rømte fra jern og fengsler gang på gang. Høsten 1814 ble han slått i hjel her i Heddal. Om ham har Kjentmann egne turer, tur 9 og tur 11.",
       "tittel_en": "Villain: the master thief Murukleiven from Heddal",
-      "tekst_en": "Down in the valley below you grew up the most famous thief in Telemark. Tov Johannesen Murukleiv became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money and guns, and escaped from irons and prisons again and again. In the autumn of 1814 he was beaten to death here in Heddal. Kjentmann has separate tours about him, tours 9 and 11."
+      "tekst_en": "Down in the valley below you grew up the most famous thief in Telemark. Tov Johannesen Murukleiv became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money and guns, and escaped from irons and prisons again and again. In the autumn of 1814 he was beaten to death here in Heddal. Kjentmann has separate tours about him, tours 9 and 11.",
+      "lyd": "lyd/t13-01_3.mp3",
+      "lyd_en": "lyd/en/t13-01_3.mp3"
      },
      {
       "tittel": "Krigen: tungtvannet og vaktene ved kraftverkene",
       "tekst": "Notodden var en viktig industriby under krigen, og jernbanen fra Rjukan gikk med ferge over Tinnsjøen og videre ned hit. Søndag 20. februar 1944 senket norske sabotører jernbaneferga DF Hydro midt på Tinnsjøen, med det siste tungtvannet fra Vemork om bord. Tyskerne skulle ha det til Tyskland. Ferga sank på få minutter, og 14 nordmenn og 4 tyske soldater omkom. Flere av de døde var fra Notodden. Mot slutten av krigen fryktet man at tyskerne ville sprenge kraftverkene før de trakk seg ut. Gutta på skauen i Milorgs Notodden-avsnitt, under dekknavnet Lamplight, holdt seg klare i skogene for å verne kraftverkene og industrien i byen. De sto klare til freden kom i mai 1945.",
       "tittel_en": "The war: the heavy water and the guards at the power stations",
-      "tekst_en": "Notodden was an important industrial town during the war, and the railway from Rjukan came down here by way of a ferry across Lake Tinnsjø. On Sunday the 20th of February 1944, Norwegian saboteurs sank the railway ferry DF Hydro in the middle of Tinnsjø, with the last heavy water from Vemork on board. The Germans meant to take it to Germany. The ferry sank within minutes, and 14 Norwegians and 4 German soldiers died. Several of the dead were from Notodden. Towards the end of the war it was feared the Germans would blow up the power stations before withdrawing. The boys in the woods of Milorg's Notodden section, under the code name Lamplight, kept ready in the forests to protect the power stations and the town's industry. They stood ready until peace came in May 1945."
+      "tekst_en": "Notodden was an important industrial town during the war, and the railway from Rjukan came down here by way of a ferry across Lake Tinnsjø. On Sunday the 20th of February 1944, Norwegian saboteurs sank the railway ferry DF Hydro in the middle of Tinnsjø, with the last heavy water from Vemork on board. The Germans meant to take it to Germany. The ferry sank within minutes, and 14 Norwegians and 4 German soldiers died. Several of the dead were from Notodden. Towards the end of the war it was feared the Germans would blow up the power stations before withdrawing. The boys in the woods of Milorg's Notodden section, under the code name Lamplight, kept ready in the forests to protect the power stations and the town's industry. They stood ready until peace came in May 1945.",
+      "lyd": "lyd/t13-01_4.mp3",
+      "lyd_en": "lyd/en/t13-01_4.mp3"
      }
     ],
-    "kilde": "skisprungschanzen.com (Tveitanbakken, Notodden); DNT, Kjentmannsmerket Notodden 2020–2021; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Store norske leksikon, «tungtvannsaksjonen»; lokalhistoriewiki.no, «DF Hydro» og «Marie Hillestad»; «Lamplight»: krig og motstand i Notodden/Øvre Telemark 1940–45 (Notodden & omegn heimefrontmuseum, 2015)"
+    "kilde": "skisprungschanzen.com (Tveitanbakken, Notodden); DNT, Kjentmannsmerket Notodden 2020–2021; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Store norske leksikon, «tungtvannsaksjonen»; lokalhistoriewiki.no, «DF Hydro» og «Marie Hillestad»; «Lamplight»: krig og motstand i Notodden/Øvre Telemark 1940–45 (Notodden & omegn heimefrontmuseum, 2015)",
+    "lyd": "lyd/t13-01.mp3",
+    "lyd_en": "lyd/en/t13-01.mp3"
    }
   },
   {
@@ -1685,16 +1697,22 @@
       "tittel": "Haugen og funnene i jordene",
       "tekst": "Haugen er rundt 15 meter bred og 1 meter høy. Midt i den er det et krater, 4,5 meter bredt og 1 meter dypt, der noen en gang har gravd etter skatter. Lenger øst, på Hefre, ligger en haug til. Der ble det gravd på 1880-tallet, og man fant potteskår, men de er senere kommet bort. Jordene her har gitt mange funn. Rundt 1942 og 1943 fant Johannes Hefre en pilspiss og en øks av jern. På Flåterud fant man 2 spinnehjul av kleberstein i 1938, og på Karlsrud ei jernøks i 1953. Gårdene her har vært bebodd i over tusen år.",
       "tittel_en": "The mound and the finds in the fields",
-      "tekst_en": "The mound is about 15 metres across and 1 metre high. In the middle there is a crater, 4.5 metres wide and 1 metre deep, where someone once dug for treasure. Further east, at Hefre, lies another mound. It was dug into in the 1880s, and pottery sherds were found, but they have since been lost. The fields here have produced many finds. Around 1942 and 1943 Johannes Hefre found an arrowhead and an axe of iron. At Flåterud 2 soapstone spindle whorls were found in 1938, and at Karlsrud an iron axe in 1953. These farms have been lived on for more than a thousand years."
+      "tekst_en": "The mound is about 15 metres across and 1 metre high. In the middle there is a crater, 4.5 metres wide and 1 metre deep, where someone once dug for treasure. Further east, at Hefre, lies another mound. It was dug into in the 1880s, and pottery sherds were found, but they have since been lost. The fields here have produced many finds. Around 1942 and 1943 Johannes Hefre found an arrowhead and an axe of iron. At Flåterud 2 soapstone spindle whorls were found in 1938, and at Karlsrud an iron axe in 1953. These farms have been lived on for more than a thousand years.",
+      "lyd": "lyd/t13-02_1.mp3",
+      "lyd_en": "lyd/en/t13-02_1.mp3"
      },
      {
       "tittel": "Sagn: Dansarhaugen og den store eika",
       "tekst": "Litt nord for Hefre ligger Dansarhaugen. Den går for å være en gravhaug, men geologene mener den er en morenerest fra istida. Navnet forteller likevel at folk har samlet seg her. Og ved Tveitan står en fredet eik som er rundt 2 meter tykk ved roten. Mari Tveitan fortalte at det sto et bryggerhus på en liten haug like ved, kanskje på en gammel gravhaug.",
       "tittel_en": "Legend: Dansarhaugen and the great oak",
-      "tekst_en": "A little north of Hefre lies Dansarhaugen, the dancers' mound. It is said to be a burial mound, but geologists believe it is a remnant of glacial moraine. Still, the name tells us that people gathered here. And at Tveitan stands a protected oak about 2 metres thick at the base. Mari Tveitan told that a brewhouse once stood on a small mound close by, perhaps on an old burial mound."
+      "tekst_en": "A little north of Hefre lies Dansarhaugen, the dancers' mound. It is said to be a burial mound, but geologists believe it is a remnant of glacial moraine. Still, the name tells us that people gathered here. And at Tveitan stands a protected oak about 2 metres thick at the base. Mari Tveitan told that a brewhouse once stood on a small mound close by, perhaps on an old burial mound.",
+      "lyd": "lyd/t13-02_2.mp3",
+      "lyd_en": "lyd/en/t13-02_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 43004, 23101, 32975, 43001, 43002, 43003, 23103 og 71289"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 43004, 23101, 32975, 43001, 43002, 43003, 23103 og 71289",
+    "lyd": "lyd/t13-02.mp3",
+    "lyd_en": "lyd/en/t13-02.mp3"
    }
   },
   {
@@ -1718,10 +1736,14 @@
       "tittel": "Gruver: kobber og sølv i Heddal",
       "tekst": "Gropa er 12 meter lang og 3 meter bred, og gruvegangen er fylt med vann, så ingen vet hvor dyp den er. Norges geologiske undersøkelse har registrert en liten kobberforekomst her, og en til ved Glittenberg på vestsiden av Heddøla. Der har gruva 2 greiner og en 17 meter lang sjakt sprengt ut av fjellet. Og i Lienveien på Notodden gravde Peder Susrud et skjerp etter kobber og sølv. Avisa Teledølen skrev i 1928 at prøvene viste 28 prosent sølv, et oppsiktsvekkende tall. Kongsberg Sølvverk hadde en gang satt merket sitt der. Noe sølvverk ble det aldri.",
       "tittel_en": "Mines: copper and silver in Heddal",
-      "tekst_en": "The pit is 12 metres long and 3 metres wide, and the mine passage is flooded, so nobody knows how deep it goes. The Geological Survey of Norway has recorded a small copper deposit here, and another at Glittenberg on the west side of the river Heddøla. There the mine has 2 branches and a 17-metre shaft blasted out of the rock. And in Lienveien in Notodden, Peder Susrud dug a prospect for copper and silver. The newspaper Teledølen wrote in 1928 that the samples showed 28 per cent silver, a remarkable figure. Kongsberg Silver Works had once put its mark there. No silver works ever came of it."
+      "tekst_en": "The pit is 12 metres long and 3 metres wide, and the mine passage is flooded, so nobody knows how deep it goes. The Geological Survey of Norway has recorded a small copper deposit here, and another at Glittenberg on the west side of the river Heddøla. There the mine has 2 branches and a 17-metre shaft blasted out of the rock. And in Lienveien in Notodden, Peder Susrud dug a prospect for copper and silver. The newspaper Teledølen wrote in 1928 that the samples showed 28 per cent silver, a remarkable figure. Kongsberg Silver Works had once put its mark there. No silver works ever came of it.",
+      "lyd": "lyd/t13-03_1.mp3",
+      "lyd_en": "lyd/en/t13-03_1.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 32976 og 52775; NGU, Mineralressurser i Norge (metaller); «Sølvforekomst i Lienveien», Notodden historielag årsskrift 2005 (etter Teledølen 12.07.1928)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 32976 og 52775; NGU, Mineralressurser i Norge (metaller); «Sølvforekomst i Lienveien», Notodden historielag årsskrift 2005 (etter Teledølen 12.07.1928)",
+    "lyd": "lyd/t13-03.mp3",
+    "lyd_en": "lyd/en/t13-03.mp3"
    }
   },
   {
@@ -1745,10 +1767,14 @@
       "tittel": "Geologi: stein fra gamle strender og elver",
       "tekst": "Ifølge Norges geologiske undersøkelse er berget nede ved Tveitan omdannet sandstein, glimmerskifer og konglomerat, mellom 1050 og 1130 millioner år gammelt. Konglomerat er runde elvesteiner som er kittet sammen til fjell. Det forteller at her en gang rant elver. Oppover mot Tåråfjell blir berget kvartsitt, og det er enda eldre, mellom 1350 og 1520 millioner år. Kvartsitt var en gang ren sand på en strand. Sanden ble presset og varmet til en av de hardeste bergartene vi har. Den forvitrer seint, og derfor står Tåråfjell og Helgenotra så høyt og bratt over Heddal.",
       "tittel_en": "Geology: stone from ancient beaches and rivers",
-      "tekst_en": "According to the Geological Survey of Norway, the rock down at Tveitan is altered sandstone, mica schist and conglomerate, between 1050 and 1130 million years old. Conglomerate is rounded river pebbles cemented together into rock. It tells us that rivers once flowed here. Further up towards Tåråfjell the rock becomes quartzite, which is even older, between 1350 and 1520 million years. Quartzite was once clean sand on a beach. The sand was pressed and heated into one of the hardest rocks we have. It weathers slowly, which is why Tåråfjell and Helgenotra stand so high and steep above Heddal."
+      "tekst_en": "According to the Geological Survey of Norway, the rock down at Tveitan is altered sandstone, mica schist and conglomerate, between 1050 and 1130 million years old. Conglomerate is rounded river pebbles cemented together into rock. It tells us that rivers once flowed here. Further up towards Tåråfjell the rock becomes quartzite, which is even older, between 1350 and 1520 million years. Quartzite was once clean sand on a beach. The sand was pressed and heated into one of the hardest rocks we have. It weathers slowly, which is why Tåråfjell and Helgenotra stand so high and steep above Heddal.",
+      "lyd": "lyd/t13-04_1.mp3",
+      "lyd_en": "lyd/en/t13-04_1.mp3"
      }
     ],
-    "kilde": "NGU, berggrunnskart over Norge (N1350)"
+    "kilde": "NGU, berggrunnskart over Norge (N1350)",
+    "lyd": "lyd/t13-04.mp3",
+    "lyd_en": "lyd/en/t13-04.mp3"
    }
   },
   {
@@ -1772,16 +1798,22 @@
       "tittel": "Sagn: trollet Finn og Heddal stavkirke",
       "tekst": "Sagnet forteller at 5 bønder i Heddal ville bygge kirke. En fremmed mann tilbød seg å bygge den. Som lønn måtte bonden Raud Rygi enten hente sola og månen ned fra himmelen, gi ham hjerteblodet sitt, eller gjette navnet hans. Raud valgte navnet. Kirka vokste fort, natt etter natt. Den siste dagen gikk Raud fortvilet rundt på jordene. Ved Svintruberget hørte han ei kvinne synge om Finn, som snart skulle komme med månen. Da den fremmede kom for å vise fram kirka, ropte Raud navnet hans: Finn! Det var et bergtroll. Fordi Finn ikke tålte lyden av kirkeklokker, flyttet han med familien sin til Himingen på Lifjell.",
       "tittel_en": "Legend: the troll Finn and Heddal stave church",
-      "tekst_en": "The legend tells that 5 farmers in Heddal wanted to build a church. A stranger offered to build it. As payment the farmer Raud Rygi had to either fetch the sun and the moon down from the sky, give him his heart's blood, or guess his name. Raud chose the name. The church grew fast, night after night. On the last day Raud wandered the fields in despair. At Svintruberget he heard a woman singing about Finn, who would soon come with the moon. When the stranger came to show off the church, Raud called out his name: Finn! He was a mountain troll. Because Finn could not bear the sound of church bells, he moved with his family to Himingen on Lifjell."
+      "tekst_en": "The legend tells that 5 farmers in Heddal wanted to build a church. A stranger offered to build it. As payment the farmer Raud Rygi had to either fetch the sun and the moon down from the sky, give him his heart's blood, or guess his name. Raud chose the name. The church grew fast, night after night. On the last day Raud wandered the fields in despair. At Svintruberget he heard a woman singing about Finn, who would soon come with the moon. When the stranger came to show off the church, Raud called out his name: Finn! He was a mountain troll. Because Finn could not bear the sound of church bells, he moved with his family to Himingen on Lifjell.",
+      "lyd": "lyd/t13-05_1.mp3",
+      "lyd_en": "lyd/en/t13-05_1.mp3"
      },
      {
       "tittel": "I skuggen av Tåråfjell",
       "tekst": "Dikteren Olav Kaste fra Heddal levde fra 1902 til 1991. I oktober 1955 kom diktsamlingen hans, «I skuggen av Tåråfjell». Der dukker Tåråfjell, Helgenotra og Himingen opp igjen og igjen. For ham var fjellene den faste rammen rundt livet nede i bygda.",
       "tittel_en": "In the shadow of Tåråfjell",
-      "tekst_en": "The poet Olav Kaste from Heddal lived from 1902 to 1991. In October 1955 his collection of poems «I skuggen av Tåråfjell», In the shadow of Tåråfjell, was published. Tåråfjell, Helgenotra and Himingen appear in it again and again. For him the mountains were the fixed frame around life down in the valley."
+      "tekst_en": "The poet Olav Kaste from Heddal lived from 1902 to 1991. In October 1955 his collection of poems «I skuggen av Tåråfjell», In the shadow of Tåråfjell, was published. Tåråfjell, Helgenotra and Himingen appear in it again and again. For him the mountains were the fixed frame around life down in the valley.",
+      "lyd": "lyd/t13-05_2.mp3",
+      "lyd_en": "lyd/en/t13-05_2.mp3"
      }
     ],
-    "kilde": "Heddal stavkirke, «Sagnet om Heddal stavkirke» (heddalstavkirke.no); Ingrid S. Rodahl, «I skuggen av Tåråfjell», Notodden historielag årsskrift 2005"
+    "kilde": "Heddal stavkirke, «Sagnet om Heddal stavkirke» (heddalstavkirke.no); Ingrid S. Rodahl, «I skuggen av Tåråfjell», Notodden historielag årsskrift 2005",
+    "lyd": "lyd/t13-05.mp3",
+    "lyd_en": "lyd/en/t13-05.mp3"
    }
   },
   {
@@ -1805,10 +1837,14 @@
       "tittel": "Fuglene ved Vassbua",
       "tekst": "Skogen rundt Vassbua er blåbærgranskog. I boka «Lifjell: fugl og pattedyr» fra 1981 ble fuglene her talt opp. Løvsangeren var den vanligste fuglen, og det var uvanlig mange rødvingetroster. Om våren og forsommeren fyller de skogen med sang.",
       "tittel_en": "The birds at Vassbua",
-      "tekst_en": "The forest around Vassbua is bilberry spruce forest. In the book «Lifjell: birds and mammals» from 1981, the birds here were counted. The willow warbler was the most common bird, and there were unusually many redwings. In spring and early summer they fill the forest with song."
+      "tekst_en": "The forest around Vassbua is bilberry spruce forest. In the book «Lifjell: birds and mammals» from 1981, the birds here were counted. The willow warbler was the most common bird, and there were unusually many redwings. In spring and early summer they fill the forest with song.",
+      "lyd": "lyd/t13-06_1.mp3",
+      "lyd_en": "lyd/en/t13-06_1.mp3"
      }
     ],
-    "kilde": "Lifjell: fugl og pattedyr (1981), om området Svalbjørtjern–Vassbua"
+    "kilde": "Lifjell: fugl og pattedyr (1981), om området Svalbjørtjern–Vassbua",
+    "lyd": "lyd/t13-06.mp3",
+    "lyd_en": "lyd/en/t13-06.mp3"
    }
   },
   {
@@ -1832,10 +1868,14 @@
       "tittel": "Gapahuken på toppen",
       "tekst": "Like under toppen, på 815 meter, står en gapahuk med utsikt mot øst. Herfra ser du ned på Heddal, Notodden og Heddalsvatnet, og langt mot nordvest kan du se Gaustatoppen. Notodden og Hjartdal turlag har merket stien hit.",
       "tittel_en": "The shelter on the summit",
-      "tekst_en": "Just below the summit, at 815 metres, stands an open shelter facing east. From here you look down on Heddal, Notodden and Lake Heddalsvatnet, and far to the north-west you can see Gaustatoppen. Notodden and Hjartdal hiking club has marked the path here."
+      "tekst_en": "Just below the summit, at 815 metres, stands an open shelter facing east. From here you look down on Heddal, Notodden and Lake Heddalsvatnet, and far to the north-west you can see Gaustatoppen. Notodden and Hjartdal hiking club has marked the path here.",
+      "lyd": "lyd/t13-07_1.mp3",
+      "lyd_en": "lyd/en/t13-07_1.mp3"
      }
     ],
-    "kilde": "peakbook.org (Tåråfjellet 826 moh., Tåråfjell gapahuk); ut.no, «Topptur til Tåråfjell fra Reshjem»"
+    "kilde": "peakbook.org (Tåråfjellet 826 moh., Tåråfjell gapahuk); ut.no, «Topptur til Tåråfjell fra Reshjem»",
+    "lyd": "lyd/t13-07.mp3",
+    "lyd_en": "lyd/en/t13-07.mp3"
    }
   },
   {
@@ -1859,12 +1899,16 @@
       "tittel": "Fjellet over Rjukan",
       "tekst": "Gaustatoppen er 1883 meter høy, og ligger like over Rjukan og Vemork, der tungtvannet ble laget under krigen. På klare dager ser man herfra både fjellet og en sjettedel av Norge, sier folk på Rjukan.",
       "tittel_en": "The mountain above Rjukan",
-      "tekst_en": "Gaustatoppen is 1883 metres high, and rises just above Rjukan and Vemork, where the heavy water was made during the war. On clear days, people in Rjukan say you can see a sixth of Norway from its top."
+      "tekst_en": "Gaustatoppen is 1883 metres high, and rises just above Rjukan and Vemork, where the heavy water was made during the war. On clear days, people in Rjukan say you can see a sixth of Norway from its top.",
+      "lyd": "lyd/t13-u1_1.mp3",
+      "lyd_en": "lyd/en/t13-u1_1.mp3"
      }
     ],
     "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen)",
     "utsikt": true,
-    "fra": "t13-07"
+    "fra": "t13-07",
+    "lyd": "lyd/t13-u1.mp3",
+    "lyd_en": "lyd/en/t13-u1.mp3"
    }
   },
   {
@@ -1888,12 +1932,16 @@
       "tittel": "Industribyen ved vannet",
       "tekst": "Notodden vokste fram rundt kraftverkene ved Tinnelva og Norsk Hydro. Byen ble skilt ut fra Heddal i 1913. I dag er industribyen en del av verdensarven Rjukan–Notodden. Heddalsvatnet var lenge en ferdselsåre. I 1861 ble vassdraget kanalisert fra Skien, og båtene gikk helt hit. I vannet er det funnet 75 vrak.",
       "tittel_en": "The industrial town by the lake",
-      "tekst_en": "Notodden grew up around the power stations on the river Tinnelva and Norsk Hydro. The town was separated from Heddal in 1913. Today the industrial town is part of the Rjukan–Notodden World Heritage Site. Heddalsvatnet was long a route for travel. In 1861 the waterway was canalised from Skien, and boats came all the way here. 75 wrecks have been found in the lake."
+      "tekst_en": "Notodden grew up around the power stations on the river Tinnelva and Norsk Hydro. The town was separated from Heddal in 1913. Today the industrial town is part of the Rjukan–Notodden World Heritage Site. Heddalsvatnet was long a route for travel. In 1861 the waterway was canalised from Skien, and boats came all the way here. 75 wrecks have been found in the lake.",
+      "lyd": "lyd/t13-u2_1.mp3",
+      "lyd_en": "lyd/en/t13-u2_1.mp3"
      }
     ],
     "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); Store norske leksikon, «Notodden»; NRK (2023), om vrakfunn i Heddalsvatnet",
     "utsikt": true,
-    "fra": "t13-07"
+    "fra": "t13-07",
+    "lyd": "lyd/t13-u2.mp3",
+    "lyd_en": "lyd/en/t13-u2.mp3"
    }
   },
   {
@@ -1917,10 +1965,14 @@
       "tittel": "Skipene på berget",
       "tekst": "Feltet har 16 skålgroper og 2 skip, hogd inn i berget som heller mot nordøst. Skålgropene ligger samlet øverst. Det ene skipet er rundt 30 centimeter langt, og har 11 streker som viser mannskapet. Slike skip ble hogd inn for rundt 3000 år siden, kanskje i forbindelse med ritualer og fester. Se, men ikke rør eller kritt opp ristningene.",
       "tittel_en": "The ships on the rock",
-      "tekst_en": "The site has 16 cup marks and 2 ships, carved into the rock that slopes to the north-east. The cup marks lie together at the top. One of the ships is about 30 centimetres long, with 11 strokes showing the crew. Ships like these were carved around 3000 years ago, perhaps in connection with rituals and feasts. Look, but do not touch or chalk the carvings."
+      "tekst_en": "The site has 16 cup marks and 2 ships, carved into the rock that slopes to the north-east. The cup marks lie together at the top. One of the ships is about 30 centimetres long, with 11 strokes showing the crew. Ships like these were carved around 3000 years ago, perhaps in connection with rituals and feasts. Look, but do not touch or chalk the carvings.",
+      "lyd": "lyd/t13-x1_1.mp3",
+      "lyd_en": "lyd/en/t13-x1_1.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 45272"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 45272",
+    "lyd": "lyd/t13-x1.mp3",
+    "lyd_en": "lyd/en/t13-x1.mp3"
    }
   },
   {
@@ -1944,16 +1996,22 @@
       "tittel": "Muren med porten",
       "tekst": "Kollen faller bratt av mot nord, vest og sør. På østkanten av topplatået går en mur av bruddstein, 70 meter lang, med en åpning som kan ha vært en port. I dag ser den ut som en voll. Muren starter der kollen faller stupbratt ned, så fienden bare hadde én vei inn.",
       "tittel_en": "The wall with the gate",
-      "tekst_en": "The hill drops steeply to the north, west and south. Along the eastern edge of the summit plateau runs a wall of quarried stone, 70 metres long, with an opening that may have been a gate. Today it looks like a bank. The wall begins where the hill drops sheer away, so an enemy had only one way in."
+      "tekst_en": "The hill drops steeply to the north, west and south. Along the eastern edge of the summit plateau runs a wall of quarried stone, 70 metres long, with an opening that may have been a gate. Today it looks like a bank. The wall begins where the hill drops sheer away, so an enemy had only one way in.",
+      "lyd": "lyd/t13-b1_1.mp3",
+      "lyd_en": "lyd/en/t13-b1_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
       "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "lyd": "lyd/t13-b1_2.mp3",
+      "lyd_en": "lyd/en/t13-b1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 13317"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 13317",
+    "lyd": "lyd/t13-b1.mp3",
+    "lyd_en": "lyd/en/t13-b1.mp3"
    }
   },
   {
@@ -1977,16 +2035,22 @@
       "tittel": "Gropene i skråningen",
       "tekst": "Den største gropa er rundt 2,3 meter dyp, med en tydelig voll rundt, og en tørrmur i sør. Den er laget inntil en bergvegg. Like ved ligger 2 grunnere groper med voller. Et dyretråkk, eller en sti, går like nord for gropene, og videre mot berget. Det er nettopp slik fangstfolk la gropene, der dyra ble tvunget inn i en trang passasje.",
       "tittel_en": "The pits on the slope",
-      "tekst_en": "The largest pit is about 2.3 metres deep, with a clear bank around it and a dry-stone wall to the south. It was dug against a rock face. Close by lie 2 shallower pits with banks. An animal trail, or a path, runs just north of the pits and on towards the rock. That is exactly how trappers placed their pits, where the animals were forced into a narrow passage."
+      "tekst_en": "The largest pit is about 2.3 metres deep, with a clear bank around it and a dry-stone wall to the south. It was dug against a rock face. Close by lie 2 shallower pits with banks. An animal trail, or a path, runs just north of the pits and on towards the rock. That is exactly how trappers placed their pits, where the animals were forced into a narrow passage.",
+      "lyd": "lyd/t13-f1_1.mp3",
+      "lyd_en": "lyd/en/t13-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
       "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "lyd": "lyd/t13-f1_2.mp3",
+      "lyd_en": "lyd/en/t13-f1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 178346, 178348 og 178349"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 178346, 178348 og 178349",
+    "lyd": "lyd/t13-f1.mp3",
+    "lyd_en": "lyd/en/t13-f1.mp3"
    }
   },
   {
@@ -2010,10 +2074,14 @@
       "tittel": "Gamle veier: kirkeveien og veifarene",
       "tekst": "Før bilvegene var kirkeveien den viktigste vegen i bygda. Hit gikk folk og red til gudstjeneste, bryllup og begravelse. Bare 8 meter nord for kirkeveien ved Kjørkjejuvet ligger ei grop som trolig er ei dyregrav, nesten 2 meter dyp. Kanskje gikk vegen og dyretråkket samme vei. Lenger sør, under Grasfjell, går et gammelt veifar over myra, opp gjennom en kløft i berget. Det er bygd opp langs bergknauser, og har nok vært brukt til å slepe tømmer ut av skogen.",
       "tittel_en": "Old roads: the church road and the tracks",
-      "tekst_en": "Before there were roads for cars, the church road was the most important route in the community. People walked and rode along it to services, weddings and funerals. Just 8 metres north of the church road at Kjørkjejuvet lies a pit that is probably an animal trap, almost 2 metres deep. Perhaps the road and the animal trail followed the same line. Further south, below Grasfjell, an old track crosses the bog and climbs through a cleft in the rock. It is built up along rocky knolls, and was probably used to drag timber out of the forest."
+      "tekst_en": "Before there were roads for cars, the church road was the most important route in the community. People walked and rode along it to services, weddings and funerals. Just 8 metres north of the church road at Kjørkjejuvet lies a pit that is probably an animal trap, almost 2 metres deep. Perhaps the road and the animal trail followed the same line. Further south, below Grasfjell, an old track crosses the bog and climbs through a cleft in the rock. It is built up along rocky knolls, and was probably used to drag timber out of the forest.",
+      "lyd": "lyd/t13-v1_1.mp3",
+      "lyd_en": "lyd/en/t13-v1_1.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 43012, 331309 og 331310"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 43012, 331309 og 331310",
+    "lyd": "lyd/t13-v1.mp3",
+    "lyd_en": "lyd/en/t13-v1.mp3"
    }
   },
   {
@@ -2033,7 +2101,9 @@
     "poi": true,
     "intro": "Gammel kobbergruve på vestsiden av Heddøla, med 2 greiner og en 17 meter lang sjakt sprengt ut av fjellet. Automatisk fredet.",
     "intro_en": "Old copper mine on the west side of the river Heddøla, with 2 branches and a 17-metre shaft blasted out of the rock. Automatically protected.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 52775; NGU, Mineralressurser i Norge (metaller)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 52775; NGU, Mineralressurser i Norge (metaller)",
+    "lyd": "lyd/t13-p01.mp3",
+    "lyd_en": "lyd/en/t13-p01.mp3"
    }
   },
   {
@@ -2053,7 +2123,9 @@
     "poi": true,
     "intro": "Stor, rund kullgrop med voll. Like ved er det funnet en slaggklump, trolig fra et anlegg der man laget jern av myrmalm. Kullet var brenselet.",
     "intro_en": "Large, round charcoal pit with a bank. Close by a lump of slag has been found, probably from a site where iron was made from bog ore. The charcoal was the fuel.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 117539 og 238145"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 117539 og 238145",
+    "lyd": "lyd/t13-p02.mp3",
+    "lyd_en": "lyd/en/t13-p02.mp3"
    }
   },
   {
@@ -2073,7 +2145,9 @@
     "poi": true,
     "intro": "Ei grop på 4 ganger 5 meter med oppmurte steinvegger, rundt 1,5 meter dyp. Ingen vet sikkert hva den var. Kanskje en kjeller eller ei fangstgrop.",
     "intro_en": "A pit 4 by 5 metres with stone-built walls, about 1.5 metres deep. Nobody knows for sure what it was. Perhaps a cellar or a trapping pit.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 117537"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 117537",
+    "lyd": "lyd/t13-p03.mp3",
+    "lyd_en": "lyd/en/t13-p03.mp3"
    }
   },
   {
