@@ -1,0 +1,1840 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.82085,
+      58.97551
+     ],
+     [
+      9.82085,
+      58.97539
+     ],
+     [
+      9.82097,
+      58.97532
+     ],
+     [
+      9.82125,
+      58.97528
+     ],
+     [
+      9.82144,
+      58.97513
+     ],
+     [
+      9.82163,
+      58.97487
+     ],
+     [
+      9.82186,
+      58.97454
+     ],
+     [
+      9.82208,
+      58.97427
+     ],
+     [
+      9.8221,
+      58.97422
+     ],
+     [
+      9.82215,
+      58.97412
+     ],
+     [
+      9.82217,
+      58.97407
+     ],
+     [
+      9.82227,
+      58.97393
+     ],
+     [
+      9.8227,
+      58.97363
+     ],
+     [
+      9.82281,
+      58.97356
+     ],
+     [
+      9.82294,
+      58.97348
+     ],
+     [
+      9.82323,
+      58.97337
+     ],
+     [
+      9.82335,
+      58.9733
+     ],
+     [
+      9.82342,
+      58.97315
+     ],
+     [
+      9.82366,
+      58.97307
+     ],
+     [
+      9.82386,
+      58.97297
+     ],
+     [
+      9.82428,
+      58.97276
+     ],
+     [
+      9.82456,
+      58.97262
+     ],
+     [
+      9.82468,
+      58.97256
+     ],
+     [
+      9.82492,
+      58.97249
+     ],
+     [
+      9.82518,
+      58.97247
+     ],
+     [
+      9.8254,
+      58.97239
+     ],
+     [
+      9.82602,
+      58.97242
+     ],
+     [
+      9.82635,
+      58.97239
+     ],
+     [
+      9.82678,
+      58.97232
+     ],
+     [
+      9.82682,
+      58.9723
+     ],
+     [
+      9.82715,
+      58.9722
+     ],
+     [
+      9.82704,
+      58.97215
+     ],
+     [
+      9.827,
+      58.9721
+     ],
+     [
+      9.82719,
+      58.97198
+     ],
+     [
+      9.82736,
+      58.97181
+     ],
+     [
+      9.82757,
+      58.97174
+     ],
+     [
+      9.82768,
+      58.97168
+     ],
+     [
+      9.82794,
+      58.97152
+     ],
+     [
+      9.82814,
+      58.97146
+     ],
+     [
+      9.82836,
+      58.97136
+     ],
+     [
+      9.82872,
+      58.9713
+     ],
+     [
+      9.82904,
+      58.97127
+     ],
+     [
+      9.82925,
+      58.97131
+     ],
+     [
+      9.82943,
+      58.97133
+     ],
+     [
+      9.82967,
+      58.97137
+     ],
+     [
+      9.82993,
+      58.97134
+     ],
+     [
+      9.83001,
+      58.97135
+     ],
+     [
+      9.83023,
+      58.97139
+     ],
+     [
+      9.83037,
+      58.97135
+     ],
+     [
+      9.83049,
+      58.97134
+     ],
+     [
+      9.83066,
+      58.97129
+     ],
+     [
+      9.83076,
+      58.97123
+     ],
+     [
+      9.8309,
+      58.97114
+     ],
+     [
+      9.83115,
+      58.97113
+     ],
+     [
+      9.83133,
+      58.9711
+     ],
+     [
+      9.83163,
+      58.97106
+     ],
+     [
+      9.83206,
+      58.97104
+     ],
+     [
+      9.83225,
+      58.97104
+     ],
+     [
+      9.83295,
+      58.97101
+     ],
+     [
+      9.83321,
+      58.97105
+     ],
+     [
+      9.83371,
+      58.97111
+     ],
+     [
+      9.83401,
+      58.97111
+     ],
+     [
+      9.83415,
+      58.97112
+     ],
+     [
+      9.83423,
+      58.97112
+     ],
+     [
+      9.83437,
+      58.97113
+     ],
+     [
+      9.8346,
+      58.97112
+     ],
+     [
+      9.83474,
+      58.97105
+     ],
+     [
+      9.8348,
+      58.97101
+     ],
+     [
+      9.83488,
+      58.97098
+     ],
+     [
+      9.83495,
+      58.97094
+     ],
+     [
+      9.8351,
+      58.97088
+     ],
+     [
+      9.83531,
+      58.97077
+     ],
+     [
+      9.83556,
+      58.97069
+     ],
+     [
+      9.83582,
+      58.97066
+     ],
+     [
+      9.83586,
+      58.97064
+     ],
+     [
+      9.83593,
+      58.97054
+     ],
+     [
+      9.83591,
+      58.97048
+     ],
+     [
+      9.83595,
+      58.97041
+     ],
+     [
+      9.83603,
+      58.97028
+     ],
+     [
+      9.83612,
+      58.9702
+     ],
+     [
+      9.83611,
+      58.97016
+     ],
+     [
+      9.83605,
+      58.97008
+     ],
+     [
+      9.83606,
+      58.97003
+     ],
+     [
+      9.83622,
+      58.96991
+     ],
+     [
+      9.83637,
+      58.96988
+     ],
+     [
+      9.83644,
+      58.96983
+     ],
+     [
+      9.83647,
+      58.96979
+     ],
+     [
+      9.83655,
+      58.9697
+     ],
+     [
+      9.83655,
+      58.96964
+     ],
+     [
+      9.83652,
+      58.9696
+     ],
+     [
+      9.83659,
+      58.96947
+     ],
+     [
+      9.83664,
+      58.96942
+     ],
+     [
+      9.83672,
+      58.96938
+     ],
+     [
+      9.83687,
+      58.96929
+     ],
+     [
+      9.83697,
+      58.96928
+     ],
+     [
+      9.83714,
+      58.96922
+     ],
+     [
+      9.8374,
+      58.96917
+     ],
+     [
+      9.83754,
+      58.96914
+     ],
+     [
+      9.83774,
+      58.96913
+     ],
+     [
+      9.83819,
+      58.96911
+     ],
+     [
+      9.83828,
+      58.96909
+     ],
+     [
+      9.83832,
+      58.96901
+     ],
+     [
+      9.83835,
+      58.96893
+     ],
+     [
+      9.83837,
+      58.96889
+     ],
+     [
+      9.83837,
+      58.96887
+     ],
+     [
+      9.83839,
+      58.96884
+     ],
+     [
+      9.83842,
+      58.96881
+     ],
+     [
+      9.83842,
+      58.96881
+     ],
+     [
+      9.83842,
+      58.96881
+     ],
+     [
+      9.83839,
+      58.96884
+     ],
+     [
+      9.83837,
+      58.96887
+     ],
+     [
+      9.83837,
+      58.96889
+     ],
+     [
+      9.83835,
+      58.96893
+     ],
+     [
+      9.83832,
+      58.96901
+     ],
+     [
+      9.83828,
+      58.96909
+     ],
+     [
+      9.83877,
+      58.96896
+     ],
+     [
+      9.83892,
+      58.96896
+     ],
+     [
+      9.83897,
+      58.96897
+     ],
+     [
+      9.83898,
+      58.96898
+     ],
+     [
+      9.83902,
+      58.96901
+     ],
+     [
+      9.83905,
+      58.96901
+     ],
+     [
+      9.83908,
+      58.96901
+     ],
+     [
+      9.83919,
+      58.96896
+     ],
+     [
+      9.83932,
+      58.96895
+     ],
+     [
+      9.83948,
+      58.96895
+     ],
+     [
+      9.83957,
+      58.96892
+     ],
+     [
+      9.83977,
+      58.96888
+     ],
+     [
+      9.84001,
+      58.96888
+     ],
+     [
+      9.84036,
+      58.96888
+     ],
+     [
+      9.84098,
+      58.96887
+     ],
+     [
+      9.84112,
+      58.96887
+     ],
+     [
+      9.84161,
+      58.96887
+     ],
+     [
+      9.84173,
+      58.96893
+     ],
+     [
+      9.84179,
+      58.96907
+     ],
+     [
+      9.84184,
+      58.96915
+     ],
+     [
+      9.84212,
+      58.96929
+     ],
+     [
+      9.84228,
+      58.96936
+     ],
+     [
+      9.84238,
+      58.96938
+     ],
+     [
+      9.84259,
+      58.96935
+     ],
+     [
+      9.8428,
+      58.96933
+     ],
+     [
+      9.84295,
+      58.96935
+     ],
+     [
+      9.84313,
+      58.96939
+     ],
+     [
+      9.84325,
+      58.96943
+     ],
+     [
+      9.844,
+      58.96986
+     ],
+     [
+      9.84447,
+      58.97003
+     ],
+     [
+      9.84519,
+      58.97012
+     ],
+     [
+      9.84571,
+      58.97011
+     ],
+     [
+      9.84623,
+      58.97011
+     ],
+     [
+      9.84645,
+      58.97018
+     ],
+     [
+      9.84675,
+      58.97035
+     ],
+     [
+      9.84698,
+      58.97048
+     ],
+     [
+      9.84714,
+      58.97054
+     ],
+     [
+      9.84743,
+      58.97057
+     ],
+     [
+      9.84751,
+      58.97058
+     ],
+     [
+      9.84793,
+      58.9706
+     ],
+     [
+      9.84889,
+      58.9706
+     ],
+     [
+      9.84927,
+      58.97057
+     ],
+     [
+      9.84954,
+      58.97052
+     ],
+     [
+      9.8501,
+      58.97033
+     ],
+     [
+      9.85044,
+      58.97022
+     ],
+     [
+      9.85056,
+      58.97004
+     ],
+     [
+      9.85074,
+      58.9698
+     ],
+     [
+      9.85085,
+      58.96971
+     ],
+     [
+      9.85104,
+      58.96958
+     ],
+     [
+      9.85106,
+      58.96957
+     ],
+     [
+      9.85106,
+      58.9694
+     ],
+     [
+      9.85101,
+      58.96914
+     ],
+     [
+      9.85096,
+      58.96889
+     ],
+     [
+      9.85098,
+      58.96867
+     ],
+     [
+      9.851,
+      58.96842
+     ],
+     [
+      9.85107,
+      58.96822
+     ],
+     [
+      9.85139,
+      58.96822
+     ],
+     [
+      9.8516,
+      58.96822
+     ],
+     [
+      9.85197,
+      58.96815
+     ],
+     [
+      9.85221,
+      58.96811
+     ],
+     [
+      9.85229,
+      58.96809
+     ],
+     [
+      9.85238,
+      58.96807
+     ],
+     [
+      9.85247,
+      58.96805
+     ],
+     [
+      9.85267,
+      58.968
+     ],
+     [
+      9.85296,
+      58.96794
+     ],
+     [
+      9.85303,
+      58.96792
+     ],
+     [
+      9.85322,
+      58.96787
+     ],
+     [
+      9.85336,
+      58.96785
+     ],
+     [
+      9.85352,
+      58.96782
+     ],
+     [
+      9.85358,
+      58.96781
+     ],
+     [
+      9.8537,
+      58.96778
+     ],
+     [
+      9.85385,
+      58.96774
+     ],
+     [
+      9.8542,
+      58.96761
+     ],
+     [
+      9.85452,
+      58.96745
+     ],
+     [
+      9.85461,
+      58.96736
+     ],
+     [
+      9.85477,
+      58.96719
+     ],
+     [
+      9.85485,
+      58.9671
+     ],
+     [
+      9.85492,
+      58.96704
+     ],
+     [
+      9.85505,
+      58.96692
+     ],
+     [
+      9.85528,
+      58.96675
+     ],
+     [
+      9.85532,
+      58.96672
+     ],
+     [
+      9.85538,
+      58.96669
+     ],
+     [
+      9.85554,
+      58.96659
+     ],
+     [
+      9.85571,
+      58.9665
+     ],
+     [
+      9.85609,
+      58.9663
+     ],
+     [
+      9.8561,
+      58.96629
+     ],
+     [
+      9.85642,
+      58.9661
+     ],
+     [
+      9.85654,
+      58.96603
+     ],
+     [
+      9.85679,
+      58.96591
+     ],
+     [
+      9.85686,
+      58.96589
+     ],
+     [
+      9.85695,
+      58.96586
+     ],
+     [
+      9.85703,
+      58.96584
+     ],
+     [
+      9.85717,
+      58.96583
+     ],
+     [
+      9.85733,
+      58.96578
+     ],
+     [
+      9.85773,
+      58.96595
+     ],
+     [
+      9.8581,
+      58.96608
+     ],
+     [
+      9.85819,
+      58.96611
+     ],
+     [
+      9.85825,
+      58.96612
+     ],
+     [
+      9.85835,
+      58.96613
+     ],
+     [
+      9.85847,
+      58.96615
+     ],
+     [
+      9.85852,
+      58.96604
+     ],
+     [
+      9.85861,
+      58.96601
+     ],
+     [
+      9.85857,
+      58.96589
+     ],
+     [
+      9.85865,
+      58.96575
+     ],
+     [
+      9.8587,
+      58.96573
+     ],
+     [
+      9.85896,
+      58.96574
+     ],
+     [
+      9.85896,
+      58.96589
+     ],
+     [
+      9.85895,
+      58.96611
+     ],
+     [
+      9.85892,
+      58.96619
+     ],
+     [
+      9.85907,
+      58.9662
+     ],
+     [
+      9.85913,
+      58.96621
+     ],
+     [
+      9.85935,
+      58.96622
+     ],
+     [
+      9.8594,
+      58.96622
+     ],
+     [
+      9.85958,
+      58.96625
+     ],
+     [
+      9.85972,
+      58.96628
+     ],
+     [
+      9.86003,
+      58.96637
+     ],
+     [
+      9.86044,
+      58.96649
+     ],
+     [
+      9.86064,
+      58.96656
+     ],
+     [
+      9.86082,
+      58.96665
+     ],
+     [
+      9.86087,
+      58.96669
+     ],
+     [
+      9.86127,
+      58.9671
+     ],
+     [
+      9.86131,
+      58.96706
+     ],
+     [
+      9.86141,
+      58.96689
+     ],
+     [
+      9.86146,
+      58.96677
+     ],
+     [
+      9.86151,
+      58.96665
+     ],
+     [
+      9.86158,
+      58.96648
+     ],
+     [
+      9.86161,
+      58.96641
+     ],
+     [
+      9.86153,
+      58.96628
+     ],
+     [
+      9.86152,
+      58.96621
+     ],
+     [
+      9.86151,
+      58.96606
+     ],
+     [
+      9.8615,
+      58.966
+     ],
+     [
+      9.86147,
+      58.96594
+     ],
+     [
+      9.86141,
+      58.96584
+     ],
+     [
+      9.86139,
+      58.9658
+     ],
+     [
+      9.86139,
+      58.96578
+     ],
+     [
+      9.8614,
+      58.96571
+     ],
+     [
+      9.86142,
+      58.96562
+     ],
+     [
+      9.86143,
+      58.96561
+     ],
+     [
+      9.8615,
+      58.9655
+     ],
+     [
+      9.86152,
+      58.96548
+     ],
+     [
+      9.86159,
+      58.96535
+     ],
+     [
+      9.86154,
+      58.96532
+     ],
+     [
+      9.8615,
+      58.9653
+     ],
+     [
+      9.86154,
+      58.96515
+     ],
+     [
+      9.86158,
+      58.96507
+     ],
+     [
+      9.86148,
+      58.96505
+     ],
+     [
+      9.86158,
+      58.96507
+     ],
+     [
+      9.86154,
+      58.96515
+     ],
+     [
+      9.8615,
+      58.9653
+     ],
+     [
+      9.86154,
+      58.96532
+     ],
+     [
+      9.86159,
+      58.96535
+     ],
+     [
+      9.86152,
+      58.96548
+     ],
+     [
+      9.8615,
+      58.9655
+     ],
+     [
+      9.86143,
+      58.96561
+     ],
+     [
+      9.86142,
+      58.96562
+     ],
+     [
+      9.8614,
+      58.96571
+     ],
+     [
+      9.86139,
+      58.96578
+     ],
+     [
+      9.86139,
+      58.9658
+     ],
+     [
+      9.86141,
+      58.96584
+     ],
+     [
+      9.86147,
+      58.96594
+     ],
+     [
+      9.8615,
+      58.966
+     ],
+     [
+      9.86151,
+      58.96606
+     ],
+     [
+      9.86152,
+      58.96621
+     ],
+     [
+      9.86153,
+      58.96628
+     ],
+     [
+      9.86161,
+      58.96641
+     ],
+     [
+      9.86158,
+      58.96648
+     ],
+     [
+      9.86151,
+      58.96665
+     ],
+     [
+      9.86146,
+      58.96677
+     ],
+     [
+      9.86141,
+      58.96689
+     ],
+     [
+      9.86131,
+      58.96706
+     ],
+     [
+      9.86127,
+      58.9671
+     ],
+     [
+      9.86155,
+      58.9674
+     ],
+     [
+      9.86172,
+      58.96757
+     ],
+     [
+      9.86178,
+      58.96763
+     ],
+     [
+      9.86208,
+      58.96794
+     ],
+     [
+      9.86223,
+      58.96798
+     ],
+     [
+      9.86245,
+      58.96805
+     ],
+     [
+      9.86256,
+      58.96807
+     ],
+     [
+      9.86269,
+      58.968
+     ],
+     [
+      9.86282,
+      58.96794
+     ],
+     [
+      9.8631,
+      58.96784
+     ],
+     [
+      9.8635,
+      58.96771
+     ],
+     [
+      9.86361,
+      58.96768
+     ],
+     [
+      9.86369,
+      58.96763
+     ],
+     [
+      9.86391,
+      58.96754
+     ],
+     [
+      9.86407,
+      58.96745
+     ],
+     [
+      9.86416,
+      58.96736
+     ],
+     [
+      9.86421,
+      58.96727
+     ],
+     [
+      9.86422,
+      58.96722
+     ],
+     [
+      9.86424,
+      58.96716
+     ],
+     [
+      9.86429,
+      58.96708
+     ],
+     [
+      9.8643,
+      58.96704
+     ],
+     [
+      9.86429,
+      58.96697
+     ],
+     [
+      9.8643,
+      58.96704
+     ],
+     [
+      9.86429,
+      58.96708
+     ],
+     [
+      9.86424,
+      58.96716
+     ],
+     [
+      9.86422,
+      58.96722
+     ],
+     [
+      9.86421,
+      58.96727
+     ],
+     [
+      9.86416,
+      58.96736
+     ],
+     [
+      9.86407,
+      58.96745
+     ],
+     [
+      9.86391,
+      58.96754
+     ],
+     [
+      9.86369,
+      58.96763
+     ],
+     [
+      9.86361,
+      58.96768
+     ],
+     [
+      9.8635,
+      58.96771
+     ],
+     [
+      9.8631,
+      58.96784
+     ],
+     [
+      9.86282,
+      58.96794
+     ],
+     [
+      9.86269,
+      58.968
+     ],
+     [
+      9.86256,
+      58.96807
+     ],
+     [
+      9.86271,
+      58.9681
+     ],
+     [
+      9.8629,
+      58.96814
+     ],
+     [
+      9.86331,
+      58.96819
+     ],
+     [
+      9.86344,
+      58.96819
+     ],
+     [
+      9.86372,
+      58.96818
+     ],
+     [
+      9.86392,
+      58.96817
+     ],
+     [
+      9.8641,
+      58.96817
+     ],
+     [
+      9.86424,
+      58.96817
+     ],
+     [
+      9.86437,
+      58.96819
+     ],
+     [
+      9.86457,
+      58.96823
+     ],
+     [
+      9.86512,
+      58.96843
+     ],
+     [
+      9.86521,
+      58.96845
+     ],
+     [
+      9.86532,
+      58.96847
+     ],
+     [
+      9.86545,
+      58.96848
+     ],
+     [
+      9.86571,
+      58.96849
+     ],
+     [
+      9.86585,
+      58.96814
+     ],
+     [
+      9.86588,
+      58.96808
+     ],
+     [
+      9.86589,
+      58.96801
+     ],
+     [
+      9.86591,
+      58.9678
+     ],
+     [
+      9.86592,
+      58.96774
+     ],
+     [
+      9.86593,
+      58.96769
+     ],
+     [
+      9.86594,
+      58.96767
+     ],
+     [
+      9.86598,
+      58.96764
+     ],
+     [
+      9.86603,
+      58.96763
+     ],
+     [
+      9.8663,
+      58.96758
+     ],
+     [
+      9.8665,
+      58.96756
+     ],
+     [
+      9.86675,
+      58.96754
+     ],
+     [
+      9.86698,
+      58.96754
+     ],
+     [
+      9.86719,
+      58.96754
+     ],
+     [
+      9.86724,
+      58.96752
+     ],
+     [
+      9.86729,
+      58.9675
+     ],
+     [
+      9.86741,
+      58.96744
+     ],
+     [
+      9.86748,
+      58.96743
+     ],
+     [
+      9.86747,
+      58.96741
+     ]
+    ]
+   },
+   "properties": {
+    "id": "tur10",
+    "rute": true,
+    "navn": "Tur 10: Mølen og kyststien",
+    "navn_en": "Tour 10: Mølen and the coastal path",
+    "farge": "#0f766e",
+    "kilde": "Kyststien, beregnet fra OpenStreetMap (routing.openstreetmap.de, gåprofil). Gå samme vei tilbake eller ordne henting i Nevlunghavn.",
+    "intro": "Rundt fire og en halv kilometer én vei langs kyststien fra Mølen til Nevlunghavn.",
+    "intro_en": "About four and a half kilometres one way along the coastal path from Mølen to Nevlunghavn."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.83076,
+     58.97123
+    ]
+   },
+   "properties": {
+    "id": "t10-01",
+    "navn": "Start: Mølen",
+    "navn_en": "Start: Mølen",
+    "kategori": "natur",
+    "intro": "Velkommen til Mølen, helt ytterst i Brunlanes. Her slutter Vestfold, og Raet, den store moreneryggen fra istida, forsvinner i havet. Turen går først ut til gravrøysene på Mølen, og så østover langs kyststien til losbyen Nevlunghavn. Hør først på det øverste valget i menyen.",
+    "intro_en": "Welcome to Mølen, at the very tip of Brunlanes. Here Vestfold ends, and Raet, the great moraine ridge from the Ice Age, disappears into the sea. The walk first goes out to the burial cairns at Mølen, and then east along the coastal path to the pilot village of Nevlunghavn. First, listen to the top choice in the menu.",
+    "meny": [
+     {
+      "tittel": "Hvordan går turen?",
+      "tekst": "Parker på parkeringsplassen ved Mølen. Gå først rundt åtte hundre meter vestover ut til røysene og tilbake. Så følger du kyststien østover forbi Saltstein, Nevlungstranda og Oddane Sand til Havneberget og Nevlunghavn. Fra Mølen til Nevlunghavn er det rundt fire og en halv kilometer. Går du samme vei tilbake, blir det rundt ti kilometer, med lite stigning. Regn med tre til fire timer med stopp, eller ordne henting i Nevlunghavn. Stien går over rullestein, svaberg og strand. Ha gode sko, og vær forsiktig på glatt berg. Mølen er fuglefredningsområde, så hold hunden i bånd og gå ikke opp på røysene.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "Park at the car park by Mølen. First walk about eight hundred metres west out to the cairns and back. Then follow the coastal path east past Saltstein, Nevlungstranda and Oddane Sand to Havneberget and Nevlunghavn. From Mølen to Nevlunghavn is about four and a half kilometres. If you return the same way, it is about ten kilometres, with little climbing. Allow three to four hours with stops, or arrange to be picked up in Nevlunghavn. The path crosses beach pebbles, bare rock and sand. Wear good shoes and take care on slippery rock. Mølen is a bird sanctuary, so keep your dog on a lead and do not climb on the cairns."
+     },
+     {
+      "tittel": "Steinene fra istida",
+      "tekst": "Alle de runde steinene rundt deg kom hit med isen. Da isbreen lå stille en lang stund på slutten av istida, skjøv den foran seg en vegg av stein og grus. Det er Raet, som går gjennom hele Østlandet. På Mølen vasket havet bort sanden og leira, og igjen ble bare de runde steinene. Stormene har lagt dem i voller og terrasser, én for hvert nivå havet sto på mens landet steg.",
+      "tittel_en": "The stones from the Ice Age",
+      "tekst_en": "All the round stones around you came here with the ice. When the glacier stood still for a long time at the end of the Ice Age, it pushed a wall of stone and gravel in front of it. That is Raet, which runs through the whole of Eastern Norway. At Mølen the sea washed away the sand and clay, leaving only the round stones. Storms have laid them in ridges and terraces, one for each level the sea stood at while the land rose."
+     },
+     {
+      "tittel": "Rotary reddet Mølen",
+      "tekst": "På trettitallet sto to steinknusere på Mølen og knuste steinene til singel. Maskinene slo stygge sår i landskapet. Staten fant ikke pengene til å kjøpe området. Da samlet Rotary i Larvik nesten hundre mennesker til et møte i mai nitten trettiåtte, med blant andre arkeologen A. W. Brøgger. Etter tre uker var pengene samlet inn, og en del av Mølen var kjøpt fri. I dag eies området av Oldsaksamlingen og er fredet.",
+      "tittel_en": "Rotary saved Mølen",
+      "tekst_en": "In the nineteen thirties two stone crushers stood at Mølen, crushing the stones into gravel. The machines left ugly scars in the landscape. The state could not find the money to buy the area. So the Rotary club in Larvik gathered almost a hundred people for a meeting in May nineteen thirty-eight, among them the archaeologist A. W. Brøgger. Three weeks later the money had been raised and part of Mølen was bought free. Today the area belongs to the Museum of Cultural History and is protected."
+     }
+    ],
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); A.W. Brøgger, Mølen i Brunlanes (1938)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.82085,
+     58.97551
+    ]
+   },
+   "properties": {
+    "id": "t10-02",
+    "navn": "Gravrøysene på Mølen",
+    "navn_en": "The burial cairns at Mølen",
+    "kategori": "kulturminne",
+    "intro": "Du står blant gravrøysene på Mølen. Her ligger rundt to hundre og tretti røyser, de største av dem fra bronsealderen. De vender ansiktet mot Skagerrak.",
+    "intro_en": "You are standing among the burial cairns of Mølen. There are about two hundred and thirty cairns here, the largest from the Bronze Age. They face out towards the Skagerrak.",
+    "meny": [
+     {
+      "tittel": "Sjøkongenes graver",
+      "tekst": "De eldste og største røysene ligger høyest, og er trolig fra bronsealderen, rundt ni hundre til seks hundre år før Kristus. De lengst ned mot havet kan være mye yngre, kanskje fra vikingtida. Arkeologen Brøgger mente at de store røysene langs kysten var gravene til mektige skippere, en slags sjøkonger, som levde av sjøen og leden langs land. Det krevde mange folk å bygge dem.",
+      "tittel_en": "The graves of the sea kings",
+      "tekst_en": "The oldest and largest cairns lie highest, and probably date from the Bronze Age, around nine hundred to six hundred years before Christ. Those furthest down towards the sea may be much younger, perhaps from the Viking Age. The archaeologist Brøgger believed that the great cairns along the coast were the graves of powerful skippers, a kind of sea kings, who lived from the sea and the sailing route along the coast. It took many people to build them."
+     },
+     {
+      "tittel": "Skipshaugen og krateret",
+      "tekst": "Den største røysa er avlang, og ble kalt skipshaugen. Den ble målt til hundre og seksti meter lang og sju meter høy. Mange av røysene har et krater på toppen. Noen er spor etter folk som lette etter skatter. Andre ble laget av jegere som tok stein for å bygge skjul der de lå og skjøt sjøfugl om høsten. Bare én røys er så vidt undersøkt. I nitten fem fant en doktor Augstad en liten steinkiste i en av de mindre.",
+      "tittel_en": "The ship mound and the crater",
+      "tekst_en": "The largest cairn is oblong and was called the ship mound. It was measured at a hundred and sixty metres long and seven metres high. Many of the cairns have a crater on top. Some are traces of people looking for treasure. Others were made by hunters who took stones to build hides where they lay and shot seabirds in the autumn. Only one cairn has been examined at all. In nineteen five a doctor Augstad found a small stone cist in one of the smaller ones."
+     },
+     {
+      "tittel": "Slaget ved Nesjar",
+      "tekst": "Palmesøndag i tusen og seksten møttes to flåter her ute. Olav Haraldsson, som senere ble Olav den hellige, kjempet mot Svein jarl og stormennene Einar Tambarskjelve og Erling Skjalgsson. Olav vant, og ble konge over Norge. Slaget sto trolig i Helgeroafjorden, like innenfor Mølen.",
+      "tittel_en": "The battle of Nesjar",
+      "tekst_en": "On Palm Sunday in ten sixteen two fleets met out here. Olav Haraldsson, who later became Saint Olav, fought against Earl Svein and the chieftains Einar Tambarskjelve and Erling Skjalgsson. Olav won and became king of Norway. The battle was probably fought in the Helgeroa fjord, just inside Mølen."
+     }
+    ],
+    "kilde": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Riksantikvaren, Kulturminnesøk, lokalitet Mølen"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.80524,
+     58.98155
+    ]
+   },
+   "properties": {
+    "id": "t10-u1",
+    "navn": "Fugløya",
+    "navn_en": "Fugløya",
+    "kategori": "utsikt",
+    "intro": "Den lille øya rett vest for Mølen er Fugløya. Her bygde de et festningsverk som var ferdig i atten tolv.",
+    "intro_en": "The small island just west of Mølen is Fugløya. A fortification was built here and completed in eighteen twelve.",
+    "meny": [
+     {
+      "tittel": "Festningen på Fugløya",
+      "tekst": "Under krigen mot England, fra atten sju til atten fjorten, skulle Fugløya verne innseilingen til marinebasen Fredriksvern i Stavern. Steinene til festningen ble hentet fra Skitnerødtangen, og slaggstein kom fra Barkevik. Festningen ble lagt ned rundt atten tretti. Forfatteren Karen Sundt har skrevet en roman om livet på øya i krigsårene.",
+      "tittel_en": "The fortress on Fugløya",
+      "tekst_en": "During the war against England, from eighteen seven to eighteen fourteen, Fugløya was to protect the approach to the naval base Fredriksvern in Stavern. The stones for the fortress were taken from Skitnerødtangen, and slag stone came from Barkevik. The fortress was abandoned around eighteen thirty. The author Karen Sundt has written a novel about life on the island in the war years."
+     }
+    ],
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999)",
+    "utsikt": true,
+    "fra": "t10-02"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.83787,
+     58.96864
+    ]
+   },
+   "properties": {
+    "id": "t10-03",
+    "navn": "Saltstein",
+    "navn_en": "Saltstein",
+    "kategori": "natur",
+    "intro": "Berget her heter Saltstein. Det er ikke granitt eller gneis som ellers langs kysten, men lava.",
+    "intro_en": "The rock here is called Saltstein. It is not granite or gneiss like elsewhere on this coast, but lava.",
+    "meny": [
+     {
+      "tittel": "Lava med blærer",
+      "tekst": "Saltstein er basalt, en lavabergart som rant ut for rundt to hundre og femti millioner år siden. Se etter små hull i steinen. Det er blærer etter gass som boblet i den varme lavaen. I fjæra kan du også finne larvikitt, den blanke steinen med blå glans som Larvik er kjent for.",
+      "tittel_en": "Lava with bubbles",
+      "tekst_en": "Saltstein is basalt, a volcanic rock that flowed out about two hundred and fifty million years ago. Look for small holes in the stone. They are bubbles left by gas in the hot lava. On the shore you can also find larvikite, the shiny stone with a blue sheen that Larvik is known for."
+     }
+    ],
+    "kilde": "Kyststien i Larvik (1991)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.84998,
+     58.97023
+    ]
+   },
+   "properties": {
+    "id": "t10-04",
+    "navn": "Milebakken og Nevlungstranda",
+    "navn_en": "Milebakken and Nevlungstranda",
+    "kategori": "kulturminne",
+    "intro": "Bakken her heter Milebakken. Innenfor stranda ligger gården Nevlungen, der folk bodde allerede i steinalderen.",
+    "intro_en": "The slope here is called Milebakken. Inside the beach lies the farm Nevlungen, where people lived as early as the Stone Age.",
+    "meny": [
+     {
+      "tittel": "Kullmila og steinalderfolket",
+      "tekst": "Navnet Milebakken forteller om ei kullmile, der ved ble brent sakte til trekull. Kullet var brensel for smier og jernverk. På gården Nevlungen er det funnet en boplass fra steinalderen, med redskaper av flint. Den gang lå havet høyere, og her var det strand. Skogen langs Nevlungstranda er en sjelden strandskog med svartor, og er naturreservat.",
+      "tittel_en": "The charcoal kiln and the Stone Age people",
+      "tekst_en": "The name Milebakken tells of a charcoal kiln, where wood was burned slowly into charcoal. The charcoal was fuel for smithies and ironworks. On the farm Nevlungen a Stone Age settlement has been found, with tools of flint. Back then the sea was higher, and this was a beach. The forest along Nevlungstranda is a rare shore forest of black alder, and is a nature reserve."
+     }
+    ],
+    "kilde": "Kyststien i Larvik (1991)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.86153,
+     58.96463
+    ]
+   },
+   "properties": {
+    "id": "t10-05",
+    "navn": "Oddane Sand og Gurvika",
+    "navn_en": "Oddane Sand and Gurvika",
+    "kategori": "kulturminne",
+    "intro": "Sandstranda her er Oddane Sand, og vika er Gurvika. Under krigen var stranda et minefelt.",
+    "intro_en": "The sandy beach here is Oddane Sand, and the bay is Gurvika. During the war the beach was a minefield.",
+    "meny": [
+     {
+      "tittel": "Krigen: minefeltet på stranda",
+      "tekst": "Tyskerne var redde for at de allierte skulle gå i land her. Under krigen var hele Oddane Sand minelagt, og tvers over Gurvika bygde de en mur. Rester av den ses ved Sandsberget. Badegjestene kom ikke tilbake før minene var ryddet etter freden.",
+      "tittel_en": "The war: the minefield on the beach",
+      "tekst_en": "The Germans feared that the Allies would land here. During the war the whole of Oddane Sand was mined, and they built a wall right across Gurvika. Remains of it can be seen by Sandsberget. Bathers did not return until the mines had been cleared after the peace."
+     },
+     {
+      "tittel": "Hula i Kramla",
+      "tekst": "Der veien går gjennom fjellskjæringen Kramla, skjøt tyskerne ut ei stor hule inn i berget. Det sies at de ville bygge et sykehus inne i Svaraberget, og de begynte også på en inngang fra nordsida. Sykehuset ble aldri ferdig.",
+      "tittel_en": "The cave in Kramla",
+      "tekst_en": "Where the road passes through the rock cutting Kramla, the Germans blasted a large cave into the rock. It is said that they wanted to build a hospital inside the mountain Svaraberget, and they also started an entrance from the north side. The hospital was never finished."
+     },
+     {
+      "tittel": "Sagn: berget som svarer",
+      "tekst": "Svaraberget betyr berget som svarer. Rop mot berget, og det svarer deg. Folk har lurt på om det er ekkoet, eller om det er de underjordiske inne i berget som svarer.",
+      "tittel_en": "Legend: the rock that answers",
+      "tekst_en": "Svaraberget means the rock that answers. Shout towards the rock, and it answers you. People have wondered whether it is the echo, or the hidden people inside the rock who reply."
+     }
+    ],
+    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.86456,
+     58.96696
+    ]
+   },
+   "properties": {
+    "id": "t10-06",
+    "navn": "Havneberget – Kikkærsberget",
+    "navn_en": "Havneberget – Kikkærsberget",
+    "kategori": "kulturminne",
+    "intro": "Du er på Havneberget, som folk i Nevlunghavn kaller Kikkærsberget. Herfra holdt losene utkikk etter skuter som trengte los.",
+    "intro_en": "You are on Havneberget, which the people of Nevlunghavn call Kikkærsberget, the lookout rock. From here the pilots kept watch for ships that needed a pilot.",
+    "meny": [
+     {
+      "tittel": "Losenes utkikk",
+      "tekst": "Losene satt her oppe og speidet etter seil. Så snart de så en skute, gjaldt det å komme først ut i losbåten, for losen som kom først, fikk jobben. Du ser fortsatt muren etter utkikkshytta. Fra atten åtte, da Danmark og Norge var i krig med Sverige og England, var berget også en del av en signallinje langs kysten. Med flagg og standere sendte de meldinger fra berg til berg.",
+      "tittel_en": "The pilots' lookout",
+      "tekst_en": "The pilots sat up here watching for sails. As soon as they saw a ship, the race was on to get out first in the pilot boat, because the pilot who came first got the job. You can still see the wall of the lookout hut. From eighteen eight, when Denmark and Norway were at war with Sweden and England, the rock was also part of a signal line along the coast. With flags and pennants they sent messages from rock to rock."
+     },
+     {
+      "tittel": "Krigen: tyskernes vaktpost",
+      "tekst": "Under krigen bygde tyskerne bunkere og en utkikkspost her, og de holdt vakt dag og natt under hele okkupasjonen. Herfra så de vestover til Jomfruland og Langesundsfjorden, og inn mot Larvik. Bygningene de satte opp, ble brent i nitten åttini. Og i Nevlunghavn startet en fabrikk sommeren nitten førti å lage fiskepølser, for kjøtt var det lite av.",
+      "tittel_en": "The war: the German lookout",
+      "tekst_en": "During the war the Germans built bunkers and a lookout here, and kept watch day and night throughout the occupation. From here they could see west to Jomfruland and the Langesund fjord, and in towards Larvik. The buildings they put up were burned in nineteen eighty-nine. And in Nevlunghavn a factory started making fish sausages in the summer of nineteen forty, because meat was scarce."
+     }
+    ],
+    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991); En spion går i land: brødrene Snefjellå"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.5964,
+     58.8651
+    ]
+   },
+   "properties": {
+    "id": "t10-u2",
+    "navn": "Jomfruland",
+    "navn_en": "Jomfruland",
+    "kategori": "utsikt",
+    "intro": "Langt der ute i sørvest ligger den lange, flate øya Jomfruland, med fyret. Den er en del av Raet, som Mølen.",
+    "intro_en": "Far out to the south-west lies the long, flat island of Jomfruland, with its lighthouse. It is part of Raet, like Mølen.",
+    "meny": [
+     {
+      "tittel": "Øya fra samme morene",
+      "tekst": "Jomfruland er en fortsettelse av den samme moreneryggen som du har gått på i dag. Fra Havneberget kunne losene se seilene komme inn fra Skagerrak lenge før de nådde land.",
+      "tittel_en": "The island from the same moraine",
+      "tekst_en": "Jomfruland is a continuation of the same moraine ridge you have walked on today. From Havneberget the pilots could see the sails coming in from the Skagerrak long before they reached land."
+     }
+    ],
+    "kilde": "Fredrik Jensen, Nevlunghavn – serr'u (1988); Kyststien i Larvik (1991)",
+    "utsikt": true,
+    "fra": "t10-06"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.86748,
+     58.96741
+    ]
+   },
+   "properties": {
+    "id": "t10-07",
+    "navn": "Nevlunghavn",
+    "navn_en": "Nevlunghavn",
+    "kategori": "gard",
+    "intro": "Velkommen til Nevlunghavn, den gamle losbyen. Her har det bodd loser siden slutten av sekstenhundretallet.",
+    "intro_en": "Welcome to Nevlunghavn, the old pilot village. Pilots have lived here since the end of the sixteen hundreds.",
+    "meny": [
+     {
+      "tittel": "Losbyen",
+      "tekst": "Den første losen i Nevlunghavn nevnes rundt seksten åttifem. I sytten førtitre var det fem loser her, og tidlig på attenhundretallet bodde nittien familier i bare sytten hus. Åtte av mennene var loser. Folk levde av losing, sjøfart og fiske. Losyrket var farlig. I atten åttiåtte druknet flere loser fra Nevlunghavn, og folk over hele landet samlet inn over sju tusen kroner til de etterlatte.",
+      "tittel_en": "The pilot village",
+      "tekst_en": "The first pilot in Nevlunghavn is mentioned around sixteen eighty-five. In seventeen forty-three there were five pilots here, and early in the eighteen hundreds ninety-one families lived in just seventeen houses. Eight of the men were pilots. People lived from piloting, shipping and fishing. Piloting was dangerous. In eighteen eighty-eight several pilots from Nevlunghavn drowned, and people all over the country collected more than seven thousand kroner for the families left behind."
+     },
+     {
+      "tittel": "Skurken: den falske losen",
+      "tekst": "Ute i havet ligger Finnebåene, en undervannsrygg på åtte hundre meter med tre grunner der sjøen bryter. Den har blitt kalt en skipskirkegård. I seksten nittiseks tok en matros på seg å lose det svenske skipet Cron fra Stockholm inn. Han var ingen los, og skipet forliste ved Stavern. Matrosen møtte aldri opp i sjøretten. Han rømte om bord på et av skipene til stattholder Gyldenløve og forsvant til København. Det var slike ulykker som gjorde at losvesenet ble ordnet bedre fra sytten tjue.",
+      "tittel_en": "The villain: the false pilot",
+      "tekst_en": "Out at sea lies Finnebåene, an underwater ridge eight hundred metres long with three shoals where the sea breaks. It has been called a ship graveyard. In sixteen ninety-six a sailor offered to pilot the Swedish ship Cron from Stockholm into harbour. He was no pilot, and the ship was wrecked near Stavern. The sailor never turned up at the maritime court. He fled aboard one of the ships of Governor Gyldenløve and disappeared to Copenhagen. Accidents like this were why piloting was better organised from about seventeen twenty."
+     },
+     {
+      "tittel": "Sagn: Humlesekken",
+      "tekst": "På skjæret Munken utenfor Nevlunghavn ligger en stor stein som heter Humlesekken. Sagnet forteller om to jutuler som ble uenige om en jomfru på Jomfruland. Den som kastet en stein lengst fra Jomfruland, skulle få henne. Den ene jutulens stein, Humlesekken, falt ned her ved Nevlunghavn. Men den andre jutulen var sluere, og det var ham jomfruen likte best. Han tok en mindre stein, og den fløy litt lenger øst. Noen sier det er tre slike steiner: Humlesekken, Karibakken bak Gjestgiveriet, og en innenfor Hella øst for Havnefjorden.",
+      "tittel_en": "Legend: the Hop Sack",
+      "tekst_en": "On the skerry Munken outside Nevlunghavn lies a large stone called Humlesekken, the Hop Sack. The legend tells of two giants who quarrelled over a maiden on Jomfruland. Whoever threw a stone furthest from Jomfruland would win her. One giant's stone, the Hop Sack, came down here at Nevlunghavn. But the other giant was more cunning, and he was the one the maiden liked best. He took a smaller stone, and it flew a little further east. Some say there are three such stones: the Hop Sack, Karibakken behind the inn, and one inside Hella east of the harbour."
+     }
+    ],
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); Norske historiske Fortællinger, bind 1 (1897); Fredrik Jensen, Nevlunghavn – serr'u (1988)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.87084,
+     58.96443
+    ]
+   },
+   "properties": {
+    "id": "t10-u3",
+    "navn": "Humlesekken",
+    "navn_en": "Humlesekken",
+    "kategori": "utsikt",
+    "intro": "Steinen ute på skjæret Munken er Humlesekken, steinen jutulen kastet fra Jomfruland. Sagnet hører du i menyen ved Nevlunghavn.",
+    "intro_en": "The stone out on the skerry Munken is the Hop Sack, the stone the giant threw from Jomfruland. You can hear the legend in the menu at Nevlunghavn.",
+    "meny": [],
+    "kilde": "Kyststien i Larvik (1991)",
+    "utsikt": true,
+    "fra": "t10-07"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.998658,
+     59.000211
+    ]
+   },
+   "properties": {
+    "id": "t10-b1",
+    "navn": "Ekstra: Haugeneåsen bygdeborg",
+    "navn_en": "Extra: Haugeneåsen hillfort",
+    "kategori": "borg",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Haugeneåsen sør for Brunla gård er den lettest tilgjengelige av de tre bygdeborgene i Brunlanes.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. Haugeneåsen, south of the farm Brunla, is the most accessible of the three hillforts in Brunlanes.",
+    "meny": [
+     {
+      "tittel": "Borgen på Haugeneåsen",
+      "tekst": "Kjør fram mot Haugene østre og spør om lov. Gå langs gårdsveien rundt åsen, følg stien opp gjennom et skar til toppen av en gammel strandvoll, og ta til høyre. Snart står du ved murrestene. På nordsida ligger ti til tolv biter av muren, dels nede i kløftene, dels oppe på knausene. Murene var grunnmur for et festningsverk av stokker og staur. På de andre sidene stengte naturen selv. Fra det store platået ser du fra vest til øst over kysten av Brunlanes, Larviksfjorden og Skagerrak.",
+      "tittel_en": "The fort on Haugeneåsen",
+      "tekst_en": "Drive towards Haugene østre and ask permission. Walk along the farm road round the ridge, follow the path up through a gap to the top of an old beach ridge, and turn right. Soon you reach the remains of the wall. On the north side lie ten to twelve sections of wall, some down in the clefts, some up on the knolls. The walls were foundations for a fortification of logs and stakes. On the other sides nature itself kept enemies out. From the large plateau you can see from west to east across the coast of Brunlanes, the Larvik fjord and the Skagerrak."
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+     }
+    ],
+    "kilde": "Oldtidsreiser i søndre Vestfold (1996); Riksantikvaren, Kulturminnesøk, lokalitet 22882"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.859526,
+     59.012493
+    ]
+   },
+   "properties": {
+    "id": "t10-f1",
+    "navn": "Ekstra: fangstgropene i Brunlanes",
+    "navn_en": "Extra: the trapping pits in Brunlanes",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna turen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Rundt fire og en halv kilometer nord for Nevlunghavn ligger to fangstgroper i skogen.",
+    "intro_en": "This place lies some way from the walk, so it is best visited by car or bike. Let a passenger handle the phone. About four and a half kilometres north of Nevlunghavn there are two trapping pits in the forest.",
+    "meny": [
+     {
+      "tittel": "To groper på rad",
+      "tekst": "Begge gropene er avlange og ligger i retning nord–sør, med en voll rundt. De er rundt to meter lange og en halv til tre kvart meter dype i dag. At de ligger i samme retning, tyder på at de lå i et dyretråkk der elgen gikk på langs.",
+      "tittel_en": "Two pits in a row",
+      "tekst_en": "Both pits are oblong and lie north to south, with a bank around them. They are about two metres long and half to three quarters of a metre deep today. That they point in the same direction suggests they lay in an animal trail where the elk walked lengthwise."
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 51909"
+   }
+  }
+ ]
+}

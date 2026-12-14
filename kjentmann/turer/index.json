@@ -276,5 +276,30 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur9.mp3",
   "lyd_en": "lyd/en/om-tur9.mp3"
+ },
+ {
+  "id": "tur10",
+  "navn": "Mølen og kyststien",
+  "kort": "Ca. 4,7 km én vei (ca. 10 km tur-retur) · kyststi over rullestein og strand · start parkeringen ved Mølen",
+  "start": "Parkeringsplassen ved Mølen, Brunlanes (Larvik)",
+  "intro": "Fra gravrøysene på Mølen, der Raet forsvinner i havet, langs kyststien til losbyen Nevlunghavn. Bronsealderens sjøkonger, slaget ved Nesjar, festningen på Fugløya, losenes utkikk, minefeltet på Oddane Sand, den falske losen og jutulens stein Humlesekken.",
+  "fil": "turer/tur10.geojson",
+  "senter": [
+   58.9705,
+   9.845
+  ],
+  "navn_en": "Mølen and the coastal path",
+  "kort_en": "About 4.7 km one way (about 10 km return) · coastal path over pebbles and sand · start at the Mølen car park",
+  "start_en": "The car park at Mølen, Brunlanes (Larvik)",
+  "intro_en": "From the burial cairns at Mølen, where the Raet moraine disappears into the sea, along the coastal path to the pilot village of Nevlunghavn. The sea kings of the Bronze Age, the battle of Nesjar, the fortress on Fugløya, the pilots' lookout, the minefield at Oddane Sand, the false pilot and the giant's stone Humlesekken.",
+  "startpunkt": [
+   58.97123,
+   9.83076
+  ],
+  "sted": "Brunlanes, Larvik",
+  "sted_en": "Brunlanes, Larvik",
+  "fylke": "Vestfold",
+  "kilder": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Magiske Mølen (1999); Fredrik Jensen, Nevlunghavn – serr'u (1988); Norske historiske Fortællinger (1897); Oldtidsreiser i søndre Vestfold (1996); Riksantikvaren; Kartverket. Lest via Nasjonalbiblioteket.",
+  "kilder_en": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Magiske Mølen (1999); Fredrik Jensen, Nevlunghavn – serr'u (1988); Norske historiske Fortællinger (1897); Oldtidsreiser i søndre Vestfold (1996); Riksantikvaren; Kartverket. Read via the National Library of Norway."
  }
 ]
