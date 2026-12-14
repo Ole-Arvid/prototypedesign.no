@@ -248,5 +248,30 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur8.mp3",
   "lyd_en": "lyd/en/om-tur8.mp3"
+ },
+ {
+  "id": "tur9",
+  "navn": "I fotsporene til Murukleiven",
+  "kort": "Ca. 4,4 km tur-retur · bygdevei og grusvei · start Murukleiv i Heddal",
+  "start": "Murukleiv, enden av Stivivegen i Heddal (Notodden)",
+  "intro": "Tov Murukleiv var soldat, desertør og den mest beryktede tyven i Telemark. Han rømte fra jern, arrester og slavearbeid i Sverige, til han ble slått i hjel på husmannsplassen Turkeli natt til 5. oktober 1814. Turen går fra plassen der han vokste opp, forbi gårdene der han hadde søsken, og til åsen der det endte. Med sagnene, rettssaken og gutta på skauen.",
+  "fil": "turer/tur9.geojson",
+  "senter": [
+   59.6045,
+   9.153
+  ],
+  "navn_en": "In the footsteps of Murukleiven",
+  "kort_en": "About 4.4 km return · country road and gravel road · start at Murukleiv in Heddal",
+  "start_en": "Murukleiv, the end of Stivivegen in Heddal (Notodden)",
+  "intro_en": "Tov Murukleiv was a soldier, a deserter and the most notorious thief in Telemark. He escaped from irons, jails and slave labour in Sweden, until he was beaten to death at the croft Turkeli on the night of 5 October 1814. The walk goes from the croft where he grew up, past the farms where his brothers and sisters lived, to the ridge where it ended. With the legends, the trial and the wartime resistance men.",
+  "startpunkt": [
+   59.60732,
+   9.16193
+  ],
+  "sted": "Heddal, Notodden",
+  "sted_en": "Heddal, Notodden",
+  "fylke": "Telemark",
+  "kilder": "Kjell Kleivane (Statsarkivet i Kongsberg), Alf Mostue og historielagsturen i Brekkeskogen i Notodden historielags årsskrift 1994, 1995, 2000 og 2014; Kjetil A. Flatin (1923) og Ketil Kvaale (1937) i Aarsskrift for Historielaget for Telemark og Grenland; Folk fraa gamle dagar (1916); Nasjonalarkivet; Riksantikvaren; Kartverket. Lest via Nasjonalbiblioteket.",
+  "kilder_en": "Kjell Kleivane (Regional State Archives in Kongsberg), Alf Mostue and the history society walk in Brekkeskogen in the yearbooks of Notodden historielag 1994, 1995, 2000 and 2014; Kjetil A. Flatin (1923) and Ketil Kvaale (1937) in the yearbook of the history society for Telemark and Grenland; Folk fraa gamle dagar (1916); the National Archives of Norway; Riksantikvaren; Kartverket. Read via the National Library of Norway."
  }
 ]
