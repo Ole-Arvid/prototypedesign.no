@@ -2560,6 +2560,26 @@
     "lyd": "lyd/t11-tm.mp3",
     "lyd_en": "lyd/en/t11-tm.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.58317,
+     59.58535
+    ]
+   },
+   "properties": {
+    "id": "t11-o01",
+    "navn": "Ekstra: bakholdet i Ambjørndalen 1540",
+    "navn_en": "Extra: the ambush in Ambjørndalen 1540",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Dette stedet ligger et stykke unna turen. Da kongen sendte soldater mot opprørsbøndene i 1540, forskanset bøndene seg i den trange Ambjørndalen mellom Svartdal og Hjartdal, og gikk til bakholdsangrep på soldatene. Så kom det bud om at de skulle få forhandle om fred dersom de la ned våpnene. Det gjorde de, der det i dag heter Bågalia. Men da de gikk soldatene i møte, ble de omringet, tatt til fange og ført til Hjartdal prestegård. 3. august 1540 ble 16 menn stilt for retten. 5 ble dømt til døden, og en sjette ble tvunget til å utføre henrettelsene på Bråråker. Sagnet sier at det er funnet bein der under pløying, og at folk rundt olsok har sett blå lys og skikkelser som svinger sverd.",
+    "intro_en": "This place lies some way from the walk. When the king sent soldiers against the rebel farmers in 1540, the farmers dug in in the narrow valley Ambjørndalen between Svartdal and Hjartdal, and ambushed the soldiers. Then word came that they could negotiate peace if they laid down their weapons. They did so, at the place now called Bågalia. But when they went to meet the soldiers, they were surrounded, taken prisoner and led to the Hjartdal vicarage. On the 3rd of August 1540, 16 men were put on trial. 5 were sentenced to death, and a sixth was forced to carry out the executions at Bråråker. Legend says bones have been found there while ploughing, and that around St Olav's Day people have seen blue lights and figures swinging swords.",
+    "kilde": "lokalhistoriewiki.no, «Bondeopprøret 1540»; Dag Aanderaa, «Telebondens ære og kongens makt» (Hjartdal kommune 1990)"
+   }
   }
  ]
 }

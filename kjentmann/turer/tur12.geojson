@@ -2908,6 +2908,26 @@
     "lyd": "lyd/t12-tm.mp3",
     "lyd_en": "lyd/en/t12-tm.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.86548,
+     59.11841
+    ]
+   },
+   "properties": {
+    "id": "t12-o01",
+    "navn": "Ekstra: bondeopprørene i Nedre Telemark",
+    "navn_en": "Extra: the peasant risings in Lower Telemark",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Dette stedet ligger et stykke unna turen. I 1438 reiste bøndene i Nedre Telemark seg mot de danske fogdene og skattene til unionskongen Erik av Pommern. Lederen var telemarksbonden Hallvard Gråtopp, og bønder fra Lier, Asker og Bærum sluttet seg til. Det ble det siste av de store opprørene mot kong Erik. Opprøret ble slått ned, men ingen i Nedre Telemark fikk egen straff. Kanskje var Gråtopp allerede død. Tradisjonen sier at han kom fra Vrålstad i Drangedal, der det står en bauta over ham, men historikerne mener det er usikkert. Hundre år senere, i 1540, var bønder fra 3 bygder ved Skien med i bondeopprøret i Vest-Telemark. Da jaget bondeflokken de tyske bergmennene helt ned til Skien, der de sto ansikt til ansikt med fogden Søverin Skrivar.",
+    "intro_en": "This place lies some way from the walk. In 1438 the farmers of Lower Telemark rose against the Danish bailiffs and the taxes of the union king Erik of Pomerania. Their leader was the Telemark farmer Hallvard Gråtopp, and farmers from Lier, Asker and Bærum joined them. It became the last of the great risings against King Erik. The revolt was put down, but nobody in Lower Telemark was punished individually. Perhaps Gråtopp was already dead. Tradition says he came from Vrålstad in Drangedal, where a memorial stone stands for him, but historians consider this uncertain. A hundred years later, in 1540, farmers from 3 villages near Skien joined the peasant uprising in West Telemark. The crowd chased the German miners all the way down to Skien, where they came face to face with the bailiff Søverin Skrivar.",
+    "kilde": "Store norske leksikon, «Hallvard Gråtopp»; lokalhistoriewiki.no, «Gråtopp-reisningen» og «Bondeopprøret 1540»"
+   }
   }
  ]
 }

@@ -2193,19 +2193,19 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     9.19129,
-     59.51619
+     9.19028,
+     59.51729
     ]
    },
    "properties": {
     "id": "t13-l1",
-    "navn": "Ekstra: Krystallhula? Beste LiDAR-spor",
-    "navn_en": "Extra: The crystal cave? Best LiDAR clue",
+    "navn": "Ekstra: Krystallhula",
+    "navn_en": "Extra: the crystal cave",
     "kategori": "lidar",
     "poi": true,
-    "intro": "Uverifisert. Lokalkjente forteller om ei krystallhule i den bratte lia på vestsida av Vassbua, på andre sida av vannet fra vegen, mellom post 3 og 4, ganske høyt oppe. Akkurat der viser laseren to dype lommer i fjellsida, rundt 10 meter fra hverandre, 50 til 65 meter over vannet. Den dypeste er rundt 3,5 meter. To lommer så tett kan være to åpninger til samme hule. Lia er svært bratt. Gå forsiktig, og aldri alene inn i ei hule.",
-    "intro_en": "Unverified. Local people tell of a crystal cave in the steep slope on the west side of Vassbua, across the water from the road, between stops 3 and 4, quite high up. Exactly there the laser shows two deep pockets in the rock face, about 10 metres apart, 50 to 65 metres above the water. The deepest is about 3.5 metres. Two pockets so close together may be two openings into the same cave. The slope is very steep. Take care, and never enter a cave alone.",
-    "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; lokalkjente i Heddal"
+    "intro": "Her ligger krystallhula, bekreftet av en lokal kjentmann. Den er i den bratte, trappeformede sørsida av Helgenotra, rundt 515 meter over havet og høyt over Vassbua. På laserkartet ser du hvordan fjellet her faller i hyller og små stup, med ei dyp lomme i berget like ved. Hula er ikke merket på kart, og det går ingen sti hit. Lia er svært bratt og ulendt. Gå bare hit med en kjentmann, aldri alene, og ikke ta med deg krystaller. La hula være slik du fant den.",
+    "intro_en": "This is the crystal cave, confirmed by a local guide. It lies in the steep, stepped south face of Helgenotra, about 515 metres above sea level and high above Vassbua. On the laser map you can see how the mountain drops in ledges and small cliffs here, with a deep pocket in the rock close by. The cave is not marked on any map, and there is no path. The slope is very steep and rough. Only come here with a local guide, never alone, and do not take any crystals. Leave the cave as you found it.",
+    "kilde": "Lokal kjentmann (via Ole-Arvid, 14.12.2026); Kartverket, Nasjonal høydemodell (DTM 1 m)"
    }
   },
   {
@@ -2213,19 +2213,39 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     9.18968,
-     59.51539
+     9.21011,
+     59.55182
     ]
    },
    "properties": {
-    "id": "t13-l2",
-    "navn": "Ekstra: Krystallhula? LiDAR-spor 2",
-    "navn_en": "Extra: The crystal cave? LiDAR clue 2",
-    "kategori": "lidar",
+    "id": "t13-o01",
+    "navn": "Hovdejord: Olav Tinne og den tyske kapteinen",
+    "navn_en": "Hovdejord: Olav Tinne and the German captain",
+    "kategori": "slag",
     "poi": true,
-    "intro": "Uverifisert. En smal, dyp sprekk i stupet over Vassbua, rundt 3 meter dyp og 65 meter over vannet ifølge laseren. Et annet mulig sted for krystallhula. Gå forsiktig.",
-    "intro_en": "Unverified. A narrow, deep crack in the cliff above Vassbua, about 3 metres deep and 65 metres above the water according to the laser. Another possible spot for the crystal cave. Take care.",
-    "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; lokalkjente i Heddal"
+    "intro": "På Hovdejord bodde Ole Olsen, kalt Olav Tinne, Tinnemannen eller Ola Lensmann. Han levde fra rundt 1680 til 1765, og ble lensmann i Heddal. I 1727 var han eier av Heddal stavkirke. Navnet hans har levd i folketradisjonen på grunn av en lang og dramatisk strid med en tysk kaptein som het Nægler. Sagnet forteller at kapteinen tok hevn ved å hogge av ham den ene handa, og kastet den etter ham med ordene: Der, ta med deg labben din, Olav Tinne. For å døyve smerten trallet han på en slått, som siden ble kalt Tinnemannen. Bevarte rettsprotokoller tyder på at mye av fortellingen stemmer.",
+    "intro_en": "At Hovdejord lived Ole Olsen, known as Olav Tinne, Tinnemannen or Ola the Sheriff. He lived from around 1680 to 1765, and became the sheriff of Heddal. In 1727 he owned Heddal stave church. His name has lived on in folk tradition because of a long and dramatic feud with a German captain named Nægler. The legend says the captain took his revenge by cutting off one of his hands, and threw it after him with the words: There, take your paw with you, Olav Tinne. To dull the pain he hummed a fiddle tune, which has since been called Tinnemannen. Surviving court records suggest that much of the story is true.",
+    "kilde": "Store norske leksikon, «Olav Olavsson Hovdejord»; Notodden historielag, «Tinnemannen eller Ole Olsen Hovdejord-Tinne» (2022); Wikipedia (nynorsk), «Olav Hovdejord»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.58317,
+     59.58535
+    ]
+   },
+   "properties": {
+    "id": "t13-o02",
+    "navn": "Ekstra: bakholdet i Ambjørndalen 1540",
+    "navn_en": "Extra: the ambush in Ambjørndalen 1540",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Dette stedet ligger et stykke unna turen. Da kongen sendte soldater mot opprørsbøndene i 1540, forskanset bøndene seg i den trange Ambjørndalen mellom Svartdal og Hjartdal, og gikk til bakholdsangrep på soldatene. Så kom det bud om at de skulle få forhandle om fred dersom de la ned våpnene. Det gjorde de, der det i dag heter Bågalia. Men da de gikk soldatene i møte, ble de omringet, tatt til fange og ført til Hjartdal prestegård. 3. august 1540 ble 16 menn stilt for retten. 5 ble dømt til døden, og en sjette ble tvunget til å utføre henrettelsene på Bråråker. Sagnet sier at det er funnet bein der under pløying, og at folk rundt olsok har sett blå lys og skikkelser som svinger sverd.",
+    "intro_en": "This place lies some way from the walk. When the king sent soldiers against the rebel farmers in 1540, the farmers dug in in the narrow valley Ambjørndalen between Svartdal and Hjartdal, and ambushed the soldiers. Then word came that they could negotiate peace if they laid down their weapons. They did so, at the place now called Bågalia. But when they went to meet the soldiers, they were surrounded, taken prisoner and led to the Hjartdal vicarage. On the 3rd of August 1540, 16 men were put on trial. 5 were sentenced to death, and a sixth was forced to carry out the executions at Bråråker. Legend says bones have been found there while ploughing, and that around St Olav's Day people have seen blue lights and figures swinging swords.",
+    "kilde": "lokalhistoriewiki.no, «Bondeopprøret 1540»; Dag Aanderaa, «Telebondens ære og kongens makt» (Hjartdal kommune 1990)"
    }
   }
  ]
