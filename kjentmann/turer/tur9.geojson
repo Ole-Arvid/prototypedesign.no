@@ -609,22 +609,6 @@
       "tekst_en": "The family paid a heavy price. In eighteen-seven both his father and his mother were convicted of receiving stolen goods from their son. They were to serve their time in the house of correction in Christiania. His mother died there in eighteen-nine. When Tov came home that last autumn, both parents were dead. Living at Murukleiv then was the glazier and schoolteacher Jens Trollerud. And it was he who saw Tov in the forest up here, with a white sack and a short scythe in his hand, just eight days before the end.",
       "lyd": "lyd/t9-01_4.mp3",
       "lyd_en": "lyd/en/t9-01_4.mp3"
-     },
-     {
-      "tittel": "Geologi: puddingsteinen i Heddal",
-      "tekst": "Berget her er omdannet sandstein, glimmerskifer og konglomerat, mellom ti og elleve hundre millioner år gammelt, ifølge Norges geologiske undersøkelse. Konglomerat kalles også puddingstein. Det er runde småstein fra gamle elver, kittet sammen til fjell. Kan du finne en stein med små, runde steiner inni?",
-      "tittel_en": "Geology: the pudding stone of Heddal",
-      "tekst_en": "The bedrock here is altered sandstone, mica schist and conglomerate, between one thousand and one thousand one hundred million years old, according to the Geological Survey of Norway. Conglomerate is also called pudding stone. It is rounded pebbles from ancient rivers, cemented together into rock. Can you find a stone with small, round pebbles inside it?",
-      "lyd": "lyd/t9-01_5.mp3",
-      "lyd_en": "lyd/en/t9-01_5.mp3"
-     },
-     {
-      "tittel": "Gruver og gull: kobberet i Heddal",
-      "tekst": "Ved Rekåa, under en kilometer vest for Murukleiv, har Norges geologiske undersøkelse registrert en liten kobberforekomst. Det samme gjelder Glittenberg, Dalskåta og Hollaåsen. Alle er av liten, lokal betydning. Rundt tolv kilometer sørøst, ved Simonesvihus, er det registrert gull, også det av liten betydning. Kanskje var det ikke bare Murukleiven som drømte om skatter i disse åsene.",
-      "tittel_en": "Mines and gold: the copper of Heddal",
-      "tekst_en": "By the river Rekåa, less than a kilometre west of Murukleiv, the Geological Survey of Norway has recorded a small copper deposit. The same applies to Glittenberg, Dalskåta and Hollaåsen. All are of little, local importance. About twelve kilometres south-east, at Simonesvihus, gold is recorded, also of little importance. Perhaps Murukleiven was not the only one dreaming of treasure in these hills.",
-      "lyd": "lyd/t9-01_6.mp3",
-      "lyd_en": "lyd/en/t9-01_6.mp3"
      }
     ],
     "kilde": "Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Alf Mostue, «Murukleiv'n», Notodden historielag årsskrift 1994; Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; NGU, berggrunnskart over Norge (N1350); NGU, Mineralressursdatabasen (metaller)",
@@ -1076,6 +1060,91 @@
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 52747",
     "lyd": "lyd/t9-b1.mp3",
     "lyd_en": "lyd/en/t9-b1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.16243,
+     59.60757
+    ]
+   },
+   "properties": {
+    "id": "t9-geo",
+    "navn": "Geologi: puddingsteinen",
+    "navn_en": "Geology: the pudding stone",
+    "kategori": "geologi",
+    "intro": "Berget rundt Murukleiv er omdannet sandstein og konglomerat.",
+    "intro_en": "The rock around Murukleiv is altered sandstone and conglomerate.",
+    "meny": [
+     {
+      "tittel": "Geologi: puddingsteinen i Heddal",
+      "tekst": "Berget her er omdannet sandstein, glimmerskifer og konglomerat, mellom ti og elleve hundre millioner år gammelt, ifølge Norges geologiske undersøkelse. Konglomerat kalles også puddingstein. Det er runde småstein fra gamle elver, kittet sammen til fjell. Kan du finne en stein med små, runde steiner inni?",
+      "tittel_en": "Geology: the pudding stone of Heddal",
+      "tekst_en": "The bedrock here is altered sandstone, mica schist and conglomerate, between one thousand and one thousand one hundred million years old, according to the Geological Survey of Norway. Conglomerate is also called pudding stone. It is rounded pebbles from ancient rivers, cemented together into rock. Can you find a stone with small, round pebbles inside it?",
+      "lyd": "lyd/t9-01_5.mp3",
+      "lyd_en": "lyd/en/t9-01_5.mp3"
+     }
+    ],
+    "kilde": "Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Alf Mostue, «Murukleiv'n», Notodden historielag årsskrift 1994; Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; NGU, berggrunnskart over Norge (N1350); NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.13193,
+     59.61138
+    ]
+   },
+   "properties": {
+    "id": "t9-gru",
+    "navn": "Avstikker: kobberet ved Rekåa",
+    "navn_en": "Detour: the copper by Rekåa",
+    "kategori": "gruve",
+    "intro": "Ved Rekåa er det registrert en liten kobberforekomst.",
+    "intro_en": "A small copper deposit is recorded by the river Rekåa.",
+    "meny": [
+     {
+      "tittel": "Gruver og gull: kobberet i Heddal",
+      "tekst": "Ved Rekåa, under en kilometer vest for Murukleiv, har Norges geologiske undersøkelse registrert en liten kobberforekomst. Det samme gjelder Glittenberg, Dalskåta og Hollaåsen. Alle er av liten, lokal betydning. Rundt tolv kilometer sørøst, ved Simonesvihus, er det registrert gull, også det av liten betydning. Kanskje var det ikke bare Murukleiven som drømte om skatter i disse åsene.",
+      "tittel_en": "Mines and gold: the copper of Heddal",
+      "tekst_en": "By the river Rekåa, less than a kilometre west of Murukleiv, the Geological Survey of Norway has recorded a small copper deposit. The same applies to Glittenberg, Dalskåta and Hollaåsen. All are of little, local importance. About twelve kilometres south-east, at Simonesvihus, gold is recorded, also of little importance. Perhaps Murukleiven was not the only one dreaming of treasure in these hills.",
+      "lyd": "lyd/t9-01_6.mp3",
+      "lyd_en": "lyd/en/t9-01_6.mp3"
+     }
+    ],
+    "kilde": "Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Alf Mostue, «Murukleiv'n», Notodden historielag årsskrift 1994; Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; NGU, berggrunnskart over Norge (N1350); NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.137786,
+     59.582599
+    ]
+   },
+   "properties": {
+    "id": "t9-v1",
+    "navn": "Avstikker: den gamle kirkeveien",
+    "navn_en": "Detour: the old church road",
+    "kategori": "ferdsel",
+    "intro": "Sør for Brekke gikk den gamle kirkeveien mot Heddal kirke. Like ved den ligger Kjørkjejuvet.",
+    "intro_en": "South of Brekke the old church road ran towards Heddal church. Kjørkjejuvet lies right beside it.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: kirkeveien",
+      "tekst": "Kirkeveien var veien folk gikk til gudstjeneste, bryllup og begravelse. Trolig gikk også folk fra Murukleiv denne veien til Heddal stavkyrkje. Like nord for veien ligger Kjørkjejuvet, et krater som trolig er ei gammel dyregrav.",
+      "tittel_en": "Old roads: the church road",
+      "tekst_en": "The church road was the way people walked to services, weddings and funerals. People from Murukleiv probably walked this way to Heddal stave church too. Just north of the road lies Kjørkjejuvet, a crater that is probably an old trapping pit."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 43012"
    }
   }
  ]

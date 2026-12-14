@@ -1589,7 +1589,7 @@
     "id": "t10-03",
     "navn": "Saltstein",
     "navn_en": "Saltstein",
-    "kategori": "natur",
+    "kategori": "geologi",
     "intro": "Berget her heter Saltstein. Det er ikke granitt eller gneis som ellers langs kysten, men lava.",
     "intro_en": "The rock here is called Saltstein. It is not granite or gneiss like elsewhere on this coast, but lava.",
     "meny": [
@@ -1797,14 +1797,6 @@
       "tekst_en": "On the skerry Munken outside Nevlunghavn lies a large stone called Humlesekken, the Hop Sack. The legend tells of two giants who quarrelled over a maiden on Jomfruland. Whoever threw a stone furthest from Jomfruland would win her. One giant's stone, the Hop Sack, came down here at Nevlunghavn. But the other giant was more cunning, and he was the one the maiden liked best. He took a smaller stone, and it flew a little further east. Some say there are three such stones: the Hop Sack, Karibakken behind the inn, and one inside Hella east of the harbour.",
       "lyd": "lyd/t10-07_3.mp3",
       "lyd_en": "lyd/en/t10-07_3.mp3"
-     },
-     {
-      "tittel": "Gruver og industri: uran i skjærene",
-      "tekst": "På Bramskjera, like sørøst for Nevlunghavn, har Norges geologiske undersøkelse registrert uran. Ved Stokkøya og Bukkevika er det registrert thorium. Begge stoffene finnes i små mengder i bergartene langs denne kysten. Det har ikke vært gruvedrift her. Industrien i Nevlunghavn var fiske og losing, og den gamle rekefabrikken. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet ligger nesten fem mil unna.",
-      "tittel_en": "Mines and industry: uranium in the skerries",
-      "tekst_en": "On Bramskjera, just south-east of Nevlunghavn, the Geological Survey of Norway has recorded uranium. At Stokkøya and Bukkevika thorium is recorded. Both occur in small amounts in the rocks along this coast. There has been no mining here. The industry of Nevlunghavn was fishing and piloting, and the old shrimp factory. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. The nearest recorded gold find lies almost fifty kilometres away.",
-      "lyd": "lyd/t10-07_4.mp3",
-      "lyd_en": "lyd/en/t10-07_4.mp3"
      }
     ],
     "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); Norske historiske Fortællinger, bind 1 (1897); Fredrik Jensen, Nevlunghavn – serr'u (1988); NGU, Mineralressursdatabasen (metaller); Kyststien i Larvik (1991)",
@@ -1912,6 +1904,62 @@
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 51909",
     "lyd": "lyd/t10-f1.mp3",
     "lyd_en": "lyd/en/t10-f1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.88095,
+     58.96099
+    ]
+   },
+   "properties": {
+    "id": "t10-gru",
+    "navn": "Bramskjera – uran i skjærene",
+    "navn_en": "Bramskjera – uranium in the skerries",
+    "kategori": "gruve",
+    "intro": "På skjærene sørøst for Nevlunghavn er det registrert uran.",
+    "intro_en": "Uranium is recorded on the skerries south-east of Nevlunghavn.",
+    "meny": [
+     {
+      "tittel": "Gruver og industri: uran i skjærene",
+      "tekst": "På Bramskjera, like sørøst for Nevlunghavn, har Norges geologiske undersøkelse registrert uran. Ved Stokkøya og Bukkevika er det registrert thorium. Begge stoffene finnes i små mengder i bergartene langs denne kysten. Det har ikke vært gruvedrift her. Industrien i Nevlunghavn var fiske og losing, og den gamle rekefabrikken. I Norges geologiske undersøkelses database er det ikke registrert gull innen halvannen mil herfra. Det nærmeste registrerte gullfunnet ligger nesten fem mil unna.",
+      "tittel_en": "Mines and industry: uranium in the skerries",
+      "tekst_en": "On Bramskjera, just south-east of Nevlunghavn, the Geological Survey of Norway has recorded uranium. At Stokkøya and Bukkevika thorium is recorded. Both occur in small amounts in the rocks along this coast. There has been no mining here. The industry of Nevlunghavn was fishing and piloting, and the old shrimp factory. The Geological Survey of Norway's database records no gold within fifteen kilometres of here. The nearest recorded gold find lies almost fifty kilometres away.",
+      "lyd": "lyd/t10-07_4.mp3",
+      "lyd_en": "lyd/en/t10-07_4.mp3"
+     }
+    ],
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); Norske historiske Fortællinger, bind 1 (1897); Fredrik Jensen, Nevlunghavn – serr'u (1988); NGU, Mineralressursdatabasen (metaller); Kyststien i Larvik (1991)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8235,
+     58.9735
+    ]
+   },
+   "properties": {
+    "id": "t10-v1",
+    "navn": "Leden – den eldste veien",
+    "navn_en": "The sea lane – the oldest road",
+    "kategori": "ferdsel",
+    "intro": "Røysene på Mølen ligger langs den eldste ferdselsveien i landet: leden langs kysten.",
+    "intro_en": "The cairns at Mølen lie along the oldest route in the country: the sea lane along the coast.",
+    "meny": [
+     {
+      "tittel": "Gamle veier: leden og kyststien",
+      "tekst": "Før det fantes veier på land, gikk ferdselen med båt langs kysten, innenfor skjærene der det var tryggest. Arkeologen Brøgger mente at de store røysene ble lagt langs denne leden, slik at alle som seilte forbi kunne se dem. Kyststien du går på i dag, følger gamle stier mellom gårdene, losenes utkikksposter og strendene.",
+      "tittel_en": "Old roads: the sea lane and the coastal path",
+      "tekst_en": "Before there were roads on land, travel went by boat along the coast, inside the skerries where it was safest. The archaeologist Brøgger believed the great cairns were placed along this sea lane so that everyone sailing past would see them. The coastal path you walk today follows old paths between the farms, the pilots' lookouts and the beaches."
+     }
+    ],
+    "kilde": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991)"
    }
   }
  ]
