@@ -3616,7 +3616,9 @@
     "poi": true,
     "intro": "Rud er registrert som sinkforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Rud is recorded as a zinc deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t5-p01.mp3",
+    "lyd_en": "lyd/en/t5-p01.mp3"
    }
   },
   {
@@ -3636,7 +3638,9 @@
     "poi": true,
     "intro": "Løkka er registrert som blyforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Løkka is recorded as a lead deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t5-p02.mp3",
+    "lyd_en": "lyd/en/t5-p02.mp3"
    }
   },
   {
@@ -3656,7 +3660,9 @@
     "poi": true,
     "intro": "Bomplassen er registrert som sinkforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Bomplassen is recorded as a zinc deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t5-p03.mp3",
+    "lyd_en": "lyd/en/t5-p03.mp3"
    }
   },
   {
@@ -3676,7 +3682,9 @@
     "poi": true,
     "intro": "Her gikk den gamle riksveien fra Kongsberg, opprinnelig en ridevei. Den fulgte Bergsbakken og Kluftebakken og hang sammen med veien over Håvet.",
     "intro_en": "The old main road from Kongsberg ran here, originally a bridle path. It followed Bergsbakken and Kluftebakken and joined the road over Håvet.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t5-p04.mp3",
+    "lyd_en": "lyd/en/t5-p04.mp3"
    }
   },
   {
@@ -3696,7 +3704,9 @@
     "poi": true,
     "intro": "Kjøreveien fra rundt 1641 krysset Numedalslågen på Nybrua og fulgte Storgata nordover.",
     "intro_en": "The cart road from around 1641 crossed the Numedalslågen river on Nybrua and followed Storgata northwards.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t5-p05.mp3",
+    "lyd_en": "lyd/en/t5-p05.mp3"
    }
   },
   {
@@ -3716,7 +3726,9 @@
     "poi": true,
     "intro": "Et gammelt veifar går fra foten av Tvillingborgene, over myra og bekken og langs sørsiden av Veiborgen. Det er funnet med laserskanning fra fly.",
     "intro_en": "An old track runs from the foot of Tvillingborgene, across the bog and the stream and along the south side of Veiborgen. It was found with airborne laser scanning.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t5-p06.mp3",
+    "lyd_en": "lyd/en/t5-p06.mp3"
    }
   },
   {
@@ -3736,7 +3748,9 @@
     "poi": true,
     "intro": "En kullgrop, funnet med laserskanning. Sølvverket brukte enorme mengder trekull i smeltehyttene, og skogene rundt Kongsberg er fulle av slike groper.",
     "intro_en": "A charcoal pit, found with laser scanning. The Silver Works used enormous amounts of charcoal in the smelting houses, and the forests around Kongsberg are full of pits like this.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t5-p07.mp3",
+    "lyd_en": "lyd/en/t5-p07.mp3"
    }
   },
   {
@@ -3756,7 +3770,9 @@
     "poi": true,
     "intro": "En kullgrop, funnet med laserskanning. Sølvverket brukte enorme mengder trekull i smeltehyttene, og skogene rundt Kongsberg er fulle av slike groper.",
     "intro_en": "A charcoal pit, found with laser scanning. The Silver Works used enormous amounts of charcoal in the smelting houses, and the forests around Kongsberg are full of pits like this.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t5-p08.mp3",
+    "lyd_en": "lyd/en/t5-p08.mp3"
    }
   },
   {

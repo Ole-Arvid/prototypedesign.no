@@ -1172,7 +1172,9 @@
     "poi": true,
     "intro": "Glittenberg er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Glittenberg is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t9-p01.mp3",
+    "lyd_en": "lyd/en/t9-p01.mp3"
    }
   },
   {
@@ -1192,7 +1194,9 @@
     "poi": true,
     "intro": "Dalskåta er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Dalskåta is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t9-p02.mp3",
+    "lyd_en": "lyd/en/t9-p02.mp3"
    }
   },
   {
@@ -1212,7 +1216,9 @@
     "poi": true,
     "intro": "Hollaåsen er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Hollaåsen is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t9-p03.mp3",
+    "lyd_en": "lyd/en/t9-p03.mp3"
    }
   },
   {
@@ -1232,7 +1238,9 @@
     "poi": true,
     "intro": "Laserskanning fra fly viser det som kan være en hulvei her, en vei som er slitt ned i terrenget av folk, hester og vann gjennom hundrevis av år. Den er ennå ikke sjekket i felt.",
     "intro_en": "Airborne laser scanning shows what may be a sunken lane here, a track worn down into the ground by people, horses and water over hundreds of years. It has not yet been checked on the ground.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t9-p04.mp3",
+    "lyd_en": "lyd/en/t9-p04.mp3"
    }
   },
   {
@@ -1252,7 +1260,9 @@
     "poi": true,
     "intro": "Her kan det ligge en fangstgrop, men den er så sammenrast at det er usikkert. Den er rundt 1,2 meter dyp. Fangstgroper ble gravd der dyra trakk forbi, og dekket til med kvister så elg og rein falt ned.",
     "intro_en": "There may be a trapping pit here, but it has collapsed so much that it is uncertain. It is about 1.2 metres deep. Trapping pits were dug where animals passed, and covered with branches so elk and reindeer fell in.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t9-p05.mp3",
+    "lyd_en": "lyd/en/t9-p05.mp3"
    }
   },
   {

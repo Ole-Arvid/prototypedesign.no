@@ -1432,7 +1432,9 @@
     "poi": true,
     "intro": "Her går en bit av den gamle ridevegen mellom Skien og Siljan. Før det fantes kjøreveier, gikk folk og hester her med varer og post. Den vestre delen er i dag en smal traktorvei.",
     "intro_en": "A stretch of the old bridle path between Skien and Siljan runs here. Before there were carriage roads, people and horses travelled here with goods and mail. The western part is now a narrow tractor track.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t3-p01.mp3",
+    "lyd_en": "lyd/en/t3-p01.mp3"
    }
   },
   {
@@ -1452,7 +1454,9 @@
     "poi": true,
     "intro": "Lundsæter er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Lundsæter is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t3-p02.mp3",
+    "lyd_en": "lyd/en/t3-p02.mp3"
    }
   },
   {

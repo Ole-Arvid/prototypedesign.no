@@ -3671,7 +3671,9 @@
     "poi": true,
     "intro": "For rundt 260 millioner år siden, da Oslofeltet sprakk opp, ble det dannet sprekker i det eldgamle grunnfjellet her. Varmt vann sirkulerte i sprekkene og felte ut årer av kalkspat med sølv. I 350 år ble det drevet gruver her, og på det meste arbeidet 4000 mennesker i Sølvverket. Den største klumpen av rent sølv veide nesten 500 kilo. NGU har registrert stedet ved Samuel gruve som geologisk arv. Sølvet skal ha blitt funnet i 1623 av to gjeterbarn.",
     "intro_en": "About 260 million years ago, when the Oslo Rift tore open, cracks formed in the ancient bedrock here. Hot water circulated in the cracks and deposited veins of calcite with silver. Mines were worked here for 350 years, and at most 4000 people worked for the Silver Works. The largest lump of pure silver weighed almost 500 kilos. NGU has recorded the site at Samuel mine as geological heritage. The silver is said to have been found in 1623 by two shepherd children.",
-    "kilde": "NGU, Geologisk arv"
+    "kilde": "NGU, Geologisk arv",
+    "lyd": "lyd/t4-p01.mp3",
+    "lyd_en": "lyd/en/t4-p01.mp3"
    }
   },
   {
@@ -3691,7 +3693,9 @@
     "poi": true,
     "intro": "Kvartsdal gruve er registrert som sølvforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Kvartsdal gruve is recorded as a silver deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t4-p02.mp3",
+    "lyd_en": "lyd/en/t4-p02.mp3"
    }
   },
   {
@@ -3711,7 +3715,9 @@
     "poi": true,
     "intro": "Hellige Trefoldighets gruve er registrert som sølvforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Hellige Trefoldighets gruve is recorded as a silver deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t4-p03.mp3",
+    "lyd_en": "lyd/en/t4-p03.mp3"
    }
   },
   {
@@ -3731,7 +3737,9 @@
     "poi": true,
     "intro": "Prinsen av Augustenborg grube er registrert som sølvforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Prinsen av Augustenborg grube is recorded as a silver deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t4-p04.mp3",
+    "lyd_en": "lyd/en/t4-p04.mp3"
    }
   },
   {
@@ -3751,7 +3759,9 @@
     "poi": true,
     "intro": "På to sider av kollen er det brutt løs berg rett fra fjellsiden, og et sted er det hugget en smal gang innover i fjellet. Ingen vet sikkert om det var kvarts eller metall de var ute etter.",
     "intro_en": "On two sides of the knoll, rock has been broken straight out of the hillside, and in one place a narrow passage has been cut into the mountain. No one knows for sure whether they were after quartz or metal.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t4-p05.mp3",
+    "lyd_en": "lyd/en/t4-p05.mp3"
    }
   },
   {

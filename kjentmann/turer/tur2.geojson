@@ -3067,7 +3067,9 @@
     "poi": true,
     "intro": "Her, rundt 33 meter over havet, ligger en skjellbank. Da havet sto høyere etter istida, var dette et sund mellom holmer, og strømmen førte med seg mat til muslinger og snegler. Lagene med skall er opptil 2 meter tykke og trolig rundt 6000 år gamle. Området ble tørt land for omtrent 5800 år siden. Før i tida ble skjellsanden gravd ut og spredd på åkrene.",
     "intro_en": "Here, about 33 metres above sea level, lies a shell bank. When the sea stood higher after the Ice Age, this was a strait between islets, and the current carried food to mussels and snails. The layers of shells are up to 2 metres thick and probably about 6000 years old. The area became dry land roughly 5800 years ago. In the past the shell sand was dug out and spread on the fields.",
-    "kilde": "NGU, Geologisk arv"
+    "kilde": "NGU, Geologisk arv",
+    "lyd": "lyd/t2-p01.mp3",
+    "lyd_en": "lyd/en/t2-p01.mp3"
    }
   },
   {
@@ -3087,7 +3089,9 @@
     "poi": true,
     "intro": "Langs Omdalsbekken, 25 til 30 meter over havet, ligger rike skjellbanker etter skjell som levde i havet her. Lagene er 1 til 2 meter tykke. Dalen ble hevet over havet for rundt 4500 år siden, og også her er det tatt ut skjellsand til jordbruket.",
     "intro_en": "Along Omdalsbekken, 25 to 30 metres above sea level, lie rich banks of shells from creatures that lived in the sea here. The layers are 1 to 2 metres thick. The valley rose above the sea about 4500 years ago, and here too shell sand was taken for farming.",
-    "kilde": "NGU, Geologisk arv"
+    "kilde": "NGU, Geologisk arv",
+    "lyd": "lyd/t2-p02.mp3",
+    "lyd_en": "lyd/en/t2-p02.mp3"
    }
   },
   {
@@ -3107,7 +3111,9 @@
     "poi": true,
     "intro": "I de gamle bruddene ved Venstøp har en egen bergart fått navnet sitt: Venstøp-skiferen. Når geologer beskriver denne skiferen, er det stedet her de viser til.",
     "intro_en": "In the old quarries at Venstøp, a rock type got its name: the Venstøp shale. When geologists describe this shale, this is the place they refer to.",
-    "kilde": "NGU, Geologisk arv"
+    "kilde": "NGU, Geologisk arv",
+    "lyd": "lyd/t2-p03.mp3",
+    "lyd_en": "lyd/en/t2-p03.mp3"
    }
   },
   {
@@ -3127,7 +3133,9 @@
     "poi": true,
     "intro": "Et gammelt skjerp, stedvis ganske dypt. Det er drevet med fyrsetting: Berget ble varmet med bål og kjølt med vann til det sprakk. Hold deg på kanten.",
     "intro_en": "An old prospecting pit, quite deep in places. It was worked by fire-setting: the rock was heated with fire and cooled with water until it cracked. Stay at the edge.",
-    "kilde": "Riksantikvaren, Kulturminnesøk"
+    "kilde": "Riksantikvaren, Kulturminnesøk",
+    "lyd": "lyd/t2-p04.mp3",
+    "lyd_en": "lyd/en/t2-p04.mp3"
    }
   },
   {
@@ -3147,7 +3155,9 @@
     "poi": true,
     "intro": "Einaren er registrert som jernforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Einaren is recorded as a iron deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t2-p05.mp3",
+    "lyd_en": "lyd/en/t2-p05.mp3"
    }
   },
   {
@@ -3167,7 +3177,9 @@
     "poi": true,
     "intro": "Tangeråsen er registrert som sulfidforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Tangeråsen is recorded as a sulphide deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t2-p06.mp3",
+    "lyd_en": "lyd/en/t2-p06.mp3"
    }
   },
   {
@@ -3187,7 +3199,9 @@
     "poi": true,
     "intro": "Stigeråsen er registrert som jernforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Stigeråsen is recorded as a iron deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t2-p07.mp3",
+    "lyd_en": "lyd/en/t2-p07.mp3"
    }
   },
   {

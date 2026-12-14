@@ -1985,7 +1985,9 @@
     "poi": true,
     "intro": "Øst for Mølen er berget mørkt. Det er størknede lavastrømmer fra den første vulkanismen i Oslofeltet, for rundt 300 millioner år siden. Lagene heller 40 til 50 grader mot øst, så du kan gå bortover og se den ene lavastrømmen etter den andre. Se etter små hvite prikker: Det er gassbobler i lavaen som senere ble fylt med hvite mineraler.",
     "intro_en": "East of Mølen the rock is dark. These are solidified lava flows from the first volcanic activity in the Oslo Rift, about 300 million years ago. The layers dip 40 to 50 degrees to the east, so you can walk along and see one lava flow after another. Look for small white dots: these are gas bubbles in the lava that were later filled with white minerals.",
-    "kilde": "NGU, Geologisk arv"
+    "kilde": "NGU, Geologisk arv",
+    "lyd": "lyd/t10-p01.mp3",
+    "lyd_en": "lyd/en/t10-p01.mp3"
    }
   },
   {
@@ -2005,7 +2007,9 @@
     "poi": true,
     "intro": "Øst for Nevlunghavn ligger lagdelt, kalkrik skifer som er over 400 millioner år gammel, klemt inne mellom yngre bergarter. I 1878 mente geologen Hans Reusch at forskjellene i forvitring her viste at isen hadde slipt lite på berget. Nyere forskning fra 2022 viser at forskjellene i stedet skyldes ulikt kalkinnhold i lagene.",
     "intro_en": "East of Nevlunghavn lies layered, lime-rich shale more than 400 million years old, squeezed between younger rocks. In 1878 the geologist Hans Reusch thought the differences in weathering here showed that the ice had scoured the rock very little. Newer research from 2022 shows that the differences are instead due to different lime content in the layers.",
-    "kilde": "NGU, Geologisk arv"
+    "kilde": "NGU, Geologisk arv",
+    "lyd": "lyd/t10-p02.mp3",
+    "lyd_en": "lyd/en/t10-p02.mp3"
    }
   },
   {
@@ -2025,7 +2029,9 @@
     "poi": true,
     "intro": "Stokkøya er registrert som thoriumforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Stokkøya is recorded as a thorium deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t10-p03.mp3",
+    "lyd_en": "lyd/en/t10-p03.mp3"
    }
   },
   {

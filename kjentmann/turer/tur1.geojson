@@ -2541,7 +2541,9 @@
     "poi": true,
     "intro": "Heivassliene er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Heivassliene is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t1-p01.mp3",
+    "lyd_en": "lyd/en/t1-p01.mp3"
    }
   },
   {
@@ -2561,7 +2563,9 @@
     "poi": true,
     "intro": "Heivannet er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Heivannet is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t1-p02.mp3",
+    "lyd_en": "lyd/en/t1-p02.mp3"
    }
   },
   {
@@ -2581,7 +2585,9 @@
     "poi": true,
     "intro": "Fjelldalen er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Fjelldalen is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t1-p03.mp3",
+    "lyd_en": "lyd/en/t1-p03.mp3"
    }
   },
   {

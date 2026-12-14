@@ -1448,7 +1448,9 @@
     "poi": true,
     "intro": "Hyttebekk er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Hyttebekk is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t11-p01.mp3",
+    "lyd_en": "lyd/en/t11-p01.mp3"
    }
   },
   {
@@ -1468,7 +1470,9 @@
     "poi": true,
     "intro": "Sundsbarm er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Sundsbarm is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t11-p02.mp3",
+    "lyd_en": "lyd/en/t11-p02.mp3"
    }
   },
   {
@@ -1488,7 +1492,9 @@
     "poi": true,
     "intro": "Blengsdalen er registrert som vismutforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Blengsdalen is recorded as a bismuth deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t11-p03.mp3",
+    "lyd_en": "lyd/en/t11-p03.mp3"
    }
   },
   {
