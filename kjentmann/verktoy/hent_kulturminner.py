@@ -33,7 +33,12 @@ def kodeliste(url):
     return {x["codevalue"]: x["label"] for x in d["containeditems"]}
 
 
-def gruppe(vern, art, kategori):
+METALL = ("metallsøk", "metallsøker", "mynt", "spenne", "sølv", "kobber", "bronse", "pfenning", "penning", "beslag")
+
+
+def gruppe(vern, art, kategori, info=""):
+    if art == "Funnsted" and any(o in (info or "").lower() for o in METALL):
+        return "metall"
     if vern == "Fjernet (automatisk fredet)":
         return "fjernet"
     if vern in ("Automatisk fredet", "Vedtaksfredet", "Forskriftsfredet", "Midlertidig fredet"):
@@ -76,7 +81,7 @@ def lokaliteter(bbox, ART, VERN):
         if len(info) > 400:
             info = info[:400].rsplit(" ", 1)[0] + " …"
         p = {"id": kid, "navn": d.get("navn") or art, "art": art, "vern": vern,
-             "gruppe": gruppe(vern, art, d.get("lokalitetskategori")), "info": info,
+             "gruppe": gruppe(vern, art, d.get("lokalitetskategori"), info), "info": info,
              "lenke": d.get("linkKulturminnesøk") or f"https://kulturminnesok.no/ra/lokalitet/{kid.split('-')[0]}"}
         try:
             if float(d.get("nøyaktighet", 0)) > 20:
