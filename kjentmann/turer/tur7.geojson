@@ -18873,6 +18873,186 @@
     "lyd": "lyd/t7-v1.mp3",
     "lyd_en": "lyd/en/t7-v1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.66355,
+     59.51703
+    ]
+   },
+   "properties": {
+    "id": "t7-p01",
+    "navn": "Geologi: Grisejuvet",
+    "navn_en": "Geology: Grisejuvet",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Der Grunningsdalen munner ut i Flatdal, har elvene Grunnåi og Kvernhusåi skåret ut dype canyoner. Grisejuvet er over 200 meter dypt. I dalsidene ser du terrasser og renner etter smeltevann fra isen som lå i Flatdal, og langs elvene er det jettegryter.",
+    "intro_en": "Where Grunningsdalen opens into Flatdal, the rivers Grunnåi and Kvernhusåi have cut deep canyons. Grisejuvet is more than 200 metres deep. On the valley sides you can see terraces and channels left by meltwater from the ice that filled Flatdal, and there are potholes along the rivers.",
+    "kilde": "NGU, Geologisk arv"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.64793,
+     59.50385
+    ]
+   },
+   "properties": {
+    "id": "t7-p02",
+    "navn": "Geologi: Tussejuv",
+    "navn_en": "Geology: Tussejuv",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Tussejuv er et juv, en trang kløft i fjellet. Navnet viser til tussene, de underjordiske som folk før trodde holdt til i fjell og kløfter.",
+    "intro_en": "Tussejuv is a gorge, a narrow cleft in the rock. The name refers to the \"tusser\", the hidden folk people once believed lived in mountains and ravines.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.62928,
+     59.51171
+    ]
+   },
+   "properties": {
+    "id": "t7-p03",
+    "navn": "Gruve: Prestårhus",
+    "navn_en": "Mine: Prestårhus",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Prestårhus er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Prestårhus is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.705411,
+     59.518526
+    ]
+   },
+   "properties": {
+    "id": "t7-p04",
+    "navn": "Gamle veier: veien gjennom kullgropfeltet",
+    "navn_en": "Old roads: the track through the charcoal pits",
+    "kategori": "ferdsel",
+    "poi": true,
+    "intro": "Langs sørsiden av åsen går en gammel vei, 1,5 til 2 meter bred og bygget opp med stein. Den går gjennom et stort felt med kullgroper og kan ha blitt laget for å frakte trekull. Den er automatisk fredet.",
+    "intro_en": "Along the south side of the ridge runs an old track, 1.5 to 2 metres wide and built up with stone. It passes through a large field of charcoal pits and may have been made to carry charcoal. It is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.694607,
+     59.514264
+    ]
+   },
+   "properties": {
+    "id": "t7-p05",
+    "navn": "Kullgrop",
+    "navn_en": "Charcoal pit",
+    "kategori": "kull",
+    "poi": true,
+    "intro": "En kullgrop, rundt 5 meter i diameter, med trekull i bunnen. Den er en av flere titalls kullgroper på denne siden av åsen. En kullgrop. Her ble ved brent til trekull under et lag med torv og jord. Trekullet trengtes til smelting av malm og i smiene. Gropa er automatisk fredet.",
+    "intro_en": "A charcoal pit, about 5 metres across, with charcoal at the bottom. It is one of dozens of charcoal pits on this side of the ridge. A charcoal pit. Wood was burned into charcoal here under a layer of turf and soil. The charcoal was needed for smelting ore and in the smithies. The pit is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.699393,
+     59.516973
+    ]
+   },
+   "properties": {
+    "id": "t7-p06",
+    "navn": "Kullgrop",
+    "navn_en": "Charcoal pit",
+    "kategori": "kull",
+    "poi": true,
+    "intro": "En kullgrop. Her ble ved brent til trekull under et lag med torv og jord. Trekullet trengtes til smelting av malm og i smiene. Gropa er automatisk fredet.",
+    "intro_en": "A charcoal pit. Wood was burned into charcoal here under a layer of turf and soil. The charcoal was needed for smelting ore and in the smithies. The pit is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.02681,
+     59.48888
+    ]
+   },
+   "properties": {
+    "id": "t7-p07",
+    "navn": "Gruve: Liaslåtten",
+    "navn_en": "Mine: Liaslåtten",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Liaslåtten er registrert som kobberforekomst hos Norges geologiske undersøkelse. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
+    "intro_en": "Liaslåtten is recorded as a copper deposit by the Geological Survey of Norway. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.99093,
+     59.49064
+    ]
+   },
+   "properties": {
+    "id": "t7-p08",
+    "navn": "Geologi: Tunglijuvet",
+    "navn_en": "Geology: Tunglijuvet",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Tunglijuvet er et juv, en trang kløft der vann og is har gravd seg ned i berget langs en svakhetssone.",
+    "intro_en": "Tunglijuvet is a gorge, a narrow cleft where water and ice have cut down into the rock along a zone of weakness.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.758954,
+     59.518253
+    ]
+   },
+   "properties": {
+    "id": "t7-p09",
+    "navn": "Fangst: steinmuren ved Bjørge",
+    "navn_en": "Trapping: the stone wall at Bjørge",
+    "kategori": "fangst",
+    "poi": true,
+    "intro": "Tvers over skaret går en steinmur, registrert som fangstanlegg. Slike murer ledet dyra mot fangstgroper eller mot jegere som ventet i skjul. Den er automatisk fredet.",
+    "intro_en": "A stone wall runs across the pass, recorded as a trapping site. Walls like this steered animals towards trapping pits or hunters waiting in hiding. It is protected by law.",
+    "kilde": "Riksantikvaren, Kulturminnesøk"
+   }
   }
  ]
 }
