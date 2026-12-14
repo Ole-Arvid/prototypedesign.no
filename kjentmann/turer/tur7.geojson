@@ -19820,6 +19820,46 @@
     "lyd": "lyd/t7-h01.mp3",
     "lyd_en": "lyd/en/t7-h01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.95622,
+     59.46284
+    ]
+   },
+   "properties": {
+    "id": "t7-g01",
+    "navn": "Ekstra: Gruve: Myrland",
+    "navn_en": "Extra: Mine: Myrland",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "På Bø-siden av Lifjell, ved Myrland, har Norges geologiske undersøkelse registrert to kobberforekomster like ved hverandre. Lifjell har aldri hatt store gruver, men her og ved Liaslåtten lenger øst har folk funnet kobber i berget og sprengt små skjerp for å se om det var verdt å drive. Gå aldri inn i gamle skjerp.",
+    "intro_en": "On the Bø side of Lifjell, at Myrland, the Geological Survey of Norway has recorded two copper deposits close together. Lifjell never had large mines, but here and at Liaslåtten further east people found copper in the rock and blasted small prospecting pits to see if it was worth mining. Never go into old prospecting pits.",
+    "kilde": "NGU, Mineralressursdatabasen (metaller), forekomst 5424 og 5425"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.09015,
+     59.44534
+    ]
+   },
+   "properties": {
+    "id": "t7-g02",
+    "navn": "Ekstra: Sjåberggruva",
+    "navn_en": "Extra: the Sjåberg mine",
+    "kategori": "gruve",
+    "poi": true,
+    "intro": "Sjåberggruva i Bø står i Kartverkets stedsnavnregister som bergverk. Den ble brukt som merkepunkt i grensen da Bø kommune ble fotografert fra fly for kartlegging i 1974. Ikke langt unna, i Liagruva i Breisås, hadde mange bøheringer gjennom årene sprengt seg ned i fjellet på jakt etter gull, skrev avisa Lifjell i 1959. Statsgeologen som undersøkte stedet, slo fast at det gule var svovelkis, og at det bare fantes litt kobber og molybden.",
+    "intro_en": "The Sjåberg mine in Bø is listed as a mine in the Norwegian place-name register. It was used as a boundary marker when Bø municipality was photographed from the air for mapping in 1974. Not far away, at the Lia mine in Breisås, many people from Bø had blasted their way into the rock over the years hunting for gold, the newspaper Lifjell wrote in 1959. The state geologist who examined the site found that the yellow mineral was pyrite, with only a little copper and molybdenum.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister (Sjåberggruva, bergverk); Midt-Telemark 19.04.1974; avisa Lifjell 02.10.1959"
+   }
   }
  ]
 }
