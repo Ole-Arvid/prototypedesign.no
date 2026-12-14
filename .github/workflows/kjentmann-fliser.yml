@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: kjentmann-fliser
+  cancel-in-progress: false
 jobs:
   fliser:
     runs-on: ubuntu-latest
@@ -24,4 +27,4 @@ jobs:
           git config user.email "kjentmann-bot@users.noreply.github.com"
           git add kjentmann/fliser kjentmann/turer/index.json kjentmann/lag/kulturminner.geojson
           git diff --cached --quiet || git commit -m "Kjentmann: oppdater kartbiter og kulturminner for turene"
-          git push
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done
