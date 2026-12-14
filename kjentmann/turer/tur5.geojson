@@ -7054,6 +7054,26 @@
     "lyd": "lyd/t5-tm.mp3",
     "lyd_en": "lyd/en/t5-tm.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6487,
+     59.6687
+    ]
+   },
+   "properties": {
+    "id": "t5-o01",
+    "navn": "Ekstra: oppløp og opprør i bergstaden",
+    "navn_en": "Extra: riots and revolts in the mining town",
+    "kategori": "slag",
+    "poi": true,
+    "intro": "Dette stedet ligger et stykke unna turen. Kongsberg Sølvverk var landets største arbeidsplass, og i 1770 hadde verket 4075 ansatte. Når lønna uteble eller kornet slapp opp, ble det uro. Oppløp og aksjoner er kjent fra 1630, 1690, 1730, 1770-årene og 1795. I 1690 gikk bergmenn og kjørebønder sammen. Opprøret i 1730 var det mest voldelige, og kvinner spilte sentrale roller. I 1771 reiste 3 gruvearbeidere, Ole Olsen Sem, Ole Gunbjørnsen og Anders Sonken, til kongen i København med et klagebrev, underskrevet «Een for alle og alle for een». Lars Petersen Storhoff, som senere dro ned for å spørre etter brevet, ble arrestert, tvunget til å bli soldat og sendt til Vestindia. Han kom trolig aldri hjem. Etter flere år med uro fikk arbeiderne til slutt høyere lønn.",
+    "intro_en": "This place lies some way from the walk. Kongsberg Silver Works was the largest workplace in the country, and in 1770 it had 4075 employees. When wages failed to come or grain ran out, there was unrest. Riots and protests are known from 1630, 1690, 1730, the 1770s and 1795. In 1690 miners and carting farmers joined forces. The revolt of 1730 was the most violent, and women played central roles. In 1771 3 miners, Ole Olsen Sem, Ole Gunbjørnsen and Anders Sonken, travelled to the king in Copenhagen with a letter of complaint, signed «One for all and all for one». Lars Petersen Storhoff, who later went down to ask about the letter, was arrested, forced to become a soldier and sent to the West Indies. He probably never came home. After several years of unrest the workers finally got higher wages.",
+    "kilde": "Store norske leksikon, «Kongsberg sølvverk»; Bjørn Ivar Berg (Norsk Bergverksmuseum), om arbeideraksjonene 1730 og 1771–75; Arbeidsmanden, «Da arbeiderne streiket mot slavemerket»"
+   }
   }
  ]
 }
