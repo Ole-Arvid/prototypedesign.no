@@ -975,6 +975,72 @@
     "lyd": "lyd/t9-x2.mp3",
     "lyd_en": "lyd/en/t9-x2.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.127196,
+     59.602183
+    ]
+   },
+   "properties": {
+    "id": "t9-f1",
+    "navn": "Avstikker: fangstgropene ved Håberg",
+    "navn_en": "Detour: the trapping pits by Håberg",
+    "kategori": "fangst",
+    "intro": "Under en kilometer vest for veien ligger noen gamle groper i skogen. Én av dem er en sikker fangstgrop.",
+    "intro_en": "Less than a kilometre west of the road there are some old pits in the forest. One of them is certainly a trapping pit.",
+    "meny": [
+     {
+      "tittel": "Kassa i bunnen",
+      "tekst": "Fangstgropa er nesten firkantet og rundt halvannen meter dyp. Med jordbor har arkeologer funnet rester av ei trekasse i bunnen, rundt førti centimeter under overflaten. Kassa gjorde at dyret satt fast. Like ved ligger en grop til, og en tredje som trolig ble brukt som kullgrop senere. Lenger sør, ved den gamle kirkeveien, ligger enda ei mulig dyregrav, Kjørkjejuvet. Det viser at elgen har gått her i lang tid.",
+      "tittel_en": "The box at the bottom",
+      "tekst_en": "The trapping pit is almost square and about one and a half metres deep. Using a soil auger, archaeologists found the remains of a wooden box at the bottom, about forty centimetres below the surface. The box trapped the animal. Close by is another pit, and a third that was probably later used for making charcoal. Further south, by the old church road, lies yet another possible trapping pit, Kjørkjejuvet. It shows that elk have passed here for a very long time."
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 334595, 334597 og 43012"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.125124,
+     59.617732
+    ]
+   },
+   "properties": {
+    "id": "t9-b1",
+    "navn": "Avstikker: Borja bygdeborg",
+    "navn_en": "Detour: Borja hillfort",
+    "kategori": "borg",
+    "intro": "Rundt to kilometer vest for Murukleiv ligger Borja, der Rekåa møter Gransheradbekken. Navnet betyr borgen.",
+    "intro_en": "About two kilometres west of Murukleiv lies Borja, where the river Rekåa meets the stream Gransheradbekken. The name means the fort.",
+    "meny": [
+     {
+      "tittel": "Borgen mellom elvene",
+      "tekst": "Bygdeborgen ligger på en liten kolle i sørenden av en ujevn bergrygg. Mot sør er det bratt, og mot øst og vest renner elvene. Bare fra nord er det lett å komme opp, og der går i dag en skogsbilvei. Kanskje kjente Murukleiven også denne kollen, han som gjemte seg i skogene her.",
+      "tittel_en": "The fort between the rivers",
+      "tekst_en": "The hillfort lies on a small knoll at the south end of an uneven rock ridge. To the south it is steep, and to the east and west the rivers flow. Only from the north is it easy to get up, and a forest road runs there today. Perhaps Murukleiven knew this knoll too, he who hid in the forests here."
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen."
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 52747"
+   }
   }
  ]
 }
