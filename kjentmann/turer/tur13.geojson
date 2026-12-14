@@ -2199,12 +2199,12 @@
    },
    "properties": {
     "id": "t13-l1",
-    "navn": "Ekstra: Krystallhula? LiDAR-spor 1",
-    "navn_en": "Extra: The crystal cave? LiDAR clue 1",
+    "navn": "Ekstra: Krystallhula? Beste LiDAR-spor",
+    "navn_en": "Extra: The crystal cave? Best LiDAR clue",
     "kategori": "lidar",
     "poi": true,
-    "intro": "Uverifisert. Lokalkjente forteller om ei krystallhule ved Helgenotra, men den er ikke beskrevet i noen kilde vi har funnet. Laseren viser en dyp, mørk lomme i den bratte fjellsida her, rundt 3,5 meter dyp. Det kan være ei hule, en nisje under et overheng eller bare ei kløft. Gå forsiktig, fjellsida er bratt.",
-    "intro_en": "Unverified. Local people tell of a crystal cave by Helgenotra, but it is not described in any source we have found. The laser shows a deep, dark pocket in the steep rock face here, about 3.5 metres deep. It may be a cave, a niche under an overhang or just a cleft. Take care, the slope is steep.",
+    "intro": "Uverifisert. Lokalkjente forteller om ei krystallhule i den bratte lia på vestsida av Vassbua, på andre sida av vannet fra vegen, mellom post 3 og 4, ganske høyt oppe. Akkurat der viser laseren to dype lommer i fjellsida, rundt 10 meter fra hverandre, 50 til 65 meter over vannet. Den dypeste er rundt 3,5 meter. To lommer så tett kan være to åpninger til samme hule. Lia er svært bratt. Gå forsiktig, og aldri alene inn i ei hule.",
+    "intro_en": "Unverified. Local people tell of a crystal cave in the steep slope on the west side of Vassbua, across the water from the road, between stops 3 and 4, quite high up. Exactly there the laser shows two deep pockets in the rock face, about 10 metres apart, 50 to 65 metres above the water. The deepest is about 3.5 metres. Two pockets so close together may be two openings into the same cave. The slope is very steep. Take care, and never enter a cave alone.",
     "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; lokalkjente i Heddal"
    }
   },
@@ -2223,8 +2223,8 @@
     "navn_en": "Extra: The crystal cave? LiDAR clue 2",
     "kategori": "lidar",
     "poi": true,
-    "intro": "Uverifisert. En smal, dyp sprekk i stupet, rundt 3 meter dyp ifølge laseren. Kanskje er det her inngangen til krystallhula ligger, eller døra som Helga gikk inn gjennom i sagnet? Gå forsiktig, og aldri alene inn i ei hule.",
-    "intro_en": "Unverified. A narrow, deep crack in the cliff, about 3 metres deep according to the laser. Perhaps this is where the entrance to the crystal cave lies, or the door Helga walked through in the legend? Take care, and never enter a cave alone.",
+    "intro": "Uverifisert. En smal, dyp sprekk i stupet over Vassbua, rundt 3 meter dyp og 65 meter over vannet ifølge laseren. Et annet mulig sted for krystallhula. Gå forsiktig.",
+    "intro_en": "Unverified. A narrow, deep crack in the cliff above Vassbua, about 3 metres deep and 65 metres above the water according to the laser. Another possible spot for the crystal cave. Take care.",
     "kilde": "Egen analyse av Kartverkets høydemodell (1 m), 14.12.2026; lokalkjente i Heddal"
    }
   }
