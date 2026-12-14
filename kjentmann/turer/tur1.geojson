@@ -1561,28 +1561,18 @@
     "intro": "Velkommen, du. Her ved Toras hytte starter vi. I mange år var dette en kjent kafé midt mellom Skien og Siljan.",
     "meny": [
      {
+      "tittel": "Hvordan går turen?",
+      "tekst": "Du parkerer ved Toras hytte på Siljanvegen. Bussen stopper like ved. Så følger du den blåmerkede stien til Skien Turlag opp gjennom Gunnborgdalen, forbi Stakamyr og helt til toppen av Blåfjell. Det er rundt seks kilometer én vei, og du stiger fra hundre og tjuefem til fire hundre og femtifire meter over havet. Du går samme vei tilbake. Regn med fire til fem timer tur-retur med stopp. Stien er stedvis våt og steinete, så ha gode sko, vann og noe å spise.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "You park at Toras hytte on Siljanvegen; the bus stops nearby. Then follow Skien Turlag's blue-marked trail up through Gunnborgdalen, past Stakamyr and all the way to the top of Blåfjell. It is about six kilometres one way, climbing from 125 to 454 metres above sea level. You return the same way. Allow four to five hours there and back, with stops. The trail is wet and rocky in places, so bring good shoes, water and something to eat."
+     },
+     {
       "tittel": "Hvem drev kafeen?",
       "tekst": "Ingrid Myhre Witteveen drev kafeen fra 1962 til 2004. Den hadde mange stamgjester, og folk som kjørte forbi, stoppet gjerne her.",
       "tittel_en": "Who ran the café?",
       "tekst_en": "Ingrid Myhre Witteveen ran the café from 1962 to 2004. It had plenty of regulars, and people driving past were glad to stop here.",
       "lyd": "lyd/t1-01_1.mp3",
       "lyd_en": "lyd/en/t1-01_1.mp3"
-     },
-     {
-      "tittel": "Hvor går vi?",
-      "tekst": "Vi følger den blåmerkede stien til Skien Turlag, opp gjennom Gunnborgdalen og videre forbi Stakamyr til Blåfjell. Det er seks kilometer, og vi stiger over tre hundre meter. Ta det med ro.",
-      "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the blue-marked trail of the Skien Trekking Association, up through Gunnborgdalen and on past Stakamyr to Blåfjell. It is six kilometres, and we climb more than three hundred metres. Take it easy.",
-      "lyd": "lyd/t1-01_2.mp3",
-      "lyd_en": "lyd/en/t1-01_2.mp3"
-     },
-     {
-      "tittel": "Praktisk",
-      "tekst": "Her er det parkering, og bussholdeplassen ligger like ved.",
-      "tittel_en": "Practical",
-      "tekst_en": "There is parking here, and the bus stop is close by.",
-      "lyd": "lyd/t1-01_3.mp3",
-      "lyd_en": "lyd/en/t1-01_3.mp3"
      },
      {
       "tittel": "Den gamle veien til Siljan",

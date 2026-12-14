@@ -17,6 +17,12 @@
     "intro": "Dette er Gjerpen kirke, Sankt Peter og Sankt Paulus. Den første kirka her var av kalkstein og ble bygd rundt år elleve hundre og femti.",
     "meny": [
      {
+      "tittel": "Hvordan går turen?",
+      "tekst": "Du parkerer ved Gjerpen kirke. Derfra går du en rundtur på rundt seks kilometer, på bilvei og grusvei, og ender tilbake ved kirka. Det er nesten flatt hele veien. Regn med to til tre timer med stopp. Mange av postene ligger på privat grunn eller i dyrket mark, så gå på veien og se fra kanten. Gå langs kanten av veien og pass på trafikken, særlig langs Siljanvegen.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "You park at Gjerpen church. From there you walk a loop of about six kilometres on roads and gravel tracks, ending back at the church. It is nearly flat all the way. Allow two to three hours with stops. Many of the stops are on private land or in farmland, so stay on the road and look from the edge. Walk at the side of the road and watch for traffic, especially along Siljanvegen."
+     },
+     {
       "tittel": "Hva er igjen fra middelalderen?",
       "tekst": "Kirka ble kraftig bygd om på sytten- og attenhundretallet. Bare det gamle koret står igjen fra middelalderen.",
       "tittel_en": "What is left from the Middle Ages?",

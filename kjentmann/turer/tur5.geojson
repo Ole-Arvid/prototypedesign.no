@@ -3131,12 +3131,10 @@
     "intro_en": "Welcome to Lake Kjennerudvannet, at the bottom of the Lurdalen valley. The lake lies right on the border between Kongsberg and Øvre Eiker. From here we walk a loop of about seven kilometres, past old crofts where miners and smallholders lived, up to Aspeseter, and then back here to the car.",
     "meny": [
      {
-      "tittel": "Hvor går vi?",
-      "tekst": "Vi følger skiltene for ruta Aspeseter og Løkka til Kongsberg og Omegns Turistforening. Først går vi langs vannet forbi Midnatten, så opp gjennom skogen forbi Løkka til Aspeseter. Derfra tar vi en annen vei ned igjen, og til slutt går vi sørsida rundt tilbake hit. Det er rundt sju kilometer og hundre og tretti høydemeter, to til to og en halv time med stopp.",
-      "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the signs for the Aspeseter and Løkka route of the Kongsberg Trekking Association. First we walk along the lake past Midnatten, then up through the forest past Løkka to Aspeseter. From there we take a different way back down, and finally we go round the south side back here. It is about seven kilometres with a hundred and thirty metres of climbing, two to two and a half hours with stops.",
-      "lyd": "lyd/t5-01_1.mp3",
-      "lyd_en": "lyd/en/t5-01_1.mp3"
+      "tittel": "Hvordan går turen?",
+      "tekst": "Du parkerer sør for Kjennerudvannet, på Lurdalsveien. Så følger du skiltene for ruta Aspeseter og Løkka til Kongsberg og Omegns Turistforening. Først går du langs vannet forbi Midnatten, så opp gjennom skogen forbi Løkka til Aspeseter. Derfra tar du en annen vei ned igjen, og til slutt går du sørsida rundt tilbake til bilen. Det er en rundtur på rundt sju kilometer og hundre og tretti høydemeter, på merket sti og skogsvei. Regn med to til to og en halv time med stopp.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "You park south of Kjennerudvannet, on Lurdalsveien. Then follow the signs for the Aspeseter and Løkka route, marked by Kongsberg og Omegns Turistforening. First you walk along the lake past Midnatten, then up through the forest past Løkka to Aspeseter. From there you take a different way down, and finally walk round the south side back to the car. It is a loop of about seven kilometres with 130 metres of climbing, on marked trail and forest road. Allow two to two and a half hours with stops."
      },
      {
       "tittel": "Hvor kommer navnene fra?",

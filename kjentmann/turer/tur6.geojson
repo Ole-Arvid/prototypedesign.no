@@ -4971,12 +4971,10 @@
     "intro_en": "Welcome to Preikestolen. From here the trail runs about four kilometres across the hills to the rock shelf that hangs six hundred and four metres above the Lysefjord. We walk the same way there and back.",
     "meny": [
      {
-      "tittel": "Hvor går vi?",
-      "tekst": "Stien er merket av Stavanger Turistforening, og i tjue-tjue ble den godkjent som nasjonal turiststi. Det er rundt fire kilometer hver vei og vel fire hundre høydemeter opp, med noen bratte bakker. Regn med tre til fire timer tur-retur, og ha med vann, mat og noe varmt å ha på deg, for det kan blåse kaldt på toppen.",
-      "tittel_en": "Where are we going?",
-      "tekst_en": "The trail is marked by the Stavanger Trekking Association, and in twenty twenty it was approved as a national hiking trail. It is about four kilometres each way and a little over four hundred metres of climbing, with some steep sections. Allow three to four hours there and back, and bring water, food and something warm, because it can be cold and windy at the top.",
-      "lyd": "lyd/t6-01_1.mp3",
-      "lyd_en": "lyd/en/t6-01_1.mp3"
+      "tittel": "Hvordan går turen?",
+      "tekst": "Du parkerer ved Preikestolen fjellstue på Preikestolvegen. Parkeringa koster penger. Så følger du stien til Stavanger Turistforening, som i tjue-tjue ble godkjent som nasjonal turiststi. Det er rundt fire kilometer hver vei og vel fire hundre høydemeter opp, med noen bratte bakker og steintrapper. Du går samme vei tilbake. Regn med tre til fire timer tur-retur. Ha med vann, mat og noe varmt å ha på deg, for det kan blåse kaldt på toppen. Hold god avstand til kanten.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "You park at Preikestolen fjellstue on Preikestolvegen; parking is paid. Then follow Stavanger Turistforening's trail, which became an approved national hiking trail in 2020. It is about four kilometres each way with just over four hundred metres of climbing, including some steep slopes and stone steps. You return the same way. Allow three to four hours there and back. Bring water, food and something warm to wear, as it can be cold and windy at the top. Keep well back from the edge."
      },
      {
       "tittel": "Gården Vatne og den gamle hytta",

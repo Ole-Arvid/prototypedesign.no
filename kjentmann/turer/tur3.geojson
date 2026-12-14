@@ -871,12 +871,10 @@
     "intro_en": "Welcome to Lensmannsseter. This is where we start the walk up to Vestre Vealøs, the highest point here in Østmarka. We are in the middle of the old summer-farm country, where the farms down in Gjerpendalen had their outlying land and sent their animals for summer grazing.",
     "meny": [
      {
-      "tittel": "Hvor går vi?",
-      "tekst": "Vi følger de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og så helt opp til antenna på Vestre Vealøs. Det er rundt tre og en halv kilometer én vei, og toppen ligger nesten fem hundre meter over havet.",
-      "tittel_en": "Where are we going?",
-      "tekst_en": "We follow the blue-marked trails of the Skien Trekking Association, past the Vealøs chapel and across Bjønnemyr, and then all the way up to the mast on Vestre Vealøs. It is about three and a half kilometres one way, and the top is almost five hundred metres above sea level.",
-      "lyd": "lyd/t3-01_1.mp3",
-      "lyd_en": "lyd/en/t3-01_1.mp3"
+      "tittel": "Hvordan går turen?",
+      "tekst": "Du parkerer ved Lensmannsseter, der det står ei tavle med kart over stiene. Så følger du de blåmerkede stiene til Skien Turlag, forbi Vealøskapellet og over Bjønnemyr, og helt opp til antenna på Vestre Vealøs, nesten fem hundre meter over havet. Det er rundt tre og en halv kilometer én vei, og du går samme vei tilbake. Regn med to og en halv til tre timer tur-retur med stopp. Over myra kan det være vått, så ha gode sko.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "You park at Lensmannsseter, where there is a board with a map of the trails. Then follow Skien Turlag's blue-marked trails past Vealøs chapel and across Bjønnemyr, all the way up to the antenna on Vestre Vealøs, almost five hundred metres above sea level. It is about three and a half kilometres one way, and you return the same way. Allow two and a half to three hours there and back, with stops. The bog can be wet, so wear good shoes."
      },
      {
       "tittel": "Hvorfor heter det Lensmannsseter?",
@@ -885,14 +883,6 @@
       "tekst_en": "The name suggests that this summer farm once belonged to a lensmann, the old rural sheriff, but who he was I have not found in the sources. Many summer farms lay side by side out here, such as Sneltvedtseter, Løbergseter and Gamlestulen.",
       "lyd": "lyd/t3-01_2.mp3",
       "lyd_en": "lyd/en/t3-01_2.mp3"
-     },
-     {
-      "tittel": "Praktisk",
-      "tekst": "Her er det parkering og ei tavle med kart over stiene.",
-      "tittel_en": "Practical",
-      "tekst_en": "There is parking here and a board with a map of the trails.",
-      "lyd": "lyd/t3-01_3.mp3",
-      "lyd_en": "lyd/en/t3-01_3.mp3"
      }
     ],
     "kilde": "DNT/Kartverket ruteinfopunkt (parkering, kart); Kartverket stedsnavn; skiensatlas.org (setermarka)",
