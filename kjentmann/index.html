@@ -316,7 +316,7 @@ async function visTur(id){
     nr++;
     const m=L.marker([lat,lon],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
       html:`<div class="nr" style="background:${kat(p.kategori).farge}">${nr}</div>`}),title:T(p,"navn"),keyboard:true})
-      .on("click",()=>openStory(f)); sti.push(m); m.addTo(lag);
+      .on("click",()=>openStory(f)); if(!/^Ekstra/.test(p.navn||"")) sti.push(m); m.addTo(lag);
   });
   map.fitBounds(L.featureGroup(sti).getBounds(),{padding:[40,40]});
 }
