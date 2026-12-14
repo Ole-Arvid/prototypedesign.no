@@ -1200,27 +1200,37 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Turen følger den merkede DNT-stien fra Elgå til Svukuriset. Den er rundt 8 kilometer én vei og stiger rundt 240 høydemeter, fra 671 til 873 meter over havet. Det høyeste punktet ligger etter knapt 5 kilometer. Regn med 2,5 til 3 timer hver vei. Turen er én vei: Gå samme vei tilbake, eller planlegg overnatting på Svukuriset, som er en betjent DNT-hytte. Sjekk åpningstider hos DNT før du drar. Parker i Elgå og følg skiltene mot Svukuriset. Mobildekningen er dårlig innover i marka, så last ned turen før du går. Dette er reinbeiteland: Hold hunden i bånd, og gå rolig forbi rein.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "The walk follows the marked DNT path from Elgå to Svukuriset. It is about 8 kilometres one way and climbs about 240 metres, from 671 to 873 metres above sea level. The highest point comes after almost 5 kilometres. Allow 2.5 to 3 hours each way. The route is one way: walk back the same way, or plan a night at Svukuriset, which is a staffed DNT lodge. Check DNT's opening times before you go. Park in Elgå and follow the signs for Svukuriset. Mobile coverage is poor further in, so download the tour before you set off. This is reindeer grazing land: keep dogs on a lead, and pass reindeer calmly."
+      "tekst_en": "The walk follows the marked DNT path from Elgå to Svukuriset. It is about 8 kilometres one way and climbs about 240 metres, from 671 to 873 metres above sea level. The highest point comes after almost 5 kilometres. Allow 2.5 to 3 hours each way. The route is one way: walk back the same way, or plan a night at Svukuriset, which is a staffed DNT lodge. Check DNT's opening times before you go. Park in Elgå and follow the signs for Svukuriset. Mobile coverage is poor further in, so download the tour before you set off. This is reindeer grazing land: keep dogs on a lead, and pass reindeer calmly.",
+      "lyd": "lyd/t14-01_1.mp3",
+      "lyd_en": "lyd/en/t14-01_1.mp3"
      },
      {
       "tittel": "Tidsreisen: slik virker turen",
       "tekst": "Postene står i tidsrekkefølge. Først istida, da isen smeltet bort og etterlot groper og rygger. Så steinalderfolket ved strandkanten. Deretter samene, grensa som flyttet seg på 1600-tallet, kobberverket på 1700-tallet, sagnene, huset som ble flyttet til Svukuriset, krigen 1940–45 og til slutt nasjonalparken. Når du står på Svukuriset, har du gått gjennom over 10 000 år.",
       "tittel_en": "The time journey: how the walk works",
-      "tekst_en": "The posts stand in time order. First the Ice Age, when the ice melted away and left hollows and ridges. Then the Stone Age people by the shore. Next the Sami, the border that moved in the 1600s, the copper works of the 1700s, the legends, the house that was moved to Svukuriset, the war of 1940–45 and finally the national park. When you stand at Svukuriset, you have walked through more than 10,000 years."
+      "tekst_en": "The posts stand in time order. First the Ice Age, when the ice melted away and left hollows and ridges. Then the Stone Age people by the shore. Next the Sami, the border that moved in the 1600s, the copper works of the 1700s, the legends, the house that was moved to Svukuriset, the war of 1940–45 and finally the national park. When you stand at Svukuriset, you have walked through more than 10,000 years.",
+      "lyd": "lyd/t14-01_2.mp3",
+      "lyd_en": "lyd/en/t14-01_2.mp3"
      },
      {
       "tittel": "Svahke: en levende samisk boplass",
       "tekst": "Elgå er den sørligste faste samiske bosettingen i Norge. Her har sørsamiske familier drevet med rein i generasjoner, og reinen beiter fortsatt i hele området du skal gå gjennom. Dette er ikke historie som er over, men et levende samfunn. Vis hensyn, særlig om våren når simlene kalver.",
       "tittel_en": "Svahke: a living Sami settlement",
-      "tekst_en": "Elgå is the southernmost permanent Sami settlement in Norway. Southern Sami families have herded reindeer here for generations, and the reindeer still graze the whole area you are about to walk through. This is not history that has ended, but a living community. Show consideration, especially in spring when the females are calving."
+      "tekst_en": "Elgå is the southernmost permanent Sami settlement in Norway. Southern Sami families have herded reindeer here for generations, and the reindeer still graze the whole area you are about to walk through. This is not history that has ended, but a living community. Show consideration, especially in spring when the females are calving.",
+      "lyd": "lyd/t14-01_3.mp3",
+      "lyd_en": "lyd/en/t14-01_3.mp3"
      },
      {
       "tittel": "Hva er LiDAR?",
       "tekst": "Et fly sender ut hundretusenvis av laserpulser i sekundet. Noen treffer bakken mellom trærne, og ut fra dem lager datamaskinen et kart over terrenget uten skog. Vi har gransket LiDAR-kartet langs hele ruta for å se etter spor av mennesker. Du får se hva vi fant lenger inne.",
       "tittel_en": "What is LiDAR?",
-      "tekst_en": "An aircraft sends out hundreds of thousands of laser pulses every second. Some reach the ground between the trees, and from these a computer builds a map of the terrain without the forest. We have examined the LiDAR map along the whole route to look for traces of people. Further in you will see what we found."
+      "tekst_en": "An aircraft sends out hundreds of thousands of laser pulses every second. Some reach the ground between the trees, and from these a computer builds a map of the terrain without the forest. We have examined the LiDAR map along the whole route to look for traces of people. Further in you will see what we found.",
+      "lyd": "lyd/t14-01_4.mp3",
+      "lyd_en": "lyd/en/t14-01_4.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-01.mp3",
+    "lyd_en": "lyd/en/t14-01.mp3"
    }
   },
   {
@@ -1245,15 +1255,21 @@
       "tittel": "Steinalderen: de første ved Femunden",
       "tekst": "Da isen var borte, kom de første menneskene inn i landet. De fulgte vannet, fisket og jaktet rein og elg. Langs Femunden og Elgå er det registrert flere steinalderlokaliteter, og Østre Båtstø er en av dem. Boplassene ligger nesten alltid lavt og nær strandkanten, der det var lett å legge til med båt og fiske.",
       "tittel_en": "The Stone Age: the first people by Femunden",
-      "tekst_en": "Once the ice was gone, the first people came into the land. They followed the water, fished and hunted reindeer and elk. Several Stone Age sites are recorded along Femunden and at Elgå, and Østre Båtstø is one of them. The camps almost always lie low and close to the shore, where it was easy to land a boat and fish."
+      "tekst_en": "Once the ice was gone, the first people came into the land. They followed the water, fished and hunted reindeer and elk. Several Stone Age sites are recorded along Femunden and at Elgå, and Østre Båtstø is one of them. The camps almost always lie low and close to the shore, where it was easy to land a boat and fish.",
+      "lyd": "lyd/t14-02_1.mp3",
+      "lyd_en": "lyd/en/t14-02_1.mp3"
      },
      {
       "tittel": "Funnet: en flekke i grå kvarts",
       "tekst": "Litt lenger nord, rundt 1,3 kilometer fra starten, er det funnet en flekke i grå kvarts. En flekke er et langt, smalt avslag som ble slått av en steinkjerne og brukt som kniv eller pilspiss. Kvarts var vanlig råstoff her, der flint ikke fantes. Ser du en skarp, glassaktig stein, la den ligge: Alle løse funn fra steinalderen er fredet og skal meldes til kommunen eller fylket.",
       "tittel_en": "The find: a blade of grey quartz",
-      "tekst_en": "A little further north, about 1.3 kilometres from the start, a blade of grey quartz has been found. A blade is a long, narrow flake struck from a stone core and used as a knife or arrowhead. Quartz was the common raw material here, where there was no flint. If you see a sharp, glassy stone, leave it where it is: all loose finds from the Stone Age are protected and should be reported to the municipality or county."
+      "tekst_en": "A little further north, about 1.3 kilometres from the start, a blade of grey quartz has been found. A blade is a long, narrow flake struck from a stone core and used as a knife or arrowhead. Quartz was the common raw material here, where there was no flint. If you see a sharp, glassy stone, leave it where it is: all loose finds from the Stone Age are protected and should be reported to the municipality or county.",
+      "lyd": "lyd/t14-02_2.mp3",
+      "lyd_en": "lyd/en/t14-02_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-02.mp3",
+    "lyd_en": "lyd/en/t14-02.mp3"
    }
   },
   {
@@ -1278,15 +1294,21 @@
       "tittel": "Gruver og industri: kobberverket ved Femunden",
       "tekst": "Kobbermalmen ble brutt ved Røros, men det trengtes enorme mengder ved og kull for å smelte den. Det var lettere å frakte malmen til skogen enn skogen til malmen. Derfor bygde kobberverket smeltehytter ved Femunden. Femundshytta lenger nord ved sjøen ble satt i drift i 1743 og smeltet malm fram til 1822. Da ble smeltinga flyttet til Drevsjø, der den holdt på fram til 1834.",
       "tittel_en": "Mines and industry: the copper works by Femunden",
-      "tekst_en": "The copper ore was mined at Røros, but huge amounts of wood and charcoal were needed to smelt it. It was easier to carry the ore to the forest than the forest to the ore. So the copper works built smelting huts by Lake Femunden. Femundshytta, further north by the lake, began work in 1743 and smelted ore until 1822. Smelting then moved to Drevsjø, where it continued until 1834."
+      "tekst_en": "The copper ore was mined at Røros, but huge amounts of wood and charcoal were needed to smelt it. It was easier to carry the ore to the forest than the forest to the ore. So the copper works built smelting huts by Lake Femunden. Femundshytta, further north by the lake, began work in 1743 and smelted ore until 1822. Smelting then moved to Drevsjø, where it continued until 1834.",
+      "lyd": "lyd/t14-03_1.mp3",
+      "lyd_en": "lyd/en/t14-03_1.mp3"
      },
      {
       "tittel": "Gruver og industri: kull fra hele marka",
       "tekst": "Utover på 1700-tallet hogg kobberverket skog i hele Femundsmarka og brente den til kull i kullmiler. Dammene ved Sagbekken ble brukt til å samle vann, og vannet drev saga og hjalp til å fløte tømmer. Mye av den glisne, gamle furuskogen du går gjennom, er preget av den tida.",
       "tittel_en": "Mines and industry: charcoal from the whole forest",
-      "tekst_en": "Through the 1700s the copper works felled timber all over Femundsmarka and burned it to charcoal in kilns. The dams at Sagbekken collected water, which drove the sawmill and helped float timber. Much of the sparse old pine forest you are walking through still bears the marks of that time."
+      "tekst_en": "Through the 1700s the copper works felled timber all over Femundsmarka and burned it to charcoal in kilns. The dams at Sagbekken collected water, which drove the sawmill and helped float timber. Much of the sparse old pine forest you are walking through still bears the marks of that time.",
+      "lyd": "lyd/t14-03_2.mp3",
+      "lyd_en": "lyd/en/t14-03_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-03.mp3",
+    "lyd_en": "lyd/en/t14-03.mp3"
    }
   },
   {
@@ -1311,15 +1333,21 @@
       "tittel": "Geologi: dødisgroper",
       "tekst": "Mot slutten av istida lå store isklumper igjen, dekket av grus og stein. Isen var død, den beveget seg ikke lenger. Da klumpene endelig smeltet, sank bakken over dem sammen og laget groper. Mange av de små tjerna og myrene her er slike dødisgroper.",
       "tittel_en": "Geology: kettle holes",
-      "tekst_en": "Towards the end of the Ice Age, large blocks of ice were left behind, buried under gravel and stone. The ice was dead: it no longer moved. When the blocks finally melted, the ground above them collapsed and formed hollows. Many of the small tarns and bogs here are such kettle holes."
+      "tekst_en": "Towards the end of the Ice Age, large blocks of ice were left behind, buried under gravel and stone. The ice was dead: it no longer moved. When the blocks finally melted, the ground above them collapsed and formed hollows. Many of the small tarns and bogs here are such kettle holes.",
+      "lyd": "lyd/t14-04_1.mp3",
+      "lyd_en": "lyd/en/t14-04_1.mp3"
      },
      {
       "tittel": "Geologi: Rogen-morenene",
       "tekst": "Like øst for Femundsmarka ligger sjøen Rogen på svensk side. Den har gitt navn til en egen type morene: Rogen-morene. Det er lange rygger som ligger på tvers av isens bevegelse, som bølger i et frossent hav. Geologer fra hele verden bruker navnet. Isskillet, der isen fløt ut til hver side, lå i disse traktene.",
       "tittel_en": "Geology: the Rogen moraines",
-      "tekst_en": "Just east of Femundsmarka, on the Swedish side, lies Lake Rogen. It has given its name to a type of moraine: the Rogen moraine. These are long ridges lying across the direction the ice moved, like waves in a frozen sea. Geologists around the world use the name. The ice divide, where the ice flowed out to each side, lay in these parts."
+      "tekst_en": "Just east of Femundsmarka, on the Swedish side, lies Lake Rogen. It has given its name to a type of moraine: the Rogen moraine. These are long ridges lying across the direction the ice moved, like waves in a frozen sea. Geologists around the world use the name. The ice divide, where the ice flowed out to each side, lay in these parts.",
+      "lyd": "lyd/t14-04_2.mp3",
+      "lyd_en": "lyd/en/t14-04_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-04.mp3",
+    "lyd_en": "lyd/en/t14-04.mp3"
    }
   },
   {
@@ -1345,9 +1373,13 @@
       "tittel": "LiDAR: hvordan skiller vi fangstgrop fra dødisgrop?",
       "tekst": "En fangstgrop er som regel 3 til 5 meter bred, rund og har en tydelig voll rundt kanten, der jorda ble lagt da gropa ble gravd. Gropene ligger ofte på rad over et dyretråkk. En dødisgrop har sjelden voll og kan være mye større eller mer uregelmessig. Lenger nord ved Femunden er det registrert et fangstanlegg med rundt 60 groper, og noen av dem er bare sett på LiDAR. Langs denne stien fant vi ingen rader som ligner. Ved Sagbekken viser LiDAR derimot tydelige dammer og kanaler fra kobberverket.",
       "tittel_en": "LiDAR: how do we tell a trapping pit from a kettle hole?",
-      "tekst_en": "A trapping pit is usually 3 to 5 metres across, round, with a clear bank around the edge where the earth was piled when it was dug. The pits often lie in a row across an animal trail. A kettle hole rarely has a bank and can be much larger or more irregular. Further north by Femunden a trapping system of about 60 pits is recorded, and some of them have only been seen on LiDAR. Along this path we found no rows like that. At Sagbekken, however, LiDAR clearly shows dams and channels from the copper works."
+      "tekst_en": "A trapping pit is usually 3 to 5 metres across, round, with a clear bank around the edge where the earth was piled when it was dug. The pits often lie in a row across an animal trail. A kettle hole rarely has a bank and can be much larger or more irregular. Further north by Femunden a trapping system of about 60 pits is recorded, and some of them have only been seen on LiDAR. Along this path we found no rows like that. At Sagbekken, however, LiDAR clearly shows dams and channels from the copper works.",
+      "lyd": "lyd/t14-l1_1.mp3",
+      "lyd_en": "lyd/en/t14-l1_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-l1.mp3",
+    "lyd_en": "lyd/en/t14-l1.mp3"
    }
   },
   {
@@ -1372,21 +1404,29 @@
       "tittel": "Sagn: «vårt folk» på Røvollen",
       "tekst": "Lenger nord i marka ligger Røvollen. En sen kveld kom en mor og datter hjem dit. Utenfor sto to karer, en grå hest og en slede på skaren. Da de spurte hvem de var, var svaret bare «vårt folk». Så var alt borte, både karene, hesten og sleden. Bare høyet de hadde hatt med seg, lå igjen.",
       "tittel_en": "Legend: «our people» at Røvollen",
-      "tekst_en": "Further north in the forest lies Røvollen. Late one evening a mother and daughter came home there. Outside stood two men, a grey horse and a sledge on the frozen snow. When they asked who they were, the only answer was «our people». Then everything vanished, the men, the horse and the sledge. Only the hay they had brought was left behind."
+      "tekst_en": "Further north in the forest lies Røvollen. Late one evening a mother and daughter came home there. Outside stood two men, a grey horse and a sledge on the frozen snow. When they asked who they were, the only answer was «our people». Then everything vanished, the men, the horse and the sledge. Only the hay they had brought was left behind.",
+      "lyd": "lyd/t14-05_1.mp3",
+      "lyd_en": "lyd/en/t14-05_1.mp3"
      },
      {
       "tittel": "Sagn: kniven over senga",
       "tekst": "På ei seter i marka satt det en kniv stukket inn i veggen over senga. Forklaringen var enkel: Det var torsdag, og stål over senga holdt de underjordiske unna. Mange steder i fjellbygdene trodde folk at stål og jern var det beste vernet mot dem som bodde under jorda.",
       "tittel_en": "Legend: the knife above the bed",
-      "tekst_en": "At a summer farm in the forest, a knife was stuck into the wall above the bed. The explanation was simple: it was Thursday, and steel above the bed kept the underground folk away. In many mountain villages people believed steel and iron were the best protection against those who lived beneath the earth."
+      "tekst_en": "At a summer farm in the forest, a knife was stuck into the wall above the bed. The explanation was simple: it was Thursday, and steel above the bed kept the underground folk away. In many mountain villages people believed steel and iron were the best protection against those who lived beneath the earth.",
+      "lyd": "lyd/t14-05_2.mp3",
+      "lyd_en": "lyd/en/t14-05_2.mp3"
      },
      {
       "tittel": "Skurker og røvere: hvorfor nesten ingen her?",
       "tekst": "Vi har lett etter røverhistorier fra Femundsmarka, men marka var for tynt befolket til at røvere kunne leve av å rane folk. Det nærmeste vi kommer, er eneboeren Stor-Hans, som etter det som fortelles brente sitt eget brennevin innover i Rødalen. Det var ulovlig, men han ranet ingen. Skurkene her var heller vinteren, sulten og ulven.",
       "tittel_en": "Villains and robbers: why almost none here?",
-      "tekst_en": "We have searched for robber stories from Femundsmarka, but the forest was too thinly settled for robbers to live off robbing people. The nearest we come is the hermit Stor-Hans, who, as the story goes, distilled his own spirits up in Rødalen. That was illegal, but he robbed no one. The villains here were winter, hunger and the wolf."
+      "tekst_en": "We have searched for robber stories from Femundsmarka, but the forest was too thinly settled for robbers to live off robbing people. The nearest we come is the hermit Stor-Hans, who, as the story goes, distilled his own spirits up in Rødalen. That was illegal, but he robbed no one. The villains here were winter, hunger and the wolf.",
+      "lyd": "lyd/t14-05_3.mp3",
+      "lyd_en": "lyd/en/t14-05_3.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-05.mp3",
+    "lyd_en": "lyd/en/t14-05.mp3"
    }
   },
   {
@@ -1412,9 +1452,13 @@
       "tittel": "⏳ Bli med tilbake i tid",
       "tekst": "Det er kaldt, og skaren knaser under føttene. Jenta og mora har vært lenge ute, og nå skimter de huset på Røvollen. Men noe er galt. Foran døra står to karer de aldri har sett før. Ved siden av dem står en grå hest spent for en slede, og sleden er lastet med høy. Mora roper og spør hvem de er. Svaret kommer lavt: «Vårt folk.» Jenta holder pusten. I neste øyeblikk er det ingen der. Ingen karer, ingen hest, ingen slede, ingen spor i snøen. Bare høyet ligger igjen på skaren. Ingen av dem sa mye den kvelden. Men døra ble stengt godt, og stålet ble hengt over senga.",
       "tittel_en": "⏳ Step back in time",
-      "tekst_en": "It is cold, and the frozen snow crunches underfoot. The girl and her mother have been out for a long time, and now they glimpse the house at Røvollen. But something is wrong. In front of the door stand two men they have never seen before. Beside them stands a grey horse harnessed to a sledge loaded with hay. The mother calls out and asks who they are. The answer comes softly: «Our people.» The girl holds her breath. The next moment there is no one there. No men, no horse, no sledge, no tracks in the snow. Only the hay lies on the crust. Neither of them said much that evening. But the door was shut tight, and steel was hung above the bed."
+      "tekst_en": "It is cold, and the frozen snow crunches underfoot. The girl and her mother have been out for a long time, and now they glimpse the house at Røvollen. But something is wrong. In front of the door stand two men they have never seen before. Beside them stands a grey horse harnessed to a sledge loaded with hay. The mother calls out and asks who they are. The answer comes softly: «Our people.» The girl holds her breath. The next moment there is no one there. No men, no horse, no sledge, no tracks in the snow. Only the hay lies on the crust. Neither of them said much that evening. But the door was shut tight, and steel was hung above the bed.",
+      "lyd": "lyd/t14-tm_1.mp3",
+      "lyd_en": "lyd/en/t14-tm_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-tm.mp3",
+    "lyd_en": "lyd/en/t14-tm.mp3"
    }
   },
   {
@@ -1439,21 +1483,29 @@
       "tittel": "Gamle veier: Femunden som landevei",
       "tekst": "Før det fantes bilveier, var Femunden selve hovedveien. Om sommeren rodde og seilte folk, og om vinteren kjørte de med hest og slede på isen. Sørsamiske familier fulgte reinens flyttleier gjennom marka. Lenger vest gikk vinterleden mellom Falun i Sverige og Røros, der kobber og varer ble fraktet på slede. Dampbåten Fæmund II har gått på sjøen siden 1905 og legger fortsatt til i Elgå.",
       "tittel_en": "Old roads: Femunden as a highway",
-      "tekst_en": "Before there were roads for cars, Lake Femunden was the main highway. In summer people rowed and sailed, and in winter they drove horse and sledge across the ice. Southern Sami families followed the reindeer's migration routes through the forest. Further west ran the winter route between Falun in Sweden and Røros, where copper and goods were carried by sledge. The steamer Fæmund II has sailed the lake since 1905 and still calls at Elgå."
+      "tekst_en": "Before there were roads for cars, Lake Femunden was the main highway. In summer people rowed and sailed, and in winter they drove horse and sledge across the ice. Southern Sami families followed the reindeer's migration routes through the forest. Further west ran the winter route between Falun in Sweden and Røros, where copper and goods were carried by sledge. The steamer Fæmund II has sailed the lake since 1905 and still calls at Elgå.",
+      "lyd": "lyd/t14-06_1.mp3",
+      "lyd_en": "lyd/en/t14-06_1.mp3"
      },
      {
       "tittel": "Gamle veier: 1644 – da Idre og Særna ble svenske",
       "tekst": "Bygdene Idre og Særna øst for grensa hørte til Norge. I 1644, under krigen mellom Danmark-Norge og Sverige, ble de tatt av rundt 200 bønder fra Mora og Älvdalen. Året etter, ved freden i Brömsebro i 1645, ble de svenske for godt.",
       "tittel_en": "Old roads: 1644 – when Idre and Särna became Swedish",
-      "tekst_en": "The villages of Idre and Särna east of the border belonged to Norway. In 1644, during the war between Denmark-Norway and Sweden, they were taken by about 200 farmers from Mora and Älvdalen. The next year, at the Peace of Brömsebro in 1645, they became Swedish for good."
+      "tekst_en": "The villages of Idre and Särna east of the border belonged to Norway. In 1644, during the war between Denmark-Norway and Sweden, they were taken by about 200 farmers from Mora and Älvdalen. The next year, at the Peace of Brömsebro in 1645, they became Swedish for good.",
+      "lyd": "lyd/t14-06_2.mp3",
+      "lyd_en": "lyd/en/t14-06_2.mp3"
      },
      {
       "tittel": "Gamle veier: 1751 – grensa trekkes",
       "tekst": "I over 100 år var det uklart nøyaktig hvor grensa gikk. Først i 1751 ble den trukket opp i en traktat mellom Norge og Sverige. Gamle menn ble kalt inn for å vitne om hvor folk hadde hatt fiske og beite. Kompromisset ga Norge en del av det gamle Idre sogn øst for Femunden, og derfor ligger landet du går på i dag i Norge.",
       "tittel_en": "Old roads: 1751 – the border is drawn",
-      "tekst_en": "For over 100 years it was unclear exactly where the border ran. Only in 1751 was it drawn in a treaty between Norway and Sweden. Old men were called to testify where people had fished and grazed their animals. The compromise gave Norway part of the old Idre parish east of Femunden, which is why the land you walk on today lies in Norway."
+      "tekst_en": "For over 100 years it was unclear exactly where the border ran. Only in 1751 was it drawn in a treaty between Norway and Sweden. Old men were called to testify where people had fished and grazed their animals. The compromise gave Norway part of the old Idre parish east of Femunden, which is why the land you walk on today lies in Norway.",
+      "lyd": "lyd/t14-06_3.mp3",
+      "lyd_en": "lyd/en/t14-06_3.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-06.mp3",
+    "lyd_en": "lyd/en/t14-06.mp3"
    }
   },
   {
@@ -1478,15 +1530,21 @@
       "tittel": "Krigen 1940–45: over grensa til Sverige",
       "tekst": "Tusenvis av nordmenn flyktet til Sverige under krigen. Mange kom gjennom skogene og fjellene i Østerdalen, ofte med hjelp fra grenseloser som kjente terrenget. Flyktningene gikk helst om natta og om vinteren, når sporene ble dekket av snø. I Hodalen nord for Femunden fikk 8 flyktninger husly på vesle-julekvelden.",
       "tittel_en": "The war 1940–45: across the border to Sweden",
-      "tekst_en": "Thousands of Norwegians fled to Sweden during the war. Many came through the forests and mountains of Østerdalen, often helped by border guides who knew the terrain. The refugees preferred to travel at night and in winter, when the snow covered their tracks. In Hodalen, north of Femunden, 8 refugees were given shelter on the day before Christmas Eve."
+      "tekst_en": "Thousands of Norwegians fled to Sweden during the war. Many came through the forests and mountains of Østerdalen, often helped by border guides who knew the terrain. The refugees preferred to travel at night and in winter, when the snow covered their tracks. In Hodalen, north of Femunden, 8 refugees were given shelter on the day before Christmas Eve.",
+      "lyd": "lyd/t14-07_1.mp3",
+      "lyd_en": "lyd/en/t14-07_1.mp3"
      },
      {
       "tittel": "Krigen: Grøtådalen-basen",
       "tekst": "Fra høsten 1944 ble det bygd opp en hemmelig base i Grøtådalen i Nord-Østerdalen. Vinteren 1945 var den den viktigste basen for transport av våpen og kurerer mellom Norge og Sverige i dette området. Våpnene kom fra Sverige og ble fraktet videre til motstandsfolk i Norge.",
       "tittel_en": "The war: the Grøtådalen base",
-      "tekst_en": "From the autumn of 1944 a secret base was built up in Grøtådalen in northern Østerdalen. In the winter of 1945 it was the most important base in this area for moving weapons and couriers between Norway and Sweden. The weapons came from Sweden and were carried on to resistance fighters in Norway."
+      "tekst_en": "From the autumn of 1944 a secret base was built up in Grøtådalen in northern Østerdalen. In the winter of 1945 it was the most important base in this area for moving weapons and couriers between Norway and Sweden. The weapons came from Sweden and were carried on to resistance fighters in Norway.",
+      "lyd": "lyd/t14-07_2.mp3",
+      "lyd_en": "lyd/en/t14-07_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-07.mp3",
+    "lyd_en": "lyd/en/t14-07.mp3"
    }
   },
   {
@@ -1511,27 +1569,37 @@
       "tittel": "Huset som flyttet hit",
       "tekst": "Da smeltehytta ved Femundshytta ble lagt ned i 1822, ble mange av husene flyttet. Småbruket Ryen ble tatt ned og satt opp igjen her av Ole Eriksen. Navnet Svukuriset kommer av fjellet Svukuen og ordet «ris», som betyr krattskog. Senere ble stedet kjøpt av Den Norske Turistforening.",
       "tittel_en": "The house that moved here",
-      "tekst_en": "When the smelting works at Femundshytta closed in 1822, many of the houses were moved. The smallholding Ryen was taken down and put up again here by Ole Eriksen. The name Svukuriset comes from the mountain Svukuen and the word «ris», meaning scrub forest. Later the place was bought by the Norwegian Trekking Association."
+      "tekst_en": "When the smelting works at Femundshytta closed in 1822, many of the houses were moved. The smallholding Ryen was taken down and put up again here by Ole Eriksen. The name Svukuriset comes from the mountain Svukuen and the word «ris», meaning scrub forest. Later the place was bought by the Norwegian Trekking Association.",
+      "lyd": "lyd/t14-08_1.mp3",
+      "lyd_en": "lyd/en/t14-08_1.mp3"
      },
      {
       "tittel": "Daniel Mortenson og Svahke",
       "tekst": "Fra 1905 til 1920 eide Daniel Mortenson Svukuriset. Han levde fra 1860 til 1924 og var lærer, reineier, avisredaktør og en av pionerene i det sørsamiske organisasjonsarbeidet. Etter at han døde, kom tre av sønnene tilbake og bygde boplasser like i nærheten. Restene etter boplassene til Lars og Nils Danielsen ligger noen hundre meter herfra.",
       "tittel_en": "Daniel Mortenson and Svahke",
-      "tekst_en": "From 1905 to 1920 Daniel Mortenson owned Svukuriset. He lived from 1860 to 1924 and was a teacher, reindeer owner, newspaper editor and one of the pioneers of Southern Sami organisation. After his death, three of his sons came back and built homes close by. The remains of the homes of Lars and Nils Danielsen lie a few hundred metres from here."
+      "tekst_en": "From 1905 to 1920 Daniel Mortenson owned Svukuriset. He lived from 1860 to 1924 and was a teacher, reindeer owner, newspaper editor and one of the pioneers of Southern Sami organisation. After his death, three of his sons came back and built homes close by. The remains of the homes of Lars and Nils Danielsen lie a few hundred metres from here.",
+      "lyd": "lyd/t14-08_2.mp3",
+      "lyd_en": "lyd/en/t14-08_2.mp3"
      },
      {
       "tittel": "Nasjonalparken og fiskeørna",
       "tekst": "Femundsmarka ble nasjonalpark i 1971. Her lever alle de fire store rovdyrene: bjørn, ulv, jerv og gaupe. Fiskeørna er områdets kjennetegn. Den hekker i høye furutopper og overvintrer i Vest-Afrika. I vatna finnes ørret, røye, harr, sik, gjedde, abbor og lake. Femunden selv ligger 662 meter over havet og er rundt 150 meter på det dypeste.",
       "tittel_en": "The national park and the osprey",
-      "tekst_en": "Femundsmarka became a national park in 1971. All four large predators live here: bear, wolf, wolverine and lynx. The osprey is the symbol of the area. It nests in tall pine tops and winters in West Africa. The lakes hold trout, Arctic char, grayling, whitefish, pike, perch and burbot. Femunden itself lies 662 metres above sea level and is about 150 metres deep at its deepest."
+      "tekst_en": "Femundsmarka became a national park in 1971. All four large predators live here: bear, wolf, wolverine and lynx. The osprey is the symbol of the area. It nests in tall pine tops and winters in West Africa. The lakes hold trout, Arctic char, grayling, whitefish, pike, perch and burbot. Femunden itself lies 662 metres above sea level and is about 150 metres deep at its deepest.",
+      "lyd": "lyd/t14-08_3.mp3",
+      "lyd_en": "lyd/en/t14-08_3.mp3"
      },
      {
       "tittel": "Femundsmarka på TV",
       "tekst": "Femundsmarka er kjent fra skjermen. I NRK-serien «På tur med Lars Monsen» fra 2005 gikk episodene «Femunden» og «Femundsmarka» gjennom disse traktene. Allerede i 1977 viste NRK Femunden i serien «Langs landeveien», og dokumentaren «Høst ved Femund» kom i 1984. Mange har fått lyst til å gå akkurat denne stien etter å ha sett marka på TV.",
       "tittel_en": "Femundsmarka on TV",
-      "tekst_en": "Femundsmarka is well known from the screen. In the NRK series «På tur med Lars Monsen» from 2005, the episodes «Femunden» and «Femundsmarka» passed through these parts. As early as 1977, NRK showed Femunden in the series «Langs landeveien», and the documentary «Høst ved Femund» came in 1984. Many people have wanted to walk this very path after seeing the forest on TV."
+      "tekst_en": "Femundsmarka is well known from the screen. In the NRK series «På tur med Lars Monsen» from 2005, the episodes «Femunden» and «Femundsmarka» passed through these parts. As early as 1977, NRK showed Femunden in the series «Langs landeveien», and the documentary «Høst ved Femund» came in 1984. Many people have wanted to walk this very path after seeing the forest on TV.",
+      "lyd": "lyd/t14-08_4.mp3",
+      "lyd_en": "lyd/en/t14-08_4.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-08.mp3",
+    "lyd_en": "lyd/en/t14-08.mp3"
    }
   },
   {
@@ -1551,7 +1619,9 @@
     "intro": "Her lå boplassene til Lars og Nils Danielsen, sønner av Daniel Mortenson. Etter farens død i 1924 kom de tilbake til Svukuriset og bygde seg hjem her. Vis respekt: Dette er spor etter en samisk familie som fortsatt har slekt i området.",
     "intro_en": "Here stood the homesteads of Lars and Nils Danielsen, sons of Daniel Mortenson. After their father's death in 1924 they returned to Svukuriset and built homes here. Please show respect: these are the traces of a Sami family whose descendants still live in the area.",
     "kilde": "Riksantikvaren, Kulturminnesøk: Lars Danielsens boplass og Nils Danielsens boplass",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t14-09.mp3",
+    "lyd_en": "lyd/en/t14-09.mp3"
    }
   },
   {
@@ -1571,7 +1641,9 @@
     "intro": "Vi har lett i Riksantikvarens register i en radius på over 20 kilometer rundt turen, og det finnes ingen bygdeborg. Bygdeborgene ligger i jordbruksbygdene lenger sør, der det var gårder og avlinger å forsvare. Her ved Femunden levde folk av fangst, fiske og rein og flyttet med årstidene. Vernet deres var den store, ukjente marka selv.",
     "intro_en": "We searched Riksantikvaren's register within a radius of more than 20 kilometres around the walk, and there is no hillfort. The hillforts lie in the farming districts further south, where there were farms and crops to defend. Here by Femunden people lived from hunting, fishing and reindeer and moved with the seasons. Their protection was the vast, unknown forest itself.",
     "kilde": "Riksantikvaren, Kulturminnesøk (søk i området rundt Femunden, 14.12.2026)",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t14-b1.mp3",
+    "lyd_en": "lyd/en/t14-b1.mp3"
    }
   },
   {
@@ -1597,9 +1669,13 @@
       "tittel": "Fangst: villreinen i gropene",
       "tekst": "Fangstgropene ble gravd i rader på tvers av trekkveiene til villreinen. Dyra ble ledet mot gropene, som var dekket med kvister og mose, og falt ned. Slik fangst er flere tusen år gammel og ble drevet helt til villreinen nesten forsvant. Øst for Elgå, ved fjellgården Sylen, ligger også et bogastelle, et lite skyteskjul av stein der jegeren lå i skjul med pil og bue.",
       "tittel_en": "Hunting: the wild reindeer in the pits",
-      "tekst_en": "The trapping pits were dug in rows across the wild reindeer's migration routes. The animals were driven towards the pits, which were covered with twigs and moss, and fell in. This kind of hunting is thousands of years old and went on until the wild reindeer almost disappeared. East of Elgå, at the mountain farm Sylen, there is also a shooting hide, a small stone shelter where the hunter lay hidden with bow and arrow."
+      "tekst_en": "The trapping pits were dug in rows across the wild reindeer's migration routes. The animals were driven towards the pits, which were covered with twigs and moss, and fell in. This kind of hunting is thousands of years old and went on until the wild reindeer almost disappeared. East of Elgå, at the mountain farm Sylen, there is also a shooting hide, a small stone shelter where the hunter lay hidden with bow and arrow.",
+      "lyd": "lyd/t14-f1_1.mp3",
+      "lyd_en": "lyd/en/t14-f1_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t14-f1.mp3",
+    "lyd_en": "lyd/en/t14-f1.mp3"
    }
   },
   {
@@ -1620,7 +1696,9 @@
     "intro_en": "About 4 kilometres to the north-east rises Stor-Svuku, about 1,420 metres above sea level and one of the highest peaks in southern Femundsmarka. From here you see its southern shoulder. The summit itself is hidden behind the mountain.",
     "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Kartverket, stedsnavn: Stor-Svuku",
     "utsikt": true,
-    "fra": "t14-08"
+    "fra": "t14-08",
+    "lyd": "lyd/t14-u1.mp3",
+    "lyd_en": "lyd/en/t14-u1.mp3"
    }
   }
  ]
