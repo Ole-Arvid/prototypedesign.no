@@ -1481,6 +1481,64 @@
     "lyd": "lyd/t9-o02.mp3",
     "lyd_en": "lyd/en/t9-o02.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17635,
+     59.57958
+    ]
+   },
+   "properties": {
+    "id": "t9-u1",
+    "navn": "Heddal stavkyrkje",
+    "navn_en": "Heddal stave church",
+    "kategori": "utsikt",
+    "intro": "Rundt 3 kilometer mot sør, nede i dalen, ser du Heddal stavkyrkje, den største stavkirka i Norge.",
+    "intro_en": "About 3 kilometres to the south, down in the valley, you can see Heddal stave church, the largest stave church in Norway.",
+    "meny": [
+     {
+      "tittel": "Kirka under Murukleivens heimbygd",
+      "tekst": "Heddal stavkyrkje ligger midt i bygda der Murukleiven vokste opp. Sagnet sier at trollet Finn bygde kirka, og at bonden Raud Rygi slapp unna betalingen fordi han gjettet navnet hans. Etterpå flyttet Finn til Himingen, fordi han ikke tålte kirkeklokkene. Hør hele sagnet på tur 13.",
+      "tittel_en": "The church in Murukleiven's home valley",
+      "tekst_en": "Heddal stave church stands in the middle of the valley where Murukleiven grew up. Legend says the troll Finn built the church, and the farmer Raud Rygi escaped paying him by guessing his name. Afterwards Finn moved to Himingen, because he could not bear the church bells. Hear the whole legend on tour 13."
+     }
+    ],
+    "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); Heddal stavkirke, «Sagnet om Heddal stavkirke»",
+    "utsikt": true,
+    "fra": "t9-01"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.93978,
+     59.56415
+    ]
+   },
+   "properties": {
+    "id": "t9-u2",
+    "navn": "Himingen",
+    "navn_en": "Himingen",
+    "kategori": "utsikt",
+    "intro": "Langt mot sørvest, rundt 13 kilometer unna, ser du Himingen, det høyeste fjellet på Lifjell, over 1000 meter høyt.",
+    "intro_en": "Far to the south-west, about 13 kilometres away, you can see Himingen, the highest mountain on Lifjell, more than 1000 metres high.",
+    "meny": [
+     {
+      "tittel": "Trollets nye hjem",
+      "tekst": "Himingen er 1065 meter høyt. Ifølge sagnet om Heddal stavkyrkje flyttet bergtrollet Finn hit med familien sin, fordi han ikke tålte lyden av kirkeklokkene nede i bygda. Fra Himingen ser man på klare dager store deler av Telemark.",
+      "tittel_en": "The troll's new home",
+      "tekst_en": "Himingen is 1065 metres high. According to the legend of Heddal stave church, the mountain troll Finn moved here with his family because he could not bear the sound of the church bells down in the valley. On clear days you can see much of Telemark from Himingen."
+     }
+    ],
+    "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); Heddal stavkirke, «Sagnet om Heddal stavkirke»; Kartverket stedsnavn",
+    "utsikt": true,
+    "fra": "t9-01"
+   }
   }
  ]
 }

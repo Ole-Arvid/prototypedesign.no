@@ -8921,6 +8921,35 @@
     "lyd": "lyd/t8-o01.mp3",
     "lyd_en": "lyd/en/t8-o01.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.63584,
+     59.48981
+    ]
+   },
+   "properties": {
+    "id": "t8-u1",
+    "navn": "Seljord kyrkje",
+    "navn_en": "Seljord church",
+    "kategori": "utsikt",
+    "intro": "Rett mot sør, rundt 1 kilometer unna, ser du Seljord kyrkje, ei kirke av stein fra middelalderen.",
+    "intro_en": "Straight to the south, about 1 kilometre away, you can see Seljord church, a medieval stone church.",
+    "meny": [
+     {
+      "tittel": "Kirka som tussen bygde",
+      "tekst": "Seljord kyrkje ble bygd av stein i romansk stil, en gang mellom 1150 og 1180, og vigslet til Olav den hellige. På det nordvestre hjørnet er det hogd ut et ansikt, og sagnet sier at det er helgenkongen selv. Et annet sagn forteller at kirka ble bygd av en tusse. Da bygget sto ferdig, falt tussen ned og slo seg i hjel, og der han falt, vokser det ikke gras den dag i dag. Inne i kirka henger ei altertavle fra 1588, trolig malt i Tyskland.",
+      "tittel_en": "The church that the troll built",
+      "tekst_en": "Seljord church was built of stone in the Romanesque style, sometime between 1150 and 1180, and dedicated to Saint Olav. On the north-west corner a face is carved into the stone, and legend says it is the saint king himself. Another legend says the church was built by a troll. When the building was finished, the troll fell down and was killed, and where he fell, no grass grows to this day. Inside hangs an altarpiece from 1588, probably painted in Germany."
+     }
+    ],
+    "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); lokalhistoriewiki.no, «Seljord kyrkje»; Visit Vest-Telemark, «Seljord kyrkje»",
+    "utsikt": true,
+    "fra": "t8-01"
+   }
   }
  ]
 }
