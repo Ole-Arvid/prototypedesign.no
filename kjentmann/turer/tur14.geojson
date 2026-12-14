@@ -1700,6 +1700,26 @@
     "lyd": "lyd/t14-u1.mp3",
     "lyd_en": "lyd/en/t14-u1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.06283,
+     62.25631
+    ]
+   },
+   "properties": {
+    "id": "t14-g2",
+    "navn": "Geologi: Stor-Svuku – fjellet av gammel sand",
+    "navn_en": "Geology: Stor-Svuku – a mountain of ancient sand",
+    "kategori": "geologi",
+    "poi": true,
+    "intro": "Stor-Svuku er rundt 1420 meter høyt og bygd av sandstein og kvartssandstein, det folk her kaller sparagmitt. Sanden ble lagt ned i et grunt hav og i elvesletter for 750 til 600 millioner år siden, lenge før det fantes dyr på land. Senere ble lagene skjøvet hit fra vest da den kaledonske fjellkjeden ble foldet opp, og presset til hard stein. Fordi sandsteinen ligger i lag, er toppen flat med store steinheller. Den harde steinen sprekker i kantete blokker, og isen strødde dem utover hele marka. Når den forvitrer, blir den til mager sand, og derfor er skogen her glissen og bakken dekket av reinlav.",
+    "intro_en": "Stor-Svuku is about 1,420 metres high and built of sandstone and quartz sandstone, which people here call sparagmite. The sand was laid down in a shallow sea and on river plains 750 to 600 million years ago, long before there were animals on land. Later the layers were pushed here from the west as the Caledonian mountain range was folded up, and pressed into hard rock. Because the sandstone lies in layers, the summit is flat with large stone slabs. The hard rock cracks into angular blocks, and the ice scattered them across the whole forest. When it weathers it turns into poor sand, which is why the forest here is sparse and the ground covered in reindeer lichen.",
+    "kilde": "NGU, berggrunnskart (Sandstein og kvartsarenitt, 750–600 millioner år); Store norske leksikon, «Femundsmarka» og «sparagmitt»"
+   }
   }
  ]
 }
