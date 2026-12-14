@@ -3208,9 +3208,15 @@
       "tekst_en": "Around the year nineteen hundred a company with the English name Royalberg Copper Mines Limited was looking for copper here. Those are the traces you see along the east side of the lake: small prospect pits, spoil heaps and old tracks. The copper never became a great fortune.",
       "lyd": "lyd/t5-02_2.mp3",
       "lyd_en": "lyd/en/t5-02_2.mp3"
+     },
+     {
+      "tittel": "Sagn: oksen som fant sølvet",
+      "tekst": "Sommeren seksten tjuetre var to gjeterbarn, Helga Verp og Jakob Grosvold, ute med dyra i åsene i Sandsvær. Sagnet forteller at en okse stanget hornene i berget, og at skinnende sølv kom til syne. Barna viste funnet til mødrene sine, og snart visste hele bygda det. Det fortelles at bøndene i hemmelighet tok ut sølv før myndighetene fikk greie på det. Men nyheten nådde kongen, og i desember seksten tjuetre advarte Christian den fjerde om strenge straffer for den som ikke leverte fra seg sølvet. Året etter grunnla han Kongsberg. Det gamle ordtaket sier at sølvkalven ligger på Kongsberg, men kua ligger et annet sted. Den ble aldri funnet.",
+      "tittel_en": "Legend: the ox that found the silver",
+      "tekst_en": "In the summer of sixteen twenty-three two shepherd children, Helga Verp and Jakob Grosvold, were out with the animals in the hills of Sandsvær. The legend says an ox scraped its horns against the rock, and shining silver appeared. The children showed the find to their mothers, and soon the whole valley knew. It is said that the farmers secretly took out silver before the authorities found out. But the news reached the king, and in December sixteen twenty-three Christian the Fourth warned of severe punishment for anyone who did not hand over the silver. The year after, he founded Kongsberg. An old saying goes that the silver calf lies at Kongsberg, but the cow lies somewhere else. She was never found."
      }
     ],
-    "kilde": "Lokalhistoriewiki: Kjennerudvannet; Kjennerudvannet og Nedre Lurdalen (kulturminneløype, Eiker Historielag og DOT 2009); ut.no: Byggmesteråsen rundt",
+    "kilde": "Lokalhistoriewiki: Kjennerudvannet; Kjennerudvannet og Nedre Lurdalen (kulturminneløype, Eiker Historielag og DOT 2009); ut.no: Byggmesteråsen rundt; Store norske leksikon, «Kongsberg Sølvverk»; Norsk Bergverksmuseum; 100 norske sagn (2009)",
     "lyd": "lyd/t5-02.mp3",
     "lyd_en": "lyd/en/t5-02.mp3"
    }
@@ -3463,6 +3469,35 @@
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 111751",
     "lyd": "lyd/t5-f1.mp3",
     "lyd_en": "lyd/en/t5-f1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.52206,
+     59.67081
+    ]
+   },
+   "properties": {
+    "id": "t5-u1",
+    "navn": "Jonsknuten",
+    "navn_en": "Jonsknuten",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t5-06",
+    "intro": "Langt der borte i sørvest, på den andre sida av Kongsberg, ser du Jonsknuten. Toppen ligger rundt ni hundre meter over havet.",
+    "intro_en": "Far away to the south-west, on the other side of Kongsberg, you can see Jonsknuten. The summit is about nine hundred metres above sea level.",
+    "meny": [
+     {
+      "tittel": "Fjellet over sølvbyen",
+      "tekst": "Jonsknuten rager over åsene der sølvgruvene lå. Mellom deg og fjellet ligger Kongsberg og dalen til Numedalslågen, og under skogen i liene skjuler det seg hundrevis av gamle gruveganger.",
+      "tittel_en": "The mountain above the silver town",
+      "tekst_en": "Jonsknuten towers over the hills where the silver mines lay. Between you and the mountain lie Kongsberg and the valley of the Numedalslågen river, and under the forest on the slopes hundreds of old mine shafts lie hidden."
+     }
+    ],
+    "kilde": "Kartverket stedsnavn og høydedata (siktlinje kontrollert mot terrengmodellen)"
    }
   }
  ]

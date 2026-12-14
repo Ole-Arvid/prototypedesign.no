@@ -2389,6 +2389,35 @@
     "lyd": "lyd/t1-f1.mp3",
     "lyd_en": "lyd/en/t1-f1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.53437,
+     59.25535
+    ]
+   },
+   "properties": {
+    "id": "t1-u6",
+    "navn": "Røverkollen",
+    "navn_en": "Røverkollen",
+    "kategori": "utsikt",
+    "utsikt": true,
+    "fra": "t1-09",
+    "intro": "Langt der borte i vest, over Bø i nordre Gjerpen, ligger Røverkollen. På toppen er det en bygdeborg.",
+    "intro_en": "Far away to the west, above Bø in northern Gjerpen, lies Røverkollen, the Robbers' Knoll. On the top there is a hillfort.",
+    "meny": [
+     {
+      "tittel": "Skurk: røverne på Røverkollen?",
+      "tekst": "Røverkollen er et festningsverk skapt av naturen. Kollen faller bratt av på alle kanter, og bare mot sør måtte folk bygge en mur. Men hvem holdt til der? Var det en bygdeborg for øvre Gjerpen, eller et tilholdssted for røvere? Folk har lurt på det i hundrevis av år. Like nord for kollen gikk trolig en gammel allfarvei gjennom dalen, forbi Glaseren og Ulvsvann. Den som satt på toppen, så hvem som kom. I Grenland går navn med slott, stein, borg eller røver ofte igjen på åser med slike murer. Når folk senere fant murene, tenkte de gjerne at det var røvere som hadde bygd dem.",
+      "tittel_en": "Villain: the robbers of Røverkollen?",
+      "tekst_en": "Røverkollen is a fortress made by nature. The knoll drops steeply on all sides, and only to the south did people need to build a wall. But who stayed there? Was it a hillfort for upper Gjerpen, or a hideout for robbers? People have wondered for hundreds of years. Just north of the knoll an old main road probably ran through the valley, past the lakes Glaseren and Ulvsvann. Whoever sat on the top could see who was coming. In Grenland, names with castle, stone, fort or robber often turn up on ridges with walls like these. When people later found the walls, they tended to think robbers had built them."
+     }
+    ],
+    "kilde": "Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); Nye Grenlandsboka (2008)"
+   }
   }
  ]
 }
