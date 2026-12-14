@@ -31,6 +31,7 @@ MAL = [
  ("lyd", "Lyd norsk", "Lydklipp (Haldor) på alle poster og menyvalg"),
  ("lyd_en", "Lyd engelsk", "Engelske lydklipp på alle poster og menyvalg"),
  ("om", "Om turen-lyd", "«Om turen» har lyd på begge språk"),
+ ("tidsmaskin", "Tidsmaskin", "Turens mest spennende historie som scene på stedet (kategori tidsmaskin, ⏳) – rosina i pølsa"),
  ("skilt", "QR-skilt", "A5-skilt med QR-kode i kjentmann/skilt/Kjentmann-skilt-<tur>.pdf"),
 ]
 
@@ -77,6 +78,7 @@ def sjekk(t, KM):
      "krig": any(o in titler for o in ("krig", "gutta på skauen", "okkupasjon", "motstand")),
      "borg": any(f["properties"].get("kategori") == "borg" for f in poster),
      "fangst": any(f["properties"].get("kategori") == "fangst" for f in poster),
+     "tidsmaskin": any(f["properties"].get("kategori") == "tidsmaskin" for f in P),
      "geologi": "geologi" in titler or any(f["properties"].get("kategori") == "geologi" for f in poster),
      "gruver": any(o in titler for o in ("gruve", "gull", "industri")),
      "ferdsel": "gamle veier" in titler or any(f["properties"].get("kategori") == "ferdsel" for f in poster),
