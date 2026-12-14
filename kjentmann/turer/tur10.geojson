@@ -2397,21 +2397,17 @@
     "navn_en": "Time machine: The battle of Nesjar",
     "kategori": "tidsmaskin",
     "poi": true,
-    "intro": "Still tida tilbake til palmesøndag 1016. To flåter møtes like innenfor Mølen. Alt i denne fortellingen bygger på kildene.",
+    "intro": "Still tida tilbake til palmesøndag 1016. To flåter møtes like innenfor Mølen. Fortalt på lokal dialekt. Alt bygger på kildene.",
     "intro_en": "Turn back time to Palm Sunday 1016. Two fleets meet just inside Mølen. Everything in this story is based on the sources.",
     "meny": [
      {
-      "tittel": "⏳ Bli med tilbake i tid",
-      "tekst": "Det er palmesøndag i året 1016. Ute på fjorden, trolig i Helgeroafjorden like innenfor Mølen, glir to flåter mot hverandre. På den ene siden står Olav Haraldsson. Mot ham står Svein jarl og de mektige stormennene Einar Tambarskjelve og Erling Skjalgsson. Når dagen er over, har Olav vunnet. Han blir konge over Norge, og ettertida skal kalle ham Olav den hellige. Rundt deg ligger de store steinrøysene på Mølen. De er mye eldre enn slaget, graver etter mektige folk ved havet. Kanskje så mennene på skipene dem den dagen.",
+      "tittel": "⏳ Bli med tilbake i tid – på vestfoldsk",
+      "tekst": "Det er palmesøndag i året 1016. Ute på fjorden, trulig i Helgeroafjorden like innafor Mølen, glir to flåter mot hverandre. På den ene sida står Olav Haraldsson. Mot'n står Svein jarl og de mektige stormennene Einar Tambarskjelve og Erling Skjalgsson. Når dagen er over, har Olav vunnet. Han blir konge over Norge, og ettertida skal kalle'n Olav den hellige. Rundt deg ligger de store steinrøysene på Mølen. Dom er mye eldre enn slaget, graver ætter mektige folk ve havet. Kanskje så karane på skipa dom den dagen.",
       "tittel_en": "⏳ Step back in time",
-      "tekst_en": "It is Palm Sunday in the year 1016. Out on the fjord, probably in Helgeroafjord just inside Mølen, two fleets glide towards each other. On one side stands Olav Haraldsson. Against him stand Earl Svein and the powerful chieftains Einar Tambarskjelve and Erling Skjalgsson. When the day is over, Olav has won. He becomes king of Norway, and later ages will call him Saint Olav. Around you lie the great stone cairns of Mølen. They are much older than the battle, graves of powerful people by the sea. Perhaps the men on the ships saw them that day.",
-      "lyd": "lyd/t10-tm_1.mp3",
-      "lyd_en": "lyd/en/t10-tm_1.mp3"
+      "tekst_en": "It is Palm Sunday in the year 1016. Out on the fjord, probably in Helgeroafjord just inside Mølen, two fleets glide towards each other. On one side stands Olav Haraldsson. Against him stand Earl Svein and the powerful chieftains Einar Tambarskjelve and Erling Skjalgsson. When the day is over, Olav has won. He becomes king of Norway, and later ages will call him Saint Olav. Around you lie the great stone cairns of Mølen. They are much older than the battle, graves of powerful people by the sea. Perhaps the men on the ships saw them that day."
      }
     ],
-    "kilde": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Riksantikvaren, Kulturminnesøk, lokalitet Mølen",
-    "lyd": "lyd/t10-tm.mp3",
-    "lyd_en": "lyd/en/t10-tm.mp3"
+    "kilde": "A.W. Brøgger, Mølen i Brunlanes (1938); Kyststien i Larvik (1991); Riksantikvaren, Kulturminnesøk, lokalitet Mølen"
    }
   }
  ]

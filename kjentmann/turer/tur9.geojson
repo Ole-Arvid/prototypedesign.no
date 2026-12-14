@@ -1421,21 +1421,17 @@
     "navn_en": "Time machine: The last night at Turkeli",
     "kategori": "tidsmaskin",
     "poi": true,
-    "intro": "Still tida tilbake til en høstnatt i 1814. Det eneste lyset kommer fra glørne i peisen. Alt i denne fortellingen bygger på kildene.",
+    "intro": "Still tida tilbake til en høstnatt i 1814. Det eneste lyset kommer fra glørne i peisen. Fortalt på lokal dialekt. Alt bygger på kildene.",
     "intro_en": "Turn back time to an autumn night in 1814. The only light comes from the embers in the hearth. Everything in this story is based on the sources.",
     "meny": [
      {
-      "tittel": "⏳ Bli med tilbake i tid",
-      "tekst": "Det er høsten 1814. Stortyven Tov Murukleiv har rømt fra arresten på rådstua i Skien og holder seg i skogen ovenfor Brekke. Lensmannen vet at han før eller siden vil oppsøke en av brødrene. Han tar med seg fem karer, blant dem kjempekaren Ellef Troldalen. Ved midnatt kommer Tov til broren Ole på Turkeli. De sitter ved bordet og drikker litt brennevin. Det eneste lyset kommer fra glørne i peisen. Tov er urolig og går ut flere ganger for å se. Plutselig hører han folk utenfor. Han spretter opp. I døråpningen står Ellef Troldalen. De tar tak i hverandre og tumler overende. De andre stormer inn og slår med geværkolbene, i mørket, uten å se hvem de treffer. Så blir det stille. Tov ligger død. Ljåen hans ligger på benken ved døra. Han rakk aldri å få tak i den.",
+      "tittel": "⏳ Bli med tilbake i tid – på heddalsmål",
+      "tekst": "Det e hausten 1814. Stortjuven Tov Murukleiv har rømt frå arresten på rådstua i Skien og held seg i skogen ovanfor Brekke. Lensmannen veit at han før eller sidan kjem til ein av brørne sine. Han tek med seg fem karar, mellom dei kjempekaren Ellef Troldalen. Ved midnatt kjem Tov til bror sin Ole på Turkeli. Dei sit ved bordet og drikk litt brennevin. Det einaste ljoset kjem frå glørne i peisen. Tov e uroleg og går ut fleire gonger for å sjå. Brått høyrer han folk utanfor. Han spretter opp. I døropninga står Ellef Troldalen. Dei tek tak i kvarandre og tumlar overende. Dei andre stormar inn og slær med geværkolbane, i mørkret, utan å sjå kven dei treff. Så blir det stilt. Tov ligg daud. Ljåen hans ligg på benken ved døra. Han rakk aldri å få tak i han.",
       "tittel_en": "⏳ Step back in time",
-      "tekst_en": "It is the autumn of 1814. The master thief Tov Murukleiv has escaped from the cells at the town hall in Skien and is hiding in the forest above Brekke. The sheriff knows that sooner or later he will seek out one of his brothers. He takes five men with him, among them the giant Ellef Troldalen. At midnight Tov comes to his brother Ole at Turkeli. They sit at the table drinking a little spirits. The only light comes from the embers in the hearth. Tov is restless and goes out several times to look. Suddenly he hears people outside. He leaps up. In the doorway stands Ellef Troldalen. They grab each other and tumble to the floor. The others storm in and strike with their rifle butts, in the dark, without seeing whom they hit. Then it goes quiet. Tov lies dead. His scythe lies on the bench by the door. He never managed to reach it.",
-      "lyd": "lyd/t9-tm_1.mp3",
-      "lyd_en": "lyd/en/t9-tm_1.mp3"
+      "tekst_en": "It is the autumn of 1814. The master thief Tov Murukleiv has escaped from the cells at the town hall in Skien and is hiding in the forest above Brekke. The sheriff knows that sooner or later he will seek out one of his brothers. He takes five men with him, among them the giant Ellef Troldalen. At midnight Tov comes to his brother Ole at Turkeli. They sit at the table drinking a little spirits. The only light comes from the embers in the hearth. Tov is restless and goes out several times to look. Suddenly he hears people outside. He leaps up. In the doorway stands Ellef Troldalen. They grab each other and tumble to the floor. The others storm in and strike with their rifle butts, in the dark, without seeing whom they hit. Then it goes quiet. Tov lies dead. His scythe lies on the bench by the door. He never managed to reach it."
      }
     ],
-    "kilde": "Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Historielagstur i Brekkeskogen, Notodden historielag årsskrift 2000; Nasjonalarkivet, «Mestertyven Tov Murukleiv»",
-    "lyd": "lyd/t9-tm.mp3",
-    "lyd_en": "lyd/en/t9-tm.mp3"
+    "kilde": "Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Historielagstur i Brekkeskogen, Notodden historielag årsskrift 2000; Nasjonalarkivet, «Mestertyven Tov Murukleiv»"
    }
   }
  ]

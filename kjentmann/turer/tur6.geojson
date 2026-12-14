@@ -5655,21 +5655,17 @@
     "navn_en": "Time machine: The plan to blow up Preikestolen",
     "kategori": "tidsmaskin",
     "poi": true,
-    "intro": "Still tida tilbake til krigen. Noen har en dristig idé om fjellet du står på. Alt i denne fortellingen bygger på kildene.",
+    "intro": "Still tida tilbake til krigen. Noen har en dristig idé om fjellet du står på. Fortalt på lokal dialekt. Alt bygger på kildene.",
     "intro_en": "Turn back time to the war. Someone has a daring idea about the rock you stand on. Everything in this story is based on the sources.",
     "meny": [
      {
-      "tittel": "⏳ Bli med tilbake i tid",
-      "tekst": "Det er krig. I heiene rundt Lysefjorden har motstandsbevegelsen gjemmesteder. Radiosendere ligger skjult under lemmer, og i en trykkpresse lages falske papirer til flyktninger. Men en frykt brer seg: Hva om tyskerne sender krigsskip inn i Lysefjorden? Mellom de bratte veggene kan allierte fly bare komme inn på langs av fjorden. Skipene vil være nesten umulige å treffe. Da får noen en dristig idé. Hva om man sprenger Preikestolen ned i fjorden? Fjellet skal lades med 20 kilo dynamitt. Den enorme flodbølgen skal senke skipene. Det er en desperat plan, og den kunne gjort like stor skade for folk langs fjorden. Men tyskerne sender aldri noe skip inn i Lysefjorden. Og fjellet du står på, står her ennå.",
+      "tittel": "⏳ Bli med tilbake i tid – på ryfylkemål",
+      "tekst": "Det e krig. I heiane rundt Lysefjorden har motstandsrørslo gøymestader. Radiosendarar ligge gøymde under lemmar, og i ein trykkpresse blir det laga falske papir til flyktningar. Men ein frykt breie seg: Kva om tyskarane sende krigsskip inn i Lysefjorden? Mellom dei bratte veggjene kan allierte fly berre koma inn på langs av fjorden. Skipå vil vera nesten umulige å treffa. Då får nokon ein dristig idé. Kva om ein sprenge Preikestolen ned i fjorden? Fjellet skal ladast med 20 kilo dynamitt. Den enorme flodbylgjo skal senka skipå. Det e ein desperat plan, og han kunne gjort like stor skade for folk langs fjorden. Men tyskarane sende aldri noko skip inn i Lysefjorden. Og fjellet du står på, står her enno.",
       "tittel_en": "⏳ Step back in time",
-      "tekst_en": "It is war. In the hills around Lysefjord the resistance has hiding places. Radio transmitters lie hidden under trapdoors, and a printing press makes false papers for refugees. But a fear is spreading: What if the Germans send warships into Lysefjord? Between the steep walls, Allied planes can only come in along the length of the fjord. The ships would be almost impossible to hit. Then someone has a daring idea. What if Preikestolen were blown into the fjord? The rock is to be charged with 20 kilos of dynamite. The enormous wave would sink the ships. It is a desperate plan, and it could have done just as much harm to people along the fjord. But the Germans never send a ship into Lysefjord. And the rock you are standing on is still here.",
-      "lyd": "lyd/t6-tm_1.mp3",
-      "lyd_en": "lyd/en/t6-tm_1.mp3"
+      "tekst_en": "It is war. In the hills around Lysefjord the resistance has hiding places. Radio transmitters lie hidden under trapdoors, and a printing press makes false papers for refugees. But a fear is spreading: What if the Germans send warships into Lysefjord? Between the steep walls, Allied planes can only come in along the length of the fjord. The ships would be almost impossible to hit. Then someone has a daring idea. What if Preikestolen were blown into the fjord? The rock is to be charged with 20 kilos of dynamite. The enormous wave would sink the ships. It is a desperate plan, and it could have done just as much harm to people along the fjord. But the Germans never send a ship into Lysefjord. And the rock you are standing on is still here."
      }
     ],
-    "kilde": "Fjord Norway: Preikestolen; Store norske leksikon; Fjordingen 26.9.2017 og Strandbuen 5.11.1993 (Nasjonalbiblioteket); Preikestolen365.com (historie, sagnet, NTNU 2018, Mission Impossible); Fjord Norway: Vikingtid møter middelalder (Vikings sesong 2); Aamund Salveson: Folkeminne (1924), Nasjonalbiblioteket; Preikestolen – historien, folket, naturen (2008); NGU, berggrunnskart over Norge (N1350); Fjord Norway, «Preikestolen»; Preikestolen365, «The history of Norway's number 1 hiking icon»",
-    "lyd": "lyd/t6-tm.mp3",
-    "lyd_en": "lyd/en/t6-tm.mp3"
+    "kilde": "Fjord Norway: Preikestolen; Store norske leksikon; Fjordingen 26.9.2017 og Strandbuen 5.11.1993 (Nasjonalbiblioteket); Preikestolen365.com (historie, sagnet, NTNU 2018, Mission Impossible); Fjord Norway: Vikingtid møter middelalder (Vikings sesong 2); Aamund Salveson: Folkeminne (1924), Nasjonalbiblioteket; Preikestolen – historien, folket, naturen (2008); NGU, berggrunnskart over Norge (N1350); Fjord Norway, «Preikestolen»; Preikestolen365, «The history of Norway's number 1 hiking icon»"
    }
   }
  ]
