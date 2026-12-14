@@ -357,6 +357,8 @@
   "fylke": "Telemark",
   "kilder": "Kartverket (Nasjonal høydemodell, Tur- og friluftsruter, amtskart); Riksantikvaren (Kulturminnesøk); Torgeir Strand, Årbok STT 1977–78; Gjerpen historielag; Varden 1959 (gamlegjerpen.no); Per Storemyr (2023); NGU; Siljan historielag (1995).",
   "kilder_en": "Kartverket (National elevation model, hiking routes, county maps); Riksantikvaren (Kulturminnesøk); Torgeir Strand, STT yearbook 1977–78; Gjerpen historical society; Varden 1959 (gamlegjerpen.no); Per Storemyr (2023); Geological Survey of Norway; Siljan historielag (1995).",
-  "fliser": "lokal"
+  "fliser": "lokal",
+  "lyd": "lyd/om-tur12.mp3",
+  "lyd_en": "lyd/en/om-tur12.mp3"
  }
 ]

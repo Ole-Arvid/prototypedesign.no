@@ -7018,7 +7018,9 @@
     "poi": true,
     "intro": "I en bratt bergside med mye storstein ligger et par hellere, altså overhengende berg der folk kunne søke ly, og en liten hule. Slike steder ble brukt som ly av jegere, gjetere og folk på ferde helt fra steinalderen.",
     "intro_en": "On a steep rock face with many large boulders lie a couple of rock shelters, overhanging rock where people could take cover, and a small cave. Places like this were used as shelter by hunters, herders and travellers from the Stone Age onwards.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 348018"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 348018",
+    "lyd": "lyd/t5-h01.mp3",
+    "lyd_en": "lyd/en/t5-h01.mp3"
    }
   }
  ]

@@ -1420,7 +1420,9 @@
     "farge": "#0f766e",
     "kilde": "Kartverket, Tur- og friluftsruter: «Sneltvedt – Rustadkollen» (Skien Turlag/DNT).",
     "intro": "Knapt 2 kilometer opp fra Sneltvedt og en runde på 1,6 kilometer rundt Rustadkollen.",
-    "intro_en": "Just under 2 kilometres up from Sneltvedt and a 1.6 kilometre loop around Rustadkollen."
+    "intro_en": "Just under 2 kilometres up from Sneltvedt and a 1.6 kilometre loop around Rustadkollen.",
+    "lyd": "lyd/tur12.mp3",
+    "lyd_en": "lyd/en/tur12.mp3"
    }
   },
   {
@@ -2322,7 +2324,9 @@
     "farge": "#0f766e",
     "kilde": "Kartverket, Tur- og friluftsruter: «Sneltvedt – Rustadkollen» (Skien Turlag/DNT).",
     "intro": "Runden rundt Rustadkollen.",
-    "intro_en": "The loop around Rustadkollen."
+    "intro_en": "The loop around Rustadkollen.",
+    "lyd": "lyd/tur12-2.mp3",
+    "lyd_en": "lyd/en/tur12-2.mp3"
    }
   },
   {
@@ -2347,21 +2351,29 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Turen følger den merkede stien «Sneltvedt – Rustadkollen» fra Skien Turlag. Det er knapt 2 kilometer opp, en runde på 1,6 kilometer rundt Rustadkollen og samme vei ned, til sammen rundt 5,5 kilometer. Du stiger fra rundt 70 til 298 meter over havet, så regn med rundt 300 høydemeter og 2,5 til 3 timer med stopp. Gravfeltet og hula er korte avstikkere på 300 til 400 meter fra stien, uten sti. Parker hensynsfullt, ikke på gårdsplasser.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "The walk follows the marked path «Sneltvedt – Rustadkollen» from Skien Turlag. It is just under 2 kilometres up, a 1.6 kilometre loop around Rustadkollen and the same way down, about 5.5 kilometres in all. You climb from about 70 to 298 metres above sea level, so allow about 300 metres of climbing and 2.5 to 3 hours with stops. The burial ground and the cave are short detours of 300 to 400 metres from the path, without a path. Park considerately, not in farmyards."
+      "tekst_en": "The walk follows the marked path «Sneltvedt – Rustadkollen» from Skien Turlag. It is just under 2 kilometres up, a 1.6 kilometre loop around Rustadkollen and the same way down, about 5.5 kilometres in all. You climb from about 70 to 298 metres above sea level, so allow about 300 metres of climbing and 2.5 to 3 hours with stops. The burial ground and the cave are short detours of 300 to 400 metres from the path, without a path. Park considerately, not in farmyards.",
+      "lyd": "lyd/t12-01_1.mp3",
+      "lyd_en": "lyd/en/t12-01_1.mp3"
      },
      {
       "tittel": "Hva er LiDAR?",
       "tekst": "Et fly sender ut hundretusenvis av laserpulser i sekundet. Noen treffer trærne, men noen går helt ned til bakken mellom greinene. Når trærne fjernes i datamaskinen, står det igjen et kart over selve bakken, med 1 meters nøyaktighet. Der ser du groper, murer, hauger og gamle veier som er nesten usynlige når du står i skogen. Trykk på kulturminneknappen og velg «LiDAR» som bakgrunnskart, så ser du terrenget uten skog.",
       "tittel_en": "What is LiDAR?",
-      "tekst_en": "An aircraft sends out hundreds of thousands of laser pulses every second. Some hit the trees, but some reach the ground between the branches. When the trees are removed in the computer, what remains is a map of the ground itself, accurate to 1 metre. It shows pits, walls, mounds and old roads that are almost invisible when you stand in the forest. Tap the heritage button and choose «LiDAR» as the background map to see the terrain without the forest."
+      "tekst_en": "An aircraft sends out hundreds of thousands of laser pulses every second. Some hit the trees, but some reach the ground between the branches. When the trees are removed in the computer, what remains is a map of the ground itself, accurate to 1 metre. It shows pits, walls, mounds and old roads that are almost invisible when you stand in the forest. Tap the heritage button and choose «LiDAR» as the background map to see the terrain without the forest.",
+      "lyd": "lyd/t12-01_2.mp3",
+      "lyd_en": "lyd/en/t12-01_2.mp3"
      },
      {
       "tittel": "Reglene for LiDAR-detektiver",
       "tekst": "Kulturminner som er eldre enn 1537, er automatisk fredet. Ikke grav, ikke flytt stein og ikke bruk metallsøker ved dem. Tror du at du har funnet noe nytt? Ta bilder, noter hvor det er, og meld fra til Vestfold og Telemark fylkeskommune.",
       "tittel_en": "The rules for LiDAR detectives",
-      "tekst_en": "Heritage sites older than 1537 are automatically protected. Do not dig, do not move stones and do not use a metal detector near them. Think you have found something new? Take photos, note where it is, and report it to Vestfold and Telemark county council."
+      "tekst_en": "Heritage sites older than 1537 are automatically protected. Do not dig, do not move stones and do not use a metal detector near them. Think you have found something new? Take photos, note where it is, and report it to Vestfold and Telemark county council.",
+      "lyd": "lyd/t12-01_3.mp3",
+      "lyd_en": "lyd/en/t12-01_3.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t12-01.mp3",
+    "lyd_en": "lyd/en/t12-01.mp3"
    }
   },
   {
@@ -2386,15 +2398,21 @@
       "tittel": "Hva er registrert?",
       "tekst": "Haugene er blandet med stein og flate på toppen, men ser urørte ut. Bare den nordligste er det gravd et hull ned i, kanskje av noen som lette etter skatter for lenge siden. Gravfeltet er automatisk fredet.",
       "tittel_en": "What is recorded?",
-      "tekst_en": "The mounds are mixed with stone and flat on top, but look untouched. Only the northernmost has a hole dug into it, perhaps by someone looking for treasure long ago. The burial ground is automatically protected."
+      "tekst_en": "The mounds are mixed with stone and flat on top, but look untouched. Only the northernmost has a hole dug into it, perhaps by someone looking for treasure long ago. The burial ground is automatically protected.",
+      "lyd": "lyd/t12-02_1.mp3",
+      "lyd_en": "lyd/en/t12-02_1.mp3"
      },
      {
       "tittel": "Se det med LiDAR",
       "tekst": "Velg LiDAR som bakgrunnskart og zoom inn. Gravhauger vises som runde knuter. Bergryggene rundt er lange og smale. Det runde er laget av mennesker, det lange er naturen.",
       "tittel_en": "See it with LiDAR",
-      "tekst_en": "Choose LiDAR as the background map and zoom in. Burial mounds appear as round knobs. The rock ridges around are long and narrow. The round shapes are made by people, the long ones by nature."
+      "tekst_en": "Choose LiDAR as the background map and zoom in. Burial mounds appear as round knobs. The rock ridges around are long and narrow. The round shapes are made by people, the long ones by nature.",
+      "lyd": "lyd/t12-02_2.mp3",
+      "lyd_en": "lyd/en/t12-02_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t12-02.mp3",
+    "lyd_en": "lyd/en/t12-02.mp3"
    }
   },
   {
@@ -2419,10 +2437,14 @@
       "tittel": "Geologi: havbunn som ble rygger",
       "tekst": "Gjerpen ligger i en smal stripe med bergarter som ble avsatt på havbunnen i kambrium og silur, for over 400 millioner år siden. Like ved ligger Oslofeltets bergarter fra perm. Lagene står på skrå. De harde lagene står igjen som rygger, mens de bløte er gravd ut til smale daler. De rette kløftene er trolig sprekker i berget. På LiDAR-kartet ser åsen ut som den er stripete.",
       "tittel_en": "Geology: seabed turned into ridges",
-      "tekst_en": "Gjerpen lies in a narrow strip of rocks laid down on the seabed in the Cambrian and Silurian, more than 400 million years ago. Close by are the Permian rocks of the Oslo Rift. The layers are tilted. The hard layers stand out as ridges, while the soft ones have been worn into narrow valleys. The straight clefts are probably cracks in the rock. On the LiDAR map the hill looks striped."
+      "tekst_en": "Gjerpen lies in a narrow strip of rocks laid down on the seabed in the Cambrian and Silurian, more than 400 million years ago. Close by are the Permian rocks of the Oslo Rift. The layers are tilted. The hard layers stand out as ridges, while the soft ones have been worn into narrow valleys. The straight clefts are probably cracks in the rock. On the LiDAR map the hill looks striped.",
+      "lyd": "lyd/t12-03_1.mp3",
+      "lyd_en": "lyd/en/t12-03_1.mp3"
      }
     ],
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t12-03.mp3",
+    "lyd_en": "lyd/en/t12-03.mp3"
    }
   },
   {
@@ -2447,10 +2469,14 @@
       "tittel": "Gruver: et prøveskjerp",
       "tekst": "I bunnen av hula ligger små bruddsteiner blandet med jord. Riksantikvaren regner den som et sannsynlig prøveskjerp, der noen prøvde ut berget for å finne malm. Gjerpen var tidlig ute: Glasergruva i Skien ble ferdig i 1543 og er Norges eldste daterte jerngruve. Det er ikke registrert gull i nærheten. Gå aldri langt inn i gamle gruveganger.",
       "tittel_en": "Mines: a prospecting pit",
-      "tekst_en": "At the bottom of the cave lie small broken stones mixed with soil. Riksantikvaren regards it as a likely prospecting pit, where someone tested the rock to find ore. Gjerpen was early: the Glaser mine in Skien was completed in 1543 and is Norway's oldest dated iron mine. No gold is recorded nearby. Never go far into old mine workings."
+      "tekst_en": "At the bottom of the cave lie small broken stones mixed with soil. Riksantikvaren regards it as a likely prospecting pit, where someone tested the rock to find ore. Gjerpen was early: the Glaser mine in Skien was completed in 1543 and is Norway's oldest dated iron mine. No gold is recorded nearby. Never go far into old mine workings.",
+      "lyd": "lyd/t12-04_1.mp3",
+      "lyd_en": "lyd/en/t12-04_1.mp3"
      }
     ],
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t12-04.mp3",
+    "lyd_en": "lyd/en/t12-04.mp3"
    }
   },
   {
@@ -2475,49 +2501,61 @@
       "tekst": "Kollen faller bratt av mot vest, sør og øst, dels i stup. Mot nord er det slakere, og der går borgmuren tvers over, fra øst til vest. Den er bygd av rund stein og bruddstein, og er opp til 6 meter bred og over en meter høy. I dag er den dekket av mose og bregner, og den østligste delen har rast ut. Det er ingen merket sti opp.",
       "tittel_en": "The wall on Rustadkollen",
       "tekst_en": "The knoll drops steeply to the west, south and east, partly in cliffs. To the north it is gentler, and there the fort wall runs straight across, from east to west. It is built of round stones and broken rock, and is up to 6 metres wide and more than a metre high. Today it is covered in moss and ferns, and the easternmost part has collapsed. There is no marked path up.",
-      "lyd": "lyd/t3-b1_1.mp3",
-      "lyd_en": "lyd/en/t3-b1_1.mp3"
+      "lyd": "lyd/t12-05_1.mp3",
+      "lyd_en": "lyd/en/t12-05_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
       "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
       "tittel_en": "What is a hillfort?",
       "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
-      "lyd": "lyd/t3-b1_2.mp3",
-      "lyd_en": "lyd/en/t3-b1_2.mp3"
+      "lyd": "lyd/t12-05_2.mp3",
+      "lyd_en": "lyd/en/t12-05_2.mp3"
      },
      {
       "tittel": "Hvem fant borgen?",
       "tekst": "Bygdeborgen ble kjent gjennom Torgeir Strand. Han fant den på en tur og skrev om oppdagelsen i årboka til Skien og Telemark Turistforening for 1977–78. Han beskriver en steinmur på 60 til 70 meter tvers over kollen, som ender i stup og bratte heng. Muren er mest rundt en meter høy, men har rast ut og var en gang større. Noen steder er steinene spredt over 8 til 10 meter. Hele borgområdet måler rundt 150 ganger 300 meter.",
       "tittel_en": "Who found the fort?",
-      "tekst_en": "The hillfort became known through Torgeir Strand. He found it on a hike and wrote about the discovery in the yearbook of the Skien and Telemark Trekking Association for 1977–78. He describes a stone wall of 60 to 70 metres across the knoll, ending in cliffs and steep slopes. The wall is at most about a metre high, but it has collapsed and was once bigger. In places the stones are spread over 8 to 10 metres. The whole fort area measures about 150 by 300 metres."
+      "tekst_en": "The hillfort became known through Torgeir Strand. He found it on a hike and wrote about the discovery in the yearbook of the Skien and Telemark Trekking Association for 1977–78. He describes a stone wall of 60 to 70 metres across the knoll, ending in cliffs and steep slopes. The wall is at most about a metre high, but it has collapsed and was once bigger. In places the stones are spread over 8 to 10 metres. The whole fort area measures about 150 by 300 metres.",
+      "lyd": "lyd/t12-05_3.mp3",
+      "lyd_en": "lyd/en/t12-05_3.mp3"
      },
      {
       "tittel": "Varden på «va'arn»",
       "tekst": "Rustankollen kalles også «va'arn», varden. Ifølge Gjerpen historielag sto det en varde her som ble tent i ufredstider. Når bålet brant, kunne folk nede i Gjerpendalen se at fare var på vei. Seinere bygde Norges geografiske oppmåling et tårn på toppen, 13 til 14 meter høyt. Det ga en flott utsikt.",
       "tittel_en": "The beacon on «va'arn»",
-      "tekst_en": "Rustankollen is also called «va'arn», the beacon. According to the Gjerpen historical society, a beacon stood here that was lit in times of unrest. When the fire burned, people down in the Gjerpen valley could see that danger was coming. Later the Norwegian mapping authority built a tower on the top, 13 to 14 metres high. It gave a fine view."
+      "tekst_en": "Rustankollen is also called «va'arn», the beacon. According to the Gjerpen historical society, a beacon stood here that was lit in times of unrest. When the fire burned, people down in the Gjerpen valley could see that danger was coming. Later the Norwegian mapping authority built a tower on the top, 13 to 14 metres high. It gave a fine view.",
+      "lyd": "lyd/t12-05_4.mp3",
+      "lyd_en": "lyd/en/t12-05_4.mp3"
      },
      {
       "tittel": "Røvere og tyver? Tyveborgene",
       "tekst": "Vi har ikke funnet noen kjent røverhistorie fra Rustankollen. Men bygdeborger kalles ofte tyveborger eller tjuveborger. Seinere generasjoner trodde at det var røvere og tyver som hadde holdt til på de bratte toppene med murer. I virkeligheten var borgene trolig tilfluktssteder for vanlige folk når det var ufred.",
       "tittel_en": "Robbers and thieves? The thieves' forts",
-      "tekst_en": "We have not found any known robber story from Rustankollen. But hillforts are often called thieves' forts. Later generations believed that robbers and thieves had lived on the steep summits with walls. In reality the forts were probably places of refuge for ordinary people in times of unrest."
+      "tekst_en": "We have not found any known robber story from Rustankollen. But hillforts are often called thieves' forts. Later generations believed that robbers and thieves had lived on the steep summits with walls. In reality the forts were probably places of refuge for ordinary people in times of unrest.",
+      "lyd": "lyd/t12-05_5.mp3",
+      "lyd_en": "lyd/en/t12-05_5.mp3"
      },
      {
       "tittel": "Navnet Gullkistekleivane",
       "tekst": "Langs stien mot Rustansetra finner du et navn som lokker: Gullkistekleivane, kleivene med gullkista. Ingen av kildene vi har funnet, forklarer navnet. Kanskje skjuler det seg et gammelt sagn om en skatt?",
       "tittel_en": "The name Gullkistekleivane",
-      "tekst_en": "Along the path towards the Rustan summer farm you find a name that tempts: Gullkistekleivane, the clefts of the gold chest. None of the sources we have found explain the name. Perhaps an old legend about a treasure lies behind it?"
+      "tekst_en": "Along the path towards the Rustan summer farm you find a name that tempts: Gullkistekleivane, the clefts of the gold chest. None of the sources we have found explain the name. Perhaps an old legend about a treasure lies behind it?",
+      "lyd": "lyd/t12-05_6.mp3",
+      "lyd_en": "lyd/en/t12-05_6.mp3"
      },
      {
       "tittel": "Våren på Rustan",
       "tekst": "Kom hit i mai. Da er liene opp mot Gaupåsen dekket av hvitveis som et hvitt teppe, og langs bekken lyser gule bekkeblom. Ved den gamle husmannsplassen på Gaupåsen vokser marianøkleblom, og langs stien står fioler og maigull. Fra toppen ser du Børsesjø og hele Gjerpendalen.",
       "tittel_en": "Spring at Rustan",
-      "tekst_en": "Come here in May. Then the slopes up towards Gaupåsen are covered in wood anemones like a white carpet, and yellow marsh marigolds shine along the stream. By the old crofter's holding at Gaupåsen grow cowslips, and violets and golden saxifrage line the path. From the top you can see Børsesjø and the whole Gjerpen valley."
+      "tekst_en": "Come here in May. Then the slopes up towards Gaupåsen are covered in wood anemones like a white carpet, and yellow marsh marigolds shine along the stream. By the old crofter's holding at Gaupåsen grow cowslips, and violets and golden saxifrage line the path. From the top you can see Børsesjø and the whole Gjerpen valley.",
+      "lyd": "lyd/t12-05_7.mp3",
+      "lyd_en": "lyd/en/t12-05_7.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073; Torgeir Strand: «Oppdagelsen av Rustankollen bygdeborg», Årbok STT 1977–78 (skiensatlas.org); Gjerpen historielag: Rustantur 26.5.2019; Halvor J. Sandsdalen i Varden 1.8.1959 (gamlegjerpen.no); Store norske leksikon: bygdeborg; Øyvind Valle: «Blomsterrapport fra Rustan», Telemarksavisa 1.6.1996 (Nasjonalbiblioteket)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 23073; Torgeir Strand: «Oppdagelsen av Rustankollen bygdeborg», Årbok STT 1977–78 (skiensatlas.org); Gjerpen historielag: Rustantur 26.5.2019; Halvor J. Sandsdalen i Varden 1.8.1959 (gamlegjerpen.no); Store norske leksikon: bygdeborg; Øyvind Valle: «Blomsterrapport fra Rustan», Telemarksavisa 1.6.1996 (Nasjonalbiblioteket)",
+    "lyd": "lyd/t12-05.mp3",
+    "lyd_en": "lyd/en/t12-05.mp3"
    }
   },
   {
@@ -2542,9 +2580,13 @@
       "tittel": "Firkanten i nord – et uløst spor",
       "tekst": "Like nordøst for muren viser LiDAR en tydelig firkantet form, rundt 15 ganger 15 meter. Den er ikke registrert hos Riksantikvaren. Det kan være berg, noe moderne, eller noe eldre. Gå dit, ta bilder og fortell hva du ser. Ikke grav.",
       "tittel_en": "The square to the north – an unsolved clue",
-      "tekst_en": "Just north-east of the wall, LiDAR shows a clear square shape, about 15 by 15 metres. It is not recorded by Riksantikvaren. It may be bedrock, something modern, or something older. Go there, take photos and tell us what you see. Do not dig."
+      "tekst_en": "Just north-east of the wall, LiDAR shows a clear square shape, about 15 by 15 metres. It is not recorded by Riksantikvaren. It may be bedrock, something modern, or something older. Go there, take photos and tell us what you see. Do not dig.",
+      "lyd": "lyd/t12-06_1.mp3",
+      "lyd_en": "lyd/en/t12-06_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t12-06.mp3",
+    "lyd_en": "lyd/en/t12-06.mp3"
    }
   },
   {
@@ -2569,9 +2611,13 @@
       "tittel": "Grav eller rydningsrøys?",
       "tekst": "Røysa er tydelig og blandet med jord, og det vokser bregner og gran på den. Røyser på slike steder er ofte graver fra bronsealder eller jernalder, men rydningsrøyser etter gammel åkerdrift kan ligne. Den er automatisk fredet.",
       "tittel_en": "Grave or clearance cairn?",
-      "tekst_en": "The cairn is clear and mixed with soil, and ferns and spruce grow on it. Cairns in places like this are often graves from the Bronze Age or Iron Age, but clearance cairns from old fields can look similar. It is automatically protected."
+      "tekst_en": "The cairn is clear and mixed with soil, and ferns and spruce grow on it. Cairns in places like this are often graves from the Bronze Age or Iron Age, but clearance cairns from old fields can look similar. It is automatically protected.",
+      "lyd": "lyd/t12-07_1.mp3",
+      "lyd_en": "lyd/en/t12-07_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t12-07.mp3",
+    "lyd_en": "lyd/en/t12-07.mp3"
    }
   },
   {
@@ -2591,7 +2637,9 @@
     "intro": "Uverifisert: en firkantet form på rundt 15 ganger 15 meter som laseren fant. Den er ikke registrert. Sjekk den, men ikke grav.",
     "intro_en": "Unverified: a square shape of about 15 by 15 metres found by the laser. It is not recorded. Check it, but do not dig.",
     "kilde": "Egen LiDAR-analyse, 14.12.2026",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t12-l1.mp3",
+    "lyd_en": "lyd/en/t12-l1.mp3"
    }
   },
   {
@@ -2611,7 +2659,9 @@
     "intro": "Uverifisert: en markert haug, rundt 15 meter bred og nesten 2 meter høy, like ved starten. Den er ikke registrert. Det kan være en bergknaus eller en rydningsrøys.",
     "intro_en": "Unverified: a distinct mound, about 15 metres across and almost 2 metres high, close to the start. It is not recorded. It may be a rock knoll or a clearance cairn.",
     "kilde": "Egen LiDAR-analyse, 14.12.2026",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t12-l2.mp3",
+    "lyd_en": "lyd/en/t12-l2.mp3"
    }
   },
   {
@@ -2631,7 +2681,9 @@
     "intro": "På toppen av en skogkledd kolle ligger en rundrøys, 4 meter bred og en halv meter høy. Den ser urørt ut. Prøv å finne den på LiDAR-kartet.",
     "intro_en": "On top of a wooded knoll lies a round cairn, 4 metres across and half a metre high. It looks untouched. Try to find it on the LiDAR map.",
     "kilde": "Riksantikvaren, Kulturminnesøk: Løberg, rundrøys",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t12-l3.mp3",
+    "lyd_en": "lyd/en/t12-l3.mp3"
    }
   },
   {
@@ -2651,7 +2703,9 @@
     "intro": "En rundhaug, 8 meter bred og 1,3 meter høy, med et krater i toppen. Et slikt krater tyder ofte på at noen har gravd etter skatter for lenge siden. På LiDAR ser du ringen.",
     "intro_en": "A round mound, 8 metres across and 1.3 metres high, with a crater in the top. A crater like this often means someone dug for treasure long ago. On LiDAR you can see the ring.",
     "kilde": "Riksantikvaren, Kulturminnesøk: Løberg, rundhaug",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t12-l4.mp3",
+    "lyd_en": "lyd/en/t12-l4.mp3"
    }
   },
   {
@@ -2672,8 +2726,8 @@
     "intro": "Her går en bit av den gamle ridevegen mellom Skien og Siljan. Før det fantes kjøreveier, gikk folk og hester her med varer og post. Den vestre delen er i dag en smal traktorvei.",
     "intro_en": "A stretch of the old bridle path between Skien and Siljan runs here. Before there were carriage roads, people and horses travelled here with goods and mail. The western part is now a narrow tractor track.",
     "kilde": "Riksantikvaren, Kulturminnesøk",
-    "lyd": "lyd/t3-p01.mp3",
-    "lyd_en": "lyd/en/t3-p01.mp3"
+    "lyd": "lyd/t12-p01.mp3",
+    "lyd_en": "lyd/en/t12-p01.mp3"
    }
   },
   {
@@ -2694,8 +2748,8 @@
     "intro": "Under krigen bar motstandsfolk våpen om natta fra Mofjell i Gjerpen over heia til Siljan, med væpnede vakter på begge sider av veien. Heia var sperret helt fram til Stomperudbua ved enden av Holtesletta, her nordøst for turen. Derfra bar de våpnene videre inn til Galtetjernbrua. Bruene i Siljan var gjort klare til å sprenges, blant annet i Austadkleiva, for å stanse tyskerne hvis det kom til kamp. På Austad gikk et våpenslipp fra fly feil, men utstyret ble gjemt i skogen. Det kom aldri til kamp, og freden kom 8. mai 1945.",
     "intro_en": "During the war, resistance men carried weapons at night from Mofjell in Gjerpen over the moor to Siljan, with armed guards on both sides of the road. The moor was closed off all the way to Stomperudbua at the end of Holtesletta, north-east of this walk. From there they carried the weapons on to Galtetjernbrua. The bridges in Siljan were made ready to be blown up, among other places at Austadkleiva, to stop the Germans if fighting broke out. At Austad an air drop went astray, but the equipment was hidden in the forest. It never came to fighting, and peace came on 8 May 1945.",
     "kilde": "Siljan historielag, «Fra Skrim til Farris» bind IV: Utferd og ufred (1995), Arne Hagen intervjuet 15.12.1994 av Ragnar Bøyesen",
-    "lyd": "lyd/t3-s01.mp3",
-    "lyd_en": "lyd/en/t3-s01.mp3"
+    "lyd": "lyd/t12-s01.mp3",
+    "lyd_en": "lyd/en/t12-s01.mp3"
    }
   },
   {
@@ -2720,21 +2774,21 @@
       "tekst": "Gropa er rundt 7 meter på tvers og to og en halv meter dyp. Øverst er den rund som en trakt, men nede i bunnen er den firkantet, to og en halv ganger to og en halv meter, og dekket med stein. Den er vanskelig å datere, men er trolig fra før reformasjonen i 1537. Et dyr som falt ned her, kom seg ikke opp igjen.",
       "tittel_en": "The pit with a stone floor",
       "tekst_en": "The pit is about 7 metres across and two and a half metres deep. At the top it is round like a funnel, but at the bottom it is square, two and a half by two and a half metres, and paved with stone. It is hard to date, but probably predates the Reformation in 1537. An animal that fell in here could not get out again.",
-      "lyd": "lyd/t3-f1_1.mp3",
-      "lyd_en": "lyd/en/t3-f1_1.mp3"
+      "lyd": "lyd/t12-f1_1.mp3",
+      "lyd_en": "lyd/en/t12-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
       "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
       "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
-      "lyd": "lyd/t3-f1_2.mp3",
-      "lyd_en": "lyd/en/t3-f1_2.mp3"
+      "lyd": "lyd/t12-f1_2.mp3",
+      "lyd_en": "lyd/en/t12-f1_2.mp3"
      }
     ],
     "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 90756",
-    "lyd": "lyd/t3-f1.mp3",
-    "lyd_en": "lyd/en/t3-f1.mp3"
+    "lyd": "lyd/t12-f1.mp3",
+    "lyd_en": "lyd/en/t12-f1.mp3"
    }
   },
   {
@@ -2755,7 +2809,9 @@
     "fra": "t12-05",
     "intro": "Rundt 3,2 kilometer mot vest-sørvest står Skien kirke med de to tårnene. Den ble bygd i 1894, etter at den gamle kirka brant i bybrannen i 1886.",
     "intro_en": "About 3.2 kilometres to the west-south-west stands Skien church with its two towers. It was built in 1894, after the old church burned in the town fire of 1886.",
-    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Skien kirkested"
+    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Skien kirkested",
+    "lyd": "lyd/t12-u1.mp3",
+    "lyd_en": "lyd/en/t12-u1.mp3"
    }
   },
   {
@@ -2776,7 +2832,9 @@
     "fra": "t12-05",
     "intro": "Rundt 3,1 kilometer mot vest ligger Gjerpen kirke. Den første steinkirka her ble bygd rundt 1150. Gjerpen har gitt navn til hele bygda.",
     "intro_en": "About 3.1 kilometres to the west lies Gjerpen church. The first stone church here was built around 1150. Gjerpen has given its name to the whole district.",
-    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Gjerpen kirkested"
+    "kilde": "Siktlinje beregnet mot Kartverkets høydemodell uten trær; Riksantikvaren, Kulturminnesøk: Gjerpen kirkested",
+    "lyd": "lyd/t12-u2.mp3",
+    "lyd_en": "lyd/en/t12-u2.mp3"
    }
   },
   {
@@ -2801,16 +2859,22 @@
       "tittel": "Krigen 1945: overrasket ved Rustan",
       "tekst": "Gjerpen historielag forteller at en flokk fra hjemmefronten ble overrasket av tyskerne ved setra på vestre Rustan, rett før freden i 1945. Vi vet ennå ikke mer om hva som skjedde her. Kjenner du historien, vil vi gjerne høre den.",
       "tittel_en": "The war, 1945: surprised at Rustan",
-      "tekst_en": "The Gjerpen historical society tells that a group from the home front was surprised by the Germans at the summer farm of western Rustan, just before peace came in 1945. We do not yet know more about what happened here. If you know the story, we would love to hear it."
+      "tekst_en": "The Gjerpen historical society tells that a group from the home front was surprised by the Germans at the summer farm of western Rustan, just before peace came in 1945. We do not yet know more about what happened here. If you know the story, we would love to hear it.",
+      "lyd": "lyd/t12-k1_1.mp3",
+      "lyd_en": "lyd/en/t12-k1_1.mp3"
      },
      {
       "tittel": "Krigen: den siste krigshandlingen i Norge",
       "tekst": "Inne på Mofjellet i Gjerpen hadde sabotasjegruppa i Milorg D 17 basen sin på Mofjellstulen fra høsten 1944. Lederen var Kjell Staal Eggen. Herfra sprengte gruppa jernbanebrua på Nisterud i mars 1945, som en del av «Operasjon Betongblanding». Natt til 5. mai 1945, klokka fire om morgenen, ble skogsarbeideren Harald Aas vekket av SS-soldater og fikk et geværmunning i ryggen. Han skulle vise vei til stulen. Først lurte han dem til ei annen, tom hytte. Så ventet han med å si fra til tyskerne sto helt inne på vollen, så de ikke rakk å omringe hytta. De 4 mennene inne så hjelmene over bakkekammen, skjøt ei kraftig salve og kom seg unna. En SS-soldat ble drept, og tyskerne brente hytta. Dette regnes som den siste virkelige krigshandlingen på norsk jord. 3 dager seinere var Norge fritt.",
       "tittel_en": "The war: the last act of war in Norway",
-      "tekst_en": "Up on Mofjellet in Gjerpen, the Milorg D 17 sabotage group had its base at Mofjellstulen from the autumn of 1944. The leader was Kjell Staal Eggen. From here the group blew up the railway bridge at Nisterud in March 1945, as part of «Operation Concrete Mix». On the night of 5 May 1945, at four in the morning, the forest worker Harald Aas was woken by SS soldiers and felt a rifle barrel in his back. He was to show them the way to the hut. First he tricked them to another, empty hut. Then he waited to give warning until the Germans were right on the meadow, so they had no time to surround the hut. The 4 men inside saw the helmets above the ridge, fired a heavy volley and got away. One SS soldier was killed, and the Germans burned the hut. This is regarded as the last real act of war on Norwegian soil. 3 days later Norway was free."
+      "tekst_en": "Up on Mofjellet in Gjerpen, the Milorg D 17 sabotage group had its base at Mofjellstulen from the autumn of 1944. The leader was Kjell Staal Eggen. From here the group blew up the railway bridge at Nisterud in March 1945, as part of «Operation Concrete Mix». On the night of 5 May 1945, at four in the morning, the forest worker Harald Aas was woken by SS soldiers and felt a rifle barrel in his back. He was to show them the way to the hut. First he tricked them to another, empty hut. Then he waited to give warning until the Germans were right on the meadow, so they had no time to surround the hut. The 4 men inside saw the helmets above the ridge, fired a heavy volley and got away. One SS soldier was killed, and the Germans burned the hut. This is regarded as the last real act of war on Norwegian soil. 3 days later Norway was free.",
+      "lyd": "lyd/t12-k1_2.mp3",
+      "lyd_en": "lyd/en/t12-k1_2.mp3"
      }
     ],
-    "kilde": "Gjerpen historielag: Rustantur 26.5.2019; Trond Røsand: «Den siste krigshandling i Norge», Telemark Arbeiderblad 17.4.1985 (Nasjonalbiblioteket); Kartverket stedsnavn: Rustaden"
+    "kilde": "Gjerpen historielag: Rustantur 26.5.2019; Trond Røsand: «Den siste krigshandling i Norge», Telemark Arbeiderblad 17.4.1985 (Nasjonalbiblioteket); Kartverket stedsnavn: Rustaden",
+    "lyd": "lyd/t12-k1.mp3",
+    "lyd_en": "lyd/en/t12-k1.mp3"
    }
   }
  ]

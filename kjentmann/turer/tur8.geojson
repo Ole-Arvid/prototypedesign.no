@@ -8863,7 +8863,9 @@
     "poi": true,
     "intro": "Helleren er et sted i Kartverkets stedsnavnregister registrert som heller, altså et overhengende berg eller en grunn hule der folk og dyr kunne søke ly. Slike steder ble brukt av gjetere, jegere og folk på ferde, og mange har sagn knyttet til seg.",
     "intro_en": "Helleren is recorded in the Norwegian place-name register as a rock shelter, an overhanging rock or shallow cave where people and animals could take cover. Such places were used by herders, hunters and travellers, and many have legends attached to them.",
-    "kilde": "Kartverket, Sentralt stedsnavnregister"
+    "kilde": "Kartverket, Sentralt stedsnavnregister",
+    "lyd": "lyd/t8-h01.mp3",
+    "lyd_en": "lyd/en/t8-h01.mp3"
    }
   }
  ]

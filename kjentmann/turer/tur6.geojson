@@ -5635,7 +5635,9 @@
     "poi": true,
     "intro": "Ved Botne har to store steinblokker rast ned og lagt seg inntil hverandre, slik at det er dannet en heller under dem. Den er nesten trekantet inni, med en smal åpning i toppen der noen har lagt steiner som tak. Helleren er automatisk fredet.",
     "intro_en": "At Botne two large boulders have tumbled down and come to rest against each other, forming a rock shelter beneath them. It is almost triangular inside, with a narrow opening at the top where someone has laid stones as a roof. The shelter is protected by law.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 65767"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 65767",
+    "lyd": "lyd/t6-h01.mp3",
+    "lyd_en": "lyd/en/t6-h01.mp3"
    }
   }
  ]
