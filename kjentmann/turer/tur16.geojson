@@ -4555,6 +4555,38 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     10.41641,
+     61.26309
+    ]
+   },
+   "properties": {
+    "id": "t16-sg1",
+    "navn": "Øyer: Pesta kommer",
+    "navn_en": "Øyer: The Plague Hag comes",
+    "kategori": "sagn",
+    "intro": "Vi er på vei inn i Gudbrandsdalen. I 1349 og 1350 kom svartedauden til Norge, og mellom halvparten og to tredjedeler av folket døde. I de trange dalene levde minnet videre som sagn.",
+    "intro_en": "We are entering Gudbrandsdalen. In 1349 and 1350 the Black Death came to Norway, and between half and two thirds of the people died. In the narrow valleys the memory lived on as legends.",
+    "kilde": "lokalhistoriewiki.no, «Pest» og «Svartedauden og øydegardstida på Toten»; Andreas Faye, «Norske Sagn» (1833); Tidsskrift for Den norske legeforening, «Pesta kommer» (2007)",
+    "utlos": [
+     10.43269,
+     61.2543
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Sagn: Pesta med riva og limen",
+      "tekst": "I fjellbygdene fortalte folk at pesten kom som ei gammel, blek kjerring. Hun ble kalt Pesta. Hun gikk fra gard til gard med ei rive i den ene handa og en sopelime i den andre. Der hun brukte riva, kom noen fra det med livet. Der hun brukte limen, døde hver eneste en. Presten og sagnsamleren Andreas Faye skrev ned slike sagn i 1833, og sagn om bygder der bare ett barn overlevde, er samlet inn fra nesten 30 steder i Norge. Theodor Kittelsen tegnet Pesta på 1890-tallet, og det er hans bilder mange ser for seg i dag.",
+      "tittel_en": "Legend: the Plague Hag with rake and broom",
+      "tekst_en": "In the mountain villages people said the plague came as an old, pale hag. She was called Pesta. She went from farm to farm with a rake in one hand and a broom in the other. Where she used the rake, some escaped with their lives. Where she used the broom, every single person died. The priest and legend collector Andreas Faye wrote down such legends in 1833, and legends of villages where only one child survived have been collected from almost 30 places in Norway. Theodor Kittelsen drew Pesta in the 1890s, and it is his pictures many people imagine today."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      10.179921,
      61.494049
     ]
@@ -4574,6 +4606,38 @@
     "radius": 600,
     "poi": true,
     "lyd": "lyd/t16-b1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.17919,
+     61.49741
+    ]
+   },
+   "properties": {
+    "id": "t16-sg2",
+    "navn": "Elstadkleiva: Storofsen 1789",
+    "navn_en": "Elstadkleiva: the Great Flood of 1789",
+    "kategori": "natur",
+    "intro": "Ved Elstadkleiva i Ringebu står en flomstøtte. Den viser hvor høyt vannet sto under Storofsen i juli 1789, den største flommen i Norge i historisk tid.",
+    "intro_en": "At Elstadkleiva in Ringebu stands a flood marker. It shows how high the water rose during Storofsen in July 1789, the largest flood in Norway in recorded history.",
+    "kilde": "Store norske leksikon, «Storofsen»; lokalhistoriewiki.no, «Storofsen»; Cappelen Damm Forskning, «Gård og utmark i Gudbrandsdalen» (2016)",
+    "utlos": [
+     10.18199,
+     61.48206
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Da skriuen gikk",
+      "tekst": "Sommeren 1789 kom etter flere kalde år. Snøen lå lenge, og jorda var full av vann. Så kom styrtregnet fra 20. juli. Lågen steg, og jord, grus og trestammer raste ut i elva. Elvene ble demt opp, og så brast demningene. Særlig 22. juli gikk det store skred som tok med seg hus og åkrer. Folk i Kvam fortalte at de bare så hustakene stikke opp av vannet. Rundt 60 mennesker døde, og tusenvis av husdyr druknet. I Fron husket folk det som «skriusåmåren», sommeren da skriuen gikk. Etter flommen flyttet mange fra dalen helt til Troms.",
+      "tittel_en": "When the slides came",
+      "tekst_en": "The summer of 1789 came after several cold years. The snow lay long, and the ground was full of water. Then the cloudbursts came from 20 July. The river Lågen rose, and earth, gravel and tree trunks slid into it. The rivers were dammed, and then the dams burst. On 22 July in particular, great landslides carried away houses and fields. People in Kvam said they could only see the roofs sticking up from the water. About 60 people died and thousands of animals drowned. In Fron people remembered it as «the summer the slides came». After the flood many people moved from the valley all the way to Troms."
+     }
+    ]
    }
   },
   {
@@ -4743,6 +4807,38 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.25556,
+     61.9875
+    ]
+   },
+   "properties": {
+    "id": "t16-sg3",
+    "navn": "Dovre: Kjetta på Dovre",
+    "navn_en": "Dovre: The Cat on the Dovrefjell",
+    "kategori": "sagn",
+    "intro": "Dovre har alltid vært trollenes fjell. Et av de mest kjente eventyrene i Asbjørnsen og Moes «Norske Folkeeventyr» foregår akkurat her.",
+    "intro_en": "Dovre has always been the trolls' mountain. One of the best-known tales in Asbjørnsen and Moe's «Norwegian Folk Tales» takes place right here.",
+    "kilde": "Asbjørnsen og Moe, «Norske Folkeeventyr», «Kjetta paa Dovre»",
+    "utlos": [
+     9.26834,
+     61.97252
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Eventyr: trollene og den store kjetta",
+      "tekst": "En mann fra Finnmark hadde fanget en hvit bjørn og skulle ha den med til kongen i Danmark. På julaften kom han over Dovre og banket på hos en mann som het Halvor. Halvor kunne ikke gi ham husrom, sa han, for hver julekveld kom det trollflokk og tok huset, og familien måtte flykte. Men bjørnemannen fikk bli. Bjørnen la seg under ovnen. Så kom trollene, store og små, og satte seg til julemat. En liten trollunge fikk øye på bjørnen, stakk en pølsebit på en gaffel og ertet den med den. Da reiste bjørnen seg og jagde hele trollflokken ut. Året etter, på julaften, ropte et troll fra skogen og spurte om Halvor ennå hadde den store kjetta si. Ja, sa Halvor, og nå har hun fått sju unger som er enda større og argere. Da kom trollene aldri igjen.",
+      "tittel_en": "Fairy tale: the trolls and the big cat",
+      "tekst_en": "A man from Finnmark had caught a white bear and was taking it to the king of Denmark. On Christmas Eve he came over Dovre and knocked on the door of a man called Halvor. Halvor said he could not give him shelter, for every Christmas Eve a pack of trolls came and took over the house, and the family had to flee. But the bear man was allowed to stay. The bear lay down under the stove. Then the trolls came, big and small, and sat down to their Christmas dinner. A little troll caught sight of the bear, stuck a piece of sausage on a fork and teased it. Then the bear rose up and chased the whole pack of trolls out. The next year, on Christmas Eve, a troll called from the forest and asked if Halvor still had his big cat. Yes, said Halvor, and now she has had seven kittens that are even bigger and fiercer. Then the trolls never came back."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.2284,
      62.0082
     ]
@@ -4833,6 +4929,44 @@
     ],
     "radius": 600,
     "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.55042,
+     62.22309
+    ]
+   },
+   "properties": {
+    "id": "t16-sg4",
+    "navn": "Hjerkinn: kongen som ble fostret av jotunen",
+    "navn_en": "Hjerkinn: the king fostered by the giant",
+    "kategori": "sagn",
+    "intro": "Her oppe på Dovrefjell mente de gamle at jotnene holdt til. Fjellet har gitt navn til både et sagn om rikssamleren og et løfte som alle nordmenn kjenner.",
+    "intro_en": "Up here on Dovrefjell the old people believed the giants lived. The mountain has lent its name both to a legend about the king who united Norway and to a promise every Norwegian knows.",
+    "kilde": "Lillehammer museum, «Dovrefjell i myter og eventyr»; Flateyjarbók, «Halvdan Svartes tåtte»; Store norske leksikon, «Harald Hårfagre»",
+    "utlos": [
+     9.55957,
+     62.21092
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Sagn: Harald Dovrefostre",
+      "tekst": "I mytene var Dovrefjell stedet der helter ble prøvd og opplært. Det fortelles at Harald Hårfagre som ung ble fostret og lært opp av en jotun i Dovre. Derfor ble han også kalt Harald Dovrefostre. Sagnet står i Flatøyboka fra rundt 1390, og ingen vet om det har noe sant i seg. Men det viser hvor mektig fjellet var i folks tanker: Den som skulle samle Norge, hadde fått kreftene sine fra Dovre.",
+      "tittel_en": "Legend: Harald, fostered by Dovre",
+      "tekst_en": "In the myths, Dovrefjell was the place where heroes were tested and trained. It is said that Harald Fairhair as a young man was fostered and taught by a giant in Dovre. That is why he was also called Harald Dovrefostre. The legend is found in the Flateyjarbók from around 1390, and no one knows whether there is any truth in it. But it shows how mighty the mountain was in people's minds: the man who was to unite Norway had got his strength from Dovre."
+     },
+     {
+      "tittel": "Til Dovre faller",
+      "tekst": "I 1814 tok mennene på Eidsvoll hverandre i hendene og lovet å stå sammen, «enige og tro til Dovre faller». Dovrefjell var det fasteste de kunne tenke seg. Løftet skulle holde like lenge som fjellet du kjører over nå.",
+      "tittel_en": "Until Dovre falls",
+      "tekst_en": "In 1814 the men at Eidsvoll took each other by the hand and promised to stand together, «united and loyal until Dovre falls». Dovrefjell was the firmest thing they could imagine. The promise was to last as long as the mountain you are driving over now."
+     }
+    ]
    }
   },
   {
@@ -4931,6 +5065,38 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     10.29291,
+     63.05679
+    ]
+   },
+   "properties": {
+    "id": "t16-sg5",
+    "navn": "Gauldalen: raset i 1345",
+    "navn_en": "Gauldalen: the landslide of 1345",
+    "kategori": "natur",
+    "intro": "Like nord for Støren skjedde det som regnes som den verste kjente naturkatastrofen i Norge. Islandske annaler forteller om den.",
+    "intro_en": "Just north of Støren happened what is regarded as the worst known natural disaster in Norway. Icelandic annals tell of it.",
+    "kilde": "lokalhistoriewiki.no, «Gauldalskredet»; Store norske leksikon, «Gauldalen» og «Gaula»; Amund Helland, «Lerfaldet i Guldalen i 1345» (1895)",
+    "utlos": [
+     10.30166,
+     63.04994
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Da jorda slukte dalen",
+      "tekst": "I september 1345 gled en enorm leirmasse ut i Gaula ved Kvasshylla, rundt 3 kilometer nord for Støren. Elva ble demt opp til en innsjø 14 kilometer oppover dalen, helt til Bones. Da demningen brast, var den 30 til 40 meter høy, og vannet flommet nedover dalen helt til Melhus. Over 50 garder og 7 kirker skal ha blitt ødelagt. Kildene sier at mellom 250 og 500 mennesker døde. Rundt halvparten av dem skal ha vært veifarende, trolig pilegrimer på vei til Nidaros. Et islandsk annal skriver at jorda og vannet slukte alt, både mennesker og garder.",
+      "tittel_en": "When the earth swallowed the valley",
+      "tekst_en": "In September 1345 an enormous mass of clay slid into the river Gaula at Kvasshylla, about 3 kilometres north of Støren. The river was dammed into a lake 14 kilometres up the valley, all the way to Bones. When the dam burst it was 30 to 40 metres high, and the water flooded down the valley all the way to Melhus. More than 50 farms and 7 churches are said to have been destroyed. The sources say between 250 and 500 people died. About half of them are said to have been travellers, probably pilgrims on their way to Nidaros. An Icelandic annal writes that the earth and the water swallowed everything, both people and farms."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      10.293874,
      63.148553
     ]
@@ -4949,6 +5115,38 @@
     ],
     "radius": 600,
     "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.27231,
+     63.28953
+    ]
+   },
+   "properties": {
+    "id": "t16-sg6",
+    "navn": "Melhus: Håkon jarl og trellen Kark",
+    "navn_en": "Melhus: Earl Håkon and the thrall Kark",
+    "kategori": "sagn",
+    "intro": "Melhus er sagabygda. Gardene Melhus, Gimsan og Rimol dukker opp i flere av kongesagaene. Den mest kjente historien endte i et grisehus.",
+    "intro_en": "Melhus is the saga village. The farms Melhus, Gimsan and Rimol appear in several of the kings' sagas. The best-known story ended in a pigsty.",
+    "kilde": "Snorre Sturlason, «Olav Tryggvasons saga»; Store norske leksikon, «Håkon jarl», «Tora på Romol» og «Kark»; lokalhistoriewiki.no, «Sagabygda Melhus»",
+    "utlos": [
+     10.28499,
+     63.2765
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Skurker og røvere: mordet i grisehuset på Rimol",
+      "tekst": "Håkon jarl styrte kyst-Norge fra rundt 970 til 995. Mot slutten fikk han trønderne mot seg, og samtidig kom Olav Tryggvason til landet for å ta makten. Håkon måtte flykte sammen med trellen sin, Tormod Kark. Ifølge Snorre var de født samme natt. De kom til garden Rimol i Melhus, der Håkons frille Tora bodde. Hun lot grave ut et hull under grisebingen, og der gjemte de seg. Olav Tryggvason sto like ved og lovet gods og ære til den som drepte jarlen. Den natta skar Kark over strupen på sin egen herre og bar hodet til Olav. Men belønningen ble ikke som han hadde trodd. Olav lot Kark halshogge for svik.",
+      "tittel_en": "Villains and robbers: murder in the pigsty at Rimol",
+      "tekst_en": "Earl Håkon ruled coastal Norway from about 970 to 995. Towards the end the people of Trøndelag turned against him, and at the same time Olav Tryggvason came to Norway to take power. Håkon had to flee together with his thrall, Tormod Kark. According to Snorri they were born on the same night. They came to the farm Rimol in Melhus, where Håkon's mistress Tora lived. She had a hole dug out under the pigsty, and there they hid. Olav Tryggvason stood close by and promised wealth and honour to whoever killed the earl. That night Kark cut his own master's throat and carried the head to Olav. But the reward was not what he had expected. Olav had Kark beheaded for treachery."
+     }
+    ]
    }
   },
   {
