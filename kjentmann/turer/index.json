@@ -446,5 +446,32 @@
   "lyd": "lyd/om-tur15.mp3",
   "lyd_en": "lyd/en/om-tur15.mp3",
   "fliser": "lokal"
+ },
+ {
+  "id": "tur16",
+  "bil": true,
+  "navn": "Bilpodkast: Oslo – Trondheim",
+  "kort": "Ca. 530 km kjøretur langs E6 · ca. 7–8 timer uten stopp · start i Oslo sentrum",
+  "start": "Oslo sentrum, ved Oslo S",
+  "intro": "En bilpodkast i lokalhistorie langs E6: skipene under Bjørvika, grunnloven på Eidsvoll, «Skibladner» som sank, domkirkeruinene på Hamar, Dale-Gudbrand og Per Gynt, bakholdet i Kringen 1612, fallskjermjegerne på Dombås, Kongevegen over Dovrefjell og de 900 gravhaugene på Vang. Lyden starter av seg selv når du nærmer deg stedene.",
+  "fil": "turer/tur16.geojson",
+  "senter": [
+   61.6,
+   10.2
+  ],
+  "navn_en": "Car podcast: Oslo – Trondheim",
+  "kort_en": "About 530 km drive along the E6 · about 7–8 hours without stops · start in central Oslo",
+  "start_en": "Central Oslo, by Oslo Central Station",
+  "intro_en": "A car podcast of local history along the E6: the ships beneath Bjørvika, the constitution at Eidsvoll, the sinking of «Skibladner», the cathedral ruins at Hamar, Dale-Gudbrand and Per Gynt, the ambush at Kringen in 1612, the paratroopers at Dombås, the King's Road over Dovrefjell and the 900 burial mounds at Vang. The audio starts by itself as you approach each place.",
+  "startpunkt": [
+   59.91173,
+   10.75275
+  ],
+  "sted": "Oslo – Trondheim, E6",
+  "sted_en": "Oslo – Trondheim, E6",
+  "fylke": "Oslo, Akershus, Innlandet og Trøndelag",
+  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren, Kulturminnesøk; Kartverket; Stortinget; Miljødirektoratet; Trøndelag fylkeskommune; Pilegrimsleden; Statens vegvesen",
+  "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Directorate for Cultural Heritage, Kulturminnesøk; Norwegian Mapping Authority; Storting; Norwegian Environment Agency; Trøndelag County; Pilegrimsleden; Norwegian Public Roads Administration",
+  "fliser": "lokal"
  }
 ]
