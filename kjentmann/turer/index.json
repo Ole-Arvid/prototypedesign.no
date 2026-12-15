@@ -417,5 +417,33 @@
   "lyd": "lyd/om-tur14.mp3",
   "lyd_en": "lyd/en/om-tur14.mp3",
   "fliser": "lokal"
+ },
+ {
+  "id": "tur15",
+  "bil": true,
+  "navn": "Bilpodkast: Lødingen – Å i Lofoten",
+  "kort": "Ca. 235 km kjøretur langs E10 · ca. 4 timer uten stopp · start i Lødingen",
+  "start": "Lødingen sentrum, ved ferjekaia",
+  "intro": "En bilpodkast i lokalhistorie: troll og Trollfjordslaget i Raftsundet, Lofotraidet i Svolvær, kongens rorbuer i Kabelvåg, høvdingens hall på Borg, russetømmer på Flakstad, kommandosoldater i Reine og malstrømmen ved Å. Lyden starter av seg selv når du nærmer deg stedene.",
+  "fil": "turer/tur15.geojson",
+  "senter": [
+   68.15,
+   14.4
+  ],
+  "navn_en": "Car podcast: Lødingen – Å in Lofoten",
+  "kort_en": "About 235 km drive along the E10 · about 4 hours without stops · start in Lødingen",
+  "start_en": "Lødingen centre, by the ferry quay",
+  "intro_en": "A car podcast of local history: trolls and the Battle of Trollfjord in Raftsundet, the Lofoten raid in Svolvær, the king's fishermen's cabins in Kabelvåg, the chieftain's hall at Borg, Russian timber at Flakstad, commandos in Reine and the maelstrom at Å. The audio starts by itself as you approach each place.",
+  "startpunkt": [
+   68.41373,
+   15.99626
+  ],
+  "sted": "Lødingen – Å, Lofoten",
+  "sted_en": "Lødingen – Å, Lofoten",
+  "fylke": "Nordland",
+  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren, Kulturminnesøk; Kartverket; NGU; Statistisk sentralbyrå; Visit Lofoten; Lofoten Krigsminnemuseum; Combined Operations; Arkitekturguide for Nord-Norge og Svalbard",
+  "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren, Kulturminnesøk; Kartverket; Geological Survey of Norway; Statistics Norway; Visit Lofoten; Lofoten War Memorial Museum; Combined Operations; Architecture guide for Northern Norway and Svalbard",
+  "lyd": "lyd/om-tur15.mp3",
+  "lyd_en": "lyd/en/om-tur15.mp3"
  }
 ]
