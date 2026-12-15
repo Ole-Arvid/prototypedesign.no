@@ -115,7 +115,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 #kmLegende{position:fixed;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:950;background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px #0004;font-size:14px;max-width:70vw}
 #kmLegende h4{margin:6px 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#555}#kmLegende .ln{display:inline-block;width:22px;height:0;border-top:3px dashed}#kmLegende .ind{padding-left:18px}#kmLegende{max-height:70vh;overflow:auto}
 #kmLegende label{display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
-.kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
+.kmskip{width:26px;height:26px;border-radius:50%;border:3px solid;background:#fff;box-shadow:0 1px 4px #0006;display:flex;align-items:center;justify-content:center;font:14px/1 system-ui}.kmpop b{display:block;font-size:15px}.kmpop small{display:block;margin:2px 0}.kmpop p{margin:6px 0;max-height:9em;overflow:auto}
 .ut{width:30px;height:30px;border-radius:50%;border:3px dashed #0e7490;background:#fffffff0;font:16px/24px system-ui;text-align:center;box-shadow:0 1px 4px #0005}
 .poi{width:36px;height:36px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:3px solid;background:#fff;box-shadow:0 2px 6px #0007;display:flex;align-items:center;justify-content:center}.poi span{transform:rotate(45deg);font:20px/1 system-ui}
 .nr{width:26px;height:26px;border-radius:50%;border:3px solid #fff;color:#fff;font:600 13px/20px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px #0006}
@@ -404,6 +404,12 @@ function kmTegn(){
   kmData.features.forEach(f=>{
     const p=f.properties; if(kmSkjult.has(p.gruppe)) return;
     const [lo,la]=f.geometry.coordinates;
+    if(/skipsfunn|fartøy|vrak|forlis/i.test(p.art||"")){
+      L.marker([la,lo],{icon:L.divIcon({className:"",iconSize:[26,26],iconAnchor:[13,13],
+        html:`<div class="kmskip" style="border-color:${KM_FARGE[p.gruppe]||"#555"}">⚓</div>`}),title:p.navn,keyboard:true})
+        .on("click",()=>kmApne(p)).addTo(kmLag);
+      return;
+    }
     L.circleMarker([la,lo],{renderer:r,radius:6,color:"#fff",weight:1.5,fillColor:KM_FARGE[p.gruppe]||"#555",fillOpacity:.85})
       .on("click",()=>kmApne(p)).addTo(kmLag);
   });
