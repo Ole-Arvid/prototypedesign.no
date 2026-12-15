@@ -33,6 +33,7 @@ small{color:var(--mut)}
 #velg .lead{font-size:17px;margin:0 0 20px;color:var(--mut)}
 .kort{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .kort h2{margin:0 0 4px;font-size:21px;line-height:1.2}
+.kort.bilkort{position:relative;border:2px solid #1d4ed8}.bilikon{position:absolute;top:10px;right:12px;font-size:34px;line-height:1}
 .bilmerke{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
 .kort p{margin:6px 0 12px}
 .forslagK[hidden]{display:none}
@@ -314,7 +315,7 @@ function visListe(){
   const liste=turer.map((t,i)=>({t,i,k:minPos?km(minPos.lat,minPos.lon,turStart(t)[0],turStart(t)[1]):null}));
   if(minPos) liste.sort((a,b)=>a.k-b.k);
   const nk=$("naerKnapp"); nk.hidden=!!minPos||!navigator.geolocation; nk.textContent=s_("naerKnapp");
-  $("turliste").innerHTML = liste.map(({t,k})=>`<article class="kort"><span class="sted">📍 ${esc(T(t,"sted")||"")}${t.fylke?", "+esc(t.fylke):""}${k!==null?" · "+esc(s_("unna")(k)):""}</span>${t.bil?`<span class="bilmerke">${esc(s_("bilmerke"))}</span>`:""}<h2>${t.bil?"🚗 ":""}${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
+  $("turliste").innerHTML = liste.map(({t,k})=>`<article class="kort${t.bil?" bilkort":""}">${t.bil?'<span class="bilikon" aria-hidden="true">🚗</span>':""}<span class="sted">📍 ${esc(T(t,"sted")||"")}${t.fylke?", "+esc(t.fylke):""}${k!==null?" · "+esc(s_("unna")(k)):""}</span>${t.bil?`<span class="bilmerke">${esc(s_("bilmerke"))}</span>`:""}<h2${t.bil?' style="padding-right:44px"':""}>${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
     <button class="pri" data-tur="${esc(t.id)}">${s_("apne")}${ls.get("kjentmann.lastet."+t.id)?" · "+s_("lastet"):""}</button></article>`).join("");
 }
 $("naerKnapp").onclick=()=>hentPos(true);
@@ -614,7 +615,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 function visTurTekst(){
   if(!tur) return;
   document.title="Kjentmann – "+T(tur,"navn");
-  $("pNavn").textContent=T(tur,"navn"); $("pKort").textContent=T(tur,"kort")+" · "+s_("start")+": "+T(tur,"start");
+  $("pNavn").textContent=(tur.bil?"🚗 ":"")+T(tur,"navn"); $("pKort").textContent=T(tur,"kort")+" · "+s_("start")+": "+T(tur,"start");
   oppdaterStatus();
 }
 function brukSprak(){
