@@ -7094,7 +7094,9 @@
     "intro": "I vannet Jungeren, like ved Tvillingborgene, er det funnet rester av stokkebåter. En stokkebåt er hogd ut av én eneste stor trestamme, og er en av de eldste båttypene vi kjenner. Én av båtene er tatt opp av vannet. Del av en annen mulig stokkebåt ligger fortsatt på bunnen.",
     "intro_en": "In the lake Jungeren, close to the Twin Hillforts, remains of log boats have been found. A log boat is carved out of a single large tree trunk and is one of the oldest types of boat we know. One of the boats has been taken out of the water. Part of another possible log boat still lies on the bottom.",
     "kilde": "Riksantikvaren – Kulturminnesøk, lokalitet 213805 «Junger I / Jungeren I» og 213807 «Junger III»",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t5-fl1.mp3",
+    "lyd_en": "lyd/en/t5-fl1.mp3"
    }
   }
  ]
