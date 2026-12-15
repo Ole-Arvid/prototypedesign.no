@@ -24,6 +24,7 @@ button.acc{background:var(--acc);color:#1d1d1d;font-weight:600}
 small{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -326,6 +327,7 @@ $("tilbake").onclick=()=>{ history.pushState(null,"",location.pathname); stopGps
 
 async function visTur(id){
   tur = turer.find(t=>t.id===id); if(!tur) return visListe();
+  tell("tur/"+tur.id, tur.navn);
   $("velg").hidden=true; $("kart").hidden=false; visTurTekst();
   if(tur.bil){ $("modus").value="250"; } setTimeout(()=>{ varslet=new Set(); podStopp(); },0);
   oppdaterStatus();
@@ -384,6 +386,7 @@ $("omTuren").onclick=()=>{
 };
 
 // ---------- Kartlag: kulturminner (Riksantikvaren), kan slås av og på ----------
+function tell(sti,tittel){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:sti,title:tittel||sti,event:true}); }catch(e){} }
 const KM_FIL="lag/kulturminner.geojson", KM_FORKL="lag/km_forklaring.json";
 const KM_FARGE={fredet:"#b91c1c",funn:"#8d5a2b",metall:"#ca8a04",ark:"#ea580c",fjernet:"#9ca3af",bygning:"#2563eb"};
 let kmData=null, kmLag=null, kmPaa=ls.get("kjentmann.km")==="1";
@@ -585,7 +588,7 @@ let laster=false;
 $("lastNed").onclick=async()=>{
   if (laster || !tur) return;
   if (!("caches" in window)) return toast(s_("ingenCache"));
-  laster=true;
+  laster=true; tell("last-ned/"+tur.id, tur.navn);
   try{
     if (!data) data=await (await fetch(tur.fil)).json();
     const lyd=[...new Set([...lydfiler(data), ...lydfiler({features:[{properties:tur}]})])], fl=fliser(data, flisUrl(tur));
