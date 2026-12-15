@@ -4384,6 +4384,56 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     10.73703,
+     59.9075
+    ]
+   },
+   "properties": {
+    "id": "t16-r1",
+    "navn": "Røverhistorie: Gjest Baardsen og Ole Høiland på Akershus",
+    "navn_en": "Robber story: Gjest Baardsen and Ole Høiland at Akershus",
+    "intro": "Innenfor murene på Akershus satt Norges to mest kjente tyver på samme tid. Gjest Baardsen fra Sogndal ble dømt til straffarbeid på livstid i 1827 og satt her i 18 år. Han rømte aldri herfra, men skrev i stedet sin egen levnetshistorie, og den gjorde ham til en folkehelt. I virkeligheten var han ingen Robin Hood, men en vanlig kjeltring som diktet myten om seg selv. Ole Høiland var utbryterkongen. Han rømte 11 ganger fra fengsel, og i september 1839 slapp han ut av Akershus og var fri i 3 år. Baardsen skrev en vise om rømningen. Baardsen ble benådet og satt fri 3. oktober 1845. Høiland fikk aldri nåde, og 20. desember 1848 tok han sitt eget liv i cella si på Akershus.",
+    "intro_en": "Inside the walls of Akershus, Norway's two best-known thieves sat at the same time. Gjest Baardsen from Sogndal was sentenced to hard labour for life in 1827 and spent 18 years here. He never escaped from here, but instead wrote his own life story, and it made him a folk hero. In reality he was no Robin Hood, but an ordinary crook who invented the myth about himself. Ole Høiland was the king of jailbreaks. He escaped from prison 11 times, and in September 1839 he got out of Akershus and stayed free for 3 years. Baardsen wrote a ballad about the escape. Baardsen was pardoned and released on 3 October 1845. Høiland was never pardoned, and on 20 December 1848 he took his own life in his cell at Akershus.",
+    "kilde": "Store norske leksikon, «Gjest Baardsen» og «Ole Høiland»; lokalhistoriewiki.no, «Gjest Baardsen» og «Ole Høiland»; Norges Bank, «Ole Høilands innbrudd i Norges Bank»; Erling Gjelsvik, biografi om Gjest Baardsen",
+    "kategori": "rover",
+    "poi": true,
+    "utlos": [
+     10.75275,
+     59.91173
+    ],
+    "radius": 1500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.74043,
+     59.90875
+    ]
+   },
+   "properties": {
+    "id": "t16-r2",
+    "navn": "Røverhistorie: nyttårsnatta Ole Høiland tømte Norges Bank",
+    "navn_en": "Robber story: the New Year's night Ole Høiland emptied Norges Bank",
+    "intro": "På Bankplassen, like ved Akershus, lå Christiania-avdelingen til Norges Bank. Nyttårsnatta mellom 1834 og 1835 låste Ole Høiland seg inn her og gikk ut med sedler for 64 100 speciedaler, en enorm formue. Etter 3 uker ble han tatt i Lier. Han ble dømt til pisking og festningsarbeid på livstid. Mye av pengene kom til rette, men i 1842 manglet det fortsatt rundt 14 000 speciedaler. Ingen vet sikkert hva som ble av dem. En plate på bygningen minner om innbruddet.",
+    "intro_en": "On Bankplassen, close to Akershus, lay the Christiania branch of Norges Bank. On New Year's night between 1834 and 1835 Ole Høiland let himself in here and walked out with banknotes worth 64,100 speciedaler, an enormous fortune. After 3 weeks he was caught in Lier. He was sentenced to flogging and hard labour at the fortress for life. Much of the money was recovered, but in 1842 about 14,000 speciedaler were still missing. No one knows for certain what became of them. A plaque on the building commemorates the break-in.",
+    "kilde": "Norges Bank, «Ole Høilands innbrudd i Norges Bank»; Store norske leksikon, «Ole Høiland»; lokalhistoriewiki.no, «Ole Høiland»",
+    "kategori": "rover",
+    "poi": true,
+    "utlos": [
+     10.75275,
+     59.91173
+    ],
+    "radius": 1500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      11.17108,
      60.30079
     ]
