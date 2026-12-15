@@ -4986,6 +4986,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.38684,
+     62.1707
+    ]
+   },
+   "properties": {
+    "id": "t16-r3",
+    "navn": "Røverhistorie: Røver-Erik på fjellet",
+    "navn_en": "Robber story: Robber Erik in the mountains",
+    "intro": "Johan Falkberget samlet skisser og sagn fra Dovrefjell i boka «Moseflyer» fra 1905. Ett av dem handler om Røver-Erik. Sommer etter sommer forsvant sauer fra setrene, og det fantes ingen ulv i nærheten. Så så en gjetergutt en stor mann med langt hår og skjegg ta den fineste sauen og bære den bort. Folk mente Erik var i ledtog med Fanden, for ingen kom ham nær. Da en flokk bevæpnede menn endelig fant røyken fra gjemmestedet hans i ei steinur, prøvde han å flykte, men løp rett i armene på to menn som lå gjemt mellom tuene, og ble tatt. Ei mørk natt i arresten sto ei kvinne ved gluggen og snakket med ham, og noen ganger hørtes gråt. Om morgenen lå Erik død, med foldede hender og et smil om munnen. En røver fikk ikke ligge i vigslet jord, så de grov ham ned i skogen.",
+    "intro_en": "Johan Falkberget collected sketches and legends from Dovrefjell in the book «Moseflyer» from 1905. One of them is about Robber Erik. Summer after summer sheep disappeared from the mountain farms, and there were no wolves nearby. Then a shepherd boy saw a big man with long hair and beard take the finest sheep and carry it off. People thought Erik was in league with the Devil, for no one could get near him. When a band of armed men at last found the smoke from his hideout in a scree, he tried to flee, but ran straight into the arms of two men hiding among the tussocks, and was caught. One pitch-dark night in the lock-up a woman stood by his window talking to him, and at times weeping could be heard. In the morning Erik lay dead, with folded hands and a smile on his lips. A robber could not be buried in consecrated ground, so they buried him in the forest.",
+    "kilde": "Johan Falkberget, «Moseflyer: skitser og sagn fra Dovrefjeld» (1905), Nasjonalbiblioteket nb.no",
+    "kategori": "rover",
+    "poi": true,
+    "utlos": [
+     9.36475,
+     62.16098
+    ],
+    "radius": 800
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.55042,
      62.22309
     ]
@@ -5108,6 +5133,56 @@
       "tekst_en": "At Vang there are about 900 large and small burial mounds and cairns. Most are from the Viking Age, from around 750 to 1050, but some are several hundred years older. It was unusual to gather the dead in one place, as most people were buried on their own farm. In the graves, swords of the best quality and jewellery have been found that speak of wealth and power. Vang lies where the valleys and roads meet, from north and south, east and west. The King's Road and the pilgrim path run right past the burial ground."
      }
     ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.00935,
+     62.82804
+    ]
+   },
+   "properties": {
+    "id": "t16-r5",
+    "navn": "Røverhistorie: kunstmannen som skulle «sette fram» kirketyven",
+    "navn_en": "Robber story: the cunning man who would «call forth» the church thief",
+    "intro": "I desember 1847 brøt en tyv seg inn i Hemne kirke og tok rundt 28 speciedaler fra kirkebøssa. Ole Elven, en mann fra Dovre som bodde her i Rennebu, hadde ord på seg for å ha overnaturlige evner og ha befatning med Svartboka. Folk i Hemne fikk ham til å komme og «sette fram» tyven med kunstene sine. Han sa at tyven ville bli syk eller få et merke i panna, og ble godt traktert med brennevin. Men ingen tyv viste seg, og midt på natta reiste Ole Elven hjem igjen. I 1848 ble han forhørt på tingstedet Stavne, og han nektet for alt. Saken ble henlagt, men folk fortsatte å tro på kunstene hans.",
+    "intro_en": "In December 1847 a thief broke into Hemne church and took about 28 speciedaler from the collection box. Ole Elven, a man from Dovre who lived here in Rennebu, was said to have supernatural powers and to know the Black Book. People in Hemne got him to come and «call forth» the thief with his arts. He said the thief would fall ill or get a mark on his forehead, and he was treated generously with spirits. But no thief appeared, and in the middle of the night Ole Elven went home again. In 1848 he was questioned at the court site Stavne, and he denied everything. The case was dropped, but people went on believing in his powers.",
+    "kilde": "I.O. Rokkones, «Sagn og fortellinger fra Rennebu» (1945), «Da Ole Elven skulle sette fram kirketyven i Hemne», Nasjonalbiblioteket nb.no",
+    "kategori": "rover",
+    "poi": true,
+    "utlos": [
+     10.02521,
+     62.81581
+    ],
+    "radius": 800
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.7604,
+     62.92885
+    ]
+   },
+   "properties": {
+    "id": "t16-r4",
+    "navn": "Røverhistorie: brodermordet på Reiten 1768",
+    "navn_en": "Robber story: the knife attack at Reiten in 1768",
+    "intro": "Vest for Berkåk, i Grindal i Rennebu, skjedde en voldsom ugjerning kvelden før store bededag 1768. Rasmus Ewensen Reiten, 56 år, hadde solgt garden Reiten til broren Arnt og levde på kår hos ham. Etter en kveld med øl og brennevin rodde brødrene over elva, og Rasmus krevde garden tilbake. Arnt nektet, og Rasmus stakk ham i brystet med en kniv. Så gikk han hjem og stakk også brorens kone, Guru Olsdatter, to ganger. Han flyktet på ski med rifle og pistol, men en løytnant fulgte sporene i snøen og fant ham ute på ei myr. Rasmus prøvde å skyte seg selv, men skuddet gikk feil, og han ble tatt. Begge de skadde overlevde. Likevel dømte retten på garden Merk i mai 1768 Rasmus til å miste hodet og få det satt på stake. Saken ble sendt videre til overretten. Rettsprotokollen er trykt i «Sagn og fortellinger fra Rennebu» fra 1945.",
+    "intro_en": "West of Berkåk, at Grindal in Rennebu, a violent crime took place on the evening before the Great Prayer Day in 1768. Rasmus Ewensen Reiten, 56, had sold the farm Reiten to his brother Arnt and lived there as a retired farmer. After an evening of beer and spirits the brothers rowed across the river, and Rasmus demanded the farm back. Arnt refused, and Rasmus stabbed him in the chest with a knife. Then he went home and also stabbed his brother's wife, Guru Olsdatter, twice. He fled on skis with a rifle and a pistol, but a lieutenant followed his tracks in the snow and found him out on a bog. Rasmus tried to shoot himself, but the shot misfired, and he was caught. Both the injured survived. Even so, the court at the farm Merk in May 1768 sentenced Rasmus to lose his head and have it set on a stake. The case was sent on to the higher court. The court record is printed in «Legends and stories from Rennebu» from 1945.",
+    "kilde": "I.O. Rokkones, «Sagn og fortellinger fra Rennebu» (1945), med rettsprotokoll fra ekstratinget på Merk 1768, Nasjonalbiblioteket nb.no",
+    "kategori": "rover",
+    "poi": true,
+    "utlos": [
+     10.02105,
+     62.85404
+    ],
+    "radius": 800
    }
   },
   {
