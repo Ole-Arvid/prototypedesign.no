@@ -4321,9 +4321,11 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Turen er en kjøretur på rundt 530 kilometer fra Oslo til Trondheim langs E6. Regn med 7 til 8 timer ren kjøring, og gjerne en hel dag med stopp. Trykk «Følg meg» før du kjører, og la appen stå åpen. Lyden starter av seg selv 1 til 2 kilometer før hvert sted. Turen er laget for å kjøres fra Oslo mot Trondheim. La en passasjer styre telefonen, og hold øynene på veien. Last ned turen før du drar, for dekningen kan være ujevn over Dovrefjell.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "This is a drive of about 530 kilometres from Oslo to Trondheim along the E6. Allow 7 to 8 hours of pure driving, and preferably a whole day with stops. Tap «Follow me» before you set off and keep the app open. The audio starts by itself 1 to 2 kilometres before each place. The tour is made to be driven from Oslo towards Trondheim. Let a passenger handle the phone, and keep your eyes on the road. Download the tour before you leave, as coverage can be patchy over Dovrefjell."
+      "tekst_en": "This is a drive of about 530 kilometres from Oslo to Trondheim along the E6. Allow 7 to 8 hours of pure driving, and preferably a whole day with stops. Tap «Follow me» before you set off and keep the app open. The audio starts by itself 1 to 2 kilometres before each place. The tour is made to be driven from Oslo towards Trondheim. Let a passenger handle the phone, and keep your eyes on the road. Download the tour before you leave, as coverage can be patchy over Dovrefjell.",
+      "lyd": "lyd/t16-01_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-01.mp3"
    }
   },
   {
@@ -4348,7 +4350,8 @@
      59.91173
     ],
     "radius": 600,
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t16-fl1.mp3"
    }
   },
   {
@@ -4378,9 +4381,11 @@
       "tittel": "1814: 112 menn og en grunnlov",
       "tekst": "Første påskedag, 10. april 1814, møtte 112 valgte representanter til gudstjeneste ved Eidsvoll kirke. Dagen etter åpnet prinsregent Christian Frederik Riksforsamlingen i Carsten Ankers hus. 33 av representantene var valgt fra hæren og flåten, 25 fra byene og 54 fra bygdene. Grunnloven ble vedtatt enstemmig 16. mai, og 17. mai ble den datert og underskrevet. Samme dag ble Christian Frederik valgt til konge. Derfor feirer vi nasjonaldagen 17. mai.",
       "tittel_en": "1814: 112 men and a constitution",
-      "tekst_en": "On Easter Sunday, 10 April 1814, 112 elected representatives gathered for a service at Eidsvoll church. The next day Prince Regent Christian Frederik opened the National Assembly in Carsten Anker's house. 33 of the representatives were chosen from the army and navy, 25 from the towns and 54 from the countryside. The constitution was adopted unanimously on 16 May, and on 17 May it was dated and signed. The same day Christian Frederik was elected king. That is why Norway celebrates its national day on 17 May."
+      "tekst_en": "On Easter Sunday, 10 April 1814, 112 elected representatives gathered for a service at Eidsvoll church. The next day Prince Regent Christian Frederik opened the National Assembly in Carsten Anker's house. 33 of the representatives were chosen from the army and navy, 25 from the towns and 54 from the countryside. The constitution was adopted unanimously on 16 May, and on 17 May it was dated and signed. The same day Christian Frederik was elected king. That is why Norway celebrates its national day on 17 May.",
+      "lyd": "lyd/t16-02_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-02.mp3"
    }
   },
   {
@@ -4405,7 +4410,8 @@
      60.39031
     ],
     "radius": 600,
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t16-fl2.mp3"
    }
   },
   {
@@ -4430,7 +4436,8 @@
      60.52811
     ],
     "radius": 600,
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t16-g1.mp3"
    }
   },
   {
@@ -4461,9 +4468,11 @@
       "tittel": "Krigen 1567: Hamar i flammer",
       "tekst": "Hamar ble bispesete i 1152, og samme år begynte byggingen av domkirka. Den sto ferdig rundt 1200. Under den nordiske sjuårskrigen gikk svenskene til angrep på Norge i 1567. De tok Hamar og brente byen. Bispeborgen ble satt i brann, og flammene spredte seg derfra til domkirka. Trolig ødela de altså ikke kirka med vilje. På 1600-tallet falt det meste av kirka sammen. En del av muren i midtskipet ble stående, og den har lenge vært et symbol for Hamar. I 1998 ble ruinene bygd inn i glass.",
       "tittel_en": "War, 1567: Hamar in flames",
-      "tekst_en": "Hamar became a bishop's seat in 1152, and the same year work began on the cathedral. It was finished around 1200. During the Nordic Seven Years' War the Swedes attacked Norway in 1567. They took Hamar and burned the town. The bishop's castle was set on fire, and the flames spread from there to the cathedral. So they probably did not destroy the church on purpose. In the 1600s most of the church collapsed. Part of the wall of the nave was left standing, and it has long been a symbol of Hamar. In 1998 the ruins were enclosed in glass."
+      "tekst_en": "Hamar became a bishop's seat in 1152, and the same year work began on the cathedral. It was finished around 1200. During the Nordic Seven Years' War the Swedes attacked Norway in 1567. They took Hamar and burned the town. The bishop's castle was set on fire, and the flames spread from there to the cathedral. So they probably did not destroy the church on purpose. In the 1600s most of the church collapsed. Part of the wall of the nave was left standing, and it has long been a symbol of Hamar. In 1998 the ruins were enclosed in glass.",
+      "lyd": "lyd/t16-03_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-03.mp3"
    }
   },
   {
@@ -4488,7 +4497,8 @@
      61.48336
     ],
     "radius": 600,
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t16-b1.mp3"
    }
   },
   {
@@ -4520,7 +4530,8 @@
       "tittel_en": "Legend: the god who fell",
       "tekst_en": "In 1021 King Olav Haraldsson travelled up the valley to convert the people to Christianity. Snorri tells that Dale-Gudbrand called the farmers together to a meeting at Hundorp. The farmers carried out a great image of the god Thor. Dale-Gudbrand asked where the king's god was. The king pointed east, where the sun was rising, and while everyone turned, a strong man in his company smashed the image of Thor. Mice and snakes crawled out of it. Then Dale-Gudbrand and his son let themselves be baptised, and he built a church on the farm. The legend is hard to verify, but Dale-Gudbrand is also mentioned by the skald Sigvat."
      }
-    ]
+    ],
+    "lyd": "lyd/t16-04.mp3"
    }
   },
   {
