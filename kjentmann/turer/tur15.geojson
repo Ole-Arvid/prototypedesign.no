@@ -4199,6 +4199,33 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     15.18402,
+     68.459105
+    ]
+   },
+   "properties": {
+    "id": "t15-03-rv1",
+    "navn": "Røverhistorie: Rederne med stengenota",
+    "navn_en": "Robber story: The owners with the seine net",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Lofoten har få klassiske røverhistorier. Men i fiskernes øyne var skurkene i 1890 dampskipsrederne som ville stenge en hel fjord full av fisk for seg selv. Konflikten handlet om hvem havet tilhørte: den moderne storfangsten eller de mange små båtene.",
+    "intro_en": "Lofoten has few classic robber stories. But in the fishermen's eyes, the villains of 1890 were the steamship owners who wanted to shut off a whole fjord full of fish for themselves. The conflict was about who the sea belonged to: modern large-scale fishing or the many small boats.",
+    "kilde": "Store norske leksikon, «Trollfjordslaget»; Visit Lofoten, «Trollfjorden»; Hurtigruten, «Trollfjorden og Raftsundet»",
+    "lyd": "lyd/t15-03_3.mp3",
+    "lyd_en": "lyd/en/t15-03_3.mp3",
+    "utlos": [
+     15.24493,
+     68.45958
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      15.193722,
      68.458214
     ]

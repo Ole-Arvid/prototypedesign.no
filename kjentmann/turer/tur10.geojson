@@ -1809,6 +1809,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.86818,
+     58.967725
+    ]
+   },
+   "properties": {
+    "id": "t10-07-rv1",
+    "navn": "Røverhistorie: Den falske losen",
+    "navn_en": "Robber story: The false pilot",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Ute i havet ligger Finnebåene, en undervannsrygg på 800 meter med tre grunner der sjøen bryter. Den har blitt kalt en skipskirkegård. I 1696 tok en matros på seg å lose det svenske skipet Cron fra Stockholm inn. Han var ingen los, og skipet forliste ved Stavern. Matrosen møtte aldri opp i sjøretten. Han rømte om bord på et av skipene til stattholder Gyldenløve og forsvant til København. Det var slike ulykker som gjorde at losvesenet ble ordnet bedre fra 1720.",
+    "intro_en": "Out at sea lies Finnebåene, an underwater ridge 800 metres long with three shoals where the sea breaks. It has been called a ship graveyard. In 1696 a sailor offered to pilot the Swedish ship Cron from Stockholm into harbour. He was no pilot, and the ship was wrecked near Stavern. The sailor never turned up at the maritime court. He fled aboard one of the ships of Governor Gyldenløve and disappeared to Copenhagen. Accidents like this were why piloting was better organised from about 1720.",
+    "kilde": "Kyststien i Larvik (1991); Magiske Mølen (1999); Norske historiske Fortællinger, bind 1 (1897); Fredrik Jensen, Nevlunghavn – serr'u (1988); NGU, Mineralressursdatabasen (metaller); Kyststien i Larvik (1991)",
+    "lyd": "lyd/t10-07_2.mp3",
+    "lyd_en": "lyd/en/t10-07_2.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.87084,
      58.96443
     ]

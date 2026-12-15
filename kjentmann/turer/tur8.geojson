@@ -7460,6 +7460,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     8.649688,
+     59.499168
+    ]
+   },
+   "properties": {
+    "id": "t8-02-rv1",
+    "navn": "Røverhistorie: Egeleiv på Gardvik",
+    "navn_en": "Robber story: Egeleiv of Gardvik",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Mora til Knut het Egeleiv, og folk hadde mye å si om henne. Den første mannen hennes døde brått i 1800, og alle mistenkte at hun hadde forgiftet ham. Hun giftet seg igjen, og også den andre mannen døde fort. Ingen ble dømt for noe, men ryktet fulgte henne. Folk fortalte at onde makter var etter henne. En kveld hun red over Jarebræine, ropte det Egeleiv fra buskene, først én stemme, så flere, til slutt fra hver eneste busk. Hesten sto som spikret fast, og hun satt på hesteryggen hele natta, nesten fra seg av skrekk. Først da det lysnet, slapp hesten løs.",
+    "intro_en": "Knut's mother was called Egeleiv, and people had a lot to say about her. Her first husband died suddenly in 1800, and everyone suspected she had poisoned him. She married again, and the second husband also died quickly. No one was ever convicted, but the rumour followed her. People said evil powers were after her. One evening as she rode over Jarebræine, a voice called Egeleiv from the bushes, first one, then more, and in the end from every single bush. The horse stood as if nailed to the ground, and she sat on its back all night, half mad with fear. Only when dawn came did the horse break free.",
+    "kilde": "Riksantikvaren, Kulturminnesøk 86843; Norig 4.11.1918 (Nasjonalbiblioteket); Tov Flatin, Seljord II (1945), etter Kjetil A. Flatin, Rokkerova (1917); Kartverket stedsnavn",
+    "lyd": "lyd/t8-02_2.mp3",
+    "lyd_en": "lyd/en/t8-02_2.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      8.667267,
      59.505574
     ]
@@ -7515,6 +7537,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     8.667967,
+     59.505889
+    ]
+   },
+   "properties": {
+    "id": "t8-03-rv1",
+    "navn": "Røverhistorie: De sju røverne ved Sundsbarmvatnet",
+    "navn_en": "Robber story: The seven robbers of Sundsbarmvatnet",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Øvrigheten ga Ståle et tilbud. Oppe i heiene rundt Sundsbarmvatnet holdt sju røvere til, fredløse menn som ingen klarte å fange. Kunne Ståle drepe dem, slapp han bøtene. Det er det samme vatnet som i dag driver kraftverket ved Lakshøl. Ståle tok en bylt med gamle, lappede klær på ryggen og gikk opp Kivledalen. I ei stølsbu på Sanden ved vatnet fant han hele flokken. Sju mot én, så han kunne ikke bruke makt. Han sa at han var fredløs som dem, og fikk bli. Om kvelden ba han om å få koke klærne sine rene i lut over natta. Da røverne sov, kastet han den kokende luten over dem og gjorde det av med dem, én etter én. Men ei gammel kone i flokken var nær ved å få overtaket, og det var en hard kamp før han vant. Slik kjøpte Ståle seg fri, sier sagnet.",
+    "intro_en": "The authorities made Ståle an offer. Up on the moors around Lake Sundsbarmvatnet lived seven robbers, outlaws that no one could catch. If Ståle could kill them, he would be spared the fines. It is the same lake that today drives the power station at Lakshøl. Ståle took a bundle of old patched clothes on his back and walked up the Kivle valley. In a summer-farm hut at Sanden by the lake he found the whole gang. Seven against one, so he could not use force. He told them he was an outlaw like them, and was allowed to stay. In the evening he asked to boil his clothes clean in lye overnight. When the robbers were asleep, he threw the boiling lye over them and finished them off, one by one. But an old woman in the gang nearly got the better of him, and it was a hard fight before he won. That is how Ståle bought his freedom, the legend says.",
+    "kilde": "M. B. Landstad, Ættesagaer og sagn fra Telemarken (1924); Tov Flatin, Seljord I (1942); «Lamplight» – krig og motstand i Notodden/Øvre Telemark 1940–45 (2015)",
+    "lyd": "lyd/t8-03_3.mp3",
+    "lyd_en": "lyd/en/t8-03_3.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      8.686899,
      59.511825
     ]
@@ -7547,6 +7591,28 @@
     "kilde": "Riksantikvaren, Kulturminnesøk 289588 (tavle fra Seljord sogelag 2017); Kjetil A. Flatin, Gamle hermennar fraa Telemork (1913)",
     "lyd": "lyd/t8-04.mp3",
     "lyd_en": "lyd/en/t8-04.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.687599,
+     59.51214
+    ]
+   },
+   "properties": {
+    "id": "t8-04-rv1",
+    "navn": "Røverhistorie: Kongens karer – verre enn røvere",
+    "navn_en": "Robber story: The king's men – worse than robbers",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Når kapteinen og sersjanten kom rundt i bygdene for å hente soldater til kongen, ble de kalt bygdeskremsler. Kjetil Flatin skrev at de oftere lignet røvere enn kongelige ombudsmenn. Rike gardsgutter fikk ofte en plutselig skade akkurat da de skulle ut, og kjøpte seg fri. Jørgen Gjelstad i Brunkeberg ble i 1745 erklært uskikket på grunn av skade i høyre arm og skulder. Så var det husmannssønnene som måtte gå.",
+    "intro_en": "When the captain and the sergeant came round the villages to fetch soldiers for the king, people called them the scourge of the valleys. Kjetil Flatin wrote that they looked more like robbers than royal officers. Rich farm boys often got a sudden injury just when they were due to leave, and bought themselves free. Jørgen Gjelstad of Brunkeberg was declared unfit in 1745 because of an injury to his right arm and shoulder. So it was the crofters' sons who had to go.",
+    "kilde": "Riksantikvaren, Kulturminnesøk 289588 (tavle fra Seljord sogelag 2017); Kjetil A. Flatin, Gamle hermennar fraa Telemork (1913)",
+    "lyd": "lyd/t8-04_2.mp3",
+    "lyd_en": "lyd/en/t8-04_2.mp3"
    }
   },
   {
@@ -7697,6 +7763,28 @@
     "kilde": "Th. O. Bøen: «Fra den sorte Døds Tid», Varden 9.12.1882; Fremskridt 8.10.1897; «Guro Heddelid» 1880 (alle Nasjonalbiblioteket); M. B. Landstad, Ættesagaer og sagn fra Telemarken (1924); Tov Flatin, Seljord II (1945) og III (1954); Kjetil A. Flatin, Tussar og trolldom (1930)",
     "lyd": "lyd/t8-06.mp3",
     "lyd_en": "lyd/en/t8-06.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.709214,
+     59.516066
+    ]
+   },
+   "properties": {
+    "id": "t8-06-rv1",
+    "navn": "Røverhistorie: Pesta",
+    "navn_en": "Robber story: Pesta",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "I norske sagn kom pesten gående som ei gammel kone, Pesta. Hun bar på ei rive og en sopelime. Der hun brukte riva, slapp noen unna, for riva har glisne tinder. Men der hun brukte sopelimen, ble det ikke en sjel igjen. I Grunningsdalen, sier sagnet, må hun ha brukt sopelimen.",
+    "intro_en": "In Norwegian legend the plague came walking as an old woman, Pesta. She carried a rake and a broom. Where she used the rake, some escaped, because a rake has gaps between its teeth. But where she used the broom, not a soul was left. In Grunningsdalen, the legend says, she must have used the broom.",
+    "kilde": "Th. O. Bøen: «Fra den sorte Døds Tid», Varden 9.12.1882; Fremskridt 8.10.1897; «Guro Heddelid» 1880 (alle Nasjonalbiblioteket); M. B. Landstad, Ættesagaer og sagn fra Telemarken (1924); Tov Flatin, Seljord II (1945) og III (1954); Kjetil A. Flatin, Tussar og trolldom (1930)",
+    "lyd": "lyd/t8-06_3.mp3",
+    "lyd_en": "lyd/en/t8-06_3.mp3"
    }
   },
   {

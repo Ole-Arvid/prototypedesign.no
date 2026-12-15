@@ -715,6 +715,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.15606,
+     59.603445
+    ]
+   },
+   "properties": {
+    "id": "t9-02-rv1",
+    "navn": "Røverhistorie: På flukt i seks år",
+    "navn_en": "Robber story: On the run for six years",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Fra nå av var Tov et jaget vilt. Han stjal mat og klær i Hallingdal og Numedal, ble tatt av lensmannen i Ål og rømte. Han ble tatt i Hjartdal og ført tilbake til regimentet. Der ble han dømt til spissrotgang, å løpe mellom to rekker soldater som slo ham. Så ble han satt til å arbeide i jern på Fredriksten festning. Han rømte igjen, og ved slåttetider var han hjemme i Heddal. I Hjartdal, Seljord og Bø brøt han seg inn i stabbur og stuer og tok alt fra mat til sølvtøy. Folk låste dørene og var redde.",
+    "intro_en": "From then on Tov was a hunted man. He stole food and clothes in Hallingdal and Numedal, was caught by the sheriff in Ål and escaped. He was caught in Hjartdal and taken back to his regiment. There he was sentenced to run the gauntlet, between two rows of soldiers who beat him. Then he was put to work in irons at Fredriksten fortress. He escaped again, and by haymaking time he was home in Heddal. In Hjartdal, Seljord and Bø he broke into storehouses and homes and took everything from food to silverware. People locked their doors and were afraid.",
+    "kilde": "Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Alf Mostue, «Murukleiv'n», Notodden historielag årsskrift 1994; Historielagstur i Brekkeskogen, Notodden historielag årsskrift 2000",
+    "lyd": "lyd/t9-02_2.mp3",
+    "lyd_en": "lyd/en/t9-02_2.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.15311,
      59.59801
     ]
@@ -881,6 +903,28 @@
     "kilde": "Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Historielagstur i Brekkeskogen, Notodden historielag årsskrift 2000; Nasjonalarkivet, «Mestertyven Tov Murukleiv»",
     "lyd": "lyd/t9-05.mp3",
     "lyd_en": "lyd/en/t9-05.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.14361,
+     59.605895
+    ]
+   },
+   "properties": {
+    "id": "t9-05-rv1",
+    "navn": "Røverhistorie: Den siste natta",
+    "navn_en": "Robber story: The last night",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Sommeren 1814 ble Tov tatt igjen og satt i arresten på rådstua i Skien. I august var han borte. Om høsten holdt han seg i skogen ovenfor Brekke. Lensmannen visste at han før eller siden ville oppsøke en av brødrene, og Turkeli lå avsides inne i skogen. Han tok med seg fem karer. En av dem var Ellef Troldalen, en kjempekar som hadde vært med og tatt Tov før. Ved midnatt kom Tov til broren Ole. De satt ved bordet og drakk litt brennevin. Det eneste lyset kom fra glørne i peisen. Tov var urolig og gikk ut flere ganger for å se.",
+    "intro_en": "In the summer of 1814 Tov was caught again and put in the jail at the town hall in Skien. In August he was gone. That autumn he kept to the forest above Brekke. The sheriff knew that sooner or later he would visit one of his brothers, and Turkeli lay out of the way, deep in the forest. He took five men with him. One of them was Ellef Troldalen, a giant of a man who had helped catch Tov before. At midnight Tov came to his brother Ole. They sat at the table drinking a little spirits. The only light came from the embers in the fireplace. Tov was restless and went out several times to look.",
+    "kilde": "Alf Mostue, «Murukleivens liv og lagnad», Notodden historielag årsskrift 1995; Kjell Kleivane (Statsarkivet i Kongsberg), «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Historielagstur i Brekkeskogen, Notodden historielag årsskrift 2000; Nasjonalarkivet, «Mestertyven Tov Murukleiv»",
+    "lyd": "lyd/t9-05_1.mp3",
+    "lyd_en": "lyd/en/t9-05_1.mp3"
    }
   },
   {

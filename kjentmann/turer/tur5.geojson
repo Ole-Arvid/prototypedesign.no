@@ -3275,6 +3275,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.68756,
+     59.683997
+    ]
+   },
+   "properties": {
+    "id": "t5-03-rv1",
+    "navn": "Røverhistorie: Brannen på Kronløkka",
+    "navn_en": "Robber story: The fire at Kronløkka",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Natt til en mandag i begynnelsen av juni 1926 brant uthuset på Kronløkka ved Kjennerudvannet ned til grunnen. Men det var ikke bare uthuset. Det hadde også begynt å brenne i våningshuset, og der ble ilden kvelt i siste liten. Avisa skrev at mye tydet på at noen hadde satt fyr med vilje. Lensmannen i Haug tok saken. Om brannstifteren noen gang ble tatt, har vi ikke funnet ut. Kanskje gikk han rett forbi her, den natta.",
+    "intro_en": "On a Sunday night in early June 1926, the outbuilding at Kronløkka by Kjennerudvannet burned to the ground. But it was not only the outbuilding. A fire had also started in the farmhouse, and there it was put out just in time. The paper wrote that much suggested someone had set it deliberately. The local sheriff took on the case. Whether the arsonist was ever caught, we have not found out. Perhaps he walked right past here that night.",
+    "kilde": "Lokalhistoriewiki: Lurdalen; Laagendalsposten 9.6.1926 (Nasjonalbiblioteket); NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t5-03_2.mp3",
+    "lyd_en": "lyd/en/t5-03_2.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.694322,
      59.684319
     ]

@@ -1681,6 +1681,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.19912,
+     59.548135
+    ]
+   },
+   "properties": {
+    "id": "t13-01-rv1",
+    "navn": "Røverhistorie: Stortyven Murukleiven fra Heddal",
+    "navn_en": "Robber story: The master thief Murukleiven from Heddal",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Nede i dalen under deg vokste den mest berømte tyven i Telemark opp. Tov Johannesen Murukleiv ble soldat, rømte fra hæren, og levde halve livet som fredløs. Han stjal mat, klær, penger og gevær, og rømte fra jern og fengsler gang på gang. Høsten 1814 ble han slått i hjel her i Heddal. Om ham har Kjentmann egne turer, tur 9 og tur 11.",
+    "intro_en": "Down in the valley below you grew up the most famous thief in Telemark. Tov Johannesen Murukleiv became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money and guns, and escaped from irons and prisons again and again. In the autumn of 1814 he was beaten to death here in Heddal. Kjentmann has separate tours about him, tours 9 and 11.",
+    "kilde": "skisprungschanzen.com (Tveitanbakken, Notodden); DNT, Kjentmannsmerket Notodden 2020–2021; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Store norske leksikon, «tungtvannsaksjonen»; lokalhistoriewiki.no, «DF Hydro» og «Marie Hillestad»; «Lamplight»: krig og motstand i Notodden/Øvre Telemark 1940–45 (Notodden & omegn heimefrontmuseum, 2015)",
+    "lyd": "lyd/t13-01_3.mp3",
+    "lyd_en": "lyd/en/t13-01_3.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.20608,
      59.54834
     ]

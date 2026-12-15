@@ -4857,6 +4857,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.54968,
+     61.759015
+    ]
+   },
+   "properties": {
+    "id": "t16-tm-rv1",
+    "navn": "Røverhistorie: Morgenen ved låven på Klomstad",
+    "navn_en": "Robber story: The morning at the Klomstad barn",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Skottene var ingen røvere. Kildene forteller at de holdt god disiplin og ikke plyndret på veien. Det mørkeste i historien skjedde etter slaget. Rundt 134 skotter ble tatt til fange og stengt inne i en låve på Klomstad i Kvam. Neste morgen ble de ført ut og drept, én etter én. Bare 18 ble sendt videre til Akershus festning. Lederen, Alexander Ramsay, ble sendt til København og så til England. De drepte ble lagt i en massegrav like nord for låven, Skottehaugen. George Sinclair ble gravlagt ved Kvam. Minnestøtta fra 1912 står i dag ved E6.",
+    "intro_en": "The Scots were no robbers. The sources say they kept good discipline and did not plunder on the way. The darkest part of the story happened after the battle. About 134 Scots were taken prisoner and locked in a barn at Klomstad in Kvam. The next morning they were led out and killed, one by one. Only 18 were sent on to Akershus fortress. Their leader, Alexander Ramsay, was sent to Copenhagen and then to England. The dead were laid in a mass grave just north of the barn, Skottehaugen. George Sinclair was buried at Kvam. The memorial from 1912 now stands by the E6.",
+    "kilde": "Store norske leksikon, «Skottetoget», «Slaget ved Kringen» og «George Sinclair»; lokalhistoriewiki.no, «Skottetoget»",
+    "utlos": [
+     9.55595,
+     61.74722
+    ],
+    "radius": 600
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.25556,
      61.9875
     ]
@@ -5272,6 +5297,31 @@
       "tekst_en": "Earl Håkon ruled coastal Norway from about 970 to 995. Towards the end the people of Trøndelag turned against him, and at the same time Olav Tryggvason came to Norway to take power. Håkon had to flee together with his thrall, Tormod Kark. According to Snorri they were born on the same night. They came to the farm Rimol in Melhus, where Håkon's mistress Tora lived. She had a hole dug out under the pigsty, and there they hid. Olav Tryggvason stood close by and promised wealth and honour to whoever killed the earl. That night Kark cut his own master's throat and carried the head to Olav. But the reward was not what he had expected. Olav had Kark beheaded for treachery."
      }
     ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.27301,
+     63.289845
+    ]
+   },
+   "properties": {
+    "id": "t16-sg6-rv1",
+    "navn": "Røverhistorie: Mordet i grisehuset på Rimol",
+    "navn_en": "Robber story: Murder in the pigsty at Rimol",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Håkon jarl styrte kyst-Norge fra rundt 970 til 995. Mot slutten fikk han trønderne mot seg, og samtidig kom Olav Tryggvason til landet for å ta makten. Håkon måtte flykte sammen med trellen sin, Tormod Kark. Ifølge Snorre var de født samme natt. De kom til garden Rimol i Melhus, der Håkons frille Tora bodde. Hun lot grave ut et hull under grisebingen, og der gjemte de seg. Olav Tryggvason sto like ved og lovet gods og ære til den som drepte jarlen. Den natta skar Kark over strupen på sin egen herre og bar hodet til Olav. Men belønningen ble ikke som han hadde trodd. Olav lot Kark halshogge for svik.",
+    "intro_en": "Earl Håkon ruled coastal Norway from about 970 to 995. Towards the end the people of Trøndelag turned against him, and at the same time Olav Tryggvason came to Norway to take power. Håkon had to flee together with his thrall, Tormod Kark. According to Snorri they were born on the same night. They came to the farm Rimol in Melhus, where Håkon's mistress Tora lived. She had a hole dug out under the pigsty, and there they hid. Olav Tryggvason stood close by and promised wealth and honour to whoever killed the earl. That night Kark cut his own master's throat and carried the head to Olav. But the reward was not what he had expected. Olav had Kark beheaded for treachery.",
+    "kilde": "Snorre Sturlason, «Olav Tryggvasons saga»; Store norske leksikon, «Håkon jarl», «Tora på Romol» og «Kark»; lokalhistoriewiki.no, «Sagabygda Melhus»",
+    "utlos": [
+     10.28499,
+     63.2765
+    ],
+    "radius": 600
    }
   },
   {

@@ -1037,6 +1037,28 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     8.52684,
+     59.597915
+    ]
+   },
+   "properties": {
+    "id": "t11-01-rv1",
+    "navn": "Røverhistorie: Stortyven Murukleiven",
+    "navn_en": "Robber story: The master thief Murukleiven",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Tov Johannesen Murukleiv vokste opp i Heddal, og foreldrene kom trolig fra plassen Primkleiv her i Svartdal. Han ble soldat, rømte fra hæren, og levde halve livet som fredløs. Han stjal mat, klær, penger, gevær og feler, og rømte fra jern og fengsler gang på gang. Murukleiven har de kalt meg, sier han i en vise han selv skal ha diktet, fordi jeg var på Eiker og stjal. Det navnet skal jeg ha til jeg legges i grav. Høsten 1814 ble han slått i hjel i Heddal. Om ham har Kjentmann en egen tur, tur ni.",
+    "intro_en": "Tov Johannesen Murukleiv grew up in Heddal, and his parents probably came from the croft Primkleiv here in Svartdal. He became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money, guns and fiddles, and escaped from irons and prisons again and again. They have called me Murukleiven, he says in a ballad he is said to have written himself, because I was in Eiker and stole. That name I shall keep until I am laid in my grave. In the autumn of 1814 he was beaten to death in Heddal. Kjentmann has a separate tour about him, tour nine.",
+    "kilde": "Streif langs Sogevegen: ein turguide for Flatdal, Svartdal og Åmotsdal (2023), kapitlet «Murukleivhola i Kvassfjøll»; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Streif langs Sogevegen (2023); NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t11-01_3.mp3",
+    "lyd_en": "lyd/en/t11-01_3.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      8.51323,
      59.60392
     ]
@@ -1186,6 +1208,28 @@
     "kilde": "Streif langs Sogevegen: ein turguide for Flatdal, Svartdal og Åmotsdal (2023), kapitlet «Murukleivhola i Kvassfjøll»; Blefjell (2004), etter Svein T. Lande, «Der sola først treffer Blefjell» (1961)",
     "lyd": "lyd/t11-05.mp3",
     "lyd_en": "lyd/en/t11-05.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.48141,
+     59.616175
+    ]
+   },
+   "properties": {
+    "id": "t11-05-rv1",
+    "navn": "Røverhistorie: Satanskviten på Bitustøyl",
+    "navn_en": "Robber story: Satanskviten at Bitustøyl",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Ved øvre enden av tjønna ligger plassen Bitustøyl. Her bodde Olav O. Blika, kalt Satanskviten, etter at han måtte selge gården Blika fordi han var blakk. Han var slåsskjempe og rotekopp, og spilte munnharpe. Han skal ha vært stygg mot kona si, Ragnhild. Da hun døde, og han kjørte kista til kirka, sang han en stygg liten vise om at hun var død og lå frossen på låven. Mora hans ble kalt Satansmori.",
+    "intro_en": "At the upper end of the tarn lies the croft Bitustøyl. Here lived Olav O. Blika, known as Satanskviten, after he had to sell the farm Blika because he was broke. He was a brawler and a troublemaker, and played the Jew's harp. He is said to have treated his wife Ragnhild badly. When she died and he drove the coffin to the church, he sang a nasty little song about her lying dead and frozen in the barn. His mother was called Satansmori.",
+    "kilde": "Streif langs Sogevegen: ein turguide for Flatdal, Svartdal og Åmotsdal (2023), kapitlet «Murukleivhola i Kvassfjøll»; Blefjell (2004), etter Svein T. Lande, «Der sola først treffer Blefjell» (1961)",
+    "lyd": "lyd/t11-05_4.mp3",
+    "lyd_en": "lyd/en/t11-05_4.mp3"
    }
   },
   {
