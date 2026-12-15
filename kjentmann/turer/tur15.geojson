@@ -4029,15 +4029,18 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Turen er en kjøretur på rundt 235 kilometer fra Lødingen til Å i Lofoten. Regn med 4 timer ren kjøring, og gjerne en hel dag med stopp. Trykk «Følg meg» før du kjører, og la appen stå åpen. Lyden starter av seg selv 1 til 2 kilometer før hvert sted. Turen er laget for å kjøres fra Lødingen mot Å. La en passasjer styre telefonen, og hold øynene på veien. Last ned turen før du drar, for dekningen kan være ujevn.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "This is a drive of about 235 kilometres from Lødingen to Å in Lofoten. Allow 4 hours of pure driving, and preferably a whole day with stops. Tap «Follow me» before you set off and keep the app open. The audio starts by itself 1 to 2 kilometres before each place. The tour is made to be driven from Lødingen towards Å. Let a passenger handle the phone, and keep your eyes on the road. Download the tour before you leave, as coverage can be patchy."
+      "tekst_en": "This is a drive of about 235 kilometres from Lødingen to Å in Lofoten. Allow 4 hours of pure driving, and preferably a whole day with stops. Tap «Follow me» before you set off and keep the app open. The audio starts by itself 1 to 2 kilometres before each place. The tour is made to be driven from Lødingen towards Å. Let a passenger handle the phone, and keep your eyes on the road. Download the tour before you leave, as coverage can be patchy.",
+      "lyd": "lyd/t15-01_1.mp3"
      },
      {
       "tittel": "Lødingen: losene og knuten",
       "tekst": "Lødingen ligger der Tjeldsundet møter Vestfjorden, og båtene til og fra Tjeldsundet og Ofoten passerte her. Derfor har stedet lange tradisjoner som losstasjon. På 1950-tallet var losstasjonen i Lødingen den største i Norge. Kommunevåpenet viser en valknute, et tegn for at Lødingen er et knutepunkt. Lødingen kirke er fra 1897, men det har stått kirker på samme sted siden middelalderen.",
       "tittel_en": "Lødingen: the pilots and the knot",
-      "tekst_en": "Lødingen lies where the Tjeldsundet strait meets Vestfjorden, and the boats to and from Tjeldsundet and Ofoten passed by here. That is why the place has a long tradition as a pilot station. In the 1950s the pilot station in Lødingen was the largest in Norway. The municipal coat of arms shows a valknute, a knot, as a sign that Lødingen is a junction. Lødingen church is from 1897, but churches have stood on the same spot since the Middle Ages."
+      "tekst_en": "Lødingen lies where the Tjeldsundet strait meets Vestfjorden, and the boats to and from Tjeldsundet and Ofoten passed by here. That is why the place has a long tradition as a pilot station. In the 1950s the pilot station in Lødingen was the largest in Norway. The municipal coat of arms shows a valknute, a knot, as a sign that Lødingen is a junction. Lødingen church is from 1897, but churches have stood on the same spot since the Middle Ages.",
+      "lyd": "lyd/t15-01_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-01.mp3"
    }
   },
   {
@@ -4067,15 +4070,18 @@
       "tittel": "Gamle veier: 14 år med anleggsarbeid",
       "tekst": "Stortinget vedtok å bygge Lofast i 1989. Arbeidet startet i 1993, og første del fra Fiskebøl til Raftsundet sto ferdig i 1998. Den siste delen, fra Raftsundet hit til Gullesfjordbotn, gikk gjennom veiløst terreng og ble bygd fra 2003. Dronning Sonja åpnet Lofast 1. desember 2007. Før det gikk E10 gjennom Vesterålen og over med ferje fra Melbu til Fiskebøl.",
       "tittel_en": "Old roads: 14 years of construction",
-      "tekst_en": "Parliament decided to build Lofast in 1989. Work started in 1993, and the first section from Fiskebøl to Raftsundet was finished in 1998. The last section, from Raftsundet to Gullesfjordbotn, ran through roadless terrain and was built from 2003. Queen Sonja opened Lofast on 1 December 2007. Before that, the E10 went through Vesterålen and over by ferry from Melbu to Fiskebøl."
+      "tekst_en": "Parliament decided to build Lofast in 1989. Work started in 1993, and the first section from Fiskebøl to Raftsundet was finished in 1998. The last section, from Raftsundet to Gullesfjordbotn, ran through roadless terrain and was built from 2003. Queen Sonja opened Lofast on 1 December 2007. Before that, the E10 went through Vesterålen and over by ferry from Melbu to Fiskebøl.",
+      "lyd": "lyd/t15-02_1.mp3"
      },
      {
       "tittel": "Gamle veier: Kong Olavs vei",
       "tekst": "Veien du kjører på, har et eget navn. Siden 1992 har E10 fra Å til riksgrensen ved Bjørnfjell hett Kong Olavs vei. Den følger den gamle riksvei 19, Lofotveien. Mye av fisken fra Lofoten kjøres denne veien, over fjellet til Sverige og videre ut i Europa.",
       "tittel_en": "Old roads: King Olav's Road",
-      "tekst_en": "The road you are driving on has its own name. Since 1992 the E10 from Å to the Swedish border at Bjørnfjell has been called King Olav's Road. It follows the old national road 19, the Lofoten road. Much of the fish from Lofoten travels this way, over the mountains to Sweden and on into Europe."
+      "tekst_en": "The road you are driving on has its own name. Since 1992 the E10 from Å to the Swedish border at Bjørnfjell has been called King Olav's Road. It follows the old national road 19, the Lofoten road. Much of the fish from Lofoten travels this way, over the mountains to Sweden and on into Europe.",
+      "lyd": "lyd/t15-02_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-02.mp3"
    }
   },
   {
@@ -4105,21 +4111,25 @@
       "tittel": "Sagn: trollene som kranglet om beitet",
       "tekst": "Ifølge sagnet kranglet to troll, Vågakallen og Hinnøygubben, om hvem som skulle få la kyrne beite i Raftsundet. Det ble mange runder. Til slutt mistet Hinnøygubben balansen og falt, og øksa hans hogg seg inn i fjellveggen ved sundet. Slik ble Trollfjorden til.",
       "tittel_en": "Legend: the trolls who quarrelled over grazing",
-      "tekst_en": "According to legend, two trolls, Vågakallen and Hinnøygubben, quarrelled over whose cows should graze in Raftsundet. There were many rounds. In the end Hinnøygubben lost his balance and fell, and his axe struck into the mountain wall by the strait. That is how Trollfjorden was made."
+      "tekst_en": "According to legend, two trolls, Vågakallen and Hinnøygubben, quarrelled over whose cows should graze in Raftsundet. There were many rounds. In the end Hinnøygubben lost his balance and fell, and his axe struck into the mountain wall by the strait. That is how Trollfjorden was made.",
+      "lyd": "lyd/t15-03_1.mp3"
      },
      {
       "tittel": "Trollfjordslaget 1890",
       "tekst": "Midt i februar 1890 sto skreien inn i Raftsundet og fylte Trollfjorden. Noen dampskipsredere satte en stengenot over fjorden og prøvde å stenge fiskerne i åpne båter ute. 6. mars 1890 brøt flere tusen fiskere seg gjennom sperringen. Slaget ble kjent over hele kysten. Maleren Gunnar Berg malte det, og Johan Bojer skrev om fiskernes kamp i romanen «Den siste viking». Året etter, i 1891, vedtok Stortinget å forby bruk av not under Lofotfisket.",
       "tittel_en": "The Battle of Trollfjord, 1890",
-      "tekst_en": "In mid-February 1890 the spawning cod swam into Raftsundet and filled Trollfjorden. Some steamship owners set a seine net across the fjord and tried to shut out the fishermen in open boats. On 6 March 1890 several thousand fishermen broke through the barrier. The battle became known along the whole coast. The painter Gunnar Berg painted it, and Johan Bojer wrote about the fishermen's struggle in the novel «The Last Viking». The year after, in 1891, Parliament banned the use of seine nets during the Lofoten fishery."
+      "tekst_en": "In mid-February 1890 the spawning cod swam into Raftsundet and filled Trollfjorden. Some steamship owners set a seine net across the fjord and tried to shut out the fishermen in open boats. On 6 March 1890 several thousand fishermen broke through the barrier. The battle became known along the whole coast. The painter Gunnar Berg painted it, and Johan Bojer wrote about the fishermen's struggle in the novel «The Last Viking». The year after, in 1891, Parliament banned the use of seine nets during the Lofoten fishery.",
+      "lyd": "lyd/t15-03_2.mp3"
      },
      {
       "tittel": "Skurker og røvere: rederne med stengenota",
       "tekst": "Lofoten har få klassiske røverhistorier. Men i fiskernes øyne var skurkene i 1890 dampskipsrederne som ville stenge en hel fjord full av fisk for seg selv. Konflikten handlet om hvem havet tilhørte: den moderne storfangsten eller de mange små båtene.",
       "tittel_en": "Villains and robbers: the owners with the seine net",
-      "tekst_en": "Lofoten has few classic robber stories. But in the fishermen's eyes, the villains of 1890 were the steamship owners who wanted to shut off a whole fjord full of fish for themselves. The conflict was about who the sea belonged to: modern large-scale fishing or the many small boats."
+      "tekst_en": "Lofoten has few classic robber stories. But in the fishermen's eyes, the villains of 1890 were the steamship owners who wanted to shut off a whole fjord full of fish for themselves. The conflict was about who the sea belonged to: modern large-scale fishing or the many small boats.",
+      "lyd": "lyd/t15-03_3.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-03.mp3"
    }
   },
   {
@@ -4149,9 +4159,11 @@
       "tittel": "Geologi: mangeritt og Lofotveggen",
       "tekst": "Over halvparten av Lofoten består av grunnfjell fra 1870 til 1790 millioner år siden. Rundt Raftsundet og nedover Austvågøy er de vanligste bergartene mangeritt og charnockitt, harde dypbergarter. Mye senere, fra juratiden til tidlig kritt, sprakk jordskorpa opp, og Lofoten ble løftet langs store forkastninger. Slik ble Lofotveggen til, en fjellmur som er 160 kilometer lang og opptil 800 meter høy. Til slutt skar isbreene ut de spisse tindene du ser i dag.",
       "tittel_en": "Geology: mangerite and the Lofoten Wall",
-      "tekst_en": "More than half of Lofoten consists of bedrock from 1870 to 1790 million years ago. Around Raftsundet and down Austvågøy the commonest rocks are mangerite and charnockite, hard deep-seated rocks. Much later, from the Jurassic to the early Cretaceous, the earth's crust cracked open and Lofoten was lifted along great faults. That created the Lofoten Wall, a mountain rampart 160 kilometres long and up to 800 metres high. Finally the glaciers carved the sharp peaks you see today."
+      "tekst_en": "More than half of Lofoten consists of bedrock from 1870 to 1790 million years ago. Around Raftsundet and down Austvågøy the commonest rocks are mangerite and charnockite, hard deep-seated rocks. Much later, from the Jurassic to the early Cretaceous, the earth's crust cracked open and Lofoten was lifted along great faults. That created the Lofoten Wall, a mountain rampart 160 kilometres long and up to 800 metres high. Finally the glaciers carved the sharp peaks you see today.",
+      "lyd": "lyd/t15-04_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-04.mp3"
    }
   },
   {
@@ -4181,21 +4193,25 @@
       "tittel": "Krigen 1941: kommandosoldatene kommer",
       "tekst": "Tidlig om morgenen 4. mars 1941 gikk rundt 550 britiske og 52 norske kommandosoldater i land i Svolvær, Stamsund, Henningsvær og Brettesnes. De norske soldatene var ledet av kaptein Martin Linge. Det var første gang frie norske styrker kjempet på norsk jord. Tyskerne ble tatt på senga. Nesten et dusin fiskeoljefabrikker og et kraftverk ble ødelagt, og flere skip ble senket. Fiskeoljen var viktig for den tyske krigsindustrien.",
       "tittel_en": "The war, 1941: the commandos arrive",
-      "tekst_en": "Early in the morning of 4 March 1941, about 550 British and 52 Norwegian commandos landed at Svolvær, Stamsund, Henningsvær and Brettesnes. The Norwegian soldiers were led by Captain Martin Linge. It was the first time free Norwegian forces fought on Norwegian soil. The Germans were caught by surprise. Almost a dozen fish oil factories and a power station were destroyed, and several ships were sunk. The fish oil was important to the German war industry."
+      "tekst_en": "Early in the morning of 4 March 1941, about 550 British and 52 Norwegian commandos landed at Svolvær, Stamsund, Henningsvær and Brettesnes. The Norwegian soldiers were led by Captain Martin Linge. It was the first time free Norwegian forces fought on Norwegian soil. The Germans were caught by surprise. Almost a dozen fish oil factories and a power station were destroyed, and several ships were sunk. The fish oil was important to the German war industry.",
+      "lyd": "lyd/t15-05_1.mp3"
      },
      {
       "tittel": "Krigen 1941: hevnen etterpå",
       "tekst": "Mange i Svolvær trodde krigen var over den dagen. Flere unge menn ble med kommandosoldatene tilbake til England. Men da skipene var borte, kom reaksjonen. Reichskommissar Josef Terboven kom selv til Svolvær. Hus ble brent, og mange ble arrestert som gisler. Disse «Svolvær-gislene» ble de første fangene i det som senere ble fangeleiren på Grini.",
       "tittel_en": "The war, 1941: the revenge afterwards",
-      "tekst_en": "Many in Svolvær believed the war was over that day. Several young men went back to England with the commandos. But once the ships were gone, the reaction came. Reichskommissar Josef Terboven came to Svolvær himself. Houses were burned, and many people were arrested as hostages. These «Svolvær hostages» became the first prisoners in what later became the Grini prison camp."
+      "tekst_en": "Many in Svolvær believed the war was over that day. Several young men went back to England with the commandos. But once the ships were gone, the reaction came. Reichskommissar Josef Terboven came to Svolvær himself. Houses were burned, and many people were arrested as hostages. These «Svolvær hostages» became the first prisoners in what later became the Grini prison camp.",
+      "lyd": "lyd/t15-05_2.mp3"
      },
      {
       "tittel": "Svolværgeita",
       "tekst": "Over byen står Svolværgeita, en 150 meter høy fjellnål på Fløyfjellet. Toppen ser ut som et geitehode med to horn. Den ble besteget første gang 1. august 1910. Klatrere hopper fortsatt mellom de to hornene.",
       "tittel_en": "The Svolvær Goat",
-      "tekst_en": "Above the town stands the Svolvær Goat, a 150-metre rock pinnacle on Fløyfjellet. The top looks like a goat's head with two horns. It was first climbed on 1 August 1910. Climbers still jump between the two horns."
+      "tekst_en": "Above the town stands the Svolvær Goat, a 150-metre rock pinnacle on Fløyfjellet. The top looks like a goat's head with two horns. It was first climbed on 1 August 1910. Climbers still jump between the two horns.",
+      "lyd": "lyd/t15-05_3.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-05.mp3"
    }
   },
   {
@@ -4226,9 +4242,11 @@
       "tittel": "⏳ Bli med tilbake i tid",
       "tekst": "Klokka er litt før 4 om morgenen 4. mars 1941. Fyrene langs Vestfjorden lyser som i fredstid, og det forteller de britiske offiserene at ingen venter dem. Landgangsbåtene legger fra skipene. Om bord sitter kaptein Martin Linge og hans 52 nordmenn, mange av dem på vei hjem for første gang siden landet ble okkupert. Svolvær våkner av motordur og fremmede stemmer på brygga. Folk strømmer ned mot kaia. Snart stiger svart røyk fra fiskeoljetankene, og flammene speiler seg i havna. Noen deler ut kaffe til soldatene. I Stamsund går en britisk løytnant inn på telegrafkontoret og sender et telegram til en viss A. Hitler i Berlin. Om ettermiddagen er skipene borte igjen, med fanger, frivillige og en hel by som tror at friheten er kommet. Den kom ikke ennå. Men morgenen viste at tyskerne kunne slås.",
       "tittel_en": "⏳ Step back in time",
-      "tekst_en": "It is just before 4 in the morning on 4 March 1941. The lights along Vestfjorden are shining as in peacetime, which tells the British officers that no one is expecting them. The landing craft leave the ships. On board sit Captain Martin Linge and his 52 Norwegians, many of them coming home for the first time since the country was occupied. Svolvær wakes to the drone of engines and strange voices on the quay. People stream down towards the quay. Soon black smoke rises from the fish oil tanks, and the flames are reflected in the harbour. Some hand out coffee to the soldiers. In Stamsund a British lieutenant walks into the telegraph office and sends a telegram to a certain A. Hitler in Berlin. By afternoon the ships are gone again, with prisoners, volunteers and a whole town that believes freedom has come. It had not, not yet. But the morning showed that the Germans could be beaten."
+      "tekst_en": "It is just before 4 in the morning on 4 March 1941. The lights along Vestfjorden are shining as in peacetime, which tells the British officers that no one is expecting them. The landing craft leave the ships. On board sit Captain Martin Linge and his 52 Norwegians, many of them coming home for the first time since the country was occupied. Svolvær wakes to the drone of engines and strange voices on the quay. People stream down towards the quay. Soon black smoke rises from the fish oil tanks, and the flames are reflected in the harbour. Some hand out coffee to the soldiers. In Stamsund a British lieutenant walks into the telegraph office and sends a telegram to a certain A. Hitler in Berlin. By afternoon the ships are gone again, with prisoners, volunteers and a whole town that believes freedom has come. It had not, not yet. But the morning showed that the Germans could be beaten.",
+      "lyd": "lyd/t15-tm_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-tm.mp3"
    }
   },
   {
@@ -4258,15 +4276,18 @@
       "tittel": "Kongen som bygde rorbuer",
       "tekst": "Kong Øystein Magnusson, som ble konge i 1103, lot bygge Lofotens første kirke her, trolig i 1103. Rundt 1120 lot han også bygge rorbuer, slik at fiskerne som kom langveisfra, hadde tak over hodet. Navnet Kabelvåg kommer trolig av ordet kapell, etter kongens kirke. Dagens Vågan kirke ble bygd i 1898, så stor at den skulle romme alle fiskerne som kom hit i sesongen. Den kalles Lofotkatedralen.",
       "tittel_en": "The king who built fishermen's cabins",
-      "tekst_en": "King Øystein Magnusson, who became king in 1103, had Lofoten's first church built here, probably in 1103. Around 1120 he also had cabins built, so that fishermen coming from far away had a roof over their heads. The name Kabelvåg probably comes from the word for chapel, after the king's church. Today's Vågan church was built in 1898, big enough to hold all the fishermen who came here in the season. It is called the Lofoten Cathedral."
+      "tekst_en": "King Øystein Magnusson, who became king in 1103, had Lofoten's first church built here, probably in 1103. Around 1120 he also had cabins built, so that fishermen coming from far away had a roof over their heads. The name Kabelvåg probably comes from the word for chapel, after the king's church. Today's Vågan church was built in 1898, big enough to hold all the fishermen who came here in the season. It is called the Lofoten Cathedral.",
+      "lyd": "lyd/t15-06_1.mp3"
      },
      {
       "tittel": "Tørrfisk til Europa",
       "tekst": "Fra rundt år 1000 ble tørrfisk en handelsvare, og Vágar ble sentrum for eksporten. Tørrfisk ble Norges første store eksportvare. Med Svartedauden på 1300-tallet gikk det tilbake med byen, og Vágar forsvant. Men fisket fortsatte, og i 1762 fikk Kabelvåg Lofotens første gjestgiveri.",
       "tittel_en": "Stockfish for Europe",
-      "tekst_en": "From around the year 1000 stockfish became a trade good, and Vágar became the centre of the export. Stockfish became Norway's first great export. With the Black Death in the 1300s the town declined, and Vágar disappeared. But the fishing went on, and in 1762 Kabelvåg got Lofoten's first inn."
+      "tekst_en": "From around the year 1000 stockfish became a trade good, and Vágar became the centre of the export. Stockfish became Norway's first great export. With the Black Death in the 1300s the town declined, and Vágar disappeared. But the fishing went on, and in 1762 Kabelvåg got Lofoten's first inn.",
+      "lyd": "lyd/t15-06_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-06.mp3"
    }
   },
   {
@@ -4297,9 +4318,11 @@
       "tittel": "Fangst: 30 000 fiskere og karneval",
       "tekst": "Under Lofotfisket kunne det komme opptil 30 000 tilreisende fiskere, i tillegg til tusenvis av arbeidsfolk og oppkjøpere. Det ble nesten karnevalsstemning i fiskeværene, og staten måtte sende ekstra politi, dommere, leger og prester. Fisket ble så viktig at Stortinget vedtok en egen Lofotlov i 1857. Lofotfiskerne ble i gamle dager kalt vågamenn, etter fiskeværet Vågan.",
       "tittel_en": "Fishing: 30,000 fishermen and carnival",
-      "tekst_en": "During the Lofoten fishery up to 30,000 visiting fishermen could arrive, as well as thousands of workers and buyers. The fishing villages took on an almost carnival mood, and the state had to send extra police, judges, doctors and priests. The fishery became so important that Parliament passed its own Lofoten Act in 1857. In the old days the Lofoten fishermen were called vågamenn, after the fishing village of Vågan."
+      "tekst_en": "During the Lofoten fishery up to 30,000 visiting fishermen could arrive, as well as thousands of workers and buyers. The fishing villages took on an almost carnival mood, and the state had to send extra police, judges, doctors and priests. The fishery became so important that Parliament passed its own Lofoten Act in 1857. In the old days the Lofoten fishermen were called vågamenn, after the fishing village of Vågan.",
+      "lyd": "lyd/t15-07_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-07.mp3"
    }
   },
   {
@@ -4329,15 +4352,18 @@
       "tittel": "Sagn: Vågakallen på tronen",
       "tekst": "Ifølge sagnet satt Vågakallen på tronen sin 1000 meter over havet ved Henningsvær. Riket hans var hele fjellverdenen i Lofoten, Vestfjorden og alle millionene av torsk. Over Vestfjorden, på øya Landego, satt Landegomøya og så lengselsfullt mot ham. Sønnen hans var Hestmannen, en vill ung kar som alltid red. Etter en krangel med faren rømte han hjemmefra og slo seg ned i fjellet ved Svolvær, sammen med Svolværgeita.",
       "tittel_en": "Legend: Vågakallen on his throne",
-      "tekst_en": "According to legend, Vågakallen sat on his throne 1000 metres above the sea at Henningsvær. His kingdom was the whole mountain world of Lofoten, Vestfjorden and all its millions of cod. Across Vestfjorden, on the island of Landego, sat the Maiden of Landego and gazed longingly towards him. His son was the Horseman, a wild young man who was always riding. After a row with his father he ran away from home and settled in the mountain at Svolvær, together with the Svolvær Goat."
+      "tekst_en": "According to legend, Vågakallen sat on his throne 1000 metres above the sea at Henningsvær. His kingdom was the whole mountain world of Lofoten, Vestfjorden and all its millions of cod. Across Vestfjorden, on the island of Landego, sat the Maiden of Landego and gazed longingly towards him. His son was the Horseman, a wild young man who was always riding. After a row with his father he ran away from home and settled in the mountain at Svolvær, together with the Svolvær Goat.",
+      "lyd": "lyd/t15-08_1.mp3"
      },
      {
       "tittel": "Henningsvær: fiskeværet på holmene",
       "tekst": "Ved den første folketellingen i 1769 bodde det bare 4 personer i Henningsvær. Så kjøpte Henrik Drejer fiskeværet i 1842 og bygde det opp med sykestue, lege, kapell og fyr. I 1875 bodde det 235 mennesker der. I en myr ved Henningsvær er det funnet en av de eldste skiene i Norge, datert til rundt starten av vår tidsregning. Fram til 1960 kom man bare dit med båt, og først i 1983 fikk fiskeværet bruer til Austvågøya.",
       "tittel_en": "Henningsvær: the fishing village on the islets",
-      "tekst_en": "At the first census in 1769, only 4 people lived in Henningsvær. Then Henrik Drejer bought the fishing village in 1842 and built it up with a sick bay, a doctor, a chapel and a lighthouse. By 1875, 235 people lived there. In a bog near Henningsvær one of the oldest skis in Norway has been found, dated to around the start of our era. Until 1960 you could only get there by boat, and not until 1983 did the village get bridges to Austvågøya."
+      "tekst_en": "At the first census in 1769, only 4 people lived in Henningsvær. Then Henrik Drejer bought the fishing village in 1842 and built it up with a sick bay, a doctor, a chapel and a lighthouse. By 1875, 235 people lived there. In a bog near Henningsvær one of the oldest skis in Norway has been found, dated to around the start of our era. Until 1960 you could only get there by boat, and not until 1983 did the village get bridges to Austvågøya.",
+      "lyd": "lyd/t15-08_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-08.mp3"
    }
   },
   {
@@ -4363,7 +4389,8 @@
     ],
     "radius": 700,
     "utsikt": true,
-    "fra": "t15-08"
+    "fra": "t15-08",
+    "lyd": "lyd/t15-u1.mp3"
    }
   },
   {
@@ -4393,9 +4420,11 @@
       "tittel": "Gamle veier: fra båt til bru",
       "tekst": "I uminnelige tider var havet eneste vei mellom øyene. Først på 1900-tallet ble det bygd sammenhengende vei, og bruene kom etter hvert: Sundklakkstraumen bru mellom Gimsøya og Vestvågøya i 1976, Gimsøystraumen bru i 1980. Før bruene gikk det ferjer og båtruter, og mange fiskevær var bare å nå fra sjøen.",
       "tittel_en": "Old roads: from boat to bridge",
-      "tekst_en": "For time out of mind, the sea was the only route between the islands. Only in the 1900s was a continuous road built, and the bridges came one by one: the Sundklakkstraumen bridge between Gimsøya and Vestvågøya in 1976, the Gimsøystraumen bridge in 1980. Before the bridges there were ferries and boat routes, and many fishing villages could only be reached from the sea."
+      "tekst_en": "For time out of mind, the sea was the only route between the islands. Only in the 1900s was a continuous road built, and the bridges came one by one: the Sundklakkstraumen bridge between Gimsøya and Vestvågøya in 1976, the Gimsøystraumen bridge in 1980. Before the bridges there were ferries and boat routes, and many fishing villages could only be reached from the sea.",
+      "lyd": "lyd/t15-09_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-09.mp3"
    }
   },
   {
@@ -4425,15 +4454,18 @@
       "tittel": "Plogen som fant høvdingen",
       "tekst": "I 1981 pløyde en bonde på Borg og fant uvanlig svart jord og sjeldne gjenstander. Han kontaktet en lokal amatørarkeolog, og forskere fra Tromsø kom. Fra 1983 til 1989 gravde de fram et langhus som var 83 meter langt. Det første huset på stedet var 67 meter langt og bygd på 500-tallet. På 700-tallet ble det bygd om til et hus med 5 rom. Der ble det funnet gullgubber, glass og keramikk fra Frankrike.",
       "tittel_en": "The plough that found the chieftain",
-      "tekst_en": "In 1981 a farmer was ploughing at Borg and found unusually black soil and rare objects. He contacted a local amateur archaeologist, and researchers from Tromsø came. From 1983 to 1989 they uncovered a longhouse 83 metres long. The first house on the site was 67 metres long and built in the 500s. In the 700s it was rebuilt into a house with 5 rooms. Gold foil figures, glass and pottery from France were found there."
+      "tekst_en": "In 1981 a farmer was ploughing at Borg and found unusually black soil and rare objects. He contacted a local amateur archaeologist, and researchers from Tromsø came. From 1983 to 1989 they uncovered a longhouse 83 metres long. The first house on the site was 67 metres long and built in the 500s. In the 700s it was rebuilt into a house with 5 rooms. Gold foil figures, glass and pottery from France were found there.",
+      "lyd": "lyd/t15-10_1.mp3"
      },
      {
       "tittel": "Høvdingen som dro til Island",
       "tekst": "Huset på Borg ble forlatt rundt år 950, uten spor av brann eller kamp. Det ser ut som høvdingen bare flyttet. Sagaene forteller om Olav Tvennumbruni, som bodde på Vestvågøy på 800-tallet og slo seg ned på Island på 870-tallet. Var han en av høvdingene på Borg? Ingen vet sikkert. Et 83 meter langt hus er bygd opp igjen like ved, og der ligger i dag Lofotr Vikingmuseum.",
       "tittel_en": "The chieftain who left for Iceland",
-      "tekst_en": "The house at Borg was abandoned around the year 950, with no trace of fire or fighting. It looks as if the chieftain simply moved away. The sagas tell of Olav Tvennumbruni, who lived on Vestvågøy in the 800s and settled in Iceland in the 870s. Was he one of the chieftains of Borg? No one knows for sure. An 83-metre house has been rebuilt nearby, and the Lofotr Viking Museum stands there today."
+      "tekst_en": "The house at Borg was abandoned around the year 950, with no trace of fire or fighting. It looks as if the chieftain simply moved away. The sagas tell of Olav Tvennumbruni, who lived on Vestvågøy in the 800s and settled in Iceland in the 870s. Was he one of the chieftains of Borg? No one knows for sure. An 83-metre house has been rebuilt nearby, and the Lofotr Viking Museum stands there today.",
+      "lyd": "lyd/t15-10_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-10.mp3"
    }
   },
   {
@@ -4463,15 +4495,18 @@
       "tittel": "Navnet Lofoten",
       "tekst": "Lofoten kommer av det norrøne Lófótr, som var navnet på Vestvågøy. Her på de flate partiene har det vært jordbruk siden bronsealderen, og det er grunnen til at høvdingene satt nettopp her. Vestvågøy kommune ble laget i 1963 av de fire gamle kommunene på øya.",
       "tittel_en": "The name Lofoten",
-      "tekst_en": "Lofoten comes from the Old Norse Lófótr, which was the name of Vestvågøy. Here on the flatter land there has been farming since the Bronze Age, which is why the chieftains lived exactly here. Vestvågøy municipality was formed in 1963 from the four old municipalities on the island."
+      "tekst_en": "Lofoten comes from the Old Norse Lófótr, which was the name of Vestvågøy. Here on the flatter land there has been farming since the Bronze Age, which is why the chieftains lived exactly here. Vestvågøy municipality was formed in 1963 from the four old municipalities on the island.",
+      "lyd": "lyd/t15-11_1.mp3"
      },
      {
       "tittel": "Krigen 1941: telegrammet til Hitler",
       "tekst": "Like sør for Leknes ligger Stamsund. Under Lofotraidet 4. mars 1941 ødela kommandosoldatene fabrikken der torsk ble kokt til olje. En britisk løytnant gikk inn på telegrafkontoret i Stamsund og sendte et telegram til en viss A. Hitler i Berlin. Det var nok ment som en hilsen.",
       "tittel_en": "The war, 1941: the telegram to Hitler",
-      "tekst_en": "Just south of Leknes lies Stamsund. During the Lofoten raid on 4 March 1941, the commandos destroyed the factory where cod was boiled into oil. A British lieutenant walked into the telegraph office in Stamsund and sent a telegram to a certain A. Hitler in Berlin. It was probably meant as a greeting."
+      "tekst_en": "Just south of Leknes lies Stamsund. During the Lofoten raid on 4 March 1941, the commandos destroyed the factory where cod was boiled into oil. A British lieutenant walked into the telegraph office in Stamsund and sent a telegram to a certain A. Hitler in Berlin. It was probably meant as a greeting.",
+      "lyd": "lyd/t15-11_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-11.mp3"
    }
   },
   {
@@ -4501,9 +4536,11 @@
       "tittel": "Gruver og industri: grønn stein og anortositt",
       "tekst": "Den mørke, grønnlige mangeritten fra Lofoten og Vesterålen er solgt som bygningsstein. Fra Lødingen Vestbygd, der vi startet, har det vært steinindustri, og stein derfra er solgt under navnet «Arctic Green». Mellom Nappstraumen og Eidsfjord finnes lys anortositt, og NGU har undersøkt mangeritt fra veien ved Vikten på Flakstadøya som naturstein. Vi har ikke funnet registrerte gullforekomster langs ruta.",
       "tittel_en": "Mines and industry: green stone and anorthosite",
-      "tekst_en": "The dark, greenish mangerite of Lofoten and Vesterålen has been sold as building stone. In Lødingen Vestbygd, near where we started, there has been a stone industry, and stone from there has been sold under the name «Arctic Green». Between Nappstraumen and Eidsfjord there is pale anorthosite, and the geological survey has studied mangerite from the road at Vikten on Flakstadøya as natural stone. We have found no registered gold deposits along the route."
+      "tekst_en": "The dark, greenish mangerite of Lofoten and Vesterålen has been sold as building stone. In Lødingen Vestbygd, near where we started, there has been a stone industry, and stone from there has been sold under the name «Arctic Green». Between Nappstraumen and Eidsfjord there is pale anorthosite, and the geological survey has studied mangerite from the road at Vikten on Flakstadøya as natural stone. We have found no registered gold deposits along the route.",
+      "lyd": "lyd/t15-12_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-12.mp3"
    }
   },
   {
@@ -4533,9 +4570,11 @@
       "tittel": "Nusfjord: en hel historie i ett vær",
       "tekst": "I Nusfjord kan du se hele Lofotfiskets utvikling på ett sted. De fleste husene er fra 1800-tallet. Det er bevart 28 rorbuer, fiskebruk, trandamperi, naust og butikk. I 1905 rodde rundt 1500 lofotfiskere fra Nusfjord. I 1975, det europeiske arkitekturvernåret, ble Nusfjord et av tre norske pilotprosjekter for å ta vare på gamle trehusmiljøer.",
       "tittel_en": "Nusfjord: a whole history in one village",
-      "tekst_en": "In Nusfjord you can see the whole development of the Lofoten fishery in one place. Most of the houses are from the 1800s. 28 fishermen's cabins have been preserved, together with a fish plant, a cod liver oil factory, boathouses and a shop. In 1905 about 1500 Lofoten fishermen worked out of Nusfjord. In 1975, the European Architectural Heritage Year, Nusfjord became one of three Norwegian pilot projects for preserving old wooden buildings."
+      "tekst_en": "In Nusfjord you can see the whole development of the Lofoten fishery in one place. Most of the houses are from the 1800s. 28 fishermen's cabins have been preserved, together with a fish plant, a cod liver oil factory, boathouses and a shop. In 1905 about 1500 Lofoten fishermen worked out of Nusfjord. In 1975, the European Architectural Heritage Year, Nusfjord became one of three Norwegian pilot projects for preserving old wooden buildings.",
+      "lyd": "lyd/t15-13_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-13.mp3"
    }
   },
   {
@@ -4565,9 +4604,11 @@
       "tittel": "Sagn og fakta om russetømmeret",
       "tekst": "Den gamle kirka på Flakstad ble ødelagt av storm. Den nye kirka fra 1780 ble bygd av tømmer fra Russland. Ifølge sagnet var det tømmer som drev i land her. Andre forteller at det kom med pomorhandelen, da russiske skuter byttet korn og tømmer mot fisk i Nord-Norge. Kirka er første gang nevnt i skriftlige kilder i 1413. Tårnet blåste ned i en orkan i 1874, men ble satt opp igjen midt på taket da kirka ble restaurert i 1938.",
       "tittel_en": "Legend and fact about the Russian timber",
-      "tekst_en": "The old church at Flakstad was destroyed by a storm. The new church of 1780 was built of timber from Russia. According to legend, it was timber that drifted ashore here. Others say it came with the Pomor trade, when Russian ships exchanged grain and timber for fish in Northern Norway. The church is first mentioned in written sources in 1413. The tower blew down in a hurricane in 1874, but was put back in the middle of the roof when the church was restored in 1938."
+      "tekst_en": "The old church at Flakstad was destroyed by a storm. The new church of 1780 was built of timber from Russia. According to legend, it was timber that drifted ashore here. Others say it came with the Pomor trade, when Russian ships exchanged grain and timber for fish in Northern Norway. The church is first mentioned in written sources in 1413. The tower blew down in a hurricane in 1874, but was put back in the middle of the roof when the church was restored in 1938.",
+      "lyd": "lyd/t15-14_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-14.mp3"
    }
   },
   {
@@ -4597,9 +4638,11 @@
       "tittel": "Krigen 1941: operasjon Anklet",
       "tekst": "Annen juledag 1941 gikk rundt 300 mann fra britiske No. 12 Commando og norske Kompani Linge i land på Moskenesøya. De hadde på seg hvite hettedrakter og møtte ingen motstand. De tok Reine og Moskenes, fanget den lille tyske styrken og noen norske nazister ved radiostasjonen på Glåpen. Raidet var en avledning for et større angrep på Måløy lenger sør. Etter et par dager trakk styrken seg ut igjen.",
       "tittel_en": "The war, 1941: Operation Anklet",
-      "tekst_en": "On Boxing Day 1941 about 300 men from the British No. 12 Commando and the Norwegian Linge Company landed on Moskenesøya. They wore white hooded suits and met no resistance. They took Reine and Moskenes, capturing the small German force and some Norwegian Nazis at the radio station at Glåpen. The raid was a diversion for a larger attack on Måløy further south. After a couple of days the force withdrew."
+      "tekst_en": "On Boxing Day 1941 about 300 men from the British No. 12 Commando and the Norwegian Linge Company landed on Moskenesøya. They wore white hooded suits and met no resistance. They took Reine and Moskenes, capturing the small German force and some Norwegian Nazis at the radio station at Glåpen. The raid was a diversion for a larger attack on Måløy further south. After a couple of days the force withdrew.",
+      "lyd": "lyd/t15-15_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-15.mp3"
    }
   },
   {
@@ -4630,9 +4673,11 @@
       "tittel": "Sagn: virvelen som slukte skip",
       "tekst": "Olaus Magnus tegnet malstrømmen på kartet Carta Marina i 1539 og mente den var sterkere enn Kharybdis i Middelhavet. Petter Dass skrev om den. I 1841 skrev Edgar Allan Poe novellen «Ned i malstrømmen», og slik kom ordet maelstrom inn i engelsk. Jules Verne lot ubåten Nautilus havne i virvelen i 1870, og kaptein Ahab nevner den i «Moby Dick». Forfatterne bygde på eldre kilder som overdrev voldsomt. I virkeligheten er Moskstraumen en kraftig tidevannsstrøm, og Saltstraumen ved Bodø er sterkere.",
       "tittel_en": "Legend: the whirlpool that swallowed ships",
-      "tekst_en": "Olaus Magnus drew the maelstrom on his map Carta Marina in 1539 and thought it stronger than Charybdis in the Mediterranean. Petter Dass wrote about it. In 1841 Edgar Allan Poe wrote the story «A Descent into the Maelström», which is how the word maelstrom entered English. Jules Verne sent the submarine Nautilus into the whirlpool in 1870, and Captain Ahab mentions it in «Moby-Dick». The writers relied on older sources that exaggerated wildly. In reality Moskstraumen is a powerful tidal current, and Saltstraumen near Bodø is stronger."
+      "tekst_en": "Olaus Magnus drew the maelstrom on his map Carta Marina in 1539 and thought it stronger than Charybdis in the Mediterranean. Petter Dass wrote about it. In 1841 Edgar Allan Poe wrote the story «A Descent into the Maelström», which is how the word maelstrom entered English. Jules Verne sent the submarine Nautilus into the whirlpool in 1870, and Captain Ahab mentions it in «Moby-Dick». The writers relied on older sources that exaggerated wildly. In reality Moskstraumen is a powerful tidal current, and Saltstraumen near Bodø is stronger.",
+      "lyd": "lyd/t15-16_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-16.mp3"
    }
   },
   {
@@ -4662,15 +4707,18 @@
       "tittel": "Å: et fiskevær fra 1840 til 1960",
       "tekst": "Å har en god naturlig havn, men nesten ikke jord å dyrke. Derfor ble stedet bygd opp rundt fisket alene. I Norsk Fiskeværsmuseum kan du se naust, trandamperi, smie, postkontor, rorbu og bakeri, og bli kjent med livet til fiskerne og væreieren fra rundt 1840 til 1960. Bakeriet har en gammel steinovn fra 1878. I Lofoten Tørrfiskmuseum kan du se hvordan skreien blir til tørrfisk, fra den kommer i land til den er pakket for eksport.",
       "tittel_en": "Å: a fishing village from 1840 to 1960",
-      "tekst_en": "Å has a good natural harbour, but hardly any land for farming. So the place was built up around fishing alone. In the Norwegian Fishing Village Museum you can see a boathouse, a cod liver oil factory, a smithy, a post office, a fisherman's cabin and a bakery, and learn about the lives of the fishermen and the village owner from around 1840 to 1960. The bakery has an old stone oven from 1878. In the Lofoten Stockfish Museum you can see how the spawning cod becomes stockfish, from the moment it is landed until it is packed for export."
+      "tekst_en": "Å has a good natural harbour, but hardly any land for farming. So the place was built up around fishing alone. In the Norwegian Fishing Village Museum you can see a boathouse, a cod liver oil factory, a smithy, a post office, a fisherman's cabin and a bakery, and learn about the lives of the fishermen and the village owner from around 1840 to 1960. The bakery has an old stone oven from 1878. In the Lofoten Stockfish Museum you can see how the spawning cod becomes stockfish, from the moment it is landed until it is packed for export.",
+      "lyd": "lyd/t15-17_1.mp3"
      },
      {
       "tittel": "Takk for turen",
       "tekst": "Du har kjørt fra losene i Lødingen, forbi trollene i Raftsundet, gjennom krigens morgen i Svolvær, forbi kongens rorbuer i Kabelvåg og høvdingens hall på Borg, og helt ut til enden av veien. Herfra er det bare havet og malstrømmen igjen. God tur videre.",
       "tittel_en": "Thank you for travelling with us",
-      "tekst_en": "You have driven from the pilots of Lødingen, past the trolls of Raftsundet, through the war's morning in Svolvær, past the king's cabins in Kabelvåg and the chieftain's hall at Borg, and all the way to the end of the road. From here there is only the sea and the maelstrom left. Safe travels."
+      "tekst_en": "You have driven from the pilots of Lødingen, past the trolls of Raftsundet, through the war's morning in Svolvær, past the king's cabins in Kabelvåg and the chieftain's hall at Borg, and all the way to the end of the road. From here there is only the sea and the maelstrom left. Safe travels.",
+      "lyd": "lyd/t15-17_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-17.mp3"
    }
   }
  ]
