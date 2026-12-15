@@ -4051,6 +4051,30 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     15.51,
+     68.184
+    ]
+   },
+   "properties": {
+    "id": "t15-f1",
+    "navn": "Forlis: «Barøy» 1941",
+    "navn_en": "Shipwreck: the «Barøy», 1941",
+    "kategori": "forlis",
+    "intro": "Dampskipet «Barøy» ble bygd i 1929 og gikk i rute mellom Narvik, Lødingen og Svolvær. I september 1941, midt på natta, ble skipet truffet av en torpedo fra et britisk fly. Det sank på 2 minutter, rundt 2 nautiske mil vest for Tranøy fyr, på andre siden av Vestfjorden herfra. 112 mennesker omkom, blant dem kvinner, barn og 35 tyske soldater. Bare 17 ble reddet av dampskipet «Skjerstad», og de overlevende ble satt i land i Svolvær. Vraket ligger på rundt 300 meters dyp.",
+    "intro_en": "The steamship «Barøy» was built in 1929 and sailed the route between Narvik, Lødingen and Svolvær. In September 1941, in the middle of the night, the ship was hit by a torpedo from a British aircraft. It sank in 2 minutes, about 2 nautical miles west of Tranøy lighthouse, on the other side of Vestfjorden from here. 112 people died, among them women, children and 35 German soldiers. Only 17 were rescued by the steamship «Skjerstad», and the survivors were put ashore in Svolvær. The wreck lies at a depth of about 300 metres.",
+    "kilde": "lokalhistoriewiki.no, «D/S Barøy (1929)»; Store norske leksikon, «hjemmeflåten»; Wikipedia, «SS Barøy (1929)»",
+    "utlos": [
+     16.00615,
+     68.43012
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      15.75525,
      68.53597
     ]
@@ -4147,6 +4171,62 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     15.20749,
+     68.47222
+    ]
+   },
+   "properties": {
+    "id": "t15-f2",
+    "navn": "Forlis: «Nordstjernen» i Raftsundet 1954",
+    "navn_en": "Shipwreck: the «Nordstjernen» in Raftsundet, 1954",
+    "kategori": "forlis",
+    "intro": "Raftsundet er hovedleia for skipene mellom Lofoten og Vesterålen, og hurtigruta går her hver dag. Natt til 22. september 1954 kom det nordgående hurtigruteskipet «Nordstjernen» ut av kurs nord i sundet og traff Seiholmen ved Hanøya. Skipet sank etter 20 minutter, og 5 mennesker omkom.",
+    "intro_en": "Raftsundet is the main shipping lane between Lofoten and Vesterålen, and the coastal express passes here every day. On the night of 22 September 1954 the northbound coastal express ship «Nordstjernen» went off course in the north of the strait and struck the islet of Seiholmen by Hanøya. The ship sank after 20 minutes, and 5 people died.",
+    "kilde": "Wikipedia, «Raftsundet»; Vi Menn / klikk.no, «Hurtigrute-ulykken i 1924» (oversikt over hurtigruteforlis)",
+    "utlos": [
+     15.18097,
+     68.46116
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.98724,
+     68.31317
+    ]
+   },
+   "properties": {
+    "id": "t15-18",
+    "navn": "Kittelsen og Draugen",
+    "navn_en": "Kittelsen and the Draugen",
+    "kategori": "sagn",
+    "intro": "Kunstneren Theodor Kittelsen kom til Lofoten i 1887. Han bodde i 2 år hos søsteren og svogeren på Skomvær fyr, ytterst på Røst. I 1888 tegnet han også her i Raftsundet, fjellene og bygda Digermulen. Tegningene kom ut i bøkene «Fra Lofoten» i 1890 og 1891. Maleren Christian Krohg mente at det var Lofoten som gjorde Kittelsen til den store kunstneren han ble.",
+    "intro_en": "The artist Theodor Kittelsen came to Lofoten in 1887. He lived for 2 years with his sister and brother-in-law at Skomvær lighthouse, at the far end of Røst. In 1888 he also drew here in Raftsundet, the mountains and the village of Digermulen. The drawings were published in the books «From Lofoten» in 1890 and 1891. The painter Christian Krohg believed it was Lofoten that made Kittelsen the great artist he became.",
+    "kilde": "Store norske leksikon, «Theodor Kittelsen»; Nasjonalmuseet, tegninger til «Fra Lofoten I» (1890); Nordnorsk Kunstmuseum / Google Arts & Culture, «Draugen»; Universitetsbiblioteket i Tromsø, «Kittelsen in Lofoten»",
+    "utlos": [
+     15.08325,
+     68.45958
+    ],
+    "radius": 500,
+    "meny": [
+     {
+      "tittel": "Sagn: Draugen",
+      "tekst": "Draugen er gjenferdet etter en som druknet på havet. Ifølge sagnet seiler han i en halv båt, og skriket hans varsler ulykke. Kittelsen tegnet Draugen som et uhyre som stiger opp av sjøen og går løs på en båt i storm. Bildet henger i dag i Nordnorsk Kunstmuseum i Tromsø.",
+      "tittel_en": "Legend: the Draugen",
+      "tekst_en": "The Draugen is the ghost of someone who drowned at sea. According to legend he sails in half a boat, and his scream warns of disaster. Kittelsen drew the Draugen as a monster rising from the sea and attacking a boat in a storm. The picture hangs today in the North Norwegian Art Museum in Tromsø."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      14.97554,
      68.44315
     ]
@@ -4228,6 +4308,30 @@
     ],
     "lyd": "lyd/t15-05.mp3",
     "lyd_en": "lyd/en/t15-05.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.569,
+     68.2325
+    ]
+   },
+   "properties": {
+    "id": "t15-f3",
+    "navn": "Forlis: skipene som sank 4. mars 1941",
+    "navn_en": "Shipwrecks: the ships sunk on 4 March 1941",
+    "kategori": "forlis",
+    "intro": "Under raidet mot Lofoten 4. mars 1941 senket de britiske og norske styrkene 10 skip, til sammen rundt 18 000 tonn. Ett av dem var det tyske dampskipet «Hamburg». Vraket ligger så grunt i Vågan at dykkere i dag kan svømme ut til det fra land. Hurtigruteskipet «Mira» var på vei fra Svolvær til Narvik og ble beskutt av den britiske jageren «Bedouin» utenfor Brettesnes. «Mira» stoppet ikke for varselskuddene, trolig fordi en tysk offiser truet kapteinen med pistol. Skipet sank, og noen av de sårede døde senere.",
+    "intro_en": "During the raid on Lofoten on 4 March 1941 the British and Norwegian forces sank 10 ships, about 18,000 tons in all. One of them was the German steamship «Hamburg». The wreck lies so shallow in Vågan that divers today can swim out to it from the shore. The coastal express ship «Mira» was on her way from Svolvær to Narvik and was fired on by the British destroyer «Bedouin» off Brettesnes. «Mira» did not stop for the warning shots, probably because a German officer threatened the captain with a pistol. The ship sank, and some of the wounded later died.",
+    "kilde": "Wikipedia, «Operation Claymore»; Minnehallen.no, «DS Mira»; Zentacle, «MS Hamburg Wreck»",
+    "utlos": [
+     14.57184,
+     68.2412
+    ],
+    "radius": 500
    }
   },
   {
@@ -4585,6 +4689,30 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     13.431,
+     68.07959
+    ]
+   },
+   "properties": {
+    "id": "t15-f4",
+    "navn": "Forlis: Lofotstormen 1849",
+    "navn_en": "Shipwrecks: the Lofoten storm of 1849",
+    "kategori": "forlis",
+    "intro": "I februar 1849 hadde fiskerne i Lofoten ligget på land i nesten 3 uker på grunn av uvær. Garn og liner sto ute i Vestfjorden og råtnet. Søndag 11. februar løyet det, og tusenvis av fiskere rodde ut i åpne båter. Midt i arbeidet kom stormen tilbake. Høvedsmennene ropte «Kapp bruket!», og mannskapene skar over redskapene for å berge livet. Mellom 300 og 500 mann kom aldri hjem. Ballstad, like sør for her, var et av de største fiskeværene, og svært mange båter la ut derfra. Et mannskap som skulle hjem til Sund i Buksnes, måtte gjennom Nappstraumen. Alle omkom. Noen båter drev helt over Vestfjorden til Kjerringøy.",
+    "intro_en": "In February 1849 the fishermen in Lofoten had been stuck ashore for almost 3 weeks because of bad weather. Nets and lines lay out in Vestfjorden, rotting. On Sunday 11 February the wind dropped, and thousands of fishermen rowed out in open boats. In the middle of the work the storm returned. The skippers shouted «Cut the gear!», and the crews cut through their lines to save their lives. Between 300 and 500 men never came home. Ballstad, just south of here, was one of the biggest fishing villages, and a great many boats set out from there. One crew heading home to Sund in Buksnes had to pass through Nappstraumen. All of them died. Some boats drifted all the way across Vestfjorden to Kjerringøy.",
+    "kilde": "Vi Menn / klikk.no, «Lofotstormen 1849: stormen som kom fra intet»",
+    "utlos": [
+     13.43202,
+     68.13311
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      13.34776,
      68.0353
     ]
@@ -4657,6 +4785,30 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     13.22989,
+     68.08991
+    ]
+   },
+   "properties": {
+    "id": "t15-f5",
+    "navn": "Forlis: livbeltet på Ramberg",
+    "navn_en": "Shipwreck: the life ring at Ramberg",
+    "kategori": "forlis",
+    "intro": "Hurtigruteskipet «St. Svithun» forliste ved Folla på Trøndelagskysten 21. oktober 1962. Skipet var over 10 nautiske mil ute av kurs og gikk på skjæret Oksen sørvest for Nordøyan fyr. Av de 89 om bord omkom 41. Det er den verste hurtigruteulykken i fredstid. I mars 2008, 46 år senere, ble et livbelte fra skipet funnet i fjæra her på Ramberg, rundt 400 kilometer lenger nord. Det har trolig ligget inne i vraket i alle år. I dag står livbeltet på Hurtigrutemuseet på Stokmarknes.",
+    "intro_en": "The coastal express ship «St. Svithun» was wrecked at Folla off the Trøndelag coast on 21 October 1962. The ship was more than 10 nautical miles off course and struck the skerry Oksen southwest of Nordøyan lighthouse. Of the 89 on board, 41 died. It is the worst peacetime accident in the history of the coastal express. In March 2008, 46 years later, a life ring from the ship was found on the shore here at Ramberg, about 400 kilometres further north. It had probably been lying inside the wreck all those years. Today the life ring is on display at the Hurtigruten Museum in Stokmarknes.",
+    "kilde": "Store norske leksikon, «Sanct Svithun»; Vi Menn / klikk.no, «Tabbene kostet 41 liv»",
+    "utlos": [
+     13.26199,
+     68.10373
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      13.08874,
      67.93241
     ]
@@ -4693,6 +4845,38 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     13.0164,
+     67.88968
+    ]
+   },
+   "properties": {
+    "id": "t15-19",
+    "navn": "Sørvågen: telegrafen over malstrømmen",
+    "navn_en": "Sørvågen: the telegraph across the maelstrom",
+    "kategori": "kulturminne",
+    "intro": "Lofottelegrafen fikk stasjon i Sørvågen i 1861, men linja kom ikke videre. Fjell og havstrømmer gjorde det nesten umulig å legge kabel over til Værøy og Røst. I 1906 åpnet derfor et trådløst telegrafsamband mellom Sørvågen og Røst. Det var et av de aller første i verden som var koblet til det vanlige telegrafnettet. I dag er den gamle telegrafstasjonen fra 1914 museum.",
+    "intro_en": "The Lofoten telegraph got a station in Sørvågen in 1861, but the line went no further. Mountains and ocean currents made it almost impossible to lay a cable to Værøy and Røst. So in 1906 a wireless telegraph link opened between Sørvågen and Røst. It was one of the very first in the world connected to the ordinary telegraph network. Today the old telegraph station from 1914 is a museum.",
+    "kilde": "Wikipedia, «Telenor Kystradio» og «Sørvågen»; Teknisk museum, «Lødingen: The Mecca of the telegraph»; Lofoten-info, «Norsk Telemuseum, Sørvågen»; Visit Norway, «Sørvågen Radio – et telemuseum»",
+    "utlos": [
+     13.05007,
+     67.90832
+    ],
+    "radius": 500,
+    "meny": [
+     {
+      "tittel": "Mannen som rodde 60 kilometer",
+      "tekst": "Allerede i 1903 ble de første trådløse meldingene sendt mellom Sørvågen og Røst, via Værøy. Det ble fortalt at på Røst hadde de ennå ingen sender, bare en mottaker. Da signalet fra Sørvågen kom fram, måtte en mann ro rundt 60 kilometer over de farlige strømmene for å si fra at det virket. Da han så folk i Sørvågen, reiste han seg i båten og ropte: «Vi hørte det, vi hørte det!» Prøvene gjorde at myndighetene valgte trådløst samband framfor en kabel gjennom Moskstraumen, som ville kostet rundt 5 ganger så mye.",
+      "tittel_en": "The man who rowed 60 kilometres",
+      "tekst_en": "As early as 1903 the first wireless messages were sent between Sørvågen and Røst, via Værøy. The story goes that Røst still had no transmitter, only a receiver. When the signal from Sørvågen came through, a man had to row about 60 kilometres across the dangerous currents to report that it worked. When he saw people in Sørvågen, he stood up in the boat and shouted: «We heard it, we heard it!» The trial led the authorities to choose a wireless link rather than a cable through Moskstraumen, which would have cost about 5 times as much."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      12.77755,
      67.81015
     ]
@@ -4704,7 +4888,7 @@
     "kategori": "sagn",
     "intro": "Ytterst ute, mellom Lofotodden og øya Mosken, ligger Moskstraumen. Du ser den ikke fra veien, men den har skremt sjøfolk i flere hundre år og satt spor i verdenslitteraturen.",
     "intro_en": "Far out, between Lofotodden and the island of Mosken, lies Moskstraumen. You cannot see it from the road, but it has frightened sailors for hundreds of years and left its mark on world literature.",
-    "kilde": "Store norske leksikon, «Moskstraumen» og «malstrøm»; Wikipedia, «Moskstraumen»",
+    "kilde": "Store norske leksikon, «Moskstraumen» og «malstrøm»; Wikipedia, «Moskstraumen»; Asbjørnsen og Moe, «Skarvene fra Utrøst»; lofoten.com, «The legend of the cormorants from Utrøst»",
     "utlos": [
      13.0392,
      67.90185
@@ -4719,6 +4903,12 @@
       "tekst_en": "Olaus Magnus drew the maelstrom on his map Carta Marina in 1539 and thought it stronger than Charybdis in the Mediterranean. Petter Dass wrote about it. In 1841 Edgar Allan Poe wrote the story «A Descent into the Maelström», which is how the word maelstrom entered English. Jules Verne sent the submarine Nautilus into the whirlpool in 1870, and Captain Ahab mentions it in «Moby-Dick». The writers relied on older sources that exaggerated wildly. In reality Moskstraumen is a powerful tidal current, and Saltstraumen near Bodø is stronger.",
       "lyd": "lyd/t15-16_1.mp3",
       "lyd_en": "lyd/en/t15-16_1.mp3"
+     },
+     {
+      "tittel": "Sagn: Utrøst – øya bak havet",
+      "tekst": "Ute i havet bak Røst skal det ligge en skjult øy, Utrøst. Der er det grønne enger, kornåkrer og mat og drikke som aldri tar slutt. Du kommer bare dit ved et tilfelle, helst i uvær, og når du drar, forsvinner øya. Asbjørnsen og Moe skrev ned sagnet om Isak, en fattig fisker fra Værøy. En dag ble han tatt av storm langt ute på havet. Han hørte et fryktelig skrik og trodde det var Draugen. Så så han 3 skarver på en tømmerstokk. Til slutt drev båten i land på Utrøst. Der bodde en liten mann med skjegg, og sønnene hans var de 3 skarvene. De tok Isak med på fiske, og fangstene ble enorme. Han kom hjem med fisk og mel, solgte fisken i Bergen og fikk råd til en ny jekt. Etterpå lette han etter Utrøst igjen, men så bare åpent hav.",
+      "tittel_en": "Legend: Utrøst – the island beyond the sea",
+      "tekst_en": "Out in the sea beyond Røst there is said to be a hidden island, Utrøst. There are green meadows, fields of grain, and food and drink that never run out. You only get there by chance, usually in a storm, and when you leave, the island vanishes. Asbjørnsen and Moe wrote down the legend of Isak, a poor fisherman from Værøy. One day he was caught by a storm far out at sea. He heard a terrible scream and thought it was the Draugen. Then he saw 3 cormorants on a log. In the end the boat drifted ashore on Utrøst. A small bearded man lived there, and his sons were the 3 cormorants. They took Isak fishing, and the catches were enormous. He came home with fish and flour, sold the fish in Bergen and could afford a new trading boat. Afterwards he looked for Utrøst again, but saw only open sea."
      }
     ],
     "lyd": "lyd/t15-16.mp3",
