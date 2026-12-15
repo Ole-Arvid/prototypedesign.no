@@ -4768,6 +4768,89 @@
     "lyd": "lyd/t15-17.mp3",
     "lyd_en": "lyd/en/t15-17.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.41921,
+     68.09088
+    ]
+   },
+   "properties": {
+    "id": "t15-h1",
+    "navn": "Hule: Storbåthellaren",
+    "navn_en": "Cave: Storbåthellaren",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "Rundt 3 kilometer fra veien, i fjellsida mot Nappstraumen, ligger Storbåthellaren. Her er det eldste sikre sporet etter mennesker i hele Lofoten funnet. I bunnlaget av helleren ligger spor helt tilbake til overgangen mellom eldre og yngre steinalder. Helleren er fredet, så la alt ligge.",
+    "intro_en": "About 3 kilometres from the road, in the hillside above Nappstraumen, lies Storbåthellaren. The oldest certain trace of people in the whole of Lofoten has been found here. In the bottom layer of the rock shelter there are traces going back to the transition between the early and late Stone Age. The shelter is protected, so leave everything where it is.",
+    "kilde": "Tromura 2025, «Arkeologi langs Hålogalandsvegen: kunnskapsstatus og problemstillinger» (UiT); Kartverket, stedsnavn",
+    "utlos": [
+     13.36849,
+     68.12253
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.32849,
+     68.02305
+    ]
+   },
+   "properties": {
+    "id": "t15-h2",
+    "navn": "Hule: Hessura",
+    "navn_en": "Cave: Hessura",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "Ved Nusfjord ligger Hessura, en hule inne i ei steinur. I 2011 ble det funnet malte figurer her. Den er en av flere huler i Lofoten der folk i forhistorisk tid malte på veggene langt inne i mørket.",
+    "intro_en": "Near Nusfjord lies Hessura, a cave inside a boulder scree. In 2011 painted figures were found here. It is one of several caves in Lofoten where people in prehistoric times painted on the walls deep inside the darkness.",
+    "kilde": "Rock Art Scandinavia, oversikt over malte huler i Nordland; Kartverket, stedsnavn",
+    "utlos": [
+     13.34681,
+     68.07474
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.84712,
+     67.84851
+    ]
+   },
+   "properties": {
+    "id": "t15-h3",
+    "navn": "Hule: Kollhellaren i Refsvika",
+    "navn_en": "Cave: Kollhellaren at Refsvika",
+    "kategori": "hule",
+    "poi": true,
+    "intro": "På yttersida av Moskenesøya, uten vei, ligger Kollhellaren, også kalt Refsvikhula. Den er rundt 115 meter dyp, 50 meter høy og formet som et kors med to åpninger. I 1987 ble det funnet malerier på veggene. De regnes for å være 3000 til 4000 år gamle.",
+    "intro_en": "On the outer side of Moskenesøya, with no road, lies Kollhellaren, also called Refsvikhula. It is about 115 metres deep, 50 metres high and shaped like a cross with two openings. In 1987 paintings were found on the walls. They are thought to be 3000 to 4000 years old.",
+    "kilde": "Showcaves.com, «Refsvikhula»; Nordnorge.com, «Through the maelstrom to the Refsvikhula cave»; Rock Art Scandinavia, oversikt over malte huler i Nordland",
+    "utlos": [
+     13.08327,
+     67.92834
+    ],
+    "radius": 500,
+    "meny": [
+     {
+      "tittel": "Hulene med malerier i mørket",
+      "tekst": "Kollhellaren var den første, men siden er det funnet malerier i flere huler i Lofoten: Helvete på Røst i 1992, Sanden-hula på Værøy i 1994, Bukkhammarhula i Moskenes i 2001 og Hessura i Flakstad i 2011. De fleste er helt mørke innerst. Folk samlet seg trolig til seremonier i hulene for flere tusen år siden. Du kommer til Kollhellaren med båt fra Reine eller Moskenes, gjennom Moskstraumen, og så går du rundt en halv time fra Refsvika. Ikke rør maleriene, for selv svette fra fingrene kan ødelegge dem.",
+      "tittel_en": "The caves with paintings in the dark",
+      "tekst_en": "Kollhellaren was the first, but since then paintings have been found in several caves in Lofoten: Helvete on Røst in 1992, the Sanden cave on Værøy in 1994, the Bukkhammar cave in Moskenes in 2001 and Hessura in Flakstad in 2011. Most are completely dark at the back. People probably gathered in the caves for ceremonies thousands of years ago. You reach Kollhellaren by boat from Reine or Moskenes, through Moskstraumen, and then walk for about half an hour from Refsvika. Do not touch the paintings, for even sweat from your fingers can damage them."
+     }
+    ]
+   }
   }
  ]
 }
