@@ -4067,7 +4067,9 @@
      16.00615,
      68.43012
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-f1.mp3",
+    "lyd_en": "lyd/en/t15-f1.mp3"
    }
   },
   {
@@ -4187,7 +4189,9 @@
      15.18097,
      68.46116
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-f2.mp3",
+    "lyd_en": "lyd/en/t15-f2.mp3"
    }
   },
   {
@@ -4217,9 +4221,13 @@
       "tittel": "Sagn: Draugen",
       "tekst": "Draugen er gjenferdet etter en som druknet på havet. Ifølge sagnet seiler han i en halv båt, og skriket hans varsler ulykke. Kittelsen tegnet Draugen som et uhyre som stiger opp av sjøen og går løs på en båt i storm. Bildet henger i dag i Nordnorsk Kunstmuseum i Tromsø.",
       "tittel_en": "Legend: the Draugen",
-      "tekst_en": "The Draugen is the ghost of someone who drowned at sea. According to legend he sails in half a boat, and his scream warns of disaster. Kittelsen drew the Draugen as a monster rising from the sea and attacking a boat in a storm. The picture hangs today in the North Norwegian Art Museum in Tromsø."
+      "tekst_en": "The Draugen is the ghost of someone who drowned at sea. According to legend he sails in half a boat, and his scream warns of disaster. Kittelsen drew the Draugen as a monster rising from the sea and attacking a boat in a storm. The picture hangs today in the North Norwegian Art Museum in Tromsø.",
+      "lyd": "lyd/t15-18_1.mp3",
+      "lyd_en": "lyd/en/t15-18_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-18.mp3",
+    "lyd_en": "lyd/en/t15-18.mp3"
    }
   },
   {
@@ -4331,7 +4339,9 @@
      14.57184,
      68.2412
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-f3.mp3",
+    "lyd_en": "lyd/en/t15-f3.mp3"
    }
   },
   {
@@ -4705,7 +4715,9 @@
      13.43202,
      68.13311
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-f4.mp3",
+    "lyd_en": "lyd/en/t15-f4.mp3"
    }
   },
   {
@@ -4801,7 +4813,9 @@
      13.26199,
      68.10373
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-f5.mp3",
+    "lyd_en": "lyd/en/t15-f5.mp3"
    }
   },
   {
@@ -4867,9 +4881,13 @@
       "tittel": "Mannen som rodde 60 kilometer",
       "tekst": "Allerede i 1903 ble de første trådløse meldingene sendt mellom Sørvågen og Røst, via Værøy. Det ble fortalt at på Røst hadde de ennå ingen sender, bare en mottaker. Da signalet fra Sørvågen kom fram, måtte en mann ro rundt 60 kilometer over de farlige strømmene for å si fra at det virket. Da han så folk i Sørvågen, reiste han seg i båten og ropte: «Vi hørte det, vi hørte det!» Prøvene gjorde at myndighetene valgte trådløst samband framfor en kabel gjennom Moskstraumen, som ville kostet rundt 5 ganger så mye.",
       "tittel_en": "The man who rowed 60 kilometres",
-      "tekst_en": "As early as 1903 the first wireless messages were sent between Sørvågen and Røst, via Værøy. The story goes that Røst still had no transmitter, only a receiver. When the signal from Sørvågen came through, a man had to row about 60 kilometres across the dangerous currents to report that it worked. When he saw people in Sørvågen, he stood up in the boat and shouted: «We heard it, we heard it!» The trial led the authorities to choose a wireless link rather than a cable through Moskstraumen, which would have cost about 5 times as much."
+      "tekst_en": "As early as 1903 the first wireless messages were sent between Sørvågen and Røst, via Værøy. The story goes that Røst still had no transmitter, only a receiver. When the signal from Sørvågen came through, a man had to row about 60 kilometres across the dangerous currents to report that it worked. When he saw people in Sørvågen, he stood up in the boat and shouted: «We heard it, we heard it!» The trial led the authorities to choose a wireless link rather than a cable through Moskstraumen, which would have cost about 5 times as much.",
+      "lyd": "lyd/t15-19_1.mp3",
+      "lyd_en": "lyd/en/t15-19_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-19.mp3",
+    "lyd_en": "lyd/en/t15-19.mp3"
    }
   },
   {
@@ -4908,7 +4926,9 @@
       "tittel": "Sagn: Utrøst – øya bak havet",
       "tekst": "Ute i havet bak Røst skal det ligge en skjult øy, Utrøst. Der er det grønne enger, kornåkrer og mat og drikke som aldri tar slutt. Du kommer bare dit ved et tilfelle, helst i uvær, og når du drar, forsvinner øya. Asbjørnsen og Moe skrev ned sagnet om Isak, en fattig fisker fra Værøy. En dag ble han tatt av storm langt ute på havet. Han hørte et fryktelig skrik og trodde det var Draugen. Så så han 3 skarver på en tømmerstokk. Til slutt drev båten i land på Utrøst. Der bodde en liten mann med skjegg, og sønnene hans var de 3 skarvene. De tok Isak med på fiske, og fangstene ble enorme. Han kom hjem med fisk og mel, solgte fisken i Bergen og fikk råd til en ny jekt. Etterpå lette han etter Utrøst igjen, men så bare åpent hav.",
       "tittel_en": "Legend: Utrøst – the island beyond the sea",
-      "tekst_en": "Out in the sea beyond Røst there is said to be a hidden island, Utrøst. There are green meadows, fields of grain, and food and drink that never run out. You only get there by chance, usually in a storm, and when you leave, the island vanishes. Asbjørnsen and Moe wrote down the legend of Isak, a poor fisherman from Værøy. One day he was caught by a storm far out at sea. He heard a terrible scream and thought it was the Draugen. Then he saw 3 cormorants on a log. In the end the boat drifted ashore on Utrøst. A small bearded man lived there, and his sons were the 3 cormorants. They took Isak fishing, and the catches were enormous. He came home with fish and flour, sold the fish in Bergen and could afford a new trading boat. Afterwards he looked for Utrøst again, but saw only open sea."
+      "tekst_en": "Out in the sea beyond Røst there is said to be a hidden island, Utrøst. There are green meadows, fields of grain, and food and drink that never run out. You only get there by chance, usually in a storm, and when you leave, the island vanishes. Asbjørnsen and Moe wrote down the legend of Isak, a poor fisherman from Værøy. One day he was caught by a storm far out at sea. He heard a terrible scream and thought it was the Draugen. Then he saw 3 cormorants on a log. In the end the boat drifted ashore on Utrøst. A small bearded man lived there, and his sons were the 3 cormorants. They took Isak fishing, and the catches were enormous. He came home with fish and flour, sold the fish in Bergen and could afford a new trading boat. Afterwards he looked for Utrøst again, but saw only open sea.",
+      "lyd": "lyd/t15-16_2.mp3",
+      "lyd_en": "lyd/en/t15-16_2.mp3"
      }
     ],
     "lyd": "lyd/t15-16.mp3",
