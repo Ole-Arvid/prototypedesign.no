@@ -4530,6 +4530,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     10.4836,
+     61.1077
+    ]
+   },
+   "properties": {
+    "id": "t16-s3",
+    "navn": "Severdighet: Maihaugen på Lillehammer",
+    "navn_en": "Sight: Maihaugen in Lillehammer",
+    "intro": "Maihaugen er et av de største friluftsmuseene i Norge. Tannlegen Anders Sandvig samlet gamle hus og gårdstun fra hele Gudbrandsdalen. I 1904 kjøpte Lillehammer samlingen hans og satte av området på Maihaugen til museet. Her står også Garmo stavkirke, som ble tatt ned i Lom og satt opp igjen på Maihaugen i 1920 og 1921.",
+    "intro_en": "Maihaugen is one of the largest open-air museums in Norway. The dentist Anders Sandvig collected old houses and farmsteads from all over Gudbrandsdalen. In 1904 the town of Lillehammer bought his collection and set aside the area at Maihaugen for the museum. Here also stands Garmo stave church, which was taken down in Lom and re-erected at Maihaugen in 1920 and 1921.",
+    "kilde": "Statens vegvesen, severdighetsskilt; Store norske leksikon, «Maihaugen»; Wikipedia, «Maihaugen»",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     10.44004,
+     61.10282
+    ],
+    "radius": 600
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      10.179921,
      61.494049
     ]
@@ -4549,6 +4574,31 @@
     "radius": 600,
     "poi": true,
     "lyd": "lyd/t16-b1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.173,
+     61.50934
+    ]
+   },
+   "properties": {
+    "id": "t16-s4",
+    "navn": "Severdighet: Ringebu stavkirke",
+    "navn_en": "Sight: Ringebu stave church",
+    "intro": "Ringebu stavkirke ble bygd rundt 1220 og er en av de 28 stavkirkene som er bevart i Norge, og en av de største. Rundt 1630 ble kirka bygd om og utvidet, og det røde tårnet ble ferdig i 1631. Inngangsportalen er skåret ut i dragestil.",
+    "intro_en": "Ringebu stave church was built around 1220 and is one of the 28 stave churches preserved in Norway, and one of the largest. Around 1630 the church was rebuilt and extended, and the red tower was completed in 1631. The entrance portal is carved in the dragon style.",
+    "kilde": "Statens vegvesen, severdighetsskilt; Store norske leksikon, «Ringebu stavkirke»; Pilegrimsleden, «Ringebu stavkirke»; Visit Norway",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     10.17372,
+     61.4977
+    ],
+    "radius": 600
    }
   },
   {

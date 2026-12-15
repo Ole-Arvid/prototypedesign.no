@@ -4297,6 +4297,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     14.71815,
+     68.29618
+    ]
+   },
+   "properties": {
+    "id": "t15-s2",
+    "navn": "Severdighet: Austnesfjorden",
+    "navn_en": "Sight: Austnesfjorden",
+    "intro": "Rasteplassen ved Austnesfjorden, sør for Sildpollen, er en av stoppene på Nasjonal turistveg Lofoten. En flytebrygge av tre går ut i vannet, og herfra ser du fjellene rundt fjorden og det lille Sildpollneset kapell ute på neset.",
+    "intro_en": "The rest area by Austnesfjorden, south of Sildpollen, is one of the stops on the Norwegian Scenic Route Lofoten. A floating wooden walkway leads out onto the water, and from here you can see the mountains around the fjord and the little Sildpollneset chapel out on the headland.",
+    "kilde": "Statens vegvesen, Nasjonale turistveger; Visit Lofoten, «Nasjonal turistveg Lofoten»",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     14.70998,
+     68.31154
+    ],
+    "radius": 600
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      14.56363,
      68.23525
     ]
@@ -4430,6 +4455,31 @@
     ],
     "lyd": "lyd/t15-tm.mp3",
     "lyd_en": "lyd/en/t15-tm.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.48323,
+     68.21572
+    ]
+   },
+   "properties": {
+    "id": "t15-s3",
+    "navn": "Severdighet: Lofotkatedralen i Kabelvåg",
+    "navn_en": "Sight: The Lofoten Cathedral in Kabelvåg",
+    "intro": "Den store trekirka ved veien inn til Kabelvåg er Vågan kirke, som folk kaller Lofotkatedralen. Den har stått her siden 1898. Kirka ble bygd så stor fordi det kom tusenvis av fiskere til Vågan under Lofotfisket, og de skulle også få plass.",
+    "intro_en": "The large wooden church by the road into Kabelvåg is Vågan church, known as the Lofoten Cathedral. It has stood here since 1898. The church was built so large because thousands of fishermen came to Vågan for the Lofoten fishery, and they needed room too.",
+    "kilde": "Statens vegvesen, severdighetsskilt; Nordnorge.com, «Nasjonal turistveg Lofoten»; Kirkesøk",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     14.51232,
+     68.22257
+    ],
+    "radius": 600
    }
   },
   {
@@ -4619,6 +4669,31 @@
     ],
     "lyd": "lyd/t15-09.mp3",
     "lyd_en": "lyd/en/t15-09.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.82966,
+     68.26302
+    ]
+   },
+   "properties": {
+    "id": "t15-s4",
+    "navn": "Severdighet: Torvdalshalsen",
+    "navn_en": "Sight: Torvdalshalsen",
+    "intro": "Rasteplassen på Torvdalshalsen er en stopp på Nasjonal turistveg Lofoten. Herfra er det vid utsikt over Vestvågøya, og vindskjermer og benker gir ly for været.",
+    "intro_en": "The rest area at Torvdalshalsen is a stop on the Norwegian Scenic Route Lofoten. From here there is a wide view over the island of Vestvågøy, and windscreens and benches give shelter from the weather.",
+    "kilde": "Statens vegvesen, Nasjonale turistveger; Visit Lofoten, «Nasjonal turistveg Lofoten»",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     13.83186,
+     68.27629
+    ],
+    "radius": 600
    }
   },
   {
@@ -4874,6 +4949,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     13.16616,
+     67.96303
+    ]
+   },
+   "properties": {
+    "id": "t15-s5",
+    "navn": "Severdighet: Akkarvikodden",
+    "navn_en": "Sight: Akkarvikodden",
+    "intro": "Akkarvikodden er en rasteplass på Nasjonal turistveg Lofoten, tegnet av arkitektkontoret Manthey Kula og ferdig i 2009. Møblene er av granitt, utsikten går over havet mot sørøst, og toalettbygget er formet som de bratte fjellene rundt.",
+    "intro_en": "Akkarvikodden is a rest area on the Norwegian Scenic Route Lofoten, designed by the architects Manthey Kula and finished in 2009. The furniture is made of granite, the view stretches over the sea to the south-east, and the toilet building is shaped like the steep mountains around it.",
+    "kilde": "Statens vegvesen, Nasjonale turistveger; Visit Lofoten, «Nasjonal turistveg Lofoten»; Nasjonale turistveger, «Manthey Kula»",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     13.18167,
+     67.97424
+    ],
+    "radius": 600
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      13.08874,
      67.93241
     ]
@@ -4903,6 +5003,31 @@
     ],
     "lyd": "lyd/t15-15.mp3",
     "lyd_en": "lyd/en/t15-15.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.08583,
+     67.92838
+    ]
+   },
+   "properties": {
+    "id": "t15-s6",
+    "navn": "Severdighet: Reinehalsen",
+    "navn_en": "Sight: Reinehalsen",
+    "intro": "Reinehalsen ved foten av Reinebringen er en stopp på Nasjonal turistveg Lofoten. Herfra ser du ned på fiskeværet Reine og fjorden, et av de mest fotograferte motivene i hele Lofoten.",
+    "intro_en": "Reinehalsen at the foot of Reinebringen is a stop on the Norwegian Scenic Route Lofoten. From here you look down on the fishing village of Reine and the fjord, one of the most photographed views in all of Lofoten.",
+    "kilde": "Statens vegvesen, Nasjonale turistveger; Visit Lofoten, «Nasjonal turistveg Lofoten»",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     13.07675,
+     67.93965
+    ],
+    "radius": 600
    }
   },
   {
