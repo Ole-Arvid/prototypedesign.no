@@ -25,8 +25,7 @@
   "sted_en": "Gjerpen, Skien",
   "fylke": "Telemark",
   "kilder": "Gamle Gjerpen (gamlegjerpen.no), Terje Christensen: Gjerpen bygds historie, Gjerpen kirkebok, Riksantikvaren, Kartverket. Stien er merket av Skien Turlag (DNT).",
-  "kilder_en": "Gamle Gjerpen (gamlegjerpen.no), Terje Christensen: Gjerpen bygds historie, Gjerpen parish register, Riksantikvaren, Kartverket. The trail is marked by Skien Turlag (DNT).",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "kilder_en": "Gamle Gjerpen (gamlegjerpen.no), Terje Christensen: Gjerpen bygds historie, Gjerpen parish register, Riksantikvaren, Kartverket. The trail is marked by Skien Turlag (DNT)."
  },
  {
   "id": "tur2",
@@ -80,8 +79,7 @@
   "sted_en": "Gjerpen, Skien",
   "fylke": "Telemark",
   "kilder": "Riksantikvaren (Kulturminnesøk), Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Nasjonalbiblioteket (gamle aviser), Gjerpen historielag, forvaltningsplanen for Børsesjø naturreservat.",
-  "kilder_en": "Riksantikvaren (Kulturminnesøk), Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, the National Library (old newspapers), Gjerpen historielag, the management plan for Børsesjø nature reserve.",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "kilder_en": "Riksantikvaren (Kulturminnesøk), Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, the National Library (old newspapers), Gjerpen historielag, the management plan for Børsesjø nature reserve."
  },
  {
   "id": "tur3",
@@ -109,8 +107,7 @@
   "sted_en": "Gjerpen, Skien",
   "fylke": "Telemark",
   "kilder": "Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Riksantikvaren, Visit Telemark, Kartverket. Stien er merket av Skien Turlag (DNT).",
-  "kilder_en": "Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Riksantikvaren, Visit Telemark, Kartverket. The trail is marked by Skien Turlag (DNT).",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "kilder_en": "Terje Christensen: Gjerpen bygds historie, Gamle Gjerpen, Riksantikvaren, Visit Telemark, Kartverket. The trail is marked by Skien Turlag (DNT)."
  },
  {
   "id": "tur4",
@@ -138,8 +135,7 @@
   "sted_en": "Kongsberg",
   "fylke": "Buskerud",
   "kilder": "Lågdalsmuseet og lokalhistoriewiki.no (Kulturminneløypa), Riksantikvaren, Store norske leksikon, Kartverket. Stien er skiltet av Kongsberg og Omegns Turistforening (DNT) og Kongsberg kommune.",
-  "kilder_en": "Lågdalsmuseet and lokalhistoriewiki.no (the heritage trail), Riksantikvaren, Store norske leksikon, Kartverket. The trail is signposted by the Kongsberg Trekking Association (DNT) and Kongsberg municipality.",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "kilder_en": "Lågdalsmuseet and lokalhistoriewiki.no (the heritage trail), Riksantikvaren, Store norske leksikon, Kartverket. The trail is signposted by the Kongsberg Trekking Association (DNT) and Kongsberg municipality."
  },
  {
   "id": "tur5",
@@ -196,8 +192,7 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur6.mp3",
   "lyd_en": "lyd/en/om-tur6.mp3",
-  "km_ingen": "Riksantikvaren har ingen registrerte kulturminner innen 600 meter fra stien (sjekket 14.12.2026).",
-  "forlis_ingen": "Ingen kjente forlis i Lysefjorden ved Preikestolen er funnet. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "km_ingen": "Riksantikvaren har ingen registrerte kulturminner innen 600 meter fra stien (sjekket 14.12.2026)."
  },
  {
   "id": "tur7",
@@ -225,8 +220,7 @@
   "kilder_en": "Riksantikvaren (Kulturminnesøk), Kartverket, the National Library of Norway (the newspapers Varden 1882, Fremskridt 1897, Telemarksposten 1924, Norig 1914–1928, Skotfos Avis 1929), Seljord local history society, Seljord municipality, Visit Telemark, Skagerak Kraft. The trails are marked by the local trekking associations.",
   "fliser": "lokal",
   "lyd": "lyd/om-tur7.mp3",
-  "lyd_en": "lyd/en/om-tur7.mp3",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "lyd_en": "lyd/en/om-tur7.mp3"
  },
  {
   "id": "tur8",
@@ -254,8 +248,7 @@
   "kilder_en": "M. B. Landstad, Tov and Kjetil A. Flatin, Moltke Moe (National Library of Norway), Riksantikvaren (Kulturminnesøk), Kartverket, Seljord local history society, Seljord municipality, Skagerak Kraft. The trail is marked by DNT Telemark.",
   "fliser": "lokal",
   "lyd": "lyd/om-tur8.mp3",
-  "lyd_en": "lyd/en/om-tur8.mp3",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "lyd_en": "lyd/en/om-tur8.mp3"
  },
  {
   "id": "tur9",
@@ -283,8 +276,7 @@
   "kilder_en": "Kjell Kleivane (Regional State Archives in Kongsberg), Alf Mostue and the history society walk in Brekkeskogen in the yearbooks of Notodden historielag 1994, 1995, 2000 and 2014; Kjetil A. Flatin (1923) and Ketil Kvaale (1937) in the yearbook of the history society for Telemark and Grenland; Folk fraa gamle dagar (1916); the National Archives of Norway; Riksantikvaren; Kartverket. Read via the National Library of Norway.",
   "fliser": "lokal",
   "lyd": "lyd/om-tur9.mp3",
-  "lyd_en": "lyd/en/om-tur9.mp3",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "lyd_en": "lyd/en/om-tur9.mp3"
  },
  {
   "id": "tur10",
@@ -340,8 +332,7 @@
   "kilder_en": "Streif langs Sogevegen (2023); Blefjell (2004) after Svein T. Lande (1961); Kjell Kleivane in the Notodden history society yearbook 2014; Kjetil A. Flatin (1923); Geological Survey of Norway bedrock map; Riksantikvaren; Kartverket. Read via the National Library of Norway.",
   "lyd": "lyd/om-tur11.mp3",
   "fliser": "lokal",
-  "lyd_en": "lyd/en/om-tur11.mp3",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "lyd_en": "lyd/en/om-tur11.mp3"
  },
  {
   "id": "tur12",
@@ -369,8 +360,7 @@
   "kilder_en": "Kartverket (National elevation model, hiking routes, county maps); Riksantikvaren (Kulturminnesøk); Torgeir Strand, STT yearbook 1977–78; Gjerpen historical society; Varden 1959 (gamlegjerpen.no); Per Storemyr (2023); Geological Survey of Norway; Siljan historielag (1995).",
   "fliser": "lokal",
   "lyd": "lyd/om-tur12.mp3",
-  "lyd_en": "lyd/en/om-tur12.mp3",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "lyd_en": "lyd/en/om-tur12.mp3"
  },
  {
   "id": "tur13",
@@ -398,8 +388,7 @@
   "kilder_en": "skisprungschanzen.com; DNT Kjentmannsmerket Notodden; Notodden history society yearbooks 2005 and 2014; Lifjell: birds and mammals (1981); heddalstavkirke.no; Store norske leksikon; lokalhistoriewiki.no; Geological Survey of Norway; Riksantikvaren; Kartverket. Read via the National Library of Norway.",
   "lyd": "lyd/om-tur13.mp3",
   "lyd_en": "lyd/en/om-tur13.mp3",
-  "fliser": "lokal",
-  "forlis_ingen": "Ingen kjente forlis eller skipsvrak i nærheten. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "fliser": "lokal"
  },
  {
   "id": "tur14",
@@ -427,8 +416,7 @@
   "kilder_en": "Kartverket (National elevation model, hiking routes, place names); Riksantikvaren, Kulturminnesøk and listing documentation for Femundshytten; Store norske leksikon; lokalhistoriewiki.no; Geological Survey of Norway; Fleire sagn frå fjellheimen (2006); Stor-Hans: eneboeren i Femundsmarka (1996); Bjarne Grandum in Årbok for Nord-Østerdalen; NRK",
   "lyd": "lyd/om-tur14.mp3",
   "lyd_en": "lyd/en/om-tur14.mp3",
-  "fliser": "lokal",
-  "forlis_ingen": "Ingen kjente forlis på Femunden ved turen er funnet. Riksantikvarens kulturminnesøk har ingen skipsfunn innen 5 km fra ruta (sjekket desember 2026)."
+  "fliser": "lokal"
  },
  {
   "id": "tur15",
