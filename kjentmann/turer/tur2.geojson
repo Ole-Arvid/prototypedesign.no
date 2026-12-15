@@ -2400,11 +2400,37 @@
       "tekst_en": "The ice on Børsesjø was useful too. From 1874 the owners sold ice cut from the lake. From the 1880s right up to the 1960s, harness races were driven on the ice. In 1910 they used eight horses just to clear the track of fresh snow. And in 1957 the farmers got their own plant for treating straw with lye beside the lake, but from 1983 they were no longer allowed to let the rinse water out into the lake.",
       "lyd": "lyd/t2-01b_6.mp3",
       "lyd_en": "lyd/en/t2-01b_6.mp3"
+     },
+     {
+      "tittel": "Skurken i vannet: Nøkken",
+      "tekst": "Børsesjø var lenge en grunn sjø med mye siv, og i slike vann mente folk i gamle dager at nøkken holdt til. Presten og sagnsamleren Andreas Faye skrev i 1833 at det fantes nøkker i de fleste vann og elver. Nøkken ville ha et menneske som offer hvert år. Når noen skulle drukne, kunne folk høre ham rope hult og fælt fra vannet. Han kunne skape seg om til alt mulig: en halv båt i vannet, en halv hest på stranda, eller gull og fine ting. Den som rørte ved det, kom i hans makt, og særlig var han ute etter små barn. Farlig var han bare etter at sola hadde gått ned. Gikk du forbi vannet om kvelden, skulle du derfor si: «Nykk, nykk, nål i vatn! Jomfru Maria kastet stål i vatn! Du søkk, eg flyt!» Stål var det nøkken var redd for. Faye forteller også om en nøkk i Sundsfossen i Gjerstad, som fikk båtene til å kantre. En prest lot fire sterke karer ro ham opp gjennom fossen. Øverst grep han ned i vannet og dro opp et svart vesen som lignet en liten svart hund. Han holdt det fast mellom føttene og manet det inn i ei steinur. Etter det druknet ingen flere i fossen.",
+      "tittel_en": "The villain in the water: the Nøkk",
+      "tekst_en": "Børsesjø was long a shallow lake full of reeds, and in lakes like this people in the old days believed the nøkk, the water spirit, lived. The priest and legend collector Andreas Faye wrote in 1833 that there were nøkks in most lakes and rivers. The nøkk wanted a human sacrifice every year. When someone was about to drown, people could hear him call out hollow and horrible from the water. He could change into anything: half a boat in the water, half a horse on the shore, or gold and fine things. Whoever touched them fell into his power, and he was especially after small children. He was only dangerous after sunset. So if you passed the water in the evening, you were to say: «Nøkk, nøkk, needle in the water! The Virgin Mary threw steel in the water! You sink, I float!» Steel was what the nøkk feared. Faye also tells of a nøkk in the Sundsfossen falls in Gjerstad, who made the boats capsize. A priest had four strong men row him up through the falls. At the top he reached into the water and pulled up a black creature that looked like a little black dog. He held it fast between his feet and banished it into a scree. After that no one else drowned in the falls."
      }
     ],
-    "kilde": "Tidligere chat «Vannstand i Børsesjøen» (prosjektet LIDAR Kulturminner, Vannhøyder, 12.12.2026) med avisreferanser: Morgenbladet 6.7.1844 og 18.5.1855, Correspondenten juni 1847, Fremskridt og Bratsberg Amtstidende mai 1896, Varden, Norig og Telemark Arbeiderblad 1928–1946; Kragerø Tidende 11.3.1885 og Tunsbergeren 12.3.1885 (brødrene Paulsen, 4000–5000 tilskuere); Morgenbladet 9., 10. og 12.2.1910 og Norsk idrætsblad 1910 (skøyte- og travløp 1910); Gjerpen historielag 8.6.2022 (kanalen 1853–54); forvaltningsplan for Børsesjø naturreservat 2005; Skien kommune; Visit Telemark",
+    "kilde": "Tidligere chat «Vannstand i Børsesjøen» (prosjektet LIDAR Kulturminner, Vannhøyder, 12.12.2026) med avisreferanser: Morgenbladet 6.7.1844 og 18.5.1855, Correspondenten juni 1847, Fremskridt og Bratsberg Amtstidende mai 1896, Varden, Norig og Telemark Arbeiderblad 1928–1946; Kragerø Tidende 11.3.1885 og Tunsbergeren 12.3.1885 (brødrene Paulsen, 4000–5000 tilskuere); Morgenbladet 9., 10. og 12.2.1910 og Norsk idrætsblad 1910 (skøyte- og travløp 1910); Gjerpen historielag 8.6.2022 (kanalen 1853–54); forvaltningsplan for Børsesjø naturreservat 2005; Skien kommune; Visit Telemark; Andreas Faye, «Norske Sagn» (1833), kapittelet «Nøkken», Nasjonalbiblioteket nb.no",
     "lyd": "lyd/t2-01b.mp3",
     "lyd_en": "lyd/en/t2-01b.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6188,
+     59.2216
+    ]
+   },
+   "properties": {
+    "id": "t2-rv-nokk",
+    "navn": "Skurken i vannet: Nøkken i Børsesjø",
+    "navn_en": "The villain in the water: the Nøkk of Børsesjø",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Børsesjø var lenge en grunn sjø med mye siv, og i slike vann mente folk i gamle dager at nøkken holdt til. Presten og sagnsamleren Andreas Faye skrev i 1833 at det fantes nøkker i de fleste vann og elver. Nøkken ville ha et menneske som offer hvert år. Når noen skulle drukne, kunne folk høre ham rope hult og fælt fra vannet. Han kunne skape seg om til alt mulig: en halv båt i vannet, en halv hest på stranda, eller gull og fine ting. Den som rørte ved det, kom i hans makt, og særlig var han ute etter små barn. Farlig var han bare etter at sola hadde gått ned. Gikk du forbi vannet om kvelden, skulle du derfor si: «Nykk, nykk, nål i vatn! Jomfru Maria kastet stål i vatn! Du søkk, eg flyt!» Stål var det nøkken var redd for. Faye forteller også om en nøkk i Sundsfossen i Gjerstad, som fikk båtene til å kantre. En prest lot fire sterke karer ro ham opp gjennom fossen. Øverst grep han ned i vannet og dro opp et svart vesen som lignet en liten svart hund. Han holdt det fast mellom føttene og manet det inn i ei steinur. Etter det druknet ingen flere i fossen.",
+    "intro_en": "Børsesjø was long a shallow lake full of reeds, and in lakes like this people in the old days believed the nøkk, the water spirit, lived. The priest and legend collector Andreas Faye wrote in 1833 that there were nøkks in most lakes and rivers. The nøkk wanted a human sacrifice every year. When someone was about to drown, people could hear him call out hollow and horrible from the water. He could change into anything: half a boat in the water, half a horse on the shore, or gold and fine things. Whoever touched them fell into his power, and he was especially after small children. He was only dangerous after sunset. So if you passed the water in the evening, you were to say: «Nøkk, nøkk, needle in the water! The Virgin Mary threw steel in the water! You sink, I float!» Steel was what the nøkk feared. Faye also tells of a nøkk in the Sundsfossen falls in Gjerstad, who made the boats capsize. A priest had four strong men row him up through the falls. At the top he reached into the water and pulled up a black creature that looked like a little black dog. He held it fast between his feet and banished it into a scree. After that no one else drowned in the falls.",
+    "kilde": "Andreas Faye, «Norske Sagn» (1833), kapittelet «Nøkken», Nasjonalbiblioteket nb.no"
    }
   },
   {
