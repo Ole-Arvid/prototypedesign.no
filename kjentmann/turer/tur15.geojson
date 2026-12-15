@@ -4051,6 +4051,30 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     15.997677,
+     68.423298
+    ]
+   },
+   "properties": {
+    "id": "t15-f6",
+    "navn": "Forlis: «Karmøy» i Lødingen havn 1944",
+    "navn_en": "Shipwreck: the «Karmøy» in Lødingen harbour, 1944",
+    "kategori": "forlis",
+    "intro": "Utenfor Lødingen havn ligger vraket av dampskipet «Karmøy». Etter at Tyskland okkuperte Norge i 1940, tok tyskerne skipet i bruk. 28. oktober 1944 angrep britiske fly fra hangarskipet «Implacable» skipene i Lødingen, og «Karmøy» ble senket her.",
+    "intro_en": "Outside Lødingen harbour lies the wreck of the steamship «Karmøy». After Germany occupied Norway in 1940, the Germans took the ship into service. On 28 October 1944 British aircraft from the aircraft carrier «Implacable» attacked the ships at Lødingen, and «Karmøy» was sunk here.",
+    "kilde": "Riksantikvaren – Kulturminnesøk, lokalitet 117391 «D/S Karmøy»",
+    "utlos": [
+     15.98967,
+     68.41576
+    ],
+    "radius": 500
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      15.51,
      68.184
     ]
@@ -4173,8 +4197,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     15.20749,
-     68.47222
+     15.193722,
+     68.458214
     ]
    },
    "properties": {
@@ -4182,16 +4206,14 @@
     "navn": "Forlis: «Nordstjernen» i Raftsundet 1954",
     "navn_en": "Shipwreck: the «Nordstjernen» in Raftsundet, 1954",
     "kategori": "forlis",
-    "intro": "Raftsundet er hovedleia for skipene mellom Lofoten og Vesterålen, og hurtigruta går her hver dag. Natt til 22. september 1954 kom det nordgående hurtigruteskipet «Nordstjernen» ut av kurs nord i sundet og traff Seiholmen ved Hanøya. Skipet sank etter 20 minutter, og 5 mennesker omkom.",
-    "intro_en": "Raftsundet is the main shipping lane between Lofoten and Vesterålen, and the coastal express passes here every day. On the night of 22 September 1954 the northbound coastal express ship «Nordstjernen» went off course in the north of the strait and struck the islet of Seiholmen by Hanøya. The ship sank after 20 minutes, and 5 people died.",
-    "kilde": "Wikipedia, «Raftsundet»; Vi Menn / klikk.no, «Hurtigrute-ulykken i 1924» (oversikt over hurtigruteforlis)",
+    "intro": "Raftsundet er hovedleia for skipene mellom Lofoten og Vesterålen, og hurtigruta går her hver dag. Natt til 22. september 1954 var hurtigruteskipet «Nordstjernen» på vei fra Svolvær til Stokmarknes med passasjerer og post. Skipet kom ut av kurs nord i sundet og gikk på grunn. Det sank etter 20 minutter, og 5 mennesker omkom, blant dem én fra mannskapet. Vraket ligger fortsatt på bunnen.",
+    "intro_en": "Raftsundet is the main shipping lane between Lofoten and Vesterålen, and the coastal express passes here every day. On the night of 22 September 1954 the coastal express ship «Nordstjernen» was on her way from Svolvær to Stokmarknes with passengers and mail. The ship went off course in the north of the strait and ran aground. She sank after 20 minutes, and 5 people died, one of them a crew member. The wreck still lies on the bottom.",
+    "kilde": "Riksantikvaren – Kulturminnesøk, lokalitet 117409 «D/S Nordstjernen»; Wikipedia, «Raftsundet»",
     "utlos": [
      15.18097,
      68.46116
     ],
-    "radius": 500,
-    "lyd": "lyd/t15-f2.mp3",
-    "lyd_en": "lyd/en/t15-f2.mp3"
+    "radius": 500
    }
   },
   {
@@ -4323,8 +4345,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     14.569,
-     68.2325
+     14.54174,
+     68.232593
     ]
    },
    "properties": {
@@ -4332,16 +4354,14 @@
     "navn": "Forlis: skipene som sank 4. mars 1941",
     "navn_en": "Shipwrecks: the ships sunk on 4 March 1941",
     "kategori": "forlis",
-    "intro": "Under raidet mot Lofoten 4. mars 1941 senket de britiske og norske styrkene 10 skip, til sammen rundt 18 000 tonn. Ett av dem var det tyske dampskipet «Hamburg». Vraket ligger så grunt i Vågan at dykkere i dag kan svømme ut til det fra land. Hurtigruteskipet «Mira» var på vei fra Svolvær til Narvik og ble beskutt av den britiske jageren «Bedouin» utenfor Brettesnes. «Mira» stoppet ikke for varselskuddene, trolig fordi en tysk offiser truet kapteinen med pistol. Skipet sank, og noen av de sårede døde senere.",
-    "intro_en": "During the raid on Lofoten on 4 March 1941 the British and Norwegian forces sank 10 ships, about 18,000 tons in all. One of them was the German steamship «Hamburg». The wreck lies so shallow in Vågan that divers today can swim out to it from the shore. The coastal express ship «Mira» was on her way from Svolvær to Narvik and was fired on by the British destroyer «Bedouin» off Brettesnes. «Mira» did not stop for the warning shots, probably because a German officer threatened the captain with a pistol. The ship sank, and some of the wounded later died.",
-    "kilde": "Wikipedia, «Operation Claymore»; Minnehallen.no, «DS Mira»; Zentacle, «MS Hamburg Wreck»",
+    "intro": "Under raidet mot Lofoten 4. mars 1941 senket de britiske og norske styrkene 10 skip, til sammen rundt 18 000 tonn. Ett av dem var det tyske dampskipet «Hamburg». Det var bygd i Bremen i 1911, ble tatt som krigsbytte av britene etter første verdenskrig, og kom tilbake til Tyskland i 1927. Den tyske staten bygde det om til fabrikkskip som kjøpte opp og foredlet fisk i Nord-Norge. Vraket ligger her ved Svolvær, så grunt at dykkere i dag kan svømme ut til det fra land. Hurtigruteskipet «Mira» ble samme dag beskutt av den britiske jageren «Bedouin» utenfor Brettesnes. «Mira» stoppet ikke for varselskuddene, trolig fordi en tysk offiser truet kapteinen med pistol. Skipet sank, og noen av de sårede døde senere.",
+    "intro_en": "During the raid on Lofoten on 4 March 1941 the British and Norwegian forces sank 10 ships, about 18,000 tons in all. One of them was the German steamship «Hamburg». She was built in Bremen in 1911, taken by the British as a war prize after the First World War, and returned to Germany in 1927. The German state rebuilt her as a factory ship that bought and processed fish in Northern Norway. The wreck lies here by Svolvær, so shallow that divers today can swim out to it from the shore. The same day the coastal express ship «Mira» was fired on by the British destroyer «Bedouin» off Brettesnes. «Mira» did not stop for the warning shots, probably because a German officer threatened the captain with a pistol. The ship sank, and some of the wounded later died.",
+    "kilde": "Riksantikvaren – Kulturminnesøk, lokalitet 117376 «Hamburg»; Wikipedia, «Operation Claymore»; Minnehallen.no, «DS Mira»; Zentacle, «MS Hamburg Wreck»",
     "utlos": [
      14.57184,
      68.2412
     ],
-    "radius": 500,
-    "lyd": "lyd/t15-f3.mp3",
-    "lyd_en": "lyd/en/t15-f3.mp3"
+    "radius": 500
    }
   },
   {
