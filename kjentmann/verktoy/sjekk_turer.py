@@ -25,6 +25,7 @@ MAL = [
  ("geologi", "Geologi", "Minst ett geologisk fenomen (flyttblokk, jettegryte, isskuring, raet, lava, malmårer …) med menyvalg «Geologi: …»"),
  ("gruver", "Gruver/industri/gull", "Gamle gruver og skjerp, gammel industri og registrerte gullforekomster i nærheten (NGU) – menyvalg «Gruver …»"),
  ("forlis", "Forlis", "Kjente forlis og skipsvrak der det passer (kategori forlis, ⚓) – valgfritt, telles bare"),
+ ("severdighet", "Severdigheter", "Severdigheter med vegvesenets severdighetsskilt langs ruta (kategori severdighet, ⌘) – valgfritt, telles bare"),
  ("ferdsel", "Gamle veier", "Gamle veier, ferdselsårer eller kongeveier (kategori ferdsel, menyvalg «Gamle veier: …»)"),
  ("utsikt", "Utsikt", "Utsiktspunkter med sjekket siktlinje (👁), der terrenget gir utsikt"),
  ("km", "Kulturminner", "Kulturminnelaget har lokaliteter langs ruta (hentes av verktoy/hent_kulturminner.py), eller index.json har km_ingen med begrunnelse når Riksantikvaren ikke har noe der"),
@@ -83,6 +84,7 @@ def sjekk(t, KM):
      "geologi": "geologi" in titler or any(f["properties"].get("kategori") == "geologi" for f in poster),
      "gruver": any(o in titler for o in ("gruve", "gull", "industri")),
      "forlis": True,
+     "severdighet": True,
      "ferdsel": "gamle veier" in titler or any(f["properties"].get("kategori") == "ferdsel" for f in poster),
      "utsikt": bool(ut),
      "km": nkm > 0 or bool(t.get("km_ingen")),
@@ -92,7 +94,7 @@ def sjekk(t, KM):
      "om": bool(t.get("lyd")) and bool(t.get("lyd_en")),
      "skilt": (ROT / "skilt" / f"Kjentmann-skilt-{t['id']}.pdf").exists(),
     }
-    tall = {"forlis": sum(1 for f in P if f["properties"].get("kategori") == "forlis"), "poster": len(poster), "utsikt": len(ut), "km": nkm, "lyd": lydtot}
+    tall = {"forlis": sum(1 for f in P if f["properties"].get("kategori") == "forlis"), "severdighet": sum(1 for f in P if f["properties"].get("kategori") == "severdighet"), "poster": len(poster), "utsikt": len(ut), "km": nkm, "lyd": lydtot}
     return r, tall
 
 
