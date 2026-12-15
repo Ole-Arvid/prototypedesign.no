@@ -4359,6 +4359,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     10.73703,
+     59.9075
+    ]
+   },
+   "properties": {
+    "id": "t16-s1",
+    "navn": "Severdighet: Akershus festning",
+    "navn_en": "Sight: Akershus Fortress",
+    "intro": "Akershus festning ligger på odden ut i Oslofjorden. Kong Håkon 5. begynte å bygge borgen rundt år 1300 for å verne byen. Senere ble den bygd om til et renessanseslott av Christian 4. Festningen er aldri blitt tatt med storm av en fiende. I dag er den i bruk av Forsvaret, og området er åpent for alle.",
+    "intro_en": "Akershus Fortress stands on the headland jutting into the Oslofjord. King Håkon V began building the castle around the year 1300 to protect the town. Later it was rebuilt as a Renaissance palace by Christian IV. The fortress has never been taken by storm by an enemy. Today it is used by the Armed Forces, and the area is open to everyone.",
+    "kilde": "Statens vegvesen, severdighetsskilt (NVDB); Store norske leksikon, «Akershus festning»",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     10.75402,
+     59.9121
+    ],
+    "radius": 600
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      11.17108,
      60.30079
     ]
@@ -4473,6 +4498,31 @@
      }
     ],
     "lyd": "lyd/t16-03.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.80755,
+     60.912
+    ]
+   },
+   "properties": {
+    "id": "t16-s2",
+    "navn": "Severdighet: Prøysenhuset og Prøysenstua",
+    "navn_en": "Sight: Prøysenhuset and Prøysenstua",
+    "intro": "Ved Rudshøgda ligger Prøysenstua, husmannsplassen der Alf Prøysen ble født 23. juli 1914 og vokste opp. Han ble en av Norges mest folkekjære forfattere og visesangere, kjent for blant annet Teskjekjerringa. Like ved står Prøysenhuset, et nasjonalt kulturhus som åpnet på 100-årsdagen hans i 2014. Prøysenstua er i dag museum.",
+    "intro_en": "At Rudshøgda lies Prøysenstua, the smallholding where Alf Prøysen was born on 23 July 1914 and grew up. He became one of Norway's best-loved authors and songwriters, known among other things for Mrs Pepperpot. Close by stands Prøysenhuset, a national cultural centre that opened on his 100th birthday in 2014. Prøysenstua is now a museum.",
+    "kilde": "Statens vegvesen, severdighetsskilt (NVDB); Store norske leksikon, «Alf Prøysen»; lokalhistoriewiki.no, «Alf Prøysen»; Riksantikvaren, fredningsdokumentasjon for Prøysenstua",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     10.82078,
+     60.90797
+    ],
+    "radius": 600
    }
   },
   {

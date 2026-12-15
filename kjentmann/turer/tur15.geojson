@@ -4349,6 +4349,31 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     14.57806,
+     68.23342
+    ]
+   },
+   "properties": {
+    "id": "t15-s1",
+    "navn": "Severdighet: Galleri Gunnar Berg",
+    "navn_en": "Sight: Gunnar Berg Gallery",
+    "intro": "På Svinøya i Svolvær ligger Galleri Gunnar Berg. Gunnar Berg ble født her i 1863 og regnes som Lofotens mest kjente maler. Han malte fiskere, rorbuer og båtene i havna. Hovedverket hans, Trollfjordslaget fra 1890, viser kampen mellom fiskerne og dampskipseierne i Trollfjorden samme år. Berg fikk kreft og døde i Berlin i 1893, bare 30 år gammel.",
+    "intro_en": "On Svinøya in Svolvær lies the Gunnar Berg Gallery. Gunnar Berg was born here in 1863 and is regarded as Lofoten's best-known painter. He painted fishermen, fishing cabins and the boats in the harbour. His main work, The Battle of Trollfjord from 1890, shows the fight between the fishermen and the steamship owners in Trollfjorden that same year. Berg got cancer and died in Berlin in 1893, only 30 years old.",
+    "kilde": "Statens vegvesen, severdighetsskilt (NVDB); lokalhistoriewiki.no, «Gunnar Berg (1863–1893)»; Museum Nord",
+    "kategori": "severdighet",
+    "poi": true,
+    "utlos": [
+     14.59358,
+     68.24209
+    ],
+    "radius": 600
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      14.54174,
      68.232593
     ]
