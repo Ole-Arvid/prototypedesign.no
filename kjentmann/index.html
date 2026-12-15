@@ -33,6 +33,7 @@ small{color:var(--mut)}
 #velg .lead{font-size:17px;margin:0 0 20px;color:var(--mut)}
 .kort{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .kort h2{margin:0 0 4px;font-size:21px;line-height:1.2}
+.bilmerke{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
 .kort p{margin:6px 0 12px}
 .forslagK[hidden]{display:none}
 .forslagK{display:block;width:100%;margin:12px 0 4px;font-weight:600}
@@ -196,7 +197,7 @@ const S = {
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Kildene og hvem som merker stien, står under «Om turen» på hver tur.", naerKnapp:"📍 Vis nærmeste turer først", naerHent:"Finner posisjonen din …", unna:k=>k<1?"under 1 km unna":k<10?k.toFixed(1).replace(".",",")+" km unna":Math.round(k)+" km unna", naerFeil:"Fant ikke posisjonen. Turene står i vanlig rekkefølge.",
   oStart:"startet av PrototypeDesign", oKlar:"✓ Ønsket er oppfylt – turen er klar!", oApne:"🥾 Åpne turen", oArbeid:"🚧 Under arbeid – turen lages nå", oTittel:"🎯 Ønsketurer", oHjelp:"Her er turene folk har foreslått. Tips på turen du vil ha, så flytter den seg opp. Når en tur har fått 500 kr i tips, lager vi den.", oIngen:"Ingen ønsketurer ennå. Foreslå den første!", oTips:"☕ Tips på denne turen", oSnart:"☕ Tipsing kommer snart", oAv:(a,b)=>a+" av "+b+" kr", oBestilt:"✓ Bestilt – turen lages nå", oMelding:n=>"Skriv «Ønsketur: "+n+"» i meldingen, så teller tipset på denne turen.", fKnapp:"✍️ Foreslå en tur", fTittel:"Foreslå en tur", fHjelp:"Kjenner du en tur med historie langs veien? Fortell oss om den. Vi leser alle forslagene, og de beste blir nye turer i Kjentmann.", fSted:"Sted og navn på turen", fStart:"Hvor starter turen? (adresse, parkering eller koordinater)", fPos:"📍 Bruk der jeg står nå", fOm:"Hva er historien? Gamle hus, ruiner, sagn, folk som bodde der …", fKilder:"Kilder eller lenker (valgfritt)", fNavn:"Navnet ditt (valgfritt)", fSend:"Send forslaget", fAvbryt:"Avbryt", fEpost:"Når du trykker «Send forslaget», åpnes e-postappen din med forslaget ferdig utfylt til kjentmann@prototypedesign.no. Du trykker selv på send.", fEmne:"Turforslag til Kjentmann: ",
   turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.", lagKm:"Kulturminner (prikker)", lagLinjer:"Linjer", lagVei:"Gamle veier", lagKonge:"Kongeveien", lagPoi:"Interessepunkter", lagBg:"Bakgrunnskart", bgTopo:"Topokart", bgAmt:"Amtskart (1800-tallet)", bgLidar:"LiDAR – terrenget uten skog", bgNett:"Amtskart og LiDAR krever dekning.",
-  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",metall:"🪙 Metallsøkerfunn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", omturen:"Om turen", installer:"Legg til på startskjermen",
+  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",metall:"🪙 Metallsøkerfunn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", bilmerke:"🚗 Bilpodkast – lyden starter av seg selv", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
   lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ", nesteP:"Neste post: ", luft:"i luftlinje", pekTlf:"Pila viser retningen – hold telefonen flatt.", kartRetn:"Pila viser retningen på kartet (nord opp).", ferdig:"Alle postene er besøkt – fin tur!",
@@ -212,7 +213,7 @@ const S = {
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). The sources and who marks the trail are listed under “About the tour” for each tour.", naerKnapp:"📍 Show nearest tours first", naerHent:"Finding your position …", unna:k=>k<1?"less than 1 km away":k<10?k.toFixed(1)+" km away":Math.round(k)+" km away", naerFeil:"Could not find your position. The tours are shown in the usual order.",
   oStart:"started by PrototypeDesign", oKlar:"✓ Wish granted – the tour is ready!", oApne:"🥾 Open the tour", oArbeid:"🚧 Under construction – being made now", oTittel:"🎯 Wished-for tours", oHjelp:"These are tours people have suggested. Tip the one you want and it moves up. When a tour has received 500 kr in tips, we make it.", oIngen:"No wished-for tours yet. Suggest the first one!", oTips:"☕ Tip this tour", oSnart:"☕ Tipping coming soon", oAv:(a,b)=>a+" of "+b+" kr", oBestilt:"✓ Ordered – the tour is being made", oMelding:n=>"Write «Ønsketur: "+n+"» in the message so the tip counts for this tour.", fKnapp:"✍️ Suggest a tour", fTittel:"Suggest a tour", fHjelp:"Do you know a walk with history along the way? Tell us about it. We read every suggestion, and the best ones become new Kjentmann tours.", fSted:"Place and name of the tour", fStart:"Where does the tour start? (address, car park or coordinates)", fPos:"📍 Use where I am now", fOm:"What is the story? Old houses, ruins, legends, people who lived there …", fKilder:"Sources or links (optional)", fNavn:"Your name (optional)", fSend:"Send suggestion", fAvbryt:"Cancel", fEpost:"When you tap “Send suggestion”, your e-mail app opens with the suggestion filled in, addressed to kjentmann@prototypedesign.no. You press send yourself.", fEmne:"Tour suggestion for Kjentmann: ",
   turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.", lagKm:"Heritage sites (dots)", lagLinjer:"Lines", lagVei:"Old roads", lagKonge:"The King's Road", lagPoi:"Points of interest", lagBg:"Background map", bgTopo:"Topographic map", bgAmt:"County map (1800s)", bgLidar:"LiDAR – the ground without trees", bgNett:"County map and LiDAR need coverage.",
-  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",metall:"🪙 Metal-detector find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", omturen:"About the tour", installer:"Add to home screen",
+  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",metall:"🪙 Metal-detector find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", bilmerke:"🚗 Car podcast – the audio starts by itself", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
   lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ", nesteP:"Next stop: ", luft:"as the crow flies", pekTlf:"The arrow shows the way – hold the phone flat.", kartRetn:"The arrow shows the direction on the map (north up).", ferdig:"You have visited every stop – well done!",
@@ -238,7 +239,7 @@ const flisUrl = t => t && t.fliser==="lokal" ? "fliser/{z}/{y}/{x}.png" : TILE;
 
 // ---------- Opplesning: ferdig lydfil (Helge) eller telefonens stemme ----------
 let audio = null;
-function stopSpeak(){ if (audio){audio.pause();audio=null;} if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function stopSpeak(){ podStopp(); if (audio){audio.pause();audio=null;} if ("speechSynthesis" in window) speechSynthesis.cancel(); }
 function speakTTS(tekst){
   if (!("speechSynthesis" in window)) return;
   const u = new SpeechSynthesisUtterance(tekst); u.lang = LANG==="en" ? "en-GB" : "nb-NO"; u.rate=0.85; u.pitch=0.8;
@@ -250,6 +251,21 @@ function speak(tekst, lyd){
   stopSpeak();
   // Bare Haldor: ingen robotstemme. Mangler lydfila, er det stille.
   if (lyd){ audio = new Audio(lyd); audio.play().catch(()=>{}); }
+}
+
+// ---------- Bilpodkast: episoder som spilles av seg selv ----------
+let podKo=[], podAktiv=false; const podAudio=new Audio();
+const STILLE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function podLaas(){ if(podAktiv) return; try{ podAudio.src=STILLE; podAudio.play().catch(()=>{}); }catch(e){} }
+function podStopp(){ podKo=[]; podAktiv=false; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} }
+function podFiler(f){ const p=f.properties; return [T(p,"lyd"),...(p.meny||[]).map(m=>T(m,"lyd"))].filter(Boolean); }
+function spillEpisode(f){ podKo.push(f); if(!podAktiv) nesteEpisode(); }
+function nesteEpisode(){
+  const f=podKo.shift(); if(!f){ podAktiv=false; return; }
+  podAktiv=true; const ko=podKo.slice(); if(audio){audio.pause();audio=null;} openStory(f,false); podKo=ko; podAktiv=true;
+  const filer=podFiler(f); let i=0;
+  const spill=()=>{ if(i>=filer.length){ nesteEpisode(); return; } podAudio.src=filer[i++]; podAudio.onended=spill; podAudio.play().catch(()=>{ podAudio.onended=null; nesteEpisode(); }); };
+  spill();
 }
 
 // ---------- Fortelling i flere nivåer ----------
@@ -298,7 +314,7 @@ function visListe(){
   const liste=turer.map((t,i)=>({t,i,k:minPos?km(minPos.lat,minPos.lon,turStart(t)[0],turStart(t)[1]):null}));
   if(minPos) liste.sort((a,b)=>a.k-b.k);
   const nk=$("naerKnapp"); nk.hidden=!!minPos||!navigator.geolocation; nk.textContent=s_("naerKnapp");
-  $("turliste").innerHTML = liste.map(({t,k})=>`<article class="kort"><span class="sted">📍 ${esc(T(t,"sted")||"")}${t.fylke?", "+esc(t.fylke):""}${k!==null?" · "+esc(s_("unna")(k)):""}</span><h2>${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
+  $("turliste").innerHTML = liste.map(({t,k})=>`<article class="kort"><span class="sted">📍 ${esc(T(t,"sted")||"")}${t.fylke?", "+esc(t.fylke):""}${k!==null?" · "+esc(s_("unna")(k)):""}</span>${t.bil?`<span class="bilmerke">${esc(s_("bilmerke"))}</span>`:""}<h2>${t.bil?"🚗 ":""}${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
     <button class="pri" data-tur="${esc(t.id)}">${s_("apne")}${ls.get("kjentmann.lastet."+t.id)?" · "+s_("lastet"):""}</button></article>`).join("");
 }
 $("naerKnapp").onclick=()=>hentPos(true);
@@ -310,6 +326,7 @@ $("tilbake").onclick=()=>{ history.pushState(null,"",location.pathname); stopGps
 async function visTur(id){
   tur = turer.find(t=>t.id===id); if(!tur) return visListe();
   $("velg").hidden=true; $("kart").hidden=false; visTurTekst();
+  if(tur.bil){ $("modus").value="250"; } setTimeout(()=>{ varslet=new Set(); podStopp(); },0);
   oppdaterStatus();
   if (!map){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
@@ -449,17 +466,19 @@ function stopGps(){ $("neste").hidden=true; if(watch!==null){navigator.geolocati
 $("gps").onclick=()=>{
   if (watch!==null) return stopGps();
   if (!navigator.geolocation) return toast(s_("ingenGps"));
-  $("gps").classList.add("on"); let first=true; startKompass();
+  $("gps").classList.add("on"); let first=true; startKompass(); if(tur&&tur.bil) podLaas();
   watch=navigator.geolocation.watchPosition(pos=>{
     const la=pos.coords.latitude, lo=pos.coords.longitude;
     lagrePos(la,lo); minLa=la; minLo=lo;
     if(!meMarker) meMarker=L.marker([la,lo],{icon:L.divIcon({className:"",html:'<div class="meBox"><svg class="kjegle" id="kjegle" viewBox="0 0 100 100"><defs><radialGradient id="kg"><stop offset="0" stop-color="#1e88e5" stop-opacity=".55"/><stop offset="1" stop-color="#1e88e5" stop-opacity="0"/></radialGradient></defs><path d="M50 50 L32 4 A48 48 0 0 1 68 4 Z" fill="url(#kg)"/></svg><div id="me"></div></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map); else meMarker.setLatLng([la,lo]); visKjegle();
-    if(first){ map.setView([la,lo],16); first=false; }
-    const r=+$("modus").value;
+    if(first){ map.setView([la,lo],tur&&tur.bil?12:16); first=false; }
+    const r=+$("modus").value, bil=!!(tur&&tur.bil);
     (data?.features||[]).forEach(f=>{
-      if(f.geometry.type!=="Point"||f.properties.utsikt) return;
-      const [flo,fla]=f.geometry.coordinates, id=f.properties.id;
-      if(!varslet.has(id) && dist(la,lo,fla,flo)<r){ varslet.add(id); toast(s_("naermer")+T(f.properties,"navn")); if(navigator.vibrate) navigator.vibrate([400,150,400,150,600]); if(autoLes) openStory(f); }
+      const p=f.properties;
+      if(f.geometry.type!=="Point"||(p.utsikt&&!(bil&&p.utlos))) return;
+      const [flo,fla]=bil&&p.utlos?p.utlos:f.geometry.coordinates, id=p.id, rr=bil?(p.radius||500):r;
+      if(!varslet.has(id) && dist(la,lo,fla,flo)<rr){ varslet.add(id); toast(s_("naermer")+T(p,"navn")); if(navigator.vibrate) navigator.vibrate([400,150,400,150,600]);
+        if(bil) spillEpisode(f); else if(autoLes) openStory(f); }
     });
     oppdaterNeste();
   }, err=>{ toast(s_("gpsFeil")+err.message); stopGps(); }, {enableHighAccuracy:true,maximumAge:5000});
@@ -532,10 +551,11 @@ $("forslag").onsubmit=e=>{ e.preventDefault(); const f=new FormData(e.target), v
 function fliser(fc, mal){
   const pts=[]; fc.features.forEach(f=>{ const c=f.geometry.coordinates;
     if(f.geometry.type==="Point"){ if(!f.properties.utsikt) pts.push(c); } else c.forEach((p,i)=>{ if(i%4===0||i===c.length-1) pts.push(p); }); });
-  const set=new Set();
-  for (let z=12; z<=17; z++){
-    const n=2**z, rad=z>=16?350:700;
-    pts.forEach(([lon,lat])=>{
+  const set=new Set(), bil=!!(tur&&tur.bil);
+  const linje=[]; if(bil) fc.features.forEach(f=>{ if(f.geometry.type==="LineString") f.geometry.coordinates.forEach((p,i)=>{ if(i%2===0) linje.push(p); }); });
+  for (let z=bil?9:12; z<=(bil?15:17); z++){
+    const n=2**z, rad=bil?(z<=13?1500:500):(z>=16?350:700);
+    (bil&&z<=13?linje:pts).forEach(([lon,lat])=>{
       const dLat=rad/111320, dLon=rad/(111320*Math.cos(lat*Math.PI/180));
       const tx=x=>Math.floor((x+180)/360*n), ty=y=>{const r=y*Math.PI/180;return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n);};
       for(let x=tx(lon-dLon); x<=tx(lon+dLon); x++) for(let y=ty(lat+dLat); y<=ty(lat-dLat); y++) set.add(mal.replace("{z}",z).replace("{x}",x).replace("{y}",y));
