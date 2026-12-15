@@ -4791,7 +4791,9 @@
      13.36849,
      68.12253
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-h1.mp3",
+    "lyd_en": "lyd/en/t15-h1.mp3"
    }
   },
   {
@@ -4816,7 +4818,9 @@
      13.34681,
      68.07474
     ],
-    "radius": 500
+    "radius": 500,
+    "lyd": "lyd/t15-h2.mp3",
+    "lyd_en": "lyd/en/t15-h2.mp3"
    }
   },
   {
@@ -4847,9 +4851,13 @@
       "tittel": "Hulene med malerier i mørket",
       "tekst": "Kollhellaren var den første, men siden er det funnet malerier i flere huler i Lofoten: Helvete på Røst i 1992, Sanden-hula på Værøy i 1994, Bukkhammarhula i Moskenes i 2001 og Hessura i Flakstad i 2011. De fleste er helt mørke innerst. Folk samlet seg trolig til seremonier i hulene for flere tusen år siden. Du kommer til Kollhellaren med båt fra Reine eller Moskenes, gjennom Moskstraumen, og så går du rundt en halv time fra Refsvika. Ikke rør maleriene, for selv svette fra fingrene kan ødelegge dem.",
       "tittel_en": "The caves with paintings in the dark",
-      "tekst_en": "Kollhellaren was the first, but since then paintings have been found in several caves in Lofoten: Helvete on Røst in 1992, the Sanden cave on Værøy in 1994, the Bukkhammar cave in Moskenes in 2001 and Hessura in Flakstad in 2011. Most are completely dark at the back. People probably gathered in the caves for ceremonies thousands of years ago. You reach Kollhellaren by boat from Reine or Moskenes, through Moskstraumen, and then walk for about half an hour from Refsvika. Do not touch the paintings, for even sweat from your fingers can damage them."
+      "tekst_en": "Kollhellaren was the first, but since then paintings have been found in several caves in Lofoten: Helvete on Røst in 1992, the Sanden cave on Værøy in 1994, the Bukkhammar cave in Moskenes in 2001 and Hessura in Flakstad in 2011. Most are completely dark at the back. People probably gathered in the caves for ceremonies thousands of years ago. You reach Kollhellaren by boat from Reine or Moskenes, through Moskstraumen, and then walk for about half an hour from Refsvika. Do not touch the paintings, for even sweat from your fingers can damage them.",
+      "lyd": "lyd/t15-h3_1.mp3",
+      "lyd_en": "lyd/en/t15-h3_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t15-h3.mp3",
+    "lyd_en": "lyd/en/t15-h3.mp3"
    }
   }
  ]
