@@ -4322,10 +4322,12 @@
       "tekst": "Turen er en kjøretur på rundt 530 kilometer fra Oslo til Trondheim langs E6. Regn med 7 til 8 timer ren kjøring, og gjerne en hel dag med stopp. Trykk «Følg meg» før du kjører, og la appen stå åpen. Lyden starter av seg selv 1 til 2 kilometer før hvert sted. Turen er laget for å kjøres fra Oslo mot Trondheim. La en passasjer styre telefonen, og hold øynene på veien. Last ned turen før du drar, for dekningen kan være ujevn over Dovrefjell.",
       "tittel_en": "How does the tour work?",
       "tekst_en": "This is a drive of about 530 kilometres from Oslo to Trondheim along the E6. Allow 7 to 8 hours of pure driving, and preferably a whole day with stops. Tap «Follow me» before you set off and keep the app open. The audio starts by itself 1 to 2 kilometres before each place. The tour is made to be driven from Oslo towards Trondheim. Let a passenger handle the phone, and keep your eyes on the road. Download the tour before you leave, as coverage can be patchy over Dovrefjell.",
-      "lyd": "lyd/t16-01_1.mp3"
+      "lyd": "lyd/t16-01_1.mp3",
+      "lyd_en": "lyd/en/t16-01_1.mp3"
      }
     ],
-    "lyd": "lyd/t16-01.mp3"
+    "lyd": "lyd/t16-01.mp3",
+    "lyd_en": "lyd/en/t16-01.mp3"
    }
   },
   {
@@ -4351,7 +4353,8 @@
     ],
     "radius": 600,
     "poi": true,
-    "lyd": "lyd/t16-fl1.mp3"
+    "lyd": "lyd/t16-fl1.mp3",
+    "lyd_en": "lyd/en/t16-fl1.mp3"
    }
   },
   {
@@ -4376,7 +4379,9 @@
      10.75402,
      59.9121
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t16-s1.mp3",
+    "lyd_en": "lyd/en/t16-s1.mp3"
    }
   },
   {
@@ -4401,7 +4406,9 @@
      10.75275,
      59.91173
     ],
-    "radius": 1500
+    "radius": 1500,
+    "lyd": "lyd/t16-r1.mp3",
+    "lyd_en": "lyd/en/t16-r1.mp3"
    }
   },
   {
@@ -4426,7 +4433,9 @@
      10.75275,
      59.91173
     ],
-    "radius": 1500
+    "radius": 1500,
+    "lyd": "lyd/t16-r2.mp3",
+    "lyd_en": "lyd/en/t16-r2.mp3"
    }
   },
   {
@@ -4457,10 +4466,12 @@
       "tekst": "Første påskedag, 10. april 1814, møtte 112 valgte representanter til gudstjeneste ved Eidsvoll kirke. Dagen etter åpnet prinsregent Christian Frederik Riksforsamlingen i Carsten Ankers hus. 33 av representantene var valgt fra hæren og flåten, 25 fra byene og 54 fra bygdene. Grunnloven ble vedtatt enstemmig 16. mai, og 17. mai ble den datert og underskrevet. Samme dag ble Christian Frederik valgt til konge. Derfor feirer vi nasjonaldagen 17. mai.",
       "tittel_en": "1814: 112 men and a constitution",
       "tekst_en": "On Easter Sunday, 10 April 1814, 112 elected representatives gathered for a service at Eidsvoll church. The next day Prince Regent Christian Frederik opened the National Assembly in Carsten Anker's house. 33 of the representatives were chosen from the army and navy, 25 from the towns and 54 from the countryside. The constitution was adopted unanimously on 16 May, and on 17 May it was dated and signed. The same day Christian Frederik was elected king. That is why Norway celebrates its national day on 17 May.",
-      "lyd": "lyd/t16-02_1.mp3"
+      "lyd": "lyd/t16-02_1.mp3",
+      "lyd_en": "lyd/en/t16-02_1.mp3"
      }
     ],
-    "lyd": "lyd/t16-02.mp3"
+    "lyd": "lyd/t16-02.mp3",
+    "lyd_en": "lyd/en/t16-02.mp3"
    }
   },
   {
@@ -4486,7 +4497,8 @@
     ],
     "radius": 600,
     "poi": true,
-    "lyd": "lyd/t16-fl2.mp3"
+    "lyd": "lyd/t16-fl2.mp3",
+    "lyd_en": "lyd/en/t16-fl2.mp3"
    }
   },
   {
@@ -4512,7 +4524,8 @@
     ],
     "radius": 600,
     "poi": true,
-    "lyd": "lyd/t16-g1.mp3"
+    "lyd": "lyd/t16-g1.mp3",
+    "lyd_en": "lyd/en/t16-g1.mp3"
    }
   },
   {
@@ -4544,10 +4557,12 @@
       "tekst": "Hamar ble bispesete i 1152, og samme år begynte byggingen av domkirka. Den sto ferdig rundt 1200. Under den nordiske sjuårskrigen gikk svenskene til angrep på Norge i 1567. De tok Hamar og brente byen. Bispeborgen ble satt i brann, og flammene spredte seg derfra til domkirka. Trolig ødela de altså ikke kirka med vilje. På 1600-tallet falt det meste av kirka sammen. En del av muren i midtskipet ble stående, og den har lenge vært et symbol for Hamar. I 1998 ble ruinene bygd inn i glass.",
       "tittel_en": "War, 1567: Hamar in flames",
       "tekst_en": "Hamar became a bishop's seat in 1152, and the same year work began on the cathedral. It was finished around 1200. During the Nordic Seven Years' War the Swedes attacked Norway in 1567. They took Hamar and burned the town. The bishop's castle was set on fire, and the flames spread from there to the cathedral. So they probably did not destroy the church on purpose. In the 1600s most of the church collapsed. Part of the wall of the nave was left standing, and it has long been a symbol of Hamar. In 1998 the ruins were enclosed in glass.",
-      "lyd": "lyd/t16-03_1.mp3"
+      "lyd": "lyd/t16-03_1.mp3",
+      "lyd_en": "lyd/en/t16-03_1.mp3"
      }
     ],
-    "lyd": "lyd/t16-03.mp3"
+    "lyd": "lyd/t16-03.mp3",
+    "lyd_en": "lyd/en/t16-03.mp3"
    }
   },
   {
@@ -4572,7 +4587,9 @@
      10.82078,
      60.90797
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t16-s2.mp3",
+    "lyd_en": "lyd/en/t16-s2.mp3"
    }
   },
   {
@@ -4597,7 +4614,9 @@
      10.44004,
      61.10282
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t16-s3.mp3",
+    "lyd_en": "lyd/en/t16-s3.mp3"
    }
   },
   {
@@ -4627,9 +4646,13 @@
       "tittel": "Sagn: Pesta med riva og limen",
       "tekst": "I fjellbygdene fortalte folk at pesten kom som ei gammel, blek kjerring. Hun ble kalt Pesta. Hun gikk fra gard til gard med ei rive i den ene handa og en sopelime i den andre. Der hun brukte riva, kom noen fra det med livet. Der hun brukte limen, døde hver eneste en. Presten og sagnsamleren Andreas Faye skrev ned slike sagn i 1833, og sagn om bygder der bare ett barn overlevde, er samlet inn fra nesten 30 steder i Norge. Theodor Kittelsen tegnet Pesta på 1890-tallet, og det er hans bilder mange ser for seg i dag.",
       "tittel_en": "Legend: the Plague Hag with rake and broom",
-      "tekst_en": "In the mountain villages people said the plague came as an old, pale hag. She was called Pesta. She went from farm to farm with a rake in one hand and a broom in the other. Where she used the rake, some escaped with their lives. Where she used the broom, every single person died. The priest and legend collector Andreas Faye wrote down such legends in 1833, and legends of villages where only one child survived have been collected from almost 30 places in Norway. Theodor Kittelsen drew Pesta in the 1890s, and it is his pictures many people imagine today."
+      "tekst_en": "In the mountain villages people said the plague came as an old, pale hag. She was called Pesta. She went from farm to farm with a rake in one hand and a broom in the other. Where she used the rake, some escaped with their lives. Where she used the broom, every single person died. The priest and legend collector Andreas Faye wrote down such legends in 1833, and legends of villages where only one child survived have been collected from almost 30 places in Norway. Theodor Kittelsen drew Pesta in the 1890s, and it is his pictures many people imagine today.",
+      "lyd": "lyd/t16-sg1_1.mp3",
+      "lyd_en": "lyd/en/t16-sg1_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-sg1.mp3",
+    "lyd_en": "lyd/en/t16-sg1.mp3"
    }
   },
   {
@@ -4655,7 +4678,8 @@
     ],
     "radius": 600,
     "poi": true,
-    "lyd": "lyd/t16-b1.mp3"
+    "lyd": "lyd/t16-b1.mp3",
+    "lyd_en": "lyd/en/t16-b1.mp3"
    }
   },
   {
@@ -4685,9 +4709,13 @@
       "tittel": "Da skriuen gikk",
       "tekst": "Sommeren 1789 kom etter flere kalde år. Snøen lå lenge, og jorda var full av vann. Så kom styrtregnet fra 20. juli. Lågen steg, og jord, grus og trestammer raste ut i elva. Elvene ble demt opp, og så brast demningene. Særlig 22. juli gikk det store skred som tok med seg hus og åkrer. Folk i Kvam fortalte at de bare så hustakene stikke opp av vannet. Rundt 60 mennesker døde, og tusenvis av husdyr druknet. I Fron husket folk det som «skriusåmåren», sommeren da skriuen gikk. Etter flommen flyttet mange fra dalen helt til Troms.",
       "tittel_en": "When the slides came",
-      "tekst_en": "The summer of 1789 came after several cold years. The snow lay long, and the ground was full of water. Then the cloudbursts came from 20 July. The river Lågen rose, and earth, gravel and tree trunks slid into it. The rivers were dammed, and then the dams burst. On 22 July in particular, great landslides carried away houses and fields. People in Kvam said they could only see the roofs sticking up from the water. About 60 people died and thousands of animals drowned. In Fron people remembered it as «the summer the slides came». After the flood many people moved from the valley all the way to Troms."
+      "tekst_en": "The summer of 1789 came after several cold years. The snow lay long, and the ground was full of water. Then the cloudbursts came from 20 July. The river Lågen rose, and earth, gravel and tree trunks slid into it. The rivers were dammed, and then the dams burst. On 22 July in particular, great landslides carried away houses and fields. People in Kvam said they could only see the roofs sticking up from the water. About 60 people died and thousands of animals drowned. In Fron people remembered it as «the summer the slides came». After the flood many people moved from the valley all the way to Troms.",
+      "lyd": "lyd/t16-sg2_1.mp3",
+      "lyd_en": "lyd/en/t16-sg2_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-sg2.mp3",
+    "lyd_en": "lyd/en/t16-sg2.mp3"
    }
   },
   {
@@ -4712,7 +4740,9 @@
      10.17372,
      61.4977
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t16-s4.mp3",
+    "lyd_en": "lyd/en/t16-s4.mp3"
    }
   },
   {
@@ -4742,10 +4772,13 @@
       "tittel": "Sagn: guden som falt",
       "tekst": "I 1021 dro kong Olav Haraldsson oppover dalen for å kristne folket. Snorre forteller at Dale-Gudbrand kalte bøndene sammen til ting på Hundorp. Bøndene bar fram et stort bilde av guden Tor. Dale-Gudbrand spurte hvor kongens gud var. Kongen pekte mot øst, der sola steg opp, og mens alle snudde seg, slo en sterk mann i følget hans Tor-bildet i stykker. Mus og ormer krøp ut av det. Da lot Dale-Gudbrand og sønnen seg døpe, og han bygde en kirke på garden. Sagnet er ikke lett å kontrollere, men Dale-Gudbrand nevnes også av skalden Sigvat.",
       "tittel_en": "Legend: the god who fell",
-      "tekst_en": "In 1021 King Olav Haraldsson travelled up the valley to convert the people to Christianity. Snorri tells that Dale-Gudbrand called the farmers together to a meeting at Hundorp. The farmers carried out a great image of the god Thor. Dale-Gudbrand asked where the king's god was. The king pointed east, where the sun was rising, and while everyone turned, a strong man in his company smashed the image of Thor. Mice and snakes crawled out of it. Then Dale-Gudbrand and his son let themselves be baptised, and he built a church on the farm. The legend is hard to verify, but Dale-Gudbrand is also mentioned by the skald Sigvat."
+      "tekst_en": "In 1021 King Olav Haraldsson travelled up the valley to convert the people to Christianity. Snorri tells that Dale-Gudbrand called the farmers together to a meeting at Hundorp. The farmers carried out a great image of the god Thor. Dale-Gudbrand asked where the king's god was. The king pointed east, where the sun was rising, and while everyone turned, a strong man in his company smashed the image of Thor. Mice and snakes crawled out of it. Then Dale-Gudbrand and his son let themselves be baptised, and he built a church on the farm. The legend is hard to verify, but Dale-Gudbrand is also mentioned by the skald Sigvat.",
+      "lyd": "lyd/t16-04_1.mp3",
+      "lyd_en": "lyd/en/t16-04_1.mp3"
      }
     ],
-    "lyd": "lyd/t16-04.mp3"
+    "lyd": "lyd/t16-04.mp3",
+    "lyd_en": "lyd/en/t16-04.mp3"
    }
   },
   {
@@ -4775,9 +4808,13 @@
       "tittel": "Sagn: Per Gynt og Bøygen",
       "tekst": "Peter Christen Asbjørnsen hørte historiene om reinsjegeren Per Gynt av Engebret Hougen fra Sel. Han tok dem med i «Reensdyrjagt ved Ronderne» i 1848. Der går Per Gynt på jakt i Rondane og går til kamp mot troll. En natt i mørket støter han på Bøygen, et usynlig vesen som ligger i ring rundt ham. Henrik Ibsen leste Asbjørnsen, reiste selv gjennom Gudbrandsdalen i 1862 og skrev «Peer Gynt» i 1867. Mange mener at bonden Per Olsson Hågå, som levde fra rundt 1723 til 1785, er den virkelige Per Gynt. Det står et minnesmerke over ham på Sødorp gamle kirkegård.",
       "tittel_en": "Legend: Per Gynt and the Bøyg",
-      "tekst_en": "Peter Christen Asbjørnsen heard the stories of the reindeer hunter Per Gynt from Engebret Hougen of Sel. He included them in «Reindeer Hunting in Rondane» in 1848. In it Per Gynt hunts in Rondane and does battle with trolls. One dark night he runs into the Bøyg, an invisible creature lying in a ring around him. Henrik Ibsen read Asbjørnsen, travelled through Gudbrandsdalen himself in 1862 and wrote «Peer Gynt» in 1867. Many believe the farmer Per Olsson Hågå, who lived from around 1723 to 1785, was the real Per Gynt. There is a memorial to him in the old churchyard at Sødorp."
+      "tekst_en": "Peter Christen Asbjørnsen heard the stories of the reindeer hunter Per Gynt from Engebret Hougen of Sel. He included them in «Reindeer Hunting in Rondane» in 1848. In it Per Gynt hunts in Rondane and does battle with trolls. One dark night he runs into the Bøyg, an invisible creature lying in a ring around him. Henrik Ibsen read Asbjørnsen, travelled through Gudbrandsdalen himself in 1862 and wrote «Peer Gynt» in 1867. Many believe the farmer Per Olsson Hågå, who lived from around 1723 to 1785, was the real Per Gynt. There is a memorial to him in the old churchyard at Sødorp.",
+      "lyd": "lyd/t16-05_1.mp3",
+      "lyd_en": "lyd/en/t16-05_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-05.mp3",
+    "lyd_en": "lyd/en/t16-05.mp3"
    }
   },
   {
@@ -4808,9 +4845,13 @@
       "tittel": "Krigen 1940: slaget ved Kvam",
       "tekst": "Britiske styrker kom til Norge for å hjelpe i aprildagene 1940. 24. april kom rundt 800 britiske soldater med tog til Kvam stasjon og ble fordelt i stillinger rundt bygda. De skulle stoppe tyskerne, som hadde rykket raskt oppover dalen. 25. og 26. april kjempet britiske, norske og tyske soldater her. Tyskerne lyste opp natta med lysbomber, og de hadde med seg store, nye stridsvogner. Britene måtte til slutt trekke seg tilbake. I Kvam finner du i dag Gudbrandsdal krigsminnesamling.",
       "tittel_en": "The war, 1940: the battle of Kvam",
-      "tekst_en": "British forces came to help Norway in April 1940. On 24 April about 800 British soldiers arrived by train at Kvam station and took up positions around the village. They were to stop the Germans, who had advanced quickly up the valley. On 25 and 26 April British, Norwegian and German soldiers fought here. The Germans lit up the night with flares, and they brought large new tanks. In the end the British had to withdraw. Today you can visit the Gudbrandsdal War Memorial Collection in Kvam."
+      "tekst_en": "British forces came to help Norway in April 1940. On 24 April about 800 British soldiers arrived by train at Kvam station and took up positions around the village. They were to stop the Germans, who had advanced quickly up the valley. On 25 and 26 April British, Norwegian and German soldiers fought here. The Germans lit up the night with flares, and they brought large new tanks. In the end the British had to withdraw. Today you can visit the Gudbrandsdal War Memorial Collection in Kvam.",
+      "lyd": "lyd/t16-06_1.mp3",
+      "lyd_en": "lyd/en/t16-06_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-06.mp3",
+    "lyd_en": "lyd/en/t16-06.mp3"
    }
   },
   {
@@ -4841,15 +4882,21 @@
       "tittel": "⏳ Bli med tilbake i tid",
       "tekst": "Det er 26. august 1612. Rundt 300 skotske leiesoldater marsjerer sørover gjennom dalen. 19. august seilte de inn Romsdalsfjorden, og nå er de på vei til Sverige for å krige mot Danmark-Norge. Bare rundt 100 av dem er erfarne soldater. De har ordre om å gå fort og holde seg unna folk. Men budstikka har gått fra gard til gard. Lensmann Lars Hågå har samlet bønder fra Dovre og dalen her i Kringen, der veien går tett under lia. Lenger ned venter futen Lars Gram. Skottene går rett inn i bakholdet. En skur av kuler treffer dem. Etter flere salver stormer bøndene ned med økser, kniver og sverd. I løpet av kort tid er de fleste skottene drept. Blant dem er offiseren George Sinclair. Sagnet sier at jenta Prillar-Guri varslet bøndene ved å blåse i horn, og at de veltet tømmer ned over skottene. Lite av dette kan bekreftes, men sagnene har levd i dalen i over 400 år.",
       "tittel_en": "⏳ Come back in time",
-      "tekst_en": "It is 26 August 1612. About 300 Scottish mercenaries are marching south through the valley. On 19 August they sailed into the Romsdal fjord, and now they are on their way to Sweden to fight against Denmark-Norway. Only about 100 of them are experienced soldiers. Their orders are to move fast and keep away from people. But the message stick has gone from farm to farm. The sheriff Lars Hågå has gathered farmers from Dovre and the valley here at Kringen, where the road runs close under the slope. Further down the bailiff Lars Gram is waiting. The Scots walk straight into the ambush. A hail of bullets hits them. After several volleys the farmers storm down with axes, knives and swords. Within a short time most of the Scots are dead. Among them is the officer George Sinclair. Legend says the girl Prillar-Guri warned the farmers by blowing a horn, and that they rolled timber down onto the Scots. Little of this can be confirmed, but the legends have lived in the valley for more than 400 years."
+      "tekst_en": "It is 26 August 1612. About 300 Scottish mercenaries are marching south through the valley. On 19 August they sailed into the Romsdal fjord, and now they are on their way to Sweden to fight against Denmark-Norway. Only about 100 of them are experienced soldiers. Their orders are to move fast and keep away from people. But the message stick has gone from farm to farm. The sheriff Lars Hågå has gathered farmers from Dovre and the valley here at Kringen, where the road runs close under the slope. Further down the bailiff Lars Gram is waiting. The Scots walk straight into the ambush. A hail of bullets hits them. After several volleys the farmers storm down with axes, knives and swords. Within a short time most of the Scots are dead. Among them is the officer George Sinclair. Legend says the girl Prillar-Guri warned the farmers by blowing a horn, and that they rolled timber down onto the Scots. Little of this can be confirmed, but the legends have lived in the valley for more than 400 years.",
+      "lyd": "lyd/t16-tm_1.mp3",
+      "lyd_en": "lyd/en/t16-tm_1.mp3"
      },
      {
       "tittel": "Skurker og røvere: morgenen ved låven på Klomstad",
       "tekst": "Skottene var ingen røvere. Kildene forteller at de holdt god disiplin og ikke plyndret på veien. Det mørkeste i historien skjedde etter slaget. Rundt 134 skotter ble tatt til fange og stengt inne i en låve på Klomstad i Kvam. Neste morgen ble de ført ut og drept, én etter én. Bare 18 ble sendt videre til Akershus festning. Lederen, Alexander Ramsay, ble sendt til København og så til England. De drepte ble lagt i en massegrav like nord for låven, Skottehaugen. George Sinclair ble gravlagt ved Kvam. Minnestøtta fra 1912 står i dag ved E6.",
       "tittel_en": "Villains and robbers: the morning at the Klomstad barn",
-      "tekst_en": "The Scots were no robbers. The sources say they kept good discipline and did not plunder on the way. The darkest part of the story happened after the battle. About 134 Scots were taken prisoner and locked in a barn at Klomstad in Kvam. The next morning they were led out and killed, one by one. Only 18 were sent on to Akershus fortress. Their leader, Alexander Ramsay, was sent to Copenhagen and then to England. The dead were laid in a mass grave just north of the barn, Skottehaugen. George Sinclair was buried at Kvam. The memorial from 1912 now stands by the E6."
+      "tekst_en": "The Scots were no robbers. The sources say they kept good discipline and did not plunder on the way. The darkest part of the story happened after the battle. About 134 Scots were taken prisoner and locked in a barn at Klomstad in Kvam. The next morning they were led out and killed, one by one. Only 18 were sent on to Akershus fortress. Their leader, Alexander Ramsay, was sent to Copenhagen and then to England. The dead were laid in a mass grave just north of the barn, Skottehaugen. George Sinclair was buried at Kvam. The memorial from 1912 now stands by the E6.",
+      "lyd": "lyd/t16-tm_2.mp3",
+      "lyd_en": "lyd/en/t16-tm_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-tm.mp3",
+    "lyd_en": "lyd/en/t16-tm.mp3"
    }
   },
   {
@@ -4874,7 +4921,9 @@
      9.55595,
      61.74722
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t16-tm-rv1.mp3",
+    "lyd_en": "lyd/en/t16-tm-rv1.mp3"
    }
   },
   {
@@ -4904,9 +4953,13 @@
       "tittel": "Eventyr: trollene og den store kjetta",
       "tekst": "En mann fra Finnmark hadde fanget en hvit bjørn og skulle ha den med til kongen i Danmark. På julaften kom han over Dovre og banket på hos en mann som het Halvor. Halvor kunne ikke gi ham husrom, sa han, for hver julekveld kom det trollflokk og tok huset, og familien måtte flykte. Men bjørnemannen fikk bli. Bjørnen la seg under ovnen. Så kom trollene, store og små, og satte seg til julemat. En liten trollunge fikk øye på bjørnen, stakk en pølsebit på en gaffel og ertet den med den. Da reiste bjørnen seg og jagde hele trollflokken ut. Året etter, på julaften, ropte et troll fra skogen og spurte om Halvor ennå hadde den store kjetta si. Ja, sa Halvor, og nå har hun fått sju unger som er enda større og argere. Da kom trollene aldri igjen.",
       "tittel_en": "Fairy tale: the trolls and the big cat",
-      "tekst_en": "A man from Finnmark had caught a white bear and was taking it to the king of Denmark. On Christmas Eve he came over Dovre and knocked on the door of a man called Halvor. Halvor said he could not give him shelter, for every Christmas Eve a pack of trolls came and took over the house, and the family had to flee. But the bear man was allowed to stay. The bear lay down under the stove. Then the trolls came, big and small, and sat down to their Christmas dinner. A little troll caught sight of the bear, stuck a piece of sausage on a fork and teased it. Then the bear rose up and chased the whole pack of trolls out. The next year, on Christmas Eve, a troll called from the forest and asked if Halvor still had his big cat. Yes, said Halvor, and now she has had seven kittens that are even bigger and fiercer. Then the trolls never came back."
+      "tekst_en": "A man from Finnmark had caught a white bear and was taking it to the king of Denmark. On Christmas Eve he came over Dovre and knocked on the door of a man called Halvor. Halvor said he could not give him shelter, for every Christmas Eve a pack of trolls came and took over the house, and the family had to flee. But the bear man was allowed to stay. The bear lay down under the stove. Then the trolls came, big and small, and sat down to their Christmas dinner. A little troll caught sight of the bear, stuck a piece of sausage on a fork and teased it. Then the bear rose up and chased the whole pack of trolls out. The next year, on Christmas Eve, a troll called from the forest and asked if Halvor still had his big cat. Yes, said Halvor, and now she has had seven kittens that are even bigger and fiercer. Then the trolls never came back.",
+      "lyd": "lyd/t16-sg3_1.mp3",
+      "lyd_en": "lyd/en/t16-sg3_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-sg3.mp3",
+    "lyd_en": "lyd/en/t16-sg3.mp3"
    }
   },
   {
@@ -4937,9 +4990,13 @@
       "tittel": "Krigen 1940: fallskjermangrepet",
       "tekst": "Om kvelden 14. april 1940 slapp tyske fly et kompani fallskjermsoldater over Dombås. De skulle stenge jernbanen og veien mellom Oslo og Trondheim. Men de hoppet rett ned på en norsk bataljon fra Møre, som hadde kommet med tog kvelden før. Kong Haakon og kronprins Olav var på Dovre, bare en halvtime fra de nærmeste fallskjermsoldatene. I 5 dager stengte tyskerne jernbanen og hovedveien. Så ble de slått av de norske soldatene. 21. april bombet tyske fly jernbaneområdet på Dombås. Da ble den amerikanske kapteinen Robert Losey drept, og han regnes som den første amerikanske soldaten som falt i andre verdenskrig.",
       "tittel_en": "The war, 1940: the parachute attack",
-      "tekst_en": "On the evening of 14 April 1940 German aircraft dropped a company of paratroopers over Dombås. They were to block the railway and the road between Oslo and Trondheim. But they jumped straight down onto a Norwegian battalion from Møre that had arrived by train the evening before. King Haakon and Crown Prince Olav were at Dovre, only half an hour from the nearest paratroopers. For 5 days the Germans blocked the railway and the main road. Then they were beaten by the Norwegian soldiers. On 21 April German aircraft bombed the railway area at Dombås. The American captain Robert Losey was killed, and he is regarded as the first American soldier to fall in the Second World War."
+      "tekst_en": "On the evening of 14 April 1940 German aircraft dropped a company of paratroopers over Dombås. They were to block the railway and the road between Oslo and Trondheim. But they jumped straight down onto a Norwegian battalion from Møre that had arrived by train the evening before. King Haakon and Crown Prince Olav were at Dovre, only half an hour from the nearest paratroopers. For 5 days the Germans blocked the railway and the main road. Then they were beaten by the Norwegian soldiers. On 21 April German aircraft bombed the railway area at Dombås. The American captain Robert Losey was killed, and he is regarded as the first American soldier to fall in the Second World War.",
+      "lyd": "lyd/t16-07_1.mp3",
+      "lyd_en": "lyd/en/t16-07_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-07.mp3",
+    "lyd_en": "lyd/en/t16-07.mp3"
    }
   },
   {
@@ -4970,15 +5027,21 @@
       "tittel": "Gamle veier: kongens fjellstuer",
       "tekst": "Over fjellet lå det 4 fjellstuer, Fokstugu, Hjerkinn, Kongsvold og Drivstua. Her kunne de reisende bytte hest, få mat og overnatte. Ifølge sagaene var det kong Øystein Magnusson som lot bygge den første fjellstua her på Dovre, på begynnelsen av 1100-tallet. Fjellstuene hadde plikt til å gi husly til alle som trengte det. Bøndene langs veien måtte skysse de reisende og holde hver sin del av veien ved like. Pilegrimene til Nidaros fulgte den samme veien.",
       "tittel_en": "Old roads: the king's mountain lodges",
-      "tekst_en": "There were 4 mountain lodges across the plateau: Fokstugu, Hjerkinn, Kongsvold and Drivstua. Here travellers could change horses, get food and stay the night. According to the sagas, it was King Øystein Magnusson who had the first mountain lodge built here on Dovre, in the early 1100s. The lodges were obliged to give shelter to anyone who needed it. The farmers along the road had to carry travellers and maintain their own stretch of the road. The pilgrims to Nidaros followed the same road."
+      "tekst_en": "There were 4 mountain lodges across the plateau: Fokstugu, Hjerkinn, Kongsvold and Drivstua. Here travellers could change horses, get food and stay the night. According to the sagas, it was King Øystein Magnusson who had the first mountain lodge built here on Dovre, in the early 1100s. The lodges were obliged to give shelter to anyone who needed it. The farmers along the road had to carry travellers and maintain their own stretch of the road. The pilgrims to Nidaros followed the same road.",
+      "lyd": "lyd/t16-08_1.mp3",
+      "lyd_en": "lyd/en/t16-08_1.mp3"
      },
      {
       "tittel": "Gamle veier: Kongevegen",
       "tekst": "Kongevegen fra Dovre kirke til Oppdal kirke er rundt 100 kilometer lang. Fram til slutten av 1700-tallet kunne man bare ri over fjellet, så ble det bygd kjørevei. Mange deler av den gamle veien er satt i stand og åpnet igjen som historisk turvei. Ved Vårstigen, der veien går bratt ned mot Drivdalen, forteller sagnet at en konge snudde seg og spådde at det en dag skulle gå en vei her der 8 hester kunne løpe side om side.",
       "tittel_en": "Old roads: the King's Road",
-      "tekst_en": "The King's Road from Dovre church to Oppdal church is about 100 kilometres long. Until the late 1700s you could only ride across the mountains; then a cart road was built. Many parts of the old road have been restored and reopened as a historic walking route. At Vårstigen, where the road drops steeply towards Drivdalen, legend says a king turned and prophesied that one day there would be a road here where 8 horses could run side by side."
+      "tekst_en": "The King's Road from Dovre church to Oppdal church is about 100 kilometres long. Until the late 1700s you could only ride across the mountains; then a cart road was built. Many parts of the old road have been restored and reopened as a historic walking route. At Vårstigen, where the road drops steeply towards Drivdalen, legend says a king turned and prophesied that one day there would be a road here where 8 horses could run side by side.",
+      "lyd": "lyd/t16-08_2.mp3",
+      "lyd_en": "lyd/en/t16-08_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-08.mp3",
+    "lyd_en": "lyd/en/t16-08.mp3"
    }
   },
   {
@@ -5003,7 +5066,9 @@
      62.15836
     ],
     "radius": 600,
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t16-09.mp3",
+    "lyd_en": "lyd/en/t16-09.mp3"
    }
   },
   {
@@ -5028,7 +5093,9 @@
      9.36475,
      62.16098
     ],
-    "radius": 800
+    "radius": 800,
+    "lyd": "lyd/t16-r3.mp3",
+    "lyd_en": "lyd/en/t16-r3.mp3"
    }
   },
   {
@@ -5058,15 +5125,21 @@
       "tittel": "Sagn: Harald Dovrefostre",
       "tekst": "I mytene var Dovrefjell stedet der helter ble prøvd og opplært. Det fortelles at Harald Hårfagre som ung ble fostret og lært opp av en jotun i Dovre. Derfor ble han også kalt Harald Dovrefostre. Sagnet står i Flatøyboka fra rundt 1390, og ingen vet om det har noe sant i seg. Men det viser hvor mektig fjellet var i folks tanker: Den som skulle samle Norge, hadde fått kreftene sine fra Dovre.",
       "tittel_en": "Legend: Harald, fostered by Dovre",
-      "tekst_en": "In the myths, Dovrefjell was the place where heroes were tested and trained. It is said that Harald Fairhair as a young man was fostered and taught by a giant in Dovre. That is why he was also called Harald Dovrefostre. The legend is found in the Flateyjarbók from around 1390, and no one knows whether there is any truth in it. But it shows how mighty the mountain was in people's minds: the man who was to unite Norway had got his strength from Dovre."
+      "tekst_en": "In the myths, Dovrefjell was the place where heroes were tested and trained. It is said that Harald Fairhair as a young man was fostered and taught by a giant in Dovre. That is why he was also called Harald Dovrefostre. The legend is found in the Flateyjarbók from around 1390, and no one knows whether there is any truth in it. But it shows how mighty the mountain was in people's minds: the man who was to unite Norway had got his strength from Dovre.",
+      "lyd": "lyd/t16-sg4_1.mp3",
+      "lyd_en": "lyd/en/t16-sg4_1.mp3"
      },
      {
       "tittel": "Til Dovre faller",
       "tekst": "I 1814 tok mennene på Eidsvoll hverandre i hendene og lovet å stå sammen, «enige og tro til Dovre faller». Dovrefjell var det fasteste de kunne tenke seg. Løftet skulle holde like lenge som fjellet du kjører over nå.",
       "tittel_en": "Until Dovre falls",
-      "tekst_en": "In 1814 the men at Eidsvoll took each other by the hand and promised to stand together, «united and loyal until Dovre falls». Dovrefjell was the firmest thing they could imagine. The promise was to last as long as the mountain you are driving over now."
+      "tekst_en": "In 1814 the men at Eidsvoll took each other by the hand and promised to stand together, «united and loyal until Dovre falls». Dovrefjell was the firmest thing they could imagine. The promise was to last as long as the mountain you are driving over now.",
+      "lyd": "lyd/t16-sg4_2.mp3",
+      "lyd_en": "lyd/en/t16-sg4_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-sg4.mp3",
+    "lyd_en": "lyd/en/t16-sg4.mp3"
    }
   },
   {
@@ -5097,9 +5170,13 @@
       "tittel": "Gruver og industri: Tverrfjellet gruve",
       "tekst": "Folldal Verk, med røtter tilbake til kobberverket fra 1748, startet driften her i 1968, og kronprins Harald åpnet anlegget 12. juni 1969. Gruva ga svovelkis, kobber og sink, og jernbanen gikk like forbi. Fram til 1981 ble det tatt ut over 8 millioner tonn malm. I april 1993 ble gruva lagt ned, og den var den siste svovelkisgruva i Norge.",
       "tittel_en": "Mines and industry: the Tverrfjellet mine",
-      "tekst_en": "Folldal Verk, with roots going back to the copper works of 1748, started work here in 1968, and Crown Prince Harald opened the plant on 12 June 1969. The mine produced pyrite, copper and zinc, and the railway passed right by. By 1981 more than 8 million tonnes of ore had been taken out. In April 1993 the mine was closed, the last pyrite mine in Norway."
+      "tekst_en": "Folldal Verk, with roots going back to the copper works of 1748, started work here in 1968, and Crown Prince Harald opened the plant on 12 June 1969. The mine produced pyrite, copper and zinc, and the railway passed right by. By 1981 more than 8 million tonnes of ore had been taken out. In April 1993 the mine was closed, the last pyrite mine in Norway.",
+      "lyd": "lyd/t16-10_1.mp3",
+      "lyd_en": "lyd/en/t16-10_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-10.mp3",
+    "lyd_en": "lyd/en/t16-10.mp3"
    }
   },
   {
@@ -5125,7 +5202,9 @@
     ],
     "radius": 700,
     "utsikt": true,
-    "fra": "t16-10"
+    "fra": "t16-10",
+    "lyd": "lyd/t16-u1.mp3",
+    "lyd_en": "lyd/en/t16-u1.mp3"
    }
   },
   {
@@ -5155,9 +5234,13 @@
       "tittel": "Gravhaugene ved veikrysset",
       "tekst": "På Vang ligger rundt 900 store og små gravhauger og gravrøyser. De fleste er fra vikingtida, fra rundt 750 til 1050, men noen er flere hundre år eldre. Det var uvanlig å samle de døde på ett sted, for de fleste ble gravlagt på sin egen gard. I gravene er det funnet sverd av beste kvalitet og smykker som forteller om rikdom og makt. Vang ligger der dalene og veiene møtes, fra nord og sør, øst og vest. Kongevegen og pilegrimsleden går like forbi gravfeltet.",
       "tittel_en": "The burial mounds at the crossroads",
-      "tekst_en": "At Vang there are about 900 large and small burial mounds and cairns. Most are from the Viking Age, from around 750 to 1050, but some are several hundred years older. It was unusual to gather the dead in one place, as most people were buried on their own farm. In the graves, swords of the best quality and jewellery have been found that speak of wealth and power. Vang lies where the valleys and roads meet, from north and south, east and west. The King's Road and the pilgrim path run right past the burial ground."
+      "tekst_en": "At Vang there are about 900 large and small burial mounds and cairns. Most are from the Viking Age, from around 750 to 1050, but some are several hundred years older. It was unusual to gather the dead in one place, as most people were buried on their own farm. In the graves, swords of the best quality and jewellery have been found that speak of wealth and power. Vang lies where the valleys and roads meet, from north and south, east and west. The King's Road and the pilgrim path run right past the burial ground.",
+      "lyd": "lyd/t16-11_1.mp3",
+      "lyd_en": "lyd/en/t16-11_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-11.mp3",
+    "lyd_en": "lyd/en/t16-11.mp3"
    }
   },
   {
@@ -5182,7 +5265,9 @@
      10.02521,
      62.81581
     ],
-    "radius": 800
+    "radius": 800,
+    "lyd": "lyd/t16-r5.mp3",
+    "lyd_en": "lyd/en/t16-r5.mp3"
    }
   },
   {
@@ -5207,7 +5292,9 @@
      10.02105,
      62.85404
     ],
-    "radius": 800
+    "radius": 800,
+    "lyd": "lyd/t16-r4.mp3",
+    "lyd_en": "lyd/en/t16-r4.mp3"
    }
   },
   {
@@ -5237,9 +5324,13 @@
       "tittel": "Da jorda slukte dalen",
       "tekst": "I september 1345 gled en enorm leirmasse ut i Gaula ved Kvasshylla, rundt 3 kilometer nord for Støren. Elva ble demt opp til en innsjø 14 kilometer oppover dalen, helt til Bones. Da demningen brast, var den 30 til 40 meter høy, og vannet flommet nedover dalen helt til Melhus. Over 50 garder og 7 kirker skal ha blitt ødelagt. Kildene sier at mellom 250 og 500 mennesker døde. Rundt halvparten av dem skal ha vært veifarende, trolig pilegrimer på vei til Nidaros. Et islandsk annal skriver at jorda og vannet slukte alt, både mennesker og garder.",
       "tittel_en": "When the earth swallowed the valley",
-      "tekst_en": "In September 1345 an enormous mass of clay slid into the river Gaula at Kvasshylla, about 3 kilometres north of Støren. The river was dammed into a lake 14 kilometres up the valley, all the way to Bones. When the dam burst it was 30 to 40 metres high, and the water flooded down the valley all the way to Melhus. More than 50 farms and 7 churches are said to have been destroyed. The sources say between 250 and 500 people died. About half of them are said to have been travellers, probably pilgrims on their way to Nidaros. An Icelandic annal writes that the earth and the water swallowed everything, both people and farms."
+      "tekst_en": "In September 1345 an enormous mass of clay slid into the river Gaula at Kvasshylla, about 3 kilometres north of Støren. The river was dammed into a lake 14 kilometres up the valley, all the way to Bones. When the dam burst it was 30 to 40 metres high, and the water flooded down the valley all the way to Melhus. More than 50 farms and 7 churches are said to have been destroyed. The sources say between 250 and 500 people died. About half of them are said to have been travellers, probably pilgrims on their way to Nidaros. An Icelandic annal writes that the earth and the water swallowed everything, both people and farms.",
+      "lyd": "lyd/t16-sg5_1.mp3",
+      "lyd_en": "lyd/en/t16-sg5_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-sg5.mp3",
+    "lyd_en": "lyd/en/t16-sg5.mp3"
    }
   },
   {
@@ -5264,7 +5355,9 @@
      63.1484
     ],
     "radius": 600,
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t16-b2.mp3",
+    "lyd_en": "lyd/en/t16-b2.mp3"
    }
   },
   {
@@ -5294,9 +5387,13 @@
       "tittel": "Skurker og røvere: mordet i grisehuset på Rimol",
       "tekst": "Håkon jarl styrte kyst-Norge fra rundt 970 til 995. Mot slutten fikk han trønderne mot seg, og samtidig kom Olav Tryggvason til landet for å ta makten. Håkon måtte flykte sammen med trellen sin, Tormod Kark. Ifølge Snorre var de født samme natt. De kom til garden Rimol i Melhus, der Håkons frille Tora bodde. Hun lot grave ut et hull under grisebingen, og der gjemte de seg. Olav Tryggvason sto like ved og lovet gods og ære til den som drepte jarlen. Den natta skar Kark over strupen på sin egen herre og bar hodet til Olav. Men belønningen ble ikke som han hadde trodd. Olav lot Kark halshogge for svik.",
       "tittel_en": "Villains and robbers: murder in the pigsty at Rimol",
-      "tekst_en": "Earl Håkon ruled coastal Norway from about 970 to 995. Towards the end the people of Trøndelag turned against him, and at the same time Olav Tryggvason came to Norway to take power. Håkon had to flee together with his thrall, Tormod Kark. According to Snorri they were born on the same night. They came to the farm Rimol in Melhus, where Håkon's mistress Tora lived. She had a hole dug out under the pigsty, and there they hid. Olav Tryggvason stood close by and promised wealth and honour to whoever killed the earl. That night Kark cut his own master's throat and carried the head to Olav. But the reward was not what he had expected. Olav had Kark beheaded for treachery."
+      "tekst_en": "Earl Håkon ruled coastal Norway from about 970 to 995. Towards the end the people of Trøndelag turned against him, and at the same time Olav Tryggvason came to Norway to take power. Håkon had to flee together with his thrall, Tormod Kark. According to Snorri they were born on the same night. They came to the farm Rimol in Melhus, where Håkon's mistress Tora lived. She had a hole dug out under the pigsty, and there they hid. Olav Tryggvason stood close by and promised wealth and honour to whoever killed the earl. That night Kark cut his own master's throat and carried the head to Olav. But the reward was not what he had expected. Olav had Kark beheaded for treachery.",
+      "lyd": "lyd/t16-sg6_1.mp3",
+      "lyd_en": "lyd/en/t16-sg6_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-sg6.mp3",
+    "lyd_en": "lyd/en/t16-sg6.mp3"
    }
   },
   {
@@ -5321,7 +5418,9 @@
      10.28499,
      63.2765
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t16-sg6-rv1.mp3",
+    "lyd_en": "lyd/en/t16-sg6-rv1.mp3"
    }
   },
   {
@@ -5351,15 +5450,21 @@
       "tittel": "Pilegrimenes mål",
       "tekst": "Kong Olav Haraldsson, han som kristnet Dale-Gudbrand på Hundorp, falt på Stiklestad i 1030. Året etter ble han kåret til helgen i Nidaros, og graven hans ble et mål for pilegrimer fra hele Norden. Over graven vokste Nidarosdomen fram. I århundrer gikk folk den samme veien som du har kjørt i dag, opp Gudbrandsdalen, over Dovrefjell og ned til Trondheim.",
       "tittel_en": "The pilgrims' goal",
-      "tekst_en": "King Olav Haraldsson, the man who converted Dale-Gudbrand at Hundorp, fell at Stiklestad in 1030. The year after, he was declared a saint in Nidaros, and his grave became a goal for pilgrims from all over the Nordic countries. Over the grave Nidaros Cathedral grew up. For centuries people walked the same route you have driven today, up Gudbrandsdalen, over Dovrefjell and down to Trondheim."
+      "tekst_en": "King Olav Haraldsson, the man who converted Dale-Gudbrand at Hundorp, fell at Stiklestad in 1030. The year after, he was declared a saint in Nidaros, and his grave became a goal for pilgrims from all over the Nordic countries. Over the grave Nidaros Cathedral grew up. For centuries people walked the same route you have driven today, up Gudbrandsdalen, over Dovrefjell and down to Trondheim.",
+      "lyd": "lyd/t16-99_1.mp3",
+      "lyd_en": "lyd/en/t16-99_1.mp3"
      },
      {
       "tittel": "Takk for turen",
       "tekst": "Du har kjørt fra skipene under Bjørvika, forbi grunnloven på Eidsvoll og ruinene på Hamar, gjennom Dale-Gudbrands og Per Gynts dal, forbi bakholdet i Kringen og fallskjermjegerne på Dombås, og over kongens fjell. God tur videre.",
       "tittel_en": "Thank you for travelling with us",
-      "tekst_en": "You have driven from the ships beneath Bjørvika, past the constitution at Eidsvoll and the ruins at Hamar, through the valley of Dale-Gudbrand and Per Gynt, past the ambush at Kringen and the paratroopers at Dombås, and over the king's mountains. Safe travels."
+      "tekst_en": "You have driven from the ships beneath Bjørvika, past the constitution at Eidsvoll and the ruins at Hamar, through the valley of Dale-Gudbrand and Per Gynt, past the ambush at Kringen and the paratroopers at Dombås, and over the king's mountains. Safe travels.",
+      "lyd": "lyd/t16-99_2.mp3",
+      "lyd_en": "lyd/en/t16-99_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t16-99.mp3",
+    "lyd_en": "lyd/en/t16-99.mp3"
    }
   }
  ]

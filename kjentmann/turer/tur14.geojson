@@ -1806,7 +1806,9 @@
     "intro_en": "Stor-Hans, Big Hans, was the best-known hermit in Femundsmarka. For close to 40 years he roamed the wilderness with his big dog, Girp. He had several camps, among them the old summer-farm hut at Røvollen, some way north of Svukuriset, and a turf hut he had built by Roasten. He was a giant of a man, and anglers and hikers often met him by the rivers. He carried boats for them and helped out when needed. The writer Mikkjel Fønhus first met him in the winter of 1923–24, and they spent many evenings together while Stor-Hans told of grouse trapping and hunting. Suddenly Stor-Hans and Girp could be gone again without a word. He was found dead outside his camp in the wilderness, under the open sky with his head on a tussock of moss, facing the sunrise. On 7 November 1946 he was buried, and anglers and friends raised a memorial stone on his grave.",
     "kilde": "Dagfinn Grønoset, «Vandring i villmark: liv og lagnad i Femundstraktene» (1981), Nasjonalbiblioteket nb.no",
     "kategori": "enstoing",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t14-e1.mp3",
+    "lyd_en": "lyd/en/t14-e1.mp3"
    }
   },
   {
@@ -1826,7 +1828,9 @@
     "intro_en": "In the area around the Vondsjøene lakes, Kløfthåen and Grøtådalssetra lived the hermit Jo-Larsa. He was born at Femundshytta by the lake and early became a hunter, fisherman and trapper. For a time he had to move with his family to Røros and work on the slag heap at the smelter, but he disliked it. When his wife died, he felt the sky had become too small there, and he went back to the wilderness. There he roamed from lake to lake, rowed across the waters and walked with his rifle among screes and old pines. People said he was most at home when he was furthest from other people. He died when his poor dwelling at Kløfthåen burned down with him inside.",
     "kilde": "Dagfinn Grønoset, «Vandring i villmark: liv og lagnad i Femundstraktene» (1981), Nasjonalbiblioteket nb.no",
     "kategori": "enstoing",
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t14-e2.mp3",
+    "lyd_en": "lyd/en/t14-e2.mp3"
    }
   }
  ]

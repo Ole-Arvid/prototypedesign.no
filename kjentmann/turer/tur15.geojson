@@ -4212,8 +4212,8 @@
     "intro": "Lofoten har få klassiske røverhistorier. Men i fiskernes øyne var skurkene i 1890 dampskipsrederne som ville stenge en hel fjord full av fisk for seg selv. Konflikten handlet om hvem havet tilhørte: den moderne storfangsten eller de mange små båtene.",
     "intro_en": "Lofoten has few classic robber stories. But in the fishermen's eyes, the villains of 1890 were the steamship owners who wanted to shut off a whole fjord full of fish for themselves. The conflict was about who the sea belonged to: modern large-scale fishing or the many small boats.",
     "kilde": "Store norske leksikon, «Trollfjordslaget»; Visit Lofoten, «Trollfjorden»; Hurtigruten, «Trollfjorden og Raftsundet»",
-    "lyd": "lyd/t15-03_3.mp3",
-    "lyd_en": "lyd/en/t15-03_3.mp3",
+    "lyd": "lyd/t15-03-rv1.mp3",
+    "lyd_en": "lyd/en/t15-03-rv1.mp3",
     "utlos": [
      15.24493,
      68.45958
@@ -4341,7 +4341,9 @@
      14.70998,
      68.31154
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t15-s2.mp3",
+    "lyd_en": "lyd/en/t15-s2.mp3"
    }
   },
   {
@@ -4418,7 +4420,9 @@
      14.59358,
      68.24209
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t15-s1.mp3",
+    "lyd_en": "lyd/en/t15-s1.mp3"
    }
   },
   {
@@ -4506,7 +4510,9 @@
      14.51232,
      68.22257
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t15-s3.mp3",
+    "lyd_en": "lyd/en/t15-s3.mp3"
    }
   },
   {
@@ -4720,7 +4726,9 @@
      13.83186,
      68.27629
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t15-s4.mp3",
+    "lyd_en": "lyd/en/t15-s4.mp3"
    }
   },
   {
@@ -4993,7 +5001,9 @@
      13.18167,
      67.97424
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t15-s5.mp3",
+    "lyd_en": "lyd/en/t15-s5.mp3"
    }
   },
   {
@@ -5054,7 +5064,9 @@
      13.07675,
      67.93965
     ],
-    "radius": 600
+    "radius": 600,
+    "lyd": "lyd/t15-s6.mp3",
+    "lyd_en": "lyd/en/t15-s6.mp3"
    }
   },
   {
