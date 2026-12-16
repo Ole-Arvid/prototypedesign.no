@@ -2454,6 +2454,63 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.6185,
+     59.2238
+    ]
+   },
+   "properties": {
+    "id": "t2-01c",
+    "navn": "Sidesprang: folk har senket Børsesjø i over 150 år",
+    "navn_en": "Side trip: people have lowered Børsesjø for over 150 years",
+    "kategori": "natur",
+    "intro": "Børsesjø du ser i dag, er ikke slik naturen laget den. I over 150 år har folk gravd kanaler ved utløpet i Leirkup og senket vannet for å vinne ny jord, og hver gang kom det nye problemer.",
+    "intro_en": "The Børsesjø you see today is not as nature made it. For more than 150 years people have dug canals at the outlet in Leirkup and lowered the water to win new land, and each time new problems followed.",
+    "kilde": "Avisreferanser fra Nasjonalbiblioteket: Morgenbladet 6.7.1844 og 18.5.1855, Correspondenten juni 1847, Fremskridt og Bratsberg Amtstidende mai 1896, Varden, Norig og Telemark Arbeiderblad 1928–1946; Gjerpen historielag (kanalen 1853–54); forvaltningsplan for Børsesjø naturreservat 2005; Skien kommune",
+    "meny": [
+     {
+      "tittel": "1844–1854: den første senkingen",
+      "tekst": "Rundt Børsesjø lå store myrer som sto under vann store deler av året. I 1844 tok amtmann Falsen til orde for å senke sjøen. I 1847 målte en svensk ingeniør opp området og foreslo å senke den 8 fot, rundt 2,5 meter, så myrene rundt kunne tørkes ut. Arbeidet ble satt bort til løytnant Sissener, og i 1854 var den første senkingen ferdig. Den kostet 24 000 kroner, og rundt 3800 mål jord ble berørt.",
+      "tittel_en": "1844–1854: the first lowering",
+      "tekst_en": "Around Børsesjø lay large bogs that were under water much of the year. In 1844 the county governor Falsen proposed lowering the lake. In 1847 a Swedish engineer surveyed the area and proposed lowering it by 8 feet, about 2.5 metres, so that the surrounding bogs could be drained. The work was contracted to Lieutenant Sissener, and in 1854 the first lowering was finished. It cost 24,000 kroner, and around 3,800 mål of land were affected."
+     },
+     {
+      "tittel": "1896–97: kanalen langs Leirkup",
+      "tekst": "I 1896 og 1897 bevilget Stortinget 5000 kroner til å rense opp og utdype kanalen langs Leirkup, en strekning på rundt 4 kilometer.",
+      "tittel_en": "1896–97: the canal along Leirkup",
+      "tekst_en": "In 1896 and 1897 the Storting granted 5,000 kroner to clean out and deepen the canal along Leirkup, a stretch of about 4 kilometres."
+     },
+     {
+      "tittel": "1928–32: Børsesjøkanalen",
+      "tekst": "Grunneierne gikk sammen i «Børsesjøkanalen» og ba om å få utredet en tunnel til Skienselva. Det endte i stedet med en ny senking til 55 000 kroner, og staten betalte halvparten. Målet var 2000 mål ny dyrkingsjord. Arbeidet ble meldt ferdig i oktober 1932.",
+      "tittel_en": "1928–32: the Børsesjø canal company",
+      "tekst_en": "The landowners joined together in «Børsesjøkanalen» and asked for a tunnel to the river Skienselva to be investigated. Instead it ended with a new lowering costing 55,000 kroner, half of it paid by the state. The aim was 2,000 mål of new farmland. The work was reported finished in October 1932."
+     },
+     {
+      "tittel": "1944: planen om å tappe ut hele sjøen",
+      "tekst": "I 1944 diskuterte Gjerpen herredsting å tappe ut sjøen helt. Det ville ha tørrlagt 1754 dekar. Det ble ikke noe av.",
+      "tittel_en": "1944: the plan to drain the whole lake",
+      "tekst_en": "In 1944 the Gjerpen district council discussed draining the lake completely. It would have dried out 1,754 decares. Nothing came of it."
+     },
+     {
+      "tittel": "1937–1951: flommene",
+      "tekst": "Allerede i 1937 klaget folk på at senkingene hadde gitt verre flommer. I 1946 og 1951 kom det store flommer. I 1946 ble skaden taksert til 27 100 kroner.",
+      "tittel_en": "1937–1951: the floods",
+      "tekst_en": "As early as 1937 people complained that the lowerings had made the floods worse. In 1946 and 1951 there were major floods. In 1946 the damage was assessed at 27,100 kroner."
+     },
+     {
+      "tittel": "1980: den siste oppryddingen",
+      "tekst": "I 1980 ble utløpet renset opp igjen, og den laveste vannstanden sank rundt en halv meter. I dag er Børsesjø naturreservat, og det er forbudt å senke sjøen mer.",
+      "tittel_en": "1980: the last clean-up",
+      "tekst_en": "In 1980 the outlet was cleaned out again, and the lowest water level dropped by about half a metre. Today Børsesjø is a nature reserve, and it is forbidden to lower the lake any further."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.6188,
      59.2216
     ]
