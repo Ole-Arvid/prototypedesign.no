@@ -5000,6 +5000,94 @@
     "lyd": "lyd/t13-n1.mp3",
     "lyd_en": "lyd/en/t13-n1.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17575,
+     59.50337
+    ]
+   },
+   "properties": {
+    "id": "t13-l2",
+    "navn": "Ekstra: LiDAR-spor – firkanten i Vegåtjønn",
+    "navn_en": "Extra: LiDAR clue – the square in Vegåtjønn",
+    "kategori": "lidar",
+    "poi": true,
+    "intro": "Vest for Nystul ligger Vegåtjønn. På laserkartet ser du noe rart i det nordøstre utløpet. Der stikker det opp en forhøyning på rundt 8 ganger 8 meter, med rette kanter. Naturen lager sjelden rette hjørner. Kildene forteller at det i 1792 ble bygd en demning ved et tjern nordvest for Nystul, Svenskedammen, som skulle gi vann til saga på Sagvolden. Kan dette være restene? Ingen har undersøkt det. Gå og se, men grav ikke, og flytt ingen steiner.",
+    "intro_en": "West of Nystul lies Vegåtjønn. On the laser map you can see something odd at the north-east outlet. A rise of about 8 by 8 metres sticks up there, with straight edges. Nature rarely makes square corners. The sources say that in 1792 a dam was built by a tarn north-west of Nystul, the Swedish dam, to supply water to the saw at Sagvolden. Could these be its remains? Nobody has investigated. Go and look, but do not dig, and do not move any stones.",
+    "kilde": "Laserdata (LiDAR) fra Kartverket, terrengmodell 1 m, analysert desember 2026; Jørgen Roheim, «Hvor de gamle stier møtes» (2007); «Bakafe susar skogenn» (2011), etter Knut Storås",
+    "meny": [
+     {
+      "tittel": "Hva du skal se etter",
+      "tekst": "Se etter stein lagt i rekker, en jordvoll på tvers av bekken, eller råtne stokker i bunnen av utløpet. En gammel tømmerdam var ofte en kiste av stokk fylt med stein. Ta bilder og noter posisjonen. Funnet er uverifisert, og det kan også være en stor stein eller en bergknaus.",
+      "tittel_en": "What to look for",
+      "tekst_en": "Look for stones laid in rows, an earth bank across the stream, or rotten logs at the bottom of the outlet. An old timber dam was often a crib of logs filled with stone. Take photos and note the position. The find is unverified, and it could also be a large boulder or a rocky knoll."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17968,
+     59.5032
+    ]
+   },
+   "properties": {
+    "id": "t13-l3",
+    "navn": "Ekstra: LiDAR-spor – den glemte traséen",
+    "navn_en": "Extra: LiDAR clue – the forgotten track",
+    "kategori": "lidar",
+    "poi": true,
+    "intro": "Rett vest for stølen viser laserkartet en lang, rett linje gjennom lia, med ei grøft langs kanten. Den er over 300 meter lang og faller jevnt, rundt en meter for hver tiende. Det er for bratt for ei vannrenne, men det passer godt med en gammel kjøreveg eller et tømmerslep. Kanskje var det her plankene fra saga på Sagvolden ble kjørt ut på langslede om vinteren? Eller er det den gamle heivegen mot Roheim? Følg linjen og se om du finner kantstein eller hjulspor.",
+    "intro_en": "Just west of the summer farm the laser map shows a long, straight line through the slope, with a ditch along its edge. It is more than 300 metres long and falls evenly, about one metre in every ten. That is too steep for a water flume, but it fits an old cart road or a timber skid track well. Perhaps this is where the planks from the saw at Sagvolden were hauled out on long sledges in winter? Or is it the old moorland road towards Roheim? Follow the line and see if you find edge stones or wheel ruts.",
+    "kilde": "Laserdata (LiDAR) fra Kartverket, terrengmodell 1 m, analysert desember 2026; Jørgen Roheim, «Hvor de gamle stier møtes» (2007); «Bakafe susar skogenn» (2011), etter Knut Storås"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17346,
+     59.50246
+    ]
+   },
+   "properties": {
+    "id": "t13-l4",
+    "navn": "Ekstra: LiDAR-spor – stupet over Vegåtjønn",
+    "navn_en": "Extra: LiDAR clue – the cliff above Vegåtjønn",
+    "kategori": "lidar",
+    "poi": true,
+    "intro": "Langs nordvestsida av Vegåtjønn reiser et stup seg rundt 60 meter opp, med ei ur under. Under slike stup finnes ofte heller, overheng der folk og dyr har søkt ly. I Roheim-grenda fortalte de om Huldreberget, et overheng der en kunne krype inn når været var stygt. Laserkartet ser ikke inn under berget, så en heller her må du finne selv. Ura er ustø. Hold deg unna stupkanten, og gå aldri alene.",
+    "intro_en": "Along the north-west side of Vegåtjønn a cliff rises about 60 metres, with a scree below it. Under cliffs like this there are often rock shelters, overhangs where people and animals have taken cover. In the Roheim hamlet they told of the Hulder Rock, an overhang you could crawl under when the weather was bad. The laser map cannot see in under the rock, so a shelter here is something you must find yourself. The scree is unstable. Keep away from the cliff edge, and never go alone.",
+    "kilde": "Laserdata (LiDAR) fra Kartverket, terrengmodell 1 m, analysert desember 2026; Jørgen Roheim, «Hvor de gamle stier møtes» (2007); «Bakafe susar skogenn» (2011), etter Knut Storås"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.19997,
+     59.4993
+    ]
+   },
+   "properties": {
+    "id": "t13-l5",
+    "navn": "Ekstra: LiDAR-spor – amfiet ved Murtebua",
+    "navn_en": "Extra: LiDAR clue – the amphitheatre at Murtebua",
+    "kategori": "lidar",
+    "poi": true,
+    "intro": "Øst for Murtebua viser laserkartet et stup på rundt 65 meter, formet som en halvsirkel rundt en flat bunn. Det ser ut som et naturlig amfi. Bunnen er flat som en myr eller et gammelt tjern. Hvorfor er formen så rund? Det vet vi ikke sikkert. Is og frost kan ha brutt løs berget bit for bit gjennom tusener av år. Stå nede i bunnen og rop, og hør om berget svarer. Ikke klatre i stupet.",
+    "intro_en": "East of Murtebua the laser map shows a cliff about 65 metres high, shaped like a half circle around a flat floor. It looks like a natural amphitheatre. The floor is flat like a bog or an old tarn. Why is the shape so round? We do not know for sure. Ice and frost may have broken the rock away piece by piece over thousands of years. Stand on the floor and shout, and listen for the rock to answer. Do not climb the cliff.",
+    "kilde": "Laserdata (LiDAR) fra Kartverket, terrengmodell 1 m, analysert desember 2026; Jørgen Roheim, «Hvor de gamle stier møtes» (2007); «Bakafe susar skogenn» (2011), etter Knut Storås"
+   }
   }
  ]
 }
