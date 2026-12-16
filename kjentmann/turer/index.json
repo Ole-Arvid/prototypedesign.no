@@ -478,11 +478,10 @@
  },
  {
   "id": "tur17",
-  "bil": true,
   "navn": "Lensmennene – en tidsreise",
   "navn_en": "The sheriffs – a journey through time",
-  "kort": "Tidsreise med bil fra 1337 til 2021 · ca. 150 km · Notodden, Heddal, Sauherad og Sauland",
-  "kort_en": "Journey through time by car from 1337 to 2021 · about 150 km · Notodden, Heddal, Sauherad and Sauland",
+  "kort": "Radiodokumentar · fra 1337 til 2021 · Notodden, Heddal, Sauherad og Sauland",
+  "kort_en": "Radio documentary · from 1337 to 2021 · Notodden, Heddal, Sauherad and Sauland",
   "start": "Tinne i Notodden",
   "start_en": "Tinne in Notodden",
   "intro": "Lensmennene i Heddal, Sauherad og Hjartdal i nesten 700 år, post for post i kronologisk rekkefølge. Tingmøtet på Tinne i 1337, de første lensmennene på storgårdene, Tinnemannen og hånda som ble hogd av, lensmannsdynastiet på Kleppen, stua som ble den første på Bygdøy, og lensmannsfullmektigen i Sauherad som var hemmelig agent under krigen.",
@@ -503,7 +502,8 @@
   "kilder_en": "Diplomatarium Norvegicum; O. H. Holta: Hitterdalsboken (1926); Halvor Nordbø: Ættesogor frå Telemark (1928); Birger Kirkeby: Bygdebok for Sauherad; Olav Nordstoga: Norske lensmannsslekter (1994); Telen 1983; Telemark County; lokalhistoriewiki.no; Store norske leksikon; Steinar Imsen; Digitalarkivet",
   "fliser": "lokal",
   "lyd": "lyd/om-tur17.mp3",
-  "lyd_en": "lyd/en/om-tur17.mp3"
+  "lyd_en": "lyd/en/om-tur17.mp3",
+  "radio": true
  },
  {
   "id": "tur18",
