@@ -58,7 +58,7 @@ def sjekk(t, KM):
     P = [f for f in d["features"] if f["geometry"]["type"] == "Point"]
     poster = [f for f in P if not f["properties"].get("utsikt")]
     ut = [f for f in P if f["properties"].get("utsikt")]
-    me = [m for f in P for m in meny(f["properties"].get("meny", []))]
+    me = [m for f in P for m in meny(f["properties"].get("meny", [])) if not m.get("lenke")]
     titler = " ".join(m.get("tittel", "").lower() for m in me)
     rute = [c for f in linjer for c in (f["geometry"]["coordinates"] if f["geometry"]["type"] == "LineString"
                                         else [c for l in f["geometry"]["coordinates"] for c in l])] \

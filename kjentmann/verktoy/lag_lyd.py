@@ -74,7 +74,7 @@ def alle_tekster(fc, sprak="no"):
         def gå(meny, sti):
             for i, m in enumerate(meny or [], 1):
                 nsti = sti + [str(i)]
-                if m.get("tittel" + suf):
+                if m.get("tittel" + suf) and not m.get("lenke"):
                     yield m, f"{pre}{pid}_{'_'.join(nsti)}.mp3", f"{m['tittel' + suf]}. {m.get('tekst' + suf, '')}"
                 yield from gå(m.get("meny"), nsti)
 
