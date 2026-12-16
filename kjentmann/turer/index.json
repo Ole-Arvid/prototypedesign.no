@@ -364,8 +364,8 @@
  },
  {
   "id": "tur13",
-  "navn": "Tveitanbakken – Vassbua på Tåråfjell",
-  "kort": "Ca. 11,6 km tur-retur · grusveg og skogsbilveg, ca. 280 høydemeter · start ved Tveitanbakken i Heddal",
+  "navn": "Tveitanbakken – Vassbua – Nystul",
+  "kort": "Ca. 15,6 km tur-retur · grusveg og skogsbilveg, ca. 350 høydemeter · start ved Tveitanbakken i Heddal",
   "start": "Tveitanbakken, Tåråfjellvegen i Heddal (Notodden)",
   "intro": "Fra hoppbakken der olympiske mestere har hoppet, opp gjennom Heddal til skogstjønna Vassbua under Tåråfjell. Gravhauger og jernalderfunn på Tveitan, Solligruva, en grense i berget, trollet Finn som flyktet fra kirkeklokkene, stortyven Murukleiven og tungtvannet fra krigen.",
   "fil": "turer/tur13.geojson",
@@ -373,8 +373,8 @@
    59.532,
    9.203
   ],
-  "navn_en": "Tveitanbakken – Vassbua on Tåråfjell",
-  "kort_en": "About 11.6 km return · gravel and forest roads, about 280 m of climbing · start at Tveitanbakken in Heddal",
+  "navn_en": "Tveitanbakken – Vassbua – Nystul",
+  "kort_en": "About 15.6 km return · gravel and forest roads, about 350 m of climbing · start at Tveitanbakken in Heddal",
   "start_en": "Tveitanbakken, Tåråfjellvegen in Heddal (Notodden)",
   "intro_en": "From the ski jump where Olympic champions have jumped, up through Heddal to the forest tarn Vassbua below Tåråfjell. Burial mounds and Iron Age finds at Tveitan, the Solli mine, a boundary in the bedrock, the troll Finn who fled the church bells, the master thief Murukleiven and the heavy water of the war.",
   "startpunkt": [
