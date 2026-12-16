@@ -1,0 +1,373 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6408,
+     59.1722
+    ]
+   },
+   "properties": {
+    "id": "t20-s1",
+    "navn": "Scene 1 – 1924–1931: Krisa og kontraktene",
+    "navn_en": "Scene 1 – 1924–1931: The crisis and the contracts",
+    "kategori": "kulturminne",
+    "intro": "Menstad, mellom Skien og Porsgrunn. Her har Norsk Hydro lager og kai. Herfra skipes salpeteren fra Herøya ut i verden. Etter en streik i 1924 sa Hydro opp arbeiderne her og tok de fleste inn igjen på personlige kontrakter. Kontraktene hadde tre måneders oppsigelse, og arbeiderne kunne ikke være med i fagforening. De forpliktet seg også til å jobbe under streik. Så kom børskrakket i 1929, og krisa slo inn over Norge i 1930 og 1931. Arbeidsgiverforeningen krevde lønnskutt på 15 prosent. Fagbevegelsen krevde kortere arbeidstid for å skaffe flere jobber. 9. april 1931 kom storlockouten. Den skulle vare i et halvt år, ramme opptil 86 000 arbeidere og koste 13 millioner arbeidsdager. Ifølge Store norske leksikon er det den største arbeidskonflikten i norsk historie. Havnearbeiderne på Menstad gikk ut i sympatistreik 15. april. Men kontraktarbeiderne fortsatte å losse og laste. For Hydro handlet det om et prinsipp: arbeidets frihet. For fagforeningene var kontraktarbeiderne streikebrytere.",
+    "kilde": "Store norske leksikon, «Menstadslaget»; Per Ole Johansen, «Kampen om Menstadslaget», Arbeiderhistorie 1982; Solveig Halvorsen, «Menstadslaget 60 år», Arbeiderhistorie 1991"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.642,
+     59.1715
+    ]
+   },
+   "properties": {
+    "id": "t20-s2",
+    "navn": "Scene 2 – 30. mai–3. juni: Portene på Menstad",
+    "navn_en": "Scene 2 – 30 May–3 June: The gates at Menstad",
+    "kategori": "kulturminne",
+    "intro": "Lørdag 30. mai 1931 kommer den første store demonstrasjonen til lasteplassen. En kontraktarbeider blir jaget bort, en annen blir lempet utfor en skrent. En tredje slipper unna ved å ta en liten gutt i hånda og gå. Tirsdag 2. juni kommer rundt 1200 demonstranter, og flere strømmer til. De bryter politiets sperringer, river ned gjerdene og tvinger opp to porter. Kontraktarbeiderne og det lokale politiet trekker seg tilbake. Det er formannen i Herøya Arbeiderforening, Arthur Berby, som roer ned folkemengden. Dagen etter blir nettopp han arrestert og kjørt til Møllergata 19 i Oslo. Samtidig sitter Hydros jurist Bjarne Eriksen i møte med Justisdepartementet og ber om beskyttelse. Etter hvert tar politifullmektig Annar Thinn fra Moss over kommandoen i Porsgrunn. Den lokale politimesteren, Roll Hansen, ønsket en forsiktigere linje.",
+    "kilde": "Store norske leksikon og lokalhistoriewiki.no, «Menstadslaget»; Johansen 1982; Halvorsen 1991"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6567,
+     59.1405
+    ]
+   },
+   "properties": {
+    "id": "t20-s3",
+    "navn": "Scene 3 – 4. juni: «Skabbdyr» på Rådhusplassen",
+    "navn_en": "Scene 3 – 4 June: Meeting at the town hall square",
+    "kategori": "kulturminne",
+    "intro": "Torsdag 4. juni fylles Rådhusplassen i Porsgrunn. Rundt 4000 mennesker har møtt fram til protestmøte mot streikebryteriet og mot arrestasjonen av Berby. Hovedtaleren er partisekretær i Arbeiderpartiet, Einar Gerhardsen, mannen som senere ble landsfader og statsminister. Han kaller streikebryterne skabbdyr. Ordet blir husket i generasjoner. Også kommunisten Johan Strand Johansen taler. Han snakker om å stille hundremannsgarder. Den talen skulle han senere bli dømt for. På den andre sida står Hydro fast. Selskapet sier det ikke er snakk om penger, men om retten til å arbeide. Hydros direktør Bjarne Eriksen beskrev striden som Arbeiderpartiet mot samfunnet. Begge sider mener de forsvarer en frihet.",
+    "kilde": "Store norske leksikon og lokalhistoriewiki.no, «Menstadslaget»; Halvorsen 1991; Arbeideren 22.12.1931"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.518,
+     59.212
+    ]
+   },
+   "properties": {
+    "id": "t20-s4",
+    "navn": "Scene 4 – 5. juni: Slaget ved Løveidslusa",
+    "navn_en": "Scene 4 – 5 June: The fight at Løveid lock",
+    "kategori": "kulturminne",
+    "intro": "Fredag 5. juni flytter uroen seg innover mot Skotfoss. Her bruker Union & Co. også kontraktarbeidere. Rundt 400 demonstranter går mot slusene ved Løveid. Det blir steinkasting og kølleslag, og folk i distriktet kaller det snart slaget ved Løveidslusa. Samme dag sender ingeniør Nielsen på Menstad kontraktarbeiderne hjem for dagen, og Berby blir sluppet fri. Men han må melde seg hos politiet i Oslo hver dag og får ikke reise til Porsgrunn. Ifølge lokalhistoriewiki markerer Løveid slutten på den lokale kontrollen over politiet. Fra nå av er det statspolitiet og departementet som bestemmer. I helga ber politikerne i Porsgrunn Hydro om å stanse arbeidet på Menstad. Hydro sier nei.",
+    "kilde": "lokalhistoriewiki.no, «Menstadslaget», etter Per Ole Johansen, «Menstadkonflikten 1931» (1977)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6181,
+     59.2006
+    ]
+   },
+   "properties": {
+    "id": "t20-s5",
+    "navn": "Scene 5 – 8. juni kl. 14: To tog mot Menstad",
+    "navn_en": "Scene 5 – 8 June, 2 pm: Two marches on Menstad",
+    "kategori": "kulturminne",
+    "intro": "Mandag 8. juni. Fra Folkets hus i Skien går et tog med det nye arbeidervernet og et musikkorps i spissen. Varden teller 300 til 400 deltakere ved Langbryggen, Arbeiderbladet skriver 500 til 600. Ved undergangen på Follestad deler toget seg. Fortroppen tar Blåbærstien opp over høydene for å møte toget fra Porsgrunn ute i Gjerpen. Resten følger hovedveien forbi Bøle og blir stoppet av politiet ved sekundærstasjonen. Fra Porsgrunn har et tog på rundt 1200 mann gått klokka 2. Litt før klokka 5 hører folk musikken ved Borgestad. Med røde faner og arbeidervern foran er toget nå rundt 2000 mennesker. Ved Menstad venter rundt 100 politifolk, de fleste fra statspolitiet. Politiet har rullet ut vannslanger.",
+    "kilde": "Varden 9.6.1931; Arbeiderbladet 9.6.1931; lokalhistoriewiki.no, «Menstadslaget»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6475,
+     59.1681
+    ]
+   },
+   "properties": {
+    "id": "t20-s6",
+    "navn": "Scene 6 – 8. juni kl. 16.30: Fem minutter i Køllesvingen",
+    "navn_en": "Scene 6 – 8 June, 4.30 pm: Five minutes at the bend",
+    "kategori": "kulturminne",
+    "intro": "Ved Menstad gård, der veien tar ned mot kaia, står 26 politifolk i veikrysset. Folk kalte stedet senere Køllesvingen. Hva som skjedde først, kommer an på hvilken avis du leser. Varden i Skien skriver at de første steinene kom fra publikum i lia over veien, ikke fra toget, og at politiet så satte på vannet og trakk køllene. Arbeiderbladet skriver at politiet satte vannet på for å splitte mengden, og at politifullmektig Thinn ga ordre om å trekke køllene. Alle er enige om det som fulgte. Steinene kom som en hagleskur. I løpet av 3 til 4 minutter hadde demonstrantene tatt vannslangene og snudd strålen mot politiet. Flere politifolk hadde trukket revolveren, men ingen skjøt. Etter 5 minutter var politiet slått tilbake. 12 politifolk ble skadet. Konstabel Asbjørn Haugenæs mistet høyre øye, en kollega fikk hukommelsestap, og lensmann Jacobsen i Gjerpen fikk blodet strømmende nedover ansiktet. Hvor mange demonstranter som ble skadet, er uklart. Minst tre ble slått bevisstløse.",
+    "kilde": "Varden 9.6.1931; Arbeiderbladet 9.6.1931; Nationen 9.6.1931; Aftenposten 9.6.1931; Store norske leksikon og lokalhistoriewiki.no"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.655,
+     59.142
+    ]
+   },
+   "properties": {
+    "id": "t20-s7",
+    "navn": "Scene 7 – 2.–8. juni: Ordrene fra Oslo",
+    "navn_en": "Scene 7 – 2–8 June: Orders from Oslo",
+    "kategori": "kulturminne",
+    "intro": "Hvem bestemte over politiet? Formelt politimesteren i Porsgrunn, Roll Hansen. Men allerede tirsdag formiddag 2. juni ringte Hydros jurist Bjarne Eriksen til justisminister Asbjørn Lindboe. Lindboe lovet statspoliti. Samme dag ringte Eriksen igjen og klaget over at styrken var altfor liten. Sammen med ekspedisjonssjef Platou ga Lindboe ordre om å skrape sammen 150 mann. Onsdag 3. juni satt Eriksen, ingeniør Nielsen fra Menstad og direktør Finn Dahl i Arbeidsgiverforeningen i møte i Justisdepartementet. Ifølge historikeren Per Ole Johansen ga justisministeren full støtte til at arbeidet måtte beskyttes. Dahl og Eriksen mente det var på tide å sende soldater. Roll Hansen advarte departementet mot å sette hardt mot hardt og lot de tilreisende politifolkene bli sittende på hotellet. Da ble kommandoen gitt til politifullmektig Annar Thinn fra Moss. Han hadde rundt 130 utenbys politifolk, 48 av dem elever fra politiskolen. Eriksen skrev til generaldirektør Axel Aubert i Hydro at politiet forhåpentligvis nå ville vise at det kunne beherske situasjonen. I Skien sto folk på Hydros motside. Dagbladet meldte at politiet ble pepet ut og nektet hotellrom og servering.",
+    "kilde": "Per Ole Johansen, «Menstadkonflikten 1931» (1977), s. 77–78, 90 og 109, lest via Nasjonalbiblioteket; Dagbladet 9.6.1931"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6083,
+     59.1821
+    ]
+   },
+   "properties": {
+    "id": "t20-s8",
+    "navn": "Scene 8 – 8.–9. juni: Telegrammet og krigsskipene",
+    "navn_en": "Scene 8 – 8–9 June: The telegram and the warships",
+    "kategori": "kulturminne",
+    "intro": "Klokka halv seks, mens politiet på Menstad ennå slikket sårene, satt Eriksen igjen hos justisministeren og krevde militær beskyttelse. Klokka sju var regjeringen samlet. Lindboe foreslo mobilisering så snart han fikk ordet. Forsvarsminister Quisling sa ingenting. I dagboka skrev Lindboe at Quisling ikke tok stilling. Klokka ni om kvelden kom et telegram fra politimesteren i Skien til kommanderende general: Ved Menstad pågår nu kamp. Pøbelen går på. Da hadde gardistene allerede stått i beredskap i to timer. Offisielt skulle soldatene vokte depotet på Gråtenmoen. Johansen viser at det var en dekkhistorie for å dempe provokasjonen. Ekserserplassen hadde ikke vært i bruk på 20 år. Etter regjeringsmøtet tok Quisling kontakt med kommanderende admiral. Mineleggerne Glommen og Laugen, med kanoner og 40 manns besetning, og to torpedobåter fikk telegrafisk ordre om å gå fra Melsomvik til Porsgrunn og stille seg under politimesteren. Klokka tre om natta ringte byråsjef Lassen fra Skien til departementet. Alt var rolig. Tirsdag sto 145 gardister på Gråtenmoen.",
+    "kilde": "Per Ole Johansen, «Menstadkonflikten 1931» (1977), s. 125–126, 133–135 og 144; Johansen 1982; Halvorsen 1991"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.743,
+     59.914
+    ]
+   },
+   "properties": {
+    "id": "t20-s9",
+    "navn": "Scene 9 – Avisene rundt i landet",
+    "navn_en": "Scene 9 – Newspapers around the country",
+    "kategori": "kulturminne",
+    "intro": "Menstad var på forsida over hele landet. Aftenposten skrev om blodig og organisert kommunistoverfall og ville ha politiet bedre bevæpnet enn angriperne. Regjeringsorganet Nationen kalte demonstrantene oppviglere og voldsmenn. Bergens Tidende kalte det noe av det råeste som hadde skjedd på våre breddegrader. Varden i Skien sammenlignet det med et krigsangrep, og Hardanger skrev om en hær av ramp fra hele Telemark. På den andre sida skrev Telemark Arbeiderblad at politifolkene slo løs på folk som lå hjelpeløse på bakken. Rjukan Arbeiderblad og Arbeideravisen i Trondheim fortalte det samme, og 1ste Mai i Stavanger mente de fremmede politifolkene gjorde fredelige demonstrasjoner blodige. Kommunistenes Arbeideren skrev at køllesvingerne gikk brutalt på. Arbeiderbladet kalte regjeringens linje provokasjon på provokasjon og dumhet på dumhet, og mente regjeringen gikk utenlandske kapitalisters ærend. Telemark Arbeiderblad kalte Quisling en borgerkrigsekspert. Historikeren Johansen påpeker at de borgerlige avisene skrev nesten ingenting om bakgrunnen for konflikten.",
+    "kilde": "Aftenposten, Nationen, Varden og Arbeiderbladet 9.6.1931; Per Ole Johansen, «Menstadkonflikten 1931» (1977), s. 166 og 180–181"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.642,
+     59.173
+    ]
+   },
+   "properties": {
+    "id": "t20-s10",
+    "navn": "Scene 10 – Ble det hysjet ned?",
+    "navn_en": "Scene 10 – Was it hushed up?",
+    "kategori": "kulturminne",
+    "intro": "Menstad ble ikke tiet i hjel, men mange forsøkte å styre historien og hindre at uroa spredte seg. Fredag 5. juni advarte LOs advokat Trygve Lie politimesteren i Oslo om at byen hadde 30 000 arbeidsledige. Ble det store demonstrasjoner for Berby, kunne kommunistene få overtaket. Berby ble sluppet fri samme dag, mot løfte om å bli i Oslo. Regjeringen kalte soldatene vakter for et depot for å virke mindre provoserende, og kadettene i Fredriksvern ble holdt tilbake av samme grunn. Bladet Hardanger skrev at slikt uroa smitter, og at smittekilden måtte isoleres. I arbeiderbevegelsen stemte Samorganisasjonen i Skiensfjorden 54 mot 52 mot kommunistenes forslag om å utvide streiken. Politiet avlyttet telefonene til fagforeningsfolk og betalte en tyster. Fra Moskva sendte kommunisten Peder Furubotn et telegram om å spre kampen til Oslo og Bergen. En telegrafist ringte i hemmelighet til justisministeren fordi det pågikk et møte om hvorvidt telegrammet skulle leveres ut. Og Hydros jurist ba borgerlige aviser om å skrive hans syn som sitt eget, ikke som hans.",
+    "kilde": "Per Ole Johansen, «Menstadkonflikten 1931» (1977), s. 95–96, 134–135, 162, 180, 198 og 210; Johansen 1982"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6085,
+     59.2096
+    ]
+   },
+   "properties": {
+    "id": "t20-s11",
+    "navn": "Scene 11 – 1931–1932: Rettssakene i Skien",
+    "navn_en": "Scene 11 – 1931–1932: The trials in Skien",
+    "kategori": "kulturminne",
+    "intro": "Etter slaget kommer rettssakene. 28 personer blir tiltalt i tre store saker ved lagmannsretten i Skien. Mange av de streikende sitter i varetekt til lockouten er over. Arthur Berby får 100 dagers fengsel. I desember 1931 faller dommen over kommunistlederne. Godtfred Lundin blir kjent skyldig som leder av demonstrasjonen 8. juni. Det samme blir Johan Strand Johansen, som også dømmes for talen om hundremannsgarder og for et opprop til soldatene. Statsadvokaten hadde krevd over ett års fengsel. Begge fikk 10 måneder. Ole Heldal fikk 60 dager. Til sammen ble 20 dømt til fengsel fra 30 dager til 10 måneder, 2 fikk bot og 6 ble frifunnet. Kommunistene i Porsgrunn holdt møte før dommen og ba arbeiderne møte fram og ta imot de tre kameratene med honnør.",
+    "kilde": "Arbeideren 22.12.1931; Porsgrunns Dagblad 21.12.1931; Store norske leksikon og lokalhistoriewiki.no; Halvorsen 1991"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6432,
+     59.17
+    ]
+   },
+   "properties": {
+    "id": "t20-s12",
+    "navn": "Scene 12 – Etterpå: Aldri mer Menstad",
+    "navn_en": "Scene 12 – Afterwards: Never again Menstad",
+    "kategori": "kulturminne",
+    "intro": "I slutten av august 1931 avskaffet Hydro kontraktsystemet, for å få et kompromiss med LO. De fleste kontraktarbeiderne ble fast ansatte og organiserte. Om høsten ble lockouten avsluttet. Men begge sider tok med seg lærdom. Statspolitiet ble styrket og fikk maskinpistoler og karabiner. Parolen var aldri mer Menstad. I 1932 la Forsvarsdepartementet under Quisling fram planer for hva som skulle gjøres om noe lignende skjedde igjen. Arbeiderbevegelsen valgte en annen vei. I 1935 opphevet Nygaardsvold-regjeringen den såkalte tukthusloven, og samme år kom Hovedavtalen mellom LO og arbeidsgiverne. Den ble begynnelsen på samarbeidet i norsk arbeidsliv. 8. juni 1991, 60 år etter slaget, ble et minnesmerke avduket på Menstad. Historikeren Berge Furre kalte slaget en nokså isolert episode, men et symbol på de harde konfliktene i 1930-åra.",
+    "kilde": "lokalhistoriewiki.no og Store norske leksikon, «Menstadslaget»; Halvorsen 1991; Hydro.com, «1931 labor conflict»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6083,
+     59.183
+    ]
+   },
+   "properties": {
+    "id": "t20-p1",
+    "navn": "Ekstra: Portrett – Vidkun Quisling, forsvarsministeren",
+    "navn_en": "Extra: Portrait – Vidkun Quisling, forsvarsministeren",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Vidkun Quisling var bare 43 år og helt ny som forsvarsminister i Kolstads bonderegjering da Menstad smalt. Det var han som ga ordren om å sende gardister og krigsskip til Skiensfjorden. Arbeiderpressen gjorde ham til skurken, og Fremtiden skrev at han hadde lagt til rette for et kjempeslakteri. Høyresida gjorde ham til helten. I en partibiografi het det senere at han slo Menstadopptøyene ned med makt. Historikerne er mer nøkterne. Per Ole Johansen fant at Quisling var stort sett taus på det avgjørende regjeringsmøtet, og Store norske leksikon beskriver ham som en som passivt utførte ordrer. Likevel ble Menstad en del av myten om ham. Året etter la departementet hans fram planer for hvordan militæret skulle brukes mot nye opptøyer. To år senere stiftet han Nasjonal Samling.",
+    "kilde": "Johansen 1982; Store norske leksikon, «Menstadslaget» og «Peder Ludvik Kolstad»; Hans Fredrik Dahl, «Quisling» (1999), via Wikipedia"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7401,
+     59.9128
+    ]
+   },
+   "properties": {
+    "id": "t20-p2",
+    "navn": "Ekstra: Portrett – Asbjørn Lindboe, justisministeren",
+    "navn_en": "Extra: Portrait – Asbjørn Lindboe, justisministeren",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Han er nesten glemt, men det var trolig han som bestemte. Asbjørn Lindboe var justisminister i Kolstads regjering. Det var hans departement som tok initiativet til å sende militære styrker til Telemark, og det var hos ham Hydros jurist satt i møte både 3. og 8. juni. Senere hevdet både Quisling, Lindboe og Høyres C.J. Hambro at de hadde spilt hovedrollen. Etter å ha gått gjennom kildene konkluderer historikeren Per Ole Johansen med at det var Lindboe som drev fram vedtaket. Store norske leksikon sier det samme: Det var statsminister Kolstad og justisminister Lindboe som tok de viktige avgjørelsene.",
+    "kilde": "Johansen 1982; Halvorsen 1991; Store norske leksikon, «Menstadslaget»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6572,
+     59.14
+    ]
+   },
+   "properties": {
+    "id": "t20-p3",
+    "navn": "Ekstra: Portrett – Einar Gerhardsen, partisekretæren",
+    "navn_en": "Extra: Portrait – Einar Gerhardsen, partisekretæren",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "I 1931 var Einar Gerhardsen 34 år og partisekretær i Arbeiderpartiet. På Rådhusplassen i Porsgrunn 4. juni var han hovedtaler for rundt 4000 mennesker, og han kalte streikebryterne skabbdyr. Arbeiderpartiet sto på arbeidernes side, men var redd for volden. Partiets presse la skylda på Hydro og politiet, og da opposisjonen krevde generalstreik, ble det nedstemt. Fire år senere satt Arbeiderpartiet i regjering, og Hovedavtalen av 1935 la grunnen for samarbeidet i arbeidslivet. Gerhardsen ble statsminister etter krigen og fikk tilnavnet landsfaderen. Ordet skabbdyr har fulgt ham i ettermælet.",
+    "kilde": "Store norske leksikon, «Menstadslaget»; lokalhistoriewiki.no; Halvorsen 1991"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.646,
+     59.169
+    ]
+   },
+   "properties": {
+    "id": "t20-p4",
+    "navn": "Ekstra: Portrett – Lundin og Strand Johansen, kommunistlederne",
+    "navn_en": "Extra: Portrait – Lundin og Strand Johansen, kommunistlederne",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Kommunistene i Norges Kommunistiske Parti sto i spissen for demonstrasjonene. Godtfred Lundin var den lokale lederen, og det var han som beordret arbeidervernet framover ved Menstad. Johan Strand Johansen kom fra partiets hovedkvarter i Oslo. Ifølge statsadvokaten var han en drivende kraft i demonstrasjonene. Begge ble dømt til 10 måneders fengsel som ledere av demonstrasjonen 8. juni. Strand Johansen ble også dømt for et opprop til soldatene og for en artikkel i Arbeideren med tittelen Handling er seirens vei. Partiavisa feiret slaget som en seier. Strand Johansen ble senere stortingsrepresentant og nestleder i partiet.",
+    "kilde": "Arbeideren 22.12.1931; lokalhistoriewiki.no; Halvorsen 1991"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.635,
+     59.118
+    ]
+   },
+   "properties": {
+    "id": "t20-p5",
+    "navn": "Ekstra: Portrett – Arthur Berby, Herøya-formannen",
+    "navn_en": "Extra: Portrait – Arthur Berby, Herøya-formannen",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Arthur J. Berby var formann i Herøya Arbeiderforening. 2. juni sto han midt i folkemengden ved Menstad og fikk roet den ned. Dagen etter ble han arrestert og kjørt til Møllergata 19 i Oslo. Arrestasjonen ble en av grunnene til det store protestmøtet i Porsgrunn. 5. juni ble han sluppet fri, men måtte melde seg hos politiet i Oslo hver dag og fikk ikke reise hjem til Porsgrunn. Han ble senere dømt til 100 dagers fengsel, men slapp ut etter kort tid.",
+    "kilde": "Halvorsen 1991; Store norske leksikon og lokalhistoriewiki.no"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6478,
+     59.1678
+    ]
+   },
+   "properties": {
+    "id": "t20-p6",
+    "navn": "Ekstra: Portrett – Konstabel Haugenæs og politiet i svingen",
+    "navn_en": "Extra: Portrait – Konstabel Haugenæs og politiet i svingen",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Asbjørn Haugenæs var rundt 25 år, utdannet ved Statens politiskole og med i statspolitiets reservekorps. Han bodde i Oslo og var sendt til Porsgrunn. I Køllesvingen 8. juni ble han så hardt skadet at det ene øyet ble knust. En privatmann kjørte ham i bilen sin til Porsgrunn, og om natta ble han sendt til Rikshospitalet. Der måtte øyet fjernes. Lederen for politistyrken var politifullmektig Annar Thinn fra Moss. Arbeiderbladet skrev at det var han som ga ordre om å trekke køllene. Lensmann Jacobsen i Gjerpen ble slått i hodet. Av 26 politifolk i svingen ble 12 skadet. Etterpå fikk statspolitiet karabiner og maskinpistoler.",
+    "kilde": "Aftenposten 9.6.1931 (aftennummer); Nationen og Arbeiderbladet 9.6.1931; Store norske leksikon og lokalhistoriewiki.no"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.64,
+     59.173
+    ]
+   },
+   "properties": {
+    "id": "t20-p7",
+    "navn": "Ekstra: Portrett – Bjarne Eriksen og Hydro",
+    "navn_en": "Extra: Portrait – Bjarne Eriksen og Hydro",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Bjarne Eriksen var Hydros juridiske sjef i 1931, og senere ble han direktør i selskapet. For ham handlet Menstad om et prinsipp. De som ville arbeide, skulle få lov til det. Han beskrev striden som Arbeiderpartiet mot samfunnet. Under konflikten satt Eriksen i møter med Justisdepartementet både 3. og 8. juni og presset på for militær beskyttelse av kaia. Hydro nektet å stanse arbeidet, selv da politikerne i Porsgrunn ba om det. Men i slutten av august 1931 ga selskapet etter og avskaffet kontraktsystemet. Hydro skriver selv på sine nettsider at det markerte slutten på en lang og bitter konflikt.",
+    "kilde": "Johansen 1982; Halvorsen 1991; Hydro.com, «1931 labor conflict»; Wikipedia, «Menstad conflict»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.635,
+     59.115
+    ]
+   },
+   "properties": {
+    "id": "t20-p8",
+    "navn": "Ekstra: Portrett – Eierne bak Hydro og Union",
+    "navn_en": "Extra: Portrait – Eierne bak Hydro og Union",
+    "kategori": "kulturminne",
+    "poi": true,
+    "intro": "Hvem eide fabrikkene? Norsk Hydro var grunnlagt i 1905 med svensk og fransk kapital. Ifølge Store norske leksikon kontrollerte franske interesser fortsatt over halvparten av aksjene i 1931, mens det tyske kjemikonsernet IG Farben hadde kjøpt 25 prosent i 1927. Styreformann var svensken Marcus Wallenberg i Stockholm. Den daglige sjefen var generaldirektør Axel Aubert i Oslo. Det var til ham Hydros jurist Bjarne Eriksen sendte brev og telegrammer underveis. Arbeiderbladet brukte dette mot regjeringen og skrev at den var løpegutt for franske, tyske og amerikanske storkapitalister. Hydros lokale sjef, ingeniør Nielsen, bodde og arbeidet på Menstad. Historikeren Per Ole Johansen påpeker at det var lettere for toppledelsen og de utenlandske aksjonærene å stå fast enn for ham. Selve striden gjaldt 26 månedslønnede kontraktarbeidere. Den andre bedriften, Union Co. på Skotfoss, var Nordens største papirprodusent i 1930. Etter en gjeldssanering i 1921 ble Centralbanken for Norge selskapets største aksjonær.",
+    "kilde": "Store norske leksikon, «Hydro» og «Union Co.»; Per Ole Johansen, «Menstadkonflikten 1931» (1977), s. 181, 194 og 310"
+   }
+  }
+ ]
+}

@@ -562,5 +562,32 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur19.mp3",
   "lyd_en": "lyd/en/om-tur19.mp3"
+ },
+ {
+  "id": "tur20",
+  "radio": true,
+  "navn": "Menstadslaget 1931",
+  "navn_en": "The Battle of Menstad 1931",
+  "kort": "Radiodokumentar i 12 scener og 8 portretter · ca. 35 minutter · mai–juni 1931 · Skien og Porsgrunn",
+  "kort_en": "Radio documentary in 12 scenes and 8 portraits · about 35 minutes · May–June 1931 · Skien and Porsgrunn",
+  "start": "Menstad, Skien",
+  "start_en": "Menstad, Skien",
+  "intro": "Storlockouten i 1931, Hydros kontraktarbeidere og portene som ble brutt opp på Menstad. Skabbdyr-talen i Porsgrunn, slaget ved Løveidslusa og fem minutter i Køllesvingen 8. juni. Telefonene mellom Hydro og Justisdepartementet, telegrammet klokka ni og krigsskipene fra Melsomvik. Hva avisene skrev rundt i landet, om saken ble forsøkt dempet, rettssakene og veien til Hovedavtalen. Med portretter av Quisling, Lindboe, Gerhardsen, kommunistlederne, Herøya-formannen, politiet, Hydro og eierne.",
+  "intro_en": "The great lockout of 1931, Hydro's contract workers and the gates forced open at Menstad. A fiery speech in Porsgrunn, the fight at Løveid lock, two marches with 2,000 demonstrators and five minutes at the bend on 8 June. Guards at Gråtenmoen and warships in the fjord, the newspaper war over the truth, the trials and the road to the 1935 Basic Agreement. With portraits from both sides.",
+  "fil": "turer/tur20.geojson",
+  "senter": [
+   59.17,
+   9.62
+  ],
+  "startpunkt": [
+   59.1722,
+   9.6408
+  ],
+  "sted": "Skien og Porsgrunn",
+  "sted_en": "Skien and Porsgrunn",
+  "fylke": "Telemark",
+  "kilder": "Store norske leksikon, «Menstadslaget»; lokalhistoriewiki.no, «Menstadslaget»; Per Ole Johansen, «Kampen om Menstadslaget», Arbeiderhistorie 1982, og «Menstadkonflikten 1931» (Tiden, 1977); Solveig Halvorsen, «Menstadslaget 60 år», Arbeiderhistorie 1991; Varden, Arbeiderbladet, Aftenposten og Nationen 9.6.1931; Arbeideren 22.12.1931; Porsgrunns Dagblad 21.12.1931. Aviser lest via Nasjonalbiblioteket.",
+  "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Per Ole Johansen (1977, 1982); Solveig Halvorsen (1991); Norwegian newspapers June and December 1931 via the National Library of Norway.",
+  "fliser": "lokal"
  }
 ]
