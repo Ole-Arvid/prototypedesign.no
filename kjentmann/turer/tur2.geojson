@@ -2406,11 +2406,43 @@
       "tekst": "Børsesjø var lenge en grunn sjø med mye siv, og i slike vann mente folk i gamle dager at nøkken holdt til. Presten og sagnsamleren Andreas Faye skrev i 1833 at det fantes nøkker i de fleste vann og elver. Nøkken ville ha et menneske som offer hvert år. Når noen skulle drukne, kunne folk høre ham rope hult og fælt fra vannet. Han kunne skape seg om til alt mulig: en halv båt i vannet, en halv hest på stranda, eller gull og fine ting. Den som rørte ved det, kom i hans makt, og særlig var han ute etter små barn. Farlig var han bare etter at sola hadde gått ned. Gikk du forbi vannet om kvelden, skulle du derfor si: «Nykk, nykk, nål i vatn! Jomfru Maria kastet stål i vatn! Du søkk, eg flyt!» Stål var det nøkken var redd for. Faye forteller også om en nøkk i Sundsfossen i Gjerstad, som fikk båtene til å kantre. En prest lot fire sterke karer ro ham opp gjennom fossen. Øverst grep han ned i vannet og dro opp et svart vesen som lignet en liten svart hund. Han holdt det fast mellom føttene og manet det inn i ei steinur. Etter det druknet ingen flere i fossen.",
       "tittel_en": "The villain in the water: the Nøkk",
       "tekst_en": "Børsesjø was long a shallow lake full of reeds, and in lakes like this people in the old days believed the nøkk, the water spirit, lived. The priest and legend collector Andreas Faye wrote in 1833 that there were nøkks in most lakes and rivers. The nøkk wanted a human sacrifice every year. When someone was about to drown, people could hear him call out hollow and horrible from the water. He could change into anything: half a boat in the water, half a horse on the shore, or gold and fine things. Whoever touched them fell into his power, and he was especially after small children. He was only dangerous after sunset. So if you passed the water in the evening, you were to say: «Nøkk, nøkk, needle in the water! The Virgin Mary threw steel in the water! You sink, I float!» Steel was what the nøkk feared. Faye also tells of a nøkk in the Sundsfossen falls in Gjerstad, who made the boats capsize. A priest had four strong men row him up through the falls. At the top he reached into the water and pulled up a black creature that looked like a little black dog. He held it fast between his feet and banished it into a scree. After that no one else drowned in the falls."
+     },
+     {
+      "tittel": "🌊 Se havnivået ved Børsesjø gjennom 11 700 år ↗",
+      "tittel_en": "🌊 See the sea level at Børsesjø through 11,700 years ↗",
+      "lenke": "https://prototypedesign.no/kjentmann/havniva/"
      }
     ],
     "kilde": "Tidligere chat «Vannstand i Børsesjøen» (prosjektet LIDAR Kulturminner, Vannhøyder, 12.12.2026) med avisreferanser: Morgenbladet 6.7.1844 og 18.5.1855, Correspondenten juni 1847, Fremskridt og Bratsberg Amtstidende mai 1896, Varden, Norig og Telemark Arbeiderblad 1928–1946; Kragerø Tidende 11.3.1885 og Tunsbergeren 12.3.1885 (brødrene Paulsen, 4000–5000 tilskuere); Morgenbladet 9., 10. og 12.2.1910 og Norsk idrætsblad 1910 (skøyte- og travløp 1910); Gjerpen historielag 8.6.2022 (kanalen 1853–54); forvaltningsplan for Børsesjø naturreservat 2005; Skien kommune; Visit Telemark; Andreas Faye, «Norske Sagn» (1833), kapittelet «Nøkken», Nasjonalbiblioteket nb.no",
     "lyd": "lyd/t2-01b.mp3",
     "lyd_en": "lyd/en/t2-01b.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.616,
+     59.2235
+    ]
+   },
+   "properties": {
+    "id": "t2-hav",
+    "navn": "Havnivå: da Børsesjø var en fjord",
+    "navn_en": "Sea level: when Børsesjø was a fjord",
+    "kategori": "havniva",
+    "poi": true,
+    "intro": "Like etter istida sto havet 147 meter høyere enn i dag, og hele Gjerpendalen lå under vann. Etter hvert som landet hevet seg, sank havet. Børsesjø var en fjordarm helt til havet sank under terskelen på 15,3 meter over havet, rundt 2300 år før Kristus. Da ble fjordarmen en innsjø. I vikingtida sto havet bare 2 til 3 meter høyere enn i dag. Trykk på lenken for å dra i tidslinjen selv og se havet trekke seg tilbake.",
+    "intro_en": "Just after the Ice Age the sea stood 147 metres higher than today, and the whole of Gjerpendalen lay under water. As the land rose, the sea sank. Børsesjø was an arm of the fjord until the sea fell below the threshold at 15.3 metres above sea level, around 2300 BC. Then the fjord arm became a lake. In the Viking Age the sea stood only 2 to 3 metres higher than today. Tap the link to drag the timeline yourself and watch the sea retreat.",
+    "kilde": "Sørensen mfl., revidert strandforskyvningskurve for søndre Vestfold og sørøstre Telemark; Forvaltningsplan for Børsesjø naturreservat (2005); Kartverket",
+    "meny": [
+     {
+      "tittel": "🌊 Se havnivået ved Børsesjø gjennom 11 700 år ↗",
+      "tittel_en": "🌊 See the sea level at Børsesjø through 11,700 years ↗",
+      "lenke": "https://prototypedesign.no/kjentmann/havniva/"
+     }
+    ]
    }
   },
   {
@@ -3007,6 +3039,11 @@
       "tekst_en": "Beneath the fields of Gjerpendalen lie limestone and shale, according to the Geological Survey of Norway. These rocks were laid down on the floor of a shallow sea 420 to 440 million years ago, full of shells and small creatures. The lime makes the soil rich and easy to farm. That is why people have farmed and lived here for thousands of years, and why the valley is so full of burial mounds and rock carvings.",
       "lyd": "lyd/t2-geo_1.mp3",
       "lyd_en": "lyd/en/t2-geo_1.mp3"
+     },
+     {
+      "tittel": "🌊 Se havnivået ved Børsesjø gjennom 11 700 år ↗",
+      "tittel_en": "🌊 See the sea level at Børsesjø through 11,700 years ↗",
+      "lenke": "https://prototypedesign.no/kjentmann/havniva/"
      }
     ],
     "kilde": "Riksantikvaren / Kulturminnesøk, ID 112219-1 – https://kulturminnesok.no/ra/lokalitet/112219; Vandring i Vestmarka: fra Kjempa til Røvarkollen (2008); NGU, berggrunnskart over Norge (N1350)",
@@ -3603,6 +3640,11 @@
       "tekst_en": "It is Sunday 8 March 1885. From midday every road from the town up to Børsesjø and Gjerpen church is full of people. Steamboats and trains bring load after load from the neighbouring towns. People stand packed around the ice. The newspapers will later write that there were between 4,000 and 5,000 of them. They have all come to see one man: the skating king Axel Paulsen. Together with his brother Edvin he glides out onto the ice and shows what he can do. Blades scrape the ice, and cheers rise from the crowd. 25 years later, in February 1910, it happens again. A band marches from the town, at least 5,000 stand around the rink, and a young Oscar Mathisen wins easily. The man who today stands in bronze at Frogner stadium.",
       "lyd": "lyd/t2-tm_1.mp3",
       "lyd_en": "lyd/en/t2-tm_1.mp3"
+     },
+     {
+      "tittel": "🌊 Se havnivået ved Børsesjø gjennom 11 700 år ↗",
+      "tittel_en": "🌊 See the sea level at Børsesjø through 11,700 years ↗",
+      "lenke": "https://prototypedesign.no/kjentmann/havniva/"
      }
     ],
     "kilde": "Tidligere chat «Vannstand i Børsesjøen» (prosjektet LIDAR Kulturminner, Vannhøyder, 12.12.2026) med avisreferanser: Morgenbladet 6.7.1844 og 18.5.1855, Correspondenten juni 1847, Fremskridt og Bratsberg Amtstidende mai 1896, Varden, Norig og Telemark Arbeiderblad 1928–1946; Kragerø Tidende 11.3.1885 og Tunsbergeren 12.3.1885 (brødrene Paulsen, 4000–5000 tilskuere); Morgenbladet 9., 10. og 12.2.1910 og Norsk idrætsblad 1910 (skøyte- og travløp 1910); Gjerpen historielag 8.6.2022 (kanalen 1853–54); forvaltningsplan for Børsesjø naturreservat 2005; Skien kommune; Visit Telemark",
