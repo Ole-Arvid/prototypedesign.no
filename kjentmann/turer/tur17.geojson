@@ -1,0 +1,1016 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.27531,
+      59.5584
+     ],
+     [
+      9.27385,
+      59.38365
+     ],
+     [
+      9.2775,
+      59.5612
+     ],
+     [
+      9.16525,
+      59.60019
+     ],
+     [
+      9.20373,
+      59.55076
+     ],
+     [
+      9.2102,
+      59.57123
+     ],
+     [
+      9.28025,
+      59.5637
+     ],
+     [
+      9.21011,
+      59.55182
+     ],
+     [
+      9.10626,
+      59.59106
+     ],
+     [
+      9.17718,
+      59.58352
+     ],
+     [
+      9.277,
+      59.5596
+     ],
+     [
+      9.27544,
+      59.41768
+     ],
+     [
+      9.26905,
+      59.62333
+     ],
+     [
+      9.17635,
+      59.57958
+     ],
+     [
+      9.29253,
+      59.55083
+     ],
+     [
+      8.93677,
+      59.62119
+     ],
+     [
+      9.15901,
+      59.57949
+     ],
+     [
+      9.06576,
+      59.58847
+     ],
+     [
+      9.1812,
+      59.581
+     ],
+     [
+      9.19655,
+      59.57525
+     ],
+     [
+      9.25128,
+      59.39509
+     ],
+     [
+      9.25853,
+      59.55935
+     ]
+    ]
+   },
+   "properties": {
+    "navn": "Tidstråden 1337–2021",
+    "navn_en": "The thread of time 1337–2021"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.27531,
+     59.5584
+    ]
+   },
+   "properties": {
+    "id": "t17-01",
+    "navn": "1337: Kongens menn holder rett på Tinne",
+    "navn_en": "1337: The king's men hold court at Tinne",
+    "kategori": "kulturminne",
+    "intro": "Velkommen til en tidsreise gjennom nesten 700 år med lensmenn i Heddal, Sauherad og Hjartdal. Vi starter på gården Tinne, der Notodden ligger i dag. En januardag i 1337 satt kongens sysselmann og lagmannen fra Skien her og dømte i en drapssak. Fra nå av følger vi tråden fra post til post, framover i tid.",
+    "intro_en": "Welcome to a journey through almost 700 years of sheriffs in Heddal, Sauherad and Hjartdal. We start at the farm Tinne, where the town of Notodden lies today. On a January day in 1337 the king's district governor and the lawman from Skien sat here and judged a killing. From here we follow the thread from stop to stop, forward in time.",
+    "kilde": "Diplomatarium Norvegicum IV nr. 228 (Tinn 31.1.1337); Steinar Imsen, Collegium Medievale 2019; lokalhistoriewiki.no, «Lensmann»; Store norske leksikon, «Tinnfoss»",
+    "utlos": [
+     9.27531,
+     59.5584
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Hvordan går turen?",
+      "tekst": "Dette er en tidsreise med bil, ikke en vanlig rundtur. Postene står i rekkefølge etter årstall, fra 1337 til 2021. Linja på kartet er tidstråden, ikke en vei. Postene ligger i Notodden og Heddal, ved Gvarv og Akkerhaugen i Sauherad og i Sauland i Hjartdal. Til sammen er det rundt 150 kilometer kjøring om du tar alle. Du kan godt ta postene i den rekkefølgen som passer deg. Lyden starter når du kommer nær en post. La en passasjer styre telefonen.",
+      "tittel_en": "How does the tour work?",
+      "tekst_en": "This is a journey through time by car, not an ordinary circular route. The stops are in order of date, from 1337 to 2021. The line on the map is the thread of time, not a road. The stops are in Notodden and Heddal, near Gvarv and Akkerhaugen in Sauherad, and in Sauland in Hjartdal. Altogether it is about 150 kilometres of driving if you take them all. You can take the stops in any order that suits you. The audio starts when you come close to a stop. Let a passenger handle the phone."
+     },
+     {
+      "tittel": "Hva var en lensmann?",
+      "tekst": "Lensmannen var kongens mann i bygda, men han var nesten alltid en bonde fra bygda selv. Embetet dukker opp i kildene i 1270-årene. Lensmannen krevde inn skatt, kalte inn til tinget, tok vitneprov og holdt orden. Over ham sto sysselmannen, senere fogden. I mange hundre år gikk lensmannsstillingen i arv i de samme storgårdene. Tittelen lensmann ble avskaffet først i 2021.",
+      "tittel_en": "What was a lensmann?",
+      "tekst_en": "The lensmann was the king's man in the parish, but he was nearly always a farmer from the parish himself. The office appears in the sources in the 1270s. The lensmann collected taxes, summoned people to the local court, took witness statements and kept order. Above him stood the district governor, later the bailiff. For many hundreds of years the office passed down in the same big farms. The title lensmann was only abolished in 2021."
+     },
+     {
+      "tittel": "Drapssaken på Tinne i 1337",
+      "tekst": "Fredagen før kyndelsmesse i 1337 møttes to ætter her. På den ene siden sto Erling på Haukvik, Tord på Laduvoll og slekta deres fra Sauherad. På den andre siden sto Tollev Saksbjørnsson og folket fra Lindheim. Erlings sønn Hallvard var drept. Sysselmann Ivar Ogmundsson og lagmann Eirik Steinarsson dømte at bøtene de alt var blitt enige om, skulle stå. Tollev måtte betale to mark gull for Hallvard. Bjørn Saksbjørnsson måtte betale fire mark for et øksehogg mot Hallvards bror Geirmund. Alle andre krav skulle være døde for alltid. Den som brøt forliket, skulle kalles fredsbryter og være til skam for hele ætta.",
+      "tittel_en": "The killing case at Tinne in 1337",
+      "tekst_en": "On the Friday before Candlemas in 1337 two families met here. On one side stood Erling of Haukvik, Tord of Laduvoll and their kin from Sauherad. On the other side stood Tollev Saksbjørnsson and the people of Lindheim. Erling's son Hallvard had been killed. The district governor Ivar Ogmundsson and the lawman Eirik Steinarsson ruled that the fines already agreed should stand. Tollev had to pay two marks of gold for Hallvard. Bjørn Saksbjørnsson had to pay four marks for an axe blow against Hallvard's brother Geirmund. All other claims were to be dead for ever. Whoever broke the settlement would be called a peace-breaker and be a shame to his whole family."
+     },
+     {
+      "tittel": "Geologi: Tinnefossen som forsvant",
+      "tekst": "Like ved Tinne renner Tinnelva ut i Heddalsvatnet. Det nederste fallet het Tinnefossen, med rundt 18,5 meter fall. Elva kommer helt fra Tinnsjøen, og fossen samlet vann fra over 4000 kvadratkilometer. I 1901 ble fossen bygd ut til kraftverk, og i dag er den tørrlagt. Det var kraften her som gjorde Tinne-gården om til industribyen Notodden.",
+      "tittel_en": "Geology: Tinnefossen, the waterfall that vanished",
+      "tekst_en": "Close to Tinne the river Tinnelva runs out into Lake Heddalsvatnet. The lowest fall was called Tinnefossen, with a drop of about 18.5 metres. The river comes all the way from Lake Tinnsjø, and the fall gathered water from over 4,000 square kilometres. In 1901 the fall was harnessed for a power station, and today it is dry. It was the power here that turned the farm Tinne into the industrial town of Notodden."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.27385,
+     59.38365
+    ]
+   },
+   "properties": {
+    "id": "t17-02",
+    "navn": "1337: Feiden mellom Haukvik og Lindheim",
+    "navn_en": "1337: The feud between Haukvik and Lindheim",
+    "kategori": "kulturminne",
+    "intro": "Her på Haukvik i Sauherad bodde Erling, faren til Hallvard som ble drept. Forliket på Tinne holdt ikke lenge. Utover året 1337 kom det til nye slagsmål, spydstikk og skjellsord mellom Haukvik-folket og folket fra Lindheim og Hem. I desember måtte alle møte i Skien.",
+    "intro_en": "Here at Haukvik in Sauherad lived Erling, the father of Hallvard who was killed. The settlement at Tinne did not last long. During 1337 there were new fights, spear thrusts and insults between the Haukvik people and the people from Lindheim and Hem. In December everyone had to appear in Skien.",
+    "kilde": "Diplomatarium Norvegicum II nr. 226 (Skien 13.12.1337); Steinar Imsen, «Den gammelnorske drapsprosessen»; hollahistorie.no",
+    "utlos": [
+     9.27385,
+     59.38365
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Dommen i Skien 13. desember 1337",
+      "tekst": "På luciadagen 1337 satt riksråd Finn Ogmundsson, sysselmann Ivar Ogmundsson og lagmann Eirik Steinarsson til doms i Skien. Borgar på Hem klaget over at Hallvard Erlingsson hadde stukket ham i armen med spyd. Hallvard skulle også ha kastet Borgars kone Aslaug i bakken, tråkket på henne og kalt henne den verste kvinnen som gikk på gress, på hennes eget tun. Erling på Haukvik ble dømt til å betale Borgar 8 mark. Flere andre måtte betale for hogg i hodet, spydstikk i lenden og et hogg i ryggen. Pengene skulle betales ved kirka i Sauherad.",
+      "tittel_en": "The verdict in Skien on 13 December 1337",
+      "tekst_en": "On St Lucy's day 1337 the royal councillor Finn Ogmundsson, the district governor Ivar Ogmundsson and the lawman Eirik Steinarsson sat in judgement in Skien. Borgar of Hem complained that Hallvard Erlingsson had stabbed him in the arm with a spear. Hallvard was also said to have thrown Borgar's wife Aslaug to the ground, trampled on her and called her the worst woman who ever walked on grass, in her own farmyard. Erling of Haukvik was sentenced to pay Borgar 8 marks. Several others had to pay for blows to the head, a spear thrust in the loin and a blow to the back. The money was to be paid at the church in Sauherad."
+     },
+     {
+      "tittel": "Gamle veier: vannveien til Tinne",
+      "tekst": "For å komme fra Haukvik til Tinne i 1337 tok folk trolig båten. Fra Sauherad gikk ferden opp Sauarelva og inn i Heddalsvatnet. Vannet var hovedveien i Telemark i middelalderen. Langt senere, i 1861, ble vassdraget fra Skien kanalisert, og dampbåtene gikk helt opp til Notodden.",
+      "tittel_en": "Old roads: the waterway to Tinne",
+      "tekst_en": "To get from Haukvik to Tinne in 1337 people probably took the boat. From Sauherad the journey went up the river Sauarelva and into Lake Heddalsvatnet. Water was the main road in Telemark in the Middle Ages. Much later, in 1861, the waterway from Skien was canalised, and steamboats went all the way up to Notodden."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2775,
+     59.5612
+    ]
+   },
+   "properties": {
+    "id": "t17-03",
+    "navn": "1455: Lensmannen på Tinnehval",
+    "navn_en": "1455: The lensmann at Tinnehval",
+    "kategori": "kulturminne",
+    "intro": "Nabogården til Tinne het i middelalderen Tinnehval, senere Hvaala. Her finner vi den første lensmannen i Heddal som vi kjenner navnet på. 3. oktober 1455 kom Helge Thordssøn hit. Han var lensmann for herr Hartvig Krummedike, en av de mektigste adelsmennene i Norge.",
+    "intro_en": "In the Middle Ages the neighbouring farm of Tinne was called Tinnehval, later Hvaala. Here we meet the first lensmann in Heddal whose name we know. On 3 October 1455 Helge Thordssøn came here. He was lensmann for Sir Hartvig Krummedike, one of the most powerful noblemen in Norway.",
+    "kilde": "Diplomatarium Norvegicum I nr. 832 (1455), etter O. H. Holta: Hitterdalsboken (1926), s. 207",
+    "utlos": [
+     9.2775,
+     59.5612
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Striden om møllefossen",
+      "tekst": "Helge Thordssøn tok vitneprov om hvem som eide møllefossen i Sæteråa. Bjørn Summarlidson svor på boka at han hadde tjent på Tinne i 60 år, og alltid hørt at fossen hørte til Tinnehval. En annen mann, Thosten Throndson, fortalte hva tanta til faren hadde sagt. Hun var oppvokst i Tinnegrenda før Svartedauden. Vitnemålet går altså helt tilbake til før 1349.",
+      "tittel_en": "The dispute over the mill falls",
+      "tekst_en": "Helge Thordssøn took witness statements about who owned the mill falls in the river Sæteråa. Bjørn Summarlidson swore on the book that he had served at Tinne for 60 years and had always heard that the falls belonged to Tinnehval. Another man, Thosten Throndson, told what his father's aunt had said. She had grown up in the Tinne hamlet before the Black Death. So the testimony reaches back to before 1349."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.16525,
+     59.60019
+    ]
+   },
+   "properties": {
+    "id": "t17-04",
+    "navn": "1578–1604: De første lensmennene med navn",
+    "navn_en": "1578–1604: The first sheriffs we know by name",
+    "kategori": "kulturminne",
+    "intro": "Enggrav er en av de eldste storgårdene i Heddal. Holta skriver at slekta her har gått i arv i 600 år, og at gården hadde lensmenn, lagrettemenn og formyndere. Thor Torgeirsen Enggrav var lensmann i 1580. Og det var her på Enggrav at pergamentbrevet fra Tinne i 1337 ble tatt vare på i nesten 500 år.",
+    "intro_en": "Enggrav is one of the oldest big farms in Heddal. Holta writes that the family here has passed the farm down for 600 years, and that the farm produced sheriffs, jurors and guardians. Thor Torgeirsen Enggrav was lensmann in 1580. And it was here at Enggrav that the parchment letter from Tinne in 1337 was kept for almost 500 years.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 101 og 489; Diplomatarium Norvegicum IV nr. 228",
+    "utlos": [
+     9.16525,
+     59.60019
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Lensmennene på 1500-tallet",
+      "tekst": "Før 1578 var Are Huristveit lensmann i Hitterdal. Så fulgte Gunnar Gjermundsen i 1578, Thor Torgeirsen Enggrav i 1580, Per Tveitan i 1590, Ellef Brekke i 1591 og Kittil Sem i 1592 og 1593. Fra 1593 til 1604 var John Ramberg lensmann. Nesten alle var bønder fra de store gårdene i bygda. Det er de samme gårdsnavnene vi kommer til å møte igjen og igjen på denne turen.",
+      "tittel_en": "The sheriffs of the 1500s",
+      "tekst_en": "Before 1578 Are Huristveit was lensmann in Hitterdal. Then came Gunnar Gjermundsen in 1578, Thor Torgeirsen Enggrav in 1580, Per Tveitan in 1590, Ellef Brekke in 1591 and Kittil Sem in 1592 and 1593. From 1593 to 1604 John Ramberg was lensmann. Nearly all of them were farmers from the big farms of the parish. These are the same farm names we will meet again and again on this tour."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.20373,
+     59.55076
+    ]
+   },
+   "properties": {
+    "id": "t17-05",
+    "navn": "1590–1650: Tveitan og kongehyllingen",
+    "navn_en": "1590–1650: Tveitan and the homage to the king",
+    "kategori": "kulturminne",
+    "intro": "Tveitan nevnes alt i Den røde bok fra 1398. Peder Tveitan var lensmann i Hitterdal i 1590. Året etter var han en av dem som ble sendt til Oslo for å hylle den nye kongen, Christian 4. Fra 1645 til 1650 var Thore Tveitten lensmann. Rundt 1700 ble gården delt mellom to søstre. Den ene, Anne Ellefsdotter, ble senere gift med lensmannen vi skal møte på Hovdejord, han som ble kalt Tinnemannen.",
+    "intro_en": "Tveitan is mentioned as early as the Red Book of 1398. Peder Tveitan was lensmann in Hitterdal in 1590. The year after, he was one of those sent to Oslo to pay homage to the new king, Christian IV. From 1645 to 1650 Thore Tveitten was lensmann. Around 1700 the farm was divided between two sisters. One of them, Anne Ellefsdotter, later married the sheriff we will meet at Hovdejord, the man called Tinnemannen.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 298 og 489",
+    "utlos": [
+     9.20373,
+     59.55076
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Offiserens gård",
+      "tekst": "I september 1702 ble det holdt ting her for å se over Tveitan og Søndre Tinnes. De skulle bli sjefsgård for en oberstløytnant i det Vesterlenske regiment. Bøndene måtte betale leie til offiseren. Det var nettopp slike offiserer i bygda som noen år senere kom i strid med lensmannen og bøndene.",
+      "tittel_en": "The officer's farm",
+      "tekst_en": "In September 1702 a court session was held here to inspect Tveitan and Søndre Tinnes. They were to become the official farm of a lieutenant colonel in the Vesterlenske regiment. The farmers had to pay rent to the officer. It was exactly such officers in the parish who a few years later came into conflict with the sheriff and the farmers."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2102,
+     59.57123
+    ]
+   },
+   "properties": {
+    "id": "t17-06",
+    "navn": "1655–1680: Lensmannen på Sem",
+    "navn_en": "1655–1680: The sheriff at Sem",
+    "kategori": "kulturminne",
+    "intro": "På Søndre Sem bodde Olav Halvorsson. Han var lensmann i Heddal alt i 1655 og i flere år framover. Han var faren til Tinnemannen. Sem var også et tingsted. Lensmennene skulle sørge for at bygdetinget ble holdt der det passet best for folk, og det var ofte på Sem.",
+    "intro_en": "At Søndre Sem lived Olav Halvorsson. He was lensmann in Heddal as early as 1655 and for several years after. He was the father of Tinnemannen. Sem was also a meeting place for the local court. The sheriffs had to make sure the court was held where it suited people best, and that was often at Sem.",
+    "kilde": "Halvor Nordbø: Ættesogor frå Telemark (1928), s. 286–290; O. H. Holta: Hitterdalsboken (1926), s. 489",
+    "utlos": [
+     9.2102,
+     59.57123
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Tømmermannen fra Gudbrandsdalen?",
+      "tekst": "Sagnene sa at faren til Tinnemannen var en tømmermann fra Gudbrandsdalen. Historikeren Halvor Nordbø gikk gjennom skifter og tingbøker og fant noe annet. Ved skiftet etter Anlaug Halvorsdotter i 1719 står «Lensmanden Welagte Ole Hovdejord» som sønn av lensmann Ole Sem. Mora kom fra den gamle Sætre-ætta. Nordbø mente at en ukjent mann utenbygds neppe kunne bli lensmann. Tinnemannen var altså en ekte heddøl, født inn i en lensmannsfamilie. Faren var gift to ganger, og Tinnemannen var sønn av den andre kona.",
+      "tittel_en": "The carpenter from Gudbrandsdalen?",
+      "tekst_en": "The legends said Tinnemannen's father was a carpenter from Gudbrandsdalen. The historian Halvor Nordbø went through probate records and court books and found something else. In the probate after Anlaug Halvorsdotter in 1719, «the sheriff Ole Hovdejord» is named as the son of the sheriff Ole Sem. His mother came from the old Sætre family. Nordbø thought an unknown outsider could hardly have become lensmann. So Tinnemannen was a true man of Heddal, born into a sheriff's family. His father was married twice, and Tinnemannen was the son of the second wife."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.28025,
+     59.5637
+    ]
+   },
+   "properties": {
+    "id": "t17-07",
+    "navn": "1685–1700: Leif Heibø, den hissige lensmannen",
+    "navn_en": "1685–1700: Leif Heibø, the hot-tempered sheriff",
+    "kategori": "kulturminne",
+    "intro": "Heibø nevnes i Den røde bok i 1398. Herfra kom en lensmannsslekt som gikk i arv i over hundre år. Leif Olsen Heibø var lensmann fra 1685 til 1700. Holta beskriver ham som en driftig mann, men også en hissig krabat. Han ble stevnet for slagsmål flere ganger.",
+    "intro_en": "Heibø is mentioned in the Red Book of 1398. From here came a family of sheriffs that lasted more than a hundred years. Leif Olsen Heibø was lensmann from 1685 to 1700. Holta describes him as an enterprising man, but also a hot-tempered fellow. He was summoned to court for fighting several times.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 202–204 og 489",
+    "utlos": [
+     9.28025,
+     59.5637
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Lensmannen som nektet",
+      "tekst": "Til slutt ble Leif Heibø uvillig til å gjøre jobben. Han nektet å følge retten, og i 1699 søkte han avskjed på grunn av alderen. I 1701 ble han dømt til å betale 20 lodd sølv fordi han hadde vist seg motvillig. Han ble også stevnet for å ha forsømt kirka nyttårsdagen 1705, men for det ble han frikjent. Leif lånte ut penger til bønder i hele distriktet og eide gårder i Sauherad og Saude. Sønnen og sønnesønnen ble også lensmenn.",
+      "tittel_en": "The sheriff who refused",
+      "tekst_en": "In the end Leif Heibø became unwilling to do the job. He refused to accompany the court, and in 1699 he asked to resign because of his age. In 1701 he was sentenced to pay 20 lodd of silver for having been unwilling. He was also summoned for missing church on New Year's Day 1705, but he was acquitted of that. Leif lent money to farmers across the district and owned farms in Sauherad and Saude. His son and grandson also became sheriffs."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.21011,
+     59.55182
+    ]
+   },
+   "properties": {
+    "id": "t17-08",
+    "navn": "1707–1734: Lensmannen på Hovdejord",
+    "navn_en": "1707–1734: The sheriff at Hovdejord",
+    "kategori": "kulturminne",
+    "intro": "I 1703 giftet Olav Olsen Sem seg med enka på Hovdejord, Anne Ellefsdotter fra Tveitan. Han tok gårdsnavnet og ble Ole Hovdejord. I 1707 ble han lensmann, og i 1723 kalles Hovdejord for lensmannens gård. Han ble den rikeste mannen i bygda. Ettertida kjenner ham som Tinnemannen, mannen med sølvhanda.",
+    "intro_en": "In 1703 Olav Olsen Sem married the widow at Hovdejord, Anne Ellefsdotter from Tveitan. He took the farm name and became Ole Hovdejord. In 1707 he became lensmann, and in 1723 Hovdejord is called the sheriff's farm. He became the richest man in the parish. Later generations know him as Tinnemannen, the man with the silver hand.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 213–214 og 294–298; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 328–330",
+    "utlos": [
+     9.21011,
+     59.55182
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Navnet over loftsdøra",
+      "tekst": "På Hovdejord står fortsatt et gammelt stabbur. Ifølge Holta skrev Tinnemannen selv navnet sitt over loftsdøra med tjære i 1727. Sagnet sier at bokstavene ble skrevet med blod. Ved skiftet etter Anne i 1732 eide han gårder over hele Heddal, Sauherad og Sauland, og hadde over 8000 riksdaler. Med seg på Hovdejord hadde han fire egne barn og to stebarn. Han sørget i en kontrakt fra 1731 for at stebarna skulle arve likt med hans egne.",
+      "tittel_en": "The name above the loft door",
+      "tekst_en": "An old storehouse still stands at Hovdejord. According to Holta, Tinnemannen himself wrote his name above the loft door with tar in 1727. The legend says the letters were written in blood. At the probate after Anne in 1732 he owned farms all over Heddal, Sauherad and Sauland, and had over 8,000 riksdaler. At Hovdejord he had four children of his own and two stepchildren. In a contract from 1731 he made sure the stepchildren would inherit equally with his own."
+     },
+     {
+      "tittel": "Romanen fra Hovdejord",
+      "tekst": "I 1898 ble Ingebjørg Mælandsmo født her på Hovdejord. Hun ble forfatter og skrev blant annet romanen «Ola lensmann» om Tinnemannen. Boka ble skrevet av en som vokste opp på hans egen gård.",
+      "tittel_en": "The novel from Hovdejord",
+      "tekst_en": "In 1898 Ingebjørg Mælandsmo was born here at Hovdejord. She became a writer and wrote, among other books, the novel «Ola lensmann» about Tinnemannen. The book was written by someone who grew up on his own farm."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.10626,
+     59.59106
+    ]
+   },
+   "properties": {
+    "id": "t17-09",
+    "navn": "1720: Nattkampen på Tubås",
+    "navn_en": "1720: The night fight at Tubås",
+    "kategori": "kulturminne",
+    "intro": "Rundt 1720 lå det soldater innkvartert på gårdene i Heddal. Bøndene skulle huse dem eller betale skatt for dem, og det skapte mye bitterhet. På Tubås var det innkvartert en underoffiser. Natt til 2. september 1720 kom lensmannen hit med væpnede bønder.",
+    "intro_en": "Around 1720 soldiers were quartered on the farms of Heddal. The farmers had to house them or pay tax for them, and that caused much bitterness. A non-commissioned officer was quartered at Tubås. On the night of 2 September 1720 the sheriff came here with armed farmers.",
+    "kilde": "Telen 7.4.1983, «Tinnemannen – den berømte og beryktede lensmann (1)»; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 291–292",
+    "utlos": [
+     9.10626,
+     59.59106
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Det som står i klagen",
+      "tekst": "Ifølge kapteinens klage trengte lensmannen og flere bønder seg inn i rommet der korporal Schuman og broren lå. Bøndene var bevæpnet med sabler. Lensmannen ropte «opp karer», og brødrene ble jaget ut i bare skjorta, blodige og illetilredt. Bøndene på sin side mente at Tubås-bonden allerede hadde betalt innkvarteringsskatten. Lensmannen sa han hadde fått melding om at soldatene for fram mot folka på garden. Dette var starten på en strid som skulle koste ham hånda.",
+      "tittel_en": "What the complaint says",
+      "tekst_en": "According to the captain's complaint, the sheriff and several farmers forced their way into the room where Corporal Schuman and his brother were lying. The farmers were armed with sabres. The sheriff shouted «up, lads», and the brothers were chased out in their bare shirts, bloody and badly treated. The farmers for their part said the Tubås farmer had already paid the quartering tax. The sheriff said he had been told the soldiers were mistreating the people at the farm. This was the start of a conflict that would cost him his hand."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17718,
+     59.58352
+    ]
+   },
+   "properties": {
+    "id": "t17-tm",
+    "navn": "Tidsmaskin: Hånda som ble hogd av",
+    "navn_en": "Time machine: The hand that was cut off",
+    "kategori": "tidsmaskin",
+    "intro": "Still tida tilbake til sommeren 1722. Sagnet sier det skjedde på ekserserplassen her på Ryen. Rettsdokumentene forteller en litt annen historie. Begge får du høre her.",
+    "intro_en": "Turn back time to the summer of 1722. The legend says it happened on the drill ground here at Ryen. The court records tell a slightly different story. You will hear both here.",
+    "kilde": "Telen 9.5.1983, «Tinnemannen – den berømte og beryktede lensmann (4)»; O. H. Holta: Hitterdalsboken (1926), s. 214; Telemark fylkeskommune, «Hovestua»; Store norske leksikon, «Olav Olavsson Hovdejord»",
+    "utlos": [
+     9.17718,
+     59.58352
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "⏳ Bli med tilbake i tid",
+      "tekst": "Det er 1722. Lensmann Ole Hovdejord får beskjed om å komme til kapteinens gård for å snakke om et pantebrev. Han kommer alene og uten våpen. Inne i stua står kaptein Elias Nægler og løytnant Hegermann. Døra lukkes bak ham. Kapteinen trekker pistol og skyter ham i ansiktet. Løytnanten hogger løs med sabelen. Lensmannen får tolv sår og den ene hånda kappet av. Han kommer seg så vidt ut døra. Sagnet forteller det slik: Nægler hogg av hånda på ekserserplassen her på Ryen, kastet den etter ham og ropte: «Der har du labben din, Ola!» Lensmannen løp til en smie og stakk armstumpen inn i den glødende essa for å stanse blodet. Etterpå fikk han laget to hender. Ei av sølv til fest, og ei av jern til hverdags.",
+      "tittel_en": "⏳ Step back in time",
+      "tekst_en": "It is 1722. The sheriff Ole Hovdejord is asked to come to the captain's farm to talk about a mortgage deed. He comes alone and unarmed. In the room stand Captain Elias Nægler and Lieutenant Hegermann. The door closes behind him. The captain draws a pistol and shoots him in the face. The lieutenant hacks at him with his sabre. The sheriff gets twelve wounds and one hand cut off. He only just makes it out of the door. The legend tells it this way: Nægler cut off the hand on the drill ground here at Ryen, threw it after him and shouted: «There's your paw, Ola!» The sheriff ran to a smithy and thrust the stump into the glowing forge to stop the bleeding. Afterwards he had two hands made. One of silver for feast days, and one of iron for every day."
+     },
+     {
+      "tittel": "Dommen og reisen til kongen",
+      "tekst": "Kongen satte ned en kommisjon. I mars 1723 kom dommen. Kapteinen fikk fengsel og måtte betale lønn til Det norske kvesthuset. Løytnant Hegermann ble avsatt. Men lensmannen ble også dømt. Han måtte betale 117 lodd sølv og 360 riksdaler for overfallet på Tubås. For å ha samlet bøndene og marsjert mot kapteinens gård fikk han tre år på festningen. Lensmannen reiste da selv til København med eldste sønnen, med pass fra 10. april 1723. Han skrev brev på brev til slottet. 25. juni 1723 fikk han det han ba om: Kongens nåde. Kaptein Nægler forsvant fra bygda og ble satt til et regiment i Smålenene. Jernhånda er i dag på Norsk Folkemuseum.",
+      "tittel_en": "The verdict and the journey to the king",
+      "tekst_en": "The king set up a commission. In March 1723 the verdict came. The captain was sentenced to prison and had to pay wages to the Norwegian military hospital. Lieutenant Hegermann was dismissed. But the sheriff was sentenced too. He had to pay 117 lodd of silver and 360 riksdaler for the attack at Tubås. For gathering the farmers and marching on the captain's farm he got three years in a fortress. The sheriff then travelled to Copenhagen himself with his eldest son, with a passport dated 10 April 1723. He wrote letter after letter to the palace. On 25 June 1723 he got what he asked for: the king's pardon. Captain Nægler disappeared from the parish and was placed in a regiment in Smålenene. The iron hand is today in the Norwegian Folk Museum."
+     }
+    ],
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.277,
+     59.5596
+    ]
+   },
+   "properties": {
+    "id": "t17-11",
+    "navn": "1733–1765: Tinnemannen flytter til Tinne",
+    "navn_en": "1733–1765: Tinnemannen moves to Tinne",
+    "kategori": "kulturminne",
+    "intro": "Nå er vi tilbake på Tinne, nesten 400 år etter tinget i 1337. Anne døde i 1732. 14. juli 1733 giftet lensmannen seg på nytt, med Åste Torsdotter fra Tinne. Hun var 15 år, han var over 50. Året etter sluttet han som lensmann. Fra da av ble han kalt Tinnemannen.",
+    "intro_en": "Now we are back at Tinne, almost 400 years after the court of 1337. Anne died in 1732. On 14 July 1733 the sheriff married again, to Åste Torsdotter from Tinne. She was 15, he was over 50. The year after, he gave up being lensmann. From then on he was called Tinnemannen.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 212–214; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 284–286 og 331–334",
+    "utlos": [
+     9.277,
+     59.5596
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Sagn: Drapet ved Tinnebrua",
+      "tekst": "Åstes far, Tor Tinne, ble gravlagt 12. juli 1733. To dager senere sto bryllupet. Sagnet sier at Tor Tinne ble drept ved Tinnebrua av to fanger, som var sluppet ut av arresten nettopp for å gjøre det. Presten Glückstad skrev at Tinnemannen lot svigerfaren snikmyrde for å få gården. Holta fant ingen drap i kirkebøker, tingbøker eller skifter. Han mente likevel at datoene viser at Tor døde brått og uventet. Nordbø trodde ikke på drapet. Det kongelige løyvet til giftermålet var nemlig gitt alt i april, før Tor døde.",
+      "tittel_en": "Legend: The killing at Tinne bridge",
+      "tekst_en": "Åste's father, Tor Tinne, was buried on 12 July 1733. Two days later came the wedding. The legend says that Tor Tinne was killed at Tinne bridge by two prisoners who had been let out of the jail for exactly that purpose. The priest Glückstad wrote that Tinnemannen had his father-in-law secretly murdered to get the farm. Holta found no killing in the church books, court books or probate records. Still, he thought the dates show that Tor died suddenly and unexpectedly. Nordbø did not believe in the murder. The royal permission for the marriage had already been given in April, before Tor died."
+     },
+     {
+      "tittel": "Dansen med Tonje",
+      "tekst": "Slåtten «Tinnemannen» spilles den dag i dag. Ifølge tradisjonen ville den gamle mannen alltid ha den samme hallingslåtten når han danset. Han ropte «Kom nå da, Tonje!», og så snurret kona rundt ham mens han sto med én hånd. Nordbø mente at det egentlig var sønnen, lensmann Olav Sem, og kona hans Tone som danset. I sagnene er far og sønn blandet sammen. Tinnemannen døde på Tinne 2. februar 1765, 85 år gammel. Sølvhanda ble funnet under senga hans.",
+      "tittel_en": "The dance with Tonje",
+      "tekst_en": "The fiddle tune «Tinnemannen» is still played today. According to tradition the old man always wanted the same halling tune when he danced. He shouted «Come on then, Tonje!», and his wife spun round him while he stood with one hand. Nordbø thought it was really his son, the sheriff Olav Sem, and his wife Tone who danced. In the legends father and son are mixed up. Tinnemannen died at Tinne on 2 February 1765, 85 years old. The silver hand was found under his bed."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.27544,
+     59.41768
+    ]
+   },
+   "properties": {
+    "id": "t17-12",
+    "navn": "1720–1733: Lensmannen og presten på Sauar",
+    "navn_en": "1720–1733: The sheriff and the priest at Sauar",
+    "kategori": "kulturminne",
+    "intro": "Vi kjører sørover til Sauherad. Her på Sauar bodde lensmann Poul Posth. Han var en av vennene til soknepresten Niels Steenshorn, som var prest i Sauherad fra 1722 til 1733. Presten var rik og hadde en stor vennekrets, med sorenskriveren, kapteinene og lensmannen.",
+    "intro_en": "We drive south to Sauherad. Here at Sauar lived the sheriff Poul Posth. He was one of the friends of the parish priest Niels Steenshorn, who was priest in Sauherad from 1722 to 1733. The priest was rich and had a large circle of friends, with the district judge, the captains and the sheriff.",
+    "kilde": "Birger Kirkeby: Bygdebok for Sauherad 1–3 (1980–85), bd. 1 s. 320–321 og bd. 3 s. 205–206",
+    "utlos": [
+     9.27544,
+     59.41768
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Presten som ble vekket med skudd",
+      "tekst": "Tradisjonen sier at Steenshorn var svært verdslig og glad i å feste. Ifølge sagnet drakk han seg så full en julaften at de måtte skyte utenfor vinduet for å vekke ham til julemessa. Kirkebøkene tyder ikke på at han forsømte embetet, skriver bygdebokforfatteren. Men det står i kirkeboka at andre ofte måtte preke for ham, og blant dem var lensmann Poul Posth. Da kirka ble reparert i 1837, ble presten og svigerfaren hans funnet under kirkegolvet, så godt bevart at de lignet mumier.",
+      "tittel_en": "The priest who was woken with shots",
+      "tekst_en": "Tradition says Steenshorn was very worldly and fond of parties. According to the legend he got so drunk one Christmas Eve that they had to fire shots outside his window to wake him for the Christmas service. The church books do not suggest he neglected his office, writes the author of the parish history. But the church book does record that others often had to preach for him, and among them was the sheriff Poul Posth. When the church was repaired in 1837, the priest and his father-in-law were found under the church floor, so well preserved that they looked like mummies."
+     },
+     {
+      "tittel": "Tinnemannens gård i Sauherad",
+      "tekst": "Tinnemannen eide også gårder her i Sauherad. Nedre Gvåla kjøpte han i 1723, samme år som han ble benådet. Han eide den til han døde. I 1766 skjøtet enka og arvingene gården over til svigersønnen Jon Ambrossen fra Søndre Sauar, som var gift med datteren Anlaug.",
+      "tittel_en": "Tinnemannen's farm in Sauherad",
+      "tekst_en": "Tinnemannen also owned farms here in Sauherad. He bought Nedre Gvåla in 1723, the same year he was pardoned. He owned it until he died. In 1766 the widow and the heirs transferred the farm to his son-in-law Jon Ambrossen from Søndre Sauar, who was married to his daughter Anlaug."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.26905,
+     59.62333
+    ]
+   },
+   "properties": {
+    "id": "t17-13",
+    "navn": "1734–1762: Sønnen tar over",
+    "navn_en": "1734–1762: The son takes over",
+    "kategori": "kulturminne",
+    "intro": "Da Tinnemannen sluttet i 1734, ble sønnen Ole Olsen Sem lensmann. Han ble født på Hovdejord i 1703 og var lensmann i nesten 30 år. Han bodde først på Søndre Sem og senere på Nedre Haave. Han var gift med Tone Sveinungsdotter Håve, og etter hennes død med Anne Kristine Elisabeth Borse, enka etter en kaptein.",
+    "intro_en": "When Tinnemannen stepped down in 1734, his son Ole Olsen Sem became lensmann. He was born at Hovdejord in 1703 and was lensmann for almost 30 years. He first lived at Søndre Sem and later at Nedre Haave. He was married to Tone Sveinungsdotter Håve, and after her death to Anne Kristine Elisabeth Borse, a captain's widow.",
+    "kilde": "Telemark fylkeskommune, «Hovestua»; O. H. Holta: Hitterdalsboken (1926), s. 212 og 489; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 333",
+    "utlos": [
+     9.26905,
+     59.62333
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Huset som ble det første på Bygdøy",
+      "tekst": "I 1738 fikk Ole Olsen Sem bygd en stasstue på gården Hove i Lisleherad. Den ble ikke brukt til hverdags, men til fest. I 1881 ga bonden Ole Haave stua til kong Oscar 2. Samme år ble den flyttet til Bygdøy. Hovestua ble det aller første huset i kongens samling, som senere ble Norsk Folkemuseum. Lensmannens hus står der fortsatt.",
+      "tittel_en": "The house that became the first at Bygdøy",
+      "tekst_en": "In 1738 Ole Olsen Sem had a fine parlour house built on the farm Hove in Lisleherad. It was not used every day, but for celebrations. In 1881 the farmer Ole Haave gave the house to King Oscar II. The same year it was moved to Bygdøy. Hovestua became the very first house in the king's collection, which later became the Norwegian Folk Museum. The sheriff's house still stands there."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17635,
+     59.57958
+    ]
+   },
+   "properties": {
+    "id": "t17-14",
+    "navn": "1763: Lensmennene som eide kirka",
+    "navn_en": "1763: The sheriffs who owned the church",
+    "kategori": "kulturminne",
+    "intro": "Heddal stavkirke er den største stavkirka i landet. I 1720-årene solgte kongen mange kirker i Norge. Tinnemannen og sønnen kjøpte Heddal kirke. Ved skiftet etter Tinnemannen i 1765 eide boet halvparten av Hitterdals hovedkirke.",
+    "intro_en": "Heddal Stave Church is the largest stave church in the country. In the 1720s the king sold many churches in Norway. Tinnemannen and his son bought Heddal church. At the probate after Tinnemannen in 1765, the estate owned half of the main church of Hitterdal.",
+    "kilde": "Halvor Nordbø: Ættesogor frå Telemark (1928), s. 333; O. H. Holta: Hitterdalsboken (1926), s. 214",
+    "utlos": [
+     9.17635,
+     59.57958
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Storklokka med navnene",
+      "tekst": "Far og sønn satte opp en stor klokke i kirka. Den hadde årstallet 1763 og navnene Ole Olsen Hovdejord og Ole Olsen Sem. Klokka hang i kirka til 1876. Nordbø skriver at både klokkemalmen og sølvmynten gjorde de to lensmennene kjent over hele distriktet. De lånte ut penger til folk i mange bygder, og nesten annenhver mann i Hjartdal hadde lånt av dem.",
+      "tittel_en": "The great bell with the names",
+      "tekst_en": "Father and son hung a large bell in the church. It bore the year 1763 and the names Ole Olsen Hovdejord and Ole Olsen Sem. The bell hung in the church until 1876. Nordbø writes that both the bell metal and the silver coin made the two sheriffs known across the whole district. They lent money to people in many parishes, and nearly every other man in Hjartdal had borrowed from them."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.29253,
+     59.55083
+    ]
+   },
+   "properties": {
+    "id": "t17-15",
+    "navn": "1763–1802: Heibø-slekta og enka",
+    "navn_en": "1763–1802: The Heibø family and the widow",
+    "kategori": "kulturminne",
+    "intro": "Lensmann Leif Leifsen Heibø eide Bentsrud og ga gården til sønnen Jon. Leif var sønn av den hissige lensmannen Leif Olsen Heibø. Han var selv lensmann i Hitterdal, og i 1763 er han oppført som lensmann. Heibø-slekta og Sem-slekta var knyttet sammen i flere ledd.",
+    "intro_en": "The sheriff Leif Leifsen Heibø owned Bentsrud and gave the farm to his son Jon. Leif was the son of the hot-tempered sheriff Leif Olsen Heibø. He was a sheriff in Hitterdal himself, and in 1763 he is listed as lensmann. The Heibø family and the Sem family were linked over several generations.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 203–204 og 489; Digitalarkivet, folketelling 1801 for Heddal (Bendserud); Halvor Nordbø: Ættesogor frå Telemark (1928), s. 334",
+    "utlos": [
+     9.29253,
+     59.55083
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Bryllupet i 1766",
+      "tekst": "Jon Leivsson Heibø var den yngste av 11 søsken. 3. februar 1766, ett år etter at Tinnemannen døde, giftet han seg med enka hans, Åste Torsdotter Tinne. Jon var rundt 20 år, Åste var 47. Broren Leif var allerede gift med Anne, datteren til Tinnemannen. Etter at Åste døde i 1791, ble Jon gift to ganger til. Den siste kona var hans egen søsterdatter. I folketellingen 1801 er han bonde på Bentsrud, gift for tredje gang, med tre små barn og seks tjenestefolk. Han døde i 1802.",
+      "tittel_en": "The wedding in 1766",
+      "tekst_en": "Jon Leivsson Heibø was the youngest of 11 siblings. On 3 February 1766, a year after Tinnemannen died, he married his widow, Åste Torsdotter Tinne. Jon was about 20, Åste was 47. His brother Leif was already married to Anne, Tinnemannen's daughter. After Åste died in 1791, Jon married twice more. His last wife was his own sister's daughter. In the 1801 census he is a farmer at Bentsrud, married for the third time, with three small children and six servants. He died in 1802."
+     },
+     {
+      "tittel": "Lensmennene 1763–1769",
+      "tekst": "Etter Ole Olsen Sem kom flere lensmenn tett på hverandre. Leif Leifsen Heibø i 1763, Sveinung Olsen Sem i 1764, Vetle Torstensen Mork fra 1767 til 1769 og Ole Ellefsen Sem fra 1769. Sveinung Sem var gift med Helge Leivsdotter Heibø, og Ole Ellefsen Sem med Tone Leivsdotter, barnebarnet til Tinnemannen. Embetet gikk fortsatt rundt i de samme familiene.",
+      "tittel_en": "The sheriffs 1763–1769",
+      "tekst_en": "After Ole Olsen Sem several sheriffs came in quick succession. Leif Leifsen Heibø in 1763, Sveinung Olsen Sem in 1764, Vetle Torstensen Mork from 1767 to 1769 and Ole Ellefsen Sem from 1769. Sveinung Sem was married to Helge Leivsdotter Heibø, and Ole Ellefsen Sem to Tone Leivsdotter, Tinnemannen's granddaughter. The office still went round the same families."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.93677,
+     59.62119
+    ]
+   },
+   "properties": {
+    "id": "t17-16",
+    "navn": "1730–1907: Lensmannsdynastiet på Kleppen",
+    "navn_en": "1730–1907: The sheriff dynasty at Kleppen",
+    "kategori": "kulturminne",
+    "intro": "Vi kjører vestover til Sauland i Hjartdal. Her på Kleppen gikk lensmannsembetet fra far til sønn i nesten 180 år. Det startet med Ola Mathiasson Kleppen, født i 1698. I 1724 giftet han seg med Guri Torgrimsdotter Hovdejord. Hun var stedatteren til Tinnemannen, og kom med god arv fra Heddal. Ola ble lensmann i Hjartdal rundt 1730.",
+    "intro_en": "We drive west to Sauland in Hjartdal. Here at Kleppen the office of sheriff passed from father to son for almost 180 years. It started with Ola Mathiasson Kleppen, born in 1698. In 1724 he married Guri Torgrimsdotter Hovdejord. She was Tinnemannen's stepdaughter and brought a good inheritance from Heddal. Ola became lensmann in Hjartdal around 1730.",
+    "kilde": "Olav Nordstoga: Norske lensmannsslekter (1994), s. 78–81; O. H. Holta: Hitterdalsboken (1926), s. 294",
+    "utlos": [
+     8.93677,
+     59.62119
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Fem lensmenn på rad",
+      "tekst": "Etter Ola kom sønnen Mathias Olsen Kleppen, lensmann fra rundt 1761. Han var gift med Anne Halvorsdotter Hustveit fra Heddal. Så fulgte Mathias Mathiasson Kleppen, lensmann rundt 1813 til 1820. Fra 1820 til 1857 var embetet i en annen slekt. Så kom Mathias Mathiasson Kleppen den yngre, lensmann fra 1857 til 1878. Han ble valgt til Stortinget i 1848. Til slutt kom sønnen Torgrim Kleppen, lensmann fra 1878 til 1907 og stortingsmann for Bratsberg amt. Han startet Hjartdal Sparebank og en av de første bussrutene i Øvre Telemark.",
+      "tittel_en": "Five sheriffs in a row",
+      "tekst_en": "After Ola came his son Mathias Olsen Kleppen, lensmann from about 1761. He was married to Anne Halvorsdotter Hustveit from Heddal. Then followed Mathias Mathiasson Kleppen, lensmann from about 1813 to 1820. From 1820 to 1857 the office was held by another family. Then came Mathias Mathiasson Kleppen the younger, lensmann from 1857 to 1878. He was elected to the Storting in 1848. Finally came his son Torgrim Kleppen, lensmann from 1878 to 1907 and member of the Storting for Bratsberg county. He founded Hjartdal Sparebank and one of the first bus routes in Upper Telemark."
+     },
+     {
+      "tittel": "Industri: teglverket på Kleppen",
+      "tekst": "Mathias Olsen Kleppen satte opp et teglverk på Kleppen i 1760-årene. Det var noe helt nytt i bygdene i Øvre Telemark, og det gikk bra. I 1786–87 fikk han sølvmedalje fra Det kongelige danske landhusholdningsselskap. Kona Anne fikk også sølvmedalje. Han kjøpte fossefall og skog og drev stor tømmerhandel. I 1844 tok sønnesønnen opp igjen teglverket, som hadde ligget nede.",
+      "tittel_en": "Industry: the brickworks at Kleppen",
+      "tekst_en": "Mathias Olsen Kleppen set up a brickworks at Kleppen in the 1760s. It was something completely new in the parishes of Upper Telemark, and it went well. In 1786–87 he received a silver medal from the Royal Danish Agricultural Society. His wife Anne also received a silver medal. He bought waterfalls and forest and ran a large timber trade. In 1844 his grandson revived the brickworks, which had stood idle."
+     },
+     {
+      "tittel": "Den siste lensmannen i slekta",
+      "tekst": "Lensmennene i Hjartdal holdt fram å komme fra gamle slekter. Halvdan Mandt Haugen var lensmann i Hjartdal fra 1978 til 1988. Han stammet i rett nedstigende linje fra den første lensmannen Mandt, og mora het Tone Tveitan. Han var den siste i den lensmannsslekta som bar navnet Mandt.",
+      "tittel_en": "The last sheriff of the line",
+      "tekst_en": "The sheriffs of Hjartdal kept coming from old families. Halvdan Mandt Haugen was lensmann in Hjartdal from 1978 to 1988. He descended in a direct line from the first sheriff Mandt, and his mother was named Tone Tveitan. He was the last of that sheriff family to bear the name Mandt."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.15901,
+     59.57949
+    ]
+   },
+   "properties": {
+    "id": "t17-17",
+    "navn": "1801–1835: Lensmennene i Napoleonstida",
+    "navn_en": "1801–1835: The sheriffs of the Napoleonic era",
+    "kategori": "kulturminne",
+    "intro": "Fra 1801 til 1810 var Hans Gregarsen Herbjørnsrud lensmann i Heddal. Etter ham kom Gregar Pedersen Nyhus, fra 1810 til 1835. Det var harde år. Krigen med England stengte havnene, og rundt 1808 var det kornmangel og nød i bygdene. Lensmennene skulle skaffe mannskap og forsyninger til hæren.",
+    "intro_en": "From 1801 to 1810 Hans Gregarsen Herbjørnsrud was lensmann in Heddal. After him came Gregar Pedersen Nyhus, from 1810 to 1835. These were hard years. The war with England closed the harbours, and around 1808 there was a shortage of grain and hardship in the parishes. The sheriffs had to find men and supplies for the army.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489",
+    "utlos": [
+     9.15901,
+     59.57949
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Fra bonde til embetsmann",
+      "tekst": "På 1800-tallet endret lensmannens rolle seg. Han ble mindre bygdas mann og mer statens embetsmann. Han førte protokoller over skifter, dødsfall og flytting, og han hjalp skolene og fattigvesenet. Fra 1837 fikk bygdene egne kommunestyrer. I Heddal ble møtene holdt på Søndre Ryen og senere på skysstasjonen Lysthus.",
+      "tittel_en": "From farmer to official",
+      "tekst_en": "In the 1800s the sheriff's role changed. He became less the parish's man and more the state's official. He kept records of probate, deaths and moving, and he helped the schools and the poor relief. From 1837 the parishes got their own municipal councils. In Heddal the meetings were held at Søndre Ryen and later at the coaching inn Lysthus."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.06576,
+     59.58847
+    ]
+   },
+   "properties": {
+    "id": "t17-18",
+    "navn": "1835–1881: 46 år som lensmann",
+    "navn_en": "1835–1881: 46 years as sheriff",
+    "kategori": "kulturminne",
+    "intro": "Ole Olsen Aas var lensmann i Heddal i hele 46 år, fra 1835 til 1881. Han satt gjennom utvandringen til Amerika, Thrane-bevegelsen og den store veibyggingen. Da han begynte, var det ingen kommunestyrer. Da han sluttet, hadde bygda fått skoler, veier og egne ordførere.",
+    "intro_en": "Ole Olsen Aas was lensmann in Heddal for no less than 46 years, from 1835 to 1881. He served through the emigration to America, the Thrane movement and the great road building. When he started, there were no municipal councils. When he finished, the parish had schools, roads and its own mayors.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489–490",
+    "utlos": [
+     9.06576,
+     59.58847
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Utvandringen",
+      "tekst": "Rundt midten av 1800-tallet begynte utvandringen til Amerika for alvor. Mange fra Heddal reiste. Lensmannen førte protokoller over dem som flyttet. Holta forteller om etterkommere av de gamle lensmannsslektene som ble farmere i Minnesota og Wisconsin.",
+      "tittel_en": "The emigration",
+      "tekst_en": "Around the middle of the 1800s emigration to America began in earnest. Many from Heddal left. The sheriff kept records of those who moved away. Holta tells of descendants of the old sheriff families who became farmers in Minnesota and Wisconsin."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.1812,
+     59.581
+    ]
+   },
+   "properties": {
+    "id": "t17-19",
+    "navn": "1881–1906: Cloumann på Ryen",
+    "navn_en": "1881–1906: Cloumann at Ryen",
+    "kategori": "kulturminne",
+    "intro": "Fra 1881 til 1906 var Edvard Cloumann lensmann i Heddal. Han hørte til slekta på Søndre Ryen. Navnet Cloumann var kjent i bygda fra før. Kaptein Cloumann var den første ordføreren i Hitterdal, fra 1837 til 1841. Ryen ble på denne tida et sentrum i bygda, med kommunestyremøter og skole.",
+    "intro_en": "From 1881 to 1906 Edvard Cloumann was lensmann in Heddal. He belonged to the family at Søndre Ryen. The name Cloumann was already known in the parish. Captain Cloumann was the first mayor of Hitterdal, from 1837 to 1841. Ryen became a centre of the parish in this period, with council meetings and a school.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489; Store norske leksikon, «Tinnfoss»",
+    "utlos": [
+     9.1812,
+     59.581
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Kraften kommer",
+      "tekst": "Mot slutten av Cloumanns tid kom industrien. I 1901 ble Tinnefossen bygd ut. Kort etter grunnla Sam Eyde Norsk Hydro, og fabrikkene på Notodden vokste fram. Lensmannen fikk et helt nytt samfunn å holde orden på, med anleggsarbeidere fra hele landet.",
+      "tittel_en": "The power arrives",
+      "tekst_en": "Towards the end of Cloumann's time, industry arrived. In 1901 Tinnefossen was harnessed. Soon after, Sam Eyde founded Norsk Hydro, and the factories at Notodden grew up. The sheriff had a completely new society to keep in order, with construction workers from all over the country."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.19655,
+     59.57525
+    ]
+   },
+   "properties": {
+    "id": "t17-20",
+    "navn": "1906–1920: Byen skilles fra bygda",
+    "navn_en": "1906–1920: The town splits from the parish",
+    "kategori": "kulturminne",
+    "intro": "Ole Larsen Troldalen var lensmann fra 1906 til 1920. Han bodde i Trolldalen under Sem, ved den gamle lensmannsgården der denne historien startet på 1600-tallet. I hans tid ble Notodden egen by, i 1913. Etter ham kom Sveinung Holland, fra 1920.",
+    "intro_en": "Ole Larsen Troldalen was lensmann from 1906 to 1920. He lived at Trolldalen under Sem, by the old sheriff's farm where this story began in the 1600s. In his time Notodden became a town of its own, in 1913. After him came Sveinung Holland, from 1920.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489",
+    "utlos": [
+     9.19655,
+     59.57525
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Ordførere med gamle navn",
+      "tekst": "Mange av ordførerne i Hitterdal etter 1837 kom fra de samme gårdene som de gamle lensmennene. Ordførerlista har navn som Herbjørnsrud, Tinne, Hellem og Huristveit. G. M. Tinne var ordfører i Hitterdal flere ganger, og Gunnulf Tinne ble ordfører i Notodden by i 1915. Makta flyttet fra lensmannen til kommunestyret, men de gamle storgårdene var fortsatt med.",
+      "tittel_en": "Mayors with old names",
+      "tekst_en": "Many of the mayors in Hitterdal after 1837 came from the same farms as the old sheriffs. The list of mayors has names like Herbjørnsrud, Tinne, Hellem and Huristveit. G. M. Tinne was mayor of Hitterdal several times, and Gunnulf Tinne became mayor of the town of Notodden in 1915. Power moved from the sheriff to the council, but the old big farms were still involved."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.25128,
+     59.39509
+    ]
+   },
+   "properties": {
+    "id": "t17-21",
+    "navn": "1937–1945: Lensmannskontoret i krig",
+    "navn_en": "1937–1945: The sheriff's office at war",
+    "kategori": "kulturminne",
+    "intro": "Akkerhaugen var sentrum i Sauherad kommune. I 1937 kom Ivar Wettestad fra Sandsvær til Sauherad som konstituert lensmann. Da krigen kom i 1940, var han lensmannsfullmektig her.",
+    "intro_en": "Akkerhaugen was the centre of Sauherad municipality. In 1937 Ivar Wettestad came from Sandsvær to Sauherad as acting sheriff. When the war came in 1940, he was deputy sheriff here.",
+    "kilde": "lokalhistoriewiki.no, «Ivar Wettestad (1903–1976)»",
+    "utlos": [
+     9.25128,
+     59.39509
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Krigen 1940–45: lensmannen i XU",
+      "tekst": "Sommeren 1940 ble Wettestad med i motstandsbevegelsen. Han arbeidet for XU, etterretningstjenesten, som ble holdt hemmelig også for resten av Milorg. Han varslet om arrestasjoner og razziaer som var på gang. Fra 1942 holdt han Forsvarets overkommando oppdatert om hvor grensepolitiet var. Det var viktig for flyktningtrafikken til Sverige. XU-folkene hadde taushetsplikt. Wettestad fortalte aldri hva han hadde gjort, og hemmeligholdet ble først opphevet i 1988, tolv år etter at han døde. I 1946 giftet han seg med Liv Fjellstad fra Sauherad.",
+      "tittel_en": "The war 1940–45: the sheriff in XU",
+      "tekst_en": "In the summer of 1940 Wettestad joined the resistance. He worked for XU, the intelligence service, which was kept secret even from the rest of Milorg. He warned of arrests and raids that were coming. From 1942 he kept the Armed Forces High Command informed about where the border police were. That was important for the refugee traffic to Sweden. The XU members were bound to secrecy. Wettestad never told what he had done, and the secrecy was only lifted in 1988, twelve years after his death. In 1946 he married Liv Fjellstad from Sauherad."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.25853,
+     59.55935
+    ]
+   },
+   "properties": {
+    "id": "t17-22",
+    "navn": "1994–2021: Lensmannen blir borte",
+    "navn_en": "1994–2021: The sheriff disappears",
+    "kategori": "kulturminne",
+    "intro": "Vi avslutter i Notodden sentrum, bare et par kilometer fra Tinne der vi startet. I 1994 ble lensmennene lagt inn under politimestrene. I 2021 ble tittelen lensmann avskaffet, og alle på dette nivået fikk tittelen politistasjonssjef. Dermed var et embete som hadde fulgt bygdene i nesten 750 år, borte.",
+    "intro_en": "We finish in the centre of Notodden, only a couple of kilometres from Tinne where we started. In 1994 the sheriffs were placed under the chiefs of police. In 2021 the title lensmann was abolished, and everyone at this level was given the title police station chief. So an office that had followed the parishes for almost 750 years was gone.",
+    "kilde": "lokalhistoriewiki.no, «Lensmann»",
+    "utlos": [
+     9.25853,
+     59.55935
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Tråden gjennom 700 år",
+      "tekst": "Se tilbake på reisen. På Tinne holdt kongens menn rett i 1337. Fra 1500-tallet gikk lensmannsembetet rundt i noen få storgårder: Enggrav, Tveitan, Sem, Heibø og Hovdejord. Slektene giftet seg med hverandre, og embetet fulgte jorda og pengene. Tinnemannens stedatter giftet seg inn på Kleppen i Sauland, og der ble embetet i slekta i nesten 180 år. Hans enke giftet seg med en sønn av Heibø-lensmannen. Og i Sauherad holdt lensmannsfullmektigen hemmeligheten sin til graven. Lensmennene var kongens menn, men de var først og fremst bygdas egne.",
+      "tittel_en": "The thread through 700 years",
+      "tekst_en": "Look back on the journey. At Tinne the king's men held court in 1337. From the 1500s the office of sheriff went round a few big farms: Enggrav, Tveitan, Sem, Heibø and Hovdejord. The families married each other, and the office followed the land and the money. Tinnemannen's stepdaughter married into Kleppen in Sauland, and there the office stayed in the family for almost 180 years. His widow married a son of the Heibø sheriff. And in Sauherad the deputy sheriff took his secret to the grave. The sheriffs were the king's men, but first and foremost they were the parish's own."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2786,
+     59.559
+    ]
+   },
+   "properties": {
+    "id": "t17-rv1",
+    "navn": "Røverhistorie: Tinnemannen",
+    "navn_en": "Robber story: Tinnemannen",
+    "kategori": "rover",
+    "intro": "Var Tinnemannen en helt eller en skurk? Bygda har fortalt begge deler. Han sto opp for bøndene mot offiserene og ble benådet av kongen. Men sagnene sier også at han ryddet folk av veien for å få gårder. Nordbø skrev at han verken var så edel som noen trodde, eller den skurken andre gjorde ham til. Han var en djerv bondehøvding som gikk først i striden.",
+    "intro_en": "Was Tinnemannen a hero or a villain? The parish has told both stories. He stood up for the farmers against the officers and was pardoned by the king. But the legends also say he cleared people out of the way to get hold of farms. Nordbø wrote that he was neither as noble as some believed, nor the villain others made him. He was a bold farmers' leader who went first into the fight.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 214; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 290–291, 331–334",
+    "utlos": [
+     9.2786,
+     59.559
+    ],
+    "radius": 600,
+    "meny": [
+     {
+      "tittel": "Skurken i sagnene",
+      "tekst": "Presten Glückstad skrev på 1800-tallet at Tinnemannen hadde fått to mennesker drept. Svigerfaren på Tinne, og odelsmannen til Hustveit, slik at sønnen Eiliv kunne få gården. Ingen av drapene finnes i rettsprotokollene. Nordbø påpekte også at Tinnemannen eide Hustveit på odel selv, og ikke trengte å drepe noen for den. Men han hadde hatt flere slagsmålssaker, og ble selv stevnet for å ha skamslått en mann i en kjeller på Sem. En gammel mann fortalte Holtas bestemor at Tinnemannen en gang grep ham som gutt og sa: «Folk sier eg drap farbror din, og det kan så vera.»",
+      "tittel_en": "The villain of the legends",
+      "tekst_en": "In the 1800s the priest Glückstad wrote that Tinnemannen had two people killed. His father-in-law at Tinne, and the man with the right of inheritance to Hustveit, so that his son Eiliv could get that farm. Neither killing appears in the court records. Nordbø also pointed out that Tinnemannen owned Hustveit by inheritance himself, and did not need to kill anyone for it. But he had been in several fighting cases, and was himself summoned for beating a man badly in a cellar at Sem. An old man told Holta's grandmother that Tinnemannen once grabbed him as a boy and said: «People say I killed your uncle, and that may be so.»"
+     }
+    ],
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.26,
+     59.5615
+    ]
+   },
+   "properties": {
+    "id": "t17-u1",
+    "navn": "Notodden og Heddalsvatnet",
+    "navn_en": "Notodden and Lake Heddalsvatnet",
+    "kategori": "utsikt",
+    "intro": "Rundt 7 kilometer mot nordøst ligger Notodden, ved enden av Heddalsvatnet.",
+    "intro_en": "About 7 kilometres to the north-east lies Notodden, at the end of Lake Heddalsvatnet.",
+    "meny": [
+     {
+      "tittel": "Industribyen ved vannet",
+      "tekst": "Notodden vokste fram rundt kraftverkene ved Tinnelva og Norsk Hydro. Byen ble skilt ut fra Heddal i 1913. I dag er industribyen en del av verdensarven Rjukan–Notodden. Heddalsvatnet var lenge en ferdselsåre. I 1861 ble vassdraget kanalisert fra Skien, og båtene gikk helt hit. I vannet er det funnet 75 vrak.",
+      "tittel_en": "The industrial town by the lake",
+      "tekst_en": "Notodden grew up around the power stations on the river Tinnelva and Norsk Hydro. The town was separated from Heddal in 1913. Today the industrial town is part of the Rjukan–Notodden World Heritage Site. Heddalsvatnet was long a route for travel. In 1861 the waterway was canalised from Skien, and boats came all the way here. 75 wrecks have been found in the lake.",
+      "lyd": "lyd/t13-u2_1.mp3",
+      "lyd_en": "lyd/en/t13-u2_1.mp3"
+     }
+    ],
+    "kilde": "Kartverket høydedata (siktlinje kontrollert mot terrengmodellen); Store norske leksikon, «Notodden»; NRK (2023), om vrakfunn i Heddalsvatnet",
+    "utsikt": true,
+    "fra": "t17-22",
+    "lyd": "lyd/t13-u2.mp3",
+    "lyd_en": "lyd/en/t13-u2.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.0473,
+     59.54605
+    ]
+   },
+   "properties": {
+    "id": "t17-b1",
+    "navn": "Ekstra: Storhaug bygdeborg",
+    "navn_en": "Extra: Storhaug hillfort",
+    "kategori": "borg",
+    "intro": "Dette stedet ligger et stykke unna tidsreisen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Den nærmeste bygdeborgen er Storhaug, rundt 8 kilometer vest for Notodden.",
+    "intro_en": "This place lies some way from the journey, so it is best visited by car or bike. Let a passenger handle the phone. The nearest hillfort is Storhaug, about 8 kilometres west of Notodden.",
+    "meny": [
+     {
+      "tittel": "Muren med porten",
+      "tekst": "Kollen faller bratt av mot nord, vest og sør. På østkanten av topplatået går en mur av bruddstein, 70 meter lang, med en åpning som kan ha vært en port. I dag ser den ut som en voll. Muren starter der kollen faller stupbratt ned, så fienden bare hadde én vei inn.",
+      "tittel_en": "The wall with the gate",
+      "tekst_en": "The hill drops steeply to the north, west and south. Along the eastern edge of the summit plateau runs a wall of quarried stone, 70 metres long, with an opening that may have been a gate. Today it looks like a bank. The wall begins where the hill drops sheer away, so an enemy had only one way in.",
+      "lyd": "lyd/t13-b1_1.mp3",
+      "lyd_en": "lyd/en/t13-b1_1.mp3"
+     },
+     {
+      "tittel": "Hva er en bygdeborg?",
+      "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt fire hundre til seks hundre etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide. I Norge er det registrert flere hundre bygdeborger. Mange av dem har navn som Borgåsen, Kjempa eller Røverkollen.",
+      "tittel_en": "What is a hillfort?",
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about four hundred to six hundred after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned. Several hundred hillforts are registered in Norway. Many of them have names like Borgåsen, Kjempa or Røverkollen.",
+      "lyd": "lyd/t13-b1_2.mp3",
+      "lyd_en": "lyd/en/t13-b1_2.mp3"
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 13317"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.24503,
+     59.565914
+    ]
+   },
+   "properties": {
+    "id": "t17-f1",
+    "navn": "Ekstra: fangstgropene ved Notodden",
+    "navn_en": "Extra: the trapping pits near Notodden",
+    "kategori": "fangst",
+    "intro": "Dette stedet ligger et stykke unna tidsreisen, så det passer best å besøke med bil eller sykkel. La passasjeren styre telefonen. Ved Notodden ligger 3 groper i ei skråning, med et dyretråkk rett forbi. De er tolket som fangstgroper.",
+    "intro_en": "This place lies some way from the journey, so it is best visited by car or bike. Let a passenger handle the phone. Near Notodden there are 3 pits on a slope, with an animal trail running right past. They are interpreted as trapping pits.",
+    "meny": [
+     {
+      "tittel": "Gropene i skråningen",
+      "tekst": "Den største gropa er rundt 2,3 meter dyp, med en tydelig voll rundt, og en tørrmur i sør. Den er laget inntil en bergvegg. Like ved ligger 2 grunnere groper med voller. Et dyretråkk, eller en sti, går like nord for gropene, og videre mot berget. Det er nettopp slik fangstfolk la gropene, der dyra ble tvunget inn i en trang passasje.",
+      "tittel_en": "The pits on the slope",
+      "tekst_en": "The largest pit is about 2.3 metres deep, with a clear bank around it and a dry-stone wall to the south. It was dug against a rock face. Close by lie 2 shallower pits with banks. An animal trail, or a path, runs just north of the pits and on towards the rock. That is exactly how trappers placed their pits, where the animals were forced into a narrow passage.",
+      "lyd": "lyd/t13-f1_1.mp3",
+      "lyd_en": "lyd/en/t13-f1_1.mp3"
+     },
+     {
+      "tittel": "Fangstgroper og dyretråkk",
+      "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Noen steder ledet gjerder av stokker eller stein dyra rett mot gropa. Derfor ligger fangstgroper ofte to og to, eller på rekke. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på attenhundretallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
+      "tittel_en": "Trapping pits and animal trails",
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. In some places fences of logs or stone led the animals straight towards the pit. That is why trapping pits often lie in pairs or in rows. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the eighteen hundreds. Walk carefully, old pits can be deeper than they look.",
+      "lyd": "lyd/t13-f1_2.mp3",
+      "lyd_en": "lyd/en/t13-f1_2.mp3"
+     }
+    ],
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 178346, 178348 og 178349"
+   }
+  }
+ ]
+}
