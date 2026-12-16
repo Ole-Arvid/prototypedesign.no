@@ -1699,21 +1699,29 @@
       "tittel": "Plassen Mureklev under Brekke",
       "tekst": "Navnet kommer fra husmannsplassen Mureklev, som hørte til garden Brekke i Heddal. I 1782 bodde Johannes der med kona og et barn. Sønnen hans var Tov, som skulle bli stortyven.",
       "tittel_en": "The croft Mureklev under Brekke",
-      "tekst_en": "The name comes from the croft Mureklev, which belonged to the farm Brekke in Heddal. In 1782 Johannes lived there with his wife and one child. His son was Tov, who would become the great thief."
+      "tekst_en": "The name comes from the croft Mureklev, which belonged to the farm Brekke in Heddal. In 1782 Johannes lived there with his wife and one child. His son was Tov, who would become the great thief.",
+      "lyd": "lyd/t13-01-rv1_1.mp3",
+      "lyd_en": "lyd/en/t13-01-rv1_1.mp3"
      },
      {
       "tittel": "Tyvebanden foran krigsretten 1809",
       "tekst": "I mars 1809 ble det holdt rettsmøte på Bjørndalen mot Guri Olsdatter og flere andre for tyveri og heleri, og de fikk fra 1 måned til 1 år i tukthus. Hovedmennene var Anders Danielsen, Tov Johannesen Murukleiv og Ole Johannessen Slettemo. Fordi alle 3 var soldater, ble de dømt av krigsretten.",
       "tittel_en": "The gang before the court martial in 1809",
-      "tekst_en": "In March 1809 a court was held at Bjørndalen against Guri Olsdatter and several others for theft and receiving stolen goods, and they got from 1 month to 1 year in the house of correction. The ringleaders were Anders Danielsen, Tov Johannesen Murukleiv and Ole Johannessen Slettemo. Because all 3 were soldiers, they were tried by court martial."
+      "tekst_en": "In March 1809 a court was held at Bjørndalen against Guri Olsdatter and several others for theft and receiving stolen goods, and they got from 1 month to 1 year in the house of correction. The ringleaders were Anders Danielsen, Tov Johannesen Murukleiv and Ole Johannessen Slettemo. Because all 3 were soldiers, they were tried by court martial.",
+      "lyd": "lyd/t13-01-rv1_2.mp3",
+      "lyd_en": "lyd/en/t13-01-rv1_2.mp3"
      },
      {
       "tittel": "Flere tyver for tinget i Heddal",
       "tekst": "Murukleiv var ikke alene. I 1804 ble Erik Jensen Kaasa dømt til 1 år i tukthus for tyveri og heleri, og 2 kvinner fikk kortere straffer i samme sak. Kaasa måtte også betale bot fordi han hadde stukket kniv i John Pedersen Stiven. I 1813 ble Tone Olsdatter og 2 fra Sauerlien sendt til arbeid i tukthuset i Christiania for det samme.",
       "tittel_en": "More thieves before the court in Heddal",
-      "tekst_en": "Murukleiv was not alone. In 1804 Erik Jensen Kaasa was sentenced to 1 year in the house of correction for theft and receiving, and 2 women got shorter sentences in the same case. Kaasa also had to pay a fine for stabbing John Pedersen Stiven with a knife. In 1813 Tone Olsdatter and 2 from Sauerlien were sent to labour in the house of correction in Christiania for the same."
+      "tekst_en": "Murukleiv was not alone. In 1804 Erik Jensen Kaasa was sentenced to 1 year in the house of correction for theft and receiving, and 2 women got shorter sentences in the same case. Kaasa also had to pay a fine for stabbing John Pedersen Stiven with a knife. In 1813 Tone Olsdatter and 2 from Sauerlien were sent to labour in the house of correction in Christiania for the same.",
+      "lyd": "lyd/t13-01-rv1_3.mp3",
+      "lyd_en": "lyd/en/t13-01-rv1_3.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t13-01-rv1.mp3",
+    "lyd_en": "lyd/en/t13-01-rv1.mp3"
    }
   },
   {
@@ -2401,7 +2409,9 @@
     "poi": true,
     "intro": "Gullbekk er stølen til Øvre Hovdejord. Før hadde Hovdejord også heimestølen Løgnset, nærmere bygda. Da Tinnemannen satt på Hovdejord på 1700-tallet, var garden ikke delt, og stølene her oppe hørte til den samme lensmannsgarden.",
     "intro_en": "Gullbekk is the summer farm of Øvre Hovdejord. Hovdejord also once had the home summer farm Løgnset, closer to the valley. When Tinnemannen lived at Hovdejord in the 1700s, the farm was not yet divided, and the summer farms up here belonged to the same sheriff's farm.",
-    "kilde": "Notodden historielag: «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286"
+    "kilde": "Notodden historielag: «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286",
+    "lyd": "lyd/t13-s2.mp3",
+    "lyd_en": "lyd/en/t13-s2.mp3"
    }
   },
   {
@@ -2425,28 +2435,38 @@
       "tittel": "Gardshistorie: fra Den raude boka til oberstløytnanten",
       "tekst": "Tveitan er nevnt alt i 1398, i biskop Eysteins jordebok Den raude boka. Da ga Gunnoor på Sem en del av garden til Heddal kirke. I 1590 var Peder Tveitan lensmann i Heddal, og ifølge Holta var han med blant bygdas utsendinger til kongehyllingen av Christian 4. i Oslo i 1591. Semslekta-boka fra 2021 forteller det litt annerledes: der er det Kittil Sem som er bygdas mann i Oslo det året. Kanskje reiste de begge. I 1702 ble det holdt ting på Tveitan, og garden ble tatt i bruk som bolig for en oberstløytnant i Det vesterlenske regiment. Året etter betalte brukeren leie til oberstløytnant Cicignon.",
       "tittel_en": "Farm history: from the Red Book to the lieutenant colonel",
-      "tekst_en": "Tveitan is mentioned as early as 1398, in Bishop Eystein's land register, the Red Book. That year Gunnoor of Sem gave part of the farm to Heddal church. In 1590 Peder Tveitan was sheriff in Heddal, and according to Holta he was among the district's envoys to the homage to King Christian 4 in Oslo in 1591. The 2021 book on the Sem family tells it a little differently: there it is Kittil Sem who represents the district in Oslo that year. Perhaps both of them went. In 1702 a court was held at Tveitan, and the farm was taken as a residence for a lieutenant colonel of the Vesterlenske regiment. The year after, the farmer paid rent to Lieutenant Colonel Cicignon."
+      "tekst_en": "Tveitan is mentioned as early as 1398, in Bishop Eystein's land register, the Red Book. That year Gunnoor of Sem gave part of the farm to Heddal church. In 1590 Peder Tveitan was sheriff in Heddal, and according to Holta he was among the district's envoys to the homage to King Christian 4 in Oslo in 1591. The 2021 book on the Sem family tells it a little differently: there it is Kittil Sem who represents the district in Oslo that year. Perhaps both of them went. In 1702 a court was held at Tveitan, and the farm was taken as a residence for a lieutenant colonel of the Vesterlenske regiment. The year after, the farmer paid rent to Lieutenant Colonel Cicignon.",
+      "lyd": "lyd/t13-g1_1.mp3",
+      "lyd_en": "lyd/en/t13-g1_1.mp3"
      },
      {
       "tittel": "Slekta: Anne, Tinnemannen og 10 ledd",
       "tekst": "Ellef Nielsen Tveitan døde i 1690, og garden ble delt mellom de 2 eldste døtrene. Anne fikk søndre Tveitan. Hun giftet seg først med Torgrim Larsen fra Strand, og etter hans død med sin søskenbarn Ole Olsen Sem, som ble lensmann og kjent som Tinnemannen. Annes sønnesønn, Torgrim Larsen, kom tilbake til Tveitan, og etterkommerne hans satt der videre. I 1860 gikk garden til datteren Anne Torgrimsdatter og mannen hennes. Svigerdatteren deres, Anne Olsdatter fra Hovdejord, styrte garden alene som enke i 23 år, til hun døde i 1924. Hun mistet mange av sine nærmeste, men ble husket som en dyktig husmor og en god forvalter av en slektsgard som da hadde vært i slekta i 10 ledd.",
       "tittel_en": "The family: Anne, Tinnemannen and 10 generations",
-      "tekst_en": "Ellef Nielsen Tveitan died in 1690, and the farm was divided between his 2 eldest daughters. Anne got southern Tveitan. She married first Torgrim Larsen from Strand, and after his death her cousin Ole Olsen Sem, who became sheriff and was known as Tinnemannen. Anne's grandson, Torgrim Larsen, came back to Tveitan, and his descendants stayed on. In 1860 the farm went to his daughter Anne Torgrimsdatter and her husband. Their daughter-in-law, Anne Olsdatter from Hovdejord, ran the farm alone as a widow for 23 years, until she died in 1924. She lost many of those closest to her, but was remembered as a capable housewife and a good steward of a family farm that had then been in the family for 10 generations."
+      "tekst_en": "Ellef Nielsen Tveitan died in 1690, and the farm was divided between his 2 eldest daughters. Anne got southern Tveitan. She married first Torgrim Larsen from Strand, and after his death her cousin Ole Olsen Sem, who became sheriff and was known as Tinnemannen. Anne's grandson, Torgrim Larsen, came back to Tveitan, and his descendants stayed on. In 1860 the farm went to his daughter Anne Torgrimsdatter and her husband. Their daughter-in-law, Anne Olsdatter from Hovdejord, ran the farm alone as a widow for 23 years, until she died in 1924. She lost many of those closest to her, but was remembered as a capable housewife and a good steward of a family farm that had then been in the family for 10 generations.",
+      "lyd": "lyd/t13-g1_2.mp3",
+      "lyd_en": "lyd/en/t13-g1_2.mp3"
      },
      {
       "tittel": "Minnene etter Tinnemannen",
       "tekst": "På Su-Tveitan ble det tatt vare på ting etter Tinnemannen: et skatoll, fotjern og jernhanda han brukte etter at han mistet den ene handa. Jernhanda er i dag på Norsk Folkemuseum. Underdelen av et dobbeltbur på tunet er tømret fra et loft fra middelalderen. Det gamle vengeburet fra garden står nå på husmannsplassen Fåne. Både Holta og husmannsplass-boka knytter sagnet om Helgenotra til denne garden. Holta skriver at fortellingen kom til Jørgen Moe gjennom fru Flood, slik hun hadde hørt den i bygda.",
       "tittel_en": "Memories of Tinnemannen",
-      "tekst_en": "At Su-Tveitan, belongings of Tinnemannen were kept: a writing cabinet, leg irons and the iron hand he used after losing one of his hands. The iron hand is now at the Norwegian Museum of Cultural History. The lower part of a double storehouse in the yard is timbered from a medieval loft. The farm's old storehouse now stands at the croft Fåne. Both Holta and the croft book link the legend of Helgenotra to this farm. Holta writes that the story reached Jørgen Moe through Mrs Flood, as she had heard it in the district."
+      "tekst_en": "At Su-Tveitan, belongings of Tinnemannen were kept: a writing cabinet, leg irons and the iron hand he used after losing one of his hands. The iron hand is now at the Norwegian Museum of Cultural History. The lower part of a double storehouse in the yard is timbered from a medieval loft. The farm's old storehouse now stands at the croft Fåne. Both Holta and the croft book link the legend of Helgenotra to this farm. Holta writes that the story reached Jørgen Moe through Mrs Flood, as she had heard it in the district.",
+      "lyd": "lyd/t13-g1_3.mp3",
+      "lyd_en": "lyd/en/t13-g1_3.mp3"
      },
      {
       "tittel": "Husmannsplassene under Su-Tveitan",
       "tekst": "Under Su-Tveitan lå plassene Deilskås, Hegna, Solli og Stamshaug. Hver av dem har sin egen markør på kartet.",
       "tittel_en": "The crofts under Su-Tveitan",
-      "tekst_en": "The crofts under Su-Tveitan were Deilskås, Hegna, Solli og Stamshaug. Each of them has its own marker on the map."
+      "tekst_en": "The crofts under Su-Tveitan were Deilskås, Hegna, Solli og Stamshaug. Each of them has its own marker on the map.",
+      "lyd": "lyd/t13-g1_4.mp3",
+      "lyd_en": "lyd/en/t13-g1_4.mp3"
      }
     ],
-    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286, 322–324; Anne Elisabeth Sem, «Semslekta i Heddal» (2021)"
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286, 322–324; Anne Elisabeth Sem, «Semslekta i Heddal» (2021)",
+    "lyd": "lyd/t13-g1.mp3",
+    "lyd_en": "lyd/en/t13-g1.mp3"
    }
   },
   {
@@ -2470,28 +2490,38 @@
       "tittel": "Ragnhild som holdt garden samlet",
       "tekst": "Ragnhild Ellefsdatter ble født i 1666 og levde til 1739. Hun ble gift 3 ganger: med Hans Bjørnsen fra Tinnes, med Sveinung Larsen fra Strand og med Harald Johannesen fra Midstrand. Mennene døde fra henne, men garden ble værende i hennes hender, og den gikk videre til barna hennes. 3 av sønnene ble soldater. Barnebarnet Lars Sveinungsen samlet så mye jord at han ved sin død i 1788 eide deler av 6 garder, i Heddal og i Hjartdal.",
       "tittel_en": "Ragnhild, who kept the farm together",
-      "tekst_en": "Ragnhild Ellefsdatter was born in 1666 and lived until 1739. She was married 3 times: to Hans Bjørnsen from Tinnes, to Sveinung Larsen from Strand and to Harald Johannesen from Midstrand. The husbands died before her, but the farm stayed in her hands, and it passed on to her children. 3 of her sons became soldiers. Her grandson Lars Sveinungsen gathered so much land that at his death in 1788 he owned parts of 6 farms, in Heddal and in Hjartdal."
+      "tekst_en": "Ragnhild Ellefsdatter was born in 1666 and lived until 1739. She was married 3 times: to Hans Bjørnsen from Tinnes, to Sveinung Larsen from Strand and to Harald Johannesen from Midstrand. The husbands died before her, but the farm stayed in her hands, and it passed on to her children. 3 of her sons became soldiers. Her grandson Lars Sveinungsen gathered so much land that at his death in 1788 he owned parts of 6 farms, in Heddal and in Hjartdal.",
+      "lyd": "lyd/t13-g2_1.mp3",
+      "lyd_en": "lyd/en/t13-g2_1.mp3"
      },
      {
       "tittel": "Testamentet som havnet i retten",
       "tekst": "Anne Johnsdatter fra Nord-Tveitan ble gift med Ellef Olsen Sem i 1804, men døde allerede året etter, bare 16 år gammel. Hun hadde skrevet et testamente. Mora og halvsøsknene hennes gikk til sak for å få det kjent ugyldig, men de tapte og måtte betale 100 riksdaler i saksomkostninger til enkemannen.",
       "tittel_en": "The will that ended up in court",
-      "tekst_en": "Anne Johnsdatter from Nord-Tveitan married Ellef Olsen Sem in 1804, but died the very next year, only 16 years old. She had made a will. Her mother and half-siblings went to court to have it declared invalid, but they lost and had to pay 100 rixdollars in costs to the widower."
+      "tekst_en": "Anne Johnsdatter from Nord-Tveitan married Ellef Olsen Sem in 1804, but died the very next year, only 16 years old. She had made a will. Her mother and half-siblings went to court to have it declared invalid, but they lost and had to pay 100 rixdollars in costs to the widower.",
+      "lyd": "lyd/t13-g2_2.mp3",
+      "lyd_en": "lyd/en/t13-g2_2.mp3"
      },
      {
       "tittel": "Gamle Aslaug og julegrøten",
       "tekst": "Aslaug Sveinungsdatter fra Strand ble gift inn på Nord-Tveitan i 1789 og levde der som enke til 1842. Det var hun som holdt på skikken med å sette julegrøt ut under eika til haugebonden. Holta skriver at mora hans som ung pike var på besøk hos Aslaug en jul. Aslaug ville ikke gå alene ned til eika, så hun tok jenta med. Neste morgen var grøten borte. Etter Aslaug sin tid var det ingen som holdt like godt på skikken.",
       "tittel_en": "Old Aslaug and the Christmas porridge",
-      "tekst_en": "Aslaug Sveinungsdatter from Strand married into Nord-Tveitan in 1789 and lived there as a widow until 1842. It was she who kept up the custom of setting Christmas porridge out under the oak for the mound farmer. Holta writes that his mother, as a young girl, visited Aslaug one Christmas. Aslaug did not want to go down to the oak alone, so she took the girl with her. The next morning the porridge was gone. After Aslaug's time, no one kept up the custom as well."
+      "tekst_en": "Aslaug Sveinungsdatter from Strand married into Nord-Tveitan in 1789 and lived there as a widow until 1842. It was she who kept up the custom of setting Christmas porridge out under the oak for the mound farmer. Holta writes that his mother, as a young girl, visited Aslaug one Christmas. Aslaug did not want to go down to the oak alone, so she took the girl with her. The next morning the porridge was gone. After Aslaug's time, no one kept up the custom as well.",
+      "lyd": "lyd/t13-g2_3.mp3",
+      "lyd_en": "lyd/en/t13-g2_3.mp3"
      },
      {
       "tittel": "Husmannsplassene under Nord-Tveitan",
       "tekst": "Under Nord-Tveitan lå plassene Juvkås, Stykket og Øverland. Hver av dem har sin egen markør på kartet.",
       "tittel_en": "The crofts under Nord-Tveitan",
-      "tekst_en": "The crofts under Nord-Tveitan were Juvkås, Stykket og Øverland. Each of them has its own marker on the map."
+      "tekst_en": "The crofts under Nord-Tveitan were Juvkås, Stykket og Øverland. Each of them has its own marker on the map.",
+      "lyd": "lyd/t13-g2_4.mp3",
+      "lyd_en": "lyd/en/t13-g2_4.mp3"
      }
     ],
-    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286, 322–324; Telen 7.7.1962 (Torbjørg Solberg)"
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286, 322–324; Telen 7.7.1962 (Torbjørg Solberg)",
+    "lyd": "lyd/t13-g2.mp3",
+    "lyd_en": "lyd/en/t13-g2.mp3"
    }
   },
   {
@@ -2515,22 +2545,30 @@
       "tittel": "Gardshistorie",
       "tekst": "I 1356 ble vitnene etter drapet på Arne Nikulassøn avhørt på Kleppen. Fra 1600-tallet bodde det skiftende ødegardsmenn her, og Tveitan eide garden. Ved skiftet etter Ellef Nielsen Tveitan i 1690 fikk den yngste datteren, Turi, Kleppen. Hun og mannen Torbjørn Johannesen fra Ylen satt med garden, og sønnen Ellef tok over etter dem.",
       "tittel_en": "Farm history",
-      "tekst_en": "In 1356 the witnesses to the killing of Arne Nikulassøn were heard at Kleppen. From the 1600s various smallholders lived here, and Tveitan owned the farm. When Ellef Nielsen Tveitan's estate was divided in 1690, his youngest daughter, Turi, got Kleppen. She and her husband Torbjørn Johannesen from Ylen held the farm, and their son Ellef took over after them."
+      "tekst_en": "In 1356 the witnesses to the killing of Arne Nikulassøn were heard at Kleppen. From the 1600s various smallholders lived here, and Tveitan owned the farm. When Ellef Nielsen Tveitan's estate was divided in 1690, his youngest daughter, Turi, got Kleppen. She and her husband Torbjørn Johannesen from Ylen held the farm, and their son Ellef took over after them.",
+      "lyd": "lyd/t13-g3_1.mp3",
+      "lyd_en": "lyd/en/t13-g3_1.mp3"
      },
      {
       "tittel": "Slekta som reiste til Amerika",
       "tekst": "I 1845 solgte Anders Ellefsen Kleppen garden og reiste til Amerika med kona og barna. Men slekta slapp ikke taket så lett. Svogeren hans, John Haraldsen Undeland, var gift med Turi Ellefsdatter fra Kleppen, og han tok garden tilbake på odel. I 1851 solgte han den til Ole Sveinungsen fra Ylen.",
       "tittel_en": "The family that left for America",
-      "tekst_en": "In 1845 Anders Ellefsen Kleppen sold the farm and left for America with his wife and children. But the family did not let go that easily. His brother-in-law, John Haraldsen Undeland, was married to Turi Ellefsdatter from Kleppen, and he reclaimed the farm by allodial right. In 1851 he sold it to Ole Sveinungsen from Ylen."
+      "tekst_en": "In 1845 Anders Ellefsen Kleppen sold the farm and left for America with his wife and children. But the family did not let go that easily. His brother-in-law, John Haraldsen Undeland, was married to Turi Ellefsdatter from Kleppen, and he reclaimed the farm by allodial right. In 1851 he sold it to Ole Sveinungsen from Ylen.",
+      "lyd": "lyd/t13-g3_2.mp3",
+      "lyd_en": "lyd/en/t13-g3_2.mp3"
      },
      {
       "tittel": "Husmannsplassene under Kleppen",
       "tekst": "Kleppen hadde plassene England, Godalskåsa og Holland. Flere av dem delte Kleppen med Yli. Hver av dem har sin egen markør på kartet.",
       "tittel_en": "The crofts under Kleppen",
-      "tekst_en": "Kleppen had the crofts England, Godalskåsa og Holland. Several of them were shared with Yli. Each of them has its own marker on the map."
+      "tekst_en": "Kleppen had the crofts England, Godalskåsa og Holland. Several of them were shared with Yli. Each of them has its own marker on the map.",
+      "lyd": "lyd/t13-g3_3.mp3",
+      "lyd_en": "lyd/en/t13-g3_3.mp3"
      }
     ],
-    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Diplomatarium Norvegicum (brev 1/7 1356, etter Holta); Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Diplomatarium Norvegicum (brev 1/7 1356, etter Holta); Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-g3.mp3",
+    "lyd_en": "lyd/en/t13-g3.mp3"
    }
   },
   {
@@ -2555,22 +2593,30 @@
       "tittel": "1317: Drapet på åkeren",
       "tekst": "I 1317 drepte Tormod på Strand Nikulas Sveinssøn mens Nikulas gikk og sådde på sin egen åker. Nikulas rakk å såre Tormod i foten før han falt. En dom med 12 menn ved Rygin kirke ga Tormod dobbel bot, fordi drapet skjedde på den dreptes egen jord. Han måtte betale 16 merker gull, og satte jord på Strand i pant. En dreng fra Rui hadde stått og sett på uten å hjelpe, og fikk også bot.",
       "tittel_en": "1317: The killing in the field",
-      "tekst_en": "In 1317 Tormod of Strand killed Nikulas Sveinssøn while Nikulas was sowing his own field. Nikulas managed to wound Tormod in the foot before he fell. A court of 12 men at Rygin church gave Tormod a double fine, because the killing happened on the victim's own land. He had to pay 16 marks of gold, and pledged land at Strand as security. A farmhand from Rui had stood watching without helping, and was fined as well."
+      "tekst_en": "In 1317 Tormod of Strand killed Nikulas Sveinssøn while Nikulas was sowing his own field. Nikulas managed to wound Tormod in the foot before he fell. A court of 12 men at Rygin church gave Tormod a double fine, because the killing happened on the victim's own land. He had to pay 16 marks of gold, and pledged land at Strand as security. A farmhand from Rui had stood watching without helping, and was fined as well.",
+      "lyd": "lyd/t13-rv2_1.mp3",
+      "lyd_en": "lyd/en/t13-rv2_1.mp3"
      },
      {
       "tittel": "1356: Hevnen i skogen ved Ylen",
       "tekst": "Arne Nikulassøn var trolig sønn av mannen som ble drept i 1317. I 1356 gikk han løs på Ketil Ormssøn med øks, først i Ketils eget hus og senere på Brekke på skjærtorsdag. Begge gangene kom Ketil unna. Fredagen før pinse møttes de igjen i skogen mellom Aslaugsrud og Ylen. Der ble Arne hogd ned av Ketil og frenden hans, Aasulf. Neste morgen gikk de til første gard der det var folk og meldte drapet, slik loven krevde. Avhørene ble holdt på Kleppen.",
       "tittel_en": "1356: Revenge in the forest by Ylen",
-      "tekst_en": "Arne Nikulassøn was probably the son of the man killed in 1317. In 1356 he attacked Ketil Ormssøn with an axe, first in Ketil's own house and later at Brekke on Maundy Thursday. Both times Ketil got away. On the Friday before Whitsun they met again in the forest between Aslaugsrud and Ylen. There Arne was cut down by Ketil and his kinsman Aasulf. The next morning they went to the first farm where there were people and declared the killing, as the law required. The hearings were held at Kleppen."
+      "tekst_en": "Arne Nikulassøn was probably the son of the man killed in 1317. In 1356 he attacked Ketil Ormssøn with an axe, first in Ketil's own house and later at Brekke on Maundy Thursday. Both times Ketil got away. On the Friday before Whitsun they met again in the forest between Aslaugsrud and Ylen. There Arne was cut down by Ketil and his kinsman Aasulf. The next morning they went to the first farm where there were people and declared the killing, as the law required. The hearings were held at Kleppen.",
+      "lyd": "lyd/t13-rv2_2.mp3",
+      "lyd_en": "lyd/en/t13-rv2_2.mp3"
      },
      {
       "tittel": "1435 og 1535: Flere drap, ny eier",
       "tekst": "I 1435 endte en krangel på Traserud med at Anstein Dyressøn ble såret til døde av Anders Torgeirssøn. 10 år senere kunngjorde 3 lagrettemenn at Anstein sin mor hadde fått full bot fra slekta på Strand. I 1535 ble jord på Strand og Ylen delt ut som bøter etter at Tollef Bjørgulfssøn var blitt drept ved et uhell. Slik skiftet gardene eiere etter blod.",
       "tittel_en": "1435 and 1535: More killings, new owners",
-      "tekst_en": "In 1435 a quarrel at Traserud ended with Anstein Dyressøn fatally wounded by Anders Torgeirssøn. 10 years later, 3 jurors announced that Anstein's mother had received full compensation from the family at Strand. In 1535 land at Strand and Ylen was handed over as fines after Tollef Bjørgulfssøn was killed by accident. In this way the farms changed owners through blood."
+      "tekst_en": "In 1435 a quarrel at Traserud ended with Anstein Dyressøn fatally wounded by Anders Torgeirssøn. 10 years later, 3 jurors announced that Anstein's mother had received full compensation from the family at Strand. In 1535 land at Strand and Ylen was handed over as fines after Tollef Bjørgulfssøn was killed by accident. In this way the farms changed owners through blood.",
+      "lyd": "lyd/t13-rv2_3.mp3",
+      "lyd_en": "lyd/en/t13-rv2_3.mp3"
      }
     ],
-    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Diplomatarium Norvegicum (brev 5/12 1317, 1/7 1356, 1435, 31/10 1446 og 23/5 1535, gjengitt av Holta)"
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Diplomatarium Norvegicum (brev 5/12 1317, 1/7 1356, 1435, 31/10 1446 og 23/5 1535, gjengitt av Holta)",
+    "lyd": "lyd/t13-rv2.mp3",
+    "lyd_en": "lyd/en/t13-rv2.mp3"
    }
   },
   {
@@ -2594,28 +2640,38 @@
       "tittel": "Gardshistorie: fra én gard til mange",
       "tekst": "I 1315 og 1317 nevnes Fingard på Yli og broren Karl. Gjennom drapsbøter i 1535 skiftet halve Yli eier. Før 1585 var garden delt i nordre og søndre Yli, og senere ble nordre delt igjen i Øvre, Nordre og Nedre Yli. Husene lå tett i et klyngetun til rundt 1910. Ved kongehyllingen i 1591 var Asmund Ylen med og valgte utsendingene. Holta nevner Peder Tveitan som utsending, Semslekta-boka Kittil Sem, så her gir kildene 3 navn fra samme reise.",
       "tittel_en": "Farm history: from one farm to many",
-      "tekst_en": "In 1315 and 1317 Fingard of Yli and his brother Karl are mentioned. Through blood fines in 1535 half of Yli changed owners. Before 1585 the farm was divided into northern and southern Yli, and later the northern part was divided again into Øvre, Nordre and Nedre Yli. The houses stood close together in a cluster farmyard until around 1910. At the homage to the king in 1591, Asmund Ylen was among those who chose the envoys. Holta names Peder Tveitan as envoy, the Sem family book Kittil Sem, so the sources give 3 names from the same journey."
+      "tekst_en": "In 1315 and 1317 Fingard of Yli and his brother Karl are mentioned. Through blood fines in 1535 half of Yli changed owners. Before 1585 the farm was divided into northern and southern Yli, and later the northern part was divided again into Øvre, Nordre and Nedre Yli. The houses stood close together in a cluster farmyard until around 1910. At the homage to the king in 1591, Asmund Ylen was among those who chose the envoys. Holta names Peder Tveitan as envoy, the Sem family book Kittil Sem, so the sources give 3 names from the same journey.",
+      "lyd": "lyd/t13-g4_1.mp3",
+      "lyd_en": "lyd/en/t13-g4_1.mp3"
      },
      {
       "tittel": "Odelsstriden og navnet som ble strøket",
       "tekst": "Fra 1699 til 1707 kjempet slekta etter Ole Gregarsen om odelen til nordre Yli, men Sveinung Larsen Tveitan og Torbjørn Johannesen vant garden i retten. Senere lot Johannes Borgersen rosemale oppstua, og malte sitt eget og sin andre kone Gunhilds navn på møblene. Da han var død, strøk barna fra første ekteskap ut Gunhilds navn og malte sin egen mors navn i stedet. Ifølge husmannsplass-boka var det rosemaleren Ola Hanson som malte stua i 1807. Huset er i dag fredet.",
       "tittel_en": "The allodial feud and the name that was painted over",
-      "tekst_en": "From 1699 to 1707 Ole Gregarsen's descendants fought over the allodial right to northern Yli, but Sveinung Larsen Tveitan and Torbjørn Johannesen won the farm in court. Later Johannes Borgersen had the parlour rose-painted, and painted his own name and that of his second wife Gunhild on the furniture. When he was dead, the children of his first marriage struck out Gunhild's name and painted their own mother's name instead. According to the croft book, it was the rose painter Ola Hanson who painted the room in 1807. The house is now protected."
+      "tekst_en": "From 1699 to 1707 Ole Gregarsen's descendants fought over the allodial right to northern Yli, but Sveinung Larsen Tveitan and Torbjørn Johannesen won the farm in court. Later Johannes Borgersen had the parlour rose-painted, and painted his own name and that of his second wife Gunhild on the furniture. When he was dead, the children of his first marriage struck out Gunhild's name and painted their own mother's name instead. According to the croft book, it was the rose painter Ola Hanson who painted the room in 1807. The house is now protected.",
+      "lyd": "lyd/t13-g4_2.mp3",
+      "lyd_en": "lyd/en/t13-g4_2.mp3"
      },
      {
       "tittel": "Fattiggarden og stua på Bygdøy",
       "tekst": "I 1822 ble Halvor Haraldsen på søndre Yli satt under verge etter eget ønske, fordi han hadde pådratt seg mye gjeld. I 1907 kjøpte Heddal kommune Nedre Yli og gjorde garden til gamleheim, eller fattiggard som det het da. Den var i drift til 1952. Den gamle stua fra Yli nordre ble solgt og står i dag på Norsk Folkemuseum på Bygdøy.",
       "tittel_en": "The poor farm and the cottage at Bygdøy",
-      "tekst_en": "In 1822 Halvor Haraldsen of southern Yli was placed under guardianship at his own request, because he had run up large debts. In 1907 Heddal municipality bought Nedre Yli and made it an old people's home, or poor farm as it was then called. It ran until 1952. The old cottage from Yli nordre was sold and now stands at the Norwegian Museum of Cultural History at Bygdøy."
+      "tekst_en": "In 1822 Halvor Haraldsen of southern Yli was placed under guardianship at his own request, because he had run up large debts. In 1907 Heddal municipality bought Nedre Yli and made it an old people's home, or poor farm as it was then called. It ran until 1952. The old cottage from Yli nordre was sold and now stands at the Norwegian Museum of Cultural History at Bygdøy.",
+      "lyd": "lyd/t13-g4_3.mp3",
+      "lyd_en": "lyd/en/t13-g4_3.mp3"
      },
      {
       "tittel": "Husmannsplassene under Yli",
       "tekst": "Yli hadde mange plasser, blant annet Brenna, Gutukjær, Juteskar, Kåsa under Yli, Runningen, Yli-Skogen, Øvre Skogen (England), Trimåla, Åkåsa og Kasin. Hver av dem har sin egen markør på kartet. Lenger unna lå også Årlia i Årmotdalen.",
       "tittel_en": "The crofts under Yli",
-      "tekst_en": "Yli had many crofts, among them Brenna, Gutukjær, Juteskar, Kåsa under Yli, Runningen, Yli-Skogen, Øvre Skogen (England), Trimåla, Åkåsa og Kasin. Each of them has its own marker on the map. Further away lay Årlia in Årmotdalen."
+      "tekst_en": "Yli had many crofts, among them Brenna, Gutukjær, Juteskar, Kåsa under Yli, Runningen, Yli-Skogen, Øvre Skogen (England), Trimåla, Åkåsa og Kasin. Each of them has its own marker on the map. Further away lay Årlia in Årmotdalen.",
+      "lyd": "lyd/t13-g4_4.mp3",
+      "lyd_en": "lyd/en/t13-g4_4.mp3"
      }
     ],
-    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 303–316; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 370–446; Anne Elisabeth Sem, «Semslekta i Heddal» (2021); Diplomatarium Norvegicum (1315, 1317, etter Holta)"
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 303–316; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 370–446; Anne Elisabeth Sem, «Semslekta i Heddal» (2021); Diplomatarium Norvegicum (1315, 1317, etter Holta)",
+    "lyd": "lyd/t13-g4.mp3",
+    "lyd_en": "lyd/en/t13-g4.mp3"
    }
   },
   {
@@ -2640,22 +2696,30 @@
       "tittel": "1699: Bonden som ble slått i hjel",
       "tekst": "Ole Gregarsen hadde drevet nordre Yli siden 1670-tallet, men garden var pantsatt og gjelda vokste. I 1699 ble han slått i hjel av Henrik Hanes, og skiftet etter ham ble holdt på Yli samme sommer. Rett etter begynte striden om odelen.",
       "tittel_en": "1699: The farmer who was beaten to death",
-      "tekst_en": "Ole Gregarsen had farmed northern Yli since the 1670s, but the farm was mortgaged and the debts were growing. In 1699 he was beaten to death by Henrik Hanes, and his estate was divided at Yli that same summer. Right after, the feud over the allodial right began."
+      "tekst_en": "Ole Gregarsen had farmed northern Yli since the 1670s, but the farm was mortgaged and the debts were growing. In 1699 he was beaten to death by Henrik Hanes, and his estate was divided at Yli that same summer. Right after, the feud over the allodial right began.",
+      "lyd": "lyd/t13-rv3_1.mp3",
+      "lyd_en": "lyd/en/t13-rv3_1.mp3"
      },
      {
       "tittel": "Tamburen i Holland",
       "tekst": "Arne Svendsen var tambur, trommeslager, i hæren i 1733 og slo seg ned på Holland under Kleppen og Yli. Han var ofte i klammeri med folk og måtte stadig betale bøter for slåssing og bråk. Han skal blant annet ha slått inn vinduene hos Bernt Kruse.",
       "tittel_en": "The drummer at Holland",
-      "tekst_en": "Arne Svendsen was a drummer in the army in 1733 and settled at Holland under Kleppen and Yli. He was often in trouble with people and kept paying fines for fighting and disorder. Among other things, he is said to have smashed the windows of Bernt Kruse."
+      "tekst_en": "Arne Svendsen was a drummer in the army in 1733 and settled at Holland under Kleppen and Yli. He was often in trouble with people and kept paying fines for fighting and disorder. Among other things, he is said to have smashed the windows of Bernt Kruse.",
+      "lyd": "lyd/t13-rv3_2.mp3",
+      "lyd_en": "lyd/en/t13-rv3_2.mp3"
      },
      {
       "tittel": "1800: Eivind fra Årlia og Sterke-Nils",
       "tekst": "Den nordre Årlia-plassen i Årmotdalen hørte til Øvre Yli. Den ble ryddet rundt 1815 av Eivind Høljesen fra Seljord. I 1800 var han med i et beryktet slagsmål der Sterke-Nils mistet livet. Eivind ble anklaget for drap, men frikjent av Høyesterett. Kanskje var det mistanken som fikk ham til å reise fra Seljord. I Årmotdalen ble han kjent som en fredelig og hjelpsom mann.",
       "tittel_en": "1800: Eivind of Årlia and Strong Nils",
-      "tekst_en": "The northern Årlia croft in Årmotdalen belonged to Øvre Yli. It was cleared around 1815 by Eivind Høljesen from Seljord. In 1800 he took part in a notorious brawl in which Strong Nils lost his life. Eivind was accused of murder but acquitted by the Supreme Court. Perhaps the suspicion was why he left Seljord. In Årmotdalen he became known as a peaceful and helpful man."
+      "tekst_en": "The northern Årlia croft in Årmotdalen belonged to Øvre Yli. It was cleared around 1815 by Eivind Høljesen from Seljord. In 1800 he took part in a notorious brawl in which Strong Nils lost his life. Eivind was accused of murder but acquitted by the Supreme Court. Perhaps the suspicion was why he left Seljord. In Årmotdalen he became known as a peaceful and helpful man.",
+      "lyd": "lyd/t13-rv3_3.mp3",
+      "lyd_en": "lyd/en/t13-rv3_3.mp3"
      }
     ],
-    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 305; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 359–363, 432"
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 305; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 359–363, 432",
+    "lyd": "lyd/t13-rv3.mp3",
+    "lyd_en": "lyd/en/t13-rv3.mp3"
    }
   },
   {
@@ -2675,7 +2739,9 @@
     "poi": true,
     "intro": "Deilskås var den innerste plassen i grenda, bratt og tung å drive. Folkvard Kittilsen bodde her fra 1813 og ble gift 3 ganger. Enka hans, Rønnaug, satt igjen med småbarn da han døde i 1839. Plassen gikk videre til datteren Kirsti og mannen Hans Hansen, og i 1909 flyttet familien til Upp-Flåterud. Etter det var husmannstida her slutt.",
     "intro_en": "Deilskås was the innermost croft in the hamlet, steep and hard to work. Folkvard Kittilsen lived here from 1813 and was married 3 times. His widow, Rønnaug, was left with small children when he died in 1839. The croft passed to their daughter Kirsti and her husband Hans Hansen, and in 1909 the family moved to Upp-Flåterud. That was the end of the crofting days here.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h01.mp3",
+    "lyd_en": "lyd/en/t13-h01.mp3"
    }
   },
   {
@@ -2695,7 +2761,9 @@
     "poi": true,
     "intro": "Hegna var ikke husmannsplass, men et lite arbeiderbruk. Halvor Gunleiksen og Bergit Augmundsdatter fra Juvkås kjøpte det i 1910 for 450 kroner. Høsten 1896, mens de bodde i Juvkås, mistet de 3 barn på 12 dager. Bergit ble senere blind, og datteren Anne ble boende for å stelle henne. Stua brant i 1962.",
     "intro_en": "Hegna was not a croft but a small workers' holding. Halvor Gunleiksen and Bergit Augmundsdatter from Juvkås bought it in 1910 for 450 kroner. In the autumn of 1896, while they lived at Juvkås, they lost 3 children in 12 days. Bergit later went blind, and their daughter Anne stayed on to care for her. The cottage burned down in 1962.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h02.mp3",
+    "lyd_en": "lyd/en/t13-h02.mp3"
    }
   },
   {
@@ -2715,7 +2783,9 @@
     "poi": true,
     "intro": "Juvkås ble trolig ryddet rundt 1800. I april det året døde Anders Amundsen, og en måned senere ble datteren hans født her. Augmund Hansen tok over etter faren i 1836. Kona Margit døde i barsel i 1843, og med sin andre kone, Gunhild, fikk han 11 barn, alle født i Juvkås. Mange av dem reiste til Amerika.",
     "intro_en": "Juvkås was probably cleared around 1800. In April that year Anders Amundsen died, and a month later his daughter was born here. Augmund Hansen took over from his father in 1836. His wife Margit died in childbirth in 1843, and with his second wife, Gunhild, he had 11 children, all born at Juvkås. Many of them left for America.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h03.mp3",
+    "lyd_en": "lyd/en/t13-h03.mp3"
    }
   },
   {
@@ -2735,7 +2805,9 @@
     "poi": true,
     "intro": "Solli er den eldste plassen i grenda. Folk bodde her trolig alt i 1732. Her var det også en dyp kobbergruve, som er fylt igjen. I 1867 reiste Harald Pedersen og Ingeborg med 3 barn fra Solli. Etter nesten 6 uker på havet kom de til Quebec, og de endte i Iowa. Husmannen Pær Solli bodde her til han døde i 1932, og datteren Ingeborg kjøpte plassen i 1933.",
     "intro_en": "Solli is the oldest croft in the hamlet. People probably lived here as early as 1732. There was also a deep copper mine here, since filled in. In 1867 Harald Pedersen and Ingeborg left Solli with 3 children. After almost 6 weeks at sea they reached Quebec, and they ended up in Iowa. The crofter Pær Solli lived here until he died in 1932, and his daughter Ingeborg bought the croft in 1933.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h04.mp3",
+    "lyd_en": "lyd/en/t13-h04.mp3"
    }
   },
   {
@@ -2755,7 +2827,9 @@
     "poi": true,
     "intro": "Stamshaug lå på en liten høyde vest for Stamstjønn, og du kan ennå se rester etter hus. Plassen er ikke med i noen folketelling. Rundt 1828 bodde Andres Reiersen her, en urolig sjel som flyttet hele tiden. Det var han som i oktober 1814 fikk med seg lensmannen til Turkeli for å fange stortyven Murukleiven. Etterpå ble det kanskje vanskelig for ham å bo i Heddal.",
     "intro_en": "Stamshaug lay on a small rise west of Stamstjønn, and you can still see remains of buildings. The croft is not in any census. Around 1828 Andres Reiersen lived here, a restless soul who was always moving. It was he who in October 1814 brought the sheriff to Turkeli to catch the great thief Murukleiven. Afterwards it may have become hard for him to live in Heddal.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h05.mp3",
+    "lyd_en": "lyd/en/t13-h05.mp3"
    }
   },
   {
@@ -2775,7 +2849,9 @@
     "poi": true,
     "intro": "Stykket ligger like ovenfor Tåråfjellvegen og finnes bare i folketellingene for 1891 og 1900. Østen Halvorsen og Rønnaug Hansdatter fra Deilskås bodde her. Rønnaug døde av tuberkulose i 1903, og i 1910 sto plassen tom.",
     "intro_en": "Stykket lies just above Tåråfjellvegen and is found only in the censuses of 1891 and 1900. Østen Halvorsen and Rønnaug Hansdatter from Deilskås lived here. Rønnaug died of tuberculosis in 1903, and by 1910 the croft stood empty.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h06.mp3",
+    "lyd_en": "lyd/en/t13-h06.mp3"
    }
   },
   {
@@ -2795,7 +2871,9 @@
     "poi": true,
     "intro": "Øverland lå helt på grensa til Bø, langt fra Tveitan, og den letteste veien dit går om stølen Nystul. Du kan fortsatt se steinmurer og rydningsrøyser. Bjørn Kjøstolvsen døde her i 1800. På Roheimheia fortelles det ennå at folk i grenda bar mat til en ensom, gammel mann på Øverland.",
     "intro_en": "Øverland lay right on the border with Bø, far from Tveitan, and the easiest way there goes via the summer farm Nystul. You can still see stone walls and clearance cairns. Bjørn Kjøstolvsen died here in 1800. On Roheimheia people still tell how folk in the hamlet carried food to a lonely old man at Øverland.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h07.mp3",
+    "lyd_en": "lyd/en/t13-h07.mp3"
    }
   },
   {
@@ -2815,7 +2893,9 @@
     "poi": true,
     "intro": "Navnet England har ingenting med landet å gjøre. Det kommer trolig av eng-land, altså god grasmark. Plassen hørte både til Yli og Kleppen. Åshild Andersdatter døde her som husmannsenke i 1818. Liv Petarsdatter døde her i 1834, og ved skiftet året etter fikk enkemannen John Johnsen husene utlagt.",
     "intro_en": "The name England has nothing to do with the country. It probably comes from eng-land, meaning good grassland. The croft belonged both to Yli and to Kleppen. Åshild Andersdatter died here as a crofter's widow in 1818. Liv Petarsdatter died here in 1834, and at the division of her estate the next year the widower John Johnsen was granted the buildings.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h08.mp3",
+    "lyd_en": "lyd/en/t13-h08.mp3"
    }
   },
   {
@@ -2835,7 +2915,9 @@
     "poi": true,
     "intro": "Godalskåsa lå nord for Kleppåo, inne i tett granskog, der du ennå kan finne murene etter 2 hus. Ole Olsen bodde her fra tidlig på 1800-tallet og ble gift 3 ganger. Den siste familien reiste til Amerika i 1884. I 2017 kom etterkommerne fra Minneapolis på besøk.",
     "intro_en": "Godalskåsa lay north of the Kleppåo stream, deep in dense spruce forest, where you can still find the walls of 2 houses. Ole Olsen lived here from the early 1800s and was married 3 times. The last family left for America in 1884. In 2017 their descendants came from Minneapolis to visit.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h09.mp3",
+    "lyd_en": "lyd/en/t13-h09.mp3"
    }
   },
   {
@@ -2855,7 +2937,9 @@
     "poi": true,
     "intro": "Det finnes 2 forklaringer på navnet Holland. Folkemunne sier at tamburen Arne Svendsen hadde rømt fra krigen i Holland. Skiens historie peker i stedet på at en borger fra Skien med hollandsk bakgrunn drev sag her i 1610. Arne Svendsen var ofte i klammeri og betalte stadig bøter for slåssing. I 1798 fikk barnebarnet hans bygselbrev, og Holland ble tidlig selveiet.",
     "intro_en": "There are 2 explanations for the name Holland. Local tradition says that the drummer Arne Svendsen had deserted from the war in Holland. The history of Skien points instead to a Skien burgher of Dutch descent who ran a sawmill here in 1610. Arne Svendsen was often in trouble and kept paying fines for fighting. In 1798 his grandson got a tenancy letter, and Holland became freehold early on.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h10.mp3",
+    "lyd_en": "lyd/en/t13-h10.mp3"
    }
   },
   {
@@ -2875,7 +2959,9 @@
     "poi": true,
     "intro": "Hegg lå ved utløpet av Heddøla og var trolig en tømmervelte. Folket her levde mest av tømmerhogst og fløting, og i 1865 hadde de ikke andre husdyr enn 3 geiter. Vannveien var storveien i gammel tid.",
     "intro_en": "Hegg lay where the Heddøla river flows out, probably at a log landing. The people here lived mostly from logging and timber floating, and in 1865 they had no animals other than 3 goats. In the old days the waterway was the main road.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h11.mp3",
+    "lyd_en": "lyd/en/t13-h11.mp3"
    }
   },
   {
@@ -2895,7 +2981,9 @@
     "poi": true,
     "intro": "Løytnantskåsa er den første plassen på høyre side når du kommer opp i Tveitan-grenda. I 1854 står Tov og Gunhild i kirkeboka som Lieutenantskaasa. Navnet tyder på at en løytnant har bodd her, men ingen har funnet ut hvem. Det gamle buret skal ha kommet fra naboplassen Ned-Kåsa.",
     "intro_en": "Løytnantskåsa is the first croft on the right as you come up into the Tveitan hamlet. In 1854 Tov and Gunhild appear in the church register as Lieutenantskaasa. The name suggests that a lieutenant lived here, but no one has found out who. The old storehouse is said to have come from the neighbouring croft Ned-Kåsa.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h12.mp3",
+    "lyd_en": "lyd/en/t13-h12.mp3"
    }
   },
   {
@@ -2915,7 +3003,9 @@
     "poi": true,
     "intro": "Ned-Kåsa lå mellom Upp-Kåsa og Løytnantskåsa. Johannes Johannesen var fløter om sommeren og tømmerkjører om vinteren. Familien flyttet etter hvert opp til Upp-Kåsa, der husene var bedre. I dag står det ingen hus her.",
     "intro_en": "Ned-Kåsa lay between Upp-Kåsa and Løytnantskåsa. Johannes Johannesen floated timber in summer and hauled logs in winter. The family eventually moved up to Upp-Kåsa, where the houses were better. Today no buildings remain.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h13.mp3",
+    "lyd_en": "lyd/en/t13-h13.mp3"
    }
   },
   {
@@ -2935,7 +3025,9 @@
     "poi": true,
     "intro": "Upp-Kåsa er den øverste plassen i grenda. Husmennene fløtet ofte tømmer om sommeren, og veien hjem fra Hegg ved Heddøla var lang og bratt etter en arbeidsdag. Den eldste Kåsa-plassen ble kalt Arvetomten, et tegn på at etterkommerne hadde rett til å ta over. Bare buret står igjen.",
     "intro_en": "Upp-Kåsa is the highest croft in the hamlet. The crofters often floated timber in summer, and the way home from Hegg by the Heddøla river was long and steep after a day's work. The oldest Kåsa croft was called Arvetomten, the inherited plot, a sign that descendants had the right to take over. Only the storehouse is left.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h14.mp3",
+    "lyd_en": "lyd/en/t13-h14.mp3"
    }
   },
   {
@@ -2955,7 +3047,9 @@
     "poi": true,
     "intro": "Gamlekås lå nedenfor Tåråfjellvegen, rett nedenfor Løytnantskåsa. Plassen finnes ikke i noen folketelling, og ingen vet sikkert hvem som bodde her.",
     "intro_en": "Gamlekås lay below Tåråfjellvegen, straight down from Løytnantskåsa. The croft does not appear in any census, and no one knows for certain who lived here.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h15.mp3",
+    "lyd_en": "lyd/en/t13-h15.mp3"
    }
   },
   {
@@ -2975,7 +3069,9 @@
     "poi": true,
     "intro": "Fåne ligger oppe i skogen, ikke langt fra Tveitanbakken. Plassen het tidligere Hegna, og ingen vet hvorfor den fikk navnet Fåne. Det gamle vengeburet fra Su-Tveitan står her. Ole Olsen Deila den eldre var en dyktig smed, og sønnen vant premier for kubbestolene sine på Dyrsku'n i Seljord.",
     "intro_en": "Fåne lies up in the forest, not far from Tveitanbakken. The croft used to be called Hegna, and no one knows why it got the name Fåne. The old storehouse from Su-Tveitan stands here. Ole Olsen Deila the elder was a skilled smith, and his son won prizes for his log chairs at the Dyrsku'n fair in Seljord.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h16.mp3",
+    "lyd_en": "lyd/en/t13-h16.mp3"
    }
   },
   {
@@ -2995,7 +3091,9 @@
     "poi": true,
     "intro": "Kleivkås er en av de eldste plassene i området. Gamlestua fra rundt 1800 står ennå, med initialene til Gunder Torjusen og Kari Torsteinsdotter over den gamle inngangen. Med plassen fulgte også slåttelandet Sollikåsa, og retten til beite på stølen høst og vår. I 1903 flyttet familien til Slemmeli i Bø.",
     "intro_en": "Kleivkås is one of the oldest crofts in the area. The old cottage from around 1800 still stands, with the initials of Gunder Torjusen and Kari Torsteinsdotter above the old entrance. With the croft came the hay meadow Sollikåsa, and the right to graze at the summer farm in autumn and spring. In 1903 the family moved to Slemmeli in Bø.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h17.mp3",
+    "lyd_en": "lyd/en/t13-h17.mp3"
    }
   },
   {
@@ -3015,7 +3113,9 @@
     "poi": true,
     "intro": "Sondremoen er et jordstykke nedenfor Tåråfjellvegen, i dag grodd til med skog. Et kjellerhull er så vidt synlig. Andres Nilsen og Bergit Sondresdatter fra Kåsa bodde her på 1840-tallet, etter å ha flyttet mellom mange plasser.",
     "intro_en": "Sondremoen is a plot below Tåråfjellvegen, now overgrown with forest. A cellar pit is just visible. Andres Nilsen and Bergit Sondresdatter from Kåsa lived here in the 1840s, after moving between many crofts.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h18.mp3",
+    "lyd_en": "lyd/en/t13-h18.mp3"
    }
   },
   {
@@ -3035,7 +3135,9 @@
     "poi": true,
     "intro": "Brenna var husmannsplass under Nedre Yli til 1926. I 1736 var Niels Olsen Brenna bygdevekter. Samme slekt har bodd her siden rundt 1807. I 1907 ble Nedre Yli solgt til kommunen som fattiggard, og Johannes Petersen prøvde da å få kjøpe plassen.",
     "intro_en": "Brenna was a croft under Nedre Yli until 1926. In 1736 Niels Olsen Brenna was the district watchman. The same family has lived here since around 1807. In 1907 Nedre Yli was sold to the municipality as a poor farm, and Johannes Petersen then tried to buy the croft.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h19.mp3",
+    "lyd_en": "lyd/en/t13-h19.mp3"
    }
   },
   {
@@ -3055,7 +3157,9 @@
     "poi": true,
     "intro": "Gutukjær var husmannsplass under Yli fra tidlig på 1700-tallet. Tidlig på 1820-tallet kjøpte John Ellefsen og Guri Johannesdatter plassen, og de gikk fra å være husmannsfolk til å bli gardfolk. Navnene deres er hogd inn over døra på buret, med årstallet 1831.",
     "intro_en": "Gutukjær was a croft under Yli from the early 1700s. In the early 1820s John Ellefsen and Guri Johannesdatter bought it, and went from being crofters to being farmers. Their names are carved above the storehouse door, with the year 1831.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h20.mp3",
+    "lyd_en": "lyd/en/t13-h20.mp3"
    }
   },
   {
@@ -3075,7 +3179,9 @@
     "poi": true,
     "intro": "Juteskar, lokalt kalt Juskal, var husmannsplass under Øvre Yli alt i 1701. Ambros Ellefsen fra Yli bodde her i 1801 og gjorde den trolig til selvstendig bruk. I 1875 solgte barnebarnet garden og utvandret til Amerika. Kjøperen var Jørgen Hansen Hellestad, en flink salmaker.",
     "intro_en": "Juteskar, locally called Juskal, was a croft under Øvre Yli as early as 1701. Ambros Ellefsen from Yli lived here in 1801 and probably made it an independent holding. In 1875 his grandson sold the farm and emigrated to America. The buyer was Jørgen Hansen Hellestad, a skilled saddler.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h21.mp3",
+    "lyd_en": "lyd/en/t13-h21.mp3"
    }
   },
   {
@@ -3095,7 +3201,9 @@
     "poi": true,
     "intro": "Kåsa ligger rett ovenfor England. Plassen nevnes snart under Yli og snart under Kleppen, og kanskje var Kåsa og England en gang én plass. Den gamle stua står fortsatt. De første vi kjenner her, er Christen Bjørnsen og Gunhild Johnsdatter i 1838.",
     "intro_en": "Kåsa lies just above England. The croft is listed sometimes under Yli and sometimes under Kleppen, and perhaps Kåsa and England were once one croft. The old cottage still stands. The first people known here are Christen Bjørnsen and Gunhild Johnsdatter in 1838.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h22.mp3",
+    "lyd_en": "lyd/en/t13-h22.mp3"
    }
   },
   {
@@ -3115,7 +3223,9 @@
     "poi": true,
     "intro": "Runningen er en nyere plass, ryddet av Torgrim Halvorsen rundt 1897. Han var 40 år og Anne var 42 da de giftet seg. Det må ha vært et stort arbeid. Et steingjerde går rundt hele plassen, og du kan se hustufter, rydningsrøyser og brønnen ved stien.",
     "intro_en": "Runningen is a later croft, cleared by Torgrim Halvorsen around 1897. He was 40 and Anne was 42 when they married. It must have been hard work. A stone wall runs round the whole croft, and you can see house sites, clearance cairns and the well by the path.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h23.mp3",
+    "lyd_en": "lyd/en/t13-h23.mp3"
    }
   },
   {
@@ -3135,7 +3245,9 @@
     "poi": true,
     "intro": "Yli-Skogen er en av de 2 eldste plassene under Yli, i bruk fra rundt 1800. De siste her var husmannen Halvor Halvorsen og søsteren Anne. Halvor døde i 1889, og så ble plassen stående tom. Hustufta er godt synlig.",
     "intro_en": "Yli-Skogen is one of the 2 oldest crofts under Yli, in use from around 1800. The last people here were the crofter Halvor Halvorsen and his sister Anne. Halvor died in 1889, and then the croft stood empty. The house site is clearly visible.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h24.mp3",
+    "lyd_en": "lyd/en/t13-h24.mp3"
    }
   },
   {
@@ -3155,7 +3267,9 @@
     "poi": true,
     "intro": "Øvre Skogen, som de fleste kaller England, var bare 3,5 mål. Ole Olsen Aarud fikk festet jordstykket for seg og kona, med rett til beite for 3 geiter i skogen. Retten skulle gå videre til datteren Anne når foreldrene døde.",
     "intro_en": "Øvre Skogen, which most people call England, was only 3.5 decares. Ole Olsen Aarud leased the plot for himself and his wife, with the right to graze 3 goats in the forest. The right was to pass to their daughter Anne when the parents died.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h25.mp3",
+    "lyd_en": "lyd/en/t13-h25.mp3"
    }
   },
   {
@@ -3175,7 +3289,9 @@
     "poi": true,
     "intro": "Trimåla betyr de 3 målene, og større var plassen ikke. Her var det en kvinne som sto oppført som husbonde: Guri Johnsdatter fra Undeland. Hun fikk feste plassen på livstid, og søsteren Thore bodde også her på sine eldre dager.",
     "intro_en": "Trimåla means the 3 decares, and the croft was no bigger than that. Here the head of the household was a woman: Guri Johnsdatter from Undeland. She leased the croft for life, and her sister Thore also lived here in her old age.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h26.mp3",
+    "lyd_en": "lyd/en/t13-h26.mp3"
    }
   },
   {
@@ -3195,7 +3311,9 @@
     "poi": true,
     "intro": "Åkåsa lå nede i skråningen mot Kleppåo, og det bodde folk her fra 1818 til tidlig på 1900-tallet. Murene er fortsatt tydelige. Døra fra stua sitter nå i det gamle eldhuset på Uppistugu Yli, og selve stua ble flyttet til Kvennhuskasin.",
     "intro_en": "Åkåsa lay down the slope towards the Kleppåo stream, and people lived here from 1818 until the early 1900s. The walls are still clear. The door from the cottage is now in the old cookhouse at Uppistugu Yli, and the cottage itself was moved to Kvennhuskasin.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h27.mp3",
+    "lyd_en": "lyd/en/t13-h27.mp3"
    }
   },
   {
@@ -3215,7 +3333,9 @@
     "poi": true,
     "intro": "Kasin ligger øverst i Skogen-grenda på Yli, og det har bodd folk her i alle fall fra 1829. Plassen sto tom fra rundt 1910, og den gamle stua ble flyttet til Undeland og satt opp som eldhus.",
     "intro_en": "Kasin lies at the top of the Skogen hamlet at Yli, and people have lived here since at least 1829. The croft stood empty from around 1910, and the old cottage was moved to Undeland and rebuilt as a cookhouse.",
-    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)"
+    "kilde": "Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020)",
+    "lyd": "lyd/t13-h28.mp3",
+    "lyd_en": "lyd/en/t13-h28.mp3"
    }
   }
  ]
