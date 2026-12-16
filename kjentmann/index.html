@@ -99,6 +99,9 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 <style>
 #map{position:fixed;inset:0}
 #top{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap}
+#modusIkon{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:#fdf8ef;border-radius:12px;box-shadow:0 1px 4px #0003}#modusIkon[hidden],#sendKnapp[hidden]{display:none}#modusIkon svg{width:34px;height:34px}
+#sendKnapp{min-height:44px;border-radius:12px;border:0;padding:0 14px;background:#7a4a24;color:#fff;font-weight:700;box-shadow:0 1px 4px #0003}
+#tvSkjerm{position:fixed;left:0;right:0;top:0;height:60vh;z-index:900;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;overflow:hidden}#tvSkjerm[hidden]{display:none}#tvSkjerm .tvTekst{background:#000b;color:#fff;border-radius:12px;padding:10px 16px;font-size:20px;font-weight:700;max-width:90%;text-align:center}#tvSkjerm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 12s ease-in-out infinite alternate}@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-3%,-2%)}}
 #top select{min-height:44px;border-radius:12px;border:0;padding:0 10px;box-shadow:0 1px 4px #0003;background:#fff}
 #gps.on{background:#1e7a4f;color:#fff}
 #panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:900;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 12px #0004;max-width:560px;margin:0 auto}
@@ -126,6 +129,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 </style>
 <div id="kart" hidden>
   <div id="map"></div>
+  <div id="tvSkjerm" hidden></div>
   <div id="top">
     <button id="tilbake" data-s="turer"></button>
     <button id="gps" data-s="folg"></button>
@@ -133,7 +137,11 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
       <option value="40" data-s="ga"></option>
       <option value="80" data-s="sykkel"></option>
       <option value="250" data-s="bil"></option>
+      <option value="radio" data-s="radio"></option>
+      <option value="tv" data-s="tv"></option>
     </select>
+    <span id="modusIkon" aria-hidden="true" hidden></span>
+    <button id="sendKnapp" hidden></button>
     <button class="sprakknapp" aria-label="Språk / Language"></button>
     <button id="kmKnapp" aria-pressed="false" data-s="kmknapp"></button>
   </div>
@@ -156,6 +164,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 <style>
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:1100;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;max-height:78vh;overflow:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s;max-width:640px;margin:0 auto}
 .sheet.open{transform:none}
+body.tvmodus .sheet{max-height:38vh}
 .sheet h2{margin:0 40px 2px 0;font-size:22px;line-height:1.2}
 .kat{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--mut)}
 .crumb{font-size:13px;color:var(--mut);margin:8px 0 4px}
@@ -183,6 +192,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 
 <script src="lib/leaflet.js"></script>
 <script>
+const TV_SVG="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M24 15L15 3M40 15L49 3' stroke='#3d2410' stroke-width='2' stroke-linecap='round'/><circle cx='15' cy='3' r='2' fill='#3d2410'/><circle cx='49' cy='3' r='2' fill='#3d2410'/><rect x='4' y='14' width='56' height='42' rx='7' fill='#7a4a24' stroke='#3d2410' stroke-width='2'/><rect x='7' y='17' width='50' height='36' rx='5' fill='#a8693a'/><rect x='11' y='21' width='32' height='28' rx='7' fill='#e9d3a8' stroke='#3d2410' stroke-width='1.5'/><path d='M15 27c4-3 10-4 15-3' stroke='#fff8e6' stroke-width='2' stroke-linecap='round' fill='none' opacity='.8'/><circle cx='51' cy='28' r='3.2' fill='#3d2410'/><circle cx='51' cy='38' r='3.2' fill='#3d2410'/><g stroke='#3d2410' stroke-width='1.2'><path d='M47.5 44h7M47.5 46.5h7M47.5 49h7'/></g><rect x='12' y='56' width='6' height='5' rx='1' fill='#3d2410'/><rect x='46' y='56' width='6' height='5' rx='1' fill='#3d2410'/></svg>";
 const RADIO_SVG="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 60V30C8 15 19 5 32 5s24 10 24 25v30z' fill='#7a4a24' stroke='#3d2410' stroke-width='2'/><path d='M13 58V31c0-12 8.5-21 19-21s19 9 19 21v27z' fill='#a8693a'/><path d='M18 42V32c0-9 6-15 14-15s14 6 14 15v10z' fill='#e9d3a8' stroke='#3d2410' stroke-width='1.5'/><g stroke='#8a6a3c' stroke-width='1.6'><path d='M23 42V27M28 42V21M32 42V19M36 42V21M41 42V27'/></g><rect x='17' y='45' width='30' height='5' rx='2.5' fill='#f3e2b8' stroke='#3d2410' stroke-width='1.2'/><path d='M31 45.5v4' stroke='#b3261e' stroke-width='1.4'/><circle cx='20' cy='54.5' r='2.6' fill='#3d2410'/><circle cx='44' cy='54.5' r='2.6' fill='#3d2410'/><rect x='6' y='58' width='52' height='4' rx='1.5' fill='#3d2410'/></svg>";
 {
 const KAT = {
@@ -203,7 +213,7 @@ const S = {
   kreditt:"Kart © Kartverket. Kulturminner fra Riksantikvaren (Kulturminnesøk). Kildene og hvem som merker stien, står under «Om turen» på hver tur.", naerKnapp:"📍 Vis nærmeste turer først", naerHent:"Finner posisjonen din …", unna:k=>k<1?"under 1 km unna":k<10?k.toFixed(1).replace(".",",")+" km unna":Math.round(k)+" km unna", naerFeil:"Fant ikke posisjonen. Turene står i vanlig rekkefølge.",
   oStart:"startet av PrototypeDesign", oKlar:"✓ Ønsket er oppfylt – turen er klar!", oApne:"🥾 Åpne turen", oArbeid:"🚧 Under arbeid – turen lages nå", oTittel:"🎯 Ønsketurer", oHjelp:"Her er turene folk har foreslått. Tips på turen du vil ha, så flytter den seg opp. Når en tur har fått 500 kr i tips, lager vi den.", oIngen:"Ingen ønsketurer ennå. Foreslå den første!", oTips:"☕ Tips på denne turen", oSnart:"☕ Tipsing kommer snart", oAv:(a,b)=>a+" av "+b+" kr", oBestilt:"✓ Bestilt – turen lages nå", oMelding:n=>"Skriv «Ønsketur: "+n+"» i meldingen, så teller tipset på denne turen.", fKnapp:"✍️ Foreslå en tur", fTittel:"Foreslå en tur", fHjelp:"Kjenner du en tur med historie langs veien? Fortell oss om den. Vi leser alle forslagene, og de beste blir nye turer i Kjentmann.", fSted:"Sted og navn på turen", fStart:"Hvor starter turen? (adresse, parkering eller koordinater)", fPos:"📍 Bruk der jeg står nå", fOm:"Hva er historien? Gamle hus, ruiner, sagn, folk som bodde der …", fKilder:"Kilder eller lenker (valgfritt)", fNavn:"Navnet ditt (valgfritt)", fSend:"Send forslaget", fAvbryt:"Avbryt", fEpost:"Når du trykker «Send forslaget», åpnes e-postappen din med forslaget ferdig utfylt til kjentmann@prototypedesign.no. Du trykker selv på send.", fEmne:"Turforslag til Kjentmann: ",
   turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.", lagKm:"Kulturminner (prikker)", lagLinjer:"Linjer", lagVei:"Gamle veier", lagKonge:"Kongeveien", lagPoi:"Interessepunkter", lagBg:"Bakgrunnskart", bgTopo:"Topokart", bgAmt:"Amtskart (1800-tallet)", bgLidar:"LiDAR – terrenget uten skog", bgNett:"Amtskart og LiDAR krever dekning.",
-  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",metall:"🪙 Metallsøkerfunn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", bilmerke:"🚗 Bilpodkast – lyden starter av seg selv", omturen:"Om turen", installer:"Legg til på startskjermen",
+  kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",metall:"🪙 Metallsøkerfunn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", radio:"Radio – fortellingen i rekkefølge", tv:"TV – stillbilder med zoom", sendStart:"▶ Spill av", sendStopp:"■ Stopp", bilmerke:"🚗 Bilpodkast – lyden starter av seg selv", omturen:"Om turen", installer:"Legg til på startskjermen",
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", apneRadio:"Åpne radio", radiomerke:"Radiodokumentar", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
   lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ", nesteP:"Neste post: ", luft:"i luftlinje", pekTlf:"Pila viser retningen – hold telefonen flatt.", kartRetn:"Pila viser retningen på kartet (nord opp).", ferdig:"Alle postene er besøkt – fin tur!",
@@ -219,7 +229,7 @@ const S = {
   kreditt:"Map © Kartverket. Heritage sites from Riksantikvaren (Kulturminnesøk). The sources and who marks the trail are listed under “About the tour” for each tour.", naerKnapp:"📍 Show nearest tours first", naerHent:"Finding your position …", unna:k=>k<1?"less than 1 km away":k<10?k.toFixed(1)+" km away":Math.round(k)+" km away", naerFeil:"Could not find your position. The tours are shown in the usual order.",
   oStart:"started by PrototypeDesign", oKlar:"✓ Wish granted – the tour is ready!", oApne:"🥾 Open the tour", oArbeid:"🚧 Under construction – being made now", oTittel:"🎯 Wished-for tours", oHjelp:"These are tours people have suggested. Tip the one you want and it moves up. When a tour has received 500 kr in tips, we make it.", oIngen:"No wished-for tours yet. Suggest the first one!", oTips:"☕ Tip this tour", oSnart:"☕ Tipping coming soon", oAv:(a,b)=>a+" of "+b+" kr", oBestilt:"✓ Ordered – the tour is being made", oMelding:n=>"Write «Ønsketur: "+n+"» in the message so the tip counts for this tour.", fKnapp:"✍️ Suggest a tour", fTittel:"Suggest a tour", fHjelp:"Do you know a walk with history along the way? Tell us about it. We read every suggestion, and the best ones become new Kjentmann tours.", fSted:"Place and name of the tour", fStart:"Where does the tour start? (address, car park or coordinates)", fPos:"📍 Use where I am now", fOm:"What is the story? Old houses, ruins, legends, people who lived there …", fKilder:"Sources or links (optional)", fNavn:"Your name (optional)", fSend:"Send suggestion", fAvbryt:"Cancel", fEpost:"When you tap “Send suggestion”, your e-mail app opens with the suggestion filled in, addressed to kjentmann@prototypedesign.no. You press send yourself.", fEmne:"Tour suggestion for Kjentmann: ",
   turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.", lagKm:"Heritage sites (dots)", lagLinjer:"Lines", lagVei:"Old roads", lagKonge:"The King's Road", lagPoi:"Points of interest", lagBg:"Background map", bgTopo:"Topographic map", bgAmt:"County map (1800s)", bgLidar:"LiDAR – the ground without trees", bgNett:"County map and LiDAR need coverage.",
-  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",metall:"🪙 Metal-detector find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", bilmerke:"🚗 Car podcast – the audio starts by itself", omturen:"About the tour", installer:"Add to home screen",
+  kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",metall:"🪙 Metal-detector find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", radio:"Radio – the story in order", tv:"TV – still pictures with zoom", sendStart:"▶ Play", sendStopp:"■ Stop", bilmerke:"🚗 Car podcast – the audio starts by itself", omturen:"About the tour", installer:"Add to home screen",
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", apneRadio:"Open radio", radiomerke:"Radio documentary", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
   lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ", nesteP:"Next stop: ", luft:"as the crow flies", pekTlf:"The arrow shows the way – hold the phone flat.", kartRetn:"The arrow shows the direction on the map (north up).", ferdig:"You have visited every stop – well done!",
@@ -263,12 +273,27 @@ function speak(tekst, lyd){
 let podKo=[], podAktiv=false; const podAudio=new Audio();
 const STILLE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 function podLaas(){ if(podAktiv) return; try{ podAudio.src=STILLE; podAudio.play().catch(()=>{}); }catch(e){} }
-function podStopp(){ podKo=[]; podAktiv=false; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} }
+function podStopp(){ podKo=[]; podAktiv=false; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} const k=document.getElementById("sendKnapp"); if(k) k.textContent=s_("sendStart"); const t=document.getElementById("tvSkjerm"); if(t) t.hidden=true; }
+// ---------- Radio og TV: hele fortellingen i rekkefølge, hjemmefra ----------
+function sendModus(){ const v=$("modus").value; return v==="radio"||v==="tv"; }
+function sendinger(){ return (data?.features||[]).filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt&&!/^(Ekstra|Extra)/.test(f.properties.navn||"")); }
+function startSending(){ podStopp(); varslet=new Set(); const l=sendinger(); if(!l.length) return; podKo=l.slice(); podLaas(); $("sendKnapp").textContent=s_("sendStopp"); nesteEpisode(); }
+function folgScene(f){
+  const [lo,la]=f.geometry.coordinates, p=f.properties;
+  try{ map.flyTo([la,lo], $("modus").value==="tv"?15:13, {duration:3}); }catch(e){}
+  const t=$("tvSkjerm"); if($("modus").value!=="tv"){ t.hidden=true; return; }
+  const bilder=(p.bilder||[]).map(b=>typeof b==="string"?b:b.src).filter(Boolean);
+  t.innerHTML=(bilder.length?'<img alt="" src="'+esc(bilder[0])+'">':"")+'<div class="tvTekst">'+esc(T(p,"navn"))+'</div>'; t.hidden=false;
+  if(bilder.length>1){ let n=0; clearInterval(window._tvBytt); window._tvBytt=setInterval(()=>{ if(t.hidden){clearInterval(window._tvBytt);return;} n=(n+1)%bilder.length; const im=t.querySelector("img"); if(im) im.src=bilder[n]; },12000); }
+  else if(!bilder.length){ setTimeout(()=>{ try{ map.flyTo([la,lo],17,{duration:10}); }catch(e){} },3500); }
+}
+function visModusIkon(){ const v=$("modus").value, ik=$("modusIkon"); ik.innerHTML=v==="radio"?RADIO_SVG:v==="tv"?TV_SVG:""; ik.hidden=!(v==="radio"||v==="tv"); document.body.classList.toggle("tvmodus",v==="tv"); $("sendKnapp").hidden=ik.hidden; if(!ik.hidden&&!podAktiv) $("sendKnapp").textContent=s_("sendStart"); }
 function podFiler(f){ const p=f.properties; return [T(p,"lyd"),...(p.meny||[]).map(m=>T(m,"lyd"))].filter(Boolean); }
 function spillEpisode(f){ podKo.push(f); if(!podAktiv) nesteEpisode(); }
 function nesteEpisode(){
   const f=podKo.shift(); if(!f){ podAktiv=false; return; }
   podAktiv=true; const ko=podKo.slice(); if(audio){audio.pause();audio=null;} openStory(f,false); podKo=ko; podAktiv=true;
+  if(sendModus()) folgScene(f);
   const filer=podFiler(f); let i=0;
   const spill=()=>{ if(i>=filer.length){ nesteEpisode(); return; } podAudio.src=filer[i++]; podAudio.onended=spill; podAudio.play().catch(()=>{ podAudio.onended=null; nesteEpisode(); }); };
   spill();
@@ -333,7 +358,7 @@ async function visTur(id){
   tur = turer.find(t=>t.id===id); if(!tur) return visListe();
   tell("tur/"+tur.id, tur.navn);
   $("velg").hidden=true; $("kart").hidden=false; visTurTekst();
-  if(tur.bil){ $("modus").value="250"; } setTimeout(()=>{ varslet=new Set(); podStopp(); },0);
+  if(tur.radio){ $("modus").value="radio"; } else if(tur.bil){ $("modus").value="250"; } else if(sendModus()){ $("modus").value="40"; } visModusIkon(); setTimeout(()=>{ varslet=new Set(); podStopp(); },0);
   oppdaterStatus();
   if (!map){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
@@ -487,7 +512,7 @@ $("gps").onclick=()=>{
     if(!meMarker) meMarker=L.marker([la,lo],{icon:L.divIcon({className:"",html:'<div class="meBox"><svg class="kjegle" id="kjegle" viewBox="0 0 100 100"><defs><radialGradient id="kg"><stop offset="0" stop-color="#1e88e5" stop-opacity=".55"/><stop offset="1" stop-color="#1e88e5" stop-opacity="0"/></radialGradient></defs><path d="M50 50 L32 4 A48 48 0 0 1 68 4 Z" fill="url(#kg)"/></svg><div id="me"></div></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map); else meMarker.setLatLng([la,lo]); visKjegle();
     if(first){ map.setView([la,lo],tur&&tur.bil?12:16); first=false; }
     const r=+$("modus").value, bil=!!(tur&&tur.bil);
-    (data?.features||[]).forEach(f=>{
+    if(!sendModus()) (data?.features||[]).forEach(f=>{
       const p=f.properties;
       if(f.geometry.type!=="Point"||(p.utsikt&&!(bil&&p.utlos))) return;
       const [flo,fla]=bil&&p.utlos?p.utlos:f.geometry.coordinates, id=p.id, rr=bil?(p.radius||500):r;
@@ -631,10 +656,13 @@ function visTurTekst(){
   $("pNavn").textContent=(tur.bil&&!tur.radio?"🚗 ":"")+T(tur,"navn"); if(tur.radio) $("pNavn").insertAdjacentHTML("afterbegin",'<span class="pradio" aria-hidden="true">'+RADIO_SVG+'</span>'); $("pKort").textContent=T(tur,"kort")+" · "+s_("start")+": "+T(tur,"start");
   oppdaterStatus();
 }
+$("modus").addEventListener("change",()=>{ visModusIkon(); if(sendModus()) startSending(); else podStopp(); });
+$("sendKnapp").onclick=()=>{ if(podAktiv) podStopp(); else startSending(); };
 function brukSprak(){
   document.documentElement.lang = LANG==="en" ? "en" : "no";
   document.querySelectorAll("[data-s]").forEach(el=>el.textContent=s_(el.dataset.s));
   document.querySelectorAll(".sprakknapp").forEach(b=>b.textContent=s_("sprak"));
+  if(document.getElementById("sendKnapp")) $("sendKnapp").textContent=s_(podAktiv?"sendStopp":"sendStart");
   if(!$("velg").hidden && turer.length) visListe();
   visOnsker();
   if(!$("kart").hidden) visTurTekst();
