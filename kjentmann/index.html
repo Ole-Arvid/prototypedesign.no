@@ -35,6 +35,9 @@ small{color:var(--mut)}
 .kort{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .kort h2{margin:0 0 4px;font-size:21px;line-height:1.2}
 .kort.bilkort{position:relative;border:2px solid #1d4ed8}.bilikon{position:absolute;top:10px;right:12px;font-size:34px;line-height:1}
+.kort.radiokort{position:relative;border:2px solid #7a4a24;background:#fdf8ef}.radioikon{position:absolute;top:8px;right:10px;width:46px;height:46px}.radioikon svg,.radioknapp svg{display:block;width:100%;height:100%}
+.radiomerke{display:inline-block;background:#7a4a24;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
+.radioknapp{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:6px}.pradio{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:8px}
 .bilmerke{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
 .kort p{margin:6px 0 12px}
 .forslagK[hidden]{display:none}
@@ -180,6 +183,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 
 <script src="lib/leaflet.js"></script>
 <script>
+const RADIO_SVG="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 60V30C8 15 19 5 32 5s24 10 24 25v30z' fill='#7a4a24' stroke='#3d2410' stroke-width='2'/><path d='M13 58V31c0-12 8.5-21 19-21s19 9 19 21v27z' fill='#a8693a'/><path d='M18 42V32c0-9 6-15 14-15s14 6 14 15v10z' fill='#e9d3a8' stroke='#3d2410' stroke-width='1.5'/><g stroke='#8a6a3c' stroke-width='1.6'><path d='M23 42V27M28 42V21M32 42V19M36 42V21M41 42V27'/></g><rect x='17' y='45' width='30' height='5' rx='2.5' fill='#f3e2b8' stroke='#3d2410' stroke-width='1.2'/><path d='M31 45.5v4' stroke='#b3261e' stroke-width='1.4'/><circle cx='20' cy='54.5' r='2.6' fill='#3d2410'/><circle cx='44' cy='54.5' r='2.6' fill='#3d2410'/><rect x='6' y='58' width='52' height='4' rx='1.5' fill='#3d2410'/></svg>";
 {
 const KAT = {
   ruin:{navn:"Ruin / tuft",navn_en:"Ruin / remains",farge:"#c0392b"}, seter:{navn:"Seter / støl",navn_en:"Summer farm",farge:"#e67e22"},
@@ -200,7 +204,7 @@ const S = {
   oStart:"startet av PrototypeDesign", oKlar:"✓ Ønsket er oppfylt – turen er klar!", oApne:"🥾 Åpne turen", oArbeid:"🚧 Under arbeid – turen lages nå", oTittel:"🎯 Ønsketurer", oHjelp:"Her er turene folk har foreslått. Tips på turen du vil ha, så flytter den seg opp. Når en tur har fått 500 kr i tips, lager vi den.", oIngen:"Ingen ønsketurer ennå. Foreslå den første!", oTips:"☕ Tips på denne turen", oSnart:"☕ Tipsing kommer snart", oAv:(a,b)=>a+" av "+b+" kr", oBestilt:"✓ Bestilt – turen lages nå", oMelding:n=>"Skriv «Ønsketur: "+n+"» i meldingen, så teller tipset på denne turen.", fKnapp:"✍️ Foreslå en tur", fTittel:"Foreslå en tur", fHjelp:"Kjenner du en tur med historie langs veien? Fortell oss om den. Vi leser alle forslagene, og de beste blir nye turer i Kjentmann.", fSted:"Sted og navn på turen", fStart:"Hvor starter turen? (adresse, parkering eller koordinater)", fPos:"📍 Bruk der jeg står nå", fOm:"Hva er historien? Gamle hus, ruiner, sagn, folk som bodde der …", fKilder:"Kilder eller lenker (valgfritt)", fNavn:"Navnet ditt (valgfritt)", fSend:"Send forslaget", fAvbryt:"Avbryt", fEpost:"Når du trykker «Send forslaget», åpnes e-postappen din med forslaget ferdig utfylt til kjentmann@prototypedesign.no. Du trykker selv på send.", fEmne:"Turforslag til Kjentmann: ",
   turer:"‹ Turer", kmknapp:"🏺 Kulturminner", kmLes:"Les mer i Kulturminnesøk", kmUsikker:m=>"Usikker plassering (±"+m+" m)", kmIngen:"Fant ikke kulturminnelaget.", lagKm:"Kulturminner (prikker)", lagLinjer:"Linjer", lagVei:"Gamle veier", lagKonge:"Kongeveien", lagPoi:"Interessepunkter", lagBg:"Bakgrunnskart", bgTopo:"Topokart", bgAmt:"Amtskart (1800-tallet)", bgLidar:"LiDAR – terrenget uten skog", bgNett:"Amtskart og LiDAR krever dekning.",
   kmGrupper:{fredet:"Fredet kulturminne",funn:"Arkeologisk funn",metall:"🪙 Metallsøkerfunn",ark:"Annet arkeologisk",fjernet:"Fjernet (utgravd)",bygning:"Bygning/anlegg"}, folg:"📍 Følg meg", ga:"🚶 Gå", sykkel:"🚲 Sykkel", bil:"🚗 Bil", bilmerke:"🚗 Bilpodkast – lyden starter av seg selv", omturen:"Om turen", installer:"Legg til på startskjermen",
-  hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", lastet:"✓ lastet ned", start:"Start",
+  hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", apneRadio:"Åpne radio", radiomerke:"Radiodokumentar", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
   lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ", nesteP:"Neste post: ", luft:"i luftlinje", pekTlf:"Pila viser retningen – hold telefonen flatt.", kartRetn:"Pila viser retningen på kartet (nord opp).", ferdig:"Alle postene er besøkt – fin tur!",
   ingenTur:"Fant ikke turen. Er du uten nett og har ikke lastet den ned?", ingenGps:"GPS er ikke tilgjengelig her", gpsFeil:"GPS-feil: ",
@@ -216,7 +220,7 @@ const S = {
   oStart:"started by PrototypeDesign", oKlar:"✓ Wish granted – the tour is ready!", oApne:"🥾 Open the tour", oArbeid:"🚧 Under construction – being made now", oTittel:"🎯 Wished-for tours", oHjelp:"These are tours people have suggested. Tip the one you want and it moves up. When a tour has received 500 kr in tips, we make it.", oIngen:"No wished-for tours yet. Suggest the first one!", oTips:"☕ Tip this tour", oSnart:"☕ Tipping coming soon", oAv:(a,b)=>a+" of "+b+" kr", oBestilt:"✓ Ordered – the tour is being made", oMelding:n=>"Write «Ønsketur: "+n+"» in the message so the tip counts for this tour.", fKnapp:"✍️ Suggest a tour", fTittel:"Suggest a tour", fHjelp:"Do you know a walk with history along the way? Tell us about it. We read every suggestion, and the best ones become new Kjentmann tours.", fSted:"Place and name of the tour", fStart:"Where does the tour start? (address, car park or coordinates)", fPos:"📍 Use where I am now", fOm:"What is the story? Old houses, ruins, legends, people who lived there …", fKilder:"Sources or links (optional)", fNavn:"Your name (optional)", fSend:"Send suggestion", fAvbryt:"Cancel", fEpost:"When you tap “Send suggestion”, your e-mail app opens with the suggestion filled in, addressed to kjentmann@prototypedesign.no. You press send yourself.", fEmne:"Tour suggestion for Kjentmann: ",
   turer:"‹ Tours", kmknapp:"🏺 Heritage", kmLes:"Read more (Kulturminnesøk)", kmUsikker:m=>"Approximate position (±"+m+" m)", kmIngen:"Could not load the heritage layer.", lagKm:"Heritage sites (dots)", lagLinjer:"Lines", lagVei:"Old roads", lagKonge:"The King's Road", lagPoi:"Points of interest", lagBg:"Background map", bgTopo:"Topographic map", bgAmt:"County map (1800s)", bgLidar:"LiDAR – the ground without trees", bgNett:"County map and LiDAR need coverage.",
   kmGrupper:{fredet:"Protected heritage site",funn:"Archaeological find",metall:"🪙 Metal-detector find",ark:"Other archaeology",fjernet:"Removed (excavated)",bygning:"Building/site"}, folg:"📍 Follow me", ga:"🚶 Walk", sykkel:"🚲 Bike", bil:"🚗 Car", bilmerke:"🚗 Car podcast – the audio starts by itself", omturen:"About the tour", installer:"Add to home screen",
-  hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", lastet:"✓ downloaded", start:"Start",
+  hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", apneRadio:"Open radio", radiomerke:"Radio documentary", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
   lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ", nesteP:"Next stop: ", luft:"as the crow flies", pekTlf:"The arrow shows the way – hold the phone flat.", kartRetn:"The arrow shows the direction on the map (north up).", ferdig:"You have visited every stop – well done!",
   ingenTur:"Could not find the tour. Are you offline without having downloaded it?", ingenGps:"GPS is not available here", gpsFeil:"GPS error: ",
@@ -316,8 +320,8 @@ function visListe(){
   const liste=turer.map((t,i)=>({t,i,k:minPos?km(minPos.lat,minPos.lon,turStart(t)[0],turStart(t)[1]):null}));
   if(minPos) liste.sort((a,b)=>a.k-b.k);
   const nk=$("naerKnapp"); nk.hidden=!!minPos||!navigator.geolocation; nk.textContent=s_("naerKnapp");
-  $("turliste").innerHTML = liste.map(({t,k})=>`<article class="kort${t.bil?" bilkort":""}">${t.bil?'<span class="bilikon" aria-hidden="true">🚗</span>':""}<span class="sted">📍 ${esc(T(t,"sted")||"")}${t.fylke?", "+esc(t.fylke):""}${k!==null?" · "+esc(s_("unna")(k)):""}</span>${t.bil?`<span class="bilmerke">${esc(s_("bilmerke"))}</span>`:""}<h2${t.bil?' style="padding-right:44px"':""}>${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
-    <button class="pri" data-tur="${esc(t.id)}">${s_("apne")}${ls.get("kjentmann.lastet."+t.id)?" · "+s_("lastet"):""}</button></article>`).join("");
+  $("turliste").innerHTML = liste.map(({t,k})=>`<article class="kort${t.bil?" bilkort":""}${t.radio?" radiokort":""}">${t.radio?'<span class="radioikon" aria-hidden="true">'+RADIO_SVG+'</span>':t.bil?'<span class="bilikon" aria-hidden="true">🚗</span>':""}<span class="sted">📍 ${esc(T(t,"sted")||"")}${t.fylke?", "+esc(t.fylke):""}${k!==null?" · "+esc(s_("unna")(k)):""}</span>${t.radio?`<span class="radiomerke">${esc(s_("radiomerke"))}</span>`:t.bil?`<span class="bilmerke">${esc(s_("bilmerke"))}</span>`:""}<h2${t.bil||t.radio?' style="padding-right:52px"':""}>${esc(T(t,"navn"))}</h2><small>${esc(T(t,"kort"))}</small><p>${esc(T(t,"intro"))}</p>
+    <button class="pri" data-tur="${esc(t.id)}">${t.radio?'<span class="radioknapp" aria-hidden="true">'+RADIO_SVG+'</span>'+s_("apneRadio"):s_("apne")}${ls.get("kjentmann.lastet."+t.id)?" · "+s_("lastet"):""}</button></article>`).join("");
 }
 $("naerKnapp").onclick=()=>hentPos(true);
 // Har du allerede gitt lov til GPS, oppdateres avstandene av seg selv
@@ -624,7 +628,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 function visTurTekst(){
   if(!tur) return;
   document.title="Kjentmann – "+T(tur,"navn");
-  $("pNavn").textContent=(tur.bil?"🚗 ":"")+T(tur,"navn"); $("pKort").textContent=T(tur,"kort")+" · "+s_("start")+": "+T(tur,"start");
+  $("pNavn").textContent=(tur.bil&&!tur.radio?"🚗 ":"")+T(tur,"navn"); if(tur.radio) $("pNavn").insertAdjacentHTML("afterbegin",'<span class="pradio" aria-hidden="true">'+RADIO_SVG+'</span>'); $("pKort").textContent=T(tur,"kort")+" · "+s_("start")+": "+T(tur,"start");
   oppdaterStatus();
 }
 function brukSprak(){
