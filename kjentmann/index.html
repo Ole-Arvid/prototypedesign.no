@@ -382,6 +382,7 @@ function tegnTur(tilpass){
   data.features.forEach(f=>{
     const p=f.properties;
     if (f.geometry.type==="LineString"){
+      if(tur&&tur.radio) return; // fast regel: radiodokumentarer har ingen rute
       const lt=LINJE[p.linje];
       if(lt){ if(skjult.has(lt.nokkel)) return;
         L.polyline(f.geometry.coordinates.map(c=>[c[1],c[0]]),{color:lt.farge,weight:lt.vekt,opacity:.9,dashArray:lt.strek,lineCap:"round"})
