@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senk Femund · Kjentmann</title>
+<link rel="stylesheet" href="../lib/leaflet.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f9,#0e1a21);--ink:light-dark(#13242e,#e3eef2);--mut:light-dark(#4f636e,#9db3bd);--line:light-dark(#d6dde1,#244150);--acc:#0369a1;--mag:#d6127e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 10px;max-width:1100px;margin:0 auto}
+header a{color:inherit;font-weight:600}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:8px 0 6px}
+header p{margin:0;color:var(--mut);max-width:65ch}
+.ctl{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.ctl>div{max-width:1100px;margin:0 auto}
+.read{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+#d{font-size:30px;font-weight:800}
+#vs{font-size:20px;font-weight:700;color:var(--acc)}
+#info{color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--mag)}
+.pre{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.pre button{flex:none;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:8px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.pre button.on{background:var(--ink);color:var(--bg)}
+#map{height:min(72vh,760px);max-width:1100px;margin:12px auto 0;border:1px solid var(--line);border-radius:6px}
+.leg{max-width:1100px;margin:8px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.txt{max-width:1100px;margin:0 auto;padding:20px 16px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.txt h2{font-size:20px;margin:0 0 6px}.txt p,.txt li{margin:0 0 8px;max-width:70ch}.txt ul{padding-left:18px;margin:0}
+.txt a{color:inherit}
+#load{max-width:1100px;margin:6px auto 0;padding:0 16px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<a href="../?tur=tur14">← Kjentmann: Tidsreise – Femundsmarka</a>
+<h1>Senk Femund</h1>
+<p>Femund ligger 662 meter over havet og er opptil 150 meter dyp. Dra i glidebryteren og senk vannet. Bunnen som kommer fram, blir sandfarget, og det blå som er igjen, viser hvor dypt det fortsatt er.</p>
+</header>
+<section class="ctl"><div>
+<div class="read"><span id="d">0 m senket</span><span id="vs">Vannflate 662 moh.</span><span id="info"></span></div>
+<input id="sl" type="range" min="0" max="150" step="1" value="0" aria-label="Hvor mange meter Femund senkes">
+<div class="pre" id="pre"></div>
+</div></section>
+<div id="map"></div>
+<div class="leg"><span><i style="background:#9fd3ef"></i>Grunt vann</span><span><i style="background:#0b3d6b"></i>Dypt vann</span><span><i style="background:#e8d39b"></i>Bunn som har kommet fram</span><span><i style="background:#8a6a3a"></i>Bunn fra mye dypere vann</span></div>
+<p id="load">Henter dybdedata fra NVE …</p>
+<section class="txt">
+<div>
+<h2>Hvorfor er Femund så dyp?</h2>
+<p>Femund ligger i et langt dalføre som isbreene under istidene gravde dypere og dypere. Isen fulgte svakhetssoner i berggrunnen og skurte ut et smalt basseng. Da isen smeltet, ble bassenget fylt med vann. Sand, stein og grus ble lagt igjen rundt sjøen, men ute i det dypeste bassenget var det isen som hadde ryddet plassen.</p>
+<p>Femund har utløp i begge ender. Mot sør renner vannet gjennom Gløta til Trysilelva og videre til Sverige. I nord ble det på 1700-tallet gravd en tømmerrenne til Feragen, så noe vann renner også til Glomma.</p>
+</div>
+<div>
+<h2>Les kartet med forsiktighet</h2>
+<ul>
+<li>Dybdene er beregnet ut fra NVEs dybdekoter med 10 meters avstand. Mellom kotene er dybden et anslag.</li>
+<li>Dybdekartet ble målt opp av Universitetet i Oslo i 1950. NVE oppgir største dyp til 150 m, mens andre kilder sier 140 m.</li>
+<li>Femund er ikke regulert som et kraftmagasin. Å senke den slik er bare et tankeeksperiment.</li>
+</ul>
+</div>
+<div>
+<h2>Kilder</h2>
+<ul>
+<li>NVE, Innsjødatabase og dybdekart for Femunden (vatn_lnr 1348), hentet direkte fra NVEs karttjeneste</li>
+<li>Store norske leksikon, «Femunden»</li>
+<li>Bakgrunnskart: Kartverket</li>
+</ul>
+</div>
+</section>
+<script src="../lib/leaflet.js"></script>
+<script>
+(async()=>{
+const NVE='https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer/';
+const map=L.map('map',{zoomControl:true}).setView([62.2,11.87],9);
+L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png',{maxZoom:17,attribution:'© Kartverket · Dybder: NVE'}).addTo(map);
+const ld=document.getElementById('load');
+const get=(l,x)=>fetch(NVE+l+'/query?'+new URLSearchParams({where:'vatnlnr=1348',outSR:'4326',f:'geojson',geometryPrecision:'5',...x})).then(r=>{if(!r.ok)throw r.status;return r.json()});
+let lake,kurv;
+try{[lake,kurv]=await Promise.all([get(4,{outFields:'maksdyp_m'}),get(2,{outFields:'dybde_m'})]);}catch(e){ld.textContent='Klarte ikke å hente dybdedata fra NVE akkurat nå. Prøv igjen senere.';return}
+// samle polygon-ringer for sjøen
+const rings=[];for(const f of lake.features){const g=f.geometry;const ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;for(const p of ps)for(const r of p)rings.push(r)}
+let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;for(const r of rings)for(const[x,y]of r){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
+// rutenett ca. 70 m
+const kx=Math.cos(62.2*Math.PI/180)*111320,ky=111320,cell=70;
+const W=Math.ceil((maxX-minX)*kx/cell),H=Math.ceil((maxY-minY)*ky/cell);
+const cx=document.createElement('canvas');cx.width=W;cx.height=H;const c=cx.getContext('2d');
+const toPx=([x,y])=>[(x-minX)/(maxX-minX)*W,(maxY-y)/(maxY-minY)*H];
+c.fillStyle='#000';c.beginPath();for(const r of rings){r.forEach((p,i)=>{const[a,b]=toPx(p);i?c.lineTo(a,b):c.moveTo(a,b)});c.closePath()}c.fill('evenodd');
+const inside=c.getImageData(0,0,W,H).data;
+// punkter: koter + strandlinje (0 m)
+const P=[];for(const f of kurv.features){const g=f.geometry,d=+f.properties.dybde_m;const ls=g.type==='LineString'?[g.coordinates]:g.coordinates;for(const l of ls)for(let i=0;i<l.length;i++){const[a,b]=toPx(l[i]);P.push(a,b,d)}}
+for(const r of rings)for(let i=0;i<r.length;i+=2){const[a,b]=toPx(r[i]);P.push(a,b,0)}
+// spatial hash
+const B=6,GW=Math.ceil(W/B)+1,GH=Math.ceil(H/B)+1,grid=Array.from({length:GW*GH},()=>[]);
+for(let i=0;i<P.length;i+=3)grid[Math.floor(P[i+1]/B)*GW+Math.floor(P[i]/B)].push(i);
+const D=new Float32Array(W*H).fill(-1);let maxD=0;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(inside[(y*W+x)*4+3]<128)continue;
+ const gx=Math.floor(x/B),gy=Math.floor(y/B);let best=[];
+ for(let rr=1;rr<12&&best.length<8;rr++){best=[];for(let j=gy-rr;j<=gy+rr;j++)for(let i=gx-rr;i<=gx+rr;i++){if(i<0||j<0||i>=GW||j>=GH)continue;for(const k of grid[j*GW+i])best.push(k)}}
+ if(!best.length)continue;
+ const ds=best.map(k=>[(P[k]-x)**2+(P[k+1]-y)**2,P[k+2]]).sort((a,b)=>a[0]-b[0]).slice(0,8);
+ let sw=0,sv=0;for(const[d2,v]of ds){const w=1/(d2+0.5);sw+=w;sv+=w*v}
+ const v=sv/sw;D[y*W+x]=v;if(v>maxD)maxD=v}
+const img=c.createImageData(W,H);let tot=0;for(const v of D)if(v>=0)tot++;
+const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+let ov=null;
+function paint(cut){
+ let wet=0,vol=0;const d=img.data;
+ for(let i=0;i<D.length;i++){const v=D[i],j=i*4;if(v<0){d[j+3]=0;continue}
+  if(v>cut){wet++;vol+=v-cut;const t=Math.min(1,(v-cut)/60);const col=lerp([159,211,239],[11,61,107],t);d[j]=col[0];d[j+1]=col[1];d[j+2]=col[2];d[j+3]=215}
+  else{const t=Math.min(1,v/80);const col=lerp([232,211,155],[138,106,58],t);d[j]=col[0];d[j+1]=col[1];d[j+2]=col[2];d[j+3]=230}}
+ c.putImageData(img,0,0);
+ const url=cx.toDataURL();if(ov)ov.setUrl(url);else ov=L.imageOverlay(url,[[minY,minX],[maxY,maxX]],{opacity:1}).addTo(map);
+ document.getElementById('d').textContent=cut+' m senket';
+ document.getElementById('vs').textContent='Vannflate '+(662-cut)+' moh.';
+ document.getElementById('info').textContent=Math.round(wet/tot*100)+' % av sjøen er fortsatt vann'+(wet?'':' – Femund er tom');
+}
+const sl=document.getElementById('sl');sl.oninput=()=>{paint(+sl.value);mark()};
+const PRE=[['Som i dag',0],['5 m',5],['20 m',20],['50 m',50],['100 m',100],['Tom',150]];
+const pre=document.getElementById('pre');pre.innerHTML=PRE.map((p,i)=>'<button data-i="'+i+'">'+p[0]+'</button>').join('');
+pre.onclick=e=>{const b=e.target.closest('button');if(!b)return;sl.value=PRE[+b.dataset.i][1];paint(+sl.value);mark()};
+function mark(){for(const b of pre.children)b.classList.toggle('on',+sl.value===PRE[+b.dataset.i][1])}
+map.fitBounds([[minY,minX],[maxY,maxX]]);
+paint(0);mark();ld.textContent='Dybder fra NVE, beregnet i et rutenett på '+cell+' × '+cell+' m.';
+})();
+</script>
+</body>
+</html>
