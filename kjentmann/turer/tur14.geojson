@@ -1788,6 +1788,46 @@
     "lyd": "lyd/t14-g4.mp3",
     "lyd_en": "lyd/en/t14-g4.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.04929,
+     62.35059
+    ]
+   },
+   "properties": {
+    "id": "t14-e1",
+    "navn": "Ekstra: enstøingen Stor-Hans",
+    "navn_en": "Extra: Stor-Hans the hermit",
+    "intro": "Stor-Hans var den mest kjente eneboeren i Femundsmarka. I nærmere 40 år flakket han rundt i marka sammen med den store hunden sin, Girp. Han hadde flere boplasser, blant annet den gamle seterbua på Røvollen, et stykke nord for Svukuriset, og en gamme han hadde bygd ved Roasten. Han var en kjempe av en kar, og fiskere og turfolk møtte ham ofte ved elvene. Han bar båter for dem og hjalp til når det trengtes. Forfatteren Mikkjel Fønhus traff ham første gang vinteren 1923–24, og de satt mange kvelder sammen mens Stor-Hans fortalte om rypefangst og jakt. Plutselig kunne Stor-Hans og Girp være borte igjen uten å si fra. Han ble funnet død utenfor boplassen sin i marka, under åpen himmel og med hodet på en mosetue vendt mot soloppgangen. Den 7. november 1946 ble han gravlagt, og sportsfiskere og venner reiste en minnestein på graven hans.",
+    "intro_en": "Stor-Hans, Big Hans, was the best-known hermit in Femundsmarka. For close to 40 years he roamed the wilderness with his big dog, Girp. He had several camps, among them the old summer-farm hut at Røvollen, some way north of Svukuriset, and a turf hut he had built by Roasten. He was a giant of a man, and anglers and hikers often met him by the rivers. He carried boats for them and helped out when needed. The writer Mikkjel Fønhus first met him in the winter of 1923–24, and they spent many evenings together while Stor-Hans told of grouse trapping and hunting. Suddenly Stor-Hans and Girp could be gone again without a word. He was found dead outside his camp in the wilderness, under the open sky with his head on a tussock of moss, facing the sunrise. On 7 November 1946 he was buried, and anglers and friends raised a memorial stone on his grave.",
+    "kilde": "Dagfinn Grønoset, «Vandring i villmark: liv og lagnad i Femundstraktene» (1981), Nasjonalbiblioteket nb.no",
+    "kategori": "enstoing",
+    "poi": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.17812,
+     62.31813
+    ]
+   },
+   "properties": {
+    "id": "t14-e2",
+    "navn": "Ekstra: eneboeren Jo-Larsa ved Kløfthåen",
+    "navn_en": "Extra: Jo-Larsa the hermit at Kløfthåen",
+    "intro": "I traktene ved Vondsjøene, Kløfthåen og Grøtådalssetra holdt eneboeren Jo-Larsa til. Han var født på Femundshytta ved sjøen og ble tidlig jeger, fisker og fangstmann. En tid måtte han flytte med familien til Røros og jobbe på slagghaugen ved smeltehytta, men det likte han dårlig. Da kona døde, syntes han himmelen ble for liten der, og han dro tilbake til marka. Der streifet han fra sjø til sjø, rodde over vannene og gikk med børsa mellom steinurer og gamle furuer. Folk sa han var mest hjemme når han var lengst borte fra mennesker. Han døde da den fattige boligen hans ved Kløfthåen brant ned med ham inne.",
+    "intro_en": "In the area around the Vondsjøene lakes, Kløfthåen and Grøtådalssetra lived the hermit Jo-Larsa. He was born at Femundshytta by the lake and early became a hunter, fisherman and trapper. For a time he had to move with his family to Røros and work on the slag heap at the smelter, but he disliked it. When his wife died, he felt the sky had become too small there, and he went back to the wilderness. There he roamed from lake to lake, rowed across the waters and walked with his rifle among screes and old pines. People said he was most at home when he was furthest from other people. He died when his poor dwelling at Kløfthåen burned down with him inside.",
+    "kilde": "Dagfinn Grønoset, «Vandring i villmark: liv og lagnad i Femundstraktene» (1981), Nasjonalbiblioteket nb.no",
+    "kategori": "enstoing",
+    "poi": true
+   }
   }
  ]
 }
