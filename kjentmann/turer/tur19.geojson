@@ -1,0 +1,157 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.74013,
+     59.91281
+    ]
+   },
+   "properties": {
+    "id": "t19-s1",
+    "navn": "Scene 1 – 1916–1923: Juleforbudet som varte i ti år",
+    "navn_en": "Scene 1 – 1916–1923: The Christmas ban that lasted ten years",
+    "kategori": "kulturminne",
+    "intro": "Desember 1916. Krigen raser ute i Europa, og regjeringen frykter ei våt jul. Den forbyr derfor salg av brennevin fram til over nyttår. Det skulle bare være et juleforbud. Det kom til å vare til 1. januar 1927. I mai 1917 ble forbudet til en midlertidig lov, og samme år kom også forbud mot hetvin, som portvin og sherry. Avholdsbevegelsen sto sterkt, både i bedehusene og i arbeiderbevegelsen. 5. og 6. oktober 1919 fikk folket si sin mening i en folkeavstemning. 61,6 prosent stemte for forbud. I 1921 ble forbudet gjort varig. Men ikke alle var med. I Drammen brøt avisa Fremtiden med Arbeiderpartiets linje og gikk mot forbudet. Og allerede i 1923 kom det første nederlaget. Spania og Portugal kjøpte norsk klippfisk, og de ville selge vinen sin tilbake. Hetvinforbudet måtte oppheves for å redde fiskeeksporten. Året før var Vinmonopolet opprettet. Brennevinet forble forbudt. Men i årene som fulgte, fant nordmenn tre veier rundt forbudet: legen, båten og brennevinsapparatet i kjelleren.",
+    "intro_en": "December 1916. War is raging in Europe, and the government fears a wet Christmas. It therefore bans the sale of spirits until after New Year. It was only meant to be a Christmas ban. It was to last until 1 January 1927. In May 1917 the ban became a temporary law, and the same year fortified wines such as port and sherry were banned too. The temperance movement was strong, both in the chapels and in the labour movement. On 5 and 6 October 1919 the people had their say in a referendum. 61.6 per cent voted for prohibition. In 1921 the ban was made permanent. But not everyone was on board. In Drammen the newspaper Fremtiden broke with the Labour Party line and came out against prohibition. And already in 1923 came the first defeat. Spain and Portugal bought Norwegian clipfish, and they wanted to sell their wine in return. The ban on fortified wine had to be lifted to save the fish exports. The year before, the state wine monopoly Vinmonopolet had been set up. Spirits remained banned. But in the years that followed, Norwegians found three ways round the ban: the doctor, the boat and the still in the cellar.",
+    "kilde": "Tidsskrift for Den norske legeforening 2012 (legenes reseptforskrivning 1916–26); lokalhistoriewiki.no, «Forbudstiden»; Store norske leksikon, «Brennevinsforbudet»; Per Ole Johansen og Oddbjørn Melle m.fl., «Forbudstid: den norske krigen mot brennevinet» (2016), s. 117"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.65055,
+     59.66879
+    ]
+   },
+   "properties": {
+    "id": "t19-s2",
+    "navn": "Scene 2 – 1918: Hårvann på Kongsberg",
+    "navn_en": "Scene 2 – 1918: Hair tonic in Kongsberg",
+    "kategori": "kulturminne",
+    "intro": "Kongsberg, 1918. Det har vært fesjå, dyrskue, i byen, og politimesteren går rundt i festlokalet etterpå. Han finner 25 små, blå flasker. Ute i gatene ligger det enda flere. På etiketten står det at innholdet skal kurere hårsykdommer, hindre flass og stoppe håravfall. Men det var ikke håret folk var opptatt av. Hårvannet Antisepton holdt 45 prosent alkohol, og det fantes i to utgaver, med og uten fett. De som holdt seg til den fettfrie, slapp stort sett unna de verste bivirkningene. De blå flaskene ble tømt over hele landet, sammen med munnvann og møbelpolish. Samme høst kom spanskesyken. Leger skrev ut brennevin som medisin, og alle skulle ha sin halvflaske. I Skien slet de ansatte på apotekene seg så helt ut at utsalgene måtte holde stengt i tre dager etterpå. Apotekerne klaget over at de i det små var blitt brennevinshandlere. Det var bare begynnelsen.",
+    "intro_en": "Kongsberg, 1918. There has been a cattle show in town, and afterwards the police chief walks round the party hall. He finds 25 small blue bottles. Out in the streets there are even more. The label says the contents will cure diseases of the hair, prevent dandruff and stop hair loss. But it was not their hair people cared about. The hair tonic Antisepton held 45 per cent alcohol, and it came in two versions, with and without grease. Those who stuck to the grease-free one mostly escaped the worst side effects. The blue bottles were emptied all over the country, along with mouthwash and furniture polish. That autumn the Spanish flu arrived. Doctors prescribed spirits as medicine, and everyone was to have their half bottle. In Skien the pharmacy staff wore themselves out so completely that the shops had to stay closed for three days afterwards. The pharmacists complained that in a small way they had become spirits dealers. It was only the beginning.",
+    "kilde": "«Forbudstid: den norske krigen mot brennevinet» (2016), s. 132 og 144; lokalhistoriewiki.no, «Brennevinsforbudet»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.25892,
+     59.55941
+    ]
+   },
+   "properties": {
+    "id": "t19-s3",
+    "navn": "Scene 3 – 1921: Brennevinsdoktorene og kanarifuglen på Notodden",
+    "navn_en": "Scene 3 – 1921: The spirits doctors and the canary in Notodden",
+    "kategori": "kulturminne",
+    "intro": "Den lovlige veien til brennevin gikk gjennom legekontoret. Leger, tannleger og dyrleger kunne skrive ut brennevin på resept. Uttrykket brennevinsdoktor dukket opp tidlig i forbudstiden. Den mest kjente var Gustav Michelsen i Kristiania. Køen opp trappa hans var så lang at han ansatte en dansk køordner. En journalist fra Aftenposten ventet i tre og en halv time, sa at han var forkjølet og ba om whisky. Legen foreslo tre flasker med en gang. Michelsen skrev ut rundt 30 resepter om dagen. Han fikk 40 dagers fengsel, men beholdt legelisensen. Rekorden i 1921 hadde en lege i hovedstaden som skrev ut 48 657 spritresepter, rundt 160 om dagen. Ute på bygdene var det dyrlegene. Hester og kuer ble påfallende syke rett før jul, og noen var så kresne at reseptene oppga hvilket merke whisky eller konjakk de skulle ha. På Notodden fikk til og med en kanarifugl spritkur mot halsbrann. Fuglen het Oscar Olsen junior, etter eieren sin. I 1925 ble det tatt ut nesten 6000 liter brennevin og sprit på resept i Telemark. Regnet per innbygger var det blant de høyeste tallene i landet. Bare Akershus med Oslo, Buskerud og Vestfold lå foran.",
+    "intro_en": "The legal road to spirits went through the doctor's surgery. Doctors, dentists and vets could prescribe spirits. The term brennevinsdoktor, spirits doctor, appeared early in the prohibition years. The best known was Gustav Michelsen in Kristiania. The queue up his stairs was so long that he hired a Danish queue manager. A journalist from Aftenposten waited three and a half hours, said he had a cold and asked for whisky. The doctor suggested three bottles straight away. Michelsen wrote about 30 prescriptions a day. He got 40 days in prison, but kept his licence. The record in 1921 was held by a doctor in the capital who wrote 48,657 prescriptions for spirits, about 160 a day. Out in the countryside it was the vets. Horses and cows fell strikingly ill just before Christmas, and some were so particular that the prescriptions named the brand of whisky or cognac they were to have. In Notodden even a canary got a course of spirits against heartburn. The bird was called Oscar Olsen junior, after its owner. In 1925 almost 6000 litres of spirits were collected on prescription in Telemark. Counted per inhabitant it was among the highest figures in the country. Only Akershus with Oslo, Buskerud and Vestfold were ahead.",
+    "kilde": "«Forbudstid: den norske krigen mot brennevinet» (2016), s. 138–139 og 144; «I lovens navn: Telemark politikammer 1898–1998» (1998), s. 126; Telemark historie 34 (2013), s. 47–48; Tidsskrift for Den norske legeforening 2012"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.59416,
+     59.87855
+    ]
+   },
+   "properties": {
+    "id": "t19-s4",
+    "navn": "Scene 4 – 1920: Smugbrenning på Rjukan",
+    "navn_en": "Scene 4 – 1920: Moonshine in Rjukan",
+    "kategori": "kulturminne",
+    "intro": "Når smuglerspriten ble for dyr, brente folk selv. I 1920 skrev fylkesmannen i Telemark at det foregikk adskillig smugbrenning oppover i fylket. Han mente det var håpløst å stanse det, hvor harde tiltak politiet enn satte inn. En politirapport fra fylket sa det samme med andre ord: Mange ellers lovlydige borgere var sterkt imot forbudet, og uten folk i ryggen sto politiet maktesløst. På Rjukan ble 38 personer straffet for smugbrenning bare fra nyttår til slutten av oktober 1920. Apparatene var ofte hjemmelagde, og kvaliteten på spriten var deretter. I verste fall var det tresprit, som kan gjøre folk blinde eller drepe dem. Loven var streng mot de små. I 1925 ble en enke fra Sundjordet i Porsgrunn tatt da hun prøvde å selge fire flasker sprit. Hun hadde kjøpt dem for 42 kroner av sparte husholdningspenger og ville selge dem for 70. Hun levde av en livrente på 30 kroner i måneden og hadde ansvaret for en voksen sønn som var ufør. Dommeren fant ingen formildende omstendigheter. Hun fikk 100 kroner i bot, eller 21 dager i fengsel.",
+    "intro_en": "When smuggled spirits became too expensive, people distilled their own. In 1920 the county governor of Telemark wrote that a good deal of illicit distilling was going on up in the county. He thought it hopeless to stop it, however harsh the measures the police took. A police report from the county said the same in other words: many otherwise law-abiding citizens were strongly against prohibition, and without the people behind them the police stood powerless. In Rjukan 38 people were punished for illicit distilling from New Year to the end of October 1920 alone. The stills were often home-made, and the quality of the spirits matched. At worst it was wood alcohol, which can blind or kill. The law was hard on the small fry. In 1925 a widow from Sundjordet in Porsgrunn was caught trying to sell four bottles of spirits. She had bought them for 42 kroner from saved housekeeping money and wanted to sell them for 70. She lived on an annuity of 30 kroner a month and cared for a grown-up son who was disabled. The judge found no mitigating circumstances. She was fined 100 kroner, or 21 days in prison.",
+    "kilde": "Telemark historie 34 (2013), s. 47; «I lovens navn: Telemark politikammer 1898–1998» (1998), s. 128–129; «Forbudstid» (2016), s. 177; lokalhistoriewiki.no, «Brennevinsforbudet»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.795,
+     58.989
+    ]
+   },
+   "properties": {
+    "id": "t19-s5",
+    "navn": "Scene 5 – 1925: Racerbåten ved Fugløya",
+    "navn_en": "Scene 5 – 1925: The racing boat at Fugløya",
+    "kategori": "kulturminne",
+    "intro": "Natt til 7. juni 1925. Tollkrysseren Rappen ligger på vakt ved Stokksund utenfor Langesund. Det er tett tåke, et ønskevær for smuglere med raske båter. Rundt klokka to letter tåka. Ved Fugløya ligger losbåten for anker. Så dukker konturene av en motorbåt fram i tåkebankene. Det er en 28 fots mahognyracer med tre mann om bord. Føreren er en kjent mann fra Skien. Han sier de har hentet båten i Horten og skal til reparasjon i Brevik, og at de har fått motorstopp. Tollerne kjenner sterk spritlukt om bord, men finner ikke en dråpe. Bensinlekkasje, sier båteieren. Ingen tror på ham. Da forteller losgutten at han så noe på rundt seks ganger to fot bli lempet over bord, akkurat da Rappen nærmet seg. Tollerne dregger, men utstyret ryker. 13. juni drar Rappen ut igjen med bedre redskap. Etter et par timer biter dreggen. Opp kommer seksten 10-liters spritkanner, skrudd fast til en ramme av vinkeljern. Smuglerne kalte slike rammer zeppelinere. Med dem kunne spritlasten senkes på havbunnen og hentes senere. Politibetjent Hansen i Langesund tok over saken. For tre skiensborgere ble det slutt på smuglingen den sommeren.",
+    "intro_en": "The night of 7 June 1925. The customs cruiser Rappen is on watch at Stokksund off Langesund. There is thick fog, perfect weather for smugglers with fast boats. Around two o'clock the fog lifts. The pilot boat lies at anchor by Fugløya. Then the outline of a motorboat appears from the fog banks. It is a 28-foot mahogany racer with three men aboard. The skipper is a well-known man from Skien. He says they have collected the boat in Horten and are taking it for repair in Brevik, and that the engine has failed. The customs officers smell strong spirits on board, but find not a drop. A petrol leak, says the owner. Nobody believes him. Then the pilot boy says he saw something about six feet by two being lowered over the side, just as Rappen came near. The officers drag the bottom, but their gear breaks. On 13 June Rappen goes out again with better tackle. After a couple of hours the grapnel bites. Up come sixteen 10-litre spirit cans, screwed to a frame of angle iron. The smugglers called such frames zeppelins. With them a cargo of spirits could be sunk to the seabed and fetched later. Constable Hansen in Langesund took over the case. For three citizens of Skien, the smuggling ended that summer.",
+    "kilde": "«I lovens navn: Telemark politikammer 1898–1998» (1998), s. 129–131; «Forbudstid» (2016), s. 160"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.74873,
+     59.00066
+    ]
+   },
+   "properties": {
+    "id": "t19-s6",
+    "navn": "Scene 6 – Smugleren som ble forfatter",
+    "navn_en": "Scene 6 – The smuggler who became a writer",
+    "kategori": "kulturminne",
+    "intro": "Han het Ole Arthur Antonisen og ble født i Brunlanes i 1887. Han var entreprenør, men gikk konkurs, og for å tjene inn tapet begynte han å smugle sprit med dampskipet Inus. Hans verste fiende var en annen smugler, Karl Johan Westre. Westre hadde vært innom både tollvesenet og politiet før han slo seg på tobakk og sprit. De to tystet på hverandre til hver sin fraksjon i politiet. Etter at Antonisen ble tatt ved Bygdøy og satt i Botsfengselet, ville han ha hevn. Han slapp ut på prøve og tilbød seg å jobbe for Statspolitiet. Så bestilte han 20 000 liter sprit fra Westre, med levering i Langesund. Til politiet sa han at det gjaldt 100 000 liter. Det lå an til tidenes beslag. Alle tilgjengelige styrker ble sendt til farvannet mellom Jomfruland og Færder. Men det ble dårlig vær, og Westre fikk aldri hentet lasten. Senere har det vært spekulert i om Antonisens egne folk fraktet et enda større parti til Østfold mens politiet lå og ventet vest i fjorden. En historie vil ha det til at han selv var med på politijakten, utkledd som kvinne. Det er uverifisert. Etter forbudstiden fortsatte han med innbrudd og svindel og satt lenge i fengsel. I 1935 debuterte han med romanen Smuglere, bygd på det han selv hadde opplevd. Da het han Arthur Omre. Han døde i Porsgrunn i 1967.",
+    "intro_en": "His name was Ole Arthur Antonisen, and he was born in Brunlanes in 1887. He was a contractor, but went bankrupt, and to win back the loss he began smuggling spirits with the steamer Inus. His worst enemy was another smuggler, Karl Johan Westre. Westre had been in both the customs service and the police before he went into tobacco and spirits. The two informed on each other to rival factions in the police. After Antonisen was caught at Bygdøy and sat in the Botsfengsel prison, he wanted revenge. He was released on probation and offered to work for the State Police. Then he ordered 20,000 litres of spirits from Westre, for delivery at Langesund. He told the police it was 100,000 litres. It looked like the seizure of the century. Every available force was sent to the waters between Jomfruland and Færder. But the weather turned bad, and Westre never collected the cargo. There has since been speculation that Antonisen's own men shipped an even bigger load to Østfold while the police lay waiting in the west of the fjord. One story has it that he himself took part in the police hunt, dressed as a woman. That is unverified. After prohibition he went on with burglary and fraud and spent long periods in prison. In 1935 he made his debut with the novel Smuglere, Smugglers, built on what he had lived through himself. By then he was called Arthur Omre. He died in Porsgrunn in 1967.",
+    "kilde": "«Forbudstid» (2016), s. 160 og 168; Per Ole Johansen, «Den illegale spriten: fra forbudstid til polstreik» (2004), s. 29; Store norske leksikon og Norsk biografisk leksikon, «Arthur Omre»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.2045,
+     59.7439
+    ]
+   },
+   "properties": {
+    "id": "t19-s7",
+    "navn": "Scene 7 – 1924: Drammensskipet med 40 000 kasser",
+    "navn_en": "Scene 7 – 1924: The Drammen ship with 40,000 cases",
+    "kategori": "kulturminne",
+    "intro": "Smuglingen gikk begge veier. I USA var det også forbud, og norske skip seilte brennevin over Atlanterhavet. I september 1924 ble skipet Sagatind tatt av den amerikanske kystvakta utenfor østkysten. Om bord var det mellom 40 000 og 45 000 kasser brennevin. Washington Post skrev at mannskapet skulle ha endt i et vilt slagsmål etter å ha forsynt seg av lasten. Kystvakta satte 32 mann i jern. Skipet ble ankret opp ved Frihetsgudinnen, og da lasten ble losset, forsvant rundt tusen kasser på veien. Rederiet bak Sagatind var kontrollert av Finn Friis og Carl Otto Lund. Lund var høyesterettsadvokat, hadde vært ordfører i Drammen i to perioder og satt på Stortinget fra 1916 til 1921, de samme årene som forbudet ble vedtatt. Hjemme i Buskerud ga ikke spritmiljøet seg heller. En politimester sa i 1926 at smuglerne i Drammen, Tønsberg, Nøtterøy og Sandefjord var svært forsiktige og vanskelige å komme til livs. Rederiforbundet forsvarte de norske skipene: De seilte på internasjonalt farvann, og hvem som hentet lasten derfra, kunne ikke nordmennene svare for.",
+    "intro_en": "Smuggling went both ways. The United States also had prohibition, and Norwegian ships carried spirits across the Atlantic. In September 1924 the ship Sagatind was seized by the US Coast Guard off the east coast. On board were between 40,000 and 45,000 cases of liquor. The Washington Post wrote that the crew had ended up in a wild brawl after helping themselves to the cargo. The Coast Guard put 32 men in irons. The ship was anchored off the Statue of Liberty, and when the cargo was unloaded, about a thousand cases vanished on the way. The company behind Sagatind was controlled by Finn Friis and Carl Otto Lund. Lund was a Supreme Court lawyer, had been mayor of Drammen for two terms and sat in the Storting from 1916 to 1921, the very years prohibition was voted in. At home in Buskerud the spirits trade did not give up either. A police chief said in 1926 that the smugglers in Drammen, Tønsberg, Nøtterøy and Sandefjord were very careful and hard to catch. The shipowners' association defended the Norwegian ships: they sailed in international waters, and who collected the cargo from there was not something Norwegians could answer for.",
+    "kilde": "Springer (2018), kapittel om Sagatind og norsk «rum running»; Per Ole Johansen, «Den illegale spriten» (2004), s. 29 og 31; amerikansk rettsavgjørelse om Sagatind og Diamantina (1925)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.61091,
+     59.57268
+    ]
+   },
+   "properties": {
+    "id": "t19-s8",
+    "navn": "Scene 8 – 1926–1929: Slutten, og smuglerkongen som ble igjen",
+    "navn_en": "Scene 8 – 1926–1929: The end, and the smuggler king who stayed",
+    "kategori": "kulturminne",
+    "intro": "I 1926 holdt Norge en ny folkeavstemning. Ja-sida gikk tilbake med rundt 17 prosentpoeng, og forbudet falt. Fra 1. januar 1927 kunne brennevin igjen selges lovlig, og Vinmonopolet tok over. I Telemark var det fortsatt flertall for forbud. I Vinje stemte nesten 90 prosent ja, og i Drangedal, Nissedal, Fyresdal og Seljord rundt 80. Men i industribyene, i Porsgrunn, Skien, Notodden og Tinn, snudde arbeiderne. Det betydde ikke slutten på smuglingen. Lovlig brennevin var dyrt, og smuglerspriten var billig. I mai 1929 begynte en rettssak i Larvik som avisene kalte den største smuglersaken som noen gang var ført i Norge. Hovedtiltalt var svensken Bremer, kalt smuglerkongen. Ifølge avisa Fremtiden i Drammen hadde smuglingen hans tatt seg opp etter at forbudet var opphevet. Filtvet i Hurum, Berger i Svelvik og Drammen hadde vært gode losseplasser for ham. Fem kjente drammenssmuglere sto nevnt i tiltalen. Bremer hadde prøvd å rømme fra fengselet to ganger. Han ble ført til retten av åtte politimenn. Avisene fortalte at han og folkene hans en gang hadde stått i en dam med vann til halsen i lange tider, mens politiet lette etter dem i skogen ved Larvik. Han tilsto alt politiet hadde bevis for, og oppga navnene på kundene sine. Avisene mente det var fordi alle skyldte ham penger. Aktor krevde tvangsarbeid. Forbudet var borte. Smuglerne var det ikke.",
+    "intro_en": "In 1926 Norway held a new referendum. The yes side fell back by about 17 percentage points, and prohibition fell. From 1 January 1927 spirits could again be sold legally, and Vinmonopolet took over. In Telemark there was still a majority for prohibition. In Vinje almost 90 per cent voted yes, and in Drangedal, Nissedal, Fyresdal and Seljord around 80. But in the industrial towns, Porsgrunn, Skien, Notodden and Tinn, the workers changed sides. That did not mean the end of smuggling. Legal spirits were expensive, and smuggled spirits were cheap. In May 1929 a trial began in Larvik that the newspapers called the biggest smuggling case ever brought in Norway. The main defendant was the Swede Bremer, known as the smuggler king. According to the newspaper Fremtiden in Drammen, his smuggling had picked up after prohibition was lifted. Filtvet in Hurum, Berger in Svelvik and Drammen had been good landing places for him. Five well-known Drammen smugglers were named in the indictment. Bremer had tried to escape from prison twice. He was brought to court by eight policemen. The papers told how he and his men had once stood in a pond with water up to their necks for a long time, while the police searched the woods near Larvik for them. He confessed to everything the police had evidence for, and gave the names of his customers. The papers thought it was because they all owed him money. The prosecutor demanded forced labour. Prohibition was gone. The smugglers were not.",
+    "kilde": "Telemark historie 34 (2013), s. 47; Fremtiden (Drammen) 24.5.1929; Telen 26.8.1929; Buskeruds Blad 1.7.1929; Store norske leksikon, «Brennevinsforbudet»; Almanakk for Norge 2021, «Forbudstida»"
+   }
+  }
+ ]
+}

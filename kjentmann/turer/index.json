@@ -533,5 +533,32 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur18.mp3",
   "lyd_en": "lyd/en/om-tur18.mp3"
+ },
+ {
+  "id": "tur19",
+  "radio": true,
+  "navn": "Forbudstiden – smuglere, leger og hjemmebrent",
+  "navn_en": "Prohibition – smugglers, doctors and moonshine",
+  "kort": "Radiodokumentar i 8 scener · ca. 20 minutter · 1916–1929 · Telemark og Buskerud",
+  "kort_en": "Radio documentary in 8 scenes · about 20 minutes · 1916–1929 · Telemark and Buskerud",
+  "start": "Stortinget, Oslo",
+  "start_en": "The Storting, Oslo",
+  "intro": "Juleforbudet i 1916 som varte i ti år. Hårvann på Kongsberg, brennevinsdoktorer og en kanarifugl på spritkur på Notodden. Smugbrenning på Rjukan, racerbåten som dumpet spriten ved Fugløya, smugleren som sendte politiet på jakt utenfor Langesund og ble forfatteren Arthur Omre, drammensskipet med 40 000 kasser til Amerika, og smuglerkongen som fortsatte etter at forbudet falt.",
+  "intro_en": "The Christmas ban of 1916 that lasted ten years. Hair tonic in Kongsberg, spirits doctors and a canary on a course of spirits in Notodden. Moonshine in Rjukan, the racing boat that dumped its spirits at Fugløya, the smuggler who sent the police hunting off Langesund and became the writer Arthur Omre, the Drammen ship with 40,000 cases for America, and the smuggler king who carried on after prohibition fell.",
+  "fil": "turer/tur19.geojson",
+  "senter": [
+   59.4,
+   9.7
+  ],
+  "startpunkt": [
+   59.91281,
+   10.74013
+  ],
+  "sted": "Telemark, Buskerud og Oslo",
+  "sted_en": "Telemark, Buskerud and Oslo",
+  "fylke": "Telemark og Buskerud",
+  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Tidsskrift for Den norske legeforening (2012); «Forbudstid: den norske krigen mot brennevinet» (2016); «I lovens navn: Telemark politikammer 1898–1998» (1998); Telemark historie 34 (2013); Per Ole Johansen: «Den illegale spriten» (2004); Fremtiden, Telen og Buskeruds Blad 1929; Springer (2018). Lest via Nasjonalbiblioteket.",
+  "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Journal of the Norwegian Medical Association (2012); «Forbudstid» (2016); «I lovens navn: Telemark politikammer 1898–1998» (1998); Telemark historie 34 (2013); Per Ole Johansen: «Den illegale spriten» (2004); Fremtiden, Telen and Buskeruds Blad 1929; Springer (2018). Read via the National Library of Norway.",
+  "fliser": "lokal"
  }
 ]
