@@ -504,5 +504,32 @@
   "fliser": "lokal",
   "lyd": "lyd/om-tur17.mp3",
   "lyd_en": "lyd/en/om-tur17.mp3"
+ },
+ {
+  "id": "tur18",
+  "radio": true,
+  "navn": "Frimureriet i Norge",
+  "navn_en": "Freemasonry in Norway",
+  "kort": "Radiodokumentar i 8 scener · ca. 25 minutter · fra 1749 til i dag",
+  "kort_en": "Radio documentary in 8 scenes · about 25 minutes · from 1749 to today",
+  "start": "Bygdøy, Oslo",
+  "start_en": "Bygdøy, Oslo",
+  "intro": "Fra den første losjen på Bygdøy i 1749, via kongen som stormester, forbudet under krigen og dommen over Quisling i Gamle Logen, til frimurerne i Skien og på Notodden. Til slutt: medlemslistene som ble lukket i 2019, og spørsmålet om hva det betyr for tilliten til politikken og rettsvesenet.",
+  "intro_en": "From the first lodge at Bygdøy in 1749, via the king as Grand Master, the ban during the war and the verdict on Quisling in Gamle Logen, to the Freemasons in Skien and Notodden. Finally: the membership lists that were closed in 2019, and the question of what that means for trust in politics and the justice system.",
+  "fil": "turer/tur18.geojson",
+  "senter": [
+   59.6,
+   10.0
+  ],
+  "startpunkt": [
+   59.91115,
+   10.67808
+  ],
+  "sted": "Oslo, Skien og Notodden",
+  "sted_en": "Oslo, Skien and Notodden",
+  "fylke": "Oslo og Telemark",
+  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Nasjonalbiblioteket; frimurer.no; Lovdata; Den europeiske menneskerettsdomstolen; High Court (England og Wales)",
+  "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; National Library of Norway; frimurer.no; Lovdata; European Court of Human Rights; High Court (England and Wales)",
+  "fliser": "lokal"
  }
 ]
