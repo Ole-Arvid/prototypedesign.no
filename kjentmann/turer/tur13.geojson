@@ -1693,9 +1693,27 @@
     "poi": true,
     "intro": "Nede i dalen under deg vokste den mest berømte tyven i Telemark opp. Tov Johannesen Murukleiv ble soldat, rømte fra hæren, og levde halve livet som fredløs. Han stjal mat, klær, penger og gevær, og rømte fra jern og fengsler gang på gang. Høsten 1814 ble han slått i hjel her i Heddal. Om ham har Kjentmann egne turer, tur 9 og tur 11.",
     "intro_en": "Down in the valley below you grew up the most famous thief in Telemark. Tov Johannesen Murukleiv became a soldier, deserted, and lived half his life as an outlaw. He stole food, clothes, money and guns, and escaped from irons and prisons again and again. In the autumn of 1814 he was beaten to death here in Heddal. Kjentmann has separate tours about him, tours 9 and 11.",
-    "kilde": "skisprungschanzen.com (Tveitanbakken, Notodden); DNT, Kjentmannsmerket Notodden 2020–2021; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Store norske leksikon, «tungtvannsaksjonen»; lokalhistoriewiki.no, «DF Hydro» og «Marie Hillestad»; «Lamplight»: krig og motstand i Notodden/Øvre Telemark 1940–45 (Notodden & omegn heimefrontmuseum, 2015)",
-    "lyd": "lyd/t13-01-rv1.mp3",
-    "lyd_en": "lyd/en/t13-01-rv1.mp3"
+    "kilde": "skisprungschanzen.com (Tveitanbakken, Notodden); DNT, Kjentmannsmerket Notodden 2020–2021; Kjell Kleivane, «Tov Murukleiv – soldat, desertør og stortyv», Notodden historielag årsskrift 2014; Store norske leksikon, «tungtvannsaksjonen»; lokalhistoriewiki.no, «DF Hydro» og «Marie Hillestad»; «Lamplight»: krig og motstand i Notodden/Øvre Telemark 1940–45 (Notodden & omegn heimefrontmuseum, 2015); O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476",
+    "meny": [
+     {
+      "tittel": "Plassen Mureklev under Brekke",
+      "tekst": "Navnet kommer fra husmannsplassen Mureklev, som hørte til garden Brekke i Heddal. I 1782 bodde Johannes der med kona og et barn. Sønnen hans var Tov, som skulle bli stortyven.",
+      "tittel_en": "The croft Mureklev under Brekke",
+      "tekst_en": "The name comes from the croft Mureklev, which belonged to the farm Brekke in Heddal. In 1782 Johannes lived there with his wife and one child. His son was Tov, who would become the great thief."
+     },
+     {
+      "tittel": "Tyvebanden foran krigsretten 1809",
+      "tekst": "I mars 1809 ble det holdt rettsmøte på Bjørndalen mot Guri Olsdatter og flere andre for tyveri og heleri, og de fikk fra 1 måned til 1 år i tukthus. Hovedmennene var Anders Danielsen, Tov Johannesen Murukleiv og Ole Johannessen Slettemo. Fordi alle 3 var soldater, ble de dømt av krigsretten.",
+      "tittel_en": "The gang before the court martial in 1809",
+      "tekst_en": "In March 1809 a court was held at Bjørndalen against Guri Olsdatter and several others for theft and receiving stolen goods, and they got from 1 month to 1 year in the house of correction. The ringleaders were Anders Danielsen, Tov Johannesen Murukleiv and Ole Johannessen Slettemo. Because all 3 were soldiers, they were tried by court martial."
+     },
+     {
+      "tittel": "Flere tyver for tinget i Heddal",
+      "tekst": "Murukleiv var ikke alene. I 1804 ble Erik Jensen Kaasa dømt til 1 år i tukthus for tyveri og heleri, og 2 kvinner fikk kortere straffer i samme sak. Kaasa måtte også betale bot fordi han hadde stukket kniv i John Pedersen Stiven. I 1813 ble Tone Olsdatter og 2 fra Sauerlien sendt til arbeid i tukthuset i Christiania for det samme.",
+      "tittel_en": "More thieves before the court in Heddal",
+      "tekst_en": "Murukleiv was not alone. In 1804 Erik Jensen Kaasa was sentenced to 1 year in the house of correction for theft and receiving, and 2 women got shorter sentences in the same case. Kaasa also had to pay a fine for stabbing John Pedersen Stiven with a knife. In 1813 Tone Olsdatter and 2 from Sauerlien were sent to labour in the house of correction in Christiania for the same."
+     }
+    ]
    }
   },
   {
@@ -2381,11 +2399,160 @@
     "navn_en": "Gullbekkseter summer farm",
     "kategori": "kulturminne",
     "poi": true,
-    "intro": "Gullbekk er stølen til Øvre Hovdejord. Sammen med Åsmundstul, lenger inn mot Tåråfjell, hører den fortsatt til garden. Før hadde Hovdejord også heimestølen Løgnset, nærmere bygda. Da Tinnemannen satt på Hovdejord på 1700-tallet, var garden ikke delt, og stølene her oppe hørte til den samme lensmannsgarden.",
-    "intro_en": "Gullbekk is the summer farm of Øvre Hovdejord. Together with Åsmundstul, further in towards Tåråfjell, it still belongs to the farm. Hovdejord also once had the home summer farm Løgnset, closer to the valley. When Tinnemannen lived at Hovdejord in the 1700s, the farm was not yet divided, and the summer farms up here belonged to the same sheriff's farm.",
-    "kilde": "Notodden historielag: «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286",
-    "lyd": "lyd/t13-s2.mp3",
-    "lyd_en": "lyd/en/t13-s2.mp3"
+    "intro": "Gullbekk er stølen til Øvre Hovdejord. Før hadde Hovdejord også heimestølen Løgnset, nærmere bygda. Da Tinnemannen satt på Hovdejord på 1700-tallet, var garden ikke delt, og stølene her oppe hørte til den samme lensmannsgarden.",
+    "intro_en": "Gullbekk is the summer farm of Øvre Hovdejord. Hovdejord also once had the home summer farm Løgnset, closer to the valley. When Tinnemannen lived at Hovdejord in the 1700s, the farm was not yet divided, and the summer farms up here belonged to the same sheriff's farm.",
+    "kilde": "Notodden historielag: «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.20595,
+     59.55024
+    ]
+   },
+   "properties": {
+    "id": "t13-g1",
+    "navn": "Su-Tveitan: garden som gikk i arv gjennom kvinnene",
+    "navn_en": "Su-Tveitan: the farm handed down through the women",
+    "kategori": "kulturminne",
+    "intro": "Søndre Tveitan, gnr. 61/1, er en av de 2 Tveitan-gardene. Garden har vært i samme slekt siden 1602, og flere ganger var det kvinnene som førte den videre.",
+    "intro_en": "Søndre Tveitan, farm no. 61/1, is one of the 2 Tveitan farms. It has been in the same family since 1602, and several times it was the women who carried it on.",
+    "meny": [
+     {
+      "tittel": "Gardshistorie: fra Den raude boka til oberstløytnanten",
+      "tekst": "Tveitan er nevnt alt i 1398, i biskop Eysteins jordebok Den raude boka. Da ga Gunnoor på Sem en del av garden til Heddal kirke. I 1590 var Peder Tveitan lensmann i Heddal, og ifølge Holta var han med blant bygdas utsendinger til kongehyllingen av Christian 4. i Oslo i 1591. Semslekta-boka fra 2021 forteller det litt annerledes: der er det Kittil Sem som er bygdas mann i Oslo det året. Kanskje reiste de begge. I 1702 ble det holdt ting på Tveitan, og garden ble tatt i bruk som bolig for en oberstløytnant i Det vesterlenske regiment. Året etter betalte brukeren leie til oberstløytnant Cicignon.",
+      "tittel_en": "Farm history: from the Red Book to the lieutenant colonel",
+      "tekst_en": "Tveitan is mentioned as early as 1398, in Bishop Eystein's land register, the Red Book. That year Gunnoor of Sem gave part of the farm to Heddal church. In 1590 Peder Tveitan was sheriff in Heddal, and according to Holta he was among the district's envoys to the homage to King Christian 4 in Oslo in 1591. The 2021 book on the Sem family tells it a little differently: there it is Kittil Sem who represents the district in Oslo that year. Perhaps both of them went. In 1702 a court was held at Tveitan, and the farm was taken as a residence for a lieutenant colonel of the Vesterlenske regiment. The year after, the farmer paid rent to Lieutenant Colonel Cicignon."
+     },
+     {
+      "tittel": "Slekta: Anne, Tinnemannen og 10 ledd",
+      "tekst": "Ellef Nielsen Tveitan døde i 1690, og garden ble delt mellom de 2 eldste døtrene. Anne fikk søndre Tveitan. Hun giftet seg først med Torgrim Larsen fra Strand, og etter hans død med sin søskenbarn Ole Olsen Sem, som ble lensmann og kjent som Tinnemannen. Annes sønnesønn, Torgrim Larsen, kom tilbake til Tveitan, og etterkommerne hans satt der videre. I 1860 gikk garden til datteren Anne Torgrimsdatter og mannen hennes. Svigerdatteren deres, Anne Olsdatter fra Hovdejord, styrte garden alene som enke i 23 år, til hun døde i 1924. Hun mistet mange av sine nærmeste, men ble husket som en dyktig husmor og en god forvalter av en slektsgard som da hadde vært i slekta i 10 ledd.",
+      "tittel_en": "The family: Anne, Tinnemannen and 10 generations",
+      "tekst_en": "Ellef Nielsen Tveitan died in 1690, and the farm was divided between his 2 eldest daughters. Anne got southern Tveitan. She married first Torgrim Larsen from Strand, and after his death her cousin Ole Olsen Sem, who became sheriff and was known as Tinnemannen. Anne's grandson, Torgrim Larsen, came back to Tveitan, and his descendants stayed on. In 1860 the farm went to his daughter Anne Torgrimsdatter and her husband. Their daughter-in-law, Anne Olsdatter from Hovdejord, ran the farm alone as a widow for 23 years, until she died in 1924. She lost many of those closest to her, but was remembered as a capable housewife and a good steward of a family farm that had then been in the family for 10 generations."
+     },
+     {
+      "tittel": "Minnene etter Tinnemannen",
+      "tekst": "På Su-Tveitan ble det tatt vare på ting etter Tinnemannen: et skatoll, fotjern og jernhanda han brukte etter at han mistet den ene handa. Jernhanda er i dag på Norsk Folkemuseum. Underdelen av et dobbeltbur på tunet er tømret fra et loft fra middelalderen. Det gamle vengeburet fra garden står nå på husmannsplassen Fåne. Både Holta og husmannsplass-boka knytter sagnet om Helgenotra til denne garden. Holta skriver at fortellingen kom til Jørgen Moe gjennom fru Flood, slik hun hadde hørt den i bygda.",
+      "tittel_en": "Memories of Tinnemannen",
+      "tekst_en": "At Su-Tveitan, belongings of Tinnemannen were kept: a writing cabinet, leg irons and the iron hand he used after losing one of his hands. The iron hand is now at the Norwegian Museum of Cultural History. The lower part of a double storehouse in the yard is timbered from a medieval loft. The farm's old storehouse now stands at the croft Fåne. Both Holta and the croft book link the legend of Helgenotra to this farm. Holta writes that the story reached Jørgen Moe through Mrs Flood, as she had heard it in the district."
+     }
+    ],
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286, 322–324; Anne Elisabeth Sem, «Semslekta i Heddal» (2021)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.20341,
+     59.55064
+    ]
+   },
+   "properties": {
+    "id": "t13-g2",
+    "navn": "Nord-Tveitan: Ragnhild og de 3 ektemennene",
+    "navn_en": "Nord-Tveitan: Ragnhild and her 3 husbands",
+    "kategori": "kulturminne",
+    "intro": "Nordre Tveitan, gnr. 61/2, er garden der Tveitan-eika står. Den gikk i 1690 til Ragnhild Ellefsdatter, og hennes etterkommere har drevet den siden.",
+    "intro_en": "Nordre Tveitan, farm no. 61/2, is the farm where the Tveitan oak stands. In 1690 it went to Ragnhild Ellefsdatter, and her descendants have farmed it since.",
+    "meny": [
+     {
+      "tittel": "Ragnhild som holdt garden samlet",
+      "tekst": "Ragnhild Ellefsdatter ble født i 1666 og levde til 1739. Hun ble gift 3 ganger: med Hans Bjørnsen fra Tinnes, med Sveinung Larsen fra Strand og med Harald Johannesen fra Midstrand. Mennene døde fra henne, men garden ble værende i hennes hender, og den gikk videre til barna hennes. 3 av sønnene ble soldater. Barnebarnet Lars Sveinungsen samlet så mye jord at han ved sin død i 1788 eide deler av 6 garder, i Heddal og i Hjartdal.",
+      "tittel_en": "Ragnhild, who kept the farm together",
+      "tekst_en": "Ragnhild Ellefsdatter was born in 1666 and lived until 1739. She was married 3 times: to Hans Bjørnsen from Tinnes, to Sveinung Larsen from Strand and to Harald Johannesen from Midstrand. The husbands died before her, but the farm stayed in her hands, and it passed on to her children. 3 of her sons became soldiers. Her grandson Lars Sveinungsen gathered so much land that at his death in 1788 he owned parts of 6 farms, in Heddal and in Hjartdal."
+     },
+     {
+      "tittel": "Testamentet som havnet i retten",
+      "tekst": "Anne Johnsdatter fra Nord-Tveitan ble gift med Ellef Olsen Sem i 1804, men døde allerede året etter, bare 16 år gammel. Hun hadde skrevet et testamente. Mora og halvsøsknene hennes gikk til sak for å få det kjent ugyldig, men de tapte og måtte betale 100 riksdaler i saksomkostninger til enkemannen.",
+      "tittel_en": "The will that ended up in court",
+      "tekst_en": "Anne Johnsdatter from Nord-Tveitan married Ellef Olsen Sem in 1804, but died the very next year, only 16 years old. She had made a will. Her mother and half-siblings went to court to have it declared invalid, but they lost and had to pay 100 rixdollars in costs to the widower."
+     },
+     {
+      "tittel": "Gamle Aslaug og julegrøten",
+      "tekst": "Aslaug Sveinungsdatter fra Strand ble gift inn på Nord-Tveitan i 1789 og levde der som enke til 1842. Det var hun som holdt på skikken med å sette julegrøt ut under eika til haugebonden. Holta skriver at mora hans som ung pike var på besøk hos Aslaug en jul. Aslaug ville ikke gå alene ned til eika, så hun tok jenta med. Neste morgen var grøten borte. Etter Aslaug sin tid var det ingen som holdt like godt på skikken.",
+      "tittel_en": "Old Aslaug and the Christmas porridge",
+      "tekst_en": "Aslaug Sveinungsdatter from Strand married into Nord-Tveitan in 1789 and lived there as a widow until 1842. It was she who kept up the custom of setting Christmas porridge out under the oak for the mound farmer. Holta writes that his mother, as a young girl, visited Aslaug one Christmas. Aslaug did not want to go down to the oak alone, so she took the girl with her. The next morning the porridge was gone. After Aslaug's time, no one kept up the custom as well."
+     }
+    ],
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Notodden historielag, «Husmannsplassar i Notodden kommune. Bind 3: Søndre Vestsida» (2020), s. 284–286, 322–324; Telen 7.7.1962 (Torbjørg Solberg)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2042,
+     59.55406
+    ]
+   },
+   "properties": {
+    "id": "t13-g3",
+    "navn": "Kleppen: ødegarden og avhøret i 1356",
+    "navn_en": "Kleppen: the small farm and the hearing of 1356",
+    "kategori": "kulturminne",
+    "intro": "Kleppen, gnr. 62, var lenge en liten ødegard under Tveitan. Garden er nevnt i et brev fra 1356, fordi avhørene etter et drap ble holdt her.",
+    "intro_en": "Kleppen, farm no. 62, was for a long time a small farm under Tveitan. It is mentioned in a letter from 1356, because the hearings after a killing were held here.",
+    "meny": [
+     {
+      "tittel": "Gardshistorie",
+      "tekst": "I 1356 ble vitnene etter drapet på Arne Nikulassøn avhørt på Kleppen. Fra 1600-tallet bodde det skiftende ødegardsmenn her, og Tveitan eide garden. Ved skiftet etter Ellef Nielsen Tveitan i 1690 fikk den yngste datteren, Turi, Kleppen. Hun og mannen Torbjørn Johannesen fra Ylen satt med garden, og sønnen Ellef tok over etter dem.",
+      "tittel_en": "Farm history",
+      "tekst_en": "In 1356 the witnesses to the killing of Arne Nikulassøn were heard at Kleppen. From the 1600s various smallholders lived here, and Tveitan owned the farm. When Ellef Nielsen Tveitan's estate was divided in 1690, his youngest daughter, Turi, got Kleppen. She and her husband Torbjørn Johannesen from Ylen held the farm, and their son Ellef took over after them."
+     },
+     {
+      "tittel": "Slekta som reiste til Amerika",
+      "tekst": "I 1845 solgte Anders Ellefsen Kleppen garden og reiste til Amerika med kona og barna. Men slekta slapp ikke taket så lett. Svogeren hans, John Haraldsen Undeland, var gift med Turi Ellefsdatter fra Kleppen, og han tok garden tilbake på odel. I 1851 solgte han den til Ole Sveinungsen fra Ylen.",
+      "tittel_en": "The family that left for America",
+      "tekst_en": "In 1845 Anders Ellefsen Kleppen sold the farm and left for America with his wife and children. But the family did not let go that easily. His brother-in-law, John Haraldsen Undeland, was married to Turi Ellefsdatter from Kleppen, and he reclaimed the farm by allodial right. In 1851 he sold it to Ole Sveinungsen from Ylen."
+     }
+    ],
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Diplomatarium Norvegicum (brev 1/7 1356, etter Holta)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2596,
+     59.53947
+    ]
+   },
+   "properties": {
+    "id": "t13-rv2",
+    "navn": "Røverhistorie: Drapene på Strand og Ylen",
+    "navn_en": "Robber story: The killings at Strand and Ylen",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Ekstra: Nede ved Heddalsvatnet ligger Strand. Herfra er det bevart 3 drapssaker fra middelalderen, skrevet ned i Diplomatarium Norvegicum. Fortellingene her bygger på Holtas gjengivelse av brevene, fra 1926.",
+    "intro_en": "Extra: Down by Lake Heddalsvatnet lies Strand. 3 killings from the Middle Ages are recorded from here, written down in Diplomatarium Norvegicum. The stories here are based on Holta's account of the letters, from 1926.",
+    "meny": [
+     {
+      "tittel": "1317: Drapet på åkeren",
+      "tekst": "I 1317 drepte Tormod på Strand Nikulas Sveinssøn mens Nikulas gikk og sådde på sin egen åker. Nikulas rakk å såre Tormod i foten før han falt. En dom med 12 menn ved Rygin kirke ga Tormod dobbel bot, fordi drapet skjedde på den dreptes egen jord. Han måtte betale 16 merker gull, og satte jord på Strand i pant. En dreng fra Rui hadde stått og sett på uten å hjelpe, og fikk også bot.",
+      "tittel_en": "1317: The killing in the field",
+      "tekst_en": "In 1317 Tormod of Strand killed Nikulas Sveinssøn while Nikulas was sowing his own field. Nikulas managed to wound Tormod in the foot before he fell. A court of 12 men at Rygin church gave Tormod a double fine, because the killing happened on the victim's own land. He had to pay 16 marks of gold, and pledged land at Strand as security. A farmhand from Rui had stood watching without helping, and was fined as well."
+     },
+     {
+      "tittel": "1356: Hevnen i skogen ved Ylen",
+      "tekst": "Arne Nikulassøn var trolig sønn av mannen som ble drept i 1317. I 1356 gikk han løs på Ketil Ormssøn med øks, først i Ketils eget hus og senere på Brekke på skjærtorsdag. Begge gangene kom Ketil unna. Fredagen før pinse møttes de igjen i skogen mellom Aslaugsrud og Ylen. Der ble Arne hogd ned av Ketil og frenden hans, Aasulf. Neste morgen gikk de til første gard der det var folk og meldte drapet, slik loven krevde. Avhørene ble holdt på Kleppen.",
+      "tittel_en": "1356: Revenge in the forest by Ylen",
+      "tekst_en": "Arne Nikulassøn was probably the son of the man killed in 1317. In 1356 he attacked Ketil Ormssøn with an axe, first in Ketil's own house and later at Brekke on Maundy Thursday. Both times Ketil got away. On the Friday before Whitsun they met again in the forest between Aslaugsrud and Ylen. There Arne was cut down by Ketil and his kinsman Aasulf. The next morning they went to the first farm where there were people and declared the killing, as the law required. The hearings were held at Kleppen."
+     },
+     {
+      "tittel": "1435 og 1535: Flere drap, ny eier",
+      "tekst": "I 1435 endte en krangel på Traserud med at Anstein Dyressøn ble såret til døde av Anders Torgeirssøn. 10 år senere kunngjorde 3 lagrettemenn at Anstein sin mor hadde fått full bot fra slekta på Strand. I 1535 ble jord på Strand og Ylen delt ut som bøter etter at Tollef Bjørgulfssøn var blitt drept ved et uhell. Slik skiftet gardene eiere etter blod.",
+      "tittel_en": "1435 and 1535: More killings, new owners",
+      "tekst_en": "In 1435 a quarrel at Traserud ended with Anstein Dyressøn fatally wounded by Anders Torgeirssøn. 10 years later, 3 jurors announced that Anstein's mother had received full compensation from the family at Strand. In 1535 land at Strand and Ylen was handed over as fines after Tollef Bjørgulfssøn was killed by accident. In this way the farms changed owners through blood."
+     }
+    ],
+    "kilde": "O.H. Holta, «Hitterdalsboken: gaarde og slegter» (1926), s. 89, 274–275, 295–303, 476; Diplomatarium Norvegicum (brev 5/12 1317, 1/7 1356, 1435, 31/10 1446 og 23/5 1535, gjengitt av Holta)"
    }
   }
  ]
