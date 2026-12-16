@@ -288,6 +288,82 @@
     "kilde": "Store norske leksikon og lokalhistoriewiki.no, «Arthur Omre»; Wikipedia, «Smuglere» (film 1968); Søbye, «Ingen vei hjem» (2008)",
     "lyd": "lyd/t19-k6.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.3877,
+     59.1227
+    ]
+   },
+   "properties": {
+    "id": "t19-k7",
+    "navn": "Ekstra: Smuglerne 7 – Politimannen med båten Lenin",
+    "navn_en": "Extra: The Smugglers 7 – Politimannen med båten Lenin",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Fredrikshald, tidlig på tjuetallet. Politibetjent Jens Kure er en kjent mann i byen. Han sitter i bystyret for Arbeiderpartiet og rykker opp fra vara til fast plass i formannskapet. På fritiden tar han turer i motorsnekka si. Den heter Lenin. Så begynner folk å prate. Hvordan har en politibetjent råd til flere båter? Svaret kommer i 1922. Kure blir tatt på fersk gjerning med smuglersprit. Han gjør så kraftig motstand at tollerne må legge ham i jern. I retten slipper han unna anklagen om vold mot offentlig tjenestemann. Dommeren mener han var for full til å vite hva han gjorde, og truslene hans blir avfeid som fylleprat. For smuglingen får han 120 dagers fengsel. Den tidligere politimannen er nå blitt smugler. Han skal også ha oppsøkt sprit- og sølvsmuglere i Strømstad, rett over grensa. Tre år senere står han i avisene igjen. «Den beryktede Jens Kure gaar berserkergang», skriver de. Full og med sabel i hånda går han løs på sine gamle kolleger i politiet.",
+    "kilde": "Gunnar Kagge, «Forbudstid» (2016), s. 167; Per Ole Johansen, «Markedet som ikke ville dø» (1994), s. 75 og 113"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7487,
+     59.9163
+    ]
+   },
+   "properties": {
+    "id": "t19-k8",
+    "navn": "Ekstra: Smuglerne 8 – Sildeaftener på politikammeret",
+    "navn_en": "Extra: The Smugglers 8 – Sildeaftener på politikammeret",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Møllergata 19 i Oslo. Her holder politiet til, og her skal det i forbudsårene ha vært fest. Fengselslegen Johan Scharffenberg er overbevist om at politiet er korrupt. Kilden hans er en gammel pasient, smugleren Arthur Antonisen, som nå tyster både for politiet og om politiet. Antonisen forteller at en statspolitibetjent er dus med storsmugleren Karl Johan Westre. Scharffenberg holder foredrag og skriver artikler med harde angrep. Politibetjenten anmelder ham for ærekrenkelse. Det er akkurat det legen ønsker seg. Han møter med et forsvarsskrift på 26 sider og anmelder politimannen tilbake. Da det blir kjent at betjenten og fire kolleger skal etterforskes, skriver Scharffenberg femten artikler i Arbeiderbladet under tittelen «Korrupsjon innen politiet». Ifølge ham åpnet politifolkene smuglerflaskene med sabel. Et vitne forteller om «sildeaftener» på politikammeret, der beslaglagt brennevin ble drukket. I mars 1926 henlegger statsadvokaten saken. Bevisene holder ikke. De etterforskede får jobbene tilbake, mens politimennene som vitnet for Scharffenberg, får sparken. Først i 1929 vedtar Stortinget at varslerne skal få jobbene sine igjen. Ingen ble noen gang dømt. Og samme år, i august 1926, ble det holdt fyllefest på selveste Statspolitiets kontor i Oslo. De ansatte skyldte på hverandre, og ingen fikk refs.",
+    "kilde": "Gunnar Kagge, «Forbudstid» (2016), s. 167–170; Arbeiderbladet 26.7.1926"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     10.7395,
+     59.9085
+    ]
+   },
+   "properties": {
+    "id": "t19-k9",
+    "navn": "Ekstra: Smuglerne 9 – Whisky fakturert som gummi",
+    "navn_en": "Extra: The Smugglers 9 – Whisky fakturert som gummi",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Oslo havn, 1925. Noen av havnetollerne har det koselig med speditørene de skal kontrollere. De drikker pjolter sammen og spiller kort. En kveld rundt pokerbordet blir de enige om en plan. Whisky skal importeres, men på papiret skal det være gummi. Fakturaene sier gummi, transportdokumentene sier gummi, og tollerne stempler. Det som startet som en vennetjeneste, er blitt korrupsjon. Men en av tollerne får dårlig samvittighet. Han går til sjefene og tilstår. Han får 90 dagers fengsel og blir avskjediget i unåde, sammen med kollegene sine. Ute på fjorden fantes det andre fristelser. En befalingsmann på tollkrysseren Bell sa opp jobben for å bli smugler selv. Han ville heller smugle på egen hånd enn å la seg kjøpe av proffene, skriver historikeren Per Ole Johansen. Han ble tatt med sprit gjemt i en vedlekter. Og så var det ryktene. Storsmugleren Westre hadde maskinist med en bror som var maskinist på en tollkrysser. Smuglere skulle ha seilt inn fjorden med hemmelige vimpler som ga dem fri passasje. Tollkrysserne skulle ha solgt rutetidene sine. Dette er rykter og sagn. Johansen fant at flere slike historier kom fra én og samme person.",
+    "kilde": "Per Ole Johansen, «Markedet som ikke ville dø» (1994), s. 75, 113 og 115"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     7.7286,
+     63.1105
+    ]
+   },
+   "properties": {
+    "id": "t19-k10",
+    "navn": "Ekstra: Smuglerne 10 – Spritjegerne i Kristiansund",
+    "navn_en": "Extra: The Smugglers 10 – Spritjegerne i Kristiansund",
+    "kategori": "rover",
+    "poi": true,
+    "intro": "Kristiansund. Politimester Reidar Sveen og den unge politifullmektigen Sverre Riisnæs er spritjegere med sans for reklame. De skriver helsider i Aftenposten om sin egen krig mot smuglerne. Da storsmuglerne på Frøya blir arrestert, gjør Riisnæs narr av fiskeren som har svingt seg opp på sprit og spiller rik levemann i floshatt og monokkel. Etter forbudet skriver de to kommentarutgaven til den nye rusdrikkloven, et standardverk i mange år. Men ifølge Gunnar Kagge drakk Riisnæs selv smuglersprit privat. Mange år senere, som justisminister i Quislings regjering, forklarte han sine egne problemer med alkohol fra forbudsårene. Var lovens menn i Norge gjennomkorrupte? Nei, mener historikeren Per Ole Johansen. Det fantes brodne kar i politi og toll, men de ble sparket av sine egne. Norge fikk aldri nettverk av korrupte politifolk, dommere og gangstere slik som i USA. Men tilliten fikk seg en knekk. Politiet og tollerne fikk nytt utstyr og nye fullmakter, og det ble lettere å få smuglere dømt.",
+    "kilde": "Gunnar Kagge, «Forbudstid» (2016), s. 166–167; Per Ole Johansen, «Markedet som ikke ville dø» (1994), s. 115–116"
+   }
   }
  ]
 }
