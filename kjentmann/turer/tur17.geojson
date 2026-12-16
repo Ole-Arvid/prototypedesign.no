@@ -97,8 +97,10 @@
     ]
    },
    "properties": {
+    "id": "rute17",
     "navn": "Tidstråden 1337–2021",
-    "navn_en": "The thread of time 1337–2021"
+    "navn_en": "The thread of time 1337–2021",
+    "farge": "#8b5a2b"
    }
   },
   {
