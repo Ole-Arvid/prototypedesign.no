@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Havnivå ved Børsesjø gjennom tidene · Kjentmann</title>
+<meta name="claude:search" content="Interaktivt kart over Skien og Børsesjø med en tidslinje fra istida til i dag. Glidebryteren farger land under datidens havnivå blått, viser hvilke trær som dominerte skogen, og markerer daterte kulturminner fra samme tid som fargede prikker man kan trykke på. Ligner et strandforskyvningskart kombinert med en historisk kulturminneatlas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123747);--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e3eef2);--mut:light-dark(#4f636e,#9db3bd);--brown:light-dark(#a8551b,#e08a4f);--mag:#d6127e;--green:light-dark(#2f6b2a,#8fd17f);--line:light-dark(#d9dccd,#244150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sea);padding:20px 16px 16px}
+header div{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,46px)}
+header p{margin:8px 0 0;max-width:62ch;color:var(--mut)}
+</style>
+<header><div>
+<p style="margin:0 0 10px"><a href="../?tur=tur2" style="color:inherit;font-weight:600">← Kjentmann: Oldtid i Gjerpendalen</a></p>
+<h1>Havnivå, skog og kulturminner ved Børsesjø, fra istid til i dag</h1>
+<p>Dra i tidslinjen. Alt under datidens havnivå blir blått, vegetasjonen oppdateres, og kulturminnene fra den tiden lyser opp på kartet.</p>
+</div></header>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--land);border-bottom:1px solid var(--line);padding:12px 16px}
+.ctl>div{max-width:1240px;margin:0 auto}
+.read{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+#yr{font-size:30px;font-weight:800;line-height:1}
+#lv{font-size:22px;font-weight:800;color:var(--brown)}
+#per{color:var(--mut)}
+input[type=range]{width:100%;height:44px;accent-color:var(--mag);margin:4px 0 0}
+.pre{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.pre button,.tools button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 12px;min-height:40px;font-size:14px;cursor:pointer}
+.pre button.on,.tools button.on{background:var(--ink);color:var(--land);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+</style>
+<section class="ctl"><div>
+<div class="read"><span id="yr">ca. 9750 f.Kr.</span><span id="lv">147 moh.</span><span id="per"></span></div>
+<div id="vs" style="color:var(--green);font-weight:600;font-size:15px"></div>
+<input id="sl" type="range" min="0" max="1000" step="1" value="0" aria-label="Årstall">
+<div class="pre" id="pre"></div>
+</div></section>
+
+<style>
+.mapw{max-width:1240px;margin:0 auto;padding:12px 16px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.tools span{color:var(--mut);font-size:14px;margin-left:auto}
+#vp{position:relative;overflow:auto;height:min(78vh,820px);border:1px solid var(--line);border-radius:6px;background:var(--sea);touch-action:pan-x pan-y}
+#st{position:relative;width:1600px;height:1600px;transform-origin:0 0}
+#st img,#st canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+#st canvas{image-rendering:pixelated}
+.pin{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(calc(1 / var(--z,1)));font-size:13px;font-weight:600;white-space:nowrap;background:var(--land);color:var(--ink);border:2px solid var(--mag);border-radius:4px;padding:1px 6px;pointer-events:none}
+.pin::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-4px;border:4px solid transparent;border-top-color:var(--mag)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-bottom:6px}
+.leg span{display:flex;align-items:center;gap:5px}
+.leg i{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+#kinfo{margin-top:10px;border:1px solid var(--line);border-left:5px solid var(--mag);border-radius:4px;padding:12px 14px;background:light-dark(#fff,#132a35)}
+#kinfo h3{margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.2}
+#kinfo p{margin:4px 0;font-size:15px}
+#kinfo .m{color:var(--mut);font-size:14px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
+</style>
+<section class="mapw">
+<div class="tools" role="group" aria-label="Kartvalg">
+<button id="bTopo" class="on">Kart</button><button id="bHs">Terreng</button>
+<button id="zO" aria-label="Zoom ut">−</button><button id="zI" aria-label="Zoom inn">+</button>
+<span>16 × 16 km, 10 m høydedata</span>
+</div>
+<div class="tools" role="group" aria-label="Kulturminner">
+<b style="font-size:14px">Kulturminner:</b>
+<button data-k="samtid" class="on km">Fra valgt tid</button><button data-k="alle" class="km">Alle</button><button data-k="av" class="km">Skjul</button>
+</div>
+<div class="leg" id="leg"></div>
+<p id="kn" style="margin:0 0 8px;font-size:14px;color:var(--mut)"></p>
+<div id="vp"><div id="st">
+<img id="iTopo" alt="Topografisk kart over Skien og omegn" src="topo.jpg">
+<img id="iHs" alt="Terrengskygge over Skien og omegn" src="hs.jpg" hidden>
+<canvas id="cv" width="1600" height="1600"></canvas>
+<canvas id="kc" width="1600" height="1600" style="image-rendering:auto"></canvas>
+<span class="pin" style="left:700px;top:520px">Børsesjø</span>
+</div><div id="load">Laster høydedata …</div></div>
+<div id="kinfo"><p class="m">Trykk på et kulturminne i kartet for å se hva det er.</p></div>
+</section>
+
+<style>
+.veg{max-width:1240px;margin:0 auto;padding:24px 16px 0}
+.veg h2{font-size:clamp(22px,4vw,30px);margin-bottom:6px}
+#vd{margin:0 0 14px;max-width:70ch}
+.tr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6.5em;gap:8px;align-items:center;padding:4px 0;font-size:15px}
+.tr i{display:block;height:14px;border-radius:3px;background:var(--line)}
+.tr i b{display:block;height:100%;border-radius:3px;background:var(--green);transition:width .25s}
+.tr i b.ag{background:var(--brown)}
+.tr span{color:var(--mut);font-size:13px}
+.veg small{display:block;color:var(--mut);margin-top:8px;font-size:13px}
+</style>
+<section class="veg">
+<h2 id="vh">Vegetasjonen</h2>
+<p id="vd"></p>
+<div id="vt"></div>
+<small>Grovt anslag ut fra sonebeskrivelsene i standard pollendiagram for Sørøstlandet, ikke målte prosenter. Gjelder regionen, ikke enkeltlokaliteter.</small>
+</section>
+
+<style>
+.cur{max-width:1240px;margin:0 auto;padding:24px 16px}
+.cur h2{font-size:clamp(22px,4vw,30px);margin-bottom:6px}
+.cur p{margin:0 0 12px;color:var(--mut);max-width:70ch}
+#svg{width:100%;height:240px;display:block}
+#svg text{fill:var(--mut);font-size:12px;font-family:Overpass,sans-serif}
+</style>
+<section class="cur">
+<h2>Havet sank fra 147 til 0 meter på 11 700 år</h2>
+<p>Landet har steget etter at isen smeltet. Prikkene er daterte innsjøer som ble avsnørt fra havet. Trykk i grafen for å hoppe til et årstall.</p>
+<svg id="svg" role="img" aria-label="Strandforskyvningskurve fra 147 moh. ca. 9750 f.Kr. til 0 moh. i dag"></svg>
+</section>
+
+<style>
+.info{background:var(--sea);padding:24px 16px 32px}
+.info>div{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.info h2{font-size:20px;margin-bottom:6px}
+.info p,.info li{margin:0 0 8px;max-width:70ch}
+.info ul{padding-left:18px;margin:0}
+.info a{color:inherit}
+</style>
+<section class="info"><div>
+<div>
+<h2>Børsesjø ble innsjø ca. 2300 f.Kr.</h2>
+<p>Terskelen ligger på 15,3 moh. Da havet sank under den, rundt 4270 år før nåtid, ble fjordarmen en innsjø. På kartet ser du det når Børsesjø slutter å henge sammen med havet.</p>
+<p>I vikingtiden sto havet bare 2–3 m høyere enn i dag. Fjorden gikk da nesten helt inn til Skien sentrum.</p>
+</div>
+<div>
+<h2>Historien om Børsesjø</h2>
+<p>Børsesjø ligger midt på Kjentmann-turen «Oldtid i Gjerpendalen». Der kan du høre om sjøen som ble tappet og senket igjen og igjen, om fuglene og gjedda, og om dagen da 5000 mennesker sto på isen. Ved vannet bor også nøkken.</p>
+<p><a href="../?tur=tur2" style="font-weight:600">Åpne turen i Kjentmann ›</a></p>
+</div>
+<div>
+<h2>Les kartet med forsiktighet</h2>
+<ul>
+<li>Kurven bygger på daterte innsjøer i søndre Vestfold og Grenland. Skien har hatt litt større landheving enn kysten lenger sør, så de eldste nivåene kan være noe for lave her.</li>
+<li>Startpunktet, 147 moh. (marin grense ved Geitryggen), er satt til ca. 9750 f.Kr. Det er et anslag.</li>
+<li>Kartet bruker dagens terreng. Leire, elveavsetninger og utfylling har endret dalbunnen siden.</li>
+<li>Steinalderboplasser lå ofte ved datidens strand.</li>
+</ul>
+</div>
+<div>
+<h2>Kilder</h2>
+<ul>
+<li><a href="https://cdforskning.no/cdf/catalog/view/61/253/2380">Sørensen mfl.: Holocene landhevningsstudier i søndre Vestfold og sørøstre Telemark, revidert kurve</a></li>
+<li><a href="https://inte.statsforvalteren.no/siteassets/fm-vestfold-og-telemark/miljo-og-klima/verneomrader/dokumenter/2019/verneomrader-i-telemark/borsesjo-naturreservat-forvaltningsplan---2005.pdf">Forvaltningsplan for Børsesjø naturreservat (2005)</a></li>
+<li>Høeg, Henningsmoen og Sørensen 2019: Utviklingen av sen-glasial og holocen vegetasjon på Sørøstlandet (Blyttia 77(2))</li>
+<li>Kulturminner: Riksantikvaren, Lokaliteter og enkeltminner (via Geonorge). Datering hentet fra enkeltminnene; mange funnsteder har posisjon med ±500–1000 m usikkerhet.</li>
+<li>Høydedata og kart: Kartverket (DTM 10 m, Topografisk norgeskart)</li>
+</ul>
+</div>
+</div></section>
+
+<script>
+{
+const C=[[-9750,147],[-8770,77],[-8175,70],[-7680,55],[-7045,48.3],[-5590,43.2],[-5085,35.9],[-4250,27],[-2900,19.5],[-2320,15.3],[-1165,11],[-980,10.9],[-635,10.4],[665,3.5],[830,2.7],[1180,2],[2026,0]];
+const DOTS=[[-8770,77,'Tjønnemyr'],[-8175,70,'Kjeldemyr/Solumdammen'],[-7680,54.9,'Breimyr'],[-7045,48.3,'Nordbytjern'],[-5590,43.2,'Gunnarsrødmyr'],[-5085,35.9,'Halvarptjern'],[-4405,26.6,'Napperødtjern'],[-4110,27.1,'Vittersøtjern'],[-2900,19.5,'Bekketjernmyr'],[-2320,15.3,'Børsesjø'],[-1165,11,'Tjønna'],[-980,10.9,'Holtantjern'],[-635,10.4,'Bålsrødtjern'],[665,3.5,'Mørjetjern'],[830,2.7,'Holkekilmyren'],[1180,2,'Refsholttjern']];
+const P=[[-9750,'Tidligmesolitikum'],[-8200,'Mellommesolitikum'],[-6300,'Senmesolitikum'],[-3900,'Tidligneolitikum'],[-3300,'Mellomneolitikum'],[-2350,'Senneolitikum'],[-1700,'Bronsealder'],[-500,'Førromersk jernalder'],[0,'Romertid'],[400,'Folkevandringstid'],[550,'Merovingertid'],[800,'Vikingtid'],[1050,'Middelalder'],[1537,'Nyere tid']];
+const PRE=[['Istida slutter',-9750],['Eldre steinalder',-7000],['Yngre steinalder',-3500],['Børsesjø blir innsjø',-2320],['Bronsealder',-1200],['Vikingtid',950],['I dag',2026]];
+const TR=['Bjørk','Osp','Furu','Hassel','Or','Alm','Eik','Lind','Ask','Gran','Jordbruk'];
+const LV=['ikke til stede','spredt','vanlig','dominerer'];
+const V=[
+[-10700,'Tundra',[0,0,0,0,0,0,0,0,0,0,0],'Yngre dryas: arktisk tundra med pionerurter og lave busker. Ingen skog ennå. Slutten av eldre steinalders første fase.','#c9c3a8'],
+[-9500,'Åpen bjørketundra',[2,2,0,0,0,0,0,0,0,0,0],'Bjørk og osp sprer seg og danner åpen bjørketundra med lyskrevende urter. Starten på preboreal tid og mesolitikum.','#b9d38f'],
+[-9100,'Bjørkeskog og havtorn',[3,1,0,0,0,0,0,0,0,0,0],'Havtorn sprer seg, og bjørka når sitt høydepunkt. Den tidlige varmeperioden etter istida begynner.','#9cc46d'],
+[-8400,'Tett blandingsskog med furu og hassel',[3,2,3,3,0,1,1,0,0,0,0],'Furu og hassel brer seg kraftig. Tett blandingsskog av bjørk, furu, hassel og osp, med spredt alm og eik. Havtorn og dvergbjørk blir utkonkurrert.','#6fa04a'],
+[-7200,'Or, alm og hassel',[2,1,2,3,3,2,1,1,0,0,0],'Oreskog brer seg. Alm blir vanlig, små eikebestand dukker opp, og lind vandrer inn. Det økologiske optimum etter istida begynner, avbrutt av en kort kuldeperiode rundt 6200 f.Kr.','#4f8a3c'],
+[-5700,'Edelløvskog med eik og lind',[2,1,2,2,3,2,2,2,1,0,0],'Lind ekspanderer, eik og lind øker, og varmekjær edelløvskog sprer seg. Dette er den varmeste tiden etter istida.','#3a7232'],
+[-4300,'Første spor av beite',[2,1,2,2,3,2,2,2,1,0,1],'Groblad i pollenet viser det første tegnet på beite, mot slutten av mesolitikum. Misteltein har en topp.','#3d6f35'],
+[-4000,'Første korn',[2,1,2,2,3,2,2,2,1,0,1],'De første kornpollen (bygg, havre, hvete) kommer ved overgangen til yngre steinalder. Skogen endrer seg lite.','#46703a'],
+[-1200,'Mer jordbruk, rug kommer',[2,1,2,2,3,2,2,2,1,0,2],'Rug dukker opp i midtre bronsealder, og jordbruket blir vanligere. Tørt og varmt noen hundre år før Kristus, deretter våtere og kjøligere.','#6b7a3f'],
+[800,'Grana kommer',[2,1,3,1,2,1,1,1,1,3,2],'Grana sprer seg i Vestfold og sørøstre Telemark for ca. 1200 år siden, omtrent ved starten av vikingtiden. Siden har gran- og furuskog og jordbruk preget Gjerpensdalen.','#2f5a3a']];
+const vz=y=>{let z=V[0];for(const v of V)if(y>=v[0])z=v;return z};
+const Y0=-9750,Y1=2026;
+const lvl=y=>{for(let i=1;i<C.length;i++){if(y<=C[i][0]){const[a,b]=C[i-1],[c,d]=C[i];return b+(d-b)*(y-a)/(c-a)}}return 0};
+const per=y=>{let n=P[0][1];for(const[a,b]of P)if(y>=a)n=b;return y<-9500?'Like etter istida':n};
+const fy=y=>{y=Math.round(y);return y<0?'ca. '+(-y)+' f.Kr.':y===2026?'I dag':'ca. år '+y};
+const fl=v=>(v<10?v.toFixed(1):Math.round(v)).toString().replace('.',',')+' moh.';
+const vsE=document.getElementById('vs'),vhE=document.getElementById('vh'),vdE=document.getElementById('vd'),vtE=document.getElementById('vt');
+const sl=document.getElementById('sl'),yrE=document.getElementById('yr'),lvE=document.getElementById('lv'),perE=document.getElementById('per');
+const s2y=s=>{const t=s/1000;return Y0+(Y1-Y0)*(1-Math.pow(1-t,1.6))};
+const y2s=y=>{const t=(y-Y0)/(Y1-Y0);return Math.round((1-Math.pow(1-t,1/1.6))*1000)};
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+let H=null,img=null,cur=-9750;
+function paint(){
+const L=lvl(cur);
+yrE.textContent=fy(cur);lvE.textContent=fl(L);perE.textContent=per(cur);
+const Z=vz(cur);vsE.textContent='Vegetasjon: '+Z[1];vhE.textContent=Z[1];vdE.textContent=Z[3];
+vtE.innerHTML=TR.map((t,i)=>'<div class="tr"><div>'+t+'</div><i><b class="'+(i===10?'ag':'')+'" style="width:'+(Z[2][i]/3*100)+'%"></b></i><span>'+LV[Z[2][i]]+'</span></div>').join('');
+drawCurve();drawK();
+if(!H)return;
+const q=L*4,d=img.data,n=H.length;
+for(let i=0;i<n;i++){const j=i*4;if(H[i]<q){d[j]=24;d[j+1]=110;d[j+2]=190;d[j+3]=150}else d[j+3]=0}
+for(let i=1601;i<n-1601;i++){if(H[i]<q&&(H[i-1]>=q||H[i+1]>=q||H[i-1600]>=q||H[i+1600]>=q)){const j=i*4;d[j]=214;d[j+1]=18;d[j+2]=126;d[j+3]=255}}
+cx.putImageData(img,0,0);
+}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint()})};
+sl.addEventListener('input',()=>{cur=s2y(+sl.value);mark();req()});
+const pre=document.getElementById('pre');
+pre.innerHTML=PRE.map((p,i)=>'<button data-i="'+i+'">'+p[0]+'</button>').join('');
+pre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=PRE[+b.dataset.i][1];sl.value=y2s(cur);mark();req()});
+function mark(){for(const b of pre.children)b.classList.toggle('on',Math.abs(PRE[+b.dataset.i][1]-cur)<40)}
+const svg=document.getElementById('svg');
+function drawCurve(){
+const W=svg.clientWidth||600,Hh=240,l=34,r=10,t=12,b=26;
+const X=y=>l+(y-Y0)/(Y1-Y0)*(W-l-r),Yv=v=>t+(1-v/150)*(Hh-t-b);
+svg.setAttribute('viewBox','0 0 '+W+' '+Hh);
+let s='';
+V.forEach((v,i)=>{const a=Math.max(Y0,v[0]),e=i<V.length-1?V[i+1][0]:Y1;s+='<rect x="'+X(a)+'" y="'+(Hh-b-8)+'" width="'+Math.max(0,X(e)-X(a))+'" height="8" fill="'+v[4]+'"><title>'+v[1]+'</title></rect>'});
+for(const v of[0,50,100,150])s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Yv(v)+'" y2="'+Yv(v)+'" stroke="currentColor" stroke-opacity=".15"/><text x="'+(l-6)+'" y="'+(Yv(v)+4)+'" text-anchor="end">'+v+'</text>';
+for(const y of[-8000,-6000,-4000,-2000,0,2000])s+='<text x="'+X(y)+'" y="'+(Hh-6)+'" text-anchor="middle">'+(y<0?(-y)+' f.Kr.':y)+'</text>';
+s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Yv(15.3)+'" y2="'+Yv(15.3)+'" stroke="currentColor" stroke-dasharray="6 4" stroke-opacity=".6"/><text x="'+(W-r)+'" y="'+(Yv(15.3)-5)+'" text-anchor="end">Børsesjøs terskel 15,3 m</text>';
+s+='<path d="M'+C.map(p=>X(p[0]).toFixed(1)+','+Yv(p[1]).toFixed(1)).join('L')+'" fill="none" stroke="#1868be" stroke-width="2" stroke-linejoin="round"/>';
+s+=DOTS.map(p=>'<circle cx="'+X(p[0])+'" cy="'+Yv(p[1])+'" r="3.5" fill="#1868be"><title>'+p[2]+': '+String(p[1]).replace('.',',')+' moh.</title></circle>').join('');
+const L=lvl(cur);
+s+='<line x1="'+X(cur)+'" x2="'+X(cur)+'" y1="'+t+'" y2="'+(Hh-b)+'" stroke="#d6127e" stroke-width="1.5"/><circle cx="'+X(cur)+'" cy="'+Yv(L)+'" r="6" fill="#d6127e" stroke="white" stroke-width="2"/>';
+svg.innerHTML=s;
+svg.onclick=e=>{const rc=svg.getBoundingClientRect(),y=Y0+(e.clientX-rc.left-l)/(rc.width-l-r)*(Y1-Y0);cur=Math.max(Y0,Math.min(Y1,y));sl.value=y2s(cur);mark();req()};
+}
+const ro=new ResizeObserver(drawCurve);ro.observe(svg);
+const KP=[[-1700,'Steinalder','#b3261e'],[-500,'Bronsealder','#d08a00'],[1050,'Jernalder','#6a3fb5'],[1537,'Middelalder','#0f7a6b'],[9999,'Nyere tid','#4a4a4a']];
+const kcol=o=>{if(o.s==null)return'#9a9a9a';for(const p of KP)if(o.s<p[0])return p[2];return'#4a4a4a'};
+document.getElementById('leg').innerHTML=KP.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[1]+'</span>').join('')+'<span><i style="background:#9a9a9a"></i>Uviss tid</span>';
+let KM=[],km='samtid',shown=[];
+const kc=document.getElementById('kc'),kx=kc.getContext('2d'),knE=document.getElementById('kn'),kiE=document.getElementById('kinfo');
+function drawK(){
+kx.clearRect(0,0,1600,1600);shown=[];
+if(km==='av'||!KM.length){knE.textContent=km==='av'?'':'';return}
+const r=Math.max(4,Math.min(12,6/z));let now=0;
+const live=o=>o.s!=null&&o.s<=cur&&cur<=o.e;
+const list=[];
+for(const o of KM){
+const L=live(o);if(L)now++;
+if(km==='samtid'){if(L)list.push([o,1]);else if(o.s!=null&&o.e<cur)list.push([o,0])}
+else list.push([o,L?1:0]);
+}
+list.sort((a,b)=>a[1]-b[1]);
+for(const[o,L]of list){
+kx.beginPath();kx.arc(o.x,o.y,L?r:r*0.6,0,7);
+kx.globalAlpha=L?1:(km==='samtid'?0.35:0.6);kx.fillStyle=kcol(o);kx.fill();
+kx.lineWidth=L?r*0.35:r*0.2;kx.strokeStyle='#fff';kx.stroke();shown.push(o);
+}
+kx.globalAlpha=1;
+knE.textContent=now+' kulturminner er datert til denne tiden'+(km==='samtid'?', eldre vises blekt.':'. Av '+KM.length+' i utsnittet.');
+}
+for(const b of document.querySelectorAll('button.km'))b.onclick=()=>{km=b.dataset.k;for(const c of document.querySelectorAll('button.km'))c.classList.toggle('on',c===b);drawK()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('st').addEventListener('click',e=>{
+if(!shown.length)return;const rc=document.getElementById('st').getBoundingClientRect(),px=(e.clientX-rc.left)/z,py=(e.clientY-rc.top)/z;
+let best=null,bd=(22/z)**2;
+for(const o of shown){const d=(o.x-px)**2+(o.y-py)**2;if(d<bd){bd=d;best=o}}
+if(!best)return;
+const u=best.u&&/^https:\/\//.test(best.u)?'<p><a href="'+esc(best.u)+'" target="_blank" rel="noopener">Åpne i Kulturminnesøk</a></p>':'';
+kiE.innerHTML='<h3>'+esc(best.n||best.a)+'</h3><p class="m">'+esc(best.a)+' · '+esc(best.d)+(best.v?' · '+esc(best.v):'')+(best.q?' · posisjon ±'+esc(best.q)+' m':'')+'</p>'+(best.i?'<p>'+esc(best.i)+(best.i.length>=180?' …':'')+'</p>':'')+u;
+kiE.style.borderLeftColor=kcol(best);
+});
+fetch('km.json').then(r=>r.json()).then(d=>{KM=d;drawK()}).catch(()=>{knE.textContent='Klarte ikke å laste kulturminnene.'});
+const iT=document.getElementById('iTopo'),iH=document.getElementById('iHs'),bT=document.getElementById('bTopo'),bH=document.getElementById('bHs');
+bT.onclick=()=>{iT.hidden=false;iH.hidden=true;bT.classList.add('on');bH.classList.remove('on')};
+bH.onclick=()=>{iT.hidden=true;iH.hidden=false;bH.classList.add('on');bT.classList.remove('on')};
+const vp=document.getElementById('vp'),st=document.getElementById('st');
+let z=0.5;
+function zoom(nz){const cxp=(vp.scrollLeft+vp.clientWidth/2)/z,cyp=(vp.scrollTop+vp.clientHeight/2)/z;z=Math.max(0.25,Math.min(2,nz));applyZ();drawK();vp.scrollLeft=cxp*z-vp.clientWidth/2;vp.scrollTop=cyp*z-vp.clientHeight/2}
+function applyZ(){st.style.transform='scale('+z+')';st.style.setProperty('--z',z);sizer.style.width=sizer.style.height=(1600*z)+'px'}
+const sizer=document.createElement('div');sizer.style.cssText='position:absolute;left:0;top:0;pointer-events:none';vp.appendChild(sizer);
+st.style.position='absolute';st.style.left='0';st.style.top='0';
+document.getElementById('zI').onclick=()=>zoom(z*1.5);
+document.getElementById('zO').onclick=()=>zoom(z/1.5);
+z=Math.max(0.25,Math.min(1,vp.clientWidth/900));applyZ();vp.scrollLeft=700*z-vp.clientWidth/2;vp.scrollTop=560*z-vp.clientHeight/2;
+paint();
+(async()=>{
+const ld=document.getElementById('load');
+try{
+const r=await fetch('dem.png');const tot=+r.headers.get('content-length')||0;const rd=r.body.getReader();const parts=[];let got=0;
+for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;ld.textContent='Laster høydedata … '+Math.round(got/1024)+' kB'+(tot?' av '+Math.round(tot/1024)+' kB':'')}
+const bm=await createImageBitmap(new Blob(parts,{type:'image/png'}),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
+const oc=document.createElement('canvas');oc.width=1600;oc.height=1600;const ox=oc.getContext('2d',{willReadFrequently:true});ox.drawImage(bm,0,0);
+const px=ox.getImageData(0,0,1600,1600).data;H=new Uint16Array(1600*1600);for(let i=0;i<H.length;i++)H[i]=px[i*4]*256+px[i*4+1];
+img=cx.createImageData(1600,1600);ld.remove();paint();
+}catch(e){ld.textContent='Klarte ikke å laste høydedata.'}
+})();
+}
+</script>
+</body>
+</html>
