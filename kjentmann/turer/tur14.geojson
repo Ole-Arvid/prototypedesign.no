@@ -1832,6 +1832,33 @@
     "lyd": "lyd/t14-e2.mp3",
     "lyd_en": "lyd/en/t14-e2.mp3"
    }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.9255,
+     62.169
+    ]
+   },
+   "properties": {
+    "id": "t14-hav",
+    "navn": "Vannstand: senk Femund",
+    "navn_en": "Water level: lower Femund",
+    "kategori": "havniva",
+    "poi": true,
+    "intro": "Femund ligger 662 meter over havet og er opptil 150 meter dyp, ifølge NVEs dybdekart. Sjøen ligger i et langt basseng som isen gravde ut. Da de siste isrestene smeltet for rundt 10 000 år siden, sperret isen for smeltevannet, og bredemte sjøer fylte hele Femund-bassenget. Trykk på lenken og senk Femund selv, meter for meter, til bunnen kommer fram.",
+    "intro_en": "Femund lies 662 metres above sea level and is up to 150 metres deep, according to NVE's depth map. The lake lies in a long basin carved out by the ice. When the last remnants of ice melted about 10,000 years ago, the ice blocked the meltwater, and ice-dammed lakes filled the whole Femund basin. Tap the link and lower Femund yourself, metre by metre, until the bottom appears.",
+    "kilde": "NVE, Innsjødatabase og dybdekart for Femunden; Store norske leksikon, «Femunden»; Gunnar Holmsen, NGU nr. 209",
+    "meny": [
+     {
+      "tittel": "🌊 Senk Femund ↗",
+      "tittel_en": "🌊 Lower Femund ↗",
+      "lenke": "https://prototypedesign.no/kjentmann/femund/"
+     }
+    ]
+   }
   }
  ]
 }
