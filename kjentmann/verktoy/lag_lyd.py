@@ -125,8 +125,12 @@ def lag_mp3(tekst, stemme, nøkkel, sprak="no", modell=MODELL):
                                           "Accept": "audio/mpeg"})
     for forsøk in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=480) as r:
                 return r.read()
+        except (TimeoutError, ConnectionError) as e:
+            if forsøk < 3:
+                print(f"  tidsavbrudd ({e}), prøver igjen …"); time.sleep(10); continue
+            raise
         except urllib.error.HTTPError as e:
             melding = e.read().decode(errors="ignore")[:300]
             if e.code in (429, 500, 502, 503) and forsøk < 3:
@@ -141,6 +145,10 @@ def lag_mp3(tekst, stemme, nøkkel, sprak="no", modell=MODELL):
             if e.code in (401, 402) and ("quota" in melding or "credits" in melding or "character" in melding):
                 raise TomForTegn(melding)
             sys.exit(f"Feil fra ElevenLabs ({e.code}): {melding}")
+        except urllib.error.URLError as e:
+            if forsøk < 3:
+                print(f"  nettfeil ({e}), prøver igjen …"); time.sleep(10); continue
+            raise
 
 
 def main():
