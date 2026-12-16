@@ -367,7 +367,7 @@
   "navn": "Tveitanbakken – Vassbua – Nystul",
   "kort": "Ca. 15,6 km tur-retur · grusveg og skogsbilveg, ca. 350 høydemeter · start ved Tveitanbakken i Heddal",
   "start": "Tveitanbakken, Tåråfjellvegen i Heddal (Notodden)",
-  "intro": "Fra hoppbakken der olympiske mestere har hoppet, opp gjennom Heddal til skogstjønna Vassbua under Tåråfjell. Gravhauger og jernalderfunn på Tveitan, Solligruva, en grense i berget, trollet Finn som flyktet fra kirkeklokkene, stortyven Murukleiven og tungtvannet fra krigen.",
+  "intro": "Fra hoppbakken der olympiske mestere har hoppet, opp gjennom Heddal til skogstjønna Vassbua under Tåråfjell og videre til stølen Nystul. Gravhauger og jernalderfunn på Tveitan, Solligruva, en grense i berget, trollet Finn som flyktet fra kirkeklokkene, stortyven Murukleiven og tungtvannet fra krigen. Ved Nystul venter sagnet om Helga og klokka på Klokksfjell, saga fra 1792 og en LiDAR-skattejakt.",
   "fil": "turer/tur13.geojson",
   "senter": [
    59.532,
@@ -376,7 +376,7 @@
   "navn_en": "Tveitanbakken – Vassbua – Nystul",
   "kort_en": "About 15.6 km return · gravel and forest roads, about 350 m of climbing · start at Tveitanbakken in Heddal",
   "start_en": "Tveitanbakken, Tåråfjellvegen in Heddal (Notodden)",
-  "intro_en": "From the ski jump where Olympic champions have jumped, up through Heddal to the forest tarn Vassbua below Tåråfjell. Burial mounds and Iron Age finds at Tveitan, the Solli mine, a boundary in the bedrock, the troll Finn who fled the church bells, the master thief Murukleiven and the heavy water of the war.",
+  "intro_en": "From the ski jump where Olympic champions have jumped, up through Heddal to the forest tarn Vassbua below Tåråfjell and on to the summer farm Nystul. Burial mounds and Iron Age finds at Tveitan, the Solli mine, a boundary in the bedrock, the troll Finn who fled the church bells, the master thief Murukleiven and the heavy water of the war. At Nystul the legend of Helga and the bell on Klokksfjell awaits, along with the sawmill of 1792 and a LiDAR treasure hunt.",
   "startpunkt": [
    59.54782,
    9.19842
@@ -386,8 +386,6 @@
   "fylke": "Telemark",
   "kilder": "skisprungschanzen.com; DNT Kjentmannsmerket Notodden; Notodden historielag årsskrift 2005 og 2014; Lifjell: fugl og pattedyr (1981); heddalstavkirke.no; Store norske leksikon; lokalhistoriewiki.no; NGU; Riksantikvaren; Kartverket. Lest via Nasjonalbiblioteket.",
   "kilder_en": "skisprungschanzen.com; DNT Kjentmannsmerket Notodden; Notodden history society yearbooks 2005 and 2014; Lifjell: birds and mammals (1981); heddalstavkirke.no; Store norske leksikon; lokalhistoriewiki.no; Geological Survey of Norway; Riksantikvaren; Kartverket. Read via the National Library of Norway.",
-  "lyd": "lyd/om-tur13.mp3",
-  "lyd_en": "lyd/en/om-tur13.mp3",
   "fliser": "lokal"
  },
  {
