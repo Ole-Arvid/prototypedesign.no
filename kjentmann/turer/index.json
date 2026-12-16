@@ -566,13 +566,13 @@
  {
   "id": "tur20",
   "radio": true,
-  "navn": "Menstadslaget 1931",
-  "navn_en": "The Battle of Menstad 1931",
-  "kort": "Radiodokumentar i 12 scener og 9 portretter · ca. 25 minutter · mai–juni 1931 · Skien og Porsgrunn",
-  "kort_en": "Radio documentary in 12 scenes and 9 portraits · about 25 minutes · May–June 1931 · Skien and Porsgrunn",
+  "navn": "Fra Sulis til Menstad – arbeidernes kamp 1907–1931",
+  "navn_en": "From Sulitjelma to Menstad – the workers' struggle 1907–1931",
+  "kort": "Radiodokumentar i 16 scener og 10 portretter · ca. 32 minutter · 1907 og 1931 · Sulitjelma, Skien og Porsgrunn",
+  "kort_en": "Radio documentary in 16 scenes and 10 portraits · about 32 minutes · 1907 and 1931 · Sulitjelma, Skien and Porsgrunn",
   "start": "Menstad, Skien",
   "start_en": "Menstad, Skien",
-  "intro": "Storlockouten i 1931, Hydros kontraktarbeidere og portene som ble brutt opp på Menstad. Skabbdyr-talen i Porsgrunn, slaget ved Løveidslusa og fem minutter i Køllesvingen 8. juni. Telefonene mellom Hydro og Justisdepartementet, telegrammet klokka ni og krigsskipene fra Melsomvik. Hva avisene skrev rundt i landet, om saken ble forsøkt dempet, rettssakene og veien til Hovedavtalen. Med portretter av Quisling, Lindboe, Gerhardsen, kommunistlederne, Herøya-formannen, arbeidervernet, politiet, Hydro og eierne.",
+  "intro": "Slavemerket i Sulitjelma og mønstringen på Langvannsisen i 1907, da 1300 gruvearbeidere stiftet fagforening på det eneste stedet verket ikke eide. 24 år senere: storlockouten, Hydros kontraktarbeidere, skabbdyr-talen, slaget ved Løveidslusa og fem minutter i Køllesvingen på Menstad 8. juni 1931. Telefonene til Justisdepartementet, krigsskipene, avisenes krig, rettssakene og veien til Hovedavtalen. Med slagordene og portretter fra begge sider.",
   "intro_en": "The great lockout of 1931, Hydro's contract workers and the gates forced open at Menstad. A fiery speech in Porsgrunn, the fight at Løveid lock, two marches with 2,000 demonstrators and five minutes at the bend on 8 June. Guards at Gråtenmoen and warships in the fjord, the newspaper war over the truth, the trials and the road to the 1935 Basic Agreement. With portraits from both sides.",
   "fil": "turer/tur20.geojson",
   "senter": [
@@ -583,10 +583,10 @@
    59.1722,
    9.6408
   ],
-  "sted": "Skien og Porsgrunn",
+  "sted": "Sulitjelma, Skien og Porsgrunn",
   "sted_en": "Skien and Porsgrunn",
-  "fylke": "Telemark",
-  "kilder": "Store norske leksikon, «Menstadslaget»; lokalhistoriewiki.no, «Menstadslaget»; Per Ole Johansen, «Kampen om Menstadslaget», Arbeiderhistorie 1982, og «Menstadkonflikten 1931» (Tiden, 1977); Solveig Halvorsen, «Menstadslaget 60 år», Arbeiderhistorie 1991; Varden, Arbeiderbladet, Aftenposten og Nationen 9.6.1931; Arbeideren 22.12.1931; Porsgrunns Dagblad 21.12.1931. Aviser lest via Nasjonalbiblioteket.",
+  "fylke": "Nordland og Telemark",
+  "kilder": "Wenche Spjelkavik, hovedfagsoppgave UiB 1997; Nordlandsmuseet; Nordlys, Arbeidet, VG og Aftenposten januar 1907; Store norske leksikon, «Menstadslaget»; lokalhistoriewiki.no, «Menstadslaget»; Per Ole Johansen, «Kampen om Menstadslaget», Arbeiderhistorie 1982, og «Menstadkonflikten 1931» (Tiden, 1977); Solveig Halvorsen, «Menstadslaget 60 år», Arbeiderhistorie 1991; Varden, Arbeiderbladet, Aftenposten og Nationen 9.6.1931; Arbeideren 22.12.1931; Porsgrunns Dagblad 21.12.1931. Aviser lest via Nasjonalbiblioteket.",
   "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Per Ole Johansen (1977, 1982); Solveig Halvorsen (1991); Norwegian newspapers June and December 1931 via the National Library of Norway.",
   "fliser": "lokal",
   "lyd": "lyd/om-tur20.mp3"
