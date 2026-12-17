@@ -50,6 +50,21 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px s
 </section>
 
 <section class="card">
+<h2>Koder</h2>
+<p class="mute" style="margin-top:0">Spillerne sier koden høyt (eller skriver den her). TV-en reagerer.</p>
+<select id="ckey"></select>
+<div class="row" style="margin-top:8px"><input id="cval" placeholder="Kode" autocomplete="off"><button id="ccheck" style="flex:0 0 auto">Sjekk</button></div>
+<p id="cmsg" class="mute" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>Lyd og klipp</h2>
+<div class="row" id="snd"></div>
+<p class="mute" style="margin:10px 0 4px">Videoklipp på TV-en</p>
+<div class="row" id="clips"></div>
+</section>
+
+<section class="card">
 <h2>Avhørsrom</h2>
 <select id="who"></select>
 <label class="row mute" style="margin:8px 0"><input type="checkbox" id="speak" style="width:auto;min-height:0;flex:0"> Les svaret høyt på TV-en</label>
@@ -95,6 +110,17 @@ $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textC
 $('pins').innerHTML=D.pins.map(p=>`<button class="q" data-pin="${p.id}"><b>${fmt(p.t)}</b> · ${esc(p.txt)}<br><span class="note">${esc(p.note)}</span></button>`).join('');
 $('pins').onclick=e=>{const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin;
  pins=pins.includes(id)?pins.filter(x=>x!==id):[...pins,id];b.classList.toggle('on',pins.includes(id));send({type:'pins',pins})};
+
+
+async function hash(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(D.salt+v.toUpperCase().replace(/[^A-Z0-9ÆØÅ]/g,'')));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+const solved=new Set();
+$('ckey').innerHTML=D.codes.map((c,i)=>`<option value="${i}">${esc(c.t)}</option>`).join('');
+$('ccheck').onclick=async()=>{const c=D.codes[+$('ckey').value];if((await hash($('cval').value))===c.h){solved.add(c.key);send({type:'unlock',card:c.card});$('cmsg').innerHTML='<b style="color:#2f7d4f">Riktig – vist på TV-en</b>';$('cval').value='';renderClips()}else{send({type:'wrong'});$('cmsg').innerHTML='<b style="color:#b3261e">Feil kode</b>'}};
+$('snd').innerHTML=D.sounds.map(x=>`<button class="g" data-snd="${x.id}">${esc(x.t)}</button>`).join('');
+$('snd').onclick=e=>{const b=e.target.closest('[data-snd]');b&&send({type:'sound',id:b.dataset.snd})};
+function renderClips(){$('clips').innerHTML=D.clips.map(c=>{const lock=c.locked&&!solved.has(c.locked);return `<button class="g" data-clip="${c.id}" ${lock?'disabled title="Låses opp med løsningskoden"':''}>${lock?'🔒 ':''}${esc(c.t)}</button>`}).join('')}
+renderClips();
+$('clips').onclick=e=>{const b=e.target.closest('[data-clip]');b&&!b.disabled&&send({type:'clip',id:b.dataset.clip})};
 
 $('who').innerHTML=D.people.map((p,i)=>`<option value="${i}">${esc(p.n)} – ${esc(p.r)}</option>`).join('');
 const renderQ=()=>{const P=D.people[+$('who').value];$('qs').innerHTML=P.qa.map((x,i)=>`<button class="q" data-q="${i}">${esc(x[0])}<br><span class="note">Fasit: ${esc(x[2])}</span></button>`).join('')};

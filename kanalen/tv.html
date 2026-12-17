@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#0d1d1a;--sep:#d9c79c;--ink:#f1e6cc;--red:#b3261e;--dim:#9c8f72}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;overflow:hidden;cursor:none}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;overflow:hidden;cursor:default}
 #stage{position:fixed;inset:0;margin:auto;aspect-ratio:16/9;max-width:100vw;max-height:100vh;background:radial-gradient(ellipse at center,#24352d 0%,#0d1d1a 70%,#050a09 100%);overflow:hidden}
 .scene{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:grid;place-items:center;text-align:center}
 .scene.on{opacity:1}
@@ -57,6 +57,9 @@ h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
 </section>
 
 <section class="scene" id="s-svart" style="background:#000"></section>
+<section class="scene" id="s-video" style="background:#000"><div id="vid" style="position:absolute;inset:0"></div></section>
+<div id="flash" style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .4s;background:#000c"><p id="flasht" style="font-family:'IM Fell English',serif;font-size:9vh;color:#ff6b5b;margin:0"></p></div>
+<div id="sound" style="position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:2.2vh;color:#d9c79c">🔈 Trykk på skjermen eller OK på fjernkontrollen for å slå på lyd</div>
 <div class="frame"></div><div class="grain"></div>
 </div>
 
@@ -71,7 +74,7 @@ $('code').textContent=code;
 let state={scene:'lobby',time:14*60+10,pins:[]};
 const bc=('BroadcastChannel' in window)?new BroadcastChannel('kanal-'+code):null;
 
-function show(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));state.scene=id}
+function show(id){if(id!=='video'){const v=document.getElementById('vid');if(v)v.innerHTML=''}document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));state.scene=id}
 const fmt=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`;
 
 // --- Slusekart ---
@@ -116,6 +119,24 @@ function avhor(p,qi,speak){
  if(speak&&'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(qa[1]);u.lang='nb-NO';const v=speechSynthesis.getVoices().find(v=>/^n[bo]/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 }
 
+
+// --- Lyd (syntetisk, ingen filer) ---
+let ac=null;
+function audioOn(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();document.getElementById('sound').style.display='none'}catch(e){}}
+addEventListener('click',audioOn);addEventListener('keydown',audioOn);
+function tone(f,d,type='sine',vol=.2,when=0,slide){if(!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.linearRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,freq,vol=.3,when=0){if(!ac)return;const t=ac.currentTime+when,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.4);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f).connect(g).connect(ac.destination);n.start(t)}
+const SND={
+ 'fløyte':()=>{[0,1.4].forEach(w=>{tone(392,1.2,'sawtooth',.06,w);tone(494,1.2,'sawtooth',.05,w);noise(1.2,2500,.08,w)})},
+ 'vann':()=>noise(5,500,.35),
+ 'akkord':()=>{[220,261.6,329.6,440].forEach((f,i)=>tone(f,3,'triangle',.12,i*.04))},
+ 'tikk':()=>{for(let i=0;i<8;i++)tone(1800,.05,'square',.08,i*.5)},
+ 'feil':()=>{tone(140,.5,'sawtooth',.15);tone(110,.6,'sawtooth',.15,.25)}
+};
+function play(id){audioOn();try{SND[id]&&SND[id]()}catch(e){}}
+function flash(t){document.getElementById('flasht').textContent=t;const f=document.getElementById('flash');f.style.opacity=1;setTimeout(()=>f.style.opacity=0,1800)}
+function video(c){const v=document.getElementById('vid');v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&rel=0&start=${c.start||0}" allow="autoplay; fullscreen" style="width:100%;height:100%;border:0"></iframe>`;show('video')}
+
 function handle(m){
  if(!m||!m.type)return;
  if(m.type==='scene'){if(m.scene==='kort'){const c=D.cards[m.card||0];$('k1').textContent=c[0];$('k2').textContent=c[1]}
@@ -123,6 +144,10 @@ function handle(m){
  if(m.type==='time'){state.time=m.time;drawMap()}
  if(m.type==='pins'){state.pins=m.pins;drawMap()}
  if(m.type==='avhor'){avhor(m.p,m.q,m.speak);show('avhor')}
+ if(m.type==='sound')play(m.id);
+ if(m.type==='unlock'){const c=m.card;$('k1').textContent=c[0];$('k2').textContent=c[1];show('kort');play('akkord')}
+ if(m.type==='wrong'){play('feil');flash('Feil kode')}
+ if(m.type==='clip'){const c=D.clips.find(x=>x.id===m.id);if(c)video(c)}
 }
 bc&&(bc.onmessage=e=>handle(e.data));
 

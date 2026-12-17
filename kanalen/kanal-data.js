@@ -49,6 +49,20 @@ window.KANAL = {
     { id: 'tittel', t: 'Tittel' }, { id: 'kart', t: 'Slusekart' }, { id: 'avhor', t: 'Avhørsrom' },
     { id: 'kort', t: 'Tekstkort' }, { id: 'svart', t: 'Svart skjerm' }
   ],
+  // Videoklipp (YouTube, «Ikke oppført»). start/slutt i sekunder.
+  clips: [
+    { id: 'intro', t: 'Reklamefilm (intro)', yt: '99ZjB07ZetQ', start: 0 },
+    { id: 'losning', t: 'Løsningsfilm (finale)', yt: '-3rtVB6LN5Y', start: 0, locked: 'sol' }
+  ],
+  // Koder (hashet, samme som appen). Svar står i 99 KODER OG GÅTER.
+  salt: 'kanal1912:',
+  codes: [
+    { key: 'k1', t: 'Kode 1 → etappe 2', h: '88c2b2955a21bd387017e2ff', card: ['Etappe 2 er låst opp', 'Åpne konvolutt 2 · Vrangfoss'] },
+    { key: 'k2', t: 'Kode 2 → etappe 3', h: '26f4261723b99426a0d0e2c1', card: ['Etappe 3 er låst opp', 'Åpne konvolutt 3 · Mot Dalen'] },
+    { key: 'k3', t: 'Kode 3 → anklagen', h: '5dc046c4011215fdc907bd9e', card: ['Anklagen kan leveres', 'Fyll ut anklageskjemaet'] },
+    { key: 'sol', t: 'Løsningskode → finalen', h: 'cdd8ef047c91f9295463fd1b', card: ['Saken er løst', 'Lensmannen i Dalen takker detektivene'] }
+  ],
+  sounds: [ { id: 'fløyte', t: 'Dampfløyte' }, { id: 'vann', t: 'Slusevann' }, { id: 'akkord', t: 'Dramatisk akkord' }, { id: 'tikk', t: 'Klokke tikker' } ],
   cards: [
     ['Skien, tirsdag 16. juli 1912', 'D/S «Henrik Ibsen» legger fra kai.'],
     ['Vrangfoss, kl. 15.30', 'Antikvar Edvard Lind er funnet død i lugar 3.'],
