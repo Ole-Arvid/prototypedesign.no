@@ -144,7 +144,7 @@ function nav(){$('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria
 function vStart(){return `
 <section class="card">
 <h2>Velkommen om bord</h2>
-<p>Dette er følgeappen til <i>Mysteriet på kanalen, episode 1</i>. Les spillerintroen høyt, velg vanskelighetsgrad, og start etterforskningen. Appen erstatter spillederen: den låser opp etapper, gir hint og lar dere avhøre de mistenkte.</p>
+<p>Dette er følgeappen til <i>Mysteriet på kanalen, episode 1</i>. Les spillerintroen høyt, velg vanskelighetsgrad, og start etterforskningen. Appen erstatter Game Master: den låser opp etapper, gir hint og lar dere avhøre de mistenkte.</p>
 <div class="row" style="margin:12px 0"><input id="team" placeholder="Navn på detektivlaget" value="${esc(S.team)}" aria-label="Lagnavn"></div>
 <p class="muted">Vanskelighetsgrad</p>
 <div class="row">${Object.entries(LEVELS).map(([k,v])=>`<button class="${S.level===k?'':'ghost'}" data-level="${k}">${v.n}</button>`).join('')}</div>
