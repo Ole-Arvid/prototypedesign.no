@@ -589,7 +589,8 @@
   "kilder": "Wenche Spjelkavik, hovedfagsoppgave UiB 1997; Nordlandsmuseet; Nordlys, Arbeidet, VG og Aftenposten januar 1907; Store norske leksikon, «Menstadslaget»; lokalhistoriewiki.no, «Menstadslaget»; Per Ole Johansen, «Kampen om Menstadslaget», Arbeiderhistorie 1982, og «Menstadkonflikten 1931» (Tiden, 1977); Solveig Halvorsen, «Menstadslaget 60 år», Arbeiderhistorie 1991; Varden, Arbeiderbladet, Aftenposten og Nationen 9.6.1931; Arbeideren 22.12.1931; Porsgrunns Dagblad 21.12.1931. Aviser lest via Nasjonalbiblioteket.",
   "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Per Ole Johansen (1977, 1982); Solveig Halvorsen (1991); Norwegian newspapers June and December 1931 via the National Library of Norway.",
   "fliser": "lokal",
-  "lyd": "lyd/om-tur20.mp3"
+  "lyd": "lyd/om-tur20.mp3",
+  "lyd_en": "lyd/en/om-tur20.mp3"
  },
  {
   "id": "tur21",
@@ -615,6 +616,7 @@
   "fylke": "Agder",
   "kilder": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Sølvkisten stander i Hanekam (2004); Hodeløs rytter på Donafjell (2008); Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren; NGU; Kartverket. Bøkene er lest via Nasjonalbiblioteket.",
   "kilder_en": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Sølvkisten stander i Hanekam (2004); Hodeløs rytter på Donafjell (2008); Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren; NGU; Kartverket. The books were read via the National Library of Norway.",
-  "fliser": "lokal"
+  "lyd": "lyd/om-tur21.mp3",
+  "lyd_en": "lyd/en/om-tur21.mp3"
  }
 ]

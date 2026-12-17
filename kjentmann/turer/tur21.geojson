@@ -1688,7 +1688,9 @@
     "farge": "#b45309",
     "kilde": "Rundtur beregnet fra OpenStreetMap (routing.openstreetmap.de, gåprofil). Høyder fra Kartverket.",
     "intro": "En rundtur på rundt 5,6 kilometer fra Eydehavnmuseet, over Neskil bru, ut på Buøya og tilbake langs Bukkevika.",
-    "intro_en": "A circular walk of about 5.6 kilometres from the Eydehavn Museum, over Neskil bridge, out onto Buøya and back along Bukkevika."
+    "intro_en": "A circular walk of about 5.6 kilometres from the Eydehavn Museum, over Neskil bridge, out onto Buøya and back along Bukkevika.",
+    "lyd": "lyd/tur21.mp3",
+    "lyd_en": "lyd/en/tur21.mp3"
    }
   },
   {
@@ -1712,28 +1714,38 @@
       "tittel": "Hvordan går turen?",
       "tekst": "Dette er en rundtur på rundt 5,6 kilometer, med bare rundt 120 høydemeter til sammen. Regn med 2 til 2 og en halv time med stopp. Parker ved torget ved Coop Prix, eller ta buss 101 fra Arendal. Turen går nordover Nesgata til Neskil bru, østover forbi Stemmetjønn og Ulfsryggtjenna, ut på Buøya, og tilbake langs Bukkevika og industriområdet på Staksnes. Det meste er vei og gang- og sykkelvei, med sti på Buøya. Hold deg utenfor inngjerdede industriområder. Mange av postene merket Ekstra ligger et stykke unna, og passer best med bil eller sykkel.",
       "tittel_en": "How does the tour work?",
-      "tekst_en": "This is a circular walk of about 5.6 kilometres, with only about 120 metres of climbing in all. Allow 2 to 2 and a half hours with stops. Park at the square by Coop Prix, or take bus 101 from Arendal. The walk goes north along Nesgata to Neskil bridge, east past Stemmetjønn and Ulfsryggtjenna, out onto Buøya, and back along Bukkevika and the industrial area at Staksnes. Most of it is road and footpath, with a trail on Buøya. Keep out of fenced industrial areas. Many of the posts marked Extra lie some way off and suit a car or bike best."
+      "tekst_en": "This is a circular walk of about 5.6 kilometres, with only about 120 metres of climbing in all. Allow 2 to 2 and a half hours with stops. Park at the square by Coop Prix, or take bus 101 from Arendal. The walk goes north along Nesgata to Neskil bridge, east past Stemmetjønn and Ulfsryggtjenna, out onto Buøya, and back along Bukkevika and the industrial area at Staksnes. Most of it is road and footpath, with a trail on Buøya. Keep out of fenced industrial areas. Many of the posts marked Extra lie some way off and suit a car or bike best.",
+      "lyd": "lyd/t21-01_1.mp3",
+      "lyd_en": "lyd/en/t21-01_1.mp3"
      },
      {
       "tittel": "Eydehavn før Eydehavn",
       "tekst": "Ved folketellinga i 1900 bodde det 176 mennesker fast på Nes, mest kvinner og barn. 226 var registrert som hjemmehørende. Mennene var til sjøs eller i Amerika og sendte penger hjem. Da Nes bedehus ble bygd i 1906, ble 375 dollar samlet inn blant Nes-folk i USA. Nes var uten veiforbindelse, og alt gikk sjøveien. Jorda var skrinn og ga lite. Trygve Næss var odelsgutt på Nes-gården og regnet med at han måtte til sjøs eller til Amerika. Men like etter konfirmasjonen i 1911 fikk han jobb som den første ansatte ved det som skulle bli Nitriden. Hver morgen hentet han den franske direktøren på Grand hotell i Arendal med motorbåt.",
       "tittel_en": "Eydehavn before Eydehavn",
-      "tekst_en": "At the census of 1900, 176 people lived permanently at Nes, mostly women and children. 226 were registered as belonging here. The men were at sea or in America and sent money home. When the Nes prayer house was built in 1906, 375 dollars were collected among Nes people in the USA. Nes had no road connection, and everything went by sea. The soil was thin and gave little. Trygve Næss was heir to the Nes farm and expected to go to sea or to America. But just after his confirmation in 1911 he got a job as the first employee of what would become Nitriden. Every morning he fetched the French director from the Grand Hotel in Arendal by motorboat."
+      "tekst_en": "At the census of 1900, 176 people lived permanently at Nes, mostly women and children. 226 were registered as belonging here. The men were at sea or in America and sent money home. When the Nes prayer house was built in 1906, 375 dollars were collected among Nes people in the USA. Nes had no road connection, and everything went by sea. The soil was thin and gave little. Trygve Næss was heir to the Nes farm and expected to go to sea or to America. But just after his confirmation in 1911 he got a job as the first employee of what would become Nitriden. Every morning he fetched the French director from the Grand Hotel in Arendal by motorboat.",
+      "lyd": "lyd/t21-01_2.mp3",
+      "lyd_en": "lyd/en/t21-01_2.mp3"
      },
      {
       "tittel": "Dåpen 12. juli 1913",
       "tekst": "Lørdag 12. juli 1913 la dampbåtene Eydehavn og Breivik ut fra Arendal med 400 gjester. Blant dem var amtmannen, en statsråd og landets skipsredere, som hadde landsmøte i byen. Det var franskmennene i Pechiney som hadde foreslått at stedet skulle hete etter Sam Eyde. Ved vannbassenget over Nitrid-tomta knuste Elly Eyde en sjampanjeflaske mot fjellet og døpte stedet Eydehavn, som et skip. Amtmann Sven Aarrestad holdt hovedtalen. Han var landets fremste avholdsmann og drakk ikke av sjampanjen. Det gjorde heller ikke de hundrevis av anleggsarbeiderne. De måtte se på fra brakkene og heiene rundt.",
       "tittel_en": "The christening on 12 July 1913",
-      "tekst_en": "On Saturday 12 July 1913 the steamers Eydehavn and Breivik left Arendal with 400 guests. Among them were the county governor, a government minister and the country's shipowners, who were holding their national meeting in town. It was the French company Pechiney that had proposed naming the place after Sam Eyde. At the water reservoir above the Nitrid site, Elly Eyde smashed a bottle of champagne against the rock and christened the place Eydehavn, like a ship. County governor Sven Aarrestad gave the main speech. He was the country's leading temperance man and drank none of the champagne. Nor did the hundreds of construction workers. They had to watch from the barracks and the hills around."
+      "tekst_en": "On Saturday 12 July 1913 the steamers Eydehavn and Breivik left Arendal with 400 guests. Among them were the county governor, a government minister and the country's shipowners, who were holding their national meeting in town. It was the French company Pechiney that had proposed naming the place after Sam Eyde. At the water reservoir above the Nitrid site, Elly Eyde smashed a bottle of champagne against the rock and christened the place Eydehavn, like a ship. County governor Sven Aarrestad gave the main speech. He was the country's leading temperance man and drank none of the champagne. Nor did the hundreds of construction workers. They had to watch from the barracks and the hills around.",
+      "lyd": "lyd/t21-01_3.mp3",
+      "lyd_en": "lyd/en/t21-01_3.mp3"
      },
      {
       "tittel": "Eydehavnsdialekten",
       "tekst": "Folk kom til Eydehavn fra bygdene rundt, særlig fra Holt og Nes Verk. Derfor har dialekten harde konsonanter, fløte og ikke fløde, slik det ellers er vanlig på Sørlandet. Men eydehavnsfolk skarrer på r-en, og sier hestå og kjellå som i Arendal. Mest kjent er at mange sier du der andre sier deg: Skal e komme hjem til du? Ungdom fra Eydehavn ble ledd av for dette på skolen i Arendal. Professor Helge Omdal mener det ikke er en feil, men en forenkling av språket, og at eydehavnsfolk kan være stolte. I dag er det vanlig blant unge helt vest til Lillesand. Hvor det startet, er usikkert. Professor Arne Torp plasserer det et sted mellom Tvedestrand og Eydehavn.",
       "tittel_en": "The Eydehavn dialect",
-      "tekst_en": "People came to Eydehavn from the villages around, especially from Holt and Nes Verk. That is why the dialect has hard consonants, unlike the soft ones usual elsewhere in the South. But Eydehavn people roll their r at the back of the throat, and say hestå and kjellå as in Arendal. Best known is that many say du, you, where others say deg, the object form. Young people from Eydehavn were laughed at for this at school in Arendal. Professor Helge Omdal says it is not an error but a simplification of the language, and that Eydehavn people can be proud. Today it is common among young people as far west as Lillesand. Where it began is uncertain. Professor Arne Torp places it somewhere between Tvedestrand and Eydehavn."
+      "tekst_en": "People came to Eydehavn from the villages around, especially from Holt and Nes Verk. That is why the dialect has hard consonants, unlike the soft ones usual elsewhere in the South. But Eydehavn people roll their r at the back of the throat, and say hestå and kjellå as in Arendal. Best known is that many say du, you, where others say deg, the object form. Young people from Eydehavn were laughed at for this at school in Arendal. Professor Helge Omdal says it is not an error but a simplification of the language, and that Eydehavn people can be proud. Today it is common among young people as far west as Lillesand. Where it began is uncertain. Professor Arne Torp places it somewhere between Tvedestrand and Eydehavn.",
+      "lyd": "lyd/t21-01_4.mp3",
+      "lyd_en": "lyd/en/t21-01_4.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); lokalhistoriewiki.no, «Eydehavn»; VisitNorway, Eydehavn museum"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); lokalhistoriewiki.no, «Eydehavn»; VisitNorway, Eydehavn museum",
+    "lyd": "lyd/t21-01.mp3",
+    "lyd_en": "lyd/en/t21-01.mp3"
    }
   },
   {
@@ -1757,22 +1769,30 @@
       "tittel": "Rallarne og lensmannen",
       "tekst": "Arbeidet ble gjort med minebor, feisel, spett, hakke og spade, i arbeidslag med en bas. De svenske rallarne satte tonen. En av dem skal ha sagt til ingeniøren: Når jeg arbetar, så arbetar jag, og når jag dricker, så dricker jag. En jul fikk rallarne en tønne med 400 liter brennevin fra Danmark, og kjøpte alle parafinkannene i landhandelen for å dele den. Lensmann Guttorm Fløistad oppsøkte dem i brakka og ba dem være snille gutter. Svaret var: Det kan lensmannen vara forvissat om. Lensmannen skal få julfred. Og løftet holdt. Den senere statsministeren Oscar Torp var også anleggsarbeider her et års tid.",
       "tittel_en": "The navvies and the sheriff",
-      "tekst_en": "The work was done with rock drills, sledgehammers, crowbars, picks and shovels, in teams led by a foreman. The Swedish navvies set the tone. One of them is said to have told the engineer: When I work, I work, and when I drink, I drink. One Christmas the navvies got a barrel of 400 litres of spirits from Denmark, and bought every paraffin can in the village shop to share it out. Sheriff Guttorm Fløistad visited them in the barracks and asked them to behave. The answer was: The sheriff can be sure of that. The sheriff shall have his Christmas peace. And the promise held. The later prime minister Oscar Torp also worked on the construction here for about a year."
+      "tekst_en": "The work was done with rock drills, sledgehammers, crowbars, picks and shovels, in teams led by a foreman. The Swedish navvies set the tone. One of them is said to have told the engineer: When I work, I work, and when I drink, I drink. One Christmas the navvies got a barrel of 400 litres of spirits from Denmark, and bought every paraffin can in the village shop to share it out. Sheriff Guttorm Fløistad visited them in the barracks and asked them to behave. The answer was: The sheriff can be sure of that. The sheriff shall have his Christmas peace. And the promise held. The later prime minister Oscar Torp also worked on the construction here for about a year.",
+      "lyd": "lyd/t21-02_1.mp3",
+      "lyd_en": "lyd/en/t21-02_1.mp3"
      },
      {
       "tittel": "Statsministeren som nesten ble truffet",
       "tekst": "Gunnar Knudsen var født på Saltrød, like vest for Neskilen. Hver sommer seilte han gjennom Tromøysund. Sommeren 1912 drev båten hans mot Staksnes akkurat da det gikk av en ekstra stor salve. Steinspruten gikk mot båten, men Knudsen slapp med en kraftig sjøsprøyt. Året etter ble han statsminister.",
       "tittel_en": "The prime minister who was nearly hit",
-      "tekst_en": "Gunnar Knudsen was born at Saltrød, just west of Neskilen. Every summer he sailed through Tromøysund. In the summer of 1912 his boat drifted towards Staksnes just as an extra large blast went off. Flying rock headed for the boat, but Knudsen escaped with a heavy splash of sea water. The year after he became prime minister."
+      "tekst_en": "Gunnar Knudsen was born at Saltrød, just west of Neskilen. Every summer he sailed through Tromøysund. In the summer of 1912 his boat drifted towards Staksnes just as an extra large blast went off. Flying rock headed for the boat, but Knudsen escaped with a heavy splash of sea water. The year after he became prime minister.",
+      "lyd": "lyd/t21-02_2.mp3",
+      "lyd_en": "lyd/en/t21-02_2.mp3"
      },
      {
       "tittel": "Kinoen i brakka",
       "tekst": "Kinoen var en trekkfull brakke ved torget, flyttet fra Nitriden i 1914. Det var kino onsdag og søndag, 30 øre for voksne og 10 øre for barn. Når strømmen gikk, fikk publikum pengene tilbake. Lønningssjef Lars Grooss hadde politimyndighet og lærte seg å roe ned gemyttene på lørdagsfestene. En gang kom en mann med en ponni som skulle kunne snakke og telle. Han kunne ikke betale for lokalet, og ponnien ble låst inne på kjøkkenet til det ble så mye spetakkel at han fikk den tilbake.",
       "tittel_en": "The cinema in the barracks",
-      "tekst_en": "The cinema was a draughty barracks by the square, moved from Nitriden in 1914. There were films on Wednesdays and Sundays, 30 øre for adults and 10 øre for children. When the power failed, the audience got their money back. Paymaster Lars Grooss had police authority and learned to calm tempers at the Saturday parties. Once a man came with a pony that could supposedly talk and count. He could not pay for the hall, and the pony was locked in the kitchen until there was so much uproar that he got it back."
+      "tekst_en": "The cinema was a draughty barracks by the square, moved from Nitriden in 1914. There were films on Wednesdays and Sundays, 30 øre for adults and 10 øre for children. When the power failed, the audience got their money back. Paymaster Lars Grooss had police authority and learned to calm tempers at the Saturday parties. Once a man came with a pony that could supposedly talk and count. He could not pay for the hall, and the pony was locked in the kitchen until there was so much uproar that he got it back.",
+      "lyd": "lyd/t21-02_3.mp3",
+      "lyd_en": "lyd/en/t21-02_3.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013)"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013)",
+    "lyd": "lyd/t21-02.mp3",
+    "lyd_en": "lyd/en/t21-02.mp3"
    }
   },
   {
@@ -1796,22 +1816,30 @@
       "tittel": "Gamle veier: sjøveien, Postvegen og hulveiene",
       "tekst": "Nes hadde ingen vei. Til dåpen i 1913 kom 400 gjester med dampbåt fra Arendal, for det var eneste mulighet. Den store landeveien gikk lenger inn i landet. Posten mellom Oslo og Stavanger ble ført av ryttere fra 1650, og fra 1797 til 1805 ble Postvegen bygd om til kjørevei gjennom Aust-Agder, med postgarder der hestene ble byttet. En bit av Postvegen er registrert som kulturminne rundt 5 kilometer nordvest for her. Rundt 2,7 kilometer nordvest ligger to hulveier som møtes, med en gravhaug imellom. Malmen fra gruvene ble fraktet på malmveier ned til brygger, og videre med skute.",
       "tittel_en": "Old roads: the sea route, the Post Road and the sunken roads",
-      "tekst_en": "Nes had no road. For the christening in 1913, 400 guests came by steamer from Arendal, as that was the only way. The main road ran further inland. The mail between Oslo and Stavanger was carried by riders from 1650, and from 1797 to 1805 the Post Road was rebuilt as a carriage road through Aust-Agder, with post farms where the horses were changed. A section of the Post Road is recorded as a heritage site about 5 kilometres north-west of here. About 2.7 kilometres north-west lie two sunken roads that meet, with a burial mound between them. Ore from the mines was carried on ore tracks down to jetties, and on by ship."
+      "tekst_en": "Nes had no road. For the christening in 1913, 400 guests came by steamer from Arendal, as that was the only way. The main road ran further inland. The mail between Oslo and Stavanger was carried by riders from 1650, and from 1797 to 1805 the Post Road was rebuilt as a carriage road through Aust-Agder, with post farms where the horses were changed. A section of the Post Road is recorded as a heritage site about 5 kilometres north-west of here. About 2.7 kilometres north-west lie two sunken roads that meet, with a burial mound between them. Ore from the mines was carried on ore tracks down to jetties, and on by ship.",
+      "lyd": "lyd/t21-03_1.mp3",
+      "lyd_en": "lyd/en/t21-03_1.mp3"
      },
      {
       "tittel": "Krigen: sabotørene på Kasteheia",
       "tekst": "Sabotørene hadde ligget i telt ved et lite vann i skogen nær Neskil bru. Kvelden 20. november 1943 gikk de over brua og gjennom Nesgata mot Smelteverket. Etterpå løp de samme vei tilbake. Allerede før de var ved brua, hørte de det første smellet. De satte seg på Kasteheia over brua og så en ildsøyle på over 10 meter stige mot himmelen. Så forsvant de innover i Austre Moland. Hele historien hører du ved Tidsmaskin-punktet på Staksnes.",
       "tittel_en": "The war: the saboteurs on Kasteheia",
-      "tekst_en": "The saboteurs had camped by a small lake in the woods near Neskil bridge. On the evening of 20 November 1943 they crossed the bridge and walked through Nesgata towards the smelting works. Afterwards they ran back the same way. Before they reached the bridge they heard the first bang. They sat down on Kasteheia above the bridge and watched a column of fire more than 10 metres high rise into the sky. Then they disappeared inland into Austre Moland. You can hear the whole story at the Time machine point at Staksnes."
+      "tekst_en": "The saboteurs had camped by a small lake in the woods near Neskil bridge. On the evening of 20 November 1943 they crossed the bridge and walked through Nesgata towards the smelting works. Afterwards they ran back the same way. Before they reached the bridge they heard the first bang. They sat down on Kasteheia above the bridge and watched a column of fire more than 10 metres high rise into the sky. Then they disappeared inland into Austre Moland. You can hear the whole story at the Time machine point at Staksnes.",
+      "lyd": "lyd/t21-03_2.mp3",
+      "lyd_en": "lyd/en/t21-03_2.mp3"
      },
      {
       "tittel": "Skuter og eik",
       "tekst": "Allerede på 1500-tallet kom hollandske skuter hit etter eiketømmer. Tømmer ble trolig fløtet fra skogene i Austre Moland og Holt gjennom Rånene og ut i Neskilen. Senere ble det bygd skuter rundt Neskilen. Det var verft på Saltrød, på Frisøya, på Helle og på Snekkenes, like ved brua her. I 1865 oppga 90 personer i Stokken at de var skipstømmermenn. Seilskutetida tok slutt med krakket i Arendal i 1886.",
       "tittel_en": "Ships and oak",
-      "tekst_en": "As early as the 1500s Dutch ships came here for oak timber. Timber was probably floated from the forests of Austre Moland and Holt through Rånene and out into Neskilen. Later, ships were built around Neskilen. There were shipyards at Saltrød, on Frisøya, at Helle and at Snekkenes, right by the bridge here. In 1865, 90 people in Stokken gave their trade as ship's carpenter. The age of sail ended with the Arendal crash of 1886."
+      "tekst_en": "As early as the 1500s Dutch ships came here for oak timber. Timber was probably floated from the forests of Austre Moland and Holt through Rånene and out into Neskilen. Later, ships were built around Neskilen. There were shipyards at Saltrød, on Frisøya, at Helle and at Snekkenes, right by the bridge here. In 1865, 90 people in Stokken gave their trade as ship's carpenter. The age of sail ended with the Arendal crash of 1886.",
+      "lyd": "lyd/t21-03_3.mp3",
+      "lyd_en": "lyd/en/t21-03_3.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Riksantikvaren, Kulturminnesøk, lokalitet 243543; Riksantikvaren, Kulturminnesøk, lokalitet 170383"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Riksantikvaren, Kulturminnesøk, lokalitet 243543; Riksantikvaren, Kulturminnesøk, lokalitet 170383",
+    "lyd": "lyd/t21-03.mp3",
+    "lyd_en": "lyd/en/t21-03.mp3"
    }
   },
   {
@@ -1835,16 +1863,22 @@
       "tittel": "Krigen: radioene og avisa skrevet for hånd",
       "tekst": "I 1941 ble alle radioer på Eydehavn inndratt og låst inne på skolen. Gjerulf Henriksen, maskinvakt på Nitriden, bygde i hemmelighet 20 kortbølgemottakere. Thorleif Landgren tok imot nyhetene fra London og skrev dem i en illegal avis for hånd, som gikk fra hånd til hånd på fabrikkene. Da mistanken falt på ham, gjemte han seg i flere uker i Hesthagheia og ble alvorlig syk. En ung jente, Hildur Helle, bar mat til ham. Hun var datter av Gjerulf Henriksen. Landgren kom seg til Sverige i 1944. En dag så Henriksens sønn på 10 år at tyskerne satte opp et rart apparat på torget. Faren forsto at det var et lytteapparat som kunne avsløre hvem som hadde radio, og syklet rundt og varslet alle som hadde radio.",
       "tittel_en": "The war: the radios and the handwritten newspaper",
-      "tekst_en": "In 1941 all radios in Eydehavn were confiscated and locked in a room at the school. Gjerulf Henriksen, a machine attendant at Nitriden, secretly built 20 short-wave receivers. Thorleif Landgren received the news from London and wrote it into a handwritten illegal newspaper that passed from hand to hand in the factories. When suspicion fell on him, he hid for weeks in Hesthagheia and fell seriously ill. A young girl, Hildur Helle, brought him food. She was Gjerulf Henriksen's daughter. Landgren escaped to Sweden in 1944. One day Henriksen's 10-year-old son saw the Germans setting up a strange device on the square. His father realised it was a listening device that could reveal who had a radio, and cycled round to warn everyone who had a radio."
+      "tekst_en": "In 1941 all radios in Eydehavn were confiscated and locked in a room at the school. Gjerulf Henriksen, a machine attendant at Nitriden, secretly built 20 short-wave receivers. Thorleif Landgren received the news from London and wrote it into a handwritten illegal newspaper that passed from hand to hand in the factories. When suspicion fell on him, he hid for weeks in Hesthagheia and fell seriously ill. A young girl, Hildur Helle, brought him food. She was Gjerulf Henriksen's daughter. Landgren escaped to Sweden in 1944. One day Henriksen's 10-year-old son saw the Germans setting up a strange device on the square. His father realised it was a listening device that could reveal who had a radio, and cycled round to warn everyone who had a radio.",
+      "lyd": "lyd/t21-04_1.mp3",
+      "lyd_en": "lyd/en/t21-04_1.mp3"
      },
      {
       "tittel": "Krigen: Milorg ved Åbelviktjernet",
       "tekst": "Milorg-gruppa på Eydehavn kom i gang sommeren 1944, med Sigvald Gjennestad som leder. Ingenting måtte skrives ned. De hadde våpeninstruksjon i et lokale mellom Nitriden og Smelteverket, og skjøt med Sten-gun ved Åbelviktjernet, like nord for her. Hovedoppgaven var å følge med på alt tyskerne gjorde rundt fabrikkene. Etter freden 8. mai 1945 arresterte gruppa NS-medlemmene og avvæpnet de tyske styrkene på Eydehavn.",
       "tittel_en": "The war: Milorg at Åbelviktjernet",
-      "tekst_en": "The Milorg resistance group in Eydehavn started in the summer of 1944, led by Sigvald Gjennestad. Nothing was to be written down. They had weapons training in a room between Nitriden and the smelting works, and fired Sten guns at Åbelviktjernet, just north of here. Their main task was to watch everything the Germans did around the factories. After the peace on 8 May 1945 the group arrested the local Nazi party members and disarmed the German forces in Eydehavn."
+      "tekst_en": "The Milorg resistance group in Eydehavn started in the summer of 1944, led by Sigvald Gjennestad. Nothing was to be written down. They had weapons training in a room between Nitriden and the smelting works, and fired Sten guns at Åbelviktjernet, just north of here. Their main task was to watch everything the Germans did around the factories. After the peace on 8 May 1945 the group arrested the local Nazi party members and disarmed the German forces in Eydehavn.",
+      "lyd": "lyd/t21-04_2.mp3",
+      "lyd_en": "lyd/en/t21-04_2.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); VisitNorway, Sykkeltur Arendal–Eydehavn–Buøya"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); VisitNorway, Sykkeltur Arendal–Eydehavn–Buøya",
+    "lyd": "lyd/t21-04.mp3",
+    "lyd_en": "lyd/en/t21-04.mp3"
    }
   },
   {
@@ -1868,16 +1902,22 @@
       "tittel": "Gruver og gull: malm til kanoner i Grenland",
       "tekst": "Malmen ble funnet rundt 1650, og drifta kom i gang på slutten av 1600-tallet. Bolvig og Fossum jernverk i Grenland eide de fleste gruvene. Fossum verk støpte kanoner, og i 1704 ble det skrevet at Arendals-malmen ga kanoner som var like tynne som av metall og holdt prøven. Malmen ble seilt til Skien av faste jakteskippere. De største gruvene var Mørfjær og Gamle Aslak. Mørfjær-gruva nådde 226 meter ned og ga rundt 180 000 tonn malm, Aslak rundt 70 000. Drifta sluttet i 1867. I 1737 ble berget fortsatt sprengt ved å tenne bål og knuse det sprukne fjellet. Gull er ikke registrert her. Det nærmeste registrerte gullfunnet i Norges geologiske undersøkelses database er ved Natvik, rundt 12 kilometer sørvest.",
       "tittel_en": "Mines and gold: ore for cannons in Grenland",
-      "tekst_en": "The ore was found around 1650, and mining began at the end of the 1600s. The Bolvig and Fossum ironworks in Grenland owned most of the mines. Fossum cast cannons, and in 1704 it was written that the Arendal ore made cannons as thin as bronze ones that passed the test. The ore was sailed to Skien by regular skippers. The largest mines were Mørfjær and Gamle Aslak. The Mørfjær mine went 226 metres deep and yielded about 180,000 tonnes of ore, Aslak about 70,000. Mining ended in 1867. In 1737 the rock was still broken by lighting fires on it and smashing the cracked stone. No gold is recorded here. The nearest gold recorded in the Geological Survey of Norway's database is at Natvik, about 12 kilometres south-west."
+      "tekst_en": "The ore was found around 1650, and mining began at the end of the 1600s. The Bolvig and Fossum ironworks in Grenland owned most of the mines. Fossum cast cannons, and in 1704 it was written that the Arendal ore made cannons as thin as bronze ones that passed the test. The ore was sailed to Skien by regular skippers. The largest mines were Mørfjær and Gamle Aslak. The Mørfjær mine went 226 metres deep and yielded about 180,000 tonnes of ore, Aslak about 70,000. Mining ended in 1867. In 1737 the rock was still broken by lighting fires on it and smashing the cracked stone. No gold is recorded here. The nearest gold recorded in the Geological Survey of Norway's database is at Natvik, about 12 kilometres south-west.",
+      "lyd": "lyd/t21-05_1.mp3",
+      "lyd_en": "lyd/en/t21-05_1.mp3"
      },
      {
       "tittel": "Geologi: skarn, jern og granat",
       "tekst": "Malmen i Neskilen er skarn, en blanding av jernmalm, kalk og granater. Den ble dannet da varme væsker trengte inn i kalkrike lag dypt nede i jordskorpa. Malmen fra Arendals-feltet var magnetitt, magnetisk jernstein, og ble regnet som lett å smelte og god til smijern. På Nes var det også en egen granatgruve, oppdaget før 1785 og drevet til 1837. Granatene ble brukt som tilsats i masovnene, fordi de hjalp slagget å skille seg fra jernet.",
       "tittel_en": "Geology: skarn, iron and garnet",
-      "tekst_en": "The ore in Neskilen is skarn, a mixture of iron ore, lime and garnets. It formed when hot fluids forced their way into lime-rich layers deep in the earth's crust. The ore of the Arendal field was magnetite, magnetic iron stone, and was considered easy to smelt and good for wrought iron. At Nes there was also a garnet mine of its own, discovered before 1785 and worked until 1837. The garnets were added in the blast furnaces, because they helped the slag separate from the iron."
+      "tekst_en": "The ore in Neskilen is skarn, a mixture of iron ore, lime and garnets. It formed when hot fluids forced their way into lime-rich layers deep in the earth's crust. The ore of the Arendal field was magnetite, magnetic iron stone, and was considered easy to smelt and good for wrought iron. At Nes there was also a garnet mine of its own, discovered before 1785 and worked until 1837. The garnets were added in the blast furnaces, because they helped the slag separate from the iron.",
+      "lyd": "lyd/t21-05_2.mp3",
+      "lyd_en": "lyd/en/t21-05_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224696; Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Helge Røed, Eydehavn – fortellinger om et industristed (2013); NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224696; Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Helge Røed, Eydehavn – fortellinger om et industristed (2013); NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t21-05.mp3",
+    "lyd_en": "lyd/en/t21-05.mp3"
    }
   },
   {
@@ -1901,22 +1941,30 @@
       "tittel": "Krigen: flukten i pram fra Buøya",
       "tekst": "Ingeniør Gudmund Heggstad på Nitriden var informant for motstandsbevegelsen. Han og kona bodde her på Buøya. Da både tyskerne og de norske nazistene fattet mistanke, rodde de i en pram over til Nedre Gartha. Derfra fikk de hjelp av en gruppe i Arendal som fikk ettersøkte folk ut av landet, og kom seg trygt til Sverige.",
       "tittel_en": "The war: the escape by rowing boat from Buøya",
-      "tekst_en": "Engineer Gudmund Heggstad at Nitriden was an informant for the resistance. He and his wife lived here on Buøya. When both the Germans and the Norwegian Nazis became suspicious, they rowed a small boat over to Nedre Gartha. From there a group in Arendal that smuggled wanted people out of the country helped them, and they reached Sweden safely."
+      "tekst_en": "Engineer Gudmund Heggstad at Nitriden was an informant for the resistance. He and his wife lived here on Buøya. When both the Germans and the Norwegian Nazis became suspicious, they rowed a small boat over to Nedre Gartha. From there a group in Arendal that smuggled wanted people out of the country helped them, and they reached Sweden safely.",
+      "lyd": "lyd/t21-06_1.mp3",
+      "lyd_en": "lyd/en/t21-06_1.mp3"
      },
      {
       "tittel": "Gruver: Lykkelig fangst",
       "tekst": "Også på Buøya ble det drevet etter jernmalm. På sørspissen lå fire synker. Den største het Lykkelig fangst og hadde en åpning på 10 ganger 20 meter. I dag er de fleste fylt igjen med industriavfall fra Eydehavn. På nordspissen ligger tre små synker. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
       "tittel_en": "Mines: Lucky Catch",
-      "tekst_en": "Iron ore was mined on Buøya too. At the southern tip there were four pits. The largest was called Lykkelig fangst, Lucky Catch, and had an opening of 10 by 20 metres. Today most of them are filled with industrial waste from Eydehavn. At the northern tip there are three small pits. Never enter old mine workings, and keep away from open shafts and prospecting pits."
+      "tekst_en": "Iron ore was mined on Buøya too. At the southern tip there were four pits. The largest was called Lykkelig fangst, Lucky Catch, and had an opening of 10 by 20 metres. Today most of them are filled with industrial waste from Eydehavn. At the northern tip there are three small pits. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
+      "lyd": "lyd/t21-06_2.mp3",
+      "lyd_en": "lyd/en/t21-06_2.mp3"
      },
      {
       "tittel": "Øksa som kom med ballasten",
       "tekst": "I Tromøysundet, like ved Åmdalsøyra, er det funnet en holkøks fra bronsealderen sammen med ballastflint. Trolig kom den hit med ballast fra Danmark. Seilskutene tok inn sand og stein som ballast når de seilte uten last, og dumpet det når de skulle laste tømmer.",
       "tittel_en": "The axe that came with the ballast",
-      "tekst_en": "In Tromøysundet, near Åmdalsøyra, a Bronze Age socketed axe has been found together with ballast flint. It probably came here with ballast from Denmark. The sailing ships took on sand and stone as ballast when sailing empty, and dumped it when they were to load timber."
+      "tekst_en": "In Tromøysundet, near Åmdalsøyra, a Bronze Age socketed axe has been found together with ballast flint. It probably came here with ballast from Denmark. The sailing ships took on sand and stone as ballast when sailing empty, and dumped it when they were to load timber.",
+      "lyd": "lyd/t21-06_3.mp3",
+      "lyd_en": "lyd/en/t21-06_3.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Riksantikvaren, Kulturminnesøk, lokalitet 224701; Riksantikvaren, Kulturminnesøk, lokalitet 284244"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Riksantikvaren, Kulturminnesøk, lokalitet 224701; Riksantikvaren, Kulturminnesøk, lokalitet 284244",
+    "lyd": "lyd/t21-06.mp3",
+    "lyd_en": "lyd/en/t21-06.mp3"
    }
   },
   {
@@ -1940,22 +1988,30 @@
       "tittel": "Sam Eyde og franskmennene",
       "tekst": "Sam Eyde ble født i Arendal i 1866, i sjøfartsbyens storhetstid. Han grunnla Norsk Hydro og Elkem og bygde industristedene Notodden, Rjukan, Tyssedal og Eydehavn. Nitriden var et fransk-norsk samarbeid med Pechiney. Franskmennene fikk aksjemajoriteten og tok styringa, og Eyde ble utmanøvrert. Å kalle stedet opp etter ham var ment som et plaster på såret. Fram til 1947 var Eydehavn og Tyssedal til sammen Norges største aluminiumsprodusent.",
       "tittel_en": "Sam Eyde and the French",
-      "tekst_en": "Sam Eyde was born in Arendal in 1866, in the shipping town's golden age. He founded Norsk Hydro and Elkem and built the industrial towns of Notodden, Rjukan, Tyssedal and Eydehavn. Nitriden was a French-Norwegian partnership with Pechiney. The French got the majority of shares and took control, and Eyde was outmanoeuvred. Naming the place after him was meant as a consolation. Until 1947 Eydehavn and Tyssedal together were Norway's largest aluminium producer."
+      "tekst_en": "Sam Eyde was born in Arendal in 1866, in the shipping town's golden age. He founded Norsk Hydro and Elkem and built the industrial towns of Notodden, Rjukan, Tyssedal and Eydehavn. Nitriden was a French-Norwegian partnership with Pechiney. The French got the majority of shares and took control, and Eyde was outmanoeuvred. Naming the place after him was meant as a consolation. Until 1947 Eydehavn and Tyssedal together were Norway's largest aluminium producer.",
+      "lyd": "lyd/t21-07_1.mp3",
+      "lyd_en": "lyd/en/t21-07_1.mp3"
      },
      {
       "tittel": "Støvet i ovnshusene",
       "tekst": "Arbeidet i ovnshusene var tungt og støvete. Allerede i 1928 påla tilsynet Smelteverket å bedre støvforholdene. Først i 1938 ble 32 arbeidere røntgenundersøkt for silikose, steinstøvlunge, og da ble sykdommen ikke funnet. Senere ble det påvist silikose ved verket, også langt fremskredne tilfeller. Det ligger fortsatt forurensning i sjøbunnen her etter fabrikkene, og deler av vika er dekket til.",
       "tittel_en": "The dust in the furnace halls",
-      "tekst_en": "Work in the furnace halls was heavy and dusty. As early as 1928 the inspectorate ordered the smelting works to improve the dust conditions. Only in 1938 were 32 workers X-rayed for silicosis, stone dust lung, and then the disease was not found. Later silicosis was confirmed at the works, including advanced cases. Pollution from the factories still lies in the seabed here, and parts of the bay have been capped."
+      "tekst_en": "Work in the furnace halls was heavy and dusty. As early as 1928 the inspectorate ordered the smelting works to improve the dust conditions. Only in 1938 were 32 workers X-rayed for silicosis, stone dust lung, and then the disease was not found. Later silicosis was confirmed at the works, including advanced cases. Pollution from the factories still lies in the seabed here, and parts of the bay have been capped.",
+      "lyd": "lyd/t21-07_2.mp3",
+      "lyd_en": "lyd/en/t21-07_2.mp3"
      },
      {
       "tittel": "Krigen: Eydehavn under okkupasjonen",
       "tekst": "9. og 10. april 1940 flyktet kvinner og barn fra Eydehavn i frykt for at britene skulle bombe fabrikkene. Mennene ble igjen for å holde hjulene i gang. Tyskerne tok over fabrikkene og stedet, og skolen ble kvarter for soldatene. Sommeren 1941 var 250 tyske soldater stasjonert her, nær en fjerdedel av folket på stedet. Rundt Nitriden sto en vakt på 35 mann med hunder og flomlys. Arbeiderne gjorde det de kunne for å sabotere i det stille. Det ble nærmest regnet som en god nordmanns plikt å hive en jernstump i ovnsbadet.",
       "tittel_en": "The war: Eydehavn under occupation",
-      "tekst_en": "On 9 and 10 April 1940 women and children fled Eydehavn, fearing the British would bomb the factories. The men stayed to keep the wheels turning. The Germans took over the factories and the village, and the school became soldiers' quarters. In the summer of 1941, 250 German soldiers were stationed here, almost a quarter of the people in the place. Around Nitriden stood a guard of 35 men with dogs and floodlights. The workers did what they could to sabotage quietly. Throwing a lump of iron into the furnace bath was almost seen as a good Norwegian's duty."
+      "tekst_en": "On 9 and 10 April 1940 women and children fled Eydehavn, fearing the British would bomb the factories. The men stayed to keep the wheels turning. The Germans took over the factories and the village, and the school became soldiers' quarters. In the summer of 1941, 250 German soldiers were stationed here, almost a quarter of the people in the place. Around Nitriden stood a guard of 35 men with dogs and floodlights. The workers did what they could to sabotage quietly. Throwing a lump of iron into the furnace bath was almost seen as a good Norwegian's duty.",
+      "lyd": "lyd/t21-07_3.mp3",
+      "lyd_en": "lyd/en/t21-07_3.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); lokalhistoriewiki.no, «Arendal Smelteverk»; Store norske leksikon, «Det Norske Nitridaktieselskap»; Store norske leksikon, «Sam Eyde»; Tidsskrift for Den norske legeforening 2006, «Da silikose ble påvist ved Arendal Smelteverk»"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); lokalhistoriewiki.no, «Arendal Smelteverk»; Store norske leksikon, «Det Norske Nitridaktieselskap»; Store norske leksikon, «Sam Eyde»; Tidsskrift for Den norske legeforening 2006, «Da silikose ble påvist ved Arendal Smelteverk»",
+    "lyd": "lyd/t21-07.mp3",
+    "lyd_en": "lyd/en/t21-07.mp3"
    }
   },
   {
@@ -1979,22 +2035,30 @@
       "tittel": "Sagn: futen på Strengereid",
       "tekst": "Like nord for Eydehavn ligger Strengereid. I 1365 er Strengereid skipreide nevnt, det første navngitte skipreidet på Agder. På gården er det en haug som heter Tinghaugen, og der lå en stor, flat stein. Sagnet sier at futen sto på steinen og forkynte kongens lov. En gang ble bøndene så sinte på ham at han rømte. De tok ham igjen i en bakke ved gården Langang i Holt, og kastet en stein så godt at han segnet død om. Til straff måtte bøndene bøte så mange kalveskinn som skulle til for å dekke en åker på Strengereid. Åkeren heter fortsatt Kalveskinnsåkeren. Sagnet ble fortalt av omgangsskolelærer Christian Reiersen til presten Andreas Faye i 1838.",
       "tittel_en": "Legend: the bailiff at Strengereid",
-      "tekst_en": "Just north of Eydehavn lies Strengereid. In 1365 the Strengereid ship district is mentioned, the first named ship district in Agder. On the farm there is a mound called Tinghaugen, the assembly mound, where a large flat stone lay. The legend says the bailiff stood on the stone and proclaimed the king's law. Once the farmers grew so angry with him that he fled. They caught him on a hill by the farm Langang in Holt, and threw a stone so well that he fell dead. As punishment the farmers had to pay as many calfskins as it took to cover a field at Strengereid. The field is still called Kalveskinnsåkeren, the calfskin field. The legend was told by the travelling teacher Christian Reiersen to the priest Andreas Faye in 1838."
+      "tekst_en": "Just north of Eydehavn lies Strengereid. In 1365 the Strengereid ship district is mentioned, the first named ship district in Agder. On the farm there is a mound called Tinghaugen, the assembly mound, where a large flat stone lay. The legend says the bailiff stood on the stone and proclaimed the king's law. Once the farmers grew so angry with him that he fled. They caught him on a hill by the farm Langang in Holt, and threw a stone so well that he fell dead. As punishment the farmers had to pay as many calfskins as it took to cover a field at Strengereid. The field is still called Kalveskinnsåkeren, the calfskin field. The legend was told by the travelling teacher Christian Reiersen to the priest Andreas Faye in 1838.",
+      "lyd": "lyd/t21-08_1.mp3",
+      "lyd_en": "lyd/en/t21-08_1.mp3"
      },
      {
       "tittel": "Mørnes, havna som forsvant",
       "tekst": "Allerede i 1601 omtales Mørnes som en av de store havnene i Aust-Agder, sammen med Arendal, Risør og Grimstad. Den lå trolig ved utløpet av Neskilen, der Skibvik på Saltrød er i dag. Fra 1611 til 1616 kom det mellom 30 og 40 skip hvert år, omtrent like mange som til Arendal. De lastet eik, ved og tømmer til Danmark. Rundt 1630 forsvinner Mørnes ut av tollregnskapene og ut av historien.",
       "tittel_en": "Mørnes, the harbour that vanished",
-      "tekst_en": "As early as 1601 Mørnes is mentioned as one of the great harbours of Aust-Agder, together with Arendal, Risør and Grimstad. It probably lay at the mouth of Neskilen, where Skibvik at Saltrød is today. From 1611 to 1616 between 30 and 40 ships came every year, about as many as to Arendal. They loaded oak, firewood and timber for Denmark. Around 1630 Mørnes disappears from the customs accounts and from history."
+      "tekst_en": "As early as 1601 Mørnes is mentioned as one of the great harbours of Aust-Agder, together with Arendal, Risør and Grimstad. It probably lay at the mouth of Neskilen, where Skibvik at Saltrød is today. From 1611 to 1616 between 30 and 40 ships came every year, about as many as to Arendal. They loaded oak, firewood and timber for Denmark. Around 1630 Mørnes disappears from the customs accounts and from history.",
+      "lyd": "lyd/t21-08_2.mp3",
+      "lyd_en": "lyd/en/t21-08_2.mp3"
      },
      {
       "tittel": "Røverhistorie: banksjefen fra Tromøya",
       "tekst": "Axel Herlofson ble født på Tromøya i 1845. Han ble en av Arendals største skipsredere og grunnla Arendals Privatbank i 1874. Banken stilte små krav til sikkerhet. Herlofson lånte seg selv og familien store summer, betalte gamle lån med nye, forfalsket garantier og raderte tall i bankens bøker. 28. september 1886 stengte banken. 2. oktober ble han arrestert på kaia i Kristiansand, på flukt mot utlandet med en veske med gull. Han fikk 6 års straffarbeid. Krakket rev med seg alle de fire bankene i Arendal, og byen mistet en tredjedel av formuen på litt over ett år. Det er historien om hvorfor Nes sto tomt for arbeid da Sam Eyde kom.",
       "tittel_en": "Robber story: the bank manager from Tromøya",
-      "tekst_en": "Axel Herlofson was born on Tromøya in 1845. He became one of Arendal's largest shipowners and founded Arendals Privatbank in 1874. The bank asked little security. Herlofson lent huge sums to himself and his family, paid old loans with new ones, forged guarantees and erased figures in the bank's books. On 28 September 1886 the bank closed. On 2 October he was arrested on the quay in Kristiansand, fleeing abroad with a bag of gold. He got 6 years' hard labour. The crash dragged down all four banks in Arendal, and the town lost a third of its wealth in little more than a year. It is part of the story of why Nes had no work when Sam Eyde came."
+      "tekst_en": "Axel Herlofson was born on Tromøya in 1845. He became one of Arendal's largest shipowners and founded Arendals Privatbank in 1874. The bank asked little security. Herlofson lent huge sums to himself and his family, paid old loans with new ones, forged guarantees and erased figures in the bank's books. On 28 September 1886 the bank closed. On 2 October he was arrested on the quay in Kristiansand, fleeing abroad with a bag of gold. He got 6 years' hard labour. The crash dragged down all four banks in Arendal, and the town lost a third of its wealth in little more than a year. It is part of the story of why Nes had no work when Sam Eyde came.",
+      "lyd": "lyd/t21-08_3.mp3",
+      "lyd_en": "lyd/en/t21-08_3.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Sølvkisten stander i Hanekam: 150 sagn fra Agder, Rogaland og Telemark (2004); Hodeløs rytter på Donafjell: 150 sagn og soger fra Sør-Norge (2008); Riksantikvaren, Kulturminnesøk, lokalitet 41416; Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Store norske leksikon, «Axel Nicolai Herlofson»; NHH Bulletin, «Lange skygger» (2012); DN, om aksjebrevet fra Arendals Privatbank"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Sølvkisten stander i Hanekam: 150 sagn fra Agder, Rogaland og Telemark (2004); Hodeløs rytter på Donafjell: 150 sagn og soger fra Sør-Norge (2008); Riksantikvaren, Kulturminnesøk, lokalitet 41416; Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Store norske leksikon, «Axel Nicolai Herlofson»; NHH Bulletin, «Lange skygger» (2012); DN, om aksjebrevet fra Arendals Privatbank",
+    "lyd": "lyd/t21-08.mp3",
+    "lyd_en": "lyd/en/t21-08.mp3"
    }
   },
   {
@@ -2016,7 +2080,9 @@
     "intro": "Åsen rett over sundet er Ospefjell på Tromøya, Sørlandets største øy. Øya var egen kommune fra 1878 til 1992. Tromøy kirke fra middelalderen var i gamle dager et viktig sjømerke.",
     "intro_en": "The ridge straight across the strait is Ospefjell on Tromøya, the largest island in Southern Norway. The island was a municipality of its own from 1878 to 1992. The medieval Tromøy church was once an important landmark for sailors.",
     "meny": [],
-    "kilde": "lokalhistoriewiki.no, «Tromøya»; Store norske leksikon, «Tromøy – sogn»; Kartverket"
+    "kilde": "lokalhistoriewiki.no, «Tromøya»; Store norske leksikon, «Tromøy – sogn»; Kartverket",
+    "lyd": "lyd/t21-u1.mp3",
+    "lyd_en": "lyd/en/t21-u1.mp3"
    }
   },
   {
@@ -2038,7 +2104,9 @@
     "intro": "Nord for Buøya ligger tre små holmer på rad med navn etter høytidene: Påskeholmen, Pinseholmen og Juleholmen.",
     "intro_en": "North of Buøya lie three small islets in a row named after the holidays: Påskeholmen, Pinseholmen and Juleholmen, Easter, Whitsun and Christmas.",
     "meny": [],
-    "kilde": "Kartverket, stedsnavn"
+    "kilde": "Kartverket, stedsnavn",
+    "lyd": "lyd/t21-u2.mp3",
+    "lyd_en": "lyd/en/t21-u2.mp3"
    }
   },
   {
@@ -2060,7 +2128,9 @@
     "intro": "I øst ser du over til Flostaøya. Under krigen bygde tyskerne et stort kystbatteri ved Kalvesund i Flosta. Det skulle trolig beskytte fabrikkene på Eydehavn, som var det viktigste målet i hele Arendals-området.",
     "intro_en": "To the east you look across to Flostaøya. During the war the Germans built a large coastal battery at Kalvesund in Flosta. It was probably meant to protect the factories in Eydehavn, the most important target in the whole Arendal area.",
     "meny": [],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Arendal kommune, sluttrapport registrering av krigsminner"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Arendal kommune, sluttrapport registrering av krigsminner",
+    "lyd": "lyd/t21-u3.mp3",
+    "lyd_en": "lyd/en/t21-u3.mp3"
    }
   },
   {
@@ -2082,7 +2152,9 @@
     "intro": "Lykta på Frisøya viser vei gjennom Tromøysundet. Navnet Frisøya kommer trolig fra de frisiske øyene utenfor Holland, fra tida da hollandske skuter kom etter eik. Sørlandsk søsterkake har trolig også hollandsk opphav, fra byen Soest.",
     "intro_en": "The light on Frisøya guides ships through Tromøysundet. The name Frisøya probably comes from the Frisian Islands off Holland, from the time when Dutch ships came for oak. The southern Norwegian søsterkake, sister cake, probably also has Dutch origins, from the town of Soest.",
     "meny": [],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Kartverket"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Kartverket",
+    "lyd": "lyd/t21-u4.mp3",
+    "lyd_en": "lyd/en/t21-u4.mp3"
    }
   },
   {
@@ -2107,22 +2179,30 @@
       "tittel": "⏳ Bli med tilbake i tid – på eydehavnsk",
       "tekst": "Det e lørdagskveld, 20. november 1943. Over Eydehavn e det mørkt. Alle vinduå e blendet. Tre karå kommer gåanes over Neskil bru og nerover Nesgata, i fulle britiske uniformer. Det e Edvard Tallaksen fra Kristiansand, Armand Trønnes og Birger Rasmussen, fra Kompani Linge. Dom hoppa ut i fallskjerm ved Nidelva for åtte daer sia, og har gått gjennom skauen med sprengstoff på ryggen. Rasmussen og Trønnes har banna over sørlandsheiene heile veien. Ved Smelteverket e det ingen vakt. Dom klipper seg gjennom nettinggjerdet og sprenger opp ei tredør til transformatorstasjonen. Inne sitter vaktmann Kristian Eriksen. Han spør åkke dom e. Sabotører i britisk teneste, svarer dom. Stasjonen skal sprenges. Mens dom fester sprengstoffet med magneter, ringer det inne i anlegget. Dom tror dom e oppdaga. Men Eriksen sier det bare e et signal fra kraftstasjonen på Bøylefoss. Dom tror'n. Eriksen blir slått i svime med en strømpe fylt med våt sand, bundet og slept ut av faresonen. Så setter dom tidsbryterne på ti minutter og springer. Før dom e tilbake ved brua, smeller det. Fra Kasteheia ser dom ei ildsøyle på over ti meter. Brannvesenet bruker seks timer på å slokke. Smelteverket står stille resten av krigen.",
       "tittel_en": "⏳ Step back in time",
-      "tekst_en": "It is Saturday evening, 20 November 1943. Over Eydehavn it is dark. Every window is blacked out. Three men come walking over Neskil bridge and down Nesgata, in full British uniform. They are Edvard Tallaksen from Kristiansand, Armand Trønnes and Birger Rasmussen, of Kompani Linge. They parachuted in by the Nidelva river eight days ago, and have walked through the forest with explosives on their backs. Rasmussen and Trønnes have cursed the southern hills all the way. At the smelting works there is no guard. They cut through the wire fence and blow open a wooden door into the transformer station. Inside sits the watchman Kristian Eriksen. He asks who they are. Saboteurs in British service, they answer. The station is to be blown up. While they fix the explosives with magnets, a bell rings inside the plant. They think they have been discovered. But Eriksen says it is only a signal from the power station at Bøylefoss. They believe him. Eriksen is knocked out with a sock filled with wet sand, tied up and dragged out of danger. Then they set the timers for ten minutes and run. Before they are back at the bridge, there is a bang. From Kasteheia they see a column of fire more than ten metres high. The fire brigade needs six hours to put it out. The smelting works stands still for the rest of the war."
+      "tekst_en": "It is Saturday evening, 20 November 1943. Over Eydehavn it is dark. Every window is blacked out. Three men come walking over Neskil bridge and down Nesgata, in full British uniform. They are Edvard Tallaksen from Kristiansand, Armand Trønnes and Birger Rasmussen, of Kompani Linge. They parachuted in by the Nidelva river eight days ago, and have walked through the forest with explosives on their backs. Rasmussen and Trønnes have cursed the southern hills all the way. At the smelting works there is no guard. They cut through the wire fence and blow open a wooden door into the transformer station. Inside sits the watchman Kristian Eriksen. He asks who they are. Saboteurs in British service, they answer. The station is to be blown up. While they fix the explosives with magnets, a bell rings inside the plant. They think they have been discovered. But Eriksen says it is only a signal from the power station at Bøylefoss. They believe him. Eriksen is knocked out with a sock filled with wet sand, tied up and dragged out of danger. Then they set the timers for ten minutes and run. Before they are back at the bridge, there is a bang. From Kasteheia they see a column of fire more than ten metres high. The fire brigade needs six hours to put it out. The smelting works stands still for the rest of the war.",
+      "lyd": "lyd/t21-tm_1.mp3",
+      "lyd_en": "lyd/en/t21-tm_1.mp3"
      },
      {
       "tittel": "Krigen: hvorfor Smelteverket?",
       "tekst": "Smelteverkets tekniske konsulent fra før krigen arbeidet nå i det britiske forsyningsdepartementet. Han visste hvor viktig SIKA var som slipemiddel for rustningsindustrien, og tok opp om verket kunne settes ut av spill. Bombing ble valgt bort, kanskje fordi folk bodde så tett inntil fabrikkene. Allerede i februar 1943 var et forsøk på vei. Ubåten Uredd skulle frakte seks agenter mot mål som blant annet smelteverket i Arendal, men gikk på en mine. Alle 34 om bord og de 6 agentene omkom. Kaptein Gunnar Halle, som hadde jobbet ved Smelteverket, laget kartskisser for det nye forsøket. Et nytt transformatoranlegg ble bestilt, men møtte så mange uforklarlige uhell at verket ikke kom i gang igjen før i 1945.",
       "tittel_en": "The war: why the smelting works?",
-      "tekst_en": "The smelting works' technical consultant from before the war now worked in the British Ministry of Supply. He knew how important SIKA was as an abrasive for the arms industry, and raised the question of putting the works out of action. Bombing was ruled out, perhaps because people lived so close to the factories. A first attempt was already under way in February 1943. The submarine Uredd was to carry six agents towards targets that included the smelting works at Arendal, but struck a mine. All 34 on board and the 6 agents were lost. Captain Gunnar Halle, who had worked at the smelting works, drew maps for the new attempt. A new transformer was ordered, but met so many unexplained mishaps that the works did not restart until 1945."
+      "tekst_en": "The smelting works' technical consultant from before the war now worked in the British Ministry of Supply. He knew how important SIKA was as an abrasive for the arms industry, and raised the question of putting the works out of action. Bombing was ruled out, perhaps because people lived so close to the factories. A first attempt was already under way in February 1943. The submarine Uredd was to carry six agents towards targets that included the smelting works at Arendal, but struck a mine. All 34 on board and the 6 agents were lost. Captain Gunnar Halle, who had worked at the smelting works, drew maps for the new attempt. A new transformer was ordered, but met so many unexplained mishaps that the works did not restart until 1945.",
+      "lyd": "lyd/t21-tm_2.mp3",
+      "lyd_en": "lyd/en/t21-tm_2.mp3"
      },
      {
       "tittel": "Krigen: hva skjedde med dem?",
       "tekst": "Sabotørene kom seg til Oslo til fots. Tallaksen og Rasmussen fikk Military Cross, Trønnes fikk Military Medal. Alle tre ble med i Oslogjengen sammen med Gunnar Sønsteby og Max Manus. Edvard Tallaksen ble tatt i en felle av tyskerne i november 1944, og tok sitt eget liv i fangenskap på Akershus festning. Vaktmann Kristian Eriksen slapp med en kraftig kul i hodet. Men tyskerne trodde ikke på historien hans, og han satt resten av krigen i tysk fangenskap.",
       "tittel_en": "The war: what happened to them?",
-      "tekst_en": "The saboteurs reached Oslo on foot. Tallaksen and Rasmussen received the Military Cross, Trønnes the Military Medal. All three joined the Oslo Gang with Gunnar Sønsteby and Max Manus. Edvard Tallaksen was caught in a German trap in November 1944, and took his own life in captivity at Akershus fortress. The watchman Kristian Eriksen escaped with a large bump on his head. But the Germans did not believe his story, and he spent the rest of the war in German captivity."
+      "tekst_en": "The saboteurs reached Oslo on foot. Tallaksen and Rasmussen received the Military Cross, Trønnes the Military Medal. All three joined the Oslo Gang with Gunnar Sønsteby and Max Manus. Edvard Tallaksen was caught in a German trap in November 1944, and took his own life in captivity at Akershus fortress. The watchman Kristian Eriksen escaped with a large bump on his head. But the Germans did not believe his story, and he spent the rest of the war in German captivity.",
+      "lyd": "lyd/t21-tm_3.mp3",
+      "lyd_en": "lyd/en/t21-tm_3.mp3"
      }
     ],
-    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Wikipedia, «Edvard Tallaksen»; Wikipedia, «Operation Seagull»; wwiinorge.com, november 1943"
+    "kilde": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Wikipedia, «Edvard Tallaksen»; Wikipedia, «Operation Seagull»; wwiinorge.com, november 1943",
+    "lyd": "lyd/t21-tm.mp3",
+    "lyd_en": "lyd/en/t21-tm.mp3"
    }
   },
   {
@@ -2142,7 +2222,9 @@
     "poi": true,
     "intro": "Over sundet ligger Tromøya, der banksjef Axel Herlofson ble født i 1845. I Arendals Privatbank lånte han seg selv og familien enorme summer, forfalsket garantier, stjal aksjer han hadde stilt som sikkerhet, og raderte tall i bankens bøker. Da banken stengte i september 1886, flyktet han. Han ble tatt på kaia i Kristiansand med en veske med gull, og dømt til 6 års straffarbeid. Det heter at familien senere kjøpte opp og brente revisjonsrapporten om svindelen. Krakket knuste sjøfartsbyen Arendal, og året etter ble Det norske Arbeiderparti stiftet i byen.",
     "intro_en": "Across the strait lies Tromøya, where the bank manager Axel Herlofson was born in 1845. At Arendals Privatbank he lent himself and his family enormous sums, forged guarantees, stole shares he had pledged as security, and erased figures in the bank's books. When the bank closed in September 1886, he fled. He was caught on the quay in Kristiansand with a bag of gold, and sentenced to 6 years' hard labour. It is said that the family later bought up and burned the audit report on the fraud. The crash broke the shipping town of Arendal, and the year after, the Norwegian Labour Party was founded in the town.",
-    "kilde": "Store norske leksikon, «Axel Nicolai Herlofson»; Wikipedia, «Arendal crash»; Kilden teater, «Fiksjon og fakta i Arendalskrakket»; Agderposten 11.11.2016, «Krakket – en fortiet historie»; Helge Røed, Eydehavn – fortellinger om et industristed (2013)"
+    "kilde": "Store norske leksikon, «Axel Nicolai Herlofson»; Wikipedia, «Arendal crash»; Kilden teater, «Fiksjon og fakta i Arendalskrakket»; Agderposten 11.11.2016, «Krakket – en fortiet historie»; Helge Røed, Eydehavn – fortellinger om et industristed (2013)",
+    "lyd": "lyd/t21-rv1.mp3",
+    "lyd_en": "lyd/en/t21-rv1.mp3"
    }
   },
   {
@@ -2162,7 +2244,9 @@
     "poi": true,
     "intro": "Her, ved Neskilen og Stuenes, lå de gamle jerngruvene. Fra 1866 til 1870 sank tallet på gruvearbeidere i Neskil-feltet fra 30 til 15, og rundt 1870 var det slutt. Noen av synkene ligger nå inne i boligfeltet. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Here, by Neskilen and Stuenes, lay the old iron mines. From 1866 to 1870 the number of miners in the Neskil field fell from 30 to 15, and around 1870 it was over. Some of the pits now lie inside the housing estate. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224696; Helge Røed, Eydehavn – fortellinger om et industristed (2013); NGU, Mineralressursdatabasen (metaller)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224696; Helge Røed, Eydehavn – fortellinger om et industristed (2013); NGU, Mineralressursdatabasen (metaller)",
+    "lyd": "lyd/t21-gr1.mp3",
+    "lyd_en": "lyd/en/t21-gr1.mp3"
    }
   },
   {
@@ -2182,7 +2266,9 @@
     "poi": true,
     "intro": "På sørspissen av Buøya lå gruva Lykkelig fangst, med en åpning på 10 ganger 20 meter. Den er nå helt fylt igjen med industriavfall fra Eydehavn. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "At the southern tip of Buøya lay the mine Lykkelig fangst, Lucky Catch, with an opening of 10 by 20 metres. It is now completely filled with industrial waste from Eydehavn. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224701"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224701",
+    "lyd": "lyd/t21-gr2.mp3",
+    "lyd_en": "lyd/en/t21-gr2.mp3"
    }
   },
   {
@@ -2202,7 +2288,9 @@
     "poi": true,
     "intro": "Her ble det brutt feltspat, trolig fra begynnelsen av 1800-tallet. Feltspaten ble kjørt til Arendal Feltspatmølle i Møllebukta, som kom i drift i 1898. Feltspat ble brukt i porselen og glass. Gå aldri inn i gamle gruveganger, og hold deg unna åpne sjakter og skjerp.",
     "intro_en": "Feldspar was quarried here, probably from the early 1800s. The feldspar went to the Arendal feldspar mill in Møllebukta, which started in 1898. Feldspar was used in porcelain and glass. Never enter old mine workings, and keep away from open shafts and prospecting pits.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 269412"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 269412",
+    "lyd": "lyd/t21-gr3.mp3",
+    "lyd_en": "lyd/en/t21-gr3.mp3"
    }
   },
   {
@@ -2222,7 +2310,9 @@
     "poi": true,
     "intro": "Norges geologiske undersøkelse har registrert jernmalm her på Langenes. Malmen er skarn, en blanding av magnetitt, kalk og granater, og ligger i et drag langs kysten fra sørvest mot nordøst. Et nordligere, parallelt drag har fattigere malm. Der lå Nes granatgruve.",
     "intro_en": "The Geological Survey of Norway has recorded iron ore here at Langenes. The ore is skarn, a mixture of magnetite, lime and garnets, and lies in a belt along the coast from south-west to north-east. A more northerly parallel belt has poorer ore. That is where the Nes garnet mine lay.",
-    "kilde": "NGU, Mineralressursdatabasen (metaller); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Riksantikvaren, Kulturminnesøk, lokalitet 224696"
+    "kilde": "NGU, Mineralressursdatabasen (metaller); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Riksantikvaren, Kulturminnesøk, lokalitet 224696",
+    "lyd": "lyd/t21-geo1.mp3",
+    "lyd_en": "lyd/en/t21-geo1.mp3"
    }
   },
   {
@@ -2242,7 +2332,9 @@
     "poi": true,
     "intro": "Da havneområdet til Smelteverket ble renset opp, kom et gammelt vrak på land. Båten var klinkbygd, med trenagler både i bordene og i spantene, og var over 10 meter lang. Begge endene var borte. Hvor den opprinnelig lå, er svært usikkert. Vrak som er over 100 år gamle, er fredet, og ingen får ta noe fra dem.",
     "intro_en": "When the harbour area of the smelting works was cleaned up, an old wreck was brought ashore. The boat was clinker-built, with wooden pegs in both the planks and the frames, and was over 10 metres long. Both ends were gone. Where it originally lay is very uncertain. Wrecks more than 100 years old are protected by law, and no one may take anything from them.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 141377"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 141377",
+    "lyd": "lyd/t21-fl1.mp3",
+    "lyd_en": "lyd/en/t21-fl1.mp3"
    }
   },
   {
@@ -2262,7 +2354,9 @@
     "poi": true,
     "intro": "I fjæra ved Rydningen ligger restene av to fartøyer. Det ene er trolig en gammel kutter eller skøyte, 10 meter lang og 3 meter bred, som ligner en listerskøyte. Det andre er en gammel fiske- eller seilskute som ble bygd om til lekter. Vrak som er over 100 år gamle, er fredet, og ingen får ta noe fra dem.",
     "intro_en": "In the shallows at Rydningen lie the remains of two vessels. One is probably an old cutter, 10 metres long and 3 metres wide, resembling a Lista boat. The other is an old fishing or sailing vessel that was converted into a barge. Wrecks more than 100 years old are protected by law, and no one may take anything from them.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 141416; Riksantikvaren, Kulturminnesøk, lokalitet 141413"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 141416; Riksantikvaren, Kulturminnesøk, lokalitet 141413",
+    "lyd": "lyd/t21-fl2.mp3",
+    "lyd_en": "lyd/en/t21-fl2.mp3"
    }
   },
   {
@@ -2282,7 +2376,9 @@
     "poi": true,
     "intro": "Ved Gitmertangen, ytterst på Tromøya, forliste fregatten Fredensborg i storm 1. desember 1768. Skipet var på siste etappe av en reise i trekantfarten. Fra København hadde det seilt med brennevin, krutt og våpen til Gullkysten i dagens Ghana. Derfra fraktet det 265 afrikanere i slaveri over Atlanteren til St. Croix. Nå var det på vei hjem med elfenben, gull og råsukker. Skipet grunnstøtte på fjell, og alle om bord kom seg i land med tau. Vraket ble undersøkt av dykkere fra 1974, og en minnevarde står på Gitmertangen. Vrak som er over 100 år gamle, er fredet, og ingen får ta noe fra dem.",
     "intro_en": "At Gitmertangen, at the far end of Tromøya, the frigate Fredensborg was wrecked in a storm on 1 December 1768. The ship was on the last leg of a voyage in the triangular trade. From Copenhagen it had sailed with spirits, gunpowder and weapons to the Gold Coast in today's Ghana. From there it carried 265 enslaved Africans across the Atlantic to St. Croix. Now it was on its way home with ivory, gold and raw sugar. The ship struck rock, and everyone on board got ashore with ropes. Divers investigated the wreck from 1974, and a memorial stands at Gitmertangen. Wrecks more than 100 years old are protected by law, and no one may take anything from them.",
-    "kilde": "Store norske leksikon, «Fredensborg – dansk-norsk slaveskip»; lokalhistoriewiki.no, «Slaveskipet Fredensborg»; Riksantikvaren, Kulturminnesøk, lokalitet 143347; Agderposten 30.11.2018, «Enhver søgte strax at redde livet»"
+    "kilde": "Store norske leksikon, «Fredensborg – dansk-norsk slaveskip»; lokalhistoriewiki.no, «Slaveskipet Fredensborg»; Riksantikvaren, Kulturminnesøk, lokalitet 143347; Agderposten 30.11.2018, «Enhver søgte strax at redde livet»",
+    "lyd": "lyd/t21-fl3.mp3",
+    "lyd_en": "lyd/en/t21-fl3.mp3"
    }
   },
   {
@@ -2302,7 +2398,9 @@
     "poi": true,
     "intro": "Her på Strengereid skal det ifølge tradisjonen ha vært tingplass, og gården heter Tinghaug. Et steingjerde rundt tunet settes i sammenheng med tingstedet. Den store steinen, Futesteinen, sto midt på tingplassen og er nå flyttet noen meter. Sagnet om bøndene som drepte futen hører du ved posten Prestehaugen og Tingstua. Gården er privat, så se fra veien.",
     "intro_en": "Here at Strengereid, tradition says there was an assembly place, and the farm is called Tinghaug. A stone wall round the farmyard is linked with the assembly site. The great stone, the Bailiff's Stone, stood in the middle and has now been moved a few metres. You can hear the legend of the farmers who killed the bailiff at the post Prestehaugen and Tingstua. The farm is private, so view it from the road.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 41416; Hodeløs rytter på Donafjell: 150 sagn og soger fra Sør-Norge (2008); Sølvkisten stander i Hanekam: 150 sagn fra Agder, Rogaland og Telemark (2004); Helge Røed, Eydehavn – fortellinger om et industristed (2013)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 41416; Hodeløs rytter på Donafjell: 150 sagn og soger fra Sør-Norge (2008); Sølvkisten stander i Hanekam: 150 sagn fra Agder, Rogaland og Telemark (2004); Helge Røed, Eydehavn – fortellinger om et industristed (2013)",
+    "lyd": "lyd/t21-sg1.mp3",
+    "lyd_en": "lyd/en/t21-sg1.mp3"
    }
   },
   {
@@ -2322,7 +2420,9 @@
     "poi": true,
     "intro": "Ved Gartha ligger det gravhauger flere steder. I 1838 skrev Christian Reiersen at det i haugene var funnet rustne metaller, kanskje rester av falne krigeres rustninger. På stedet Hauestø, i dag Huverstø, er det mange slike hauger. Han mente det en gang kan ha stått et avgjørende slag her, der mange vakre kjemper falt, og at stedet har navnet sitt etter det. Men noe sagn om krigene levde ikke lenger i folks minne.",
     "intro_en": "At Gartha there are burial mounds in several places. In 1838 Christian Reiersen wrote that rusty metal had been found in the mounds, perhaps remains of fallen warriors' armour. At the place Hauestø, today Huverstø, there are many such mounds. He thought a decisive battle may once have been fought here, where many fine warriors fell, and that the place was named after it. But no legend of these wars lived on in people's memory.",
-    "kilde": "Sølvkisten stander i Hanekam: 150 sagn fra Agder, Rogaland og Telemark (2004); Riksantikvaren, Kulturminnesøk, lokalitet 11658"
+    "kilde": "Sølvkisten stander i Hanekam: 150 sagn fra Agder, Rogaland og Telemark (2004); Riksantikvaren, Kulturminnesøk, lokalitet 11658",
+    "lyd": "lyd/t21-sl1.mp3",
+    "lyd_en": "lyd/en/t21-sl1.mp3"
    }
   },
   {
@@ -2342,7 +2442,9 @@
     "poi": true,
     "intro": "Gruvene ble drevet med fyrsetting: Man tente store bål på berget og slo løs det sprukne fjellet. Det trengtes enorme mengder ved. Bøndene rundt var pålagt å levere ved til en pris verkene bestemte. I 1748 klaget jernverkseier Løvenskiold til overbergamtet på Kongsberg over at bøndene nektet å levere ved til Alve gruve, her på Tromøya. Han ville ha dem dømt. Lista over gårdene han mente skulle levere, omfattet blant andre Mørfjær, Stuenes, Strengereid og Garta.",
     "intro_en": "The mines were worked by fire-setting: big fires were lit on the rock and the cracked stone was broken loose. Huge amounts of wood were needed. The farmers around were obliged to deliver wood at a price the ironworks decided. In 1748 the ironworks owner Løvenskiold complained to the mining authority at Kongsberg that the farmers refused to deliver wood to the Alve mine, here on Tromøya. He wanted them sentenced. His list of farms that should deliver included Mørfjær, Stuenes, Strengereid and Garta.",
-    "kilde": "Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Riksantikvaren, Kulturminnesøk, lokalitet 224660; Helge Røed, Eydehavn – fortellinger om et industristed (2013)"
+    "kilde": "Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Riksantikvaren, Kulturminnesøk, lokalitet 224660; Helge Røed, Eydehavn – fortellinger om et industristed (2013)",
+    "lyd": "lyd/t21-sl2.mp3",
+    "lyd_en": "lyd/en/t21-sl2.mp3"
    }
   },
   {
@@ -2366,16 +2468,22 @@
       "tittel": "Borgen på Ravnberget",
       "tekst": "Borgen ligger på en rund knatt som er stupbratt på alle sider. Eneste vei opp er en smal og bratt sti fra sørvest. Oppe på platået er det mye berg i dagen og gress i kløftene. Ved stien ligger en forsenkning som kan ha vært et vannreservoar, med noen bruddsteiner som kan være oppmuring. Fra knatten kunne man kontrollere ferdselen på Longumvannet. Murer trengtes ikke. Gårdens tidligere eier fortalte at knatten ble brukt som danseplass da han var ung.",
       "tittel_en": "The fort on Ravnberget",
-      "tekst_en": "The fort lies on a round knoll that is sheer on all sides. The only way up is a narrow, steep path from the south-west. On the plateau there is much bare rock and grass in the clefts. By the path is a hollow that may have been a water reservoir, with some quarried stones that may be walling. From the knoll people could control traffic on Longumvannet. No walls were needed. The farm's former owner said the knoll was used as a dancing place when he was young."
+      "tekst_en": "The fort lies on a round knoll that is sheer on all sides. The only way up is a narrow, steep path from the south-west. On the plateau there is much bare rock and grass in the clefts. By the path is a hollow that may have been a water reservoir, with some quarried stones that may be walling. From the knoll people could control traffic on Longumvannet. No walls were needed. The farm's former owner said the knoll was used as a dancing place when he was young.",
+      "lyd": "lyd/t21-b1_1.mp3",
+      "lyd_en": "lyd/en/t21-b1_1.mp3"
      },
      {
       "tittel": "Hva er en bygdeborg?",
       "tekst": "Bygdeborger er festningsverk fra jernalderen. De ligger på bratte koller, der stupene vernet de fleste sidene. På den slake siden bygde folk en mur av stein, og ofte sto det en palisade av tømmer oppå. De fleste er trolig fra folkevandringstida, fra rundt 400 til 600 etter Kristus. Det var en urolig tid i hele Europa. Når fienden kom, kunne folk fra gårdene rundt søke tilflukt her med det de eide.",
       "tittel_en": "What is a hillfort?",
-      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned."
+      "tekst_en": "Hillforts are fortifications from the Iron Age. They lie on steep knolls, where the cliffs protected most of the sides. On the gentle side people built a wall of stone, often topped with a timber palisade. Most of them probably date from the Migration Period, from about 400 to 600 after Christ. It was a troubled time all over Europe. When enemies came, people from the farms around could take refuge here with what they owned.",
+      "lyd": "lyd/t21-b1_2.mp3",
+      "lyd_en": "lyd/en/t21-b1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 42274"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 42274",
+    "lyd": "lyd/t21-b1.mp3",
+    "lyd_en": "lyd/en/t21-b1.mp3"
    }
   },
   {
@@ -2399,16 +2507,22 @@
       "tittel": "Skytestillinger og dyretråkk",
       "tekst": "En skytestilling er en lav mur av stein der jegeren kunne ligge i skjul og vente på at dyret kom forbi. Slike stillinger ble lagt ved dyretråkk, der elg og hjort gikk de samme veiene år etter år. Den nærmeste registrerte dyregrava ligger ved Rise i Froland, rundt 13 kilometer vest. Der går det elgtrekk gjennom dalsøkket den dag i dag.",
       "tittel_en": "Shooting hides and animal trails",
-      "tekst_en": "A shooting hide is a low stone wall where the hunter could lie hidden and wait for the animal to pass. Such hides were placed by animal trails, where elk and deer followed the same routes year after year. The nearest recorded trapping pit lies at Rise in Froland, about 13 kilometres west. There an elk trail still runs through the valley today."
+      "tekst_en": "A shooting hide is a low stone wall where the hunter could lie hidden and wait for the animal to pass. Such hides were placed by animal trails, where elk and deer followed the same routes year after year. The nearest recorded trapping pit lies at Rise in Froland, about 13 kilometres west. There an elk trail still runs through the valley today.",
+      "lyd": "lyd/t21-f1_1.mp3",
+      "lyd_en": "lyd/en/t21-f1_1.mp3"
      },
      {
       "tittel": "Fangstgroper og dyretråkk",
       "tekst": "Elg og rein går de samme veiene år etter år, gjennom skar, langs rygger og over vadesteder. Disse dyretråkkene kjente fangstfolket godt. Midt i tråkket gravde de ei grop, la kvister og mose over, og satte ofte en trekasse eller spisse stokker i bunnen. Mange er fra jernalderen og middelalderen, men gropfangst av elg ble brukt helt til den ble forbudt på 1800-tallet. Gå forsiktig, gamle groper kan være dypere enn de ser ut.",
       "tittel_en": "Trapping pits and animal trails",
-      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look."
+      "tekst_en": "Elk and reindeer follow the same routes year after year, through passes, along ridges and over fords. The trappers knew these animal trails well. In the middle of the trail they dug a pit, covered it with twigs and moss, and often put a wooden box or sharpened stakes at the bottom. Many date from the Iron Age and the Middle Ages, but pit trapping of elk went on until it was banned in the 1800s. Walk carefully, old pits can be deeper than they look.",
+      "lyd": "lyd/t21-f1_2.mp3",
+      "lyd_en": "lyd/en/t21-f1_2.mp3"
      }
     ],
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 172873; Riksantikvaren, Kulturminnesøk, lokalitet 42275"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 172873; Riksantikvaren, Kulturminnesøk, lokalitet 42275",
+    "lyd": "lyd/t21-f1.mp3",
+    "lyd_en": "lyd/en/t21-f1.mp3"
    }
   },
   {
@@ -2428,7 +2542,9 @@
     "poi": true,
     "intro": "Ved Rise i Froland ligger en kvadratisk dyregrav, 2 ganger 2 meter og en halv meter dyp, kloss inntil tømmerveien. Det går elgtrekk gjennom dalsøkket mot nordnordøst. Like ved ligger enda en dyregrav.",
     "intro_en": "At Rise in Froland there is a square trapping pit, 2 by 2 metres and half a metre deep, right by the logging road. An elk trail runs through the valley towards the north-north-east. Another trapping pit lies close by.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 42275; Riksantikvaren, Kulturminnesøk, lokalitet 61532"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 42275; Riksantikvaren, Kulturminnesøk, lokalitet 61532",
+    "lyd": "lyd/t21-f2.mp3",
+    "lyd_en": "lyd/en/t21-f2.mp3"
    }
   },
   {
@@ -2448,7 +2564,9 @@
     "poi": true,
     "intro": "Ved Tromøysundet ligger et stort, gammelt brudd der det er tatt ut kvarts, og kanskje thoritt. På folkemunne heter det Nikkos hule, på kartet Nikkers hule. Det er oppkalt etter Nikko, som bodde i hula i mange år på 1950-tallet. Hula er fortsatt i bruk som overnattingssted. Du kan se merkene etter boring og sprengning.",
     "intro_en": "By Tromøysundet there is a large old quarry where quartz, and perhaps thorite, was taken out. Locally it is called Nikko's cave, on the map Nikkers hule. It is named after Nikko, who lived in the cave for many years in the 1950s. The cave is still used as a place to spend the night. You can see the marks of drilling and blasting.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 172933"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 172933",
+    "lyd": "lyd/t21-en1.mp3",
+    "lyd_en": "lyd/en/t21-en1.mp3"
    }
   },
   {
@@ -2468,7 +2586,9 @@
     "poi": true,
     "intro": "På Valåsen på Tromøya sto det en vete, en varde som ble tent når fienden kom. På 1700-tallet ble veten flyttet til Gitmertangen. På begynnelsen av 1800-tallet var det optisk telegraf her, og losene hadde utkikk her.",
     "intro_en": "On Valåsen on Tromøya stood a beacon, lit when the enemy came. In the 1700s the beacon was moved to Gitmertangen. In the early 1800s there was an optical telegraph here, and the pilots kept watch from here.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224813"
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokalitet 224813",
+    "lyd": "lyd/t21-km1.mp3",
+    "lyd_en": "lyd/en/t21-km1.mp3"
    }
   },
   {
@@ -2488,7 +2608,9 @@
     "poi": true,
     "intro": "Stokken kirke på Saltrød er fra 1878, tegnet av arkitekt Johan Christoff Friedrich Reuter. Stokken ble egen kommune i 1919, med Eydehavn som sentrum. Allerede ved det første valget fikk Arbeiderpartiet 66 prosent av stemmene. I 1962 ble Stokken slått sammen med Austre Moland og Flosta til Moland, og i 1992 ble Moland en del av Arendal.",
     "intro_en": "Stokken church at Saltrød dates from 1878, designed by the architect Johan Christoff Friedrich Reuter. Stokken became a municipality of its own in 1919, with Eydehavn as its centre. At the very first election the Labour Party won 66 per cent of the vote. In 1962 Stokken was merged with Austre Moland and Flosta into Moland, and in 1992 Moland became part of Arendal.",
-    "kilde": "Store norske leksikon, «Stokken»; Store norske leksikon, «Moland»; lokalhistoriewiki.no, «Saltrød»; Helge Røed, Eydehavn – fortellinger om et industristed (2013)"
+    "kilde": "Store norske leksikon, «Stokken»; Store norske leksikon, «Moland»; lokalhistoriewiki.no, «Saltrød»; Helge Røed, Eydehavn – fortellinger om et industristed (2013)",
+    "lyd": "lyd/t21-km2.mp3",
+    "lyd_en": "lyd/en/t21-km2.mp3"
    }
   },
   {
@@ -2508,7 +2630,9 @@
     "poi": true,
     "intro": "Eika på Dømmesmoen i Grimstad, rundt 22 kilometer sørvest, regnes som en av de tre store eikene i Aust-Agder, sammen med Landeeika i Bygland og Mollestadeika i Birkenes. Den står i skråningen over dammen på den gamle embetsgården. I 1948 ble den anslått til rundt 600 år, i 1984 til rundt 500. Den fikk hard medfart av snøfall i 1985. Eika minner om Agders gamle eikeskoger, som hollenderne hogde.",
     "intro_en": "The oak at Dømmesmoen in Grimstad, about 22 kilometres south-west, is counted among the three great oaks of Aust-Agder, together with the Lande oak in Bygland and the Mollestad oak in Birkenes. It stands on the slope above the pond on the old official farm. In 1948 it was estimated at about 600 years old, in 1984 at about 500. It was badly damaged by snowfall in 1985. The oak recalls the old oak forests of Agder that the Dutch felled.",
-    "kilde": "lokalhistoriewiki.no, «Dømmesmoeika»; Andreas Vevstad, Skogen i Aust-Agder (1995)"
+    "kilde": "lokalhistoriewiki.no, «Dømmesmoeika»; Andreas Vevstad, Skogen i Aust-Agder (1995)",
+    "lyd": "lyd/t21-tre1.mp3",
+    "lyd_en": "lyd/en/t21-tre1.mp3"
    }
   },
   {
