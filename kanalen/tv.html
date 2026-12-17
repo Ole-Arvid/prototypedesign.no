@@ -75,17 +75,17 @@ function show(id){document.querySelectorAll('.scene').forEach(s=>s.classList.tog
 const fmt=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`;
 
 // --- Slusekart ---
-const X=k=>180+(k-1)*300, Y=k=>720-(k-1)*90;
+const X=k=>90+(k-1)*290, Y=k=>720-(k-1)*90;
 function drawMap(){
  const t=state.time;
  let pos={x:60,y:760};
- for(const j of D.journal){if(t>=j.inn&&t<=j.ut)pos={x:X(j.k)+150,y:Y(j.k)};}
+ for(const j of D.journal){if(t>=j.inn&&t<=j.ut)pos={x:X(j.k)+135,y:Y(j.k)};}
  const last=D.journal[D.journal.length-1];
  if(t>last.ut)pos={x:1560,y:Y(5)-20};
  for(let i=0;i<D.journal.length-1;i++){const a=D.journal[i],b=D.journal[i+1];if(t>a.ut&&t<b.inn)pos={x:X(b.k),y:Y(b.k)+20}}
  if(t>=14*60+10&&t<D.journal[0].inn)pos={x:120,y:Y(1)+10};
- const locks=D.journal.map(j=>`<g><rect x="${X(j.k)}" y="${Y(j.k)}" width="300" height="${900-Y(j.k)}" fill="#3d4a3f"/><rect x="${X(j.k)}" y="${Y(j.k)-14}" width="300" height="14" fill="#6d7a62"/><rect x="${X(j.k)+12}" y="${Y(j.k)+14}" width="276" height="40" fill="#4f6a66"/><rect x="${X(j.k)+292}" y="${Y(j.k)-70}" width="10" height="110" fill="#0c1512"/><text x="${X(j.k)+150}" y="${Y(j.k)+110}" text-anchor="middle" font-family="IM Fell English" font-size="34" fill="#d9c79c">Kammer ${j.k}</text><text x="${X(j.k)+150}" y="${Y(j.k)+150}" text-anchor="middle" font-size="24" fill="#9c8f72">${fmt(j.inn)}–${fmt(j.ut)}</text></g>`).join('');
- const pins=D.pins.filter(p=>state.pins.includes(p.id)).map((p,i)=>`<g><line x1="${X(p.k)+150}" y1="${Y(p.k)-20}" x2="${X(p.k)+150}" y2="${Y(p.k)-150-i%2*70}" stroke="#b3261e" stroke-width="3"/><circle cx="${X(p.k)+150}" cy="${Y(p.k)-150-i%2*70}" r="10" fill="#b3261e"/><text x="${X(p.k)+168}" y="${Y(p.k)-142-i%2*70}" font-size="26" fill="#f1e6cc">${fmt(p.t)} · ${p.txt}</text></g>`).join('');
+ const locks=D.journal.map(j=>`<g><rect x="${X(j.k)}" y="${Y(j.k)}" width="270" height="${900-Y(j.k)}" fill="#3d4a3f"/><rect x="${X(j.k)}" y="${Y(j.k)-14}" width="270" height="14" fill="#6d7a62"/><rect x="${X(j.k)+12}" y="${Y(j.k)+14}" width="246" height="40" fill="#4f6a66"/><rect x="${X(j.k)+262}" y="${Y(j.k)-70}" width="10" height="110" fill="#0c1512"/><text x="${X(j.k)+135}" y="${Y(j.k)+110}" text-anchor="middle" font-family="IM Fell English" font-size="34" fill="#d9c79c">Kammer ${j.k}</text><text x="${X(j.k)+135}" y="${Y(j.k)+150}" text-anchor="middle" font-size="24" fill="#9c8f72">${fmt(j.inn)}–${fmt(j.ut)}</text></g>`).join('');
+ const pins=D.pins.filter(p=>state.pins.includes(p.id)).map((p,i)=>`<g><line x1="${X(p.k)+135}" y1="${Y(p.k)-20}" x2="${X(p.k)+135}" y2="${Y(p.k)-150-i%2*70}" stroke="#b3261e" stroke-width="3"/><circle cx="${X(p.k)+135}" cy="${Y(p.k)-150-i%2*70}" r="10" fill="#b3261e"/><text x="${X(p.k)+150}" y="${Y(p.k)-142-i%2*70}" font-size="26" fill="#f1e6cc">${fmt(p.t)} · ${p.txt}</text></g>`).join('');
  $('map').innerHTML=`
  <rect width="1600" height="900" fill="#1c2b26"/>
  <path d="M0 420 Q250 300 520 360 T1000 300 T1600 260 V900 H0Z" fill="#26372f"/>
