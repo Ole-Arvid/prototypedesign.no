@@ -52,7 +52,9 @@ window.KANAL = {
   // Videoklipp (YouTube, «Ikke oppført»). start/slutt i sekunder.
   clips: [
     { id: 'intro', t: 'Reklamefilm (intro)', yt: '99ZjB07ZetQ', start: 0 },
-    { id: 'losning', t: 'Løsningsfilm (finale)', yt: '-3rtVB6LN5Y', start: 0, locked: 'sol' }
+    { id: 'losning', t: 'Løsningsfilm med stemme (finale)', yt: 'XLK9aRCiwsg', start: 0, locked: 'sol' },
+    { id: 'losning-en', t: 'Solution film, English (finale)', yt: 'oqmF1VOqHrI', start: 0, locked: 'sol' },
+    { id: 'stumfilm', t: 'Løsning som stumfilm', yt: '-3rtVB6LN5Y', start: 0, locked: 'sol' }
   ],
   // Koder (hashet, samme som appen). Svar står i 99 KODER OG GÅTER.
   salt: 'kanal1912:',
@@ -61,6 +63,20 @@ window.KANAL = {
     { key: 'k2', t: 'Kode 2 → etappe 3', h: '26f4261723b99426a0d0e2c1', card: ['Etappe 3 er låst opp', 'Åpne konvolutt 3 · Mot Dalen'] },
     { key: 'k3', t: 'Kode 3 → anklagen', h: '5dc046c4011215fdc907bd9e', card: ['Anklagen kan leveres', 'Fyll ut anklageskjemaet'] },
     { key: 'sol', t: 'Løsningskode → finalen', h: 'cdd8ef047c91f9295463fd1b', card: ['Saken er løst', 'Lensmannen i Dalen takker detektivene'] }
+  ],
+  // Bevis som kan vises på TV-en (bilder av rekvisittsidene)
+  evidence: [
+    { id: 'bevis-03', g: 'På bordet', t: 'Passasjerliste' },
+    { id: 'bevis-04', g: 'På bordet', t: 'Billetter' },
+    { id: 'bevis-05', g: 'På bordet', t: 'Frokostmeny og visittkort' },
+    { id: 'bevis-06', g: 'Konvolutt 1', t: 'Stuertens notatbok + chifferlapp' },
+    { id: 'bevis-07', g: 'Konvolutt 2', t: 'Stuertens melding + skisse av lugar 3' },
+    { id: 'bevis-08', g: 'Konvolutt 2', t: 'Slusejournalen' },
+    { id: 'bevis-09', g: 'Konvolutt 2', t: 'Sigrids tegnebok' },
+    { id: 'bevis-10', g: 'Konvolutt 3', t: 'Telegram + kapteinens notat' },
+    { id: 'bevis-11', g: 'Konvolutt 3', t: 'Papirkurven (revet testament)' },
+    { id: 'bevis-12', g: 'Konvolutt 3', t: 'Garderobeliste + hattebrikke' },
+    { id: 'lsn-7f3k9q2', g: 'LØSNING', t: 'Lensmannens rapport', locked: 'sol' }
   ],
   sounds: [ { id: 'fløyte', t: 'Dampfløyte' }, { id: 'vann', t: 'Slusevann' }, { id: 'akkord', t: 'Dramatisk akkord' }, { id: 'tikk', t: 'Klokke tikker' } ],
   cards: [

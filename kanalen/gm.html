@@ -50,6 +50,13 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px s
 </section>
 
 <section class="card">
+<h2>Bevis på TV</h2>
+<div id="ev"></div>
+<p class="mute" style="margin:10px 0 4px">Zoom</p>
+<div class="row"><button class="g" data-z="hele">Hele siden</button><button class="g" data-z="topp">Øverst</button><button class="g" data-z="midt">Midten</button><button class="g" data-z="bunn">Nederst</button></div>
+</section>
+
+<section class="card">
 <h2>Koder</h2>
 <p class="mute" style="margin-top:0">Spillerne sier koden høyt (eller skriver den her). TV-en reagerer.</p>
 <select id="ckey"></select>
@@ -118,7 +125,11 @@ $('ckey').innerHTML=D.codes.map((c,i)=>`<option value="${i}">${esc(c.t)}</option
 $('ccheck').onclick=async()=>{const c=D.codes[+$('ckey').value];if((await hash($('cval').value))===c.h){solved.add(c.key);send({type:'unlock',card:c.card});$('cmsg').innerHTML='<b style="color:#2f7d4f">Riktig – vist på TV-en</b>';$('cval').value='';renderClips()}else{send({type:'wrong'});$('cmsg').innerHTML='<b style="color:#b3261e">Feil kode</b>'}};
 $('snd').innerHTML=D.sounds.map(x=>`<button class="g" data-snd="${x.id}">${esc(x.t)}</button>`).join('');
 $('snd').onclick=e=>{const b=e.target.closest('[data-snd]');b&&send({type:'sound',id:b.dataset.snd})};
-function renderClips(){$('clips').innerHTML=D.clips.map(c=>{const lock=c.locked&&!solved.has(c.locked);return `<button class="g" data-clip="${c.id}" ${lock?'disabled title="Låses opp med løsningskoden"':''}>${lock?'🔒 ':''}${esc(c.t)}</button>`}).join('')}
+let curEv=null;
+function renderEv(){let last='';$('ev').innerHTML=D.evidence.map(e=>{const lock=e.locked&&!solved.has(e.locked);const h=e.g!==last?`<p class="mute" style="margin:10px 0 4px">${esc(e.g)}</p>`:'';last=e.g;return h+`<button class="q${curEv===e.id?' on':''}" data-ev="${e.id}" ${lock?'disabled':''}>${lock?'🔒 ':''}${esc(e.t)}</button>`}).join('')}
+$('ev').onclick=e=>{const b=e.target.closest('[data-ev]');if(!b||b.disabled)return;curEv=b.dataset.ev;send({type:'bevis',id:curEv,zoom:'hele'});renderEv()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b&&curEv)send({type:'bevis',id:curEv,zoom:b.dataset.z})});
+function renderClips(){renderEv();$('clips').innerHTML=D.clips.map(c=>{const lock=c.locked&&!solved.has(c.locked);return `<button class="g" data-clip="${c.id}" ${lock?'disabled title="Låses opp med løsningskoden"':''}>${lock?'🔒 ':''}${esc(c.t)}</button>`}).join('')}
 renderClips();
 $('clips').onclick=e=>{const b=e.target.closest('[data-clip]');b&&!b.disabled&&send({type:'clip',id:b.dataset.clip})};
 

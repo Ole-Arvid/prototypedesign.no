@@ -89,7 +89,8 @@ footer{padding:30px 0 50px;color:#cdbf9f;font-size:14px}
 const SALT='kanal1912:';
 const H={k1:'88c2b2955a21bd387017e2ff',k2:'26f4261723b99426a0d0e2c1',k3:'5dc046c4011215fdc907bd9e',sol:'cdd8ef047c91f9295463fd1b',bA:'2edf8b6b1ec1f5e892f8659a',bB:'687b33442fa49416a90d4d66',bC:'db088a985c00f0bceec60104',bD:'896df11e6d6630e1a3104433',bE:'877bd313d9315ca19a5d20bd'};
 // Lim inn lenker til løsningsfilmen (f.eks. YouTube «unotert») når de er lastet opp:
-const VIDEO={no:'https://youtu.be/-3rtVB6LN5Y',en:'https://youtu.be/s5N79DkGMr4'};
+const VIDEO={no:'https://youtu.be/XLK9aRCiwsg',en:'https://youtu.be/oqmF1VOqHrI'};
+const STUM={no:'https://youtu.be/-3rtVB6LN5Y',en:'https://youtu.be/s5N79DkGMr4'};
 const TRAILER={no:'https://youtu.be/99ZjB07ZetQ',en:'https://youtu.be/Ox8VNKSAMvs'};
 
 const STAGES=[
@@ -206,6 +207,7 @@ function vSolved(){
 function vVideo(){
  const l=(k,t)=>VIDEO[k]?`<a href="${esc(VIDEO[k])}" target="_blank" rel="noopener"><button>${t}</button></a>`:`<button class="ghost" disabled>${t} (kommer)</button>`;
  return `<p class="ok">Filmen er låst opp.</p><div class="row">${l('no','Se filmen på norsk')}${l('en','Watch in English')}</div>
+ <p class="muted" style="margin-top:10px">Eller se stumfilmversjonen: <a href="${STUM.no}" target="_blank" rel="noopener">norsk</a> · <a href="${STUM.en}" target="_blank" rel="noopener">English</a></p>
  <p class="muted" style="margin-top:12px">Men brevet er revet i to … Hvor er den andre halvdelen? Fortsettelse i episode 2.</p>`}
 
 function render(){nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
