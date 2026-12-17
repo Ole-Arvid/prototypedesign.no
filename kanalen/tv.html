@@ -175,7 +175,8 @@ try{
  const peer=new Peer('mpk-kanal-'+code);
  peer.on('open',()=>{$('status').textContent='Klar · romkode '+code});
  peer.on('connection',c=>{c.on('data',handle);c.on('open',()=>{$('status').textContent='Game Master er koblet til';$('gmbox').style.display='none';$('lobbysub').textContent='Game Master er klar · spillere kan skanne koden';c.send({type:'hello',scene:state.scene})})});
- peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+'. Last siden på nytt.'});
+ peer.on('disconnected',()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+ peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+' – prøver igjen …';if(e.type!=='unavailable-id')setTimeout(()=>{try{if(peer.disconnected)peer.reconnect()}catch(x){}},3000)});
 }catch(e){$('status').textContent='Kunne ikke starte tilkobling (bruk samme nettleser som test).'}
 drawMap();
 }

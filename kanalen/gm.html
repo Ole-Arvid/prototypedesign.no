@@ -87,17 +87,28 @@ const D=window.KANAL,$=id=>document.getElementById(id),esc=s=>String(s).replace(
 const fmt=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`;
 let conn=null,bc=null,pins=[],timer=null;
 function send(m){try{conn&&conn.open&&conn.send(m)}catch(e){} try{bc&&bc.postMessage(m)}catch(e){}}
+let peer=null,room='',retry=null,manualStop=false;
+function setSt(t,ok){$('st').textContent=t;$('st').style.color=ok?'#2f7d4f':''}
+function isOpen(){return conn&&conn.open}
 function connect(code){
- code=code.toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){$('st').textContent='Romkoden har 4 bokstaver.';return}
- bc=('BroadcastChannel' in window)?new BroadcastChannel('kanal-'+code):null;
- $('st').textContent='Kobler til …';
- try{const peer=new Peer();peer.on('open',()=>{conn=peer.connect('mpk-kanal-'+code,{reliable:true});
-  conn.on('open',()=>{$('st').textContent='✔ Koblet til TV '+code;$('st').style.color='#2f7d4f'});
-  conn.on('error',()=>{$('st').textContent='Fant ikke TV-en. Sjekk koden.'})});
-  peer.on('error',e=>{$('st').textContent=e.type==='peer-unavailable'?'Fant ikke TV-en med kode '+code+'.':'Feil: '+e.type})}
- catch(e){$('st').textContent='Tilkobling ikke tilgjengelig.'}
+ code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){setSt('Romkoden har 4 bokstaver.');return}
+ room=code;clearTimeout(retry);retry=null;
+ if(!bc&&('BroadcastChannel' in window))bc=new BroadcastChannel('kanal-'+code);
+ setSt('Kobler til …');
+ try{if(peer){try{peer.destroy()}catch(e){}}
+  peer=new Peer();
+  peer.on('open',()=>{conn=peer.connect('mpk-kanal-'+code,{reliable:true});
+   conn.on('open',()=>setSt('✔ Koblet til TV '+code,true));
+   conn.on('close',()=>{setSt('Mistet kontakten – kobler til igjen …');later()});
+   conn.on('error',()=>{setSt('Mistet kontakten – kobler til igjen …');later()})});
+  peer.on('disconnected',()=>{if(!isOpen())later()});
+  peer.on('error',e=>{if(e.type==='peer-unavailable'){setSt('Fant ikke TV-en med kode '+code+'. Sjekk at TV-siden er åpen.');later(5000)}else{setSt('Mistet nettet – prøver igjen …');later()}})}
+ catch(e){setSt('Tilkobling ikke tilgjengelig.')}
  try{localStorage.setItem('kanal-room',code)}catch(e){}
 }
+function later(ms){clearTimeout(retry);retry=setTimeout(()=>{retry=null;if(!isOpen()&&room)connect(room)},ms||2000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&room&&!isOpen())connect(room)});
+setInterval(()=>{if(room&&!isOpen()&&document.visibilityState==='visible'&&!retry)later(100)},8000);
 $('go').onclick=()=>connect($('room').value);
 const q=new URLSearchParams(location.search).get('r');
 try{$('room').value=q||localStorage.getItem('kanal-room')||''}catch(e){}
