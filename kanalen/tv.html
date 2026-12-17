@@ -132,20 +132,22 @@ function nbVoices(){try{return speechSynthesis.getVoices().filter(v=>/^(nb|no|nn
 function pickVoice(g){const vs=nbVoices();if(!vs.length)return null;const fem=/pernille|iselin|hulda|female|kvinne|google/i,mal=/jon|finn|male|mann/i;return vs.find(v=>(g==='f'?fem:mal).test(v.name))||vs[0]}
 function say(txt,o,done){try{const u=new SpeechSynthesisUtterance(txt);u.lang='nb-NO';const v=pickVoice(o.g);if(v)u.voice=v;u.pitch=o.p;u.rate=o.r;let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};u.onend=end;u.onerror=end;setTimeout(end,txt.length*90+2500);speechSynthesis.speak(u)}catch(e){done&&done()}}
 let clip=null;
-function playClip(src,done){try{if(clip){clip.pause()}clip=new Audio(src);let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};clip.onended=end;clip.onerror=()=>{fin=true;done&&done('err')};const pr=clip.play();if(pr&&pr.catch)pr.catch(()=>{fin=true;done&&done('err')})}catch(e){done&&done('err')}}
+let avTok=0;
+function playClip(src,done){try{if(clip){const old=clip;old.onended=old.onerror=null;old.pause()}clip=new Audio(src);let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};clip.onended=end;clip.onerror=()=>{fin=true;done&&done('err')};const pr=clip.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='AbortError')return;fin=true;done&&done('err')})}catch(e){done&&done('err')}}
 function avhor(p,qi,speak){
  const P=D.people[p]; if(!P)return;
  $('sil').innerHTML=silhouette(p); $('a-name').textContent=P.n; $('a-role').textContent=P.r;
  const qa=P.qa[qi]||['',''];
- $('a-q').textContent=qa[0]?'Detektivene spør: «'+qa[0]+'»':''; $('a-a').textContent='';
+ const qtxt=(qa[0]||'').replace(/^\(.*?\)\s*/,'');$('a-q').textContent=qtxt?'Detektivene spør: «'+qtxt+'»':''; $('a-a').textContent='';
  clearInterval(typing);
  const typeAnswer=()=>{let i=0;const txt=P.n.split(' ').pop()+' svarer: «'+qa[1]+'»';
   typing=setInterval(()=>{$('a-a').textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typing)},35)};
  const tts=()=>{if('speechSynthesis' in window&&qa[0]){try{speechSynthesis.cancel()}catch(e){} say(qa[0],{g:'f',p:1,r:1},()=>setTimeout(()=>{typeAnswer();say(qa[1],VOX[P.n]||{g:'m',p:1,r:1})},400))}else typeAnswer()};
- if(!speak){typeAnswer();return}
+ const tok=++avTok;try{speechSynthesis.cancel()}catch(e){}
+ if(!speak){if(clip){clip.onended=clip.onerror=null;clip.pause()}typeAnswer();return}
  audioOn();
- playClip('lyd/s-'+p+'-'+qi+'.mp3',e=>{if(e==='err'){tts();return}
-  setTimeout(()=>{typeAnswer();playClip('lyd/a-'+p+'-'+qi+'.mp3')},500)});
+ playClip('lyd/s-'+p+'-'+qi+'.mp3',e=>{if(tok!==avTok)return;if(e==='err'){tts();return}
+  setTimeout(()=>{if(tok!==avTok)return;typeAnswer();playClip('lyd/a-'+p+'-'+qi+'.mp3')},500)});
 }
 
 
