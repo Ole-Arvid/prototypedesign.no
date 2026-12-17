@@ -47,7 +47,7 @@ window.KANAL = {
   ],
   scenes: [
     { id: 'tittel', t: 'Tittel' }, { id: 'kart', t: 'Slusekart' }, { id: 'avhor', t: 'Avhørsrom' },
-    { id: 'kort', t: 'Tekstkort' }, { id: 'svart', t: 'Svart skjerm' }
+    { id: 'kort', t: 'Tekstkort' }, { id: 'svart', t: 'Svart skjerm' }, { id: 'qr', t: 'QR for spillere' }
   ],
   // Videoklipp (YouTube, «Ikke oppført»). start/slutt i sekunder.
   clips: [

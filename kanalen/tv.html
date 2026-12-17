@@ -17,6 +17,8 @@ h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
 @keyframes fl{50%{transform:translate(1%,-1%)}}
 .frame{position:absolute;inset:3.5%;border:2px solid #d9c79c66;outline:1px solid #d9c79c33;outline-offset:8px;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.qr{background:#fff;padding:1.5vh;border-radius:1vh;width:30vh;height:30vh;margin:0 auto}.qr.big{width:50vh;height:50vh}.qr svg{width:100%;height:100%;display:block}
+.qrl{font-size:2.6vh;color:#fff;margin:1.5vh 0 0;line-height:1.3}.qrl span{font-size:1.8vh;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -24,11 +26,22 @@ h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
 
 <section class="scene on" id="s-lobby">
 <div>
-<h1 style="font-size:6vh;color:var(--sep)">Mysteriet på kanalen</h1>
-<p style="font-size:2.4vh;color:var(--dim);margin:1vh 0 5vh">TV-skjerm · venter på Game Master</p>
-<p style="font-size:2.2vh;margin:0">Åpne <b>prototypedesign.no/kanalen/gm.html</b> på mobilen og skriv inn romkoden</p>
-<div id="code" style="font-family:'IM Fell English',serif;font-size:16vh;letter-spacing:2vh;color:#fff;margin:2vh 0">····</div>
-<p id="status" style="font-size:2vh;color:var(--dim)">Kobler til …</p>
+<h1 style="font-size:6vh;color:var(--sep);margin:0">Mysteriet på kanalen</h1>
+<p id="lobbysub" style="font-size:2.4vh;color:var(--dim);margin:1vh 0 3vh">TV-skjerm · venter på Game Master</p>
+<div style="display:flex;gap:8vh;justify-content:center;align-items:flex-start">
+ <div id="gmbox"><div class="qr" id="qrgm"></div><p class="qrl">Game Master<br><span>skann for å styre spillet</span></p></div>
+ <div><div class="qr" id="qrpl"></div><p class="qrl">Spillere<br><span>skann for å åpne spillappen</span></p></div>
+</div>
+<p style="font-size:2vh;margin:3vh 0 0;color:var(--dim)">Romkode <b id="code" style="color:#fff;font-size:4vh;letter-spacing:1vh">····</b> · eller åpne prototypedesign.no/kanalen/gm.html</p>
+<p id="status" style="font-size:1.8vh;color:var(--dim);margin-top:1vh">Kobler til …</p>
+</div>
+</section>
+
+<section class="scene" id="s-qr">
+<div>
+<h1 style="font-size:6vh;color:var(--sep);margin:0 0 3vh">Bli med i etterforskningen</h1>
+<div class="qr big" id="qrpl2"></div>
+<p class="qrl" style="font-size:3vh">Skann med mobilen for å åpne spillappen<br><span>prototypedesign.no/kanalen</span></p>
 </div>
 </section>
 
@@ -65,13 +78,17 @@ h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
 </div>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="kanal-data.js?v=3"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="kanal-data.js?v=4"></script>
 <script>
 {
 const D=window.KANAL, $=id=>document.getElementById(id);
 const letters='ABCDEFGHJKLMNPRSTUVWXYZ';
 const code=Array.from({length:4},()=>letters[Math.floor(Math.random()*letters.length)]).join('');
 $('code').textContent=code;
+function qrSvg(el,url){try{const q=qrcode(0,'M');q.addData(url);q.make();$(el).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$(el).textContent=url}}
+const BASE=location.origin+location.pathname.replace(/tv\.html$/,'');
+qrSvg('qrgm',BASE+'gm.html?r='+code);qrSvg('qrpl',BASE);qrSvg('qrpl2',BASE);
 let state={scene:'lobby',time:14*60+10,pins:[]};
 const bc=('BroadcastChannel' in window)?new BroadcastChannel('kanal-'+code):null;
 
@@ -157,7 +174,7 @@ bc&&(bc.onmessage=e=>handle(e.data));
 try{
  const peer=new Peer('mpk-kanal-'+code);
  peer.on('open',()=>{$('status').textContent='Klar · romkode '+code});
- peer.on('connection',c=>{c.on('data',handle);c.on('open',()=>{$('status').textContent='Game Master er koblet til';c.send({type:'hello',scene:state.scene})})});
+ peer.on('connection',c=>{c.on('data',handle);c.on('open',()=>{$('status').textContent='Game Master er koblet til';$('gmbox').style.display='none';$('lobbysub').textContent='Game Master er klar · spillere kan skanne koden';c.send({type:'hello',scene:state.scene})})});
  peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+'. Last siden på nytt.'});
 }catch(e){$('status').textContent='Kunne ikke starte tilkobling (bruk samme nettleser som test).'}
 drawMap();
