@@ -626,7 +626,7 @@
   "navn": "Bilpodkast: Toras hytte – Kongsberg kirke",
   "kort": "Ca. 76 km kjøretur langs fylkesvei 32 og 40 · ca. 1 time og 15 minutter uten stopp · start ved Toras hytte",
   "start": "Toras hytte, Siljanvegen",
-  "intro": "En bilpodkast i lokalhistorie fra Toras hytte gjennom Siljan og Lågendalen til Kongsberg: den gamle rideveien til Slemdal, middelalderkirkene i Siljan, Styrvoll og Efteløt, valgkirken i Svarstad fra 1814, laksen og flåtefiskene i Lågen, grensa mellom greven og kongen, gjeterbarna som fant sølvet i 1623, myntmesteren som stjal kongens sølv, dagen Kongsberg falt i 1940 og den store kirka i bergstaden.",
+  "intro": "En bilpodkast i lokalhistorie fra Toras hytte gjennom Siljan og Lågendalen til Kongsberg, med 38 fortellinger: rideveien til Slemdal, kullmiler, likhvila, vikingskatter i åkeren ved Siljan kirke, setre og husmannsplasser, bygdeborgen på Gåserud, Lakseslottet, krigergraver med sverd, Pengehaugen, jernvinne, Tinghaugen, valgkirken i Svarstad, sølvfunnet i 1623, myntmesteren som stjal kongens sølv – med tidsmaskin til Kirketorget i 1729 – dagen Kongsberg falt i 1940 og den store kirka i bergstaden.",
   "fil": "turer/tur22.geojson",
   "senter": [
    59.45,
@@ -638,8 +638,7 @@
   ],
   "sted": "Siljan – Lågendalen – Kongsberg",
   "fylke": "Telemark, Vestfold og Buskerud",
-  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Norsk Bergverksmuseum; Gea Norvegica Geopark; Norges kirker; DigitaltMuseum; geo365.no; Statens vegvesen, NVDB",
-  "fliser": "lokal",
-  "lyd": "lyd/om-tur22.mp3"
+  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Norsk Bergverksmuseum; Gea Norvegica Geopark; Norges kirker; DigitaltMuseum; geo365.no; Statens vegvesen, NVDB; Riksantikvaren, Kulturminnesøk",
+  "fliser": "lokal"
  }
 ]

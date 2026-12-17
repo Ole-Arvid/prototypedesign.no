@@ -52965,9 +52965,8 @@
     "id": "t22-02",
     "navn": "Den gamle rideveien til Slemdal",
     "kategori": "ferdsel",
-    "intro": "Før bilveien fantes, gikk det en ridevei fra Ytre Gjerpen og over til Austad i Siljan. Lokalhistorikeren Torgeir Strand skrev at veien hadde vært i bruk i tusener av år, som en del av en lengre ferdselsåre mot fjernere bygder. Bakken ned mot Skifjelløkka het Myssmørkleiva, og Strand fortalte at folk sammenlignet den bratte, seige veien med myssmør. Slemdal er det gamle navnet på Siljan. Rideveien er tegnet inn på turkartet for Porsgrunn og Skien øst, og deler av den kan fortsatt gås til fots.",
-    "kilde": "lokalhistoriewiki.no, «Rideveien fra Ytre Gjerpen til Siljan», etter Torgeir Strand",
-    "lyd": "lyd/t22-02.mp3"
+    "intro": "Før bilveien fantes, gikk det en ridevei fra Ytre Gjerpen og over til Austad i Siljan. Lokalhistorikeren Torgeir Strand skrev at veien hadde vært i bruk i tusener av år, som en del av en lengre ferdselsåre mot fjernere bygder. Bakken ned mot Skifjelløkka het Myssmørkleiva, og Strand fortalte at folk sammenlignet den bratte, seige veien med myssmør. Slemdal er det gamle navnet på Siljan. Rideveien er tegnet inn på turkartet for Porsgrunn og Skien øst, og deler av den kan fortsatt gås til fots. Like ved Fiskebekk er det satt opp opplysningsskilt langs den gamle veien. Rundt veien på Fiskebekkåsen ligger flere gravrøyser, den største nesten ti meter bred og nesten to meter høy, bygget slik at den kunne ses fra lang avstand. Her er også spor etter en tuft. Veien, gravene og boplassen hører sammen.",
+    "kilde": "lokalhistoriewiki.no, «Rideveien fra Ytre Gjerpen til Siljan», etter Torgeir Strand; Riksantikvaren, Kulturminnesøk, lokaliteter på Fiskebekkåsen"
    }
   },
   {
@@ -52975,17 +52974,101 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     9.74105,
-     59.28116
+     9.6905,
+     59.2665
     ]
    },
    "properties": {
-    "id": "t22-03",
-    "navn": "Øverbøtjønn og Geoparken",
-    "kategori": "geologi",
-    "intro": "Her kjører du forbi Øverbøtjønn. Siljan er en del av Gea Norvegica, en UNESCO-geopark som også omfatter Larvik, Kragerø, Bamble, Porsgrunn, Skien og Nome. Ved bredden har Geoparken satt opp skilt om den geologiske historien til Siljan og Øverbøtjønn. Vassdraget i Siljan har sitt utspring ved Skrimfjella og renner ut i Farris. Lenger fram, i Lardal, består berggrunnen av Oslofeltets magmatiske bergarter, og åsene er avrundede og skogkledde.",
-    "kilde": "Gea Norvegica Geopark, brosjyre Siljan kommune; Store norske leksikon, «Lardal»; lokalhistoriewiki.no, «Siljan kommune»",
-    "lyd": "lyd/t22-03.mp3"
+    "id": "t22-14",
+    "navn": "Kullmilene ved Heivannet",
+    "kategori": "gruve",
+    "intro": "I skogen rundt Heivannet ligger flere kullmiler, sirkelrunde voller opptil 26 meter i diameter, med et tykt lag trekull i bunnen. Her ble ved stablet og dekket med torv, og så brant den sakte i dagevis uten flamme. Trekullet var drivstoffet til jernverkene og smiene i Grenland, og skogen her har lenge tilhørt Treschow-Fritzøe. På Heivannsåsen er det også funnet en trinnøks av stein. Den forteller at folk ferdes her alt i steinalderen, flere tusen år før den første kullmila ble tent.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokaliteter ved Heivann og Heivannsåsen"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.702114,
+     59.266617
+    ]
+   },
+   "properties": {
+    "id": "t22-15",
+    "navn": "Likhvila – der kista fikk hvile",
+    "kategori": "sagn",
+    "intro": "Like ved veien ligger en oval ring av stein lagt rett på berget, tre meter lang og to meter bred. Tradisjonen sier at dette er en likhvile. Før det fantes bilvei, måtte de døde bæres til kirka i Siljan, ofte langt og tungt over åsene. På faste steder satte følget ned kista for å hvile, og stedet ble merket med stein. Slike likhviler finnes mange steder i Norge, og de ble regnet som steder man skulle vise respekt.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Likhvile»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.706306,
+     59.27784
+    ]
+   },
+   "properties": {
+    "id": "t22-16",
+    "navn": "Steinringen og langhaugen på Holte",
+    "kategori": "kulturminne",
+    "intro": "Rundt gården Holte ligger noe av det eldste i Siljan. I skogen står en ring av seks store steinblokker, hver tyngre enn en mann kan løfte, seks meter på tvers. Den er registrert som et gravminne. Inne på jordet ligger tre gravhauger, og den ene er en langhaug. Fra haugene ser man ut over dalføret der Siljan sentrum ligger i dag. På Holte er det også funnet en steinøks med skafthull, slipt og boret av folk som bodde her i yngre steinalder.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokaliteter ved Holte"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.715133,
+     59.276252
+    ]
+   },
+   "properties": {
+    "id": "t22-17",
+    "navn": "Mosletta – røysfeltet i skogen",
+    "kategori": "kulturminne",
+    "intro": "Til venstre, på Mosletta, ligger et helt landskap av steinrøyser, over tjue stykker. De fleste er rydningsrøyser, stein som noen bar vekk for å få jord å dyrke. Men den største, sju meter bred og overgrodd, er trolig en gravrøys. Her er også spor etter en tuft og en uvanlig stor kullmile med voller i stedet for grøfter. I 2022 fant arkeologene en bearbeidet stein i et rotvelt. Mosletta viser hvordan folk ryddet, dyrket og gravla sine døde på samme sted i hundrevis av år.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokaliteter på Mosletta"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.72262,
+     59.275312
+    ]
+   },
+   "properties": {
+    "id": "t22-18",
+    "navn": "Torsholt – sverdet i haugen",
+    "kategori": "kulturminne",
+    "intro": "Bare tjue meter fra veien ligger en skadet gravhaug på Torsholt. Grunneieren Olav Torsholt leverte inn en pilspiss og et sverd som var funnet her. På jordet like ved ble det pløyd opp en bolle av kleberstein av en type som er kjent fra vikingtiden. Den var hel da den ble funnet, men plogen knuste den. Litt lenger fram fant arkeologene fire kokegroper i dyrket mark. I slike groper ble steiner varmet i bålet og brukt til å koke mat, ofte til fester og samlinger.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokaliteter på Torsholt og kokegroplokalitet ved Siljan"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.72724,
+     59.28238
+    ]
+   },
+   "properties": {
+    "id": "t22-19",
+    "navn": "Skattkammeret i åkeren",
+    "kategori": "kulturminne",
+    "intro": "Åkrene rundt Siljan kirke har gitt et av de rikeste metallsøkerfunnene i Telemark. Her er funnet et forgylt beslag av insulær type, altså laget på De britiske øyer. Slike beslag kom ofte til Norge som bytte fra vikingtokt. Det er også funnet doppsko og hjalt til sverd og dolker, økseblad og pilspisser av jern, en bronsenøkkel, en drakt­nål og to støpeformer, den ene med korsdekor. Det mest gåtefulle er et grovt blykors med rissede streker på begge sider, kanskje runer. Og blant funnene ligger en dansk mynt fra 1645, preget under Christian 4., kongen som grunnla Kongsberg, der denne turen ender.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, metallsøkerfunn på Prestegården i Siljan"
    }
   },
   {
@@ -53011,6 +53094,75 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.74105,
+     59.28116
+    ]
+   },
+   "properties": {
+    "id": "t22-03",
+    "navn": "Øverbøtjønn og Geoparken",
+    "kategori": "geologi",
+    "intro": "Her kjører du forbi Øverbøtjønn. Siljan er en del av Gea Norvegica, en UNESCO-geopark som også omfatter Larvik, Kragerø, Bamble, Porsgrunn, Skien og Nome. Ved bredden har Geoparken satt opp skilt om den geologiske historien til Siljan og Øverbøtjønn. Vassdraget i Siljan har sitt utspring ved Skrimfjella og renner ut i Farris. Lenger fram, i Lardal, består berggrunnen av Oslofeltets magmatiske bergarter, og åsene er avrundede og skogkledde.",
+    "kilde": "Gea Norvegica Geopark, brosjyre Siljan kommune; Store norske leksikon, «Lardal»; lokalhistoriewiki.no, «Siljan kommune»",
+    "lyd": "lyd/t22-03.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8162,
+     59.2987
+    ]
+   },
+   "properties": {
+    "id": "t22-20",
+    "navn": "Setrene under Steinsholt",
+    "kategori": "kulturminne",
+    "intro": "I åsene her lå setrene til gårdene i Steinsholt. På Mellomgårdsetra hadde tre bruk seterrett, og den var i bruk til 1947. Steinholtsetra, eller Søgardsetra, ble brukt til 1951, og der står fortsatt to stabbur og to fjøs. Nordigårdsetra hadde elleve hus. Om sommeren flyttet budeia opp med dyra, laget smør og ost og passet på at ingen rev eller bjørn tok buskapen. Seterdrifta varte her til etter krigen.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, setrer under Steinsholt"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.85968,
+     59.30775
+    ]
+   },
+   "properties": {
+    "id": "t22-21",
+    "navn": "Hulveiene i Tranekleiv og Homannsåsen",
+    "kategori": "ferdsel",
+    "intro": "I svingen ved Tranekleiv ser man en hulvei, en grøft i terrenget gravd ut av hester, sleder og føtter gjennom hundrevis av år. Den er tjue meter lang og over en meter bred, og fortsetter sørover som sti. Lenger fram, i Homannsåsen ved Svarstad, har laserskanning fra fly avslørt flere parallelle hulveiløp. Det er sporene etter de gamle ferdselsveiene gjennom Lågendalen, lenge før bilveien kom.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Tranekleiv» og «Homannsåsen hulveilokalitet»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8673,
+     59.3102
+    ]
+   },
+   "properties": {
+    "id": "t22-22",
+    "navn": "Røsholtmoen – haugene som bare synes fra lufta",
+    "kategori": "kulturminne",
+    "intro": "På Røsholtmoen ved Steinsholt lå et gravfelt med fire store gravhauger. I dag er de pløyd ned, men de synes som vekstspor i åkeren når man ser fra lufta. Den største var rundt 32 meter i diameter, en av de virkelig store haugene i Lågendalen. Slike hauger ble bygget for mektige folk i jernalderen. Haugene var kanskje markører for at slekta eide jorda.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Overpløyd gravfelt – vekstspor – Røsholtmoen»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.89567,
      59.33778
     ]
@@ -53022,6 +53174,57 @@
     "intro": "Ved Steinsholt kommer vi ned i Lågendalen, og her ligger Styrvoll kirke. Den er en middelalderkirke i stein, trolig bygget mellom 1150 og 1200. Lardal hadde tre kirkesogn: Svarstad, Styrvoll og Hem. Navnet Lardal kommer fra norrønt lǫgr, som betyr vann, det samme ordet som i Lågen. Elva deler bygda i to: Styrvoll og Svarstad ligger på vestsida, Hem på østsida.",
     "kilde": "lokalhistoriewiki.no, «Lardal kommune»; Store norske leksikon, «Lardal»; Wikipedia, «Lardal»",
     "lyd": "lyd/t22-05.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.90302,
+     59.34533
+    ]
+   },
+   "properties": {
+    "id": "t22-23",
+    "navn": "Lakseslottet på Stubben",
+    "kategori": "severdighet",
+    "intro": "I 1860-årene kjøpte en engelsk kaptein ved navn Hawkins eiendommen Stubben for å fiske laks i Lågen. Han bygde hovedhuset som folk kalte Lakseslottet, et tidlig eksempel på sveitserstil med rik dekor inne. Engelske lakselorder kom til norske elver gjennom hele 1800-tallet og leide eller kjøpte fiskeretter for store summer. Stubben står i dag som et minnesmerke over laksefiskets storhetstid i Lardal.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Stubben / Lakseslottet»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.909015,
+     59.350501
+    ]
+   },
+   "properties": {
+    "id": "t22-24",
+    "navn": "Gåserud – bygdeborgen og haugen under riksveien",
+    "kategori": "borg",
+    "intro": "På en kolle i åsryggen ved Gåserud ligger en bygdeborg. En halvsirkel av mur i bruddstein stenger den eneste tilgjengelige siden, og innenfor er et platå på 20 ganger 30 meter. Hit kunne folk flykte med dyr og verdier når det var ufred. Nede ved veien har det ligget en stor gravhaug, 22 meter lang og over to meter høy, med tre graver. Den lå der den gamle riksvei 8 går i dag. Du kjører altså rett over et 1500 år gammelt gravsted.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokaliteter på Gåserud"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.948665,
+     59.392435
+    ]
+   },
+   "properties": {
+    "id": "t22-25",
+    "navn": "Krigergraven i åkeren på Askjem",
+    "kategori": "kulturminne",
+    "intro": "Rundt 1975 pløyde grunneieren på Askjem opp et sverd, en øks og en skjoldbule. Det er det klassiske utstyret i en krigergrav fra vikingtiden. Funnene ble liggende i nesten 50 år før de ble levert inn i 2025. Like ved, på Sogn og Opsal, er det også funnet spydspisser og en steinøks. Rundt Svarstad har jorda gjemt på våpen fra flere tusen år.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Askjem løsfunn», «Sogn» og «Opsal vestre»"
    }
   },
   {
@@ -53047,6 +53250,23 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.952251,
+     59.398763
+    ]
+   },
+   "properties": {
+    "id": "t22-26",
+    "navn": "Sagn: Pengehaugen",
+    "kategori": "sagn",
+    "intro": "På et jorde ved Svarstad lå det som ble kalt Pengehaugen. Den var avlang og høy, og folk kjørte med hest oppå den. Arkeologen som så den i 1931, mente den ikke lignet en vanlig gravhaug. Rundt 1960 ble den planert. Navnet forteller at noen en gang trodde det lå penger i haugen. Om noen fant noe før den forsvant, vet ingen.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Pengehaugen»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.96116,
      59.40236
     ]
@@ -53058,6 +53278,57 @@
     "intro": "Svarstad kirke ble bygget i 1657 og representerer barokktiden i Vestfolds kirkekunst. Kirkestedet er mye eldre: Den forrige kirka her var en stavkirke viet til Sankt Olav, nevnt første gang i et diplom fra 1359. Kirka var eid av greven i Jarlsberg grevskap, helt til menigheten kjøpte den i 1764. I 1814 var Svarstad en av rundt 360 valgkirker i landet, der bøndene valgte menn til Riksforsamlingen på Eidsvoll. I Lardal finnes også fire bygdeborger fra 400- til 600-tallet, tilfluktsborger på toppene da det var ufred i bygda.",
     "kilde": "Store norske leksikon, «Svarstad kirke»; lokalhistoriewiki.no, «Svarstad kirke» og «Lardal kommune»",
     "lyd": "lyd/t22-07.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.876623,
+     59.436867
+    ]
+   },
+   "properties": {
+    "id": "t22-27",
+    "navn": "Husmannsplassen Setra under Nakjem",
+    "kategori": "kulturminne",
+    "intro": "Inne i skogen ligger en tydelig tuft etter plassestua på Setra, eller Seterhaugen, under gården Nakjem. Navnet viser at det først var seter her. Fra før 1875 til 1906 bodde en husmannsfamilie på plassen. De betalte for jordlappen med arbeid på storgården, ofte mange dager i uka. Rundt Li lå flere slike plasser, og på Liseter står fortsatt solide murer der en plass lå før 1876.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Setra» under Nakjem og «Liseter»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.8796,
+     59.4382
+    ]
+   },
+   "properties": {
+    "id": "t22-28",
+    "navn": "Jernvinna ved De store myrene",
+    "kategori": "gruve",
+    "intro": "Oppe ved De store myrene, øst for veien, ligger slagghauger, ovnsforing og trekull. Det er rester etter jernvinne, der folk utvant jern av myrmalm. Malmen ble gravd opp av myra, brent og smeltet i små ovner med trekull. Slagget rant ut og ble liggende igjen. Jern fra slike myrer ble til økser, ljåer og sverd, kanskje som dem som er funnet i gravene langs denne veien.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «De store myrene», jernvinneanlegg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.876654,
+     59.446228
+    ]
+   },
+   "properties": {
+    "id": "t22-29",
+    "navn": "Kviberg – 33 røyser og et seterbol fra 1634",
+    "kategori": "kulturminne",
+    "intro": "På begge sider av veien ved Kviberg ligger minst 33 steinrøyser i granskogen. De fleste er små og runde, men tre er større, og noen av dem kan være graver. Kviberg var først seter under gården Nedre Thon. Stedet er nevnt som seterbol i 1634 og 1661. Her ser man hvordan en seter med tiden kunne bli en egen gård.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Kviberg»; Lardal bygdebok II"
    }
   },
   {
@@ -53083,6 +53354,57 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.8207,
+     59.5036
+    ]
+   },
+   "properties": {
+    "id": "t22-31",
+    "navn": "Vettestad – kvinnen med armringen",
+    "kategori": "kulturminne",
+    "intro": "Ved Vettestad ligger et gravfelt med åtte hauger, sju rundhauger og en langhaug. Med metallsøker er det funnet en armring av bronse, en saks og en ljå av jern, trolig fra en kvinnegrav i vikingtiden. Saksen og ljåen viser at hun hadde ansvar for gården. Her er også funnet et økseblad og to spenner av kobber, den ene med tuppen formet som et dyrehode. I skogen rundt ligger kullgroper og kullmiler.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, lokaliteter på Vettestad"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.838934,
+     59.502239
+    ]
+   },
+   "properties": {
+    "id": "t22-30",
+    "navn": "Grolandsfestningen",
+    "kategori": "kulturminne",
+    "intro": "Høydedraget her kalles Grolandsfestningen eller Grolandshaugen. Men det er ingen festning, men gravrøyser. Den største er en rundrøys av store kamp, 18 meter i diameter, med en fotkjede av stein rundt kanten. Navnet viser hvordan folk i senere tider forklarte de store steinhaugene. Like ved, på Hjarnes, er det funnet et sverd av jern.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Grolandsfestningen/Grolandshaugen» og «Hjarnes funnsted»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.807725,
+     59.54909
+    ]
+   },
+   "properties": {
+    "id": "t22-32",
+    "navn": "Tinghaugen",
+    "kategori": "kulturminne",
+    "intro": "Like ved den gamle bygdeveien nær Efteløt kirke ligger en stor rundhaug, 25 meter i diameter og opptil to meter høy. Den kalles Tinghaugen. Navnet tyder på at folk kan ha møttes til ting her, der lov og rett ble avgjort. På prestegården like ved ligger flere store hauger, opptil 22 meter brede. Kirke, prestegård og gravhauger på samme sted forteller at Efteløt har vært et maktsentrum i Sandsvær i over tusen år.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Tinghaugen» og gravhauger på Sandsvær prestegård"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.80975,
      59.55046
     ]
@@ -53094,6 +53416,23 @@
     "intro": "Efteløt kirke er en middelalderkirke i stein i romansk stil, bygget rundt 1184. Ifølge biskop Eysteins jordebok fra rundt 1390 var den viet til Jomfru Maria og Døperen Johannes. Kirka har et rektangulært skip og et smalere og lavere kor. Fra 1908 til 1964 var Efteløt sentrum i kommunen Ytre Sandsvær. Om sommeren er kirka åpen som veikirke, og besøkende kan gå opp i tårnet og se klokkene.",
     "kilde": "Norges kirker, «Efteløt kirke» (Christie); DigitaltMuseum, «Efteløt kirke»; Wikipedia, «Ytre Sandsvær»; Efteløt menighet, årsmelding 2024",
     "lyd": "lyd/t22-09.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.781053,
+     59.562824
+    ]
+   },
+   "properties": {
+    "id": "t22-33",
+    "navn": "Li – rytterens grav",
+    "kategori": "kulturminne",
+    "intro": "Da det ble gravd i en potetåker på Li, kom et helt vikingtidsutstyr fram: et sverd, deler av en skjoldbule, en rangle, en ljå, fire pilspisser og tre glassperler. På et annet sted på gården kom det fram en spydspiss, en øks, et munnbitt til hest, to ringer, en kniv og en gryte av kleberstein. Munnbittet forteller at den døde hadde hest. Han var trolig en mektig mann med både våpen og gård.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Li», gravfunn C28248 og C28386"
    }
   },
   {
@@ -53119,17 +53458,50 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     9.6475,
-     59.6668
+     9.65393,
+     59.66564
     ]
    },
    "properties": {
-    "id": "t22-11",
-    "navn": "Myntmesteren som stjal kongens sølv",
-    "kategori": "rover",
-    "intro": "Den største sølvtyven i Kongsberg var ingen gruvearbeider, men myntmesteren selv. Henrik Christoffer Meyer overtok som myntmester etter faren i 1719. Fra 1723 blandet han for mye kobber inn i sølvmyntene og stakk unna sølvet. Han bygde seg et herskapshus med 22 rom. Da Overbergamtet gikk gjennom regnskapene i 1727, var det for lite mynt i forhold til sølvet og for lite metall på lageret. Det ble regnet ut at han kunne ha tatt rundt 40 000 riksdaler. Loven sa døden, men kong Frederik 4. benådet ham. 16. februar 1729 fikk han 27 piskeslag og ble brennemerket her på Kirketorget, og så sendt til livsvarig slavearbeid på Akershus. Han døde noen måneder senere. Huset hans ble senere flyttet og står i dag på Børter gård i Enebakk.",
-    "kilde": "Norsk Bergverksmuseum, artikkel om myntmester Henrik Christoffer Meyer (DigitaltMuseum)",
-    "lyd": "lyd/t22-11.mp3"
+    "id": "t22-34",
+    "navn": "Sølvveien – Norges første riksvei",
+    "kategori": "ferdsel",
+    "intro": "Her kommer du inn på Sølvveien. Ifølge Riksantikvaren ble Norges første riksvei anlagt fra Kongsberg, og den var opprinnelig en ridevei. Sølvet fra gruvene måtte fram til havna og videre til København. Veien fulgte Bergsbakken og Kluftebakken, og deler av den gamle traséen kan fortsatt følges. På Gamlegrendåsen like ved står to bautasteiner.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Veianlegg» (Norges første riksvei) og «Gamlegrendåsen nord»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6539,
+     59.66566
+    ]
+   },
+   "properties": {
+    "id": "t22-35",
+    "navn": "Kvesthuset – Kongsbergs første sykehus",
+    "kategori": "kulturminne",
+    "intro": "Gruvearbeid var farlig. I 1738 ble Det kongelige Kvesthus opprettet, Kongsbergs første sykehus. Allerede året etter, i 1739, ble det ført en egen skadejournal for sølvverket. Siden har det vært sykehus i byen nesten uten pause. Bergarbeiderne hadde også en ordning tyskerne tok med seg, med fri legehjelp, pensjon og sykelønn, lenge før resten av Norge fikk noe lignende.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Kongsberg sykehus»; Digitalarkivet, skadejournal 1739; Wikipedia (bokmål), «Kongsberg»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.648939,
+     59.666853
+    ]
+   },
+   "properties": {
+    "id": "t22-36",
+    "navn": "Den kongelige mynt",
+    "kategori": "kulturminne",
+    "intro": "I 1686 ble Den kongelige mynt opprettet her som en del av sølvverket, for å prege mynter rett ved sølvet. Myntverket ble styrt fra København. Etter 1814 ble det styrt av Finansdepartementet, i 1962 kom det under Norges Bank, og i 2003 ble det solgt til et privat selskap. Det er fortsatt her Norges mynter preges, og verket lager også mynter for andre land. Det var her myntmester Meyer blandet for mye kobber i sølvet.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Den kongelige mynt»; Wikipedia, «Kongsberg»"
    }
   },
   {
@@ -53148,6 +53520,58 @@
     "intro": "9. april 1940 var Kongsberg en garnisonsby med Våpenfabrikken og store depoter på Heistadmoen. Men 13. april overga Telemark infanteriregiment seg til tyskerne uten kamp. Tyskerne truet med å bombe byen. Da Kongsberg falt, lå veien over Numedal og Telemark åpen. Ikke alle ville gi seg. Den 49 år gamle fenriken Thor Olav Hannevig hentet våpen og utstyr fra depotene på Heistadmoen, satte kursen mot Telemark og bygde opp sin egen lille hær. Styrken hans holdt ut helt til 8. mai, da tyskerne truet med å bombe sivile mål. Da sendte han soldatene hjem i sivil.",
     "kilde": "Store norske leksikon, «Kampene i Sør-Norge i 1940»; Wikipedia, «Heistadmoen»; Klikk.no/Historie, om fenrik Hannevig",
     "lyd": "lyd/t22-12.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6475,
+     59.6668
+    ]
+   },
+   "properties": {
+    "id": "t22-11",
+    "navn": "Myntmesteren som stjal kongens sølv",
+    "kategori": "rover",
+    "intro": "Den største sølvtyven i Kongsberg var ingen gruvearbeider, men myntmesteren selv. Henrik Christoffer Meyer overtok som myntmester etter faren i 1719. Fra 1723 blandet han for mye kobber inn i sølvmyntene og stakk unna sølvet. Han bygde seg et herskapshus med 22 rom. Da Overbergamtet gikk gjennom regnskapene i 1727, var det for lite mynt i forhold til sølvet og for lite metall på lageret. Det ble regnet ut at han kunne ha tatt rundt 40 000 riksdaler. Loven sa døden, men kong Frederik 4. benådet ham. 16. februar 1729 fikk han 27 piskeslag og ble brennemerket her på Kirketorget, og så sendt til livsvarig slavearbeid på Akershus. Han døde noen måneder senere. Huset hans ble senere flyttet og står i dag på Børter gård i Enebakk.",
+    "kilde": "Norsk Bergverksmuseum, artikkel om myntmester Henrik Christoffer Meyer (DigitaltMuseum)",
+    "lyd": "lyd/t22-11.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.6463,
+     59.6662
+    ]
+   },
+   "properties": {
+    "id": "t22-38",
+    "navn": "⏳ Tidsmaskin: Kirketorget 16. februar 1729",
+    "kategori": "tidsmaskin",
+    "intro": "Det er en kald februarmorgen i 1729. På Kirketorget står bergarbeidere, borgere og barn tett i tett. Fram føres myntmester Henrik Christoffer Meyer, mannen som bodde i det største huset i byen. Han har blandet kobber i kongens sølvmynter i fire år. Kongen har spart livet hans, men ikke æren. Bøddelen hever pisken. Folk teller høyt, helt til 27. Så glødes jernet for brennemerket. Kona hans, Christine Marie, er ikke å se. Om noen dager skal han i lenker til Akershus. Han kommer aldri tilbake. Og myntene han preget, går fortsatt fra hånd til hånd i hele riket.",
+    "kilde": "Norsk Bergverksmuseum, artikkel om myntmester Henrik Christoffer Meyer (DigitaltMuseum). Scenen er dramatisert ut fra de kjente fakta."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.644979,
+     59.665934
+    ]
+   },
+   "properties": {
+    "id": "t22-37",
+    "navn": "Bergseminaret og regimentsgården",
+    "kategori": "kulturminne",
+    "intro": "Ved det gamle kirketorget står Bergseminaret. Her utdannet sølvverket bergingeniører, og skolen regnes som Norges første høyere tekniske utdanning. Senere overtok Forsvaret bygningen. Fra 1957 til 1982 var den regimentsgård, kontor og sjefsbolig for Telemark regiment, det samme regimentet som overga seg uten kamp i 1940.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Regimentsgården»; Store norske leksikon, «Kongsberg»"
    }
   },
   {
