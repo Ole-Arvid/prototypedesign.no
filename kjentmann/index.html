@@ -216,7 +216,7 @@ const S = {
   hor:"▶ Hør", stopp:"■ Stopp", tilbake:"‹ Tilbake", sprak:"🇬🇧 English", apne:"Åpne turen", apneRadio:"Åpne radio", radiomerke:"Radiodokumentar", lastet:"✓ lastet ned", start:"Start",
   lastned:"⬇ Last ned turen", klar:"✓ Klar uten nett", lastetDato:d=>"Lastet ned "+d+". Trykk igjen for å oppdatere.",
   lastFor:"Last ned før du går, så virker kart og historier uten dekning.", kilde:"Kilde: ", naermer:"Du nærmer deg: ", nesteP:"Neste post: ", luft:"i luftlinje", pekTlf:"Pila viser retningen – hold telefonen flatt.", kartRetn:"Pila viser retningen på kartet (nord opp).", ferdig:"Alle postene er besøkt – fin tur!",
-  ingenTur:"Fant ikke turen. Er du uten nett og har ikke lastet den ned?", ingenGps:"GPS er ikke tilgjengelig her", gpsFeil:"GPS-feil: ",
+  ingenTur:"Fant ikke turen. Er du uten nett og har ikke lastet den ned?", ingenGps:"GPS er ikke tilgjengelig her", gpsFeil:"GPS-feil: ", trykkLyd:"Telefonen stoppet lyden. Trykk hvor som helst på skjermen for å fortsette.",
   ingenCache:"Nettleseren støtter ikke lagring for bruk uten nett.", laster:(a,b)=>`Laster ned ${a} kartbiter og ${b} lydklipp …`,
   fullt:"Telefonen har ikke plass til hele kartet. Historiene virker likevel, og kartet vises der du har dekning.",
   feil:n=>`Noe gikk galt (${n} feil). Sjekk nettet og prøv igjen.`, ferdig:"Turen er lastet ned. God tur!", stoppet:"Nedlastingen stoppet: ",
@@ -232,7 +232,7 @@ const S = {
   hor:"▶ Listen", stopp:"■ Stop", tilbake:"‹ Back", sprak:"🇳🇴 Norsk", apne:"Open tour", apneRadio:"Open radio", radiomerke:"Radio documentary", lastet:"✓ downloaded", start:"Start",
   lastned:"⬇ Download tour", klar:"✓ Ready offline", lastetDato:d=>"Downloaded "+d+". Tap again to update.",
   lastFor:"Download before you go, and the map and stories work without coverage.", kilde:"Source: ", naermer:"You are getting close to: ", nesteP:"Next stop: ", luft:"as the crow flies", pekTlf:"The arrow shows the way – hold the phone flat.", kartRetn:"The arrow shows the direction on the map (north up).", ferdig:"You have visited every stop – well done!",
-  ingenTur:"Could not find the tour. Are you offline without having downloaded it?", ingenGps:"GPS is not available here", gpsFeil:"GPS error: ",
+  ingenTur:"Could not find the tour. Are you offline without having downloaded it?", ingenGps:"GPS is not available here", gpsFeil:"GPS error: ", trykkLyd:"The phone paused the sound. Tap anywhere on the screen to continue.",
   ingenCache:"This browser cannot store the tour for offline use.", laster:(a,b)=>`Downloading ${a} map tiles and ${b} audio clips …`,
   fullt:"Your phone does not have room for the whole map. The stories still work, and the map shows where you have coverage.",
   feil:n=>`Something went wrong (${n} errors). Check your connection and try again.`, ferdig:"The tour is downloaded. Enjoy your walk!", stoppet:"Download stopped: ",
@@ -270,9 +270,17 @@ function speak(tekst, lyd){
 
 // ---------- Bilpodkast: episoder som spilles av seg selv ----------
 let podKo=[], podAktiv=false; const podAudio=new Audio();
-const STILLE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
-function podLaas(){ if(podAktiv) return; try{ podAudio.src=STILLE; podAudio.play().catch(()=>{}); }catch(e){} }
-function podStopp(){ podKo=[]; podAktiv=false; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} const k=document.getElementById("sendKnapp"); if(k) k.textContent=s_("sendStart"); const t=document.getElementById("tvSkjerm"); if(t) t.hidden=true; }
+// 2 sekunder ekte stillhet (8 kHz, 8 bit). Den gamle var tom og kunne ikke spilles.
+const STILLE=(()=>{ const n=16000, b=new Uint8Array(44+n), v=new DataView(b.buffer), w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+  w(0,"RIFF"); v.setUint32(4,36+n,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,8000,true); v.setUint32(28,8000,true); v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,"data"); v.setUint32(40,n,true); b.fill(128,44);
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"})); })();
+// Under biltur spiller en stille løkke hele tiden, så telefonen ikke stenger lyden mellom fortellingene.
+const vakt=new Audio(); vakt.loop=true; vakt.src=STILLE; vakt.volume=0.01;
+function podLaas(){ try{ vakt.play().catch(()=>{}); }catch(e){} try{ if(!podAktiv){ podAudio.src=STILLE; podAudio.play().catch(()=>{}); } }catch(e){} }
+function podVakt(paa){ try{ if(paa) vakt.play().catch(()=>{}); else vakt.pause(); }catch(e){} }
+let podVenter=null; // episode som ble stoppet av telefonen og skal prøves igjen
+function podStopp(){ podKo=[]; podAktiv=false; podVenter=null; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} const k=document.getElementById("sendKnapp"); if(k) k.textContent=s_("sendStart"); const t=document.getElementById("tvSkjerm"); if(t) t.hidden=true; }
 // ---------- Radio og TV: hele fortellingen i rekkefølge, hjemmefra ----------
 function sendModus(){ const v=$("modus").value; return v==="radio"||v==="tv"; }
 function sendinger(){ return (data?.features||[]).filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt&&!/^(Ekstra|Extra)/.test(f.properties.navn||"")); }
@@ -288,13 +296,24 @@ function folgScene(f){
 }
 function visModusIkon(){ const v=$("modus").value, ik=$("modusIkon"); ik.innerHTML=v==="radio"?RADIO_SVG:v==="tv"?TV_SVG:""; ik.hidden=!(v==="radio"||v==="tv"); document.body.classList.toggle("tvmodus",v==="tv"); $("sendKnapp").hidden=ik.hidden; if(!ik.hidden&&!podAktiv) $("sendKnapp").textContent=s_("sendStart"); }
 function podFiler(f){ const p=f.properties; return [T(p,"lyd"),...(p.meny||[]).map(m=>T(m,"lyd"))].filter(Boolean); }
-function spillEpisode(f){ podKo.push(f); if(!podAktiv) nesteEpisode(); }
+function spillEpisode(f){ podKo.push(f); if(!podAktiv&&!podVenter) nesteEpisode(); }
+function podFortsett(){ // kalles ved trykk, når skjermen kommer tilbake og ved ny GPS-posisjon
+  if(!podVenter||podAktiv) return; const {f,i:start}=podVenter; podVenter=null; podAktiv=true;
+  const filer=podFiler(f); let i=start;
+  const spill=()=>{ if(i>=filer.length){ nesteEpisode(); return; } podAudio.src=filer[i++]; podAudio.onended=spill; podAudio.onerror=()=>{ podAudio.onerror=null; spill(); };
+    podAudio.play().catch(e=>{ if(e&&e.name==="NotAllowedError"){ podAudio.onended=null; podVenter={f,i:i-1}; podAktiv=false; } }); };
+  spill();
+}
+["click","touchend"].forEach(t=>document.addEventListener(t,()=>{ if(podVenter) podFortsett(); },true));
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&podVenter) podFortsett(); });
 function nesteEpisode(){
+  if(podVenter) return;
   const f=podKo.shift(); if(!f){ podAktiv=false; return; }
   podAktiv=true; const ko=podKo.slice(); if(audio){audio.pause();audio=null;} openStory(f,false); podKo=ko; podAktiv=true;
   if(sendModus()) folgScene(f);
   const filer=podFiler(f); let i=0;
-  const spill=()=>{ if(i>=filer.length){ nesteEpisode(); return; } podAudio.src=filer[i++]; podAudio.onended=spill; podAudio.play().catch(()=>{ podAudio.onended=null; nesteEpisode(); }); };
+  const spill=()=>{ if(i>=filer.length){ nesteEpisode(); return; } podAudio.src=filer[i++]; podAudio.onended=spill; podAudio.onerror=()=>{ podAudio.onerror=null; spill(); };
+    podAudio.play().catch(e=>{ if(e&&e.name==="NotAllowedError"){ podAudio.onended=null; podAudio.onerror=null; podVenter={f,i:i-1}; podAktiv=false; toast(s_("trykkLyd")); } }); };
   spill();
 }
 
@@ -503,16 +522,21 @@ const dist=(a,b,c,d)=>{const R=6371e3,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);con
 let vekk=null;
 async function holdVaaken(){ try{ if("wakeLock" in navigator && watch!==null && document.visibilityState==="visible" && !vekk){ vekk=await navigator.wakeLock.request("screen"); vekk.addEventListener("release",()=>{vekk=null;}); } }catch(e){} }
 document.addEventListener("visibilitychange",holdVaaken);
-function stopGps(){ $("neste").hidden=true; if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); if(vekk){vekk.release().catch(()=>{});vekk=null;} }
+let folg=true, folgPause=0;
+function stopGps(){ podVakt(false); $("neste").hidden=true; if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;} $("gps").classList.remove("on"); if(vekk){vekk.release().catch(()=>{});vekk=null;} }
 $("gps").onclick=()=>{
   if (watch!==null) return stopGps();
   if (!navigator.geolocation) return toast(s_("ingenGps"));
   $("gps").classList.add("on"); let first=true; startKompass(); if(tur&&tur.bil) podLaas();
-  watch=navigator.geolocation.watchPosition(pos=>{
+  folg=true; let feilVist=false;
+  if(!window._folgLytt){ window._folgLytt=1; map.on("dragstart",()=>{ if(watch!==null){ folg=false; folgPause=Date.now(); } }); }
+  watch=navigator.geolocation.watchPosition(pos=>{ try{
+    feilVist=false; if(podVenter) podFortsett();
     const la=pos.coords.latitude, lo=pos.coords.longitude;
     lagrePos(la,lo); minLa=la; minLo=lo;
     if(!meMarker) meMarker=L.marker([la,lo],{icon:L.divIcon({className:"",html:'<div class="meBox"><svg class="kjegle" id="kjegle" viewBox="0 0 100 100"><defs><radialGradient id="kg"><stop offset="0" stop-color="#1e88e5" stop-opacity=".55"/><stop offset="1" stop-color="#1e88e5" stop-opacity="0"/></radialGradient></defs><path d="M50 50 L32 4 A48 48 0 0 1 68 4 Z" fill="url(#kg)"/></svg><div id="me"></div></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map); else meMarker.setLatLng([la,lo]); visKjegle();
-    if(first){ map.setView([la,lo],tur&&tur.bil?12:16); first=false; }
+    if(first){ map.setView([la,lo],tur&&tur.bil?14:16); first=false; }
+    else { if(!folg && Date.now()-folgPause>20000) folg=true; if(folg) map.panTo([la,lo],{animate:true,duration:0.8}); }
     const r=+$("modus").value, bil=!!(tur&&tur.bil);
     if(!sendModus()) (data?.features||[]).forEach(f=>{
       const p=f.properties;
@@ -522,7 +546,10 @@ $("gps").onclick=()=>{
         if(bil) spillEpisode(f); else if(autoLes) openStory(f); }
     });
     oppdaterNeste();
-  }, err=>{ toast(s_("gpsFeil")+err.message); stopGps(); }, {enableHighAccuracy:true,maximumAge:5000});
+  }catch(e){ console.error(e); try{ ls.set("kjentmann.sisteFeil",String(e&&e.stack||e)); }catch(_){} } }, err=>{
+    // Bare stopp når tillatelsen er nektet. Mistet signal (tunnel, skog) skal ikke slå av GPS-en.
+    if(err.code===1){ toast(s_("gpsFeil")+err.message); stopGps(); } else if(!feilVist){ feilVist=true; toast(s_("gpsFeil")+err.message); }
+  }, {enableHighAccuracy:true,maximumAge:5000});
   holdVaaken();
 };
 
