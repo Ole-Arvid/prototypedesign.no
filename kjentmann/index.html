@@ -188,6 +188,10 @@ body.tvmodus .sheet{max-height:38vh}
 .choices button::after{content:" ›";color:#999}
 .choices button.lenke{color:#1d4ed8}.choices button.lenke::after{content:""}
 .x{position:absolute;right:10px;top:10px;min-height:40px;padding:0 12px}
+.hopp{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 4px}
+.hopp button{min-width:64px;min-height:48px;font-size:22px;border-radius:24px}
+.hopp button:disabled{opacity:.35}
+#hoppNr{font-size:14px;color:#555;min-width:60px;text-align:center}
 </style>
 <div class="sheet" id="story" role="dialog" aria-label="Fortelling">
   <button class="x" data-close aria-label="Lukk">✕</button>
@@ -199,6 +203,11 @@ body.tvmodus .sheet{max-height:38vh}
     <button class="acc" id="play" data-s="hor"></button>
     <button id="stop" data-s="stopp"></button>
     <button id="back" data-s="tilbake"></button>
+  </div>
+  <div class="hopp" id="hopp">
+    <button id="forrige" aria-label="Forrige">⏮</button>
+    <span id="hoppNr"></span>
+    <button id="nesteK" aria-label="Neste">⏭</button>
   </div>
   <div class="choices" id="sChoices"></div>
   <small id="sKilde"></small>
@@ -337,7 +346,7 @@ let cur=null, stack=[];
 function openStory(f, les=true){
   cur=f; const p=f.properties;
   stack=[{tittel:p.navn,tittel_en:p.navn_en,tekst:p.intro,tekst_en:p.intro_en,lyd:p.lyd,lyd_en:p.lyd_en,meny:p.meny||[]}];
-  $("story").classList.add("open"); node(); if (les) speak(T(p,"intro"),T(p,"lyd"));
+  $("story").classList.add("open"); node(); try{ visHopp(); }catch(e){} if (les) speak(T(p,"intro"),T(p,"lyd"));
 }
 function node(){
   if(!cur) return;
@@ -359,6 +368,28 @@ $("sChoices").onclick=e=>{ const b=e.target.closest("button[data-i]"); if(!b) re
 $("back").onclick=()=>{ if(stack.length>1){stack.pop();node();stopSpeak();} };
 $("play").onclick=()=>{ const n=stack[stack.length-1]; speak((stack.length>1?T(n,"tittel")+". ":"")+(T(n,"tekst")||""), T(n,"lyd")); };
 $("stop").onclick=stopSpeak;
+// ---------- Forrige / neste fortelling ----------
+function hoppListe(){ const alle=(data?.features||[]).filter(f=>f.geometry.type==="Point");
+  const l=sendModus()?sendinger():alle.filter(f=>!f.properties.utsikt);
+  return l.includes(cur)?l:alle; }
+function visHopp(){ const l=hoppListe(), i=l.indexOf(cur);
+  $("hopp").style.display=l.length>1&&i>=0?"":"none";
+  $("hoppNr").textContent=i>=0?(i+1)+" / "+l.length:"";
+  $("forrige").disabled=false; $("nesteK").disabled=i>=l.length-1; }
+function hoppTil(f, rest){ // rest = det som skal spilles etterpå (radio/TV)
+  const varAktiv=podAktiv||!!podVenter;
+  podAudio.onended=null; podAudio.onerror=null; try{ podAudio.pause(); }catch(e){} podVenter=null; podAktiv=false;
+  if(varAktiv){ podKo=[f,...rest]; nesteEpisode(); return; }
+  stopSpeak(); openStory(f,true); visHopp();
+  if(!sendModus()){ try{ const [lo,la]=f.geometry.coordinates; map.panTo([la,lo]); }catch(e){} }
+}
+$("forrige").onclick=()=>{ const l=hoppListe(), i=l.indexOf(cur); if(i<0) return;
+  // Mer enn 5 sekunder inn i fortellingen: start den på nytt. Ellers: gå til forrige.
+  const spilt=(podAktiv?podAudio.currentTime:(audio?audio.currentTime:0))||0;
+  const mal=(spilt>5||i===0)?i:i-1;
+  hoppTil(l[mal], sendModus()?l.slice(mal+1):podKo.filter(x=>x!==l[mal])); };
+$("nesteK").onclick=()=>{ const l=hoppListe(), i=l.indexOf(cur); if(i<0||i>=l.length-1) return;
+  hoppTil(l[i+1], sendModus()?l.slice(i+2):podKo.filter(x=>x!==l[i+1])); };
 document.querySelector("[data-close]").onclick=()=>{ $("story").classList.remove("open"); stopSpeak(); };
 
 // ---------- Turvalg ----------
