@@ -52,6 +52,9 @@ window.KANAL = {
   // Videoklipp (YouTube, «Ikke oppført»). start/slutt i sekunder.
   clips: [
     { id: 'intro', t: 'Reklamefilm (intro)', yt: '99ZjB07ZetQ', start: 0 },
+    { id: 'etappe1', t: 'Etappe 1: Om bord', yt: 'u0Xyry8gCSI', start: 0 },
+    { id: 'etappe2', t: 'Etappe 2: Vrangfoss', yt: 'Lbn6I6IoOHk', start: 0 },
+    { id: 'etappe3', t: 'Etappe 3: Mot Dalen', yt: 'AGnzSc0kULc', start: 0 },
     { id: 'losning', t: 'Løsningsfilm med stemme (finale)', yt: 'XLK9aRCiwsg', start: 0, locked: 'sol' },
     { id: 'losning-en', t: 'Solution film, English (finale)', yt: 'oqmF1VOqHrI', start: 0, locked: 'sol' },
     { id: 'stumfilm', t: 'Løsning som stumfilm', yt: '-3rtVB6LN5Y', start: 0, locked: 'sol' }
