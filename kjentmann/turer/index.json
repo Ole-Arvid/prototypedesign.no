@@ -590,5 +590,30 @@
   "kilder_en": "Store norske leksikon; lokalhistoriewiki.no; Per Ole Johansen (1977, 1982); Solveig Halvorsen (1991); Norwegian newspapers June and December 1931 via the National Library of Norway.",
   "fliser": "lokal",
   "lyd": "lyd/om-tur20.mp3"
+ },
+ {
+  "id": "tur21",
+  "navn": "Rundt Eydehavn",
+  "kort": "Ca. 5,6 km rundtur · ca. 120 høydemeter · vei, gangvei og sti på Buøya · start Eydehavnmuseet, Nesgata 11",
+  "start": "Eydehavnmuseet, Nesgata 11, Eydehavn (parkering ved torget)",
+  "intro": "Fra den lille kystbygda Nes til industristedet som ble døpt med sjampanje i 1913. Rallarne og brennevinstønna, jerngruvene som ga malm til kanoner i Grenland, direktørenes øy Buøya, og sabotørene fra Kompani Linge som sprengte Smelteverket en novemberkveld i 1943. Med sagnet om futen på Strengereid, banksvindleren fra Tromøya og slaveskipet Fredensborg.",
+  "fil": "turer/tur21.geojson",
+  "senter": [
+   58.5015,
+   8.8755
+  ],
+  "navn_en": "Around Eydehavn",
+  "kort_en": "About 5.6 km circular walk · about 120 m of climbing · road, footpath and a trail on Buøya · start at Eydehavn Museum, Nesgata 11",
+  "start_en": "Eydehavn Museum, Nesgata 11, Eydehavn (parking by the square)",
+  "intro_en": "From the small coastal village of Nes to the industrial town christened with champagne in 1913. The navvies and the barrel of spirits, the iron mines that supplied ore for cannons in Grenland, the directors' island Buøya, and the Kompani Linge saboteurs who blew up the smelting works one November evening in 1943. With the legend of the bailiff at Strengereid, the bank fraudster from Tromøya and the slave ship Fredensborg.",
+  "startpunkt": [
+   58.50067,
+   8.864596
+  ],
+  "sted": "Eydehavn, Arendal",
+  "sted_en": "Eydehavn, Arendal",
+  "fylke": "Agder",
+  "kilder": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Sølvkisten stander i Hanekam (2004); Hodeløs rytter på Donafjell (2008); Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren; NGU; Kartverket. Bøkene er lest via Nasjonalbiblioteket.",
+  "kilder_en": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Sølvkisten stander i Hanekam (2004); Hodeløs rytter på Donafjell (2008); Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren; NGU; Kartverket. The books were read via the National Library of Norway."
  }
 ]
