@@ -309,14 +309,16 @@ function podStopp(){ podKo=[]; podAktiv=false; podVenter=null; podAudio.onended=
 function sendModus(){ const v=$("modus").value; return v==="radio"||v==="tv"; }
 function sendinger(){ return (data?.features||[]).filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt&&!/^(Ekstra|Extra)/.test(f.properties.navn||"")); }
 function startSending(){ podStopp(); varslet=new Set(); const l=sendinger(); if(!l.length) return; podKo=l.slice(); podLaas(); $("sendKnapp").textContent=s_("sendStopp"); nesteEpisode(); }
+// Flytt kartet slik at stedet havner i øvre del av skjermen, over tekstfeltet og TV-teksten
+function flyOver(la,lo,z,sek){ try{ const h=map.getSize().y, pt=map.project([la,lo],z).add([0,h*0.22]); map.flyTo(map.unproject(pt,z), z, {duration:sek}); }catch(e){} }
 function folgScene(f){
   const [lo,la]=f.geometry.coordinates, p=f.properties;
-  try{ map.flyTo([la,lo], $("modus").value==="tv"?15:13, {duration:3}); }catch(e){}
+  flyOver(la,lo, $("modus").value==="tv"?15:13, 2.5);
   const t=$("tvSkjerm"); if($("modus").value!=="tv"){ t.hidden=true; return; }
   const bilder=(p.bilder||[]).map(b=>typeof b==="string"?b:b.src).filter(Boolean);
   t.innerHTML=(bilder.length?'<img alt="" src="'+esc(bilder[0])+'">':"")+'<div class="tvTekst">'+esc(T(p,"navn"))+'</div>'; t.hidden=false;
   if(bilder.length>1){ let n=0; clearInterval(window._tvBytt); window._tvBytt=setInterval(()=>{ if(t.hidden){clearInterval(window._tvBytt);return;} n=(n+1)%bilder.length; const im=t.querySelector("img"); if(im) im.src=bilder[n]; },12000); }
-  else if(!bilder.length){ setTimeout(()=>{ try{ map.flyTo([la,lo],17,{duration:10}); }catch(e){} },3500); }
+  else if(!bilder.length){ clearTimeout(window._tvZoom); window._tvZoom=setTimeout(()=>{ if(cur===f) flyOver(la,lo,16,4); },3500); }
 }
 function visModusIkon(){ const v=$("modus").value, ik=$("modusIkon"); ik.innerHTML=v==="radio"?RADIO_SVG:v==="tv"?TV_SVG:""; ik.hidden=!(v==="radio"||v==="tv"); document.body.classList.toggle("tvmodus",v==="tv"); $("sendKnapp").hidden=ik.hidden; if(!ik.hidden&&!podAktiv) $("sendKnapp").textContent=s_("sendStart"); }
 function podFiler(f){ const p=f.properties; return [T(p,"lyd"),...(p.meny||[]).map(m=>T(m,"lyd"))].filter(Boolean); }
@@ -426,8 +428,8 @@ async function visTur(id){
   oppdaterStatus();
   if (!map){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
-    L.tileLayer(TILE,{maxZoom:18,zIndex:0}).addTo(map); // nettkart under, for områder uten lagrede kartbiter
-    bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,zIndex:1,attribution:"© Kartverket"}).addTo(map);
+    L.tileLayer(TILE,{maxZoom:18,zIndex:0,updateWhenIdle:false,updateWhenZooming:true,keepBuffer:4}).addTo(map); // nettkart under, for områder uten lagrede kartbiter
+    bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,zIndex:1,updateWhenIdle:false,updateWhenZooming:true,keepBuffer:4,attribution:"© Kartverket"}).addTo(map);
     lag=L.layerGroup().addTo(map);
     settBg(ls.get("kjentmann.bg")||"topo");
     if(kmPaa) kmSett(true);

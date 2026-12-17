@@ -1,5 +1,5 @@
 // Kjentmann service worker: appen og nedlastede turer virker uten dekning.
-const SKALL = "kjentmann-skall-v30";
+const SKALL = "kjentmann-skall-v31";
 const FILER = ["./", "index.html", "manifest.webmanifest", "ikon-192.png", "ikon-512.png",
   "lib/leaflet.js", "lib/leaflet.css", "turer/index.json"];
 
