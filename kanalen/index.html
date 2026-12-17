@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#163a33">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#163a33,#0d2420);--paper:light-dark(#f3ead6,#2a2a22);--ink:light-dark(#1d1a14,#efe6d0);--on:#f3ead6;--mute:light-dark(#6b6352,#b7ab92);--seal:#b3261e;--line:light-dark(#d8ccb0,#47432f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#163a33;--paper:#f3ead6;--ink:#000;--on:#f3ead6;--mute:#3d372c;--seal:#b3261e;--line:#c9bb9a}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--on);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
@@ -19,7 +19,7 @@ button,input,select{font:inherit;font-size:16px}
 button{min-height:44px;border-radius:6px;border:0;padding:0 18px;background:var(--seal);color:#fff;cursor:pointer}
 button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e9c46a;outline-offset:2px}
-input,select{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:light-dark(#fffaf0,#1f1f19);color:var(--ink);width:100%}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:#fffaf0;color:var(--ink);width:100%}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}
 .card{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px;margin:16px 0;box-shadow:0 8px 30px #0005}
 .muted{color:var(--mute);font-size:15px}
@@ -73,12 +73,12 @@ footer{padding:30px 0 50px;color:#cdbf9f;font-size:14px}
 .steps{display:grid;gap:10px}
 .step{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px}
 .step b{font-family:"IM Fell English",serif;font-size:22px;width:36px;text-align:center}
-.step.done{opacity:.7}.step.locked{opacity:.45}
+.step.done{border-left:4px solid #2f7d4f}.step.locked{border-left:4px dashed #8a7f68}
 .hint{padding:10px 0;border-top:1px dashed var(--line)}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.people button{background:light-dark(#e7dcc2,#3a3a2e);color:var(--ink);text-align:left;padding:10px 12px;min-height:60px}
+.people button{background:#e7dcc2;color:var(--ink);text-align:left;padding:10px 12px;min-height:60px}
 .people button[aria-pressed=true]{outline:3px solid var(--seal)}
-.qa{margin:8px 0;padding:10px 12px;background:light-dark(#fffaf0,#1f1f19);border-left:4px solid var(--seal);border-radius:4px}
+.qa{margin:8px 0;padding:10px 12px;background:#fffaf0;border-left:4px solid var(--seal);border-radius:4px}
 .score{font-family:"IM Fell English",serif;font-size:44px}
 .ep{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 </style>
