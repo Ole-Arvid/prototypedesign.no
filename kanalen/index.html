@@ -93,6 +93,9 @@ const VIDEO={no:'https://youtu.be/XLK9aRCiwsg',en:'https://youtu.be/oqmF1VOqHrI'
 const STUM={no:'https://youtu.be/-3rtVB6LN5Y',en:'https://youtu.be/s5N79DkGMr4'};
 const TRAILER={no:'https://youtu.be/99ZjB07ZetQ',en:'https://youtu.be/Ox8VNKSAMvs'};
 
+const FILM=['https://youtu.be/u0Xyry8gCSI','https://youtu.be/Lbn6I6IoOHk','https://youtu.be/AGnzSc0kULc'];
+const FILM_ANKLAGE='';
+function filmBtn(u,t){return !u?'':`<p><a href="${u}" target="_blank" rel="noopener"><button type="button" class="ghost">▶ ${t}</button></a></p>`}
 const STAGES=[
  {t:'Etappe 1 · Skien–Ulefoss',open:'Åpne konvolutt 1: passasjerliste, billetter, frokostmeny, Linds visittkort og samtalene ved lunsjen.',q:'Hvor mye bød konsulen for brevet?',key:'k1',
   hints:['Les samtalene ved lunsjen nøye. Noen vil kjøpe.','Stuerten hørte et bud.','Konsulen bød fem tusen kroner.'],where:'Samtalene ved lunsjen / stuertens notat'},
@@ -164,7 +167,7 @@ function vSpor(){
   let body='';
   if(i===S.stage){
    const used=S.hints[i]||0,lv=LEVELS[S.level];
-   body=`<p>${esc(s.open)}</p><p><b>${esc(s.q)}</b></p>
+   body=`${filmBtn(FILM[i],'Se filmen til etappen')}<p>${esc(s.open)}</p><p><b>${esc(s.q)}</b></p>
    <form class="row" data-stage="${i}"><input id="code${i}" autocomplete="off" aria-label="Kode"><button>Lås opp</button></form><p id="msg${i}" class="muted" aria-live="polite"></p>
    ${S.level==='lett'?`<p class="muted">Svaret står i: ${esc(s.where)}</p>`:''}
    ${lv.cost===null?'':`<div>${s.hints.slice(0,used).map((h,k)=>`<p class="hint">Hint ${k+1}: ${esc(h)}</p>`).join('')}
@@ -193,7 +196,7 @@ function vBonus(){
 function vAnklage(){
  if(S.stage<3)return `<section class="card"><h2>Anklagen</h2><p>Løs alle tre etappene først.</p><button data-go="spor">Til etappene</button></section>`;
  if(S.solved)return vSolved();
- return `<section class="card"><h2>Anklagen</h2><p>Bli enige før dere svarer. Hvem, hvordan og hvorfor?</p>
+ return `<section class="card"><h2>Anklagen</h2>${filmBtn(FILM_ANKLAGE,'Se filmen: Ankomst Dalen')}<p>Bli enige før dere svarer. Hvem, hvordan og hvorfor?</p>
  <form id="acc">${ACC.map(a=>`<p><label for="a-${a.id}"><b>${esc(a.q)}</b></label><select id="a-${a.id}"><option value="">Velg …</option>${a.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></p>`).join('')}
  <button>Lever anklagen</button></form><p id="accmsg" aria-live="polite"></p></section>`}
 
