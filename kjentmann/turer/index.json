@@ -618,5 +618,26 @@
   "kilder_en": "Helge Røed, Eydehavn – fortellinger om et industristed (2013); Harald Berntsen, Trekk av Stokkens historie ca. 1600–1962 (1981); Sølvkisten stander i Hanekam (2004); Hodeløs rytter på Donafjell (2008); Store norske leksikon; lokalhistoriewiki.no; Riksantikvaren; NGU; Kartverket. The books were read via the National Library of Norway.",
   "lyd": "lyd/om-tur21.mp3",
   "lyd_en": "lyd/en/om-tur21.mp3"
+ },
+ {
+  "id": "tur22",
+  "bil": true,
+  "navn": "Bilpodkast: Toras hytte – Kongsberg kirke",
+  "kort": "Ca. 76 km kjøretur langs fylkesvei 32 og 40 · ca. 1 time og 15 minutter uten stopp · start ved Toras hytte",
+  "start": "Toras hytte, Siljanvegen",
+  "intro": "En bilpodkast i lokalhistorie fra Toras hytte gjennom Siljan og Lågendalen til Kongsberg: den gamle rideveien til Slemdal, middelalderkirkene i Siljan, Styrvoll og Efteløt, valgkirken i Svarstad fra 1814, laksen og flåtefiskene i Lågen, grensa mellom greven og kongen, gjeterbarna som fant sølvet i 1623, myntmesteren som stjal kongens sølv, dagen Kongsberg falt i 1940 og den store kirka i bergstaden.",
+  "fil": "turer/tur22.geojson",
+  "senter": [
+   59.45,
+   9.8
+  ],
+  "startpunkt": [
+   59.24153,
+   9.6598
+  ],
+  "sted": "Siljan – Lågendalen – Kongsberg",
+  "fylke": "Telemark, Vestfold og Buskerud",
+  "kilder": "Store norske leksikon; lokalhistoriewiki.no; Norsk Bergverksmuseum; Gea Norvegica Geopark; Norges kirker; DigitaltMuseum; geo365.no; Statens vegvesen, NVDB",
+  "fliser": "lokal"
  }
 ]
