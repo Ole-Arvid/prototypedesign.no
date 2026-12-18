@@ -199,6 +199,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-rejoin],#installer');if(!t)return;
  if(t.id==='installer'){if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;const b=document.getElementById('instbox');if(b)b.innerHTML='';return}
  connectRoom(t.dataset.rejoin);render()});
+function mix(arr,salt){const k=s=>{let x=2166136261;for(const c of PID+salt+s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};return arr.slice().sort((a,b)=>k(a)-k(b))}
 function vRoom(){
  if(online())return `<p class="ok" style="margin:8px 0">Koblet til rom ${esc(ROOM.code)}${ROOM.mode?' · '+(ROOM.mode==='lag'?'Lag':'Konkurranse'):' · venter på at Game Master velger modus'}</p>`;
  if(ROOM.code)return `<p class="muted">Kobler til rom ${esc(ROOM.code)} …</p>`;
@@ -257,7 +258,7 @@ function vAnklage(){
  if(S.stage<3)return `<section class="card"><h2>Anklagen</h2><p>Løs alle tre etappene først.</p><button data-go="spor">Til etappene</button></section>`;
  if(S.solved)return vSolved();
  return `<section class="card"><h2>Anklagen</h2><p>Bli enige før dere svarer. Hvem, hvordan og hvorfor?</p>
- <form id="acc">${ACC.map(a=>`<p><label for="a-${a.id}"><b>${esc(a.q)}</b></label><select id="a-${a.id}"><option value="">Velg …</option>${a.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></p>`).join('')}
+ <form id="acc">${ACC.map(a=>`<p><label for="a-${a.id}"><b>${esc(a.q)}</b></label><select id="a-${a.id}"><option value="">Velg …</option>${mix(a.o,a.id).map(o=>`<option>${esc(o)}</option>`).join('')}</select></p>`).join('')}
  <button>Lever anklagen</button></form><p id="accmsg" aria-live="polite"></p></section>`}
 
 function vSolved(){
