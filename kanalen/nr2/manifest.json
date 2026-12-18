@@ -1,1 +1,39 @@
-{"name":"Mysterier på kanalen","short_name":"Kanalen","start_url":"./","display":"standalone","background_color":"#163a33","theme_color":"#163a33","lang":"no"}
+{
+ "id": "kanalen-ep2",
+ "name": "Mysteriet på kanalen · Episode 2",
+ "short_name": "Kanalen 2",
+ "description": "Følgeappen til detektivspillet Mysteriet på kanalen.",
+ "lang": "no",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#163a33",
+ "theme_color": "#163a33",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Koble til rom",
+   "short_name": "Koble til",
+   "url": "./?koble=1",
+   "icons": [
+    {
+     "src": "ikon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
