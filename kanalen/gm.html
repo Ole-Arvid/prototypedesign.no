@@ -88,7 +88,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px s
 
 <section class="card">
 <h2>Avhørsrom</h2>
-<select id="who"></select>
+<div style="display:flex;gap:10px;align-items:center"><img id="whoimg" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid #ccc"><select id="who" style="flex:1"></select></div>
 <label class="row mute" style="margin:8px 0"><input type="checkbox" id="speak" style="width:auto;min-height:0;flex:0"> Les spørsmål og svar høyt på TV-en</label>
 <div id="qs"></div>
 </section>
@@ -189,7 +189,8 @@ renderClips();
 $('clips').onclick=e=>{const b=e.target.closest('[data-clip]');b&&!b.disabled&&send({type:'clip',id:b.dataset.clip})};
 
 $('who').innerHTML=D.people.map((p,i)=>`<option value="${i}">${esc(p.n)} – ${esc(p.r)}</option>`).join('');
-const renderQ=()=>{const P=D.people[+$('who').value];$('qs').innerHTML=P.qa.map((x,i)=>`<button class="q" data-q="${i}">${esc(x[0])}<br><span class="note">Fasit: ${esc(x[2])}</span></button>`).join('')};
+const pimg=n=>'p-'+n.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'aa').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
+const renderQ=()=>{const P=D.people[+$('who').value];$('whoimg').src=pimg(P.n);$('qs').innerHTML=P.qa.map((x,i)=>`<button class="q" data-q="${i}">${esc(x[0])}<br><span class="note">Fasit: ${esc(x[2])}</span></button>`).join('')};
 $('who').onchange=renderQ;renderQ();
 $('qs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;send({type:'avhor',p:+$('who').value,q:+b.dataset.q,speak:$('speak').checked})};
 }
