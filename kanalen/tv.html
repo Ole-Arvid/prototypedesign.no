@@ -187,22 +187,22 @@ bc&&(bc.onmessage=e=>handle(e.data));
 
 // --- Rom: lag eller konkurranse ---
 const COST={lett:0,normal:50,ekspert:50};
-const R={mode:null,level:'normal',stage:0,players:{},team:{hints:0,wrong:0,accW:0,bonus:{}},accFirst:null,firsts:{}};
+const R={mode:null,level:'normal',stage:0,players:{},team:{hints:0,wrong:0,accW:0,bonus:{}},accFirst:null,firsts:{},badge:null};
 const conns=new Set(),gms=new Set();
 const nm=id=>(R.players[id]&&R.players[id].name)||'Spiller';
 function pScore(p,id){const lv=R.mode==='lag'?R.level:(p.level||'normal');const first=Object.values(R.firsts).filter(x=>x===id).length*50;
  return Math.max(0,1000-p.hints*COST[lv]-p.wrong*25-p.accW*100+Object.keys(p.bonus).length*50+first+(R.accFirst===id?100:0))}
 function teamScore(){const t=R.team;return Math.max(0,1000-t.hints*COST[R.level]-t.wrong*25-t.accW*100+Object.keys(t.bonus).length*50)}
 const rankOf=p=>p>=900?'Mesterdetektiv':p>=700?'Overkonstabel':p>=500?'Konstabel':'Slusevokter';
-function board(){return Object.entries(R.players).map(([id,p])=>({id,name:p.name,level:R.mode==='lag'?R.level:(p.level||'normal'),stage:p.stage||R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),notes:p.notes,online:!!(p.c&&p.c.open),solved:!!p.solved}))}
+function board(){return Object.entries(R.players).map(([id,p])=>({id,name:p.name,level:R.mode==='lag'?R.level:(p.level||'normal'),stage:p.stage||R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.badge===id,notes:p.notes,online:!!(p.c&&p.c.open),solved:!!p.solved}))}
 function pushAll(){const b=board();
- for(const [id,p] of Object.entries(R.players)){try{p.c&&p.c.open&&p.c.send({type:'room',mode:R.mode,level:R.level,stage:R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),board:R.mode==='konk'?b.map(x=>({name:x.name,score:x.score})):null})}catch(e){}}
+ for(const [id,p] of Object.entries(R.players)){try{p.c&&p.c.open&&p.c.send({type:'room',mode:R.mode,level:R.level,stage:R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.mode==='konk'?R.badge===id:false,badgeName:R.badge?nm(R.badge):null,board:R.mode==='konk'?b.map(x=>({name:x.name,score:x.score,badge:x.badge})):null})}catch(e){}}
  for(const g of gms){try{g.open&&g.send({type:'roster',mode:R.mode,level:R.level,stage:R.stage,team:R.mode==='lag'?teamScore():null,players:b})}catch(e){}}
  drawBoard()}
 function drawBoard(){const b=board();if(!$('tv-rows'))return;
  if(R.mode==='lag'){$('tv-title').textContent='Lagets poeng';const sc=teamScore();$('tv-rows').innerHTML=`<p style="font-size:10vh;text-align:center;margin:2vh 0">${sc}</p><p style="text-align:center;color:var(--dim)">${rankOf(sc)} · ${b.length} detektiver</p>`;return}
  $('tv-title').textContent='Resultattavle';
- $('tv-rows').innerHTML=b.sort((a,c)=>c.score-a.score).map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:1.2vh 0;border-bottom:1px solid #fff3"><span>${i+1}. ${x.name.replace(/[<>&]/g,'')}${x.solved?' ✓':''}</span><span>${x.score}</span></div>`).join('')||'<p style="color:var(--dim)">Ingen spillere ennå</p>'}
+ $('tv-rows').innerHTML=b.sort((a,c)=>c.score-a.score).map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:1.2vh 0;border-bottom:1px solid #fff3"><span>${i+1}. ${x.badge?'🕵️ ':''}${x.name.replace(/[<>&]/g,'')}${x.solved?' ✓':''}</span><span>${x.score}</span></div>`).join('')||'<p style="color:var(--dim)">Ingen spillere ennå</p>'}
 function lobbyMode(){if(!R.mode)return;$('lobbysub').textContent=(R.mode==='lag'?'Spiller som lag':'Konkurranse')+' · spillere kan skanne koden'}
 function playerMsg(m,c){const id=m.id;if(!id)return;
  let p=R.players[id];if(!p)p=R.players[id]={name:'Spiller',hints:0,wrong:0,accW:0,bonus:{},notes:{},stage:0};
@@ -216,18 +216,18 @@ function playerMsg(m,c){const id=m.id;if(!id)return;
   if(m.kind==='wrong'){T.wrong++;play('feil')}
   if(m.kind==='bonus')T.bonus[m.key]=1;
   if(m.kind==='accWrong'){T.accW++;play('feil')}
-  if(m.kind==='accRight'){p.solved=true;if(!R.accFirst){R.accFirst=id;play('akkord');flash(R.mode==='konk'?nm(id)+' løste saken først!':'Saken er løst!')}}
+  if(m.kind==='accRight'){p.solved=true;if(!R.accFirst){R.accFirst=id;if(R.mode==='konk')R.badge=id;play('akkord');flash(R.mode==='konk'?nm(id)+' løste saken først!':'Saken er løst!')}}
   if(m.kind==='code'){const i=['k1','k2','k3'].indexOf(m.key);
    if(i>=0){p.stage=Math.max(p.stage||0,i+1);
-    if(R.stage<i+1){R.stage=i+1;R.firsts[m.key]=id;const card=(D.codes.find(x=>x.key===m.key)||{}).card;
-     if(card){$('k1').textContent=card[0];$('k2').textContent=R.mode==='konk'?nm(id)+' knakk koden først · +50':card[1];show('kort')}play('akkord')}}}
+    if(R.stage<i+1){R.stage=i+1;R.firsts[m.key]=id;if(R.mode==='konk')R.badge=id;const card=(D.codes.find(x=>x.key===m.key)||{}).card;
+     if(card){$('k1').textContent=card[0];$('k2').textContent=R.mode==='konk'?'🕵️ '+nm(id)+' knakk koden først · +50 · mesterdetektiv-merket':card[1];show('kort')}play('akkord')}}}
  }
  pushAll()}
 function gmMsg(m){
  if(m.type==='setup'){R.mode=m.mode||R.mode;if(m.level)R.level=m.level;lobbyMode();pushAll();return true}
  if(m.type==='phint'){const p=R.players[m.to];if(p){(R.mode==='lag'?R.team:p).hints++;try{p.c&&p.c.open&&p.c.send({type:'phint',text:String(m.text||'').slice(0,300)})}catch(e){}pushAll()}return true}
  if(m.type==='scene'&&m.scene==='tavle'){drawBoard();show('tavle');return true}
- if(m.type==='reset'){R.stage=0;R.players={};R.team={hints:0,wrong:0,accW:0,bonus:{}};R.accFirst=null;R.firsts={};pushAll();return true}
+ if(m.type==='reset'){R.badge=null;R.stage=0;R.players={};R.team={hints:0,wrong:0,accW:0,bonus:{}};R.accFirst=null;R.firsts={};pushAll();return true}
  return false}
 
 // --- PeerJS ---

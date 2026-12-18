@@ -112,7 +112,7 @@ function onTV(m){if(!m||m.type!=='roster')return;RM=m;
  const keep={};document.querySelectorAll('#roster input[data-ph]').forEach(x=>keep[x.dataset.ph]=x.value);
  $('roster').innerHTML=m.players.length?m.players.sort((a,b)=>b.score-a.score).map(p=>{
   const notes=Object.entries(p.notes||{}).filter(([k,v])=>v.trim());
-  return `<details class="q" data-id="${p.id}" ${open.has(p.id)?'open':''} style="display:block;text-align:left"><summary><b>${esc(p.name)}</b> ${p.online?'':'<span class="mute">(frakoblet)</span>'}<br><span class="mute">${LVN[p.level]} · etappe ${Math.min(p.stage+1,4)} · ${p.score} poeng${p.solved?' · ✓ løst':''}</span></summary>
+  return `<details class="q" data-id="${p.id}" ${open.has(p.id)?'open':''} style="display:block;text-align:left"><summary>${p.badge?'🕵️ ':''}<b>${esc(p.name)}</b> ${p.online?'':'<span class="mute">(frakoblet)</span>'}<br><span class="mute">${LVN[p.level]} · etappe ${Math.min(p.stage+1,4)} · ${p.score} poeng${p.solved?' · ✓ løst':''}</span></summary>
   ${notes.length?notes.map(([k,v])=>`<p style="margin:6px 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join(''):'<p class="mute">Ingen notater ennå.</p>'}
   <div class="row" style="margin-top:8px"><input data-ph="${p.id}" placeholder="Privat hint til ${esc(p.name)}" value="${esc(keep[p.id]||'')}" style="flex:1"><button data-send="${p.id}">Send (−50)</button></div></details>`}).join(''):'<p class="mute">Ingen spillere ennå.</p>'}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
