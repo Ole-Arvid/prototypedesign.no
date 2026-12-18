@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mysteriet på kanalen nr. 3 · Game Master</title>
+<meta name="theme-color" content="#163a33">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10241f;--card:#f3ead6;--ink:#1d1a14;--red:#b3261e;--mute:#6b6352}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f1e6cc;font:16px/1.45 "Source Serif 4",Georgia,serif}
+h1,h2{font-family:"IM Fell English",serif;font-weight:400;margin:0 0 8px}
+main{max-width:560px;margin:0 auto;padding:14px}
+.card{background:var(--card);color:var(--ink);border-radius:10px;padding:14px;margin:12px 0}
+button{font:inherit;min-height:44px;border:0;border-radius:6px;padding:0 14px;background:var(--red);color:#fff;cursor:pointer}
+button.g{background:#e3d7bb;color:var(--ink)}button.on{outline:3px solid var(--red)}
+input,select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px solid #cdbf9f;border-radius:6px;padding:0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}
+.mute{color:var(--mute);font-size:14px}.note{font-size:13px;color:var(--red)}
+.q{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;min-height:44px;background:#fffaf0;color:var(--ink);border:1px solid #d8ccb0}
+#st{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Game Master</h1>
+<p class="mute" style="color:#cdbf9f;margin-top:0">Mysteriet på kanalen · Nr. 3 · Søster Agnes. Du ser fasit-notater som spillerne ikke ser.</p>
+
+<section class="card">
+<h2>Koble til TV</h2>
+<div class="row"><input id="room" placeholder="Romkode fra TV-en (4 bokstaver)" maxlength="4" autocapitalize="characters"><button id="go" style="flex:0 0 auto">Koble til</button></div>
+<p id="st" class="mute">Ikke tilkoblet</p>
+</section>
+
+<section class="card">
+<h2>Spillmodus</h2>
+<div class="row"><button class="g" data-mode="lag">Lag</button><button class="g" data-mode="konk">Konkurranse</button></div>
+<p class="mute" style="margin:10px 0 4px">Nivå for laget (i konkurranse velger hver spiller selv)</p>
+<div class="row"><button class="g" data-lvl="lett">Lett</button><button class="g" data-lvl="normal">Normal</button><button class="g" data-lvl="ekspert">Ekspert</button></div>
+<p class="mute" id="modest" style="margin-top:8px">Velg modus før spillerne starter.</p>
+<div class="row" style="margin-top:8px"><button class="g" id="showboard">Vis resultattavla på TV</button><button class="g" id="newgame">Nytt spill</button></div>
+</section>
+
+<section class="card">
+<h2>Spillere</h2>
+<div class="row" style="margin-bottom:10px"><input id="allmsg" placeholder="Melding til alle spillere (gratis)" style="flex:1"><button id="sendall">Send til alle</button></div>
+<div id="roster"><p class="mute">Ingen spillere ennå. De kobler seg på ved å skanne spiller-QR-en på TV-en.</p></div>
+</section>
+
+<section class="card">
+<h2>Scener</h2>
+<div class="row" id="scenes"></div>
+<p class="mute" style="margin:10px 0 4px">Tekstkort</p>
+<select id="card"></select>
+</section>
+
+<section class="card" id="mapcard">
+<h2>Slusekart</h2>
+<p style="margin:0">Klokke: <b id="clock">14.10</b></p>
+<input type="range" id="time" min="850" max="940" value="850" style="padding:0">
+<div class="row" style="margin:6px 0"><button class="g" id="play">▶ Spill av (1 min/sek)</button><button class="g" data-show="kart">Vis kart</button></div>
+<p class="mute" style="margin:10px 0 4px">Hendelser på kartet</p>
+<div id="pins"></div>
+</section>
+
+<section class="card">
+<h2>Bevis på TV</h2>
+<div id="ev"></div>
+<p class="mute" style="margin:10px 0 4px">Zoom</p>
+<div class="row"><button class="g" data-z="hele">Hele siden</button><button class="g" data-z="topp">Øverst</button><button class="g" data-z="midt">Midten</button><button class="g" data-z="bunn">Nederst</button></div>
+</section>
+
+<section class="card">
+<h2>Koder</h2>
+<p class="mute" style="margin-top:0">Spillerne sier koden høyt (eller skriver den her). TV-en reagerer.</p>
+<select id="ckey"></select>
+<div class="row" style="margin-top:8px"><input id="cval" placeholder="Kode" autocomplete="off"><button id="ccheck" style="flex:0 0 auto">Sjekk</button></div>
+<p id="cmsg" class="mute" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>Lyd og klipp</h2>
+<div class="row" id="snd"></div>
+<p class="mute" style="margin:10px 0 4px">Videoklipp på TV-en</p>
+<div class="row" id="clips"></div>
+</section>
+
+<section class="card">
+<h2>Avhørsrom</h2>
+<div style="display:flex;gap:10px;align-items:center"><img id="whoimg" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid #ccc"><select id="who" style="flex:1"></select></div>
+<label class="row mute" style="margin:8px 0"><input type="checkbox" id="speak" checked style="width:auto;min-height:0;flex:0"> Les spørsmål og svar høyt på TV-en</label>
+<div id="qs"></div>
+</section>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="kanal-data.js?v=5"></script>
+<script>
+{
+const D=window.KANAL,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`;
+let conn=null,bc=null,pins=[],timer=null;
+function send(m){try{conn&&conn.open&&conn.send(m)}catch(e){} try{bc&&bc.postMessage(m)}catch(e){}}
+
+let RM={mode:null,level:'normal'};const aboutSel={};
+const LVN={lett:'Lett',normal:'Normal',ekspert:'Ekspert'};
+function onTV(m){if(!m||m.type!=='roster')return;RM=m;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m.mode));
+ document.querySelectorAll('[data-lvl]').forEach(b=>b.classList.toggle('on',m.mode==='lag'&&b.dataset.lvl===m.level));
+ $('modest').textContent=m.mode?(m.mode==='lag'?'Lag · '+LVN[m.level]+' · lagets poeng: '+m.team:'Konkurranse · hver spiller har egne poeng og eget nivå'):'Velg modus før spillerne starter.';
+ const open=new Set([...document.querySelectorAll('#roster details[open]')].map(d=>d.dataset.id));
+ const keep={};document.querySelectorAll('#roster input[data-ph]').forEach(x=>keep[x.dataset.ph]=x.value);
+ $('roster').innerHTML=m.players.length?m.players.sort((a,b)=>b.score-a.score).map(p=>{
+  const notes=Object.entries(p.notes||{}).filter(([k,v])=>v.trim());
+  return `<details class="q" data-id="${p.id}" ${open.has(p.id)?'open':''} style="display:block;text-align:left"><summary>${p.badge?'🕵️ ':''}<b>${esc(p.name)}</b> ${p.online?'':'<span class="mute">(frakoblet)</span>'}<br><span class="mute">${LVN[p.level]} · etappe ${Math.min(p.stage+1,4)} · ${p.score} poeng${p.solved?' · ✓ løst':''}</span></summary>
+  ${notes.length?notes.map(([k,v])=>`<div style="margin:8px 0;padding:6px 8px;border-left:3px solid #ccc"><b>${esc(k)}:</b> ${esc(v)}${(p.msgs||[]).filter(x=>x.about===k).map(x=>`<div class="mute">↳ ${x.hint?'💡':'💬'} ${esc(x.text)}</div>`).join('')}<br><button class="g" style="margin-top:4px;padding:4px 10px" data-svar="${p.id}" data-about="${esc(k)}">Svar på notatet</button></div>`).join(''):'<p class="mute">Ingen notater ennå.</p>'}
+  ${(p.msgs||[]).filter(x=>!x.about).length?`<p class="mute" style="margin:6px 0">Sendt: ${(p.msgs||[]).filter(x=>!x.about).map(x=>(x.hint?'💡 ':'💬 ')+esc(x.text)).join(' · ')}</p>`:''}
+  <p class="mute" data-ab="${p.id}" style="margin:8px 0 2px">${aboutSel[p.id]?'Svar om <b>'+esc(aboutSel[p.id])+'</b> · <a href="#" data-clr="'+p.id+'">avbryt</a>':'Privat til '+esc(p.name)}</p>
+  <div class="row"><input data-ph="${p.id}" placeholder="${aboutSel[p.id]?'Svar om '+esc(aboutSel[p.id]):'Skriv til '+esc(p.name)}" value="${esc(keep[p.id]||'')}" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><button data-send="${p.id}" data-kind="msg">💬 Send melding (gratis)</button><button class="g" data-send="${p.id}" data-kind="hint">💡 Send som hint (−50)</button></div></details>`}).join(''):'<p class="mute">Ingen spillere ennå.</p>'}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-clr]');if(a){e.preventDefault();delete aboutSel[a.dataset.clr];a.parentElement.textContent='Privat';return}
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode)send({type:'setup',mode:b.dataset.mode,level:RM.level||'normal'});
+ if(b.dataset.lvl)send({type:'setup',mode:RM.mode||'lag',level:b.dataset.lvl});
+ if(b.id==='showboard')send({type:'scene',scene:'tavle'});
+ if(b.id==='newgame'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen: nullstill tavla';setTimeout(()=>{delete b.dataset.sure;b.textContent='Nytt spill'},4000);return}send({type:'reset'});delete b.dataset.sure;b.textContent='Nullstilt ✓';setTimeout(()=>b.textContent='Nytt spill',2000)}
+ if(b.dataset.send){const id=b.dataset.send,inp=document.querySelector(`input[data-ph="${id}"]`);const t=inp&&inp.value.trim();if(!t){inp&&inp.focus();return}
+  const hint=b.dataset.kind==='hint';send({type:'gmmsg',to:id,text:t,about:aboutSel[id]||null,hint});inp.value='';delete aboutSel[id];const o=b.textContent;b.textContent='Sendt ✓';setTimeout(()=>b.textContent=o,1500)}
+ if(b.dataset.svar){const id=b.dataset.svar;aboutSel[id]=b.dataset.about;const d=b.closest('details');d.querySelector('[data-ab]').innerHTML='Svar om <b>'+esc(b.dataset.about)+'</b> · <a href="#" data-clr="'+id+'">avbryt</a>';const inp=d.querySelector('input[data-ph]');inp.placeholder='Svar om '+b.dataset.about;inp.focus()}
+ if(b.id==='sendall'){const t=$('allmsg').value.trim();if(!t)return;send({type:'gmmsg',to:'*',text:t,hint:false});$('allmsg').value='';b.textContent='Sendt ✓';setTimeout(()=>b.textContent='Send til alle',1500)}});
+
+let peer=null,room='',retry=null,manualStop=false;
+function setSt(t,ok){$('st').textContent=t;$('st').style.color=ok?'#2f7d4f':''}
+function isOpen(){return conn&&conn.open}
+function connect(code){
+ code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){setSt('Romkoden har 4 bokstaver.');return}
+ room=code;clearTimeout(retry);retry=null;
+ if(!bc&&('BroadcastChannel' in window))bc=new BroadcastChannel('kanal-'+code);
+ setSt('Kobler til …');
+ try{if(peer){try{peer.destroy()}catch(e){}}
+  peer=new Peer();
+  peer.on('open',()=>{conn=peer.connect('mpk-kanal-'+code,{reliable:true});
+   conn.on('open',()=>{setSt('✔ Koblet til TV '+code,true);try{conn.send({type:'gm'})}catch(e){}});
+   conn.on('data',onTV);
+   conn.on('close',()=>{setSt('Mistet kontakten – kobler til igjen …');later()});
+   conn.on('error',()=>{setSt('Mistet kontakten – kobler til igjen …');later()})});
+  peer.on('disconnected',()=>{if(!isOpen())later()});
+  peer.on('error',e=>{if(e.type==='peer-unavailable'){setSt('Fant ikke TV-en med kode '+code+'. Sjekk at TV-siden er åpen.');later(5000)}else{setSt('Mistet nettet – prøver igjen …');later()}})}
+ catch(e){setSt('Tilkobling ikke tilgjengelig.')}
+ try{localStorage.setItem('kanal-room',code)}catch(e){}
+}
+function later(ms){clearTimeout(retry);retry=setTimeout(()=>{retry=null;if(!isOpen()&&room)connect(room)},ms||2000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&room&&!isOpen())connect(room)});
+setInterval(()=>{if(room&&!isOpen()&&document.visibilityState==='visible'&&!retry)later(100)},8000);
+$('go').onclick=()=>connect($('room').value);
+const q=new URLSearchParams(location.search).get('r');
+try{$('room').value=q||localStorage.getItem('kanal-room')||''}catch(e){}
+if(q)connect(q);
+
+$('scenes').innerHTML=D.scenes.map(s=>`<button class="g" data-show="${s.id}">${esc(s.t)}</button>`).join('');
+$('card').innerHTML=D.cards.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join('');
+$('card').onchange=()=>send({type:'scene',scene:'kort',card:+$('card').value});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(!b)return;
+ const s=b.dataset.show; send(s==='kort'?{type:'scene',scene:'kort',card:+$('card').value}:{type:'scene',scene:s})});
+
+const setT=v=>{$('time').value=v;$('clock').textContent=fmt(v);send({type:'time',time:+v})};
+$('time').oninput=e=>setT(+e.target.value);
+$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Spill av (1 min/sek)';return}
+ $('play').textContent='❚❚ Pause';timer=setInterval(()=>{const v=+$('time').value+1;if(v>940){clearInterval(timer);timer=null;return}setT(v)},1000)};
+
+if(!D.journal.length)$('mapcard').style.display='none';
+$('pins').innerHTML=D.pins.map(p=>`<button class="q" data-pin="${p.id}"><b>${fmt(p.t)}</b> · ${esc(p.txt)}<br><span class="note">${esc(p.note)}</span></button>`).join('');
+$('pins').onclick=e=>{const b=e.target.closest('[data-pin]');if(!b)return;const id=b.dataset.pin;
+ pins=pins.includes(id)?pins.filter(x=>x!==id):[...pins,id];b.classList.toggle('on',pins.includes(id));send({type:'pins',pins})};
+
+
+async function hash(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(D.salt+v.toUpperCase().replace(/[^A-Z0-9ÆØÅ]/g,'')));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+const solved=new Set();
+$('ckey').innerHTML=D.codes.map((c,i)=>`<option value="${i}">${esc(c.t)}</option>`).join('');
+$('ccheck').onclick=async()=>{const c=D.codes[+$('ckey').value];if((await hash($('cval').value))===c.h){solved.add(c.key);send({type:'unlock',card:c.card});$('cmsg').innerHTML='<b style="color:#2f7d4f">Riktig – vist på TV-en</b>';$('cval').value='';renderClips()}else{send({type:'wrong'});$('cmsg').innerHTML='<b style="color:#b3261e">Feil kode</b>'}};
+$('snd').innerHTML=D.sounds.map(x=>`<button class="g" data-snd="${x.id}">${esc(x.t)}</button>`).join('');
+$('snd').onclick=e=>{const b=e.target.closest('[data-snd]');b&&send({type:'sound',id:b.dataset.snd})};
+let curEv=null;
+function renderEv(){let last='';$('ev').innerHTML=D.evidence.map(e=>{const lock=e.locked&&!solved.has(e.locked);const h=e.g!==last?`<p class="mute" style="margin:10px 0 4px">${esc(e.g)}</p>`:'';last=e.g;return h+`<button class="q${curEv===e.id?' on':''}" data-ev="${e.id}" ${lock?'disabled':''}>${lock?'🔒 ':''}${esc(e.t)}</button>`}).join('')}
+$('ev').onclick=e=>{const b=e.target.closest('[data-ev]');if(!b||b.disabled)return;curEv=b.dataset.ev;send({type:'bevis',id:curEv,zoom:'hele'});renderEv()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b&&curEv)send({type:'bevis',id:curEv,zoom:b.dataset.z})});
+function renderClips(){renderEv();$('clips').innerHTML=D.clips.map(c=>{const lock=c.locked&&!solved.has(c.locked);return `<button class="g" data-clip="${c.id}" ${lock?'disabled title="Låses opp med løsningskoden"':''}>${lock?'🔒 ':''}${esc(c.t)}</button>`}).join('')}
+renderClips();
+$('clips').onclick=e=>{const b=e.target.closest('[data-clip]');b&&!b.disabled&&send({type:'clip',id:b.dataset.clip})};
+
+$('who').innerHTML=D.people.map((p,i)=>`<option value="${i}">${esc(p.n)} – ${esc(p.r)}</option>`).join('');
+const pimg=n=>'p-'+n.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'aa').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
+const renderQ=()=>{const P=D.people[+$('who').value];$('whoimg').src=pimg(P.n);$('qs').innerHTML=P.qa.map((x,i)=>`<button class="q" data-q="${i}">${esc(x[0])}<br><span class="note">Fasit: ${esc(x[2])}</span></button>`).join('')};
+try{if(localStorage.getItem('kanal-speak')==='0')$('speak').checked=false}catch(e){}$('speak').onchange=()=>{try{localStorage.setItem('kanal-speak',$('speak').checked?'1':'0')}catch(e){}};$('who').onchange=renderQ;renderQ();
+$('qs').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;send({type:'avhor',p:+$('who').value,q:+b.dataset.q,speak:$('speak').checked})};
+}
+</script>
+</body>
+</html>

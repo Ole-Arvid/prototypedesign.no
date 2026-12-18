@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mysteriet på kanalen · Film</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#f4ead2;font-family:Georgia,serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+video.hide{visibility:hidden}
+#start{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.75);cursor:pointer}
+#start h1{font-weight:normal;font-size:clamp(22px,4vw,44px);margin:0 0 .4em;text-align:center;padding:0 1em}
+#start b{display:inline-block;margin-top:1em;padding:.7em 1.6em;border:2px solid #f4ead2;border-radius:40px;font-size:clamp(16px,2.4vw,26px)}
+#back{position:absolute;z-index:4;top:12px;left:12px;color:#f4ead2;text-decoration:none;font-size:15px;opacity:.6;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px}
+#back:hover{opacity:1}
+#err{display:none;position:absolute;z-index:5;color:#fff;text-align:center;padding:2em}
+</style>
+</head>
+<body>
+<div id="wrap">
+ <video id="v0" playsinline preload="auto"></video>
+ <video id="v1" class="hide" playsinline preload="auto"></video>
+ <div id="start"><h1 id="t"></h1><b>▶ Spill av</b></div>
+ <a id="back" href="./">← Tilbake</a>
+ <div id="err">Fant ikke filmen.</div>
+</div>
+<script>
+const D='film-v7q3k/';
+const FILMER={
+ e1:{t:'Etappe 1 · Byggeplassen',p:['e1.mp4']},
+ e2:{t:'Etappe 2 · Skien',p:['e2.mp4']},
+ e3:{t:'Etappe 3 · Rasch Antikk',p:['e3.mp4']},
+ lo:{t:'Løsningen · Søster Agnes',p:['lo-1.mp4','lo-2.mp4']}
+};
+const f=FILMER[new URLSearchParams(location.search).get('f')];
+const V=[document.getElementById('v0'),document.getElementById('v1')];
+if(!f){document.getElementById('start').remove();document.getElementById('err').style.display='block'}
+else{
+ document.getElementById('t').textContent=f.t;document.title=f.t;
+ let i=0,cur=0;
+ V[0].src=D+f.p[0];
+ if(f.p[1])V[1].src=D+f.p[1];
+ V.forEach((v,k)=>v.addEventListener('ended',()=>{
+  i++;if(i>=f.p.length){V[k].controls=true;return}
+  const n=1-k;V[n].classList.remove('hide');V[n].play();V[k].classList.add('hide');cur=n;
+  if(f.p[i+1]){V[k].src=D+f.p[i+1];V[k].load()}
+ }));
+ document.getElementById('start').onclick=()=>{
+  document.getElementById('start').remove();
+  const el=document.documentElement;
+  V[0].play().catch(()=>{V[0].controls=true});
+ };
+ V.forEach(v=>v.addEventListener('click',()=>{v.paused?v.play():v.pause()}));
+ document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){const v=V[cur];v.paused?v.play():v.pause()}});
+}
+</script>
+</body>
+</html>

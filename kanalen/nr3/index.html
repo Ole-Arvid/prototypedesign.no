@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mysteriet på kanalen · Episode 3</title>
+<meta name="claude:search" content="Følgeapp til et fysisk detektivspill lagt til Telemarkskanalen i 1912. Spillerne skriver inn koder fra spillet for å låse opp etapper, hint, avhør og bonusgåter, leverer en anklage og låser opp løsningsfilmen. Mørk grønn og papirfarget stil med dampskip-illustrasjon, som et escape room-ledsagerverktøy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="manifest" href="../kanalen.webmanifest">
+<link rel="icon" href="ikon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../ikon-hub-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanalen">
+<meta name="theme-color" content="#163a33">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#163a33;--paper:#f3ead6;--ink:#000;--on:#f3ead6;--mute:#3d372c;--seal:#b3261e;--line:#c9bb9a}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:6px;border:0;padding:0 18px;background:var(--seal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e9c46a;outline-offset:2px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:#fffaf0;color:var(--ink);width:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.card{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px;margin:16px 0;box-shadow:0 8px 30px #0005}
+.muted{color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 180px}
+.ok{color:#2f7d4f;font-weight:600}.bad{color:var(--seal);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" style="position:fixed;inset:0;z-index:9999;background:#163a33 radial-gradient(circle at 50% 40%,#24594d,#0f2823 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .6s">
+<img src="../ikon-hub-512.png" alt="" style="width:min(62vw,300px);height:auto;border-radius:22%;box-shadow:0 18px 50px #000a;animation:spz 2s ease-out both">
+<div style="font:clamp(26px,7vw,40px) 'IM Fell English',Georgia,serif;color:#f6e7bf;text-shadow:0 2px 6px #000;text-align:center">Mysteriet på kanalen</div>
+<div style="font:15px Georgia,serif;color:#c9a227;letter-spacing:.2em">TELEMARKSKANALEN</div></div>
+<style>@keyframes spz{from{transform:scale(.86);opacity:0}25%{opacity:1}to{transform:scale(1)}}</style>
+<script>(function(){var s=document.getElementById('splash');var SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var seen=false;try{seen=sessionStorage.getItem('kanal-splash')}catch(e){}
+if(seen||(!SA&&!/velg\.html/.test(location.pathname))){s.remove();return}
+try{sessionStorage.setItem('kanal-splash','1')}catch(e){}
+setTimeout(function(){s.style.opacity='0';setTimeout(function(){s.remove()},650)},2000)})()</script>
+<script src="../kanal-las.js"></script>
+<div id="gate" style="display:none;position:fixed;inset:0;z-index:9000;background:#163a33 radial-gradient(circle at 50% 30%,#24594d,#0f2823 75%);color:#f3ead6;overflow:auto">
+<div style="max-width:460px;margin:0 auto;padding:60px 22px;text-align:center;font:17px/1.5 Georgia,serif">
+<div style="font-size:64px">🔒</div>
+<h2 style="font:400 32px 'IM Fell English',Georgia,serif;margin:10px 0">Episode 3 er låst</h2>
+<p>Mysteriet fortsetter der episode 2 slapp. Løs <b>episode 2 · Slusevokterens hemmelighet</b> først, så åpner episode 3 seg.</p>
+<p style="color:#d9cba8;font-size:15px">Har dere løst episode 2 på en annen telefon? Skriv inn løsningskoden fra episode 2.</p>
+<form id="gatef" style="display:flex;gap:8px;margin:14px 0"><input id="gatein" placeholder="Løsningskode episode 2" autocomplete="off" style="flex:1;min-height:46px;border-radius:6px;border:1px solid #c9bb9a;padding:0 12px;font:16px Georgia,serif"><button style="min-height:46px;border:0;border-radius:6px;background:#b3261e;color:#fff;padding:0 16px;font:16px Georgia,serif">Lås opp</button></form>
+<p id="gatemsg" style="min-height:1.4em"></p>
+<p><a href="../velg.html" style="color:#f0d77e">← Til episodevalget</a> · <a href="../nr2/index.html" style="color:#f0d77e">Spill episode 2</a></p>
+</div></div>
+<script>(function(){var g=document.getElementById('gate');if(!window.KANAL||KANAL.apen(3))return;g.style.display='block';
+document.getElementById('gatef').onsubmit=async function(e){e.preventDefault();if(await KANAL.lasOpp(2,document.getElementById('gatein').value)){g.remove()}else document.getElementById('gatemsg').innerHTML='<span style="color:#ff8a7a">Feil kode. Prøv igjen.</span>'}})()</script>
+
+
+
+<style>
+header .wrap{padding-top:62px}
+.epbtn{position:absolute;top:12px;left:12px;z-index:5;background:#12302ae8;color:#fbf3df;border:1px solid #ffffff2e;border-radius:20px;padding:8px 14px;font-size:14px;text-decoration:none;box-shadow:0 2px 6px #0006}
+header{position:relative;min-height:46vh;display:grid;align-items:end;overflow:hidden;border-bottom:4px solid var(--seal)}
+header svg{display:none}
+header{background:linear-gradient(180deg,#0006 0%,#0003 40%,#000a 100%),url(hode.jpg) center/cover}
+header .wrap{position:relative;padding-bottom:22px;width:100%}
+header h1{font-size:clamp(36px,7vw,56px);color:#fbf3df}
+header p{margin:0;color:#f3ead6;max-width:560px;text-shadow:0 1px 3px #000c}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+nav button{background:#12302ae8;color:#fbf3df;border:1px solid #ffffff2e;box-shadow:0 2px 6px #0006;text-shadow:0 1px 2px #000a}
+nav button[aria-current=true]{background:var(--seal)}
+</style>
+<header>
+<a class="epbtn" href="../velg.html">☰ Alle episoder</a>
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b38a"/><stop offset=".7" stop-color="#5d6b55"/><stop offset="1" stop-color="#163a33"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/>
+<path d="M0 300 Q150 200 300 260 T620 230 T900 250 T1200 210 V520 H0Z" fill="#3e5245"/>
+<path d="M0 340 Q200 290 420 330 T820 310 T1200 320 V520 H0Z" fill="#2b4136"/>
+<g fill="#1e2f28"><path d="M80 340l22-60 22 60zM130 345l18-50 18 50zM960 330l20-58 20 58zM1010 335l16-46 16 46zM1060 330l22-62 22 62z"/></g>
+<g fill="#26372f"><rect x="0" y="380" width="300" height="140"/><rect x="300" y="360" width="300" height="160"/><rect x="600" y="340" width="300" height="180"/><rect x="900" y="320" width="300" height="200"/></g>
+<g fill="#55665a" opacity=".7"><rect x="0" y="392" width="300" height="8"/><rect x="300" y="372" width="300" height="8"/><rect x="600" y="352" width="300" height="8"/><rect x="900" y="332" width="300" height="8"/></g>
+<g transform="translate(470 352)" fill="#11201b">
+<path d="M-200 0H200Q225-5 235-35H-215Q-213-12-200 0Z"/><rect x="-160" y="-75" width="270" height="40"/><rect x="-120" y="-100" width="150" height="25"/>
+<rect x="-20" y="-165" width="26" height="66"/><rect x="-24" y="-170" width="34" height="8"/><path d="M145-35V-160" stroke="#11201b" stroke-width="4"/>
+
+</g>
+<g fill="#e8dcc0" opacity=".9"><rect x="322" y="290" width="11" height="13"/><rect x="345" y="290" width="11" height="13"/><rect x="368" y="290" width="11" height="13"/><rect x="391" y="290" width="11" height="13"/><rect x="414" y="290" width="11" height="13"/><rect x="437" y="290" width="11" height="13"/><rect x="460" y="290" width="11" height="13"/><rect x="483" y="290" width="11" height="13"/><rect x="506" y="290" width="11" height="13"/><rect x="529" y="290" width="11" height="13"/></g>
+<g fill="#cfc2a4" opacity=".55"><circle cx="452" cy="160" r="18"/><circle cx="420" cy="128" r="26"/><circle cx="378" cy="96" r="34"/><circle cx="326" cy="70" r="42"/></g>
+</svg>
+<div class="wrap">
+<p class="muted" style="color:#e6dbc2">Følgeapp · Episode 3</p>
+<h1>Mysteriet på kanalen</h1>
+<p>Søster Agnes. Klosterøya, natt til 16. oktober 2026. Skriv inn kodene dere finner i spillet for å låse opp nye spor.</p>
+<nav id="nav"></nav>
+</div>
+</header>
+
+<div class="wrap"><div id="phint" class="hint" role="status" style="display:none;border-left:4px solid var(--seal)"></div></div>
+<main class="wrap" id="view"></main>
+
+<style>
+footer{padding:30px 0 50px;color:#cdbf9f;font-size:14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px}
+.step b{font-family:"IM Fell English",serif;font-size:22px;width:36px;text-align:center}
+.step.done{border-left:4px solid #2f7d4f}.step.locked{border-left:4px dashed #8a7f68}
+.hint{padding:10px 0;border-top:1px dashed var(--line)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.people button{background:#e7dcc2;color:var(--ink);text-align:left;padding:10px 12px;min-height:60px}
+.people button[aria-pressed=true]{outline:3px solid var(--seal)}
+.lenslog{max-height:52vh;overflow:auto;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fffaf0}
+.lb{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:88%;line-height:1.4}.lb.a{background:#fff;border:1px solid var(--line)}.lb.u{margin-left:auto;background:#e3d6b6}.lb small{display:block;color:var(--mute);font-size:12px}
+.lensdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--seal);margin-right:6px;animation:lp 1s infinite alternate}@keyframes lp{to{opacity:.25}}
+.people button img.ph{float:left;width:52px;height:52px;object-fit:cover;border-radius:50%;margin:0 10px 0 0;border:2px solid #c9bb9a}
+.lenshead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:12px}.lenshead img{width:min(260px,75%);aspect-ratio:1;object-fit:cover;border-radius:10px;border:4px solid #c9bb9a;box-shadow:0 4px 14px #0005}
+.phead{display:flex;gap:14px;align-items:center;margin-bottom:10px}.phead img{flex-shrink:0;width:110px;height:110px;object-fit:cover;border-radius:8px;border:3px solid #c9bb9a;box-shadow:0 2px 8px #0004}
+.qa{margin:8px 0;padding:10px 12px;background:#fffaf0;border-left:4px solid var(--seal);border-radius:4px}
+.score{font-family:"IM Fell English",serif;font-size:44px}
+.ep{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+<footer class="wrap">Alle personer, brevet, brønnen og klostersølvet er oppdiktet. Gimsøy kloster på Klosterøya (brant i 1546) er ekte.</footer>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const SALT='kanal2026:';
+const H={'k1': 'aa41b225a05fb03d4c1f896c', 'k2': '785c03a4686917a3acc00ee3', 'k3': '822e07edec6740ad4991fe76', 'sol': '7dd83dc14fc8d7fb8e30207e', 'bA': 'f03c44a3802c8a0818110694', 'bB': 'c94bc2f431583a2681e09715', 'bC': 'c4c48dd0a234cddf29a37012', 'bD': '67b5b4a372bb4c12a9bf6f3b'};
+// Lim inn lenker til løsningsfilmen (f.eks. YouTube «unotert») når de er lastet opp:
+const VIDEO={no:'film.html?f=lo',en:''};
+const STUM={no:'',en:''};
+const TRAILER={no:'../film.html?f=pro',en:'https://youtu.be/Ox8VNKSAMvs'};
+
+const FILM=['film.html?f=e1','film.html?f=e2','film.html?f=e3'];
+const FILM_ANKLAGE='';
+function filmBtn(u,t){return !u?'':`<p><a href="${u}" target="_blank" rel="noopener"><button type="button" class="ghost">▶ ${t}</button></a></p>`}
+const STAGES=[
+ {t:'Etappe 1 · Byggeplassen',open:'Åpne konvolutt 1: Siris feltdagbok, Instagram-innlegget, loggen fra porten, kameraloggen og Siris siste melding.',q:'Hvor mange minutter var kameraene skrudd av?',key:'k1',
+  hints:['Se på kameraloggen fra vaktselskapet.','Kameraene gikk av kl. 00.15 og på igjen kl. 03.02.','Fra 00.15 til 03.02 er 2 timer og 47 minutter.'],where:'Kameraloggen'},
+ {t:'Etappe 2 · Skien',open:'Åpne konvolutt 2: restaurantkvitteringen, Vipps-kvitteringen, Tones Snapchat-bilde og alarmloggen fra museet.',q:'Hvor mange minutter etter Tones bilde ble nøkkelkortet brukt på porten?',key:'k2',
+  hints:['Snapchat-bildet har et klokkeslett.','Loggen fra porten (konvolutt 1) sier når kortet ble brukt.','Fra 00.24 til 00.31.'],where:'Snapchat-bildet og portloggen'},
+ {t:'Etappe 3 · Rasch Antikk',open:'Åpne konvolutt 3: utskriften fra nettbutikken, støvelsporet, bildene fra mobilen og hotellkvitteringen.',q:'Hvor mange år gikk det fra klosteret brant til brevet ble helt igjen?',key:'k3',
+  hints:['Brevet snakker om «den brennende vinter».','Klosteret brant i 1546. Brevet ble helt i år.','2026 minus 1546.'],where:'Abbedissebrevet og «Hva har skjedd før?»'}
+];
+const BONUS=[
+ {id:'bA',t:'Trinnene fra porten',q:'Hvor mange skritt skal man gå fra porten for å komme til brønnen, ifølge brevet?',prize:'Nytt avhør låst opp: nattevakten Ali innrømmer hva han hørte.'},
+ {id:'bB',t:'Hotellnatta',q:'Når kom Jonas Rasch inn igjen på hotellet? (skriv fire tall)',prize:'Nytt avhør låst opp: Jonas må forklare plasteret på hendene.'},
+ {id:'bC',t:'Den brennende vinter',q:'Hvilket år brant klosteret på Klosterøya?',prize:'Nytt avhør låst opp: Kristin forteller hvem som fotograferte brevet.'},
+ {id:'bD',t:'Siste melding (ekspert)',q:'Hvor mange minutter gikk det fra Siris siste melding til kameraene ble skrudd på igjen?',prize:'Merket «Søster Agnes» er ditt.'}
+];
+const PEOPLE=[
+ {n:'Jonas Rasch',r:'Samler, eier av «Rasch Antikk»',qa:[['Hvor var du i natt?','Jeg spiste middag med Henrik Dahl, og så gikk jeg rett tilbake til hotellet. Jeg sov før midnatt.'],['Hvorfor er du i Skien?','Jeg kjøper og selger historie. Skien er full av den. Jeg har ingen hemmeligheter.'],['Det er bilen din ved porten kl. 00.24.','Det er mange hvite biler i Skien.']],extra:{bonus:'bB',qa:['Hvorfor har du plaster på hendene?','Jeg skar meg på en gammel ramme. Det skjer i mitt yrke.']}},
+ {n:'Henrik Dahl',r:'Daglig leder i Øya Eiendom AS',qa:[['Hvor var du i natt?','Hjemme i Porsgrunn fra elleve. Spør kona mi.'],['Nøkkelkortet ditt ble brukt på porten 00.31. Hvordan forklarer du det?','Umulig. Kortet ligger i jakka mi … Det er borte.'],['Hva hadde du med Siri å gjøre?','Vi hadde et godt samarbeid. Hun gjorde jobben sin.']]},
+ {n:'Tone Moen',r:'Oldebarn av slusevokter Halvor Moen',qa:[['Var du på Klosterøya i natt?','Nei. Hvorfor skulle jeg det?'],['Hvorfor kranglet du med Siri på onsdag?','Fordi det var oldefar som reddet brevet. Uten ham hadde ingen funnet noe. Vi har krav på finnerlønn.'],['Hva så du der ute?','Jeg ville bare se på brønnen. Det sto en hvit bil der med et skilt på døra. Jeg trodde det var noen fra byggefirmaet, så jeg kjørte hjem.']]},
+ {n:'Kristin Brekke',r:'Leder på museet i Brekkeparken',qa:[['Hvor var du i går kveld?','På kontoret til sent. Vi har mye å gjøre med utstillingen.'],['Hvorfor ville museet grave selv?','Fordi brevet er vårt ansvar. Bestemor kjempet hele livet for å samle det.']],extra:{bonus:'bC',qa:['Hvem har sett brevet i utstillingen?','Hundrevis. Men én mann kom tre dager på rad og tok bilder av hver centimeter. Han heter Rasch.']}},
+ {n:'Ali Haugen',r:'Nattevakt på byggeplassen',qa:[['Hvorfor var kameraene av?','Systemet falt ut. Det skjer av og til.']],extra:{bonus:'bA',qa:['Hva hørte du i natt?','Ok, jeg sov. Unnskyld. Men jeg våknet av en bil som kjørte fort ut, rundt ti på ett. Den var hvit, tror jeg.']}}
+];
+const ACC=[
+ {id:'who',q:'Hvem drepte Siri Lund?',o:['Jonas Rasch','Henrik Dahl','Tone Moen','Kristin Brekke','Ali Haugen','Ingen, det var en ulykke'],a:'Jonas Rasch',must:1},
+ {id:'how',q:'Hvordan døde Siri?',o:['Hun ble slått med spaden ved brønnen og falt i gropa','Hun falt i mørket','Hun ble dyttet ned fra porten','Hun druknet i elva'],a:'Hun ble slått med spaden ved brønnen og falt i gropa',must:1},
+ {id:'why',q:'Hva var motivet?',o:['Hun tok ham i å grave etter klostersølvet','Å stanse byggeprosjektet','Finnerlønn til familien','En krangel om museet'],a:'Hun tok ham i å grave etter klostersølvet',must:1},
+ {id:'key',q:'Hvordan kom morderen inn på byggeplassen?',o:['Med Henrik Dahls stjålne nøkkelkort','Ali slapp ham inn','Over gjerdet','Med Siris nøkkel'],a:'Med Henrik Dahls stjålne nøkkelkort'},
+ {id:'where',q:'Hvor ligger klostersølvet?',o:['Under Søster Agnes-steinen ved brønnen','I museet i Brekkeparken','I elva ved Damfossen','Under porten i Brekkeparken'],a:'Under Søster Agnes-steinen ved brønnen'}
+];
+const LEVELS={lett:{n:'Lett',cost:0},normal:{n:'Normal',cost:50},ekspert:{n:'Ekspert',cost:null}};
+
+let S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[],msgs:[]};
+const LS='kanal-ep2';
+try{const d=JSON.parse(localStorage.getItem(LS));if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9ÆØÅ]/g,'');
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+norm(s)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+async function check(key,val){return (await hash(val))===H[key]}
+const hintsUsed=()=>Object.values(S.hints).reduce((a,b)=>a+b,0);
+const score=()=>{const c=LEVELS[S.level].cost||0;return Math.max(0,1000-hintsUsed()*c-S.wrong*25+Object.keys(S.bonus).length*50)};
+const rank=p=>p>=900?'Mesterdetektiv':p>=700?'Overkonstabel':p>=500?'Konstabel':'Slusevokter';
+
+const $=id=>document.getElementById(id);
+
+// --- Rom (TV / Game Master) ---
+const ROOM={code:'',conn:null,peer:null,mode:null,level:null,score:null,board:null,retry:null};
+let PID='';try{PID=localStorage.getItem('kanal-pid')||'';if(!PID){PID='p'+Math.random().toString(36).slice(2,9);localStorage.setItem('kanal-pid',PID)}}catch(e){PID='p'+Math.random().toString(36).slice(2,9)}
+const online=()=>ROOM.conn&&ROOM.conn.open;
+function tx(m){if(online()){try{ROOM.conn.send({...m,from:'p',id:PID})}catch(e){}}}
+const emit=(kind,key)=>tx({type:'ev',kind,key});
+function joinMsg(){tx({type:'join',name:S.team||'Spiller',level:S.level})}
+function connectRoom(code){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4)return;ROOM.code=code;try{localStorage.setItem('kanal-rom-3',JSON.stringify({c:code,t:Date.now()}))}catch(e){}clearTimeout(ROOM.retry);
+ try{if(ROOM.peer)ROOM.peer.destroy()}catch(e){}
+ try{ROOM.peer=new Peer();ROOM.peer.on('open',()=>{ROOM.conn=ROOM.peer.connect('mpk-kanal-'+code,{reliable:true});
+  ROOM.conn.on('open',()=>{joinMsg();Object.entries(S.notes).forEach(([k,v])=>tx({type:'note',person:k,text:v}));render()});
+  ROOM.conn.on('data',onRoom);ROOM.conn.on('close',()=>{render();later()});ROOM.conn.on('error',later)});
+  ROOM.peer.on('error',later)}catch(e){}
+ render()}
+function later(){clearTimeout(ROOM.retry);ROOM.retry=setTimeout(()=>{if(!online()&&ROOM.code)connectRoom(ROOM.code)},3000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ROOM.code&&!online())connectRoom(ROOM.code)});
+function onRoom(m){if(!m)return;
+ if(m.type==='lens'){lensAdd(m.r==='u'?'u':'a',String(m.t||''),m.r==='u'?m.name:'');return}
+ if(m.type==='room'){const before=JSON.stringify([ROOM.mode,ROOM.level,S.stage]);
+  const hadB=ROOM.badge;ROOM.mode=m.mode;ROOM.level=m.level;ROOM.score=m.score;ROOM.board=m.board;ROOM.badge=m.badge;ROOM.badgeName=m.badgeName;if(m.badge&&!hadB){try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}}
+  if(m.mode==='lag'&&m.level)S.level=m.level;
+  if(m.stage>S.stage)S.stage=m.stage;
+  if(before!==JSON.stringify([ROOM.mode,ROOM.level,S.stage])||(!!m.badge)!==(!!hadB)&&!document.activeElement?.matches('input,textarea,select'))render();
+  else{const el=$('scorenow');if(el)el.textContent=scoreNow()}save()}
+ if(m.type==='phint'){S.msgs.push({text:m.text,hint:true});save();showPhint(m.text,true)}
+ if(m.type==='gmmsg'){S.msgs.push({text:m.text,about:m.about||null,hint:!!m.hint,all:!!m.all});save();showPhint((m.about?'Om '+m.about+': ':'')+m.text,m.hint);
+  if(!document.activeElement?.matches('input,textarea,select')&&(S.view==='avhor'||S.view==='etapper'))render()}}
+function showPhint(t,h){const b=$('phint');if(!b)return;b.innerHTML=`<b>${h?'💡 Hint':'💬 Melding'} fra Game Master:</b> ${esc(t)}`;b.style.display='block';try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+const scoreNow=()=>ROOM.score!=null&&online()?ROOM.score:score();
+let noteT={};
+const msgLine=x=>`<div style="margin:4px 0">${x.hint?'💡':'💬'} ${x.about?`<b>${esc(x.about)}:</b> `:''}${esc(x.text)}${x.all?' <span class="muted">(til alle)</span>':''}</div>`;
+function gmList(){const all=[...(S.phints||[]).map(t=>({text:t,hint:true})),...(S.msgs||[])];return all.length?`<div class="hint" style="border-left:4px solid var(--seal)"><b>Fra Game Master</b>${all.map(msgLine).join('')}</div>`:''}
+
+const VIEWS=[['start','Start'],['spor','Etapper'],['avhor','Avhør'],['bonus','Bonusgåter'],['anklage','Anklage'],['lens','🕵️ Spør lensmannen']];
+function nav(){$('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria-current="${S.view===k}">${l}</button>`).join('')}
+
+
+
+// --- Spør lensmannen (ElevenLabs-agent) ---
+const LENS={id:'agent_4201ma5m6tgxepd8xksz1dy2bjf5',navn:'Roffen, lensmannen i Skien',img:'p-lensmann.jpg',lib:'../el-client.js'};
+let LC=null,LCv='',LV=null,LVmode='',LVstate='',lensWaiting=false,lensMsg='';
+function lensVars(){return {etappe:S.solved?'løst':String(Math.min((S.stage||0)+1,4)),niva:(LEVELS[S.level]||LEVELS.normal).n.toLowerCase(),modus:online()&&ROOM.mode==='lag'?'lag':online()&&ROOM.mode==='konk'?'konkurranse':'alene'}}
+function lensLib(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src=LENS.lib;s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
+function lensAdd(r,t,f){S.lens=S.lens||[];S.lens.push({r,t,f:f||''});if(S.lens.length>80)S.lens.shift();save();lensDraw()}
+function lensShare(r,t){if(online()&&ROOM.mode==='lag')tx({type:'lens',r,t,name:S.team||'Spiller'})}
+function lensLog(){const L=S.lens||[];if(!L.length)return `<p class="muted" style="margin:6px">Spør om hva som helst i spillet. For eksempel: «Hvordan låser vi opp etappe 2?» eller «Hvilket papir bør vi se på nå?»</p>`;
+ return L.map(x=>`<div class="lb ${x.r}">${x.r==='a'?`<small>${esc(LENS.navn)}</small>`:x.f?`<small>${esc(x.f)}</small>`:''}${esc(x.t)}</div>`).join('')+(lensWaiting?`<div class="lb a"><span class="lensdot"></span>Lensmannen tenker …</div>`:'')}
+function lensMic(){return LV?`<button id="lensmic" type="button">⏹ Avslutt samtalen</button> <span class="muted">${LVstate==='kobler'?'Kobler til …':LVmode==='speaking'?'🔊 Lensmannen snakker':'🎤 Lensmannen lytter. Snakk nå.'}</span>`:`<button id="lensmic" type="button" class="ghost">🎤 Snakk med lensmannen</button>`}
+function lensDraw(){if(S.view!=='lens')return;const g=$('lenslog');if(g){g.innerHTML=lensLog();g.scrollTop=g.scrollHeight}const m=$('lensmicbox');if(m)m.innerHTML=lensMic();const e=$('lenserr');if(e)e.textContent=lensMsg}
+function lensErr(t){lensWaiting=false;lensMsg=t||'Fikk ikke kontakt med lensmannen. Sjekk nettet og prøv igjen.';lensDraw()}
+function vLens(){setTimeout(()=>{const g=$('lenslog');if(g)g.scrollTop=g.scrollHeight},0);
+ const share=online()&&ROOM.mode==='lag'?'Spørsmål og svar deles med hele laget.':'Bare du ser denne samtalen.';
+ return `<section class="card"><div class="lenshead"><img src="${LENS.img}" alt="Portrett av lensmannen" onerror="this.remove()"><div><h2 style="margin:0">Spør lensmannen</h2><p class="muted" style="margin:2px 0 0">${esc(LENS.navn)} hjelper dere å forstå spillet og gir små dytt, men røper aldri svaret. Det koster ingen poeng.</p></div></div>
+ <div id="lenslog" class="lenslog" aria-live="polite">${lensLog()}</div>
+ <form id="lensf" class="row"><input id="lensin" placeholder="Skriv et spørsmål …" aria-label="Spørsmål til lensmannen" autocomplete="off" style="flex:1"><button>Send</button></form>
+ <div id="lensmicbox" style="margin:10px 0">${lensMic()}</div>
+ <p id="lenserr" class="bad" style="margin:4px 0">${esc(lensMsg)}</p>
+ <p class="muted" style="font-size:14px">${share} Med mikrofon snakker dere med ham på norsk, og han svarer med stemme.</p></section>`}
+async function lensSend(txt){txt=txt.trim().slice(0,500);if(!txt)return;lensMsg='';lensAdd('u',txt,S.team);lensShare('u',txt);
+ if(LV){try{LV.sendUserMessage(txt)}catch(e){lensErr()}return}
+ lensWaiting=true;lensDraw();
+ try{const v=JSON.stringify(lensVars());if(LC&&LCv!==v){try{LC.endSession()}catch(e){}LC=null}
+  if(!LC){const EL=await lensLib();LCv=v;LC=await EL.Conversation.startSession({agentId:LENS.id,textOnly:true,dynamicVariables:lensVars(),overrides:{agent:{firstMessage:''},conversation:{textOnly:true}},
+   onMessage:p=>{if((p.role||p.source)==='user')return;const t=(p.message||'').trim();if(!t)return;lensWaiting=false;lensAdd('a',t);lensShare('a',t)},
+   onDisconnect:()=>{LC=null},onError:()=>lensErr()})}
+  LC.sendUserMessage(txt)}catch(e){LC=null;lensErr()}}
+async function lensVoice(){if(LV){const v=LV;LV=null;LVstate='';try{await v.endSession()}catch(e){}lensDraw();return}
+ lensMsg='';try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}catch(e){lensErr('Mikrofonen er ikke tillatt. Tillat mikrofon i nettleseren, eller skriv spørsmålet.');return}
+ if(LC){try{LC.endSession()}catch(e){}LC=null}
+ LVstate='kobler';LV={endSession(){}};lensDraw();
+ try{const EL=await lensLib();const conv=await EL.Conversation.startSession({agentId:LENS.id,connectionType:'webrtc',dynamicVariables:lensVars(),
+   onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';const t=(p.message||'').trim();if(!t)return;lensAdd(r,t,r==='u'?S.team:'');lensShare(r,t)},
+   onModeChange:m=>{LVmode=m&&m.mode||'';lensDraw()},onDisconnect:()=>{LV=null;LVstate='';lensDraw()},onError:()=>lensErr()});
+  if(!LV){try{conv.endSession()}catch(e){}return}LV=conv;LVstate='';lensDraw()}catch(e){LV=null;LVstate='';lensErr()}}
+document.addEventListener('click',e=>{if(e.target.closest('#lensmic'))lensVoice()});
+document.addEventListener('submit',e=>{if(e.target.id==='lensf'){e.preventDefault();e.stopImmediatePropagation();const i=$('lensin');const t=i.value;i.value='';lensSend(t);i.focus()}},true);
+const KOBLE=new URLSearchParams(location.search).has('koble');
+function savedRoom(){try{const r=JSON.parse(localStorage.getItem('kanal-rom-3'));if(r&&Date.now()-r.t<12*3600e3)return r.c}catch(e){}return ''}
+let installEvt=null;
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;const b=document.getElementById('instbox');if(b)b.innerHTML=vInstall()});
+addEventListener('appinstalled',()=>{installEvt=null;const b=document.getElementById('instbox');if(b)b.innerHTML=''});
+function vInstall(){if(STANDALONE)return '';
+ if(installEvt)return `<div class="row" style="margin:8px 0"><button class="ghost" id="installer">📲 Legg til på startskjermen</button></div><p class="muted" style="margin:0 0 8px">Da får du et eget app-ikon og kommer rett inn i spillet neste gang.</p>`;
+ if(IOS)return `<p class="muted" style="margin:8px 0">📲 <b>Lagre som app:</b> trykk Del-knappen <span aria-hidden="true">⬆︎</span> nederst i Safari og velg «Legg til på Hjem-skjerm».</p>`;
+ return ''}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-rejoin],#installer');if(!t)return;
+ if(t.id==='installer'){if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;const b=document.getElementById('instbox');if(b)b.innerHTML='';return}
+ connectRoom(t.dataset.rejoin);render()});
+function mix(arr,salt){const k=s=>{let x=2166136261;for(const c of PID+salt+s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};return arr.slice().sort((a,b)=>k(a)-k(b))}
+function vRoom(){
+ if(online())return `<p class="ok" style="margin:8px 0">Koblet til rom ${esc(ROOM.code)}${ROOM.mode?' · '+(ROOM.mode==='lag'?'Lag':'Konkurranse'):' · venter på at Game Master velger modus'}</p>`;
+ if(ROOM.code)return `<p class="muted">Kobler til rom ${esc(ROOM.code)} …</p>`;
+ const sr=savedRoom();return `${sr?`<div class="row" style="margin:8px 0"><button data-rejoin="${esc(sr)}">🔌 Koble til rom ${esc(sr)} igjen</button></div>`:''}<details class="qa"${KOBLE?' open':''}><summary>Spiller dere med TV eller Game Master?</summary><p class="muted">Skann spiller-QR-en på TV-en, eller skriv romkoden her.</p><form class="row" id="roomf"><input id="roomin" maxlength="4" placeholder="ABCD" aria-label="Romkode" style="text-transform:uppercase"><button>Koble til</button></form></details>`}
+function vStart(){return `
+<section class="card">
+<h2>Velkommen til Klosterøya</h2>
+<p>Dette er følgeappen til <i>Mysteriet på kanalen, episode 3</i>. Les spillerintroen høyt, velg vanskelighetsgrad, og start etterforskningen. Appen erstatter Game Master: den låser opp etapper, gir hint og lar dere avhøre de mistenkte.</p>
+${vRoom()}
+<div id="instbox">${vInstall()}</div>
+<div class="row" style="margin:12px 0"><input id="team" placeholder="${ROOM.mode==='konk'?'Ditt navn':ROOM.mode==='lag'?'Ditt navn (vises for Game Master)':'Navn på detektivlaget'}" value="${esc(S.team)}" aria-label="Navn"></div>
+<p class="muted">Vanskelighetsgrad</p>
+${ROOM.mode==='lag'&&online()?`<p><b>${LEVELS[S.level].n}</b> <span class="muted">(valgt av Game Master for hele laget)</span></p>`:`<div class="row">${Object.entries(LEVELS).map(([k,v])=>`<button class="${S.level===k?'':'ghost'}" data-level="${k}">${v.n}</button>`).join('')}</div>`}
+<p class="muted" style="margin-top:10px">Lett: gratis hint og tips om hvor svaret står. Normal: hint koster 50 poeng. Ekspert: ingen hint.</p>
+<div class="row" style="margin-top:14px"><button data-go="spor">Start etterforskningen</button><button class="ghost" id="reset">Nullstill spillet</button></div>
+
+</section>
+<section class="card ep">
+<div><h3><a href="../index.html">Episode 1 · Døden ved Vrangfoss</a></h3><p class="muted">1912</p></div>
+<div><h3><a href="../nr2/index.html">Episode 2 · Slusevokterens hemmelighet</a></h3><p class="muted">1953</p></div>
+</section>`}
+
+function vSpor(){
+ const st=STAGES.map((s,i)=>{
+  const state=i<S.stage?'done':i===S.stage?'':'locked';
+  let body='';
+  if(i===S.stage){
+   const used=S.hints[i]||0,lv=LEVELS[S.level];
+   body=`${filmBtn(FILM[i],'Se filmen til etappen')}<p>${esc(s.open)}</p><p><b>${esc(s.q)}</b></p>
+   <form class="row" data-stage="${i}"><input id="code${i}" autocomplete="off" aria-label="Kode"><button>Lås opp</button></form><p id="msg${i}" class="muted" aria-live="polite"></p>
+   ${S.level==='lett'?`<p class="muted">Svaret står i: ${esc(s.where)}</p>`:''}
+   ${lv.cost===null?'':`<div>${s.hints.slice(0,used).map((h,k)=>`<p class="hint">Hint ${k+1}: ${esc(h)}</p>`).join('')}
+   ${used<3?`<button class="ghost" data-hint="${i}">Vis hint ${used+1}${lv.cost?` (−${lv.cost} poeng)`:''}</button>`:''}</div>`}`;
+  }
+  return `<div class="step ${state}"><b>${i+1}</b><div style="flex:1"><h3 style="margin:0">${esc(s.t)}</h3>${i<S.stage?'<span class="ok">Løst</span>':i>S.stage?'<span class="muted">Låst</span>':''}${body}</div></div>`;
+ }).join('');
+ const done=S.stage>=3;
+ return `<section class="card"><h2>Etapper</h2><div class="steps">${st}
+ <div class="step ${done?'':'locked'}"><b>⚖</b><div><h3 style="margin:0">Anklagen</h3>${done?'<p>Alle etapper er løst. Diskuter, og lever anklagen.</p><button data-go="anklage">Til anklagen</button>':'<span class="muted">Låses opp etter etappe 3</span>'}</div></div>
+ </div>${ROOM.mode==='konk'&&online()?(ROOM.badge?`<div class="hint" style="border-left:4px solid #c9a227"><b>🕵️ Du har mesterdetektiv-merket!</b><br><span class="muted">Du knakk siste kode først. Hold på det til noen tar det fra deg.</span></div>`:ROOM.badgeName?`<p class="muted">🕵️ Mesterdetektiv-merket: ${esc(ROOM.badgeName)}</p>`:''):''}<p class="muted">Poeng nå: <b id="scorenow">${scoreNow()}</b>${ROOM.mode==='konk'&&online()?' (dine)':ROOM.mode==='lag'&&online()?' (lagets)':''} · Feil koder: ${S.wrong}</p>${gmList()}</section>`}
+
+const pimg=n=>'p-'+n.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'aa').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
+function vAvhor(){
+ const p=PEOPLE.find(x=>x.n===S.who);
+ return `<section class="card"><h2>Avhør</h2><p class="muted">Velg en person. Husk: noen lyver, og noen forteller mer når dere har bevis.</p>
+ <div class="people">${PEOPLE.map(x=>`<button data-who="${esc(x.n)}" aria-pressed="${S.who===x.n}"><img class="ph" src="${pimg(x.n)}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(x.n)}</b><br><span class="muted">${esc(x.r)}</span>${(S.notes[x.n]||'').trim()?'<br><span class="muted">✎ notat</span>':''}</button>`).join('')}</div>
+ ${p?`<div style="margin-top:16px"><div class="phead"><img src="${pimg(p.n)}" alt="Portrett av ${esc(p.n)}" onerror="this.remove()"><div><h3 style="margin:0">${esc(p.n)}</h3><p class="muted" style="margin:2px 0 0">${esc(p.r)}</p></div></div><label class="muted" for="note">Mine notater om ${esc(p.n)}${online()?' (bare Game Master ser dem)':''}</label><textarea id="note" data-note="${esc(p.n)}" rows="3" style="width:100%;margin:4px 0 10px;font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line)">${esc(S.notes[p.n]||'')}</textarea>${(S.msgs||[]).filter(x=>x.about===p.n).length?`<div class="hint" style="border-left:4px solid var(--seal);margin-top:6px"><b>Svar fra Game Master</b>${S.msgs.filter(x=>x.about===p.n).map(msgLine).join('')}</div>`:''}${p.qa.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>«${esc(a)}»</p></details>`).join('')}
+ ${p.extra?(S.bonus[p.extra.bonus]?`<details class="qa" open><summary><b>${esc(p.extra.qa[0])}</b></summary><p>«${esc(p.extra.qa[1])}»</p></details>`:`<p class="muted">Et ekstra spørsmål låses opp med en bonusgåte.</p>`):''}</div>`:''}
+ </section>`}
+
+function vBonus(){
+ return `<section class="card"><h2>Bonusgåter</h2><p class="muted">Frivillige. Hver løst gåte gir 50 poeng og låser opp noe ekstra.</p>
+ ${BONUS.filter(b=>b.id!=='bD'||S.level==='ekspert').map(b=>`<div class="hint"><h3>${esc(b.t)}</h3><p>${esc(b.q)}</p>
+ ${S.bonus[b.id]?`<p class="ok">Løst: ${esc(b.prize)}</p>`:`<form class="row" data-bonus="${b.id}"><input id="in-${b.id}" autocomplete="off" aria-label="Svar"><button>Prøv</button></form><p id="m-${b.id}" class="muted" aria-live="polite"></p>`}</div>`).join('')}</section>`}
+
+function vAnklage(){
+ if(S.stage<3)return `<section class="card"><h2>Anklagen</h2><p>Løs alle tre etappene først.</p><button data-go="spor">Til etappene</button></section>`;
+ if(S.solved)return vSolved();
+ return `<section class="card"><h2>Anklagen</h2><p>Bli enige før dere svarer. Hvem, hvordan og hvorfor?</p>
+ <form id="acc">${ACC.map(a=>`<p><label for="a-${a.id}"><b>${esc(a.q)}</b></label><select id="a-${a.id}"><option value="">Velg …</option>${mix(a.o,a.id).map(o=>`<option>${esc(o)}</option>`).join('')}</select></p>`).join('')}
+ <button>Lever anklagen</button></form><p id="accmsg" aria-live="polite"></p></section>`}
+
+function vSolved(){
+ const p=scoreNow();
+ return `<section class="card"><h2>Saken er løst</h2><p>Roffen, lensmannen i Skien, takker ${esc(S.team||'detektivlaget')}.</p>
+ <p class="score">${p} poeng</p>${ROOM.mode==='konk'&&ROOM.board?`<div class="hint"><b>Resultattavla</b><br>${ROOM.board.slice().sort((a,b)=>b.score-a.score).map((x,i)=>`${i+1}. ${x.badge?'🕵️ ':''}${esc(x.name)} – ${x.score}`).join('<br>')}</div>`:''}<p>Rang: <b>${rank(p)}</b> · Hint brukt: ${hintsUsed()} · Bonusgåter: ${Object.keys(S.bonus).length}</p>
+ <p>Løsningskoden er forbokstavene i morderens navn og årstallet for mordet. Når den er godkjent, kan dere åpne konvolutten <b>LØSNING</b>.</p>
+ ${S.video?vVideo():`<form class="row" id="solf"><input id="solin" autocomplete="off" aria-label="Løsningskode"><button>Lås opp filmen</button></form><p id="solmsg" class="muted" aria-live="polite"></p>`}</section>`}
+
+function vVideo(){
+ return `<p class="ok">Saken er løst. Åpne konvolutten <b>LØSNING</b> og les lensmannens sluttrapport.</p>${filmBtn(VIDEO.no,'Se løsningsfilmen')}
+ <p class="muted" style="margin-top:12px">For første gang er abbedissebrevet helt. Men hvor er klostersølvet? Fortsettelse i episode 3: Klosterøya.</p>`}
+
+function render(){if(S.solved||S.video){try{localStorage.setItem('kanal-lost-3','1')}catch(e){}}nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage,lens:vLens})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.v||t.dataset.go){S.view=t.dataset.v||t.dataset.go;render();scrollTo({top:$('view').offsetTop-10});return}
+ if(t.dataset.level){S.level=t.dataset.level;tx({type:'level',level:S.level});render();return}
+ if(t.dataset.hint!==undefined){const i=+t.dataset.hint;S.hints[i]=(S.hints[i]||0)+1;emit('hint');render();return}
+ if(t.dataset.who){S.who=t.dataset.who;render();return}
+ if(t.id==='reset'){const ok=t.dataset.sure;if(!ok){t.dataset.sure=1;t.textContent='Trykk igjen for å nullstille';return}
+  S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[],msgs:[]};render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='team'){S.team=e.target.value;save();clearTimeout(noteT.j);noteT.j=setTimeout(joinMsg,600)}
+ if(e.target.dataset&&e.target.dataset.note!==undefined){const k=e.target.dataset.note;S.notes[k]=e.target.value;save();clearTimeout(noteT[k]);noteT[k]=setTimeout(()=>tx({type:'note',person:k,text:S.notes[k]}),700)}});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target;
+ if(f.dataset.stage!==undefined){const i=+f.dataset.stage,v=$('code'+i).value;
+  if(await check(STAGES[i].key,v)){S.stage=Math.max(S.stage,i+1);emit('code',STAGES[i].key);render()}else{S.wrong++;emit('wrong');save();$('msg'+i).innerHTML='<span class="bad">Feil kode. Prøv igjen (−25 poeng).</span>'}}
+ else if(f.dataset.bonus){const id=f.dataset.bonus;
+  if(await check(id,$('in-'+id).value)){S.bonus[id]=1;emit('bonus',id);render()}else{$('m-'+id).innerHTML='<span class="bad">Ikke riktig.</span>'}}
+ else if(f.id==='acc'){let right=0,must=true;
+  for(const a of ACC){const v=$('a-'+a.id).value;if(v===a.a)right++;else if(a.must)must=false}
+  S.accTry++;
+  if(must&&right>=3){S.solved=true;S.wrong+=Math.max(0,S.accTry-1)*2;emit('accRight');render()}
+  else{S.wrong+=2;emit('accWrong');save();$('accmsg').innerHTML=`<span class="bad">Lensmannen rister på hodet. ${right} av 5 riktige.</span> ${right>=3?'Hvem, hvordan og hvorfor må stemme.':'Se på klokkeslettene en gang til: Hvem var ikke der de sa?'}`}}
+ else if(f.id==='roomf'){connectRoom($('roomin').value)}
+ else if(f.id==='solf'){if(await check('sol',$('solin').value)){S.video=1;render()}else $('solmsg').innerHTML='<span class="bad">Feil kode.</span>'}
+});
+
+const start=d=>{if(d&&d.view)S={...S,...d};S.notes=S.notes||{};S.phints=S.phints||[];S.msgs=S.msgs||[];render();const r=new URLSearchParams(location.search).get('r');if(r)connectRoom(r);else if(STANDALONE&&savedRoom())connectRoom(savedRoom())};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
