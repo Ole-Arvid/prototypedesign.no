@@ -84,6 +84,9 @@ footer{padding:30px 0 50px;color:#cdbf9f;font-size:14px}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .people button{background:#e7dcc2;color:var(--ink);text-align:left;padding:10px 12px;min-height:60px}
 .people button[aria-pressed=true]{outline:3px solid var(--seal)}
+.lenslog{max-height:52vh;overflow:auto;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fffaf0}
+.lb{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:88%;line-height:1.4}.lb.a{background:#fff;border:1px solid var(--line)}.lb.u{margin-left:auto;background:#e3d6b6}.lb small{display:block;color:var(--mute);font-size:12px}
+.lensdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--seal);margin-right:6px;animation:lp 1s infinite alternate}@keyframes lp{to{opacity:.25}}
 .people button img.ph{float:left;width:52px;height:52px;object-fit:cover;border-radius:50%;margin:0 10px 0 0;border:2px solid #c9bb9a}
 .phead{display:flex;gap:14px;align-items:center;margin-bottom:10px}.phead img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:3px solid #c9bb9a;box-shadow:0 2px 8px #0004}
 .qa{margin:8px 0;padding:10px 12px;background:#fffaf0;border-left:4px solid var(--seal);border-radius:4px}
@@ -169,6 +172,7 @@ function connectRoom(code){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');i
 function later(){clearTimeout(ROOM.retry);ROOM.retry=setTimeout(()=>{if(!online()&&ROOM.code)connectRoom(ROOM.code)},3000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ROOM.code&&!online())connectRoom(ROOM.code)});
 function onRoom(m){if(!m)return;
+ if(m.type==='lens'){lensAdd(m.r==='u'?'u':'a',String(m.t||''),m.r==='u'?m.name:'');return}
  if(m.type==='room'){const before=JSON.stringify([ROOM.mode,ROOM.level,S.stage]);
   const hadB=ROOM.badge;ROOM.mode=m.mode;ROOM.level=m.level;ROOM.score=m.score;ROOM.board=m.board;ROOM.badge=m.badge;ROOM.badgeName=m.badgeName;if(m.badge&&!hadB){try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}}
   if(m.mode==='lag'&&m.level)S.level=m.level;
@@ -184,10 +188,49 @@ let noteT={};
 const msgLine=x=>`<div style="margin:4px 0">${x.hint?'💡':'💬'} ${x.about?`<b>${esc(x.about)}:</b> `:''}${esc(x.text)}${x.all?' <span class="muted">(til alle)</span>':''}</div>`;
 function gmList(){const all=[...(S.phints||[]).map(t=>({text:t,hint:true})),...(S.msgs||[])];return all.length?`<div class="hint" style="border-left:4px solid var(--seal)"><b>Fra Game Master</b>${all.map(msgLine).join('')}</div>`:''}
 
-const VIEWS=[['start','Start'],['spor','Etapper'],['avhor','Avhør'],['bonus','Bonusgåter'],['anklage','Anklage']];
+const VIEWS=[['start','Start'],['spor','Etapper'],['avhor','Avhør'],['bonus','Bonusgåter'],['anklage','Anklage'],['lens','🕵️ Spør lensmannen']];
 function nav(){$('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria-current="${S.view===k}">${l}</button>`).join('')}
 
 
+
+// --- Spør lensmannen (ElevenLabs-agent) ---
+const LENS={id:'agent_0101ma4z22xtfqprqkwgaa6ffyzm',navn:'Lensmannen i Dalen',img:'p-lensmann.jpg',lib:'el-client.js'};
+let LC=null,LCv='',LV=null,LVmode='',LVstate='',lensWaiting=false,lensMsg='';
+function lensVars(){return {etappe:S.solved?'løst':String(Math.min((S.stage||0)+1,4)),niva:(LEVELS[S.level]||LEVELS.normal).n.toLowerCase(),modus:online()&&ROOM.mode==='lag'?'lag':online()&&ROOM.mode==='konk'?'konkurranse':'alene'}}
+function lensLib(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src=LENS.lib;s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
+function lensAdd(r,t,f){S.lens=S.lens||[];S.lens.push({r,t,f:f||''});if(S.lens.length>80)S.lens.shift();save();lensDraw()}
+function lensShare(r,t){if(online()&&ROOM.mode==='lag')tx({type:'lens',r,t,name:S.team||'Spiller'})}
+function lensLog(){const L=S.lens||[];if(!L.length)return `<p class="muted" style="margin:6px">Spør om hva som helst i spillet. For eksempel: «Hvordan låser vi opp etappe 2?» eller «Hvilket papir bør vi se på nå?»</p>`;
+ return L.map(x=>`<div class="lb ${x.r}">${x.r==='a'?`<small>${esc(LENS.navn)}</small>`:x.f?`<small>${esc(x.f)}</small>`:''}${esc(x.t)}</div>`).join('')+(lensWaiting?`<div class="lb a"><span class="lensdot"></span>Lensmannen tenker …</div>`:'')}
+function lensMic(){return LV?`<button id="lensmic" type="button">⏹ Avslutt samtalen</button> <span class="muted">${LVstate==='kobler'?'Kobler til …':LVmode==='speaking'?'🔊 Lensmannen snakker':'🎤 Lensmannen lytter. Snakk nå.'}</span>`:`<button id="lensmic" type="button" class="ghost">🎤 Snakk med lensmannen</button>`}
+function lensDraw(){if(S.view!=='lens')return;const g=$('lenslog');if(g){g.innerHTML=lensLog();g.scrollTop=g.scrollHeight}const m=$('lensmicbox');if(m)m.innerHTML=lensMic();const e=$('lenserr');if(e)e.textContent=lensMsg}
+function lensErr(t){lensWaiting=false;lensMsg=t||'Fikk ikke kontakt med lensmannen. Sjekk nettet og prøv igjen.';lensDraw()}
+function vLens(){setTimeout(()=>{const g=$('lenslog');if(g)g.scrollTop=g.scrollHeight},0);
+ const share=online()&&ROOM.mode==='lag'?'Spørsmål og svar deles med hele laget.':'Bare du ser denne samtalen.';
+ return `<section class="card"><div class="phead"><img src="${LENS.img}" alt="" onerror="this.remove()"><div><h2 style="margin:0">Spør lensmannen</h2><p class="muted" style="margin:2px 0 0">${esc(LENS.navn)} hjelper dere å forstå spillet og gir små dytt, men røper aldri svaret. Det koster ingen poeng.</p></div></div>
+ <div id="lenslog" class="lenslog" aria-live="polite">${lensLog()}</div>
+ <form id="lensf" class="row"><input id="lensin" placeholder="Skriv et spørsmål …" aria-label="Spørsmål til lensmannen" autocomplete="off" style="flex:1"><button>Send</button></form>
+ <div id="lensmicbox" style="margin:10px 0">${lensMic()}</div>
+ <p id="lenserr" class="bad" style="margin:4px 0">${esc(lensMsg)}</p>
+ <p class="muted" style="font-size:14px">${share} Med mikrofon snakker dere med ham på norsk, og han svarer med stemme.</p></section>`}
+async function lensSend(txt){txt=txt.trim().slice(0,500);if(!txt)return;lensMsg='';lensAdd('u',txt,S.team);lensShare('u',txt);
+ if(LV){try{LV.sendUserMessage(txt)}catch(e){lensErr()}return}
+ lensWaiting=true;lensDraw();
+ try{const v=JSON.stringify(lensVars());if(LC&&LCv!==v){try{LC.endSession()}catch(e){}LC=null}
+  if(!LC){const EL=await lensLib();LCv=v;LC=await EL.Conversation.startSession({agentId:LENS.id,textOnly:true,dynamicVariables:lensVars(),overrides:{agent:{firstMessage:''},conversation:{textOnly:true}},
+   onMessage:p=>{if((p.role||p.source)==='user')return;const t=(p.message||'').trim();if(!t)return;lensWaiting=false;lensAdd('a',t);lensShare('a',t)},
+   onDisconnect:()=>{LC=null},onError:()=>lensErr()})}
+  LC.sendUserMessage(txt)}catch(e){LC=null;lensErr()}}
+async function lensVoice(){if(LV){const v=LV;LV=null;LVstate='';try{await v.endSession()}catch(e){}lensDraw();return}
+ lensMsg='';try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}catch(e){lensErr('Mikrofonen er ikke tillatt. Tillat mikrofon i nettleseren, eller skriv spørsmålet.');return}
+ if(LC){try{LC.endSession()}catch(e){}LC=null}
+ LVstate='kobler';LV={endSession(){}};lensDraw();
+ try{const EL=await lensLib();const conv=await EL.Conversation.startSession({agentId:LENS.id,connectionType:'webrtc',dynamicVariables:lensVars(),
+   onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';const t=(p.message||'').trim();if(!t)return;lensAdd(r,t,r==='u'?S.team:'');lensShare(r,t)},
+   onModeChange:m=>{LVmode=m&&m.mode||'';lensDraw()},onDisconnect:()=>{LV=null;LVstate='';lensDraw()},onError:()=>lensErr()});
+  if(!LV){try{conv.endSession()}catch(e){}return}LV=conv;LVstate='';lensDraw()}catch(e){LV=null;LVstate='';lensErr()}}
+document.addEventListener('click',e=>{if(e.target.closest('#lensmic'))lensVoice()});
+document.addEventListener('submit',e=>{if(e.target.id==='lensf'){e.preventDefault();e.stopImmediatePropagation();const i=$('lensin');const t=i.value;i.value='';lensSend(t);i.focus()}},true);
 const KOBLE=new URLSearchParams(location.search).has('koble');
 function savedRoom(){try{const r=JSON.parse(localStorage.getItem('kanal-rom'));if(r&&Date.now()-r.t<12*3600e3)return r.c}catch(e){}return ''}
 let installEvt=null;
@@ -279,7 +322,7 @@ function vVideo(){
  <p class="muted" style="margin-top:10px">Eller se stumfilmversjonen: <a href="${STUM.no}" target="_blank" rel="noopener">norsk</a> · <a href="${STUM.en}" target="_blank" rel="noopener">English</a></p>
  <p class="muted" style="margin-top:12px">Men brevet er revet i to … Hvor er den andre halvdelen? Fortsettelse i episode 2.</p>`}
 
-function render(){nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
+function render(){nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage,lens:vLens})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;

@@ -214,6 +214,7 @@ function lobbyMode(){if(!R.mode)return;$('lobbysub').textContent=(R.mode==='lag'
 function playerMsg(m,c){const id=m.id;if(!id)return;
  let p=R.players[id];if(!p)p=R.players[id]={name:'Spiller',hints:0,wrong:0,accW:0,bonus:{},notes:{},stage:0};
  p.c=c;
+ if(m.type==='lens'){if(R.mode==='lag'){const msg={type:'lens',r:m.r==='u'?'u':'a',t:String(m.t||'').slice(0,800),name:String(m.name||nm(id)).slice(0,24)};for(const [pid,q] of Object.entries(R.players)){if(pid!==id)try{q.c&&q.c.open&&q.c.send(msg)}catch(e){}}}return}
  if(m.type==='join'){p.name=String(m.name||'Spiller').slice(0,24);if(m.level)p.level=m.level}
  if(m.type==='level'&&R.mode!=='lag')p.level=m.level;
  if(m.type==='note'){p.notes[m.person]=String(m.text||'').slice(0,400)}
