@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mysterier på kanalen · Episode 2</title>
+<meta name="claude:search" content="Følgeapp til et fysisk detektivspill lagt til Telemarkskanalen i 1912. Spillerne skriver inn koder fra spillet for å låse opp etapper, hint, avhør og bonusgåter, leverer en anklage og låser opp løsningsfilmen. Mørk grønn og papirfarget stil med dampskip-illustrasjon, som et escape room-ledsagerverktøy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#163a33">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#163a33;--paper:#f3ead6;--ink:#000;--on:#f3ead6;--mute:#3d372c;--seal:#b3261e;--line:#c9bb9a}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:6px;border:0;padding:0 18px;background:var(--seal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e9c46a;outline-offset:2px}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:6px;padding:0 12px;background:#fffaf0;color:var(--ink);width:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.card{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px;margin:16px 0;box-shadow:0 8px 30px #0005}
+.muted{color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>input{flex:1 1 180px}
+.ok{color:#2f7d4f;font-weight:600}.bad{color:var(--seal);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;min-height:46vh;display:grid;align-items:end;overflow:hidden;border-bottom:4px solid var(--seal)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;padding-bottom:22px;width:100%}
+header h1{font-size:clamp(36px,7vw,56px);color:#fbf3df}
+header p{margin:0;color:#e6dbc2;max-width:560px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+nav button{background:#ffffff14;color:var(--on)}
+nav button[aria-current=true]{background:var(--seal)}
+</style>
+<header>
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b38a"/><stop offset=".7" stop-color="#5d6b55"/><stop offset="1" stop-color="#163a33"/></linearGradient></defs>
+<rect width="1200" height="520" fill="url(#sky)"/>
+<path d="M0 300 Q150 200 300 260 T620 230 T900 250 T1200 210 V520 H0Z" fill="#3e5245"/>
+<path d="M0 340 Q200 290 420 330 T820 310 T1200 320 V520 H0Z" fill="#2b4136"/>
+<g fill="#1e2f28"><path d="M80 340l22-60 22 60zM130 345l18-50 18 50zM960 330l20-58 20 58zM1010 335l16-46 16 46zM1060 330l22-62 22 62z"/></g>
+<g fill="#26372f"><rect x="0" y="380" width="300" height="140"/><rect x="300" y="360" width="300" height="160"/><rect x="600" y="340" width="300" height="180"/><rect x="900" y="320" width="300" height="200"/></g>
+<g fill="#55665a" opacity=".7"><rect x="0" y="392" width="300" height="8"/><rect x="300" y="372" width="300" height="8"/><rect x="600" y="352" width="300" height="8"/><rect x="900" y="332" width="300" height="8"/></g>
+<g transform="translate(470 352)" fill="#11201b">
+<path d="M-200 0H200Q225-5 235-35H-215Q-213-12-200 0Z"/><rect x="-160" y="-75" width="270" height="40"/><rect x="-120" y="-100" width="150" height="25"/>
+<rect x="-20" y="-165" width="26" height="66"/><rect x="-24" y="-170" width="34" height="8"/><path d="M145-35V-160" stroke="#11201b" stroke-width="4"/>
+
+</g>
+<g fill="#e8dcc0" opacity=".9"><rect x="322" y="290" width="11" height="13"/><rect x="345" y="290" width="11" height="13"/><rect x="368" y="290" width="11" height="13"/><rect x="391" y="290" width="11" height="13"/><rect x="414" y="290" width="11" height="13"/><rect x="437" y="290" width="11" height="13"/><rect x="460" y="290" width="11" height="13"/><rect x="483" y="290" width="11" height="13"/><rect x="506" y="290" width="11" height="13"/><rect x="529" y="290" width="11" height="13"/></g>
+<g fill="#cfc2a4" opacity=".55"><circle cx="452" cy="160" r="18"/><circle cx="420" cy="128" r="26"/><circle cx="378" cy="96" r="34"/><circle cx="326" cy="70" r="42"/></g>
+</svg>
+<div class="wrap">
+<p class="muted" style="color:#e6dbc2">Følgeapp · Episode 2</p>
+<h1>Mysterier på kanalen</h1>
+<p>Slusevokterens hemmelighet. Vrangfoss, natt til 15. oktober 1953. Skriv inn kodene dere finner i spillet for å låse opp nye spor.</p>
+<nav id="nav"></nav>
+</div>
+</header>
+
+<div class="wrap"><div id="phint" class="hint" role="status" style="display:none;border-left:4px solid var(--seal)"></div></div>
+<main class="wrap" id="view"></main>
+
+<style>
+footer{padding:30px 0 50px;color:#cdbf9f;font-size:14px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px}
+.step b{font-family:"IM Fell English",serif;font-size:22px;width:36px;text-align:center}
+.step.done{border-left:4px solid #2f7d4f}.step.locked{border-left:4px dashed #8a7f68}
+.hint{padding:10px 0;border-top:1px dashed var(--line)}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.people button{background:#e7dcc2;color:var(--ink);text-align:left;padding:10px 12px;min-height:60px}
+.people button[aria-pressed=true]{outline:3px solid var(--seal)}
+.qa{margin:8px 0;padding:10px 12px;background:#fffaf0;border-left:4px solid var(--seal);border-radius:4px}
+.score{font-family:"IM Fell English",serif;font-size:44px}
+.ep{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+</style>
+<footer class="wrap">Alle personer, brevet og klostersølvet er oppdiktet. Slusene ved Vrangfoss og M/S «Victoria» (dieselmotor fra 1953) er ekte.</footer>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+{
+const SALT='kanal1953:';
+const H={k1:'02b3d7c59b47ceab68f45132',k2:'ad1b471b000ee0e53533a1ad',k3:'ea96e4b59f68006ce7850956',sol:'574f1dcdc819abbc6814fe90',bA:'a2ce4cca387fbfe99cf19c81',bB:'b0d3e110c3e18b50abea54a8',bC:'0074736d616bbc5d77422efb',bD:'53ac97593904fec85d6ccf20'};
+// Lim inn lenker til løsningsfilmen (f.eks. YouTube «unotert») når de er lastet opp:
+const VIDEO={no:'',en:''};
+const STUM={no:'',en:''};
+const TRAILER={no:'https://youtu.be/99ZjB07ZetQ',en:'https://youtu.be/Ox8VNKSAMvs'};
+
+const FILM=['','',''];
+const FILM_ANKLAGE='';
+function filmBtn(u,t){return !u?'':`<p><a href="${u}" target="_blank" rel="noopener"><button type="button" class="ghost">▶ ${t}</button></a></p>`}
+const STAGES=[
+ {t:'Etappe 1 · Slusevokterboligen',open:'Åpne konvolutt 1: Halvors brev til museet, slusejournalen og lappene fra skuffen.',q:'Hvor mange år hadde Halvor gjemt det han fant?',key:'k1',
+  hints:['Les Halvors brev til museet nøye.','Han skriver hvor lenge han har tiet.','Det står «41 år» i brevet.'],where:'Halvors brev til museet'},
+ {t:'Etappe 2 · Ved slusa',open:'Åpne konvolutt 2: foto av dekkspor, Ingrids lommekalender, maskindagboka og kapteinens notat.',q:'Hvor mange minutter var maskinisten borte fra maskinrommet?',key:'k2',
+  hints:['Maskindagboka har et tomt felt.','Kapteinens notat sier når han gikk og når han kom tilbake.','Fra 22.10 til 22.45.'],where:'Maskindagboka og kapteinens notat'},
+ {t:'Etappe 3 · Ulefoss',open:'Åpne konvolutt 3: bensinkvittering, verkstedregning, valgliste, Astrid Dahls forklaring og foto av blikkboksen.',q:'Hvilket år ble Sverre Dahl født?',key:'k3',
+  hints:['Noen av papirene har fødselsår.','Se på valglista for Holla herred.','Sverre Dahl står som nummer 2.'],where:'Valglista'}
+];
+const BONUS=[
+ {id:'bA',t:'Slusevokterens år',q:'Hvor mange år hadde Halvor vært slusevokter da han døde?',prize:'Nytt avhør låst opp: maskinisten Olav Kåsa forteller hva han hørte.'},
+ {id:'bB',t:'Samlerens bud',q:'Hvor mange kroner bød Ivar Rasch for de gamle papirene?',prize:'Nytt avhør låst opp: Rasch innrømmer når han egentlig kom.'},
+ {id:'bC',t:'Ingrids kalender',q:'Hvilken dato i oktober skulle Ingrid møte museet?',prize:'Nytt avhør låst opp: Ingrid forteller om bestefarens brevhalvdel.'},
+ {id:'bD',t:'Bensinklokka (ekspert)',q:'Hvor mange minutter gikk det fra Halvors siste notat i journalen til Sverre fylte bensin?',prize:'Merket «Slusevokter» er ditt.'}
+];
+const PEOPLE=[
+ {n:'Sverre Dahl',r:'Kjøpmann i Ulefoss',qa:[['Hvor var du i går kveld?','Hjemme. Jeg satt med regnskapet hele kvelden.'],['Kjente du Halvor Moen?','Bare av navn. Slusevokteren, var det ikke?'],['Hvorfor lå blikkboksen i bilen din?','Mor hadde en sånn boks. Jeg vet ikke hvordan den havnet der.']]},
+ {n:'Ingrid Brekke',r:'Lærer, skrev notisen i Varden',qa:[['Var du ved Vrangfoss i går?','Nei. Jeg var hjemme og rettet stiler.'],['Hvorfor skrev du notisen?','Halvor ba meg om det. Han ville at folk skulle vite at sannheten endelig kom.']],extra:{bonus:'bC',qa:['Hva ville du Halvor?','Jeg ville kjøpe det han hadde. Bestefar tok den ene halvdelen i 1912. Jeg har den. Jeg ville samle brevet og gi det til museet.']}},
+ {n:'Olav Kåsa',r:'Maskinist på M/S «Victoria»',qa:[['Var du om bord hele natta?','Ja. I maskinrommet med den nye motoren.']],extra:{bonus:'bA',qa:['Hva så du da du var i land?','Jeg hørte to menn krangle ved kammer tre, rundt tjue over ti. Den ene snakket fint, som en fra byen. Litt etter så jeg frontlys forsvinne mot Ulefoss.']}},
+ {n:'Margit Moen',r:'Halvors datter',qa:[['Når så du far din sist?','Søndag. Vi kranglet. Han ville ikke selge de gamle papirene, selv om vi trenger pengene.'],['Hvor var du i natt?','Hjemme i Lunde med mannen min og ungene. Jeg kom hit klokka seks.']]},
+ {n:'Ivar Rasch',r:'Samler fra Oslo',qa:[['Når kom du til Vrangfoss?','Rundt ni. Huset var mørkt, så jeg dro igjen.'],['Hvorfor ville du kjøpe papirene?','Bestefar snakket om klostersølvet til den dagen han døde. Jeg betaler godt for historie.']],extra:{bonus:'bB',qa:['Når kom du egentlig?','… Kvart over elleve. Jeg sa ni fordi jeg ikke ville bli mistenkt. Huset var mørkt. Jeg så ingen.']}},
+ {n:'Kaptein Ragnar Bø',r:'M/S «Victoria»',qa:[['Var maskinisten om bord hele kvelden?','Jeg sa det i morges, men det stemmer ikke. Han var borte fra ti over ti til kvart på elleve.']]}
+];
+const ACC=[
+ {id:'who',q:'Hvem dyttet Halvor Moen?',o:['Sverre Dahl','Ingrid Brekke','Olav Kåsa','Margit Moen','Ivar Rasch','Ingen, det var en ulykke'],a:'Sverre Dahl',must:1},
+ {id:'how',q:'Hvordan døde Halvor?',o:['Han ble dyttet ned i det tomme kammer 3','Han falt i mørket','Han ble slått med slusenøkkelen','Han druknet i kammer 4'],a:'Han ble dyttet ned i det tomme kammer 3',must:1},
+ {id:'why',q:'Hva var motivet?',o:['Å skjule at moren (Clara) var med på mordet i 1912','Å få tak i brevet og selge det','Arven etter Halvor','En krangel om penger'],a:'Å skjule at moren (Clara) var med på mordet i 1912',must:1},
+ {id:'saw',q:'Hva så Halvor i 1912?',o:['Clara slapp den andre brevhalvdelen i slusa','Fredrik gikk i land med våte bukser','Pastoren stjal brevet','Ingenting'],a:'Clara slapp den andre brevhalvdelen i slusa'},
+ {id:'where',q:'Hvor er brevhalvdelen gjemt?',o:['Bak en løs stein i slusemuren','I blikkboksen','Hos Ingrid Brekke','I slusejournalen'],a:'Bak en løs stein i slusemuren'}
+];
+const LEVELS={lett:{n:'Lett',cost:0},normal:{n:'Normal',cost:50},ekspert:{n:'Ekspert',cost:null}};
+
+let S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[]};
+const LS='kanal-ep2';
+try{const d=JSON.parse(localStorage.getItem(LS));if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9ÆØÅ]/g,'');
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+norm(s)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}
+async function check(key,val){return (await hash(val))===H[key]}
+const hintsUsed=()=>Object.values(S.hints).reduce((a,b)=>a+b,0);
+const score=()=>{const c=LEVELS[S.level].cost||0;return Math.max(0,1000-hintsUsed()*c-S.wrong*25+Object.keys(S.bonus).length*50)};
+const rank=p=>p>=900?'Mesterdetektiv':p>=700?'Overkonstabel':p>=500?'Konstabel':'Slusevokter';
+
+const $=id=>document.getElementById(id);
+
+// --- Rom (TV / Game Master) ---
+const ROOM={code:'',conn:null,peer:null,mode:null,level:null,score:null,board:null,retry:null};
+let PID='';try{PID=localStorage.getItem('kanal-pid')||'';if(!PID){PID='p'+Math.random().toString(36).slice(2,9);localStorage.setItem('kanal-pid',PID)}}catch(e){PID='p'+Math.random().toString(36).slice(2,9)}
+const online=()=>ROOM.conn&&ROOM.conn.open;
+function tx(m){if(online()){try{ROOM.conn.send({...m,from:'p',id:PID})}catch(e){}}}
+const emit=(kind,key)=>tx({type:'ev',kind,key});
+function joinMsg(){tx({type:'join',name:S.team||'Spiller',level:S.level})}
+function connectRoom(code){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4)return;ROOM.code=code;clearTimeout(ROOM.retry);
+ try{if(ROOM.peer)ROOM.peer.destroy()}catch(e){}
+ try{ROOM.peer=new Peer();ROOM.peer.on('open',()=>{ROOM.conn=ROOM.peer.connect('mpk-kanal-'+code,{reliable:true});
+  ROOM.conn.on('open',()=>{joinMsg();Object.entries(S.notes).forEach(([k,v])=>tx({type:'note',person:k,text:v}));render()});
+  ROOM.conn.on('data',onRoom);ROOM.conn.on('close',()=>{render();later()});ROOM.conn.on('error',later)});
+  ROOM.peer.on('error',later)}catch(e){}
+ render()}
+function later(){clearTimeout(ROOM.retry);ROOM.retry=setTimeout(()=>{if(!online()&&ROOM.code)connectRoom(ROOM.code)},3000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ROOM.code&&!online())connectRoom(ROOM.code)});
+function onRoom(m){if(!m)return;
+ if(m.type==='room'){const before=JSON.stringify([ROOM.mode,ROOM.level,S.stage]);
+  const hadB=ROOM.badge;ROOM.mode=m.mode;ROOM.level=m.level;ROOM.score=m.score;ROOM.board=m.board;ROOM.badge=m.badge;ROOM.badgeName=m.badgeName;if(m.badge&&!hadB){try{navigator.vibrate&&navigator.vibrate([100,60,100])}catch(e){}}
+  if(m.mode==='lag'&&m.level)S.level=m.level;
+  if(m.stage>S.stage)S.stage=m.stage;
+  if(before!==JSON.stringify([ROOM.mode,ROOM.level,S.stage])||(!!m.badge)!==(!!hadB)&&!document.activeElement?.matches('input,textarea,select'))render();
+  else{const el=$('scorenow');if(el)el.textContent=scoreNow()}save()}
+ if(m.type==='phint'){S.phints.push(m.text);save();showPhint(m.text)}}
+function showPhint(t){const b=$('phint');if(!b)return;b.innerHTML=`<b>Hint fra Game Master:</b> ${esc(t)}`;b.style.display='block';try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+const scoreNow=()=>ROOM.score!=null&&online()?ROOM.score:score();
+let noteT={};
+
+const VIEWS=[['start','Start'],['spor','Etapper'],['avhor','Avhør'],['bonus','Bonusgåter'],['anklage','Anklage']];
+function nav(){$('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria-current="${S.view===k}">${l}</button>`).join('')}
+
+function vRoom(){
+ if(online())return `<p class="ok" style="margin:8px 0">Koblet til rom ${esc(ROOM.code)}${ROOM.mode?' · '+(ROOM.mode==='lag'?'Lag':'Konkurranse'):' · venter på at Game Master velger modus'}</p>`;
+ if(ROOM.code)return `<p class="muted">Kobler til rom ${esc(ROOM.code)} …</p>`;
+ return `<details class="qa"><summary>Spiller dere med TV eller Game Master?</summary><p class="muted">Skann spiller-QR-en på TV-en, eller skriv romkoden her.</p><form class="row" id="roomf"><input id="roomin" maxlength="4" placeholder="ABCD" aria-label="Romkode" style="text-transform:uppercase"><button>Koble til</button></form></details>`}
+function vStart(){return `
+<section class="card">
+<h2>Velkommen om bord</h2>
+<p>Dette er følgeappen til <i>Mysteriet på kanalen, episode 2</i>. Les spillerintroen høyt, velg vanskelighetsgrad, og start etterforskningen. Appen erstatter Game Master: den låser opp etapper, gir hint og lar dere avhøre de mistenkte.</p>
+${vRoom()}
+<div class="row" style="margin:12px 0"><input id="team" placeholder="${ROOM.mode==='konk'?'Ditt navn':ROOM.mode==='lag'?'Ditt navn (vises for Game Master)':'Navn på detektivlaget'}" value="${esc(S.team)}" aria-label="Navn"></div>
+<p class="muted">Vanskelighetsgrad</p>
+${ROOM.mode==='lag'&&online()?`<p><b>${LEVELS[S.level].n}</b> <span class="muted">(valgt av Game Master for hele laget)</span></p>`:`<div class="row">${Object.entries(LEVELS).map(([k,v])=>`<button class="${S.level===k?'':'ghost'}" data-level="${k}">${v.n}</button>`).join('')}</div>`}
+<p class="muted" style="margin-top:10px">Lett: gratis hint og tips om hvor svaret står. Normal: hint koster 50 poeng. Ekspert: ingen hint.</p>
+<div class="row" style="margin-top:14px"><button data-go="spor">Start etterforskningen</button><button class="ghost" id="reset">Nullstill spillet</button></div>
+
+</section>
+<section class="card ep">
+<div><h3><a href="../">Episode 1 · Døden ved Vrangfoss</a></h3><p class="muted">1912</p></div>
+<div><h3>Episode 3 · Klosterøya</h3><p class="muted">I dag · Kommer</p></div>
+</section>`}
+
+function vSpor(){
+ const st=STAGES.map((s,i)=>{
+  const state=i<S.stage?'done':i===S.stage?'':'locked';
+  let body='';
+  if(i===S.stage){
+   const used=S.hints[i]||0,lv=LEVELS[S.level];
+   body=`${filmBtn(FILM[i],'Se filmen til etappen')}<p>${esc(s.open)}</p><p><b>${esc(s.q)}</b></p>
+   <form class="row" data-stage="${i}"><input id="code${i}" autocomplete="off" aria-label="Kode"><button>Lås opp</button></form><p id="msg${i}" class="muted" aria-live="polite"></p>
+   ${S.level==='lett'?`<p class="muted">Svaret står i: ${esc(s.where)}</p>`:''}
+   ${lv.cost===null?'':`<div>${s.hints.slice(0,used).map((h,k)=>`<p class="hint">Hint ${k+1}: ${esc(h)}</p>`).join('')}
+   ${used<3?`<button class="ghost" data-hint="${i}">Vis hint ${used+1}${lv.cost?` (−${lv.cost} poeng)`:''}</button>`:''}</div>`}`;
+  }
+  return `<div class="step ${state}"><b>${i+1}</b><div style="flex:1"><h3 style="margin:0">${esc(s.t)}</h3>${i<S.stage?'<span class="ok">Løst</span>':i>S.stage?'<span class="muted">Låst</span>':''}${body}</div></div>`;
+ }).join('');
+ const done=S.stage>=3;
+ return `<section class="card"><h2>Etapper</h2><div class="steps">${st}
+ <div class="step ${done?'':'locked'}"><b>⚖</b><div><h3 style="margin:0">Anklagen</h3>${done?'<p>Alle etapper er løst. Diskuter, og lever anklagen.</p><button data-go="anklage">Til anklagen</button>':'<span class="muted">Låses opp etter etappe 3</span>'}</div></div>
+ </div>${ROOM.mode==='konk'&&online()?(ROOM.badge?`<div class="hint" style="border-left:4px solid #c9a227"><b>🕵️ Du har mesterdetektiv-merket!</b><br><span class="muted">Du knakk siste kode først. Hold på det til noen tar det fra deg.</span></div>`:ROOM.badgeName?`<p class="muted">🕵️ Mesterdetektiv-merket: ${esc(ROOM.badgeName)}</p>`:''):''}<p class="muted">Poeng nå: <b id="scorenow">${scoreNow()}</b>${ROOM.mode==='konk'&&online()?' (dine)':ROOM.mode==='lag'&&online()?' (lagets)':''} · Feil koder: ${S.wrong}</p>${S.phints.length?`<div class="hint"><b>Hint fra Game Master:</b><br>${S.phints.map(esc).join('<br>')}</div>`:''}</section>`}
+
+function vAvhor(){
+ const p=PEOPLE.find(x=>x.n===S.who);
+ return `<section class="card"><h2>Avhør</h2><p class="muted">Velg en person. Husk: noen lyver, og noen forteller mer når dere har bevis.</p>
+ <div class="people">${PEOPLE.map(x=>`<button data-who="${esc(x.n)}" aria-pressed="${S.who===x.n}"><b>${esc(x.n)}</b><br><span class="muted">${esc(x.r)}</span>${(S.notes[x.n]||'').trim()?'<br><span class="muted">✎ notat</span>':''}</button>`).join('')}</div>
+ ${p?`<div style="margin-top:16px"><h3>${esc(p.n)}</h3><label class="muted" for="note">Mine notater om ${esc(p.n)}${online()?' (bare Game Master ser dem)':''}</label><textarea id="note" data-note="${esc(p.n)}" rows="3" style="width:100%;margin:4px 0 10px;font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line)">${esc(S.notes[p.n]||'')}</textarea>${p.qa.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>«${esc(a)}»</p></details>`).join('')}
+ ${p.extra?(S.bonus[p.extra.bonus]?`<details class="qa" open><summary><b>${esc(p.extra.qa[0])}</b></summary><p>«${esc(p.extra.qa[1])}»</p></details>`:`<p class="muted">Et ekstra spørsmål låses opp med en bonusgåte.</p>`):''}</div>`:''}
+ </section>`}
+
+function vBonus(){
+ return `<section class="card"><h2>Bonusgåter</h2><p class="muted">Frivillige. Hver løst gåte gir 50 poeng og låser opp noe ekstra.</p>
+ ${BONUS.filter(b=>b.id!=='bD'||S.level==='ekspert').map(b=>`<div class="hint"><h3>${esc(b.t)}</h3><p>${esc(b.q)}</p>
+ ${S.bonus[b.id]?`<p class="ok">Løst: ${esc(b.prize)}</p>`:`<form class="row" data-bonus="${b.id}"><input id="in-${b.id}" autocomplete="off" aria-label="Svar"><button>Prøv</button></form><p id="m-${b.id}" class="muted" aria-live="polite"></p>`}</div>`).join('')}</section>`}
+
+function vAnklage(){
+ if(S.stage<3)return `<section class="card"><h2>Anklagen</h2><p>Løs alle tre etappene først.</p><button data-go="spor">Til etappene</button></section>`;
+ if(S.solved)return vSolved();
+ return `<section class="card"><h2>Anklagen</h2><p>Bli enige før dere svarer. Hvem, hvordan og hvorfor?</p>
+ <form id="acc">${ACC.map(a=>`<p><label for="a-${a.id}"><b>${esc(a.q)}</b></label><select id="a-${a.id}"><option value="">Velg …</option>${a.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select></p>`).join('')}
+ <button>Lever anklagen</button></form><p id="accmsg" aria-live="polite"></p></section>`}
+
+function vSolved(){
+ const p=scoreNow();
+ return `<section class="card"><h2>Saken er løst</h2><p>Lensmannen i Ulefoss takker ${esc(S.team||'detektivlaget')}.</p>
+ <p class="score">${p} poeng</p>${ROOM.mode==='konk'&&ROOM.board?`<div class="hint"><b>Resultattavla</b><br>${ROOM.board.slice().sort((a,b)=>b.score-a.score).map((x,i)=>`${i+1}. ${x.badge?'🕵️ ':''}${esc(x.name)} – ${x.score}`).join('<br>')}</div>`:''}<p>Rang: <b>${rank(p)}</b> · Hint brukt: ${hintsUsed()} · Bonusgåter: ${Object.keys(S.bonus).length}</p>
+ <p>Løsningskoden er forbokstavene i morderens navn og årstallet for mordet. Når den er godkjent, kan dere åpne konvolutten <b>LØSNING</b>.</p>
+ ${S.video?vVideo():`<form class="row" id="solf"><input id="solin" autocomplete="off" aria-label="Løsningskode"><button>Lås opp filmen</button></form><p id="solmsg" class="muted" aria-live="polite"></p>`}</section>`}
+
+function vVideo(){
+ return `<p class="ok">Saken er løst. Åpne konvolutten <b>LØSNING</b> og les lensmannens sluttrapport.</p>
+ <p class="muted" style="margin-top:12px">For første gang er abbedissebrevet helt. Men hvor er klostersølvet? Fortsettelse i episode 3: Klosterøya.</p>`}
+
+function render(){nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.v||t.dataset.go){S.view=t.dataset.v||t.dataset.go;render();scrollTo({top:$('view').offsetTop-10});return}
+ if(t.dataset.level){S.level=t.dataset.level;tx({type:'level',level:S.level});render();return}
+ if(t.dataset.hint!==undefined){const i=+t.dataset.hint;S.hints[i]=(S.hints[i]||0)+1;emit('hint');render();return}
+ if(t.dataset.who){S.who=t.dataset.who;render();return}
+ if(t.id==='reset'){const ok=t.dataset.sure;if(!ok){t.dataset.sure=1;t.textContent='Trykk igjen for å nullstille';return}
+  S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[]};render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='team'){S.team=e.target.value;save();clearTimeout(noteT.j);noteT.j=setTimeout(joinMsg,600)}
+ if(e.target.dataset&&e.target.dataset.note!==undefined){const k=e.target.dataset.note;S.notes[k]=e.target.value;save();clearTimeout(noteT[k]);noteT[k]=setTimeout(()=>tx({type:'note',person:k,text:S.notes[k]}),700)}});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target;
+ if(f.dataset.stage!==undefined){const i=+f.dataset.stage,v=$('code'+i).value;
+  if(await check(STAGES[i].key,v)){S.stage=Math.max(S.stage,i+1);emit('code',STAGES[i].key);render()}else{S.wrong++;emit('wrong');save();$('msg'+i).innerHTML='<span class="bad">Feil kode. Prøv igjen (−25 poeng).</span>'}}
+ else if(f.dataset.bonus){const id=f.dataset.bonus;
+  if(await check(id,$('in-'+id).value)){S.bonus[id]=1;emit('bonus',id);render()}else{$('m-'+id).innerHTML='<span class="bad">Ikke riktig.</span>'}}
+ else if(f.id==='acc'){let right=0,must=true;
+  for(const a of ACC){const v=$('a-'+a.id).value;if(v===a.a)right++;else if(a.must)must=false}
+  S.accTry++;
+  if(must&&right>=3){S.solved=true;S.wrong+=Math.max(0,S.accTry-1)*2;emit('accRight');render()}
+  else{S.wrong+=2;emit('accWrong');save();$('accmsg').innerHTML=`<span class="bad">Lensmannen rister på hodet. ${right} av 5 riktige.</span> ${right>=3?'Hvem, hvordan og hvorfor må stemme.':'Se på klokkeslettene en gang til: Hvem var ikke der de sa?'}`}}
+ else if(f.id==='roomf'){connectRoom($('roomin').value)}
+ else if(f.id==='solf'){if(await check('sol',$('solin').value)){S.video=1;render()}else $('solmsg').innerHTML='<span class="bad">Feil kode.</span>'}
+});
+
+const start=d=>{if(d&&d.view)S={...S,...d};S.notes=S.notes||{};S.phints=S.phints||[];render();const r=new URLSearchParams(location.search).get('r');if(r)connectRoom(r)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

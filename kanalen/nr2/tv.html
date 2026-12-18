@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mysteriet på kanalen nr. 2 · TV</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1d1a;--sep:#d9c79c;--ink:#f1e6cc;--red:#b3261e;--dim:#9c8f72}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;overflow:hidden;cursor:default}
+#stage{position:fixed;inset:0;margin:auto;aspect-ratio:16/9;max-width:100vw;max-height:100vh;background:radial-gradient(ellipse at center,#24352d 0%,#0d1d1a 70%,#050a09 100%);overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .8s;display:grid;place-items:center;text-align:center}
+.scene.on{opacity:1}
+h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");animation:fl .25s steps(2) infinite}
+@keyframes fl{50%{transform:translate(1%,-1%)}}
+.frame{position:absolute;inset:3.5%;border:2px solid #d9c79c66;outline:1px solid #d9c79c33;outline-offset:8px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.qr{background:#fff;padding:1.5vh;border-radius:1vh;width:30vh;height:30vh;margin:0 auto}.qr.big{width:50vh;height:50vh}.qr svg{width:100%;height:100%;display:block}
+.qrl{font-size:2.6vh;color:#fff;margin:1.5vh 0 0;line-height:1.3}.qrl span{font-size:1.8vh;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="scene on" id="s-lobby">
+<div>
+<h1 style="font-size:6vh;color:var(--sep);margin:0">Mysteriet på kanalen</h1>
+<p id="lobbysub" style="font-size:2.4vh;color:var(--dim);margin:1vh 0 3vh">TV-skjerm · venter på Game Master</p>
+<div style="display:flex;gap:8vh;justify-content:center;align-items:flex-start">
+ <div id="gmbox"><div class="qr" id="qrgm"></div><p class="qrl">Game Master<br><span>skann for å styre spillet</span></p></div>
+ <div><div class="qr" id="qrpl"></div><p class="qrl">Spillere<br><span>skann for å åpne spillappen</span></p></div>
+</div>
+<p style="font-size:2vh;margin:3vh 0 0;color:var(--dim)">Romkode <b id="code" style="color:#fff;font-size:4vh;letter-spacing:1vh">····</b> · eller åpne prototypedesign.no/kanalen/gm.html</p>
+<p id="status" style="font-size:1.8vh;color:var(--dim);margin-top:1vh">Kobler til …</p>
+</div>
+</section>
+
+<section class="scene" id="s-qr">
+<div>
+<h1 style="font-size:6vh;color:var(--sep);margin:0 0 3vh">Bli med i etterforskningen</h1>
+<div class="qr big" id="qrpl2"></div>
+<p class="qrl" style="font-size:3vh">Skann med mobilen for å åpne spillappen<br><span>prototypedesign.no/kanalen</span></p>
+</div>
+</section>
+
+<section class="scene" id="s-tittel">
+<div><h1 style="font-size:10vh;color:var(--sep)">Mysteriet på kanalen</h1><h2 style="font-size:4.5vh;font-style:italic;margin-top:2vh">Nr. 2 · Slusevokterens hemmelighet</h2><p style="font-size:3vh;color:var(--dim);margin-top:2vh">Vrangfoss, natt til 15. oktober 1953</p></div>
+</section>
+
+<section class="scene" id="s-kort"><div style="max-width:70%"><h1 id="k1" style="font-size:7vh;color:var(--sep)"></h1><p id="k2" style="font-size:4vh;font-style:italic;margin-top:3vh"></p></div></section>
+
+<section class="scene" id="s-kart">
+<svg id="map" viewBox="0 0 1600 900" style="width:100%;height:100%"></svg>
+</section>
+
+<section class="scene" id="s-avhor">
+<div style="display:grid;grid-template-columns:38% 1fr;gap:4%;width:86%;align-items:center;text-align:left">
+<svg viewBox="0 0 300 500" style="width:100%;max-height:70vh">
+<defs><radialGradient id="lamp" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#e8d3a0" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+<rect width="300" height="500" fill="url(#lamp)"/>
+<g fill="#060b0a" id="sil"></g>
+</svg>
+<div><p id="a-name" style="font-family:'IM Fell English',serif;font-size:5.5vh;color:var(--sep);margin:0"></p>
+<p id="a-role" style="font-size:2.4vh;color:var(--dim);margin:.5vh 0 4vh"></p>
+<p id="a-q" style="font-size:2.8vh;font-style:italic;color:#cbbf9f;margin:0 0 2vh"></p>
+<p id="a-a" style="font-size:4.2vh;line-height:1.35;margin:0;min-height:20vh"></p></div>
+</div>
+</section>
+
+<section class="scene" id="s-bevis" style="background:#0b0f0d"><div id="bwrap" style="position:absolute;left:2%;top:2%;width:96%;height:96%;overflow:hidden"><img id="bimg" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transition:transform .8s ease;transform-origin:50% 50%"></div></section>
+<section class="scene" id="s-tavle"><div style="width:80%"><h1 id="tv-title" style="font-size:6vh;color:var(--sep);margin:0 0 3vh">Resultattavle</h1><div id="tv-rows" style="font-size:3.4vh;text-align:left"></div></div></section>
+<section class="scene" id="s-svart" style="background:#000"></section>
+<section class="scene" id="s-video" style="background:#000"><div id="vid" style="position:absolute;inset:0"></div></section>
+<div id="flash" style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .4s;background:#000c"><p id="flasht" style="font-family:'IM Fell English',serif;font-size:9vh;color:#ff6b5b;margin:0"></p></div>
+<div id="sound" style="position:absolute;left:0;right:0;bottom:5%;text-align:center;font-size:2.2vh;color:#d9c79c">🔈 Trykk på skjermen eller OK på fjernkontrollen for å slå på lyd</div>
+<div class="frame"></div><div class="grain"></div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="kanal-data.js?v=5"></script>
+<script>
+{
+const D=window.KANAL, $=id=>document.getElementById(id);
+const letters='ABCDEFGHJKLMNPRSTUVWXYZ';
+let SAVED=null;try{SAVED=JSON.parse(localStorage.getItem('kanal-tv-2')||'null');if(SAVED&&Date.now()-SAVED.t>12*3600e3)SAVED=null}catch(e){}
+if(new URLSearchParams(location.search).has('nytt'))SAVED=null;
+const code=SAVED&&SAVED.code||Array.from({length:4},()=>letters[Math.floor(Math.random()*letters.length)]).join('');
+$('code').textContent=code;
+function qrSvg(el,url){try{const q=qrcode(0,'M');q.addData(url);q.make();$(el).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$(el).textContent=url}}
+const BASE=location.origin+location.pathname.replace(/tv\.html$/,'');
+qrSvg('qrgm',BASE+'gm.html?r='+code);qrSvg('qrpl',BASE+'?r='+code);qrSvg('qrpl2',BASE+'?r='+code);
+let state={scene:'lobby',time:14*60+10,pins:[]};
+const bc=('BroadcastChannel' in window)?new BroadcastChannel('kanal-'+code):null;
+
+function show(id){if(id!=='video'){const v=document.getElementById('vid');if(v)v.innerHTML=''}document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));state.scene=id}
+const fmt=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`;
+
+// --- Slusekart ---
+const X=k=>90+(k-1)*290, Y=k=>720-(k-1)*90;
+function drawMap(){if(!D.journal.length)return;
+ const t=state.time;
+ let pos={x:60,y:760};
+ for(const j of D.journal){if(t>=j.inn&&t<=j.ut)pos={x:X(j.k)+135,y:Y(j.k)};}
+ const last=D.journal[D.journal.length-1];
+ if(t>last.ut)pos={x:1560,y:Y(5)-20};
+ for(let i=0;i<D.journal.length-1;i++){const a=D.journal[i],b=D.journal[i+1];if(t>a.ut&&t<b.inn)pos={x:X(b.k),y:Y(b.k)+20}}
+ if(t>=14*60+10&&t<D.journal[0].inn)pos={x:120,y:Y(1)+10};
+ const locks=D.journal.map(j=>`<g><rect x="${X(j.k)}" y="${Y(j.k)}" width="270" height="${900-Y(j.k)}" fill="#3d4a3f"/><rect x="${X(j.k)}" y="${Y(j.k)-14}" width="270" height="14" fill="#6d7a62"/><rect x="${X(j.k)+12}" y="${Y(j.k)+14}" width="246" height="40" fill="#4f6a66"/><rect x="${X(j.k)+262}" y="${Y(j.k)-70}" width="10" height="110" fill="#0c1512"/><text x="${X(j.k)+135}" y="${Y(j.k)+110}" text-anchor="middle" font-family="IM Fell English" font-size="34" fill="#d9c79c">Kammer ${j.k}</text><text x="${X(j.k)+135}" y="${Y(j.k)+150}" text-anchor="middle" font-size="24" fill="#9c8f72">${fmt(j.inn)}–${fmt(j.ut)}</text></g>`).join('');
+ const pins=D.pins.filter(p=>state.pins.includes(p.id)).map((p,i)=>`<g><line x1="${X(p.k)+135}" y1="${Y(p.k)-20}" x2="${X(p.k)+135}" y2="${Y(p.k)-150-i%2*70}" stroke="#b3261e" stroke-width="3"/><circle cx="${X(p.k)+135}" cy="${Y(p.k)-150-i%2*70}" r="10" fill="#b3261e"/><text x="${X(p.k)+150}" y="${Y(p.k)-142-i%2*70}" font-size="26" fill="#f1e6cc">${fmt(p.t)} · ${p.txt}</text></g>`).join('');
+ $('map').innerHTML=`
+ <rect width="1600" height="900" fill="#1c2b26"/>
+ <path d="M0 420 Q250 300 520 360 T1000 300 T1600 260 V900 H0Z" fill="#26372f"/>
+ <path d="M0 500 Q300 430 640 470 T1200 420 T1600 400 V900 H0Z" fill="#2c3f35"/>
+ ${locks}
+ <g transform="translate(${pos.x} ${pos.y-8})" style="transition:transform 1s">
+  <path d="M-120 0H110Q125-4 130-22H-128Q-127-8-120 0Z" fill="#0b120f"/><rect x="-95" y="-48" width="170" height="26" fill="#0b120f"/>
+  <rect x="-12" y="-100" width="18" height="52" fill="#0b120f"/><circle cx="-20" cy="-120" r="16" fill="#cfc2a4" opacity=".4"/><circle cx="-45" cy="-145" r="22" fill="#cfc2a4" opacity=".3"/>
+ </g>
+ ${pins}
+ <text x="80" y="120" font-family="IM Fell English" font-size="58" fill="#d9c79c">Vrangfoss · 16. juli 1912</text>
+ <text x="1520" y="130" text-anchor="end" font-family="IM Fell English" font-size="120" fill="#fff">${fmt(t)}</text>`;
+}
+
+// --- Avhør ---
+function silhouette(seed){
+ const hats=['<rect x="105" y="62" width="90" height="10"/><rect x="122" y="10" width="56" height="56"/>','<rect x="108" y="66" width="84" height="9"/><path d="M120 70a30 30 0 0 1 60 0z"/>','<ellipse cx="150" cy="70" rx="80" ry="16"/><path d="M118 72a32 30 0 0 1 64 0z"/>',''];
+ return `${hats[seed%4]}<circle cx="150" cy="110" r="38"/><rect x="138" y="140" width="24" height="25"/><path d="M70 500 Q75 200 150 165 Q225 200 230 500Z"/>`;
+}
+let typing;
+const VOX={'Sverre Dahl':{g:'m',p:.9,r:1},'Ingrid Brekke':{g:'f',p:1.15,r:1.05},'Olav Kåsa':{g:'m',p:.85,r:1},'Margit Moen':{g:'f',p:1.2,r:1},'Ivar Rasch':{g:'m',p:.75,r:.9},'Kaptein Ragnar Bø':{g:'m',p:.6,r:.95}};
+function nbVoices(){try{return speechSynthesis.getVoices().filter(v=>/^(nb|no|nn)/i.test(v.lang))}catch(e){return[]}}
+function pickVoice(g){const vs=nbVoices();if(!vs.length)return null;const fem=/pernille|iselin|hulda|female|kvinne|google/i,mal=/jon|finn|male|mann/i;return vs.find(v=>(g==='f'?fem:mal).test(v.name))||vs[0]}
+function say(txt,o,done){try{const u=new SpeechSynthesisUtterance(txt);u.lang='nb-NO';const v=pickVoice(o.g);if(v)u.voice=v;u.pitch=o.p;u.rate=o.r;let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};u.onend=end;u.onerror=end;setTimeout(end,txt.length*90+2500);speechSynthesis.speak(u)}catch(e){done&&done()}}
+let clip=null;
+let avTok=0;
+function playClip(src,done){try{if(clip){const old=clip;old.onended=old.onerror=null;old.pause()}clip=new Audio(src);let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};clip.onended=end;clip.onerror=()=>{fin=true;done&&done('err')};const pr=clip.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='AbortError')return;fin=true;done&&done('err')})}catch(e){done&&done('err')}}
+function avhor(p,qi,speak){
+ const P=D.people[p]; if(!P)return;
+ $('sil').innerHTML=silhouette(p); $('a-name').textContent=P.n; $('a-role').textContent=P.r;
+ const qa=P.qa[qi]||['',''];
+ const qtxt=(qa[0]||'').replace(/^\(.*?\)\s*/,'');$('a-q').textContent=qtxt?'Detektivene spør: «'+qtxt+'»':''; $('a-a').textContent='';
+ clearInterval(typing);
+ const typeAnswer=()=>{let i=0;const txt=P.n.split(' ').pop()+' svarer: «'+qa[1]+'»';
+  typing=setInterval(()=>{$('a-a').textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(typing)},35)};
+ const tts=()=>{if('speechSynthesis' in window&&qa[0]){try{speechSynthesis.cancel()}catch(e){} say(qa[0],{g:'f',p:1,r:1},()=>setTimeout(()=>{typeAnswer();say(qa[1],VOX[P.n]||{g:'m',p:1,r:1})},400))}else typeAnswer()};
+ const tok=++avTok;try{speechSynthesis.cancel()}catch(e){}
+ if(!speak){if(clip){clip.onended=clip.onerror=null;clip.pause()}typeAnswer();return}
+ audioOn();
+ playClip('lyd/s-'+p+'-'+qi+'.mp3',e=>{if(tok!==avTok)return;if(e==='err'){tts();return}
+  setTimeout(()=>{if(tok!==avTok)return;typeAnswer();playClip('lyd/a-'+p+'-'+qi+'.mp3')},500)});
+}
+
+
+// --- Lyd (syntetisk, ingen filer) ---
+let ac=null;
+function audioOn(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();document.getElementById('sound').style.display='none'}catch(e){}}
+addEventListener('click',audioOn);addEventListener('keydown',audioOn);
+function tone(f,d,type='sine',vol=.2,when=0,slide){if(!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.linearRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function noise(d,freq,vol=.3,when=0){if(!ac)return;const t=ac.currentTime+when,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.4);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f).connect(g).connect(ac.destination);n.start(t)}
+const SND={
+ 'fløyte':()=>{[0,1.4].forEach(w=>{tone(392,1.2,'sawtooth',.06,w);tone(494,1.2,'sawtooth',.05,w);noise(1.2,2500,.08,w)})},
+ 'vann':()=>noise(5,500,.35),
+ 'akkord':()=>{[220,261.6,329.6,440].forEach((f,i)=>tone(f,3,'triangle',.12,i*.04))},
+ 'tikk':()=>{for(let i=0;i<8;i++)tone(1800,.05,'square',.08,i*.5)},
+ 'feil':()=>{tone(140,.5,'sawtooth',.15);tone(110,.6,'sawtooth',.15,.25)}
+};
+function play(id){audioOn();try{SND[id]&&SND[id]()}catch(e){}}
+function flash(t){document.getElementById('flasht').textContent=t;const f=document.getElementById('flash');f.style.opacity=1;setTimeout(()=>f.style.opacity=0,1800)}
+function video(c){const v=document.getElementById('vid');v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.yt)}?autoplay=1&rel=0&start=${c.start||0}" allow="autoplay; fullscreen" style="width:100%;height:100%;border:0"></iframe>`;show('video')}
+
+function handle(m){
+ if(!m||!m.type)return;
+ if(m.type==='scene'){if(m.scene==='kort'){const c=D.cards[m.card||0];$('k1').textContent=c[0];$('k2').textContent=c[1]}
+  if(m.scene==='kart')drawMap(); show(m.scene)}
+ if(m.type==='time'){state.time=m.time;drawMap()}
+ if(m.type==='pins'){state.pins=m.pins;drawMap()}
+ if(m.type==='avhor'){avhor(m.p,m.q,m.speak);show('avhor')}
+ if(m.type==='sound')play(m.id);
+ if(m.type==='bevis'){const im=$('bimg');if(m.id){im.src=m.id+'.jpg'}const z=m.zoom||'hele',k=2.4;im.style.transformOrigin={hele:'50% 50%',topp:'50% 0%',midt:'50% 50%',bunn:'50% 100%'}[z]||'50% 50%';im.style.transform=z==='hele'?'none':'scale('+k+')';show('bevis')}
+ if(m.type==='unlock'){const c=m.card;$('k1').textContent=c[0];$('k2').textContent=c[1];show('kort');play('akkord')}
+ if(m.type==='wrong'){play('feil');flash('Feil kode')}
+ if(m.type==='clip'){const c=D.clips.find(x=>x.id===m.id);if(c)video(c)}
+}
+bc&&(bc.onmessage=e=>handle(e.data));
+
+
+// --- Rom: lag eller konkurranse ---
+const COST={lett:0,normal:50,ekspert:50};
+const R={mode:null,level:'normal',stage:0,players:{},team:{hints:0,wrong:0,accW:0,bonus:{}},accFirst:null,firsts:{},badge:null};
+if(SAVED&&SAVED.R){const o=SAVED.R;Object.assign(R,{mode:o.mode,level:o.level,stage:o.stage,team:o.team||R.team,accFirst:o.accFirst,firsts:o.firsts||{},badge:o.badge||null});for(const [id,p] of Object.entries(o.players||{}))R.players[id]={...p,c:null}}
+function persist(){try{const P={};for(const [id,p] of Object.entries(R.players)){const {c,...rest}=p;P[id]=rest}
+ localStorage.setItem('kanal-tv-2',JSON.stringify({t:Date.now(),code,R:{mode:R.mode,level:R.level,stage:R.stage,team:R.team,accFirst:R.accFirst,firsts:R.firsts,badge:R.badge,players:P}}))}catch(e){}}
+const conns=new Set(),gms=new Set();
+const nm=id=>(R.players[id]&&R.players[id].name)||'Spiller';
+function pScore(p,id){const lv=R.mode==='lag'?R.level:(p.level||'normal');const first=Object.values(R.firsts).filter(x=>x===id).length*50;
+ return Math.max(0,1000-p.hints*COST[lv]-p.wrong*25-p.accW*100+Object.keys(p.bonus).length*50+first+(R.accFirst===id?100:0))}
+function teamScore(){const t=R.team;return Math.max(0,1000-t.hints*COST[R.level]-t.wrong*25-t.accW*100+Object.keys(t.bonus).length*50)}
+const rankOf=p=>p>=900?'Mesterdetektiv':p>=700?'Overkonstabel':p>=500?'Konstabel':'Slusevokter';
+function board(){return Object.entries(R.players).map(([id,p])=>({id,name:p.name,level:R.mode==='lag'?R.level:(p.level||'normal'),stage:p.stage||R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.badge===id,notes:p.notes,online:!!(p.c&&p.c.open),solved:!!p.solved}))}
+function pushAll(){persist();const b=board();
+ for(const [id,p] of Object.entries(R.players)){try{p.c&&p.c.open&&p.c.send({type:'room',mode:R.mode,level:R.level,stage:R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.mode==='konk'?R.badge===id:false,badgeName:R.badge?nm(R.badge):null,board:R.mode==='konk'?b.map(x=>({name:x.name,score:x.score,badge:x.badge})):null})}catch(e){}}
+ for(const g of gms){try{g.open&&g.send({type:'roster',mode:R.mode,level:R.level,stage:R.stage,team:R.mode==='lag'?teamScore():null,players:b})}catch(e){}}
+ drawBoard()}
+function drawBoard(){const b=board();if(!$('tv-rows'))return;
+ if(R.mode==='lag'){$('tv-title').textContent='Lagets poeng';const sc=teamScore();$('tv-rows').innerHTML=`<p style="font-size:10vh;text-align:center;margin:2vh 0">${sc}</p><p style="text-align:center;color:var(--dim)">${rankOf(sc)} · ${b.length} detektiver</p>`;return}
+ $('tv-title').textContent='Resultattavle';
+ $('tv-rows').innerHTML=b.sort((a,c)=>c.score-a.score).map((x,i)=>`<div style="display:flex;justify-content:space-between;padding:1.2vh 0;border-bottom:1px solid #fff3"><span>${i+1}. ${x.badge?'🕵️ ':''}${x.name.replace(/[<>&]/g,'')}${x.solved?' ✓':''}</span><span>${x.score}</span></div>`).join('')||'<p style="color:var(--dim)">Ingen spillere ennå</p>'}
+function lobbyMode(){if(!R.mode)return;$('lobbysub').textContent=(R.mode==='lag'?'Spiller som lag':'Konkurranse')+' · spillere kan skanne koden'}
+function playerMsg(m,c){const id=m.id;if(!id)return;
+ let p=R.players[id];if(!p)p=R.players[id]={name:'Spiller',hints:0,wrong:0,accW:0,bonus:{},notes:{},stage:0};
+ p.c=c;
+ if(m.type==='join'){p.name=String(m.name||'Spiller').slice(0,24);if(m.level)p.level=m.level}
+ if(m.type==='level'&&R.mode!=='lag')p.level=m.level;
+ if(m.type==='note'){p.notes[m.person]=String(m.text||'').slice(0,400)}
+ const T=R.mode==='lag'?R.team:p;
+ if(m.type==='ev'){
+  if(m.kind==='hint')T.hints++;
+  if(m.kind==='wrong'){T.wrong++;play('feil')}
+  if(m.kind==='bonus')T.bonus[m.key]=1;
+  if(m.kind==='accWrong'){T.accW++;play('feil')}
+  if(m.kind==='accRight'){p.solved=true;if(!R.accFirst){R.accFirst=id;if(R.mode==='konk')R.badge=id;play('akkord');flash(R.mode==='konk'?nm(id)+' løste saken først!':'Saken er løst!')}}
+  if(m.kind==='code'){const i=['k1','k2','k3'].indexOf(m.key);
+   if(i>=0){p.stage=Math.max(p.stage||0,i+1);
+    if(R.stage<i+1){R.stage=i+1;R.firsts[m.key]=id;if(R.mode==='konk')R.badge=id;const card=(D.codes.find(x=>x.key===m.key)||{}).card;
+     if(card){$('k1').textContent=card[0];$('k2').textContent=R.mode==='konk'?'🕵️ '+nm(id)+' knakk koden først · +50 · mesterdetektiv-merket':card[1];show('kort')}play('akkord')}}}
+ }
+ pushAll()}
+function gmMsg(m){
+ if(m.type==='setup'){R.mode=m.mode||R.mode;if(m.level)R.level=m.level;lobbyMode();pushAll();return true}
+ if(m.type==='phint'){const p=R.players[m.to];if(p){(R.mode==='lag'?R.team:p).hints++;try{p.c&&p.c.open&&p.c.send({type:'phint',text:String(m.text||'').slice(0,300)})}catch(e){}pushAll()}return true}
+ if(m.type==='scene'&&m.scene==='tavle'){drawBoard();show('tavle');return true}
+ if(m.type==='reset'){try{localStorage.removeItem('kanal-tv-2')}catch(e){}R.badge=null;R.stage=0;R.players={};R.team={hints:0,wrong:0,accW:0,bonus:{}};R.accFirst=null;R.firsts={};pushAll();return true}
+ return false}
+
+// --- PeerJS ---
+try{
+ let tries=0;
+ function startPeer(){const peer=new Peer('mpk-kanal-'+code);
+ peer.on('open',()=>{$('status').textContent=(SAVED&&SAVED.R&&Object.keys(R.players).length?'Rommet er gjenopprettet · ':'Klar · romkode ')+code;lobbyMode();drawBoard()});
+ peer.on('connection',c=>{conns.add(c);
+  c.on('data',m=>{if(!m||!m.type)return;
+   if(m.from==='p'){playerMsg(m,c);return}
+   if(!gms.has(c)){gms.add(c);$('status').textContent='Game Master er koblet til';$('gmbox').style.display='none';$('lobbysub').textContent='Game Master er klar · spillere kan skanne koden';lobbyMode();c.send({type:'hello',scene:state.scene});pushAll()}
+   if(m.type==='gm')return;
+   if(!gmMsg(m))handle(m)});
+  c.on('close',()=>{conns.delete(c);gms.delete(c);pushAll()})});
+ peer.on('disconnected',()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+ peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+' – prøver igjen …';if(e.type==='unavailable-id'){$('status').textContent='Gjenoppretter rom '+code+' …';try{peer.destroy()}catch(x){}if(++tries<20)setTimeout(startPeer,3000);return}setTimeout(()=>{try{if(peer.disconnected)peer.reconnect()}catch(x){}},3000)});
+ }
+ startPeer();
+}catch(e){$('status').textContent='Kunne ikke starte tilkobling (bruk samme nettleser som test).'}
+drawMap();
+}
+</script>
+</body>
+</html>
