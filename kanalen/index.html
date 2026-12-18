@@ -338,7 +338,7 @@ function vVideo(){
  <p class="muted" style="margin-top:10px">Eller se stumfilmversjonen: <a href="${STUM.no}" target="_blank" rel="noopener">norsk</a> · <a href="${STUM.en}" target="_blank" rel="noopener">English</a></p>
  <p class="muted" style="margin-top:12px">Men brevet er revet i to … Hvor er den andre halvdelen? Fortsettelse i episode 2.</p>`}
 
-function render(){nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage,lens:vLens})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
+function render(){if(S.solved||S.video){try{localStorage.setItem('kanal-lost-1','1')}catch(e){}}nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage,lens:vLens})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;

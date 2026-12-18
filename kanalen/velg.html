@@ -37,6 +37,14 @@ a.ep.soon .seal{background:#555;color:#ddd}
 a.ep.soon .go{background:#555}
 #inst{display:none;margin:8px 0 18px;background:#c9a227;color:#1a1a1a;border:0;border-radius:24px;padding:12px 20px;font:600 16px Georgia,serif;cursor:pointer}
 .foot{color:#bfb393;font-size:13px;margin-top:26px;text-align:center}
+a.ep.locked{border-color:#7d7a6c}
+a.ep.locked img{filter:grayscale(1) brightness(.6)}
+a.ep.locked .seal{background:#555;color:#ddd}
+a.ep.locked .go{background:#555}
+.lockf{display:none;margin:-8px 0 22px;padding:14px 16px;background:#0d221dcc;border:1px dashed #c9a227;border-radius:12px;font-size:15px;color:#e6dbc2}
+.lockf form{display:flex;gap:8px;margin-top:8px}.lockf input{flex:1;min-height:44px;border-radius:6px;border:1px solid #c9bb9a;padding:0 10px;font:16px Georgia,serif}
+.lockf button{min-height:44px;border:0;border-radius:6px;background:#b3261e;color:#fff;padding:0 14px;font:15px Georgia,serif}
+.done{display:inline-block;margin-top:6px;color:#9fe0b4;font-size:14px}
 </style>
 </head>
 <body>
@@ -60,15 +68,27 @@ setTimeout(function(){s.style.opacity='0';setTimeout(function(){s.remove()},650)
 <a class="ep" href="index.html"><img src="velg-ep1.jpg" alt=""><div class="sh"></div><div class="seal">1</div>
 <div class="t"><span class="y">EPISODE 1 · JULI 1912</span><b>Døden ved Vrangfoss</b><span class="d">Antikvar Edvard Lind blir funnet drept om bord på D/S «Henrik Ibsen» mens båten ligger i slusene.</span><span class="live" id="live1" hidden>● Pågående spill – koble til igjen</span><span class="go">Spill episode 1 →</span></div></a>
 
-<a class="ep" href="nr2/index.html"><img src="velg-ep2.jpg" alt=""><div class="sh"></div><div class="seal">2</div>
+<a class="ep" id="ep2" href="nr2/index.html"><img src="velg-ep2.jpg" alt=""><div class="sh"></div><div class="seal">2</div>
 <div class="t"><span class="y">EPISODE 2 · OKTOBER 1953</span><b>Slusevokterens hemmelighet</b><span class="d">41 år senere vil slusevokteren endelig fortelle hva han så. Natten før blir han funnet i bunnen av kammer 3.</span><span class="live" id="live2" hidden>● Pågående spill – koble til igjen</span><span class="go">Spill episode 2 →</span></div></a>
 
+<div class="lockf" id="lock2">🔒 <b>Låst.</b> Løs episode 1 først, så åpner episode 2 seg. Har dere løst den på en annen telefon? Skriv løsningskoden fra episode 1:
+<form id="l2f"><input id="l2in" placeholder="Løsningskode episode 1" autocomplete="off"><button>Lås opp</button></form><div id="l2msg"></div></div>
+
 <a class="ep soon" href="#" aria-disabled="true"><img src="velg-ep3.jpg" alt=""><div class="sh"></div><div class="seal">3</div>
-<div class="t"><span class="y">EPISODE 3</span><b>Kommer snart</b><span class="d">Mysteriet på kanalen fortsetter.</span><span class="go">Under arbeid</span></div></a>
+<div class="t"><span class="y">EPISODE 3</span><b>Kommer snart</b><span class="d">Mysteriet på kanalen fortsetter. Åpner seg når episode 2 er løst.</span><span class="go">Under arbeid</span></div></a>
 
 <p class="foot">prototypedesign.no · Alle personer og hendelser er oppdiktet</p>
 </div>
+<script src="kanal-las.js"></script>
 <script>
+function lasStatus(){const e=document.getElementById('ep2'),f=document.getElementById('lock2'),apen=KANAL.apen(2);
+ e.classList.toggle('locked',!apen);f.style.display=apen?'none':'block';
+ e.querySelector('.go').textContent=apen?'Spill episode 2 →':'🔒 Løs episode 1 først';
+ if(KANAL.lost(1)&&!document.getElementById('d1'))document.querySelector('a.ep .t').insertAdjacentHTML('beforeend','<span class="done" id="d1">✔ Løst</span>');
+ if(KANAL.lost(2)&&!document.getElementById('d2'))e.querySelector('.t').insertAdjacentHTML('beforeend','<span class="done" id="d2">✔ Løst</span>')}
+lasStatus();
+document.getElementById('ep2').addEventListener('click',ev=>{if(!KANAL.apen(2)){ev.preventDefault();document.getElementById('l2in').focus()}});
+document.getElementById('l2f').onsubmit=async ev=>{ev.preventDefault();if(await KANAL.lasOpp(1,document.getElementById('l2in').value)){lasStatus()}else document.getElementById('l2msg').innerHTML='<span style="color:#ff8a7a">Feil kode.</span>'};
 for(const n of [1,2]){try{const r=JSON.parse(localStorage.getItem('kanal-rom-'+n));if(r&&Date.now()-r.t<12*3600e3)document.getElementById('live'+n).hidden=false}catch(e){}}
 const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let ev=null;const b=document.getElementById('inst');
