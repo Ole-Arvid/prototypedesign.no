@@ -85,7 +85,9 @@ h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
 {
 const D=window.KANAL, $=id=>document.getElementById(id);
 const letters='ABCDEFGHJKLMNPRSTUVWXYZ';
-const code=Array.from({length:4},()=>letters[Math.floor(Math.random()*letters.length)]).join('');
+let SAVED=null;try{SAVED=JSON.parse(localStorage.getItem('kanal-tv')||'null');if(SAVED&&Date.now()-SAVED.t>12*3600e3)SAVED=null}catch(e){}
+if(new URLSearchParams(location.search).has('nytt'))SAVED=null;
+const code=SAVED&&SAVED.code||Array.from({length:4},()=>letters[Math.floor(Math.random()*letters.length)]).join('');
 $('code').textContent=code;
 function qrSvg(el,url){try{const q=qrcode(0,'M');q.addData(url);q.make();$(el).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$(el).textContent=url}}
 const BASE=location.origin+location.pathname.replace(/tv\.html$/,'');
@@ -188,6 +190,9 @@ bc&&(bc.onmessage=e=>handle(e.data));
 // --- Rom: lag eller konkurranse ---
 const COST={lett:0,normal:50,ekspert:50};
 const R={mode:null,level:'normal',stage:0,players:{},team:{hints:0,wrong:0,accW:0,bonus:{}},accFirst:null,firsts:{},badge:null};
+if(SAVED&&SAVED.R){const o=SAVED.R;Object.assign(R,{mode:o.mode,level:o.level,stage:o.stage,team:o.team||R.team,accFirst:o.accFirst,firsts:o.firsts||{},badge:o.badge||null});for(const [id,p] of Object.entries(o.players||{}))R.players[id]={...p,c:null}}
+function persist(){try{const P={};for(const [id,p] of Object.entries(R.players)){const {c,...rest}=p;P[id]=rest}
+ localStorage.setItem('kanal-tv',JSON.stringify({t:Date.now(),code,R:{mode:R.mode,level:R.level,stage:R.stage,team:R.team,accFirst:R.accFirst,firsts:R.firsts,badge:R.badge,players:P}}))}catch(e){}}
 const conns=new Set(),gms=new Set();
 const nm=id=>(R.players[id]&&R.players[id].name)||'Spiller';
 function pScore(p,id){const lv=R.mode==='lag'?R.level:(p.level||'normal');const first=Object.values(R.firsts).filter(x=>x===id).length*50;
@@ -195,7 +200,7 @@ function pScore(p,id){const lv=R.mode==='lag'?R.level:(p.level||'normal');const 
 function teamScore(){const t=R.team;return Math.max(0,1000-t.hints*COST[R.level]-t.wrong*25-t.accW*100+Object.keys(t.bonus).length*50)}
 const rankOf=p=>p>=900?'Mesterdetektiv':p>=700?'Overkonstabel':p>=500?'Konstabel':'Slusevokter';
 function board(){return Object.entries(R.players).map(([id,p])=>({id,name:p.name,level:R.mode==='lag'?R.level:(p.level||'normal'),stage:p.stage||R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.badge===id,notes:p.notes,online:!!(p.c&&p.c.open),solved:!!p.solved}))}
-function pushAll(){const b=board();
+function pushAll(){persist();const b=board();
  for(const [id,p] of Object.entries(R.players)){try{p.c&&p.c.open&&p.c.send({type:'room',mode:R.mode,level:R.level,stage:R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.mode==='konk'?R.badge===id:false,badgeName:R.badge?nm(R.badge):null,board:R.mode==='konk'?b.map(x=>({name:x.name,score:x.score,badge:x.badge})):null})}catch(e){}}
  for(const g of gms){try{g.open&&g.send({type:'roster',mode:R.mode,level:R.level,stage:R.stage,team:R.mode==='lag'?teamScore():null,players:b})}catch(e){}}
  drawBoard()}
@@ -227,13 +232,14 @@ function gmMsg(m){
  if(m.type==='setup'){R.mode=m.mode||R.mode;if(m.level)R.level=m.level;lobbyMode();pushAll();return true}
  if(m.type==='phint'){const p=R.players[m.to];if(p){(R.mode==='lag'?R.team:p).hints++;try{p.c&&p.c.open&&p.c.send({type:'phint',text:String(m.text||'').slice(0,300)})}catch(e){}pushAll()}return true}
  if(m.type==='scene'&&m.scene==='tavle'){drawBoard();show('tavle');return true}
- if(m.type==='reset'){R.badge=null;R.stage=0;R.players={};R.team={hints:0,wrong:0,accW:0,bonus:{}};R.accFirst=null;R.firsts={};pushAll();return true}
+ if(m.type==='reset'){try{localStorage.removeItem('kanal-tv')}catch(e){}R.badge=null;R.stage=0;R.players={};R.team={hints:0,wrong:0,accW:0,bonus:{}};R.accFirst=null;R.firsts={};pushAll();return true}
  return false}
 
 // --- PeerJS ---
 try{
- const peer=new Peer('mpk-kanal-'+code);
- peer.on('open',()=>{$('status').textContent='Klar · romkode '+code});
+ let tries=0;
+ function startPeer(){const peer=new Peer('mpk-kanal-'+code);
+ peer.on('open',()=>{$('status').textContent=(SAVED&&SAVED.R&&Object.keys(R.players).length?'Rommet er gjenopprettet · ':'Klar · romkode ')+code;lobbyMode();drawBoard()});
  peer.on('connection',c=>{conns.add(c);
   c.on('data',m=>{if(!m||!m.type)return;
    if(m.from==='p'){playerMsg(m,c);return}
@@ -242,7 +248,9 @@ try{
    if(!gmMsg(m))handle(m)});
   c.on('close',()=>{conns.delete(c);gms.delete(c);pushAll()})});
  peer.on('disconnected',()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
- peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+' – prøver igjen …';if(e.type!=='unavailable-id')setTimeout(()=>{try{if(peer.disconnected)peer.reconnect()}catch(x){}},3000)});
+ peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+' – prøver igjen …';if(e.type==='unavailable-id'){$('status').textContent='Gjenoppretter rom '+code+' …';try{peer.destroy()}catch(x){}if(++tries<20)setTimeout(startPeer,3000);return}setTimeout(()=>{try{if(peer.disconnected)peer.reconnect()}catch(x){}},3000)});
+ }
+ startPeer();
 }catch(e){$('status').textContent='Kunne ikke starte tilkobling (bruk samme nettleser som test).'}
 drawMap();
 }

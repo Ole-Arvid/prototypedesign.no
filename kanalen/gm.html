@@ -39,7 +39,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px s
 <p class="mute" style="margin:10px 0 4px">Nivå for laget (i konkurranse velger hver spiller selv)</p>
 <div class="row"><button class="g" data-lvl="lett">Lett</button><button class="g" data-lvl="normal">Normal</button><button class="g" data-lvl="ekspert">Ekspert</button></div>
 <p class="mute" id="modest" style="margin-top:8px">Velg modus før spillerne starter.</p>
-<div class="row" style="margin-top:8px"><button class="g" id="showboard">Vis resultattavla på TV</button></div>
+<div class="row" style="margin-top:8px"><button class="g" id="showboard">Vis resultattavla på TV</button><button class="g" id="newgame">Nytt spill</button></div>
 </section>
 
 <section class="card">
@@ -119,6 +119,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.mode)send({type:'setup',mode:b.dataset.mode,level:RM.level||'normal'});
  if(b.dataset.lvl)send({type:'setup',mode:RM.mode||'lag',level:b.dataset.lvl});
  if(b.id==='showboard')send({type:'scene',scene:'tavle'});
+ if(b.id==='newgame'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen: nullstill tavla';setTimeout(()=>{delete b.dataset.sure;b.textContent='Nytt spill'},4000);return}send({type:'reset'});delete b.dataset.sure;b.textContent='Nullstilt ✓';setTimeout(()=>b.textContent='Nytt spill',2000)}
  if(b.dataset.send){const inp=document.querySelector(`input[data-ph="${b.dataset.send}"]`);const t=inp&&inp.value.trim();if(!t)return;send({type:'phint',to:b.dataset.send,text:t});inp.value='';b.textContent='Sendt ✓';setTimeout(()=>b.textContent='Send (−50)',1500)}});
 
 let peer=null,room='',retry=null,manualStop=false;
