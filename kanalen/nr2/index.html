@@ -45,6 +45,20 @@ var seen=false;try{seen=sessionStorage.getItem('kanal-splash')}catch(e){}
 if(seen||(!SA&&!/velg\.html/.test(location.pathname))){s.remove();return}
 try{sessionStorage.setItem('kanal-splash','1')}catch(e){}
 setTimeout(function(){s.style.opacity='0';setTimeout(function(){s.remove()},650)},2000)})()</script>
+<script src="../kanal-las.js"></script>
+<div id="gate" style="display:none;position:fixed;inset:0;z-index:9000;background:#163a33 radial-gradient(circle at 50% 30%,#24594d,#0f2823 75%);color:#f3ead6;overflow:auto">
+<div style="max-width:460px;margin:0 auto;padding:60px 22px;text-align:center;font:17px/1.5 Georgia,serif">
+<div style="font-size:64px">🔒</div>
+<h2 style="font:400 32px 'IM Fell English',Georgia,serif;margin:10px 0">Episode 2 er låst</h2>
+<p>Mysteriet fortsetter der episode 1 slapp. Løs <b>episode 1 · Døden ved Vrangfoss</b> først, så åpner episode 2 seg.</p>
+<p style="color:#d9cba8;font-size:15px">Har dere løst episode 1 på en annen telefon? Skriv inn løsningskoden fra episode 1.</p>
+<form id="gatef" style="display:flex;gap:8px;margin:14px 0"><input id="gatein" placeholder="Løsningskode episode 1" autocomplete="off" style="flex:1;min-height:46px;border-radius:6px;border:1px solid #c9bb9a;padding:0 12px;font:16px Georgia,serif"><button style="min-height:46px;border:0;border-radius:6px;background:#b3261e;color:#fff;padding:0 16px;font:16px Georgia,serif">Lås opp</button></form>
+<p id="gatemsg" style="min-height:1.4em"></p>
+<p><a href="../velg.html" style="color:#f0d77e">← Til episodevalget</a> · <a href="../index.html" style="color:#f0d77e">Spill episode 1</a></p>
+</div></div>
+<script>(function(){var g=document.getElementById('gate');if(!window.KANAL||KANAL.apen(2))return;g.style.display='block';
+document.getElementById('gatef').onsubmit=async function(e){e.preventDefault();if(await KANAL.lasOpp(1,document.getElementById('gatein').value)){g.remove()}else document.getElementById('gatemsg').innerHTML='<span style="color:#ff8a7a">Feil kode. Prøv igjen.</span>'}})()</script>
+
 
 
 <style>
@@ -333,7 +347,7 @@ function vVideo(){
  return `<p class="ok">Saken er løst. Åpne konvolutten <b>LØSNING</b> og les lensmannens sluttrapport.</p>${filmBtn(VIDEO.no,'Se løsningsfilmen')}
  <p class="muted" style="margin-top:12px">For første gang er abbedissebrevet helt. Men hvor er klostersølvet? Fortsettelse i episode 3: Klosterøya.</p>`}
 
-function render(){nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage,lens:vLens})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
+function render(){if(S.solved||S.video){try{localStorage.setItem('kanal-lost-2','1')}catch(e){}}nav();$('view').innerHTML=({start:vStart,spor:vSpor,avhor:vAvhor,bonus:vBonus,anklage:vAnklage,lens:vLens})[S.view]();save();window.claude?.hot?.snapshot?.(()=>S)}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
