@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mysteriet på kanalen · Velg episode</title>
+<link rel="manifest" href="kanalen.webmanifest">
+<link rel="icon" href="ikon-hub-32.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon-hub-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanalen">
+<meta name="theme-color" content="#163a33">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#163a33 radial-gradient(circle at 50% 0,#22564b,#163a33 70%);color:#f3ead6;font:17px/1.45 Georgia,serif;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 50px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.top img{width:74px;height:74px;border-radius:18px;box-shadow:0 6px 20px #0008}
+h1{font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0}
+.sub{color:#d9cba8;margin:2px 0 0}
+.lead{color:#e6dbc2;margin:18px 0 22px}
+a.ep{display:block;position:relative;border-radius:14px;overflow:hidden;margin:0 0 18px;color:#fbf3df;text-decoration:none;box-shadow:0 10px 30px #0007;border:2px solid #c9a227;min-height:190px;background:#0d221d}
+a.ep img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+a.ep .sh{position:absolute;inset:0;background:linear-gradient(90deg,#071410ee 0%,#071410b0 55%,#07141020 100%)}
+a.ep .t{position:relative;padding:20px 20px 20px 104px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.seal{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0473a,#9d1a12 60%,#5c0806);display:grid;place-items:center;font:bold 40px "IM Fell English",Georgia,serif;color:#f6dd96;box-shadow:0 4px 10px #000a,inset 0 0 0 5px #0003;text-shadow:0 2px 2px #3008}
+.ep b{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(23px,5vw,30px);line-height:1.1;display:block}
+.ep span.y{color:#f0d77e;font-size:15px;letter-spacing:.06em}
+.ep span.d{display:block;margin-top:6px;color:#ece2c8;font-size:15px;max-width:440px}
+.go{display:inline-block;margin-top:12px;background:#b3261e;color:#fff;border-radius:20px;padding:7px 16px;font-size:15px;align-self:flex-start}
+.live[hidden]{display:none!important}
+.live{display:inline-block;margin-top:8px;background:#2f7d4f;color:#fff;border-radius:20px;padding:3px 12px;font-size:13px;align-self:flex-start}
+a.ep.soon{pointer-events:none;border-color:#7d7a6c;filter:saturate(.3)}
+a.ep.soon .seal{background:#555;color:#ddd}
+a.ep.soon .go{background:#555}
+#inst{display:none;margin:8px 0 18px;background:#c9a227;color:#1a1a1a;border:0;border-radius:24px;padding:12px 20px;font:600 16px Georgia,serif;cursor:pointer}
+.foot{color:#bfb393;font-size:13px;margin-top:26px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><img src="ikon-hub-180.png" alt=""><div><h1>Mysteriet på kanalen</h1><p class="sub">Detektivspill langs Telemarkskanalen</p></div></div>
+<p class="lead">Velg episoden dere skal spille. Hver episode er et eget mysterium, men de henger sammen, så spill dem gjerne i rekkefølge.</p>
+<button id="inst">📲 Legg appen til på startskjermen</button>
+<p id="ios" class="lead" style="display:none;font-size:15px">På iPhone: trykk <b>Del</b> ⬆️ og velg <b>«Legg til på Hjem-skjerm»</b>. Da får dere ett ikon for alle episodene.</p>
+
+<a class="ep" href="index.html"><img src="velg-ep1.jpg" alt=""><div class="sh"></div><div class="seal">1</div>
+<div class="t"><span class="y">EPISODE 1 · JULI 1912</span><b>Døden ved Vrangfoss</b><span class="d">Antikvar Edvard Lind blir funnet drept om bord på D/S «Henrik Ibsen» mens båten ligger i slusene.</span><span class="live" id="live1" hidden>● Pågående spill – koble til igjen</span><span class="go">Spill episode 1 →</span></div></a>
+
+<a class="ep" href="nr2/index.html"><img src="velg-ep2.jpg" alt=""><div class="sh"></div><div class="seal">2</div>
+<div class="t"><span class="y">EPISODE 2 · OKTOBER 1953</span><b>Slusevokterens hemmelighet</b><span class="d">41 år senere vil slusevokteren endelig fortelle hva han så. Natten før blir han funnet i bunnen av kammer 3.</span><span class="live" id="live2" hidden>● Pågående spill – koble til igjen</span><span class="go">Spill episode 2 →</span></div></a>
+
+<a class="ep soon" href="#" aria-disabled="true"><img src="velg-ep3.jpg" alt=""><div class="sh"></div><div class="seal">3</div>
+<div class="t"><span class="y">EPISODE 3</span><b>Kommer snart</b><span class="d">Mysteriet på kanalen fortsetter.</span><span class="go">Under arbeid</span></div></a>
+
+<p class="foot">prototypedesign.no · Alle personer og hendelser er oppdiktet</p>
+</div>
+<script>
+for(const n of [1,2]){try{const r=JSON.parse(localStorage.getItem('kanal-rom-'+n));if(r&&Date.now()-r.t<12*3600e3)document.getElementById('live'+n).hidden=false}catch(e){}}
+const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let ev=null;const b=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!SA)b.style.display='inline-block'});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.style.display='none'};
+if(!SA&&/iphone|ipad/i.test(navigator.userAgent))document.getElementById('ios').style.display='block';
+</script>
+</body>
+</html>
