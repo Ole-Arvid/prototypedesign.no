@@ -6,12 +6,12 @@
 <title>Mysteriet på kanalen · Episode 2</title>
 <meta name="claude:search" content="Følgeapp til et fysisk detektivspill lagt til Telemarkskanalen i 1912. Spillerne skriver inn koder fra spillet for å låse opp etapper, hint, avhør og bonusgåter, leverer en anklage og låser opp løsningsfilmen. Mørk grønn og papirfarget stil med dampskip-illustrasjon, som et escape room-ledsagerverktøy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="../kanalen.webmanifest">
 <link rel="icon" href="ikon-32.png" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="apple-touch-icon" href="../ikon-hub-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kanalen 2">
+<meta name="apple-mobile-web-app-title" content="Kanalen">
 <meta name="theme-color" content="#163a33">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +37,8 @@ input,select{min-height:44px;border:1px solid var(--line);border-radius:6px;padd
 <body>
 
 <style>
+header .wrap{padding-top:62px}
+.epbtn{position:absolute;top:12px;left:12px;z-index:5;background:#12302ae8;color:#fbf3df;border:1px solid #ffffff2e;border-radius:20px;padding:8px 14px;font-size:14px;text-decoration:none;box-shadow:0 2px 6px #0006}
 header{position:relative;min-height:46vh;display:grid;align-items:end;overflow:hidden;border-bottom:4px solid var(--seal)}
 header svg{position:absolute;inset:0;width:100%;height:100%}
 header .wrap{position:relative;padding-bottom:22px;width:100%}
@@ -47,6 +49,7 @@ nav button{background:#12302ae8;color:#fbf3df;border:1px solid #ffffff2e;box-sha
 nav button[aria-current=true]{background:var(--seal)}
 </style>
 <header>
+<a class="epbtn" href="../velg.html">☰ Alle episoder</a>
 <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b38a"/><stop offset=".7" stop-color="#5d6b55"/><stop offset="1" stop-color="#163a33"/></linearGradient></defs>
 <rect width="1200" height="520" fill="url(#sky)"/>
@@ -161,7 +164,7 @@ const online=()=>ROOM.conn&&ROOM.conn.open;
 function tx(m){if(online()){try{ROOM.conn.send({...m,from:'p',id:PID})}catch(e){}}}
 const emit=(kind,key)=>tx({type:'ev',kind,key});
 function joinMsg(){tx({type:'join',name:S.team||'Spiller',level:S.level})}
-function connectRoom(code){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4)return;ROOM.code=code;try{localStorage.setItem('kanal-rom',JSON.stringify({c:code,t:Date.now()}))}catch(e){}clearTimeout(ROOM.retry);
+function connectRoom(code){code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4)return;ROOM.code=code;try{localStorage.setItem('kanal-rom-2',JSON.stringify({c:code,t:Date.now()}))}catch(e){}clearTimeout(ROOM.retry);
  try{if(ROOM.peer)ROOM.peer.destroy()}catch(e){}
  try{ROOM.peer=new Peer();ROOM.peer.on('open',()=>{ROOM.conn=ROOM.peer.connect('mpk-kanal-'+code,{reliable:true});
   ROOM.conn.on('open',()=>{joinMsg();Object.entries(S.notes).forEach(([k,v])=>tx({type:'note',person:k,text:v}));render()});
@@ -231,7 +234,7 @@ async function lensVoice(){if(LV){const v=LV;LV=null;LVstate='';try{await v.endS
 document.addEventListener('click',e=>{if(e.target.closest('#lensmic'))lensVoice()});
 document.addEventListener('submit',e=>{if(e.target.id==='lensf'){e.preventDefault();e.stopImmediatePropagation();const i=$('lensin');const t=i.value;i.value='';lensSend(t);i.focus()}},true);
 const KOBLE=new URLSearchParams(location.search).has('koble');
-function savedRoom(){try{const r=JSON.parse(localStorage.getItem('kanal-rom'));if(r&&Date.now()-r.t<12*3600e3)return r.c}catch(e){}return ''}
+function savedRoom(){try{const r=JSON.parse(localStorage.getItem('kanal-rom-2'));if(r&&Date.now()-r.t<12*3600e3)return r.c}catch(e){}return ''}
 let installEvt=null;
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
