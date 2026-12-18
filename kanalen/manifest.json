@@ -4,8 +4,8 @@
  "short_name": "Kanalen 1",
  "description": "Følgeappen til detektivspillet Mysteriet på kanalen.",
  "lang": "no",
- "start_url": "./",
- "scope": "./",
+ "start_url": "./index.html",
+ "scope": "./index.html",
  "display": "standalone",
  "background_color": "#163a33",
  "theme_color": "#163a33",
@@ -27,7 +27,7 @@
   {
    "name": "Koble til rom",
    "short_name": "Koble til",
-   "url": "./?koble=1",
+   "url": "./index.html?koble=1",
    "icons": [
     {
      "src": "ikon-192.png",
