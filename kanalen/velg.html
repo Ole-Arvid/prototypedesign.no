@@ -74,22 +74,28 @@ setTimeout(function(){s.style.opacity='0';setTimeout(function(){s.remove()},650)
 <div class="lockf" id="lock2">🔒 <b>Låst.</b> Løs episode 1 først, så åpner episode 2 seg. Har dere løst den på en annen telefon? Skriv løsningskoden fra episode 1:
 <form id="l2f"><input id="l2in" placeholder="Løsningskode episode 1" autocomplete="off"><button>Lås opp</button></form><div id="l2msg"></div></div>
 
-<a class="ep soon" href="#" aria-disabled="true"><img src="velg-ep3.jpg" alt=""><div class="sh"></div><div class="seal">3</div>
-<div class="t"><span class="y">EPISODE 3</span><b>Kommer snart</b><span class="d">Mysteriet på kanalen fortsetter. Åpner seg når episode 2 er løst.</span><span class="go">Under arbeid</span></div></a>
+<a class="ep" id="ep3" href="nr3/index.html"><img src="velg-ep3.jpg" alt=""><div class="sh"></div><div class="seal">3</div>
+<div class="t"><span class="y">EPISODE 3 · OKTOBER 2026</span><b>Søster Agnes</b><span class="d">Arkeologen som fant klosterets brønn på Klosterøya, blir funnet død. Brevet er endelig helt, og noen graver allerede.</span><span class="live" id="live3" hidden>● Pågående spill – koble til igjen</span><span class="go">Spill episode 3 →</span></div></a>
+
+<div class="lockf" id="lock3">🔒 <b>Låst.</b> Løs episode 2 først, så åpner episode 3 seg. Har dere løst den på en annen telefon? Skriv løsningskoden fra episode 2:
+<form id="l3f"><input id="l3in" placeholder="Løsningskode episode 2" autocomplete="off"><button>Lås opp</button></form><div id="l3msg"></div></div>
 
 <p class="foot">prototypedesign.no · Alle personer og hendelser er oppdiktet</p>
 </div>
 <script src="kanal-las.js"></script>
 <script>
-function lasStatus(){const e=document.getElementById('ep2'),f=document.getElementById('lock2'),apen=KANAL.apen(2);
+function lasEp(n){const e=document.getElementById('ep'+n),f=document.getElementById('lock'+n),apen=KANAL.apen(n);e.classList.toggle('locked',!apen);f.style.display=apen?'none':'block';e.querySelector('.go').textContent=apen?'Spill episode '+n+' →':'🔒 Løs episode '+(n-1)+' først';if(KANAL.lost(n)&&!document.getElementById('d'+n))e.querySelector('.t').insertAdjacentHTML('beforeend','<span class="done" id="d'+n+'">✔ Løst</span>')}
+function lasStatus(){lasEp(3);const e=document.getElementById('ep2'),f=document.getElementById('lock2'),apen=KANAL.apen(2);
  e.classList.toggle('locked',!apen);f.style.display=apen?'none':'block';
  e.querySelector('.go').textContent=apen?'Spill episode 2 →':'🔒 Løs episode 1 først';
  if(KANAL.lost(1)&&!document.getElementById('d1'))document.querySelector('a.ep .t').insertAdjacentHTML('beforeend','<span class="done" id="d1">✔ Løst</span>');
  if(KANAL.lost(2)&&!document.getElementById('d2'))e.querySelector('.t').insertAdjacentHTML('beforeend','<span class="done" id="d2">✔ Løst</span>')}
 lasStatus();
 document.getElementById('ep2').addEventListener('click',ev=>{if(!KANAL.apen(2)){ev.preventDefault();document.getElementById('l2in').focus()}});
+document.getElementById('ep3').addEventListener('click',ev=>{if(!KANAL.apen(3)){ev.preventDefault();document.getElementById('l3in').focus()}});
+document.getElementById('l3f').onsubmit=async ev=>{ev.preventDefault();if(await KANAL.lasOpp(2,document.getElementById('l3in').value)){lasStatus()}else document.getElementById('l3msg').innerHTML='<span style="color:#ff8a7a">Feil kode.</span>'};
 document.getElementById('l2f').onsubmit=async ev=>{ev.preventDefault();if(await KANAL.lasOpp(1,document.getElementById('l2in').value)){lasStatus()}else document.getElementById('l2msg').innerHTML='<span style="color:#ff8a7a">Feil kode.</span>'};
-for(const n of [1,2]){try{const r=JSON.parse(localStorage.getItem('kanal-rom-'+n));if(r&&Date.now()-r.t<12*3600e3)document.getElementById('live'+n).hidden=false}catch(e){}}
+for(const n of [1,2,3]){try{const r=JSON.parse(localStorage.getItem('kanal-rom-'+n));if(r&&Date.now()-r.t<12*3600e3)document.getElementById('live'+n).hidden=false}catch(e){}}
 const SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 let ev=null;const b=document.getElementById('inst');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!SA)b.style.display='inline-block'});

@@ -45,6 +45,17 @@
      "sizes": "192x192"
     }
    ]
+  },
+  {
+   "name": "Episode 3 · Søster Agnes",
+   "short_name": "Episode 3",
+   "url": "./nr3/index.html",
+   "icons": [
+    {
+     "src": "ikon-hub-192.png",
+     "sizes": "192x192"
+    }
+   ]
   }
  ]
 }
