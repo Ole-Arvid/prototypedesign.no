@@ -199,7 +199,7 @@ function pScore(p,id){const lv=R.mode==='lag'?R.level:(p.level||'normal');const 
  return Math.max(0,1000-p.hints*COST[lv]-p.wrong*25-p.accW*100+Object.keys(p.bonus).length*50+first+(R.accFirst===id?100:0))}
 function teamScore(){const t=R.team;return Math.max(0,1000-t.hints*COST[R.level]-t.wrong*25-t.accW*100+Object.keys(t.bonus).length*50)}
 const rankOf=p=>p>=900?'Mesterdetektiv':p>=700?'Overkonstabel':p>=500?'Konstabel':'Slusevokter';
-function board(){return Object.entries(R.players).map(([id,p])=>({id,name:p.name,level:R.mode==='lag'?R.level:(p.level||'normal'),stage:p.stage||R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.badge===id,notes:p.notes,online:!!(p.c&&p.c.open),solved:!!p.solved}))}
+function board(){return Object.entries(R.players).map(([id,p])=>({id,name:p.name,level:R.mode==='lag'?R.level:(p.level||'normal'),stage:p.stage||R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.badge===id,notes:p.notes,msgs:p.msgs||[],online:!!(p.c&&p.c.open),solved:!!p.solved}))}
 function pushAll(){persist();const b=board();
  for(const [id,p] of Object.entries(R.players)){try{p.c&&p.c.open&&p.c.send({type:'room',mode:R.mode,level:R.level,stage:R.stage,score:R.mode==='lag'?teamScore():pScore(p,id),badge:R.mode==='konk'?R.badge===id:false,badgeName:R.badge?nm(R.badge):null,board:R.mode==='konk'?b.map(x=>({name:x.name,score:x.score,badge:x.badge})):null})}catch(e){}}
  for(const g of gms){try{g.open&&g.send({type:'roster',mode:R.mode,level:R.level,stage:R.stage,team:R.mode==='lag'?teamScore():null,players:b})}catch(e){}}
@@ -229,6 +229,13 @@ function playerMsg(m,c){const id=m.id;if(!id)return;
  }
  pushAll()}
 function gmMsg(m){
+ if(m.type==='gmmsg'){const txt=String(m.text||'').slice(0,300);if(!txt)return true;const about=m.about||null,hint=!!m.hint;
+  const ids=m.to==='*'?Object.keys(R.players):[m.to];
+  if(hint&&R.mode==='lag'&&ids.length)R.team.hints++;
+  for(const id of ids){const p=R.players[id];if(!p)continue;(p.msgs=p.msgs||[]).push({text:txt,about,hint,all:m.to==='*'});if(p.msgs.length>40)p.msgs.shift();
+   if(hint&&R.mode!=='lag')p.hints++;
+   try{p.c&&p.c.open&&p.c.send({type:'gmmsg',text:txt,about,hint,all:m.to==='*'})}catch(e){}}
+  pushAll();return true}
  if(m.type==='setup'){R.mode=m.mode||R.mode;if(m.level)R.level=m.level;lobbyMode();pushAll();return true}
  if(m.type==='phint'){const p=R.players[m.to];if(p){(R.mode==='lag'?R.team:p).hints++;try{p.c&&p.c.open&&p.c.send({type:'phint',text:String(m.text||'').slice(0,300)})}catch(e){}pushAll()}return true}
  if(m.type==='scene'&&m.scene==='tavle'){drawBoard();show('tavle');return true}
