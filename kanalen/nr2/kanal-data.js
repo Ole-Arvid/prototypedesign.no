@@ -29,7 +29,12 @@ window.KANAL = {
     { id: 'tittel', t: 'Tittel' }, { id: 'avhor', t: 'Avhørsrom' }, { id: 'kort', t: 'Tekstkort' },
     { id: 'svart', t: 'Svart skjerm' }, { id: 'qr', t: 'QR for spillere' }, { id: 'tavle', t: 'Resultattavle' }
   ],
-  clips: [],
+  clips: [
+    { id: 'etappe1', t: 'Etappe 1: Slusevokterboligen', src: 'film-v7q3k/e1.mp4' },
+    { id: 'etappe2', t: 'Etappe 2: Ved slusa', src: 'film-v7q3k/e2.mp4' },
+    { id: 'etappe3', t: 'Etappe 3: Ulefoss', src: 'film-v7q3k/e3.mp4' },
+    { id: 'losning', t: 'Løsningsfilm (finale)', src: ['film-v7q3k/lo-1.mp4', 'film-v7q3k/lo-2.mp4'], locked: 'sol' }
+  ],
   salt: 'kanal1953:',
   codes: [
     { key: 'k1', t: 'Kode 1 → etappe 2', h: '02b3d7c59b47ceab68f45132', card: ['Etappe 2 er låst opp', 'Åpne konvolutt 2 · Ved slusa'] },
