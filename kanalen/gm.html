@@ -44,6 +44,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;border:1px s
 
 <section class="card">
 <h2>Spillere</h2>
+<div class="row" style="margin-bottom:10px"><input id="allmsg" placeholder="Melding til alle spillere (gratis)" style="flex:1"><button id="sendall">Send til alle</button></div>
 <div id="roster"><p class="mute">Ingen spillere ennå. De kobler seg på ved å skanne spiller-QR-en på TV-en.</p></div>
 </section>
 
@@ -102,7 +103,7 @@ const fmt=m=>`${Math.floor(m/60)}.${String(m%60).padStart(2,'0')}`;
 let conn=null,bc=null,pins=[],timer=null;
 function send(m){try{conn&&conn.open&&conn.send(m)}catch(e){} try{bc&&bc.postMessage(m)}catch(e){}}
 
-let RM={mode:null,level:'normal'};
+let RM={mode:null,level:'normal'};const aboutSel={};
 const LVN={lett:'Lett',normal:'Normal',ekspert:'Ekspert'};
 function onTV(m){if(!m||m.type!=='roster')return;RM=m;
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===m.mode));
@@ -113,14 +114,21 @@ function onTV(m){if(!m||m.type!=='roster')return;RM=m;
  $('roster').innerHTML=m.players.length?m.players.sort((a,b)=>b.score-a.score).map(p=>{
   const notes=Object.entries(p.notes||{}).filter(([k,v])=>v.trim());
   return `<details class="q" data-id="${p.id}" ${open.has(p.id)?'open':''} style="display:block;text-align:left"><summary>${p.badge?'🕵️ ':''}<b>${esc(p.name)}</b> ${p.online?'':'<span class="mute">(frakoblet)</span>'}<br><span class="mute">${LVN[p.level]} · etappe ${Math.min(p.stage+1,4)} · ${p.score} poeng${p.solved?' · ✓ løst':''}</span></summary>
-  ${notes.length?notes.map(([k,v])=>`<p style="margin:6px 0"><b>${esc(k)}:</b> ${esc(v)}</p>`).join(''):'<p class="mute">Ingen notater ennå.</p>'}
-  <div class="row" style="margin-top:8px"><input data-ph="${p.id}" placeholder="Privat hint til ${esc(p.name)}" value="${esc(keep[p.id]||'')}" style="flex:1"><button data-send="${p.id}">Send (−50)</button></div></details>`}).join(''):'<p class="mute">Ingen spillere ennå.</p>'}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  ${notes.length?notes.map(([k,v])=>`<div style="margin:8px 0;padding:6px 8px;border-left:3px solid #ccc"><b>${esc(k)}:</b> ${esc(v)}${(p.msgs||[]).filter(x=>x.about===k).map(x=>`<div class="mute">↳ ${x.hint?'💡':'💬'} ${esc(x.text)}</div>`).join('')}<br><button class="g" style="margin-top:4px;padding:4px 10px" data-svar="${p.id}" data-about="${esc(k)}">Svar på notatet</button></div>`).join(''):'<p class="mute">Ingen notater ennå.</p>'}
+  ${(p.msgs||[]).filter(x=>!x.about).length?`<p class="mute" style="margin:6px 0">Sendt: ${(p.msgs||[]).filter(x=>!x.about).map(x=>(x.hint?'💡 ':'💬 ')+esc(x.text)).join(' · ')}</p>`:''}
+  <p class="mute" data-ab="${p.id}" style="margin:8px 0 2px">${aboutSel[p.id]?'Svar om <b>'+esc(aboutSel[p.id])+'</b> · <a href="#" data-clr="'+p.id+'">avbryt</a>':'Privat til '+esc(p.name)}</p>
+  <div class="row"><input data-ph="${p.id}" placeholder="${aboutSel[p.id]?'Svar om '+esc(aboutSel[p.id]):'Skriv til '+esc(p.name)}" value="${esc(keep[p.id]||'')}" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><button data-send="${p.id}" data-kind="msg">💬 Send melding (gratis)</button><button class="g" data-send="${p.id}" data-kind="hint">💡 Send som hint (−50)</button></div></details>`}).join(''):'<p class="mute">Ingen spillere ennå.</p>'}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-clr]');if(a){e.preventDefault();delete aboutSel[a.dataset.clr];a.parentElement.textContent='Privat';return}
+ const b=e.target.closest('button');if(!b)return;
  if(b.dataset.mode)send({type:'setup',mode:b.dataset.mode,level:RM.level||'normal'});
  if(b.dataset.lvl)send({type:'setup',mode:RM.mode||'lag',level:b.dataset.lvl});
  if(b.id==='showboard')send({type:'scene',scene:'tavle'});
  if(b.id==='newgame'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen: nullstill tavla';setTimeout(()=>{delete b.dataset.sure;b.textContent='Nytt spill'},4000);return}send({type:'reset'});delete b.dataset.sure;b.textContent='Nullstilt ✓';setTimeout(()=>b.textContent='Nytt spill',2000)}
- if(b.dataset.send){const inp=document.querySelector(`input[data-ph="${b.dataset.send}"]`);const t=inp&&inp.value.trim();if(!t)return;send({type:'phint',to:b.dataset.send,text:t});inp.value='';b.textContent='Sendt ✓';setTimeout(()=>b.textContent='Send (−50)',1500)}});
+ if(b.dataset.send){const id=b.dataset.send,inp=document.querySelector(`input[data-ph="${id}"]`);const t=inp&&inp.value.trim();if(!t){inp&&inp.focus();return}
+  const hint=b.dataset.kind==='hint';send({type:'gmmsg',to:id,text:t,about:aboutSel[id]||null,hint});inp.value='';delete aboutSel[id];const o=b.textContent;b.textContent='Sendt ✓';setTimeout(()=>b.textContent=o,1500)}
+ if(b.dataset.svar){const id=b.dataset.svar;aboutSel[id]=b.dataset.about;const d=b.closest('details');d.querySelector('[data-ab]').innerHTML='Svar om <b>'+esc(b.dataset.about)+'</b> · <a href="#" data-clr="'+id+'">avbryt</a>';const inp=d.querySelector('input[data-ph]');inp.placeholder='Svar om '+b.dataset.about;inp.focus()}
+ if(b.id==='sendall'){const t=$('allmsg').value.trim();if(!t)return;send({type:'gmmsg',to:'*',text:t,hint:false});$('allmsg').value='';b.textContent='Sendt ✓';setTimeout(()=>b.textContent='Send til alle',1500)}});
 
 let peer=null,room='',retry=null,manualStop=false;
 function setSt(t,ok){$('st').textContent=t;$('st').style.color=ok?'#2f7d4f':''}

@@ -131,7 +131,7 @@ const ACC=[
 ];
 const LEVELS={lett:{n:'Lett',cost:0},normal:{n:'Normal',cost:50},ekspert:{n:'Ekspert',cost:null}};
 
-let S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[]};
+let S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[],msgs:[]};
 const LS='kanal-ep1';
 try{const d=JSON.parse(localStorage.getItem(LS));if(d)S={...S,...d}}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -168,10 +168,14 @@ function onRoom(m){if(!m)return;
   if(m.stage>S.stage)S.stage=m.stage;
   if(before!==JSON.stringify([ROOM.mode,ROOM.level,S.stage])||(!!m.badge)!==(!!hadB)&&!document.activeElement?.matches('input,textarea,select'))render();
   else{const el=$('scorenow');if(el)el.textContent=scoreNow()}save()}
- if(m.type==='phint'){S.phints.push(m.text);save();showPhint(m.text)}}
-function showPhint(t){const b=$('phint');if(!b)return;b.innerHTML=`<b>Hint fra Game Master:</b> ${esc(t)}`;b.style.display='block';try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+ if(m.type==='phint'){S.msgs.push({text:m.text,hint:true});save();showPhint(m.text,true)}
+ if(m.type==='gmmsg'){S.msgs.push({text:m.text,about:m.about||null,hint:!!m.hint,all:!!m.all});save();showPhint((m.about?'Om '+m.about+': ':'')+m.text,m.hint);
+  if(!document.activeElement?.matches('input,textarea,select')&&(S.view==='avhor'||S.view==='etapper'))render()}}
+function showPhint(t,h){const b=$('phint');if(!b)return;b.innerHTML=`<b>${h?'💡 Hint':'💬 Melding'} fra Game Master:</b> ${esc(t)}`;b.style.display='block';try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 const scoreNow=()=>ROOM.score!=null&&online()?ROOM.score:score();
 let noteT={};
+const msgLine=x=>`<div style="margin:4px 0">${x.hint?'💡':'💬'} ${x.about?`<b>${esc(x.about)}:</b> `:''}${esc(x.text)}${x.all?' <span class="muted">(til alle)</span>':''}</div>`;
+function gmList(){const all=[...(S.phints||[]).map(t=>({text:t,hint:true})),...(S.msgs||[])];return all.length?`<div class="hint" style="border-left:4px solid var(--seal)"><b>Fra Game Master</b>${all.map(msgLine).join('')}</div>`:''}
 
 const VIEWS=[['start','Start'],['spor','Etapper'],['avhor','Avhør'],['bonus','Bonusgåter'],['anklage','Anklage']];
 function nav(){$('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria-current="${S.view===k}">${l}</button>`).join('')}
@@ -214,13 +218,13 @@ function vSpor(){
  const done=S.stage>=3;
  return `<section class="card"><h2>Etapper</h2><div class="steps">${st}
  <div class="step ${done?'':'locked'}"><b>⚖</b><div><h3 style="margin:0">Anklagen</h3>${done?'<p>Alle etapper er løst. Diskuter, og lever anklagen.</p><button data-go="anklage">Til anklagen</button>':'<span class="muted">Låses opp etter etappe 3</span>'}</div></div>
- </div>${ROOM.mode==='konk'&&online()?(ROOM.badge?`<div class="hint" style="border-left:4px solid #c9a227"><b>🕵️ Du har mesterdetektiv-merket!</b><br><span class="muted">Du knakk siste kode først. Hold på det til noen tar det fra deg.</span></div>`:ROOM.badgeName?`<p class="muted">🕵️ Mesterdetektiv-merket: ${esc(ROOM.badgeName)}</p>`:''):''}<p class="muted">Poeng nå: <b id="scorenow">${scoreNow()}</b>${ROOM.mode==='konk'&&online()?' (dine)':ROOM.mode==='lag'&&online()?' (lagets)':''} · Feil koder: ${S.wrong}</p>${S.phints.length?`<div class="hint"><b>Hint fra Game Master:</b><br>${S.phints.map(esc).join('<br>')}</div>`:''}</section>`}
+ </div>${ROOM.mode==='konk'&&online()?(ROOM.badge?`<div class="hint" style="border-left:4px solid #c9a227"><b>🕵️ Du har mesterdetektiv-merket!</b><br><span class="muted">Du knakk siste kode først. Hold på det til noen tar det fra deg.</span></div>`:ROOM.badgeName?`<p class="muted">🕵️ Mesterdetektiv-merket: ${esc(ROOM.badgeName)}</p>`:''):''}<p class="muted">Poeng nå: <b id="scorenow">${scoreNow()}</b>${ROOM.mode==='konk'&&online()?' (dine)':ROOM.mode==='lag'&&online()?' (lagets)':''} · Feil koder: ${S.wrong}</p>${gmList()}</section>`}
 
 function vAvhor(){
  const p=PEOPLE.find(x=>x.n===S.who);
  return `<section class="card"><h2>Avhør</h2><p class="muted">Velg en person. Husk: noen lyver, og noen forteller mer når dere har bevis.</p>
  <div class="people">${PEOPLE.map(x=>`<button data-who="${esc(x.n)}" aria-pressed="${S.who===x.n}"><b>${esc(x.n)}</b><br><span class="muted">${esc(x.r)}</span>${(S.notes[x.n]||'').trim()?'<br><span class="muted">✎ notat</span>':''}</button>`).join('')}</div>
- ${p?`<div style="margin-top:16px"><h3>${esc(p.n)}</h3><label class="muted" for="note">Mine notater om ${esc(p.n)}${online()?' (bare Game Master ser dem)':''}</label><textarea id="note" data-note="${esc(p.n)}" rows="3" style="width:100%;margin:4px 0 10px;font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line)">${esc(S.notes[p.n]||'')}</textarea>${p.qa.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>«${esc(a)}»</p></details>`).join('')}
+ ${p?`<div style="margin-top:16px"><h3>${esc(p.n)}</h3><label class="muted" for="note">Mine notater om ${esc(p.n)}${online()?' (bare Game Master ser dem)':''}</label><textarea id="note" data-note="${esc(p.n)}" rows="3" style="width:100%;margin:4px 0 10px;font:inherit;padding:8px;border-radius:6px;border:1px solid var(--line)">${esc(S.notes[p.n]||'')}</textarea>${(S.msgs||[]).filter(x=>x.about===p.n).length?`<div class="hint" style="border-left:4px solid var(--seal);margin-top:6px"><b>Svar fra Game Master</b>${S.msgs.filter(x=>x.about===p.n).map(msgLine).join('')}</div>`:''}${p.qa.map(([q,a])=>`<details class="qa"><summary>${esc(q)}</summary><p>«${esc(a)}»</p></details>`).join('')}
  ${p.extra?(S.bonus[p.extra.bonus]?`<details class="qa" open><summary><b>${esc(p.extra.qa[0])}</b></summary><p>«${esc(p.extra.qa[1])}»</p></details>`:`<p class="muted">Et ekstra spørsmål låses opp med en bonusgåte.</p>`):''}</div>`:''}
  </section>`}
 
@@ -258,7 +262,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.hint!==undefined){const i=+t.dataset.hint;S.hints[i]=(S.hints[i]||0)+1;emit('hint');render();return}
  if(t.dataset.who){S.who=t.dataset.who;render();return}
  if(t.id==='reset'){const ok=t.dataset.sure;if(!ok){t.dataset.sure=1;t.textContent='Trykk igjen for å nullstille';return}
-  S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[]};render()}
+  S={view:'start',level:'normal',team:'',stage:0,hints:{},wrong:0,bonus:{},acc:null,accTry:0,solved:false,who:null,notes:{},phints:[],msgs:[]};render()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='team'){S.team=e.target.value;save();clearTimeout(noteT.j);noteT.j=setTimeout(joinMsg,600)}
  if(e.target.dataset&&e.target.dataset.note!==undefined){const k=e.target.dataset.note;S.notes[k]=e.target.value;save();clearTimeout(noteT[k]);noteT[k]=setTimeout(()=>tx({type:'note',person:k,text:S.notes[k]}),700)}});
@@ -277,7 +281,7 @@ document.addEventListener('submit',async e=>{
  else if(f.id==='solf'){if(await check('sol',$('solin').value)){S.video=1;render()}else $('solmsg').innerHTML='<span class="bad">Feil kode.</span>'}
 });
 
-const start=d=>{if(d&&d.view)S={...S,...d};S.notes=S.notes||{};S.phints=S.phints||[];render();const r=new URLSearchParams(location.search).get('r');if(r)connectRoom(r)};
+const start=d=>{if(d&&d.view)S={...S,...d};S.notes=S.notes||{};S.phints=S.phints||[];S.msgs=S.msgs||[];render();const r=new URLSearchParams(location.search).get('r');if(r)connectRoom(r)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
