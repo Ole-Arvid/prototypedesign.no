@@ -57,11 +57,12 @@ h1,h2{font-family:"IM Fell English",Georgia,serif;font-weight:400;margin:0}
 
 <section class="scene" id="s-avhor">
 <div style="display:grid;grid-template-columns:38% 1fr;gap:4%;width:86%;align-items:center;text-align:left">
-<svg viewBox="0 0 300 500" style="width:100%;max-height:70vh">
+<div style="position:relative"><img id="a-img" alt="" style="display:none;width:100%;max-height:70vh;aspect-ratio:1;object-fit:cover;border-radius:1vh;border:.6vh solid #c9bb9a;box-shadow:0 1vh 4vh #000a;filter:contrast(1.03)">
+<svg id="a-svg" viewBox="0 0 300 500" style="width:100%;max-height:70vh">
 <defs><radialGradient id="lamp" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#e8d3a0" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
 <rect width="300" height="500" fill="url(#lamp)"/>
 <g fill="#060b0a" id="sil"></g>
-</svg>
+</svg></div>
 <div><p id="a-name" style="font-family:'IM Fell English',serif;font-size:5.5vh;color:var(--sep);margin:0"></p>
 <p id="a-role" style="font-size:2.4vh;color:var(--dim);margin:.5vh 0 4vh"></p>
 <p id="a-q" style="font-size:2.8vh;font-style:italic;color:#cbbf9f;margin:0 0 2vh"></p>
@@ -125,6 +126,7 @@ function drawMap(){if(!D.journal.length)return;
 }
 
 // --- Avhør ---
+const pimg=n=>'p-'+n.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'aa').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
 function silhouette(seed){
  const hats=['<rect x="105" y="62" width="90" height="10"/><rect x="122" y="10" width="56" height="56"/>','<rect x="108" y="66" width="84" height="9"/><path d="M120 70a30 30 0 0 1 60 0z"/>','<ellipse cx="150" cy="70" rx="80" ry="16"/><path d="M118 72a32 30 0 0 1 64 0z"/>',''];
  return `${hats[seed%4]}<circle cx="150" cy="110" r="38"/><rect x="138" y="140" width="24" height="25"/><path d="M70 500 Q75 200 150 165 Q225 200 230 500Z"/>`;
@@ -139,7 +141,7 @@ let avTok=0;
 function playClip(src,done){try{if(clip){const old=clip;old.onended=old.onerror=null;old.pause()}clip=new Audio(src);let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};clip.onended=end;clip.onerror=()=>{fin=true;done&&done('err')};const pr=clip.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==='AbortError')return;fin=true;done&&done('err')})}catch(e){done&&done('err')}}
 function avhor(p,qi,speak){
  const P=D.people[p]; if(!P)return;
- $('sil').innerHTML=silhouette(p); $('a-name').textContent=P.n; $('a-role').textContent=P.r;
+ $('sil').innerHTML=silhouette(p);{const im=$('a-img'),sv=$('a-svg');im.onload=()=>{im.style.display='block';sv.style.display='none'};im.onerror=()=>{im.style.display='none';sv.style.display=''};im.src=pimg(P.n)} $('a-name').textContent=P.n; $('a-role').textContent=P.r;
  const qa=P.qa[qi]||['',''];
  const qtxt=(qa[0]||'').replace(/^\(.*?\)\s*/,'');$('a-q').textContent=qtxt?'Detektivene spør: «'+qtxt+'»':''; $('a-a').textContent='';
  clearInterval(typing);
