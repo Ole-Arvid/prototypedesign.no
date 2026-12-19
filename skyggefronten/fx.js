@@ -148,3 +148,52 @@ function lagZoomKnapper(){const m=document.getElementById('map');if(!m||document
  window.addEventListener('pointerup',()=>{dr=null;m.classList.remove('drar')})}
 setInterval(lagZoomKnapper,1000);
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='+'||e.key==='=')FX.zoom(1.4);else if(e.key==='-')FX.zoom(1/1.4);else if(e.key==='0')FX.zoomUt()});
+/* figurportretter, møter på TV og arkiv (filmer, bilder, møter) */
+var EP=window.FX_EP||"ep1";
+const PORT={london:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011910-0.jpg",kiosk:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011662-2.jpg",konduktor:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011666-3.jpg",gutten:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708008873-4.jpg",soldat:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011840-5.jpg",lok:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708005951-6.jpg",spor:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011809-8.jpg",kafe:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020593-0.jpg",vakt:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020533-2.jpg",losen:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020473-3.jpg",margit:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020127-6.jpg",bonde:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020447-8.jpg",grense:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020103-9.jpg"};
+FX.PORT=PORT;Object.values(PORT).forEach(u=>{const i=new Image();i.src=u});
+const FILMER={ep1:[{id:'intro',n:'Første ordre',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/6c6316ea-cf59-419a-a65d-602abb43b2ef.mp4',naar:'start'},{id:'daggry',n:'Daggry',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/8f04c549-b0bc-49ff-99f4-93c8863a3b86.mp4',naar:'seier'}],
+ ep2:[{id:'intro',n:'Lokomotivet',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/a9995b97-8c2a-4063-84d0-9e44a8790b54.mp4',naar:'start'}],
+ ep3:[{id:'intro',n:'Over grensen',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/3b0be2e3-f278-4341-9ebc-743327227879.mp4',naar:'start'}]}[EP]||[];
+const AK='sf-arkiv-'+EP;let ark={filmer:{},bilder:[],moter:[]};try{ark=Object.assign(ark,JSON.parse(localStorage.getItem(AK)||'{}'))}catch(e){}
+function lagreArk(){try{localStorage.setItem(AK,JSON.stringify(ark))}catch(e){}}
+function laasOpp(type,v,navn){if(type==='film'){if(!ark.filmer[v]){ark.filmer[v]=1;lagreArk();FX.toast('Låst opp i arkivet: film «'+navn+'»')}}else if(type==='bilde'){if(v&&!ark.bilder.includes(v)){ark.bilder.push(v);lagreArk()}}}
+(function(){const css=document.createElement('style');css.textContent=`
+#fxmote{position:absolute;left:1em;bottom:2.6em;z-index:6;width:24em;background:#0e1318;border:2px solid #8a7350;border-radius:.3em;overflow:hidden;box-shadow:0 0 2em rgba(0,0,0,.7);opacity:0;transform:translateY(1em);transition:opacity .5s,transform .5s;pointer-events:none}
+#fxmote.on{opacity:1;transform:none}#fxmote img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:contrast(1.05)}
+#fxmote .tx{padding:.5em .8em .7em}#fxmote .nv{font-family:"Special Elite","Courier New",monospace;color:#e8a13a;font-size:1.05em}#fxmote .rp{font-size:.92em;color:#efe4c8;margin-top:.25em;line-height:1.3}#fxmote .rp i{color:#8f9aa3;font-style:normal}
+#fxtoast{position:absolute;left:50%;top:1em;transform:translateX(-50%);z-index:60;background:#e9dcc0;color:#1a1208;font-family:"Special Elite","Courier New",monospace;padding:.5em 1em;border-radius:.2em;box-shadow:0 0 2em rgba(0,0,0,.6);opacity:0;transition:opacity .5s;pointer-events:none}#fxtoast.on{opacity:1}
+#fxark{position:absolute;inset:0;z-index:55;background:#070a0d;overflow:auto;padding:1.5em 2.5em;color:#efe4c8}
+#fxark h2{font-family:"Special Elite","Courier New",monospace;color:#e8a13a;font-weight:400;margin:0 0 .3em}#fxark h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:1.2em 0 .5em;color:#c9a46a}
+#fxark .rad{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.8em}
+#fxark .k{background:#141c24;border:2px solid #2c3a46;border-radius:.3em;overflow:hidden;cursor:pointer;position:relative}#fxark .k img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}#fxark .k .t{padding:.35em .6em;font-size:.9em}
+#fxark .k.laast{cursor:default;opacity:.45}#fxark .k.laast .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Special Elite",monospace;font-size:1.1em;color:#e8a13a;background:rgba(0,0,0,.55)}
+#fxark .lukk{float:right}#fxark .mt{font-size:.85em;color:#8f9aa3}
+#fxvis{position:absolute;inset:0;z-index:70;background:#000;display:flex;align-items:center;justify-content:center}#fxvis video,#fxvis img{max-width:100%;max-height:100%}#fxvis .boks{max-width:60%;background:#e9dcc0;color:#1a1208;padding:1.4em 1.8em;border-radius:.2em;max-height:85%;overflow:auto}#fxvis .boks img{width:100%;margin-bottom:.6em}#fxvis .x{position:absolute;top:.6em;right:.6em;z-index:2}`;document.head.appendChild(css)})();
+function el(id,html){let d=document.getElementById(id);if(!d){d=document.createElement('div');d.id=id;(document.getElementById('stage')||document.body).appendChild(d)}if(html!=null)d.innerHTML=html;return d}
+let toastT=null;FX.toast=t=>{const d=el('fxtoast',escH(t));d.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>d.classList.remove('on'),4500)};
+function escH(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function agentNavn(k){try{return (SF.AGENTS[k]||{}).n||k}catch(e){return k}}
+let moteT=null;
+FX.mote=(m,spiller,klokke)=>{const k=String(m.k||'');if(!PORT[k])return;const n=agentNavn(k);let t=String(m.t||'').replace(/\b(BESTÅTT|AVSLØRT)\b\.?/gi,'').trim();if(!t)return;
+ const fra=m.r==='u'?(spiller||'Agent'):n;
+ const sist=ark.moter[ark.moter.length-1];const naa=Date.now();
+ if(sist&&sist.k===k&&naa-sist.ts<4*60000){sist.ts=naa;sist.l.push({w:fra,u:m.r==='u',t:t.slice(0,240)});if(sist.l.length>16)sist.l.shift()}
+ else{ark.moter.push({k,n,ts:naa,kl:klokke||'',l:[{w:fra,u:m.r==='u',t:t.slice(0,240)}]});if(ark.moter.length>40)ark.moter.shift()}
+ lagreArk();
+ const d=el('fxmote',`<img src="${PORT[k]}" alt=""><div class="tx"><div class="nv">${escH(n)}</div><div class="rp">${m.r==='u'?`<i>${escH(fra)}:</i> `:''}«${escH(t.length>200?t.slice(0,200)+' …':t)}»</div></div>`);
+ d.classList.add('on');clearTimeout(moteT);moteT=setTimeout(()=>d.classList.remove('on'),m.r==='u'?6000:11000)};
+/* bilder som vises på TV-en låses opp */
+setInterval(()=>{const ov=document.getElementById('ov');if(ov&&ov.classList.contains('on')&&ov.classList.contains('bilde')){const m=/url\("?([^")]+)"?\)/.exec(ov.style.getPropertyValue('--bg-img')||'');if(m)laasOpp('bilde',m[1])}
+ try{const G=window.__G&&window.__G();if(G&&G.started)FILMER.forEach(f=>{if(f.naar==='start')laasOpp('film',f.id,f.n)});
+  if(G&&G.over&&!/mislyktes|tatt|sprengt|Tapt|taus/i.test(G.over.h+' '+G.over.p))FILMER.forEach(f=>{if(f.naar==='seier')laasOpp('film',f.id,f.n)})}catch(e){}},1200);
+FX.arkiv=()=>{let d=document.getElementById('fxark');if(d){d.remove();return}
+ const filmer=FILMER.map(f=>{const ok=ark.filmer[f.id]&&f.u;return `<div class="k${ok?'':' laast'}" ${ok?`data-film="${escH(f.u)}"`:''}><img src="${f.id==='daggry'?PORT.london:(PORT[{ep1:'london',ep2:'lok',ep3:'losen'}[EP]]||'')}" alt=""><div class="t">🎬 ${escH(f.n)}</div>${ok?'':`<div class="l">Låst · ${f.naar==='seier'?'vinn oppdraget':'start et spill'}</div>`}</div>`}).join('');
+ const bilder=ark.bilder.map(u=>`<div class="k" data-bilde="${escH(u)}"><img src="${escH(u)}" alt=""></div>`).join('')||'<p class="mt">Ingen ennå. Bilder låses opp når de vises på TV-en under spillet.</p>';
+ const moter=ark.moter.slice().reverse().map((m,i)=>`<div class="k" data-mote="${ark.moter.length-1-i}"><img src="${PORT[m.k]||''}" alt=""><div class="t"><b>${escH(m.n)}</b><div class="mt">${escH(m.kl)} · ${m.l.length} replikker · «${escH((m.l.find(x=>!x.u)||m.l[0]).t.slice(0,60))} …»</div></div></div>`).join('')||'<p class="mt">Ingen møter ennå. Snakk med figurene i Kontakter på mobilen.</p>';
+ const kjente=Object.keys(SF&&SF.AGENTS||{}).filter(k=>PORT[k]&&ark.moter.some(m=>m.k===k));
+ const figurer=Object.keys(SF&&SF.AGENTS||{}).filter(k=>PORT[k]).map(k=>{const ok=kjente.includes(k);return `<div class="k${ok?'':' laast'}" ${ok?`data-bilde="${PORT[k]}"`:''}><img src="${PORT[k]}" alt=""><div class="t">${escH(agentNavn(k))}</div>${ok?'':'<div class="l">Ikke møtt ennå</div>'}</div>`}).join('');
+ d=el('fxark',`<button class="lukk" onclick="FX.arkiv()">Lukk ✕</button><h2>ARKIV</h2><p class="mt">Filmer, bilder og møter dere har låst opp i denne episoden.</p><h3>Filmer</h3><div class="rad">${filmer}</div><h3>Figurer</h3><div class="rad">${figurer}</div><h3>Møter</h3><div class="rad">${moter}</div><h3>Bilder</h3><div class="rad">${bilder}</div>`);
+ d.onclick=e=>{const k=e.target.closest('.k');if(!k)return;if(k.dataset.film)vis(`<video src="${k.dataset.film}" controls autoplay playsinline></video>`);else if(k.dataset.bilde)vis(`<img src="${k.dataset.bilde}" alt="">`);else if(k.dataset.mote){const m=ark.moter[+k.dataset.mote];vis(`<div class="boks"><img src="${PORT[m.k]}" alt=""><h3 style="font-family:'Special Elite',monospace;font-weight:400;margin:.2em 0">${escH(m.n)} <span style="font-size:.7em;color:#6b5a3a">${escH(m.kl)}</span></h3>${m.l.map(x=>`<p style="margin:.35em 0"><b>${escH(x.w)}:</b> ${escH(x.t)}</p>`).join('')}</div>`)}}};
+function vis(html){const v=el('fxvis',`<button class="x">Lukk ✕</button>${html}`);v.querySelector('.x').onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove()}}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='a'||e.key==='A')FX.arkiv();if(e.key==='Escape'){['fxvis','fxark'].forEach(i=>{const d=document.getElementById(i);if(d)d.remove()})}});
