@@ -118,7 +118,7 @@ function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.Eleven
 function vars(){const k=S&&S.know;const sp=k?TOG.filter(t=>k.spor[t]).map(t=>`tog ${t} står på ${name(k.spor[t]).toLowerCase()}`).join('; '):'';
   return{spiller:ME?ME.role:'ukjent',klokke:S?S.clock:'20.00',alarm:String(S?S.alarm:0),kjent:S?S.kjent:'ingenting ennå',kallesignal:S?S.call:'SVALE',passord_hint:S?S.passordHint:'',hint:S?S.hint:'noen',
   passord_ok:S&&S.solved&&!S.nyttpw?'ja':'nei',lok_tog:k&&k.ammo?k.ammo:'-',spor_tips:sp||'ingenting ennå',kafe_tips:ME?ME.kafeTips:'',stikkord:ME?ME.stikkordKafe:'',dekkhistorie:ME?ME.d:''}}
-function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
+function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]&&!/^… ingen kontakt/.test(t))tx({type:'meet',k,r,t:String(t).slice(0,240)})}catch(e){}if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
 async function session(k,opts){
   const EL=await libEL();const A=AGENTS[k];
   return EL.Conversation.startSession({agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:vars(),
