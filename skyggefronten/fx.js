@@ -116,3 +116,17 @@ FX.tick=(G)=>{oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forr
  forrige=n};
 window.FX=FX;
 })();
+/* «Hvordan spiller vi?» – regler på TV-en */
+(function(){const css=document.createElement('style');css.textContent=`#fxhelp{position:absolute;inset:0;z-index:50;background:rgba(5,8,11,.88);display:flex;align-items:center;justify-content:center}
+#fxhelp .ark{width:min(78%,60em);max-height:86%;overflow:auto;background:#e9dcc0;color:#1a1208;padding:1.6em 2.2em;border-radius:.2em;box-shadow:0 0 3em rgba(0,0,0,.7);font-family:"Source Serif 4",Georgia,serif;font-size:.95em;line-height:1.35}
+#fxhelp h2{font-family:"Special Elite","Courier New",monospace;color:#8a2a20;margin:0 0 .4em;font-weight:400;letter-spacing:.06em}#fxhelp h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:1em 0 .3em;color:#1a1208}#fxhelp p{margin:.35em 0}
+#fxhelp button{float:right;background:#1a1208;color:#e9dcc0;border-color:#1a1208}`;document.head.appendChild(css)})();
+FX.hjelp=()=>{let d=document.getElementById('fxhelp');if(d){d.remove();return}d=document.createElement('div');d.id='fxhelp';
+ d.innerHTML=`<div class="ark"><button onclick="FX.hjelp()">Lukk ✕</button><h2>HVORDAN SPILLER VI?</h2>${window.FX_REGLER||''}</div>`;d.onclick=e=>{if(e.target===d)FX.hjelp()};
+ (document.getElementById('stage')||document.body).appendChild(d)};
+document.addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H'||e.key==='?')FX.hjelp();if(e.key==='Escape'){const d=document.getElementById('fxhelp');if(d)d.remove()}});
+/* fullskjerm */
+FX.fullskjerm=()=>{const d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}}catch(x){}};
+function fsTekst(){const p=!!(document.fullscreenElement||document.webkitFullscreenElement);document.querySelectorAll('.fxfs').forEach(b=>b.textContent=p?'Avslutt fullskjerm':'Fullskjerm')}
+document.addEventListener('fullscreenchange',fsTekst);document.addEventListener('webkitfullscreenchange',fsTekst);
+document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))FX.fullskjerm()});
