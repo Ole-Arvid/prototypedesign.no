@@ -116,6 +116,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 #bar i{display:block;height:100%;width:0;background:var(--acc)}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:1200;background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;display:none;max-width:90vw}
 #me{width:16px;height:16px;border-radius:50%;background:#1e88e5;border:3px solid #fff;box-shadow:0 0 0 2px #1e88e555}
+body.grovGps #me{background:#9aa3ad}
 .meBox{position:relative;width:16px;height:16px}
 .kjegle{position:absolute;left:-42px;top:-42px;width:100px;height:100px;pointer-events:none;display:none;transform-origin:50% 50%}
 #neste{position:fixed;left:8px;right:8px;top:calc(112px + env(safe-area-inset-top));z-index:940;max-width:420px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 1px 6px #0004;padding:6px 12px;display:flex;align-items:center;gap:10px;font-size:15px}
@@ -582,13 +583,15 @@ $("gps").onclick=()=>{
     feilVist=false; if(podVenter) podFortsett();
     const la=pos.coords.latitude, lo=pos.coords.longitude, acc=pos.coords.accuracy||0;
     try{ if(!window._accSirkel) window._accSirkel=L.circle([la,lo],{radius:acc,color:"#1e88e5",weight:1,fillOpacity:.08,interactive:false}).addTo(map); else window._accSirkel.setLatLng([la,lo]).setRadius(acc); }catch(e){}
-    if(acc>250&&!window._accVarslet){ window._accVarslet=1; toast((LANG==="no"?"GPS-en er unøyaktig nå (± ":"GPS is inaccurate right now (± ")+Math.round(acc)+" m)"); } else if(acc<100) window._accVarslet=0;
+    // Grov posisjon (mobilnett/wifi eller «omtrentlig posisjon» på): vis den, men ikke start fortellinger på den.
+    const grov=acc>150; window._grovAcc=grov?acc:0; document.body.classList.toggle("grovGps",grov);
+    if(acc>250&&!window._accVarslet){ window._accVarslet=1; toast((LANG==="no"?"Posisjonen er usikker nå (± ":"Position is uncertain right now (± ")+Math.round(acc)+" m)"); } else if(acc<100) window._accVarslet=0;
     lagrePos(la,lo); minLa=la; minLo=lo;
     if(!meMarker) meMarker=L.marker([la,lo],{icon:L.divIcon({className:"",html:'<div class="meBox"><svg class="kjegle" id="kjegle" viewBox="0 0 100 100"><defs><radialGradient id="kg"><stop offset="0" stop-color="#1e88e5" stop-opacity=".55"/><stop offset="1" stop-color="#1e88e5" stop-opacity="0"/></radialGradient></defs><path d="M50 50 L32 4 A48 48 0 0 1 68 4 Z" fill="url(#kg)"/></svg><div id="me"></div></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map); else meMarker.setLatLng([la,lo]); visKjegle();
     if(first){ map.setView([la,lo],tur&&tur.bil?14:16); first=false; }
     else { if(!folg && Date.now()-folgPause>20000) folg=true; if(folg) map.panTo([la,lo],{animate:true,duration:0.8}); }
     const r=+$("modus").value, bil=!!(tur&&tur.bil);
-    if(!sendModus()) (data?.features||[]).forEach(f=>{
+    if(!sendModus()&&!grov) (data?.features||[]).forEach(f=>{
       const p=f.properties;
       if(f.geometry.type!=="Point"||(p.utsikt&&!(bil&&p.utlos))) return;
       const [flo,fla]=bil&&p.utlos?p.utlos:f.geometry.coordinates, id=p.id, rr=bil?(p.radius||500):r;
@@ -641,7 +644,7 @@ function oppdaterNeste(){
   const poster=data.features.filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt);
   // Valget av neste post regnes bare ut på nytt når posisjonen eller besøkte poster endrer seg.
   // (Kompasset kaller denne funksjonen mange ganger i sekundet – da skal bare pila snus.)
-  const nokkel=minLa+","+minLo+","+varslet.size+","+(data._id||"");
+  const nokkel=minLa+","+minLo+","+varslet.size;
   let f, langs;
   if(window._nesteN===nokkel&&window._nesteD===data){ f=window._nesteF; langs=window._nesteL; }
   else {
@@ -659,6 +662,7 @@ function oppdaterNeste(){
   const avst=m<1000?Math.round(m/10)*10+" m":(m/1000).toFixed(1).replace(".",LANG==="no"?",":".")+" km";
   $("nPil").style.visibility="visible"; $("nPil").style.transform=`rotate(${retning===null?b:b-retning}deg)`;
   const avstL=langs===null?null:(langs<1?Math.round(langs*100)*10+" m":langs.toFixed(1).replace(".",LANG==="no"?",":".")+" km");
+  if(window._grovAcc){ $("nPil").style.visibility="hidden"; $("nTekst").innerHTML=LANG==="no"?`<b>Venter på nøyaktig GPS …</b> usikkerhet ± ${Math.round(window._grovAcc)} m<small>Gå ut, eller slå på «Nøyaktig posisjon» for nettleseren i telefonens innstillinger.</small>`:`<b>Waiting for precise GPS …</b> uncertainty ± ${Math.round(window._grovAcc)} m<small>Go outside, or turn on «Precise location» for the browser in the phone settings.</small>`; return; }
   $("nTekst").innerHTML=`<b>${s_("nesteP")}${T(f.properties,"navn")}</b> · ${avstL!==null?avstL+" "+(LANG==="no"?"langs ruta":"along the route"):avst+" "+s_("luft")}<small>${retning===null?s_("kartRetn"):s_("pekTlf")}</small>`;
 }
 
