@@ -49,6 +49,8 @@ button[aria-pressed=true]{background:var(--ink);color:#0e1318;border-color:var(-
 /* overlay */
 #ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,11,.72);opacity:0;pointer-events:none;transition:opacity .5s}
 #ov.on{opacity:1}
+#ov.bilde{background:linear-gradient(rgba(5,8,11,.35),rgba(5,8,11,.55)),var(--bg-img) center/cover no-repeat}
+#ov.bilde .box{background:rgba(14,19,24,.82)}
 #ov .box{max-width:60%;background:var(--panel);border:2px solid #8a7350;border-radius:.4em;padding:1.4em 1.8em;text-align:center;box-shadow:0 0 3em rgba(0,0,0,.6)}
 #ov .who{color:#c9a46a;font-size:.9em}
 #ov h2{font-size:2em;margin:.2em 0;color:var(--amber)}
@@ -218,6 +220,7 @@ function move(id,to,via){
   if(p.moved)p.ability=true;
   const from=p.pos;p.pos=to;p.moved=true;p.hidden=via==='elv';
   log(`${p.role}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
+  if(via!=='gate')flash({img:via,who:VIA[via],h:`${p.role} → ${name(to)}`},3500);
   if(p.fl.skygget){p.fl.skygget=false;if(via!=='elv'&&via!=='bak')setAlarm(G.alarm+1,`${p.role} ble skygget`)}
   const z=K.nodes[to].z;
   if(via==='trikk'){
@@ -351,7 +354,10 @@ let zoomT=null;
 function zoom(k){const svg=$('svg');if(!svg)return;const v=K.nodes[k];if(!v)return;curVB=`${v.x-300} ${v.y-215} 600 430`;svg.setAttribute('viewBox',curVB);clearTimeout(zoomT);zoomT=setTimeout(fullMap,9000)}
 function fullMap(){curVB='0 0 1600 1150';const s=$('svg');s&&s.setAttribute('viewBox',curVB)}
 let ovT=null;
-function flash(o,ms){$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
+const BILDE={kontroll:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680257934-0.jpg',dropboks:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680257964-2.jpg',peilebil:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270406-4.jpg',trikk:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270614-5.jpg',elv:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270129-6.jpg',bak:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270511-7.jpg',mollergata:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680253530-8.jpg',trygt:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680258006-9.jpg'};
+Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
+function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';if(w==='Kontrollpost'||/^Alarm 7/.test(w))return BILDE.kontroll;if(w==='Sipo'||w==='Fra Møllergata 19')return BILDE.mollergata;if(/^Funnet/.test(h))return BILDE.dropboks;if(w==='Tyskernes trekk'||w==='Alarm 5')return BILDE.peilebil;if(/Meldingen er knekt|Svakt signal|Sendt|London har mottatt/.test(h))return BILDE.trygt;return null}
+function flash(o,ms){const im=velgBilde(o);$('ov').classList.toggle('bilde',!!im);if(im)$('ov').style.setProperty('--bg-img',`url("${im}")`);$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
 function render(){
   $('lobby').classList.toggle('hidden',!!G.started);$('game').classList.toggle('hidden',!G.started);
   document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(G.opts[b.dataset.o])===b.dataset.v));
