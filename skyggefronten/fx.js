@@ -186,7 +186,9 @@ FX.mote=(m,spiller,klokke)=>{const k=String(m.k||'');if(!PORT[k])return;const n=
 /* bilder som vises på TV-en låses opp */
 setInterval(()=>{const ov=document.getElementById('ov');if(ov&&ov.classList.contains('on')&&ov.classList.contains('bilde')){const m=/url\("?([^")]+)"?\)/.exec(ov.style.getPropertyValue('--bg-img')||'');if(m)laasOpp('bilde',m[1])}
  try{const G=window.__G&&window.__G();if(G&&G.started)FILMER.forEach(f=>{if(f.naar==='start')laasOpp('film',f.id,f.n)});
-  if(G&&G.over){const tapt=/mislyktes|tatt|sprengt|Tapt|taus/i.test(G.over.h+' '+G.over.p);FILMER.forEach(f=>{if(f.naar===(tapt?'tap':'seier'))laasOpp('film',f.id,f.n)})}
+  if(G&&G.over){const tapt=/mislyktes|tatt|sprengt|Tapt|taus/i.test(G.over.h+' '+G.over.p);FILMER.forEach(f=>{if(f.naar===(tapt?'tap':'seier'))laasOpp('film',f.id,f.n)});
+   const nk=G.over.h+'|'+G.over.p;if(window.__sfSlutt!==nk){window.__sfSlutt=nk;const f=FILMER.find(x=>x.naar===(tapt?'tap':'seier')&&x.u);if(f)setTimeout(()=>{if(document.getElementById('fxvis'))return;vis(`<video src="${f.u}" autoplay playsinline></video>`);const v=document.querySelector('#fxvis video');if(v){v.onended=()=>{const d=document.getElementById('fxvis');if(d)d.remove()};v.play().catch(()=>{v.controls=true})}},2500)}}
+  else if(G)window.__sfSlutt=null;
   if(G&&G.started){const L=(G.log||[]).join('\n');const hit={kontroll:/kontrollkast \d – kontroll!/.test(L),hund:/Hundepatruljen: terning \d, følger sporet/.test(L),
    peilebil:!!G.peil&&Object.values(G.players||{}).some(p=>!p.arrested&&p.pos&&(p.pos===G.peil||(typeof path==='function'&&path(G.peil,p.pos).length<=2)))};
    FILMER.forEach(f=>{if(hit[f.naar])laasOpp('film',f.id,f.n)})}}catch(e){}},1200);
