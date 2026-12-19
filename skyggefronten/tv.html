@@ -239,6 +239,7 @@ function act(id,what,arg){
   if(what==='solve')return solve(id,arg);
   if(what==='give')return give(id,arg);
   if(what==='ability')return ability(id);
+  if(what==='kort'){if(p.acted)return send(id,{type:'msg',h:'Allerede handlet',p:'Du har brukt handlingen din denne runden.'});if(p.drew)return send(id,{type:'msg',h:'Allerede trukket',p:'Du har trukket et kort denne runden.'});if(!G.deck||!G.deck.length)return send(id,{type:'msg',h:'Bunken er tom',p:'Det er ingen kort igjen.'});p.acted=true;drawCard(id);save();render();return pushAll()}
   if(p.acted)return send(id,{type:'msg',h:'Allerede handlet',p:'Du har brukt handlingen din denne runden.'});
   if(what==='search'){
     if(p.pos==='VIC'&&G.lost.length){p.acted=true;const r=d6();if(r>=5){p.parts.push(...G.lost);log(`${p.role} hentet ${G.lost.join(' og ')} fra Victoria Terrasse!`);flash({who:'Victoria Terrasse',h:'Hentet!',die:r,p:'Et vaktskifte gir ti sekunder. De konfiskerte delene er tilbake.'},6000);G.lost=[]}else kontroll(id,'r','Victoria Terrasse',6);fate(id,r);return pushAll()}

@@ -186,7 +186,7 @@ function vMeg(main){
     const drop=K.drops.includes(ME.pos)&&!S.drops[ME.pos];
     h+=`<div class="card"><h3>Handling ${ME.acted?'<span class="dim">(brukt)</span>':''}</h3><div class="row">
       <button id="bsearch" ${ME.acted||!(drop||(ME.pos==='VIC'&&S.lost.length))?'disabled':''}>${ME.pos==='VIC'&&S.lost.length?'Hent konfiskerte deler':'Søk dropboks'}</button>
-      <button id="bhide" ${ME.acted?'disabled':''}>Gjem deg</button>
+      <button id="bhide" ${ME.acted?'disabled':''}>Gjem deg</button> <button id="bkort" ${ME.acted?'disabled':''}>🃏 Trekk kort</button> <button id="bferdig">✓ Alle ferdige – tyskernes trekk</button>
       <button id="bsend" ${ME.acted?'disabled':''}>Send til London</button></div>
       ${ME.parts.length&&(here.length||ME.konduktor)?`<div class="row" style="margin-top:10px"><select id="gpart">${ME.parts.map(p=>`<option>${esc(p)}</option>`).join('')}</select><select id="gto">${(ME.konduktor?S.players.filter(p=>p.id!==ME.id&&!p.arrested):here).map(p=>`<option value="${esc(p.id)}">${esc(p.role)}</option>`).join('')}</select><button id="bgive">Gi del</button></div>`:''}</div>`;
     h+=`<div class="card"><p class="dim" style="margin:0 0 8px">Når alle har flyttet og handlet:</p><button class="pri" id="bnext">Tyskernes trekk</button></div>`;
@@ -198,7 +198,7 @@ function vMeg(main){
   main.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>tx({type:'move',to:b.dataset.to,via:b.dataset.via}));
   $('bnext')&&($('bnext').onclick=()=>tx({type:'next'}));
   $('bsearch')&&($('bsearch').onclick=()=>tx({type:'act',what:'search'}));
-  $('bhide')&&($('bhide').onclick=()=>tx({type:'act',what:'hide'}));
+  $('bhide')&&($('bhide').onclick=()=>tx({type:'act',what:'hide'}));$('bkort')&&($('bkort').onclick=()=>tx({type:'act',what:'kort'}));$('bferdig')&&($('bferdig').onclick=()=>tx({type:'next'}));
   $('bsend')&&($('bsend').onclick=()=>tx({type:'act',what:'send'}));
   $('bgive')&&($('bgive').onclick=()=>tx({type:'act',what:'give',arg:{part:$('gpart').value,to:$('gto').value}}));
   $('bab')&&($('bab').onclick=()=>tx({type:'act',what:'ability'}));
