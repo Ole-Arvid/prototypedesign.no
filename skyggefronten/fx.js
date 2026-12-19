@@ -124,7 +124,7 @@ window.FX=FX;
 #fxhelp h2{font-family:"Special Elite","Courier New",monospace;color:#8a2a20;margin:0 0 .4em;font-weight:400;letter-spacing:.06em}#fxhelp h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:1em 0 .3em;color:#1a1208}#fxhelp p{margin:.35em 0}
 #fxhelp button{float:right;background:#1a1208;color:#e9dcc0;border-color:#1a1208}`;document.head.appendChild(css)})();
 FX.hjelp=()=>{let d=document.getElementById('fxhelp');if(d){d.remove();return}d=document.createElement('div');d.id='fxhelp';
- d.innerHTML=`<div class="ark"><button onclick="FX.hjelp()">Lukk ✕</button><h2>HVORDAN SPILLER VI?</h2><button class="fxfilm" onclick="FX.hjelpFilm&&FX.hjelpFilm()" style="float:none;margin:0 0 1em">▶ Se filmen (1 min)</button>${window.FX_REGLER||''}</div>`;d.onclick=e=>{if(e.target===d)FX.hjelp()};
+ d.innerHTML=`<div class="ark"><button onclick="FX.hjelp()">Lukk ✕</button><h2>HVORDAN SPILLER VI?</h2><button class="fxfilm" onclick="FX.hjelpFilm&&FX.hjelpFilm()" style="float:none;margin:0 0 1em">▶ Se filmen (1 min)</button>${window.FX_REGLER||''}<p><b>Få spillere?</b> Spillet justerer seg selv. Alene får du 2 flyttinger og 2 handlinger per runde, og i episode 1 kjører peilebilen saktere. Er dere to, får hver 2 flyttinger per runde. Fra 3 spillere gjelder vanlige regler.</p></div>`;d.onclick=e=>{if(e.target===d)FX.hjelp()};
  (document.getElementById('stage')||document.body).appendChild(d)};
 document.addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H'||e.key==='?')FX.hjelp();if(e.key==='Escape'){const d=document.getElementById('fxhelp');if(d)d.remove()}});
 /* fullskjerm */

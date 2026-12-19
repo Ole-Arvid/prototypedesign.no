@@ -297,7 +297,7 @@ function movePeil(n){
   for(let i=0;i<n&&pth.length;i++)G.peil=pth.shift();
 }
 function german(){
-  let r=d6(),steps=r<=2?0:r<=4?1:2;if(G.alarm>=5)steps++;if(G.flags.flyalarm===G.round)steps=0;
+  let r=d6(),steps=r<=2?0:r<=4?1:2;if(antall()<=1)steps=r<=3?0:r<=5?1:2;if(G.alarm>=5)steps++;if(G.flags.flyalarm===G.round)steps=0;
   const before=G.peil;movePeil(steps);
   log(`Tyskernes trekk: terning ${r}. Peilebilen ${G.peil===before?'står stille':'kjører til '+name(G.peil)}.`);
   flash({who:'Tyskernes trekk',h:G.peil===before?'Peilebilen står stille':`Peilebilen kjører til ${name(G.peil)}`,die:r,p:''},5000);
@@ -373,7 +373,7 @@ function render(){
   $('plist').innerHTML=Object.values(G.players).map(p=>`<div>${esc(p.name)}${conns[p.id]&&conns[p.id].open?'':' <span class="small">(frakoblet)</span>'}</div>`).join('')||'<div class="small">Ingen spillere ennå.</div>';
   if(!G.started)return;
   $('map').innerHTML=mapSvg();
-  $('clock').textContent=hh(G.round);$('round').textContent=`Runde ${G.round} av ${G.rounds}`;
+  $('clock').textContent=hh(G.round);$('round').textContent=`Runde ${G.round} av ${G.rounds}${kap().t?' · '+kap().t:''}`;
   [...$('phases').children].forEach((d,i)=>d.classList.toggle('on',i===G.phase));
   $('alarmn').textContent=G.alarm;$('meter').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<G.alarm?'on':''}"></i>`).join('');
   const has=Object.values(G.players).flatMap(p=>p.parts);
@@ -399,6 +399,10 @@ function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.r
   stikkord:p.fl&&p.fl.stikkord?G.stikkord:null,kioskTips:G.kioskTips,stikkordKiosk:G.stikkord,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,konduktor:!!(p.fl&&p.fl.konduktor)}}
 function send(id,m){const c=conns[id];if(c&&c.open)try{c.send(m)}catch(e){}}
 function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render()}
+function antall(){return Object.values(G.players).filter(p=>p.role).length}
+function kap(){const n=antall();return n<=1?{m:2,a:2,t:'Solooppdrag'}:n===2?{m:2,a:1,t:'Liten celle'}:{m:1,a:1,t:''}}
+function bonus(id){const p=G.players[id];if(!p||!G.started)return;if(p.bR!==G.round){p.bR=G.round;const c=kap();p.bm=c.m-1;p.ba=c.a-1}
+  let ch=false;if(p.moved&&p.bm>0){p.bm--;p.moved=false;ch=true}if(p.acted&&p.ba>0){p.ba--;p.acted=false;ch=true}if(ch){save();render();pushAll()}}
 function onMsg(id,m){
   if(m&&m.type==='meet'){try{FX.mote(m,(G.players[id]||{}).name,G.started?hh(G.round):'')}catch(e){}return}
   if(m.type==='join'){const nm=String(m.name||'Agent').slice(0,24);if(!G.players[id]){if(G.started){G.players[id]={id,name:nm};const used=Object.values(G.players).map(p=>p.role);const r=ROLES.find(x=>!used.includes(x.n))||ROLES[0];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:r.start,parts:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}});log(`${r.n} slutter seg til cellen.`)}else G.players[id]={id,name:nm}}else G.players[id].name=nm;save();pushAll();return}
@@ -406,8 +410,8 @@ function onMsg(id,m){
   if(m.type==='start')return startGame();
   if(!G.started)return;
   if(m.type==='next')return nextPhase();
-  if(m.type==='move')return move(id,m.to,m.via);
-  if(m.type==='act')return act(id,m.what,m.arg);
+  if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via);bonus(id);return r}
+  if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
   if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
   if(m.type==='card')return drawCard(id);
   if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
