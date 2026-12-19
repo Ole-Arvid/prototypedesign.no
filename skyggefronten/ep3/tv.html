@@ -54,7 +54,7 @@ table.tog{width:100%;border-collapse:collapse;font-size:.9em}table.tog td,table.
 #ov h2{font-size:2em;margin:.2em 0;color:var(--amber)}
 #ov .die{font-family:"Special Elite",monospace;font-size:5em;color:var(--amber);text-shadow:0 0 .4em rgba(232,161,58,.5);line-height:1}
 #ov p{font-size:1.2em;margin:.4em 0 0}
-#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,8,11,.9);text-align:center;padding:3em}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,8,11,.8);text-align:center;padding:3em}
 #end h1{font-size:3.5em;color:var(--amber)}#end p{font-size:1.3em;max-width:42em}
 #status{position:absolute;left:.8em;bottom:.5em;font-size:.7em;color:var(--dim)}
 </style>
@@ -90,7 +90,7 @@ table.tog{width:100%;border-collapse:collapse;font-size:.9em}table.tog td,table.
    <div><div class="small">Funnet</div><div class="parts" id="parts"></div></div>
    <div id="bbc"></div>
    <div id="log"></div>
-   <div class="ctl"><button class="pri" id="bnext">Neste fase</button><button id="bpause">Pause</button><button id="bmap">Hele kartet</button></div>
+   <div class="ctl"><button class="pri" id="bnext">Neste fase</button><button id="bpause">Pause</button><button id="bmap">Hele kartet</button><button id="blag">Kart</button><button id="blyd">Lyd</button></div>
   </aside>
  </section>
  <div id="ov"><div class="box" id="ovbox"></div></div>
@@ -98,6 +98,7 @@ table.tog{width:100%;border-collapse:collapse;font-size:.9em}table.tog td,table.
  <div class="grain"></div>
  <div id="status">Kobler til …</div>
 </div>
+<script>window.FX_EP="ep3";window.FX_BASE="../";</script><script src="../fx.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="kartdata3.js"></script>
@@ -121,7 +122,7 @@ const skog=k=>inMarka(k)||k==='SKU';
 function hh(r){return String((G.startHour+r-1)%24).padStart(2,'0')+'.00'}
 const hour=()=>(G.startHour+G.round-1)%24;
 function log(t){G.log.push((G.started?hh(G.round)+' · ':'')+t);if(G.log.length>60)G.log.shift()}
-function startGame(){
+function startGame(){try{FX.nullstill()}catch(e){}
   if(!Object.keys(G.players).length){flash({h:'Ingen spillere ennå',p:'Skann QR-koden med mobilen først.'});return}
   const kort=G.opts.len===60;const rounds=kort?8:12;
   const call=CALLS[Math.floor(Math.random()*CALLS.length)];
@@ -362,15 +363,17 @@ function end(h,p){if(G.over)return;G.over={h,p};G.running=false;log(h+'.');save(
 let curVB='0 0 1600 1150';
 function mapSvg(){
   const n=K.nodes;let s=`<svg id="svg" viewBox="${curVB}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="tre" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23 8 L31 26 L15 26 Z" fill="#1a2a22"/><rect x="21.5" y="26" width="3" height="6" fill="#1a2a22"/></pattern></defs><rect width="1600" height="1150" fill="#121a22"/>`;
-  s+=`<path d="M640 560 C760 520 980 560 1150 600 C1200 760 1180 1000 1150 1150 L620 1150 C640 980 600 760 640 560 Z" fill="url(#tre)" opacity=".9"/><text x="900" y="1100" text-anchor="middle" font-family="Georgia" font-size="30" fill="#3b5446" font-style="italic" letter-spacing="10">ØSTMARKA</text>`;
-  s+=`<path d="M1260 760 C1300 640 1290 520 1330 420 C1350 360 1400 330 1380 300 C1330 330 1280 400 1250 480 C1220 560 1200 680 1220 780 Z" fill="#0f2633"/><path d="M1380 0 C1420 120 1470 180 1600 260" stroke="#efe4c8" stroke-width="3" stroke-dasharray="14 10" fill="none" opacity=".6"/>`;
-  const L=(a,b,st)=>`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
+  s+=FX.bakgrunn();
+  if(FX.kart())s+=`<path d="M640 560 C760 520 980 560 1150 600 C1200 760 1180 1000 1150 1150 L620 1150 C640 980 600 760 640 560 Z" fill="url(#tre)" opacity=".9"/><text x="900" y="1100" text-anchor="middle" font-family="Georgia" font-size="30" fill="#3b5446" font-style="italic" letter-spacing="10">ØSTMARKA</text>`;
+  if(FX.kart())s+=`<path d="M1260 760 C1300 640 1290 520 1330 420 C1350 360 1400 330 1380 300 C1330 330 1280 400 1250 480 C1220 560 1200 680 1220 780 Z" fill="#0f2633"/><path d="M1380 0 C1420 120 1470 180 1600 260" stroke="#efe4c8" stroke-width="3" stroke-dasharray="14 10" fill="none" opacity=".6"/>`;
+  const L=(a,b,st)=>FX.halo(n[a].x,n[a].y,n[b].x,n[b].y,st)+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
   K.gate.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3"'));
   K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"'));
   K.vei.forEach(([a,b])=>s+=L(a,b,'stroke="#c9b48a" stroke-width="7"')+L(a,b,'stroke="#121a22" stroke-width="2"'));
   K.sti.forEach(([a,b])=>s+=L(a,b,'stroke="#efe4c8" stroke-width="3" stroke-dasharray="10 7"'));
   K.baat.forEach(([a,b])=>s+=L(a,b,'stroke="#4f97b5" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"'));
   K.trikk.forEach(([a,b])=>s+=L(a,b,'stroke="#d9622b" stroke-width="9" opacity=".9"')+L(a,b,'stroke="#121a22" stroke-width="2" stroke-dasharray="10 10"'));
+  s+=FX.under(G,K);
   const col={r:'#b3322a',y:'#e8a13a',g:'#55765a'};
   const maxT=G.spor&&G.spor.length?Math.max(...G.spor.map(x=>x.t)):0;
   for(const [k,v] of Object.entries(n)){
@@ -385,6 +388,7 @@ function mapSvg(){
     s+=`<g><circle cx="${x}" cy="${y}" r="17" fill="#efe4c8" stroke="#0a0f14" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">${esc((p.role||p.name||'?')[0])}</text></g>`})}
   if(G.pat){const v=n[G.pat];s+=`<g transform="translate(${v.x+30} ${v.y+18})"><rect x="-28" y="-14" width="56" height="28" rx="6" fill="#b3322a" stroke="#0a0f14" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="14" fill="#efe4c8">PATR</text></g>`}
   if(G.hund){const v=n[G.hund];s+=`<g transform="translate(${v.x+30} ${v.y-22})"><rect x="-28" y="-14" width="56" height="28" rx="6" fill="#6b1d18" stroke="#efe4c8" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="14" fill="#efe4c8">HUND</text></g>`}
+  s+=FX.over(G,K)+FX.kilde();
   return s+'</svg>';
 }
 let zoomT=null;
@@ -404,6 +408,7 @@ function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';
 function flash(o,ms){const im=velgBilde(o);$('ov').classList.toggle('bilde',!!im);if(im)$('ov').style.setProperty('--bg-img',`url("${im}")`);$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
 function livTekst(){const m=G.fam.moves;return G.fam.safe?'trygg i Sverige':G.fam.caught?'tatt':m>=3?'utslitt, må hvile':m===2?'sliten':'redd, men orker å gå'}
 function render(){
+  try{FX.tick(G);$('blag').textContent='Kart: '+FX.lagNavn();$('blyd').textContent=FX.lydPaa()?'Lyd på':'Lyd av'}catch(e){}
   $('lobby').classList.toggle('hidden',!!G.started);$('game').classList.toggle('hidden',!G.started);
   document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(G.opts[b.dataset.o])===b.dataset.v));
   $('plist').innerHTML=Object.values(G.players).map(p=>`<div>${esc(p.name)}${conns[p.id]&&conns[p.id].open?'':' <span class="small">(frakoblet)</span>'}</div>`).join('')||'<div class="small">Ingen spillere ennå.</div>';
@@ -420,7 +425,7 @@ function render(){
   $('bnext').textContent=['Til agentfasen','Tyskernes trekk','…'][G.phase];
   $('bpause').textContent=G.running?'Pause':'Start tid';
   timerDraw();
-  if(G.over){$('end').classList.remove('hidden');$('end').innerHTML=`<h1>${esc(G.over.h)}</h1><p>${esc(G.over.p)}</p><p class="small" style="margin-top:1.5em">Skyggefronten er oppdiktet. Men rundt 50 000 nordmenn flyktet til Sverige under krigen, de fleste hjulpet av grenseloser, ofte unge folk som kjente skogen. Flyktningeruta fra Skullerud gjennom Østmarka kan du gå i dag.</p><button id="bnew" style="margin-top:1.5em">Nytt spill</button>`;$('bnew').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
+  if(G.over){$('end').classList.remove('hidden');$('end').innerHTML=`<h1>${esc(G.over.h)}</h1><p>${esc(G.over.p)}</p><p class="small" style="margin-top:1.5em">Skyggefronten er oppdiktet. Men rundt 50 000 nordmenn flyktet til Sverige under krigen, de fleste hjulpet av grenseloser, ofte unge folk som kjente skogen. Flyktningeruta fra Skullerud gjennom Østmarka kan du gå i dag.</p><button id="bnew" style="margin-top:1.5em">Nytt spill</button>`;$('bnew').onclick=()=>{try{localStorage.removeItem(KEY);FX.nullstill()}catch(e){}location.reload()}}
   else $('end').classList.add('hidden');
 }
 function timerDraw(){const s=Math.max(0,G.secs||0);$('timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('timer').classList.toggle('out',G.started&&s<=0)}
@@ -471,6 +476,8 @@ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{G.opts[b.dataset
 $('bstart').onclick=startGame;$('bnext').onclick=nextPhase;
 $('bpause').onclick=()=>{if(!G.started)return;G.running=!G.running;render();pushAll()};
 $('bmap').onclick=fullMap;
+$('blag').onclick=()=>{FX.nesteLag();render()};$('blyd').onclick=()=>{FX.byttLyd();render()};
+document.addEventListener('keydown',e=>{if(e.key==='k'||e.key==='K'){FX.nesteLag();render()}});
 window.__G=()=>G;window.__onMsg=onMsg;
 save();render();
 }
