@@ -641,5 +641,26 @@
   "kilder": "Store norske leksikon; lokalhistoriewiki.no; Norsk Bergverksmuseum; Gea Norvegica Geopark; Norges kirker; DigitaltMuseum; geo365.no; Statens vegvesen, NVDB; Riksantikvaren, Kulturminnesøk",
   "fliser": "lokal",
   "lyd": "lyd/om-tur22.mp3"
+ },
+ {
+  "id": "tur23",
+  "bil": true,
+  "navn": "Bilpodkast: Toras hytte – Yli i Heddal",
+  "kort": "Ca. 77 km kjøretur via Skien, nye riksvei 36, Ulefoss og Gvarv, over Nautesund bru og langs vestsida av Heddalsvatnet · ca. 1 time og 15 minutter uten stopp · start ved Toras hytte",
+  "start": "Toras hytte, Siljanvegen",
+  "intro": "En bilpodkast i lokalhistorie fra Toras hytte til Yli i Heddal, med 30 fortellinger: Gjerpen kirke og skipene på berget, middelalderbyen og bybrannen i Skien, Ibsens barndomsby, vrak i Farelva, bygdeborgen på Kjempa, radesykehuset på Faret, drapet som ble lyst i kirka i 1354, Gimsøy kloster, sagnet om kirka ved Kjerkebekken, Fensfeltets vulkan, Søve gruver og niobet tyskerne ville ha, Ulefos Jernværk fra 1657, Telemarkskanalen, Ulefos Hovedgaard, fruktbygda Gvarv, Nautesund bru og til slutt Heddal stavkirke.",
+  "fil": "turer/tur23.geojson",
+  "senter": [
+   59.38,
+   9.4
+  ],
+  "startpunkt": [
+   59.23417,
+   9.60586
+  ],
+  "sted": "Skien – Ulefoss – Gvarv – Heddal",
+  "fylke": "Telemark",
+  "kilder": "Riksantikvaren, Kulturminnesøk; Store norske leksikon; lokalhistoriewiki.no; Gea Norvegica Geopark; Telemark Museum; geo365.no; Teknisk Ukeblad; Statens vegvesen, NVDB",
+  "fliser": "lokal"
  }
 ]
