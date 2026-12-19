@@ -414,7 +414,7 @@ function render(){
   $('plist').innerHTML=Object.values(G.players).map(p=>`<div>${esc(p.name)}${conns[p.id]&&conns[p.id].open?'':' <span class="small">(frakoblet)</span>'}</div>`).join('')||'<div class="small">Ingen spillere ennå.</div>';
   if(!G.started)return;
   $('map').innerHTML=mapSvg();
-  $('clock').textContent=hh(G.round);$('round').textContent=`Runde ${G.round} av ${G.rounds} · daggry kl. 06.00`;
+  $('clock').textContent=hh(G.round);$('round').textContent=`Runde ${G.round} av ${G.rounds} · daggry kl. 06.00${kap().t?' · '+kap().t:''}`;
   [...$('phases').children].forEach((d,i)=>d.classList.toggle('on',i===G.phase));
   $('alarmn').textContent=G.alarm;$('meter').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<G.alarm?'on':''}"></i>`).join('');
   $('fam').innerHTML=`<table class="tog"><tr><td>Hvor</td><td><b>${esc(name(G.fam.pos))}</b></td></tr><tr><td>Liv</td><td>${esc(livTekst())}</td></tr><tr><td>Losen</td><td>${G.fam.losen?'med familien':G.losenMet?'venter ved Skullerud':losenHere()?'ved Skullerud, vil se kjennetegnet':'ikke kommet ennå'}</td></tr><tr><td>Hund</td><td>${G.hund?esc(name(G.hund)):'ikke ute'}</td></tr></table>`;
@@ -443,6 +443,10 @@ function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.val
 function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,items:p.items,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:p.avhor||false,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,ski:!!(p.fl&&p.fl.ski)}}
 function send(id,m){const c=conns[id];if(c&&c.open)try{c.send(m)}catch(e){}}
 function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render()}
+function antall(){return Object.values(G.players).filter(p=>p.role).length}
+function kap(){const n=antall();return n<=1?{m:2,a:2,t:'Solooppdrag'}:n===2?{m:2,a:1,t:'Liten celle'}:{m:1,a:1,t:''}}
+function bonus(id){const p=G.players[id];if(!p||!G.started)return;if(p.bR!==G.round){p.bR=G.round;const c=kap();p.bm=c.m-1;p.ba=c.a-1}
+  let ch=false;if(p.moved&&p.bm>0){p.bm--;p.moved=false;ch=true}if(p.acted&&p.ba>0){p.ba--;p.acted=false;ch=true}if(ch){save();render();pushAll()}}
 function onMsg(id,m){
   if(m&&m.type==='meet'){try{FX.mote(m,(G.players[id]||{}).name,G.started?hh(G.round):'')}catch(e){}return}
   if(m.type==='join'){const nm=String(m.name||'Agent').slice(0,24);if(!G.players[id]){if(G.started){G.players[id]={id,name:nm};const used=Object.values(G.players).map(p=>p.role);const r=ROLES.find(x=>!used.includes(x.n))||ROLES[0];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:r.start,items:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}});log(`${r.n} slutter seg til cellen.`)}else G.players[id]={id,name:nm}}else G.players[id].name=nm;save();pushAll();return}
@@ -450,8 +454,8 @@ function onMsg(id,m){
   if(m.type==='start')return startGame();
   if(!G.started||G.over)return;
   if(m.type==='next')return nextPhase();
-  if(m.type==='move')return move(id,m.to,m.via,m.fam);
-  if(m.type==='act')return act(id,m.what,m.arg);
+  if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via,m.fam);bonus(id);return r}
+  if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
   if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
   if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
     if((m.hva==='sted'||m.hva==='scene')&&m.sted){const k=Object.keys(K.nodes).find(k=>K.nodes[k].n.toLowerCase()===String(m.sted).toLowerCase())||(/østmarka/i.test(m.sted)?'MIL':null);if(k)zoom(k)}
