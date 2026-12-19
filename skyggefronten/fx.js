@@ -71,8 +71,44 @@ function klokke(){const c=ctx();if(!c||!lyd)return;const t=c.currentTime;[0,.28]
  g.gain.setValueAtTime(.12,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.start(t+d);o.stop(t+d+.65)})}
 function knitring(){const c=ctx();if(!c||!lyd)return;const len=c.sampleRate*1.2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(Math.random()<.02?.6:.08);
  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=.25;s.connect(g);g.connect(c.destination);s.start()}
+/* bakgrunnslyd (lages i nettleseren): ep1 regn og by, ep2 regn og jernbane, ep3 vind og snø */
+let amb=null;
+function stoy(c,sek){const len=c.sampleRate*sek,b=c.createBuffer(2,len,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);let br=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;br=(br+.02*w)/1.02;d[i]=k?br*3.5:w}}return b}
+function sloyfe(c,buf,kanal){const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=Math.random();const sp=c.createChannelSplitter(2),g=c.createGain();s.connect(sp);sp.connect(g,kanal);s.start();return g}
+function lagAmb(){const c=ctx();if(!c)return null;const A={master:c.createGain()};A.master.gain.value=0;A.master.connect(c.destination);
+ const buf=stoy(c,6);
+ // regn: hvit støy, båndpass
+ const regn=sloyfe(c,buf,0),rf=c.createBiquadFilter();rf.type='bandpass';rf.frequency.value=2600;rf.Q.value=.6;const rh=c.createBiquadFilter();rh.type='highpass';rh.frequency.value=900;
+ A.regn=c.createGain();regn.connect(rf);rf.connect(rh);rh.connect(A.regn);A.regn.connect(A.master);
+ // vind: brun støy, lavpass som puster
+ const vind=sloyfe(c,buf,1),vf=c.createBiquadFilter();vf.type='lowpass';vf.frequency.value=420;vf.Q.value=4;A.vind=c.createGain();vind.connect(vf);vf.connect(A.vind);A.vind.connect(A.master);
+ const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg);lg.connect(vf.frequency);lfo.start();
+ const lfo2=c.createOscillator(),lg2=c.createGain();lfo2.frequency.value=.045;lg2.gain.value=.35;lfo2.connect(lg2);const vg=c.createGain();vg.gain.value=.65;lg2.connect(vg.gain);A.vind.disconnect();A.vind.connect(vg);vg.connect(A.master);
+ // uro: lav dronetone når alarmen er høy
+ A.uro=c.createGain();A.uro.gain.value=0;[55,55.7].forEach(f=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(A.uro);o.start()});A.uro.connect(A.master);
+ A.c=c;return A}
+function rumling(c,dest,sek,f0){const o=c.createBufferSource();o.buffer=stoy(c,sek);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=f0;const g=c.createGain();o.connect(f);f.connect(g);g.connect(dest);const t=c.currentTime;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+sek*.4);g.gain.linearRampToValueAtTime(0,t+sek);o.start(t);o.stop(t+sek)}
+function pip(c,dest,f,t0,dur,v){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(dest);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.05);g.gain.setValueAtTime(v,t0+dur-.1);g.gain.linearRampToValueAtTime(0,t0+dur);o.start(t0);o.stop(t0+dur+.05)}
+function hendelse(A){const c=A.c,t=c.currentTime,r=Math.random();
+ if(EP==='ep1'){ if(r<.5){rumling(c,A.master,7,160);pip(c,A.master,2350,t+2.5,1.2,.006)} /* trikk langt borte, hjul som hviner */
+   else{for(let i=0;i<3;i++)pip(c,A.master,380-i*15,t+i*.9,.5,.012)} } /* kirkeklokke langt borte */
+ else if(EP==='ep2'){ if(r<.45){[[440,0],[554,0]].forEach(([f])=>pip(c,A.master,f,t,2.4,.012));pip(c,A.master,440,t+2.8,1.2,.01);pip(c,A.master,554,t+2.8,1.2,.01)} /* damplok fløyter */
+   else if(r<.8){const o=c.createBufferSource();o.buffer=stoy(c,2.5);const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=3000;const g=c.createGain();o.connect(f);f.connect(g);g.connect(A.master);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+2.4);o.start()} /* damp */
+   else{for(let i=0;i<4;i++)rumling(c,A.master,.35,900)} } /* vogner som støter */
+ else { if(r<.55){for(let i=0;i<6;i++){const o=c.createBufferSource();o.buffer=stoy(c,.25);const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=700+Math.random()*300;const g=c.createGain();o.connect(f);f.connect(g);g.connect(A.master);g.gain.setValueAtTime(.25,t+i*.62);g.gain.exponentialRampToValueAtTime(.001,t+i*.62+.22);o.start(t+i*.62)}} /* skritt i snøen */
+   else rumling(c,A.master,9,120) } } /* vindkast / bølger på Øyeren */
+let nesteH=0;
+function oppdaterAmb(G){const paa=lyd&&G.started&&!G.over;if(!amb){if(!paa||!ac||ac.state!=='running')return;amb=lagAmb();if(!amb)return}
+ const c=amb.c,t=c.currentTime,a=G.alarm||0,r=G.round||1;const ov=document.getElementById('ov');const dukk=ov&&ov.classList.contains('on')?.45:1;
+ const maal=paa?.55*dukk:0;amb.master.gain.setTargetAtTime(maal,t,.8);
+ const regnNiva=EP==='ep3'?0:.10+a*.012, vindNiva=EP==='ep3'?.55+a*.04+(r>=4?.1:0):.25+a*.03;
+ amb.regn.gain.setTargetAtTime(regnNiva,t,2);amb.vind.gain.setTargetAtTime(vindNiva,t,2);amb.uro.gain.setTargetAtTime(a>=5?.025+(a-5)*.006:0,t,3);
+ if(paa&&Date.now()>nesteH){if(nesteH)hendelse(amb);nesteH=Date.now()+(25+Math.random()*45)*1000}}
+setInterval(()=>{try{if(window.__G)oppdaterAmb(window.__G())}catch(e){}},1500);
+
 let forrige=null;
-FX.tick=(G)=>{oppdaterTicker(G);if(!G.started){forrige=null;return}
+FX.tick=(G)=>{oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
  const L=G.log||[];const n={alarm:G.alarm||0,siste:L[L.length-1]||'',cipher:!!(G.cipher&&G.round>=(window.bbcRound?bbcRound():99))};
  if(forrige){if(n.alarm>=3&&forrige.alarm<3)sirene();else if(n.alarm>forrige.alarm&&n.alarm>=5)sirene();
   if(n.siste!==forrige.siste){const i=L.lastIndexOf(forrige.siste);const ny=L.slice(i+1);if(ny.some(t=>/trikk/i.test(t)))klokke();if(ny.some(t=>/BBC|London/i.test(t)))knitring()}
