@@ -269,7 +269,7 @@ function ability(id){
 function solve(id,ans){
   if(G.solved)return;
   const v=String(ans||'').toLowerCase().replace(/[^a-zæøå]/g,''),s=name(G.safe).toLowerCase().replace(/[^a-zæøå]/g,'');
-  if(v.length>4&&s.includes(v)){G.solved=true;log(`BBC-meldingen er knekt! Trygt hus: ${name(G.safe)}.`);flash({who:'BBC',h:'Meldingen er knekt',p:`Trygt hus: ${name(G.safe)}. Få alle tre delene dit og send.`},8000);zoom(G.safe)}
+  if(v.length>4&&(s.includes(v)||v.includes(s))){G.solved=true;log(`BBC-meldingen er knekt! Trygt hus: ${name(G.safe)}.`);flash({who:'BBC',h:'Meldingen er knekt',p:`Trygt hus: ${name(G.safe)}. Få alle tre delene dit og send.`},8000);zoom(G.safe)}
   else send(id,{type:'msg',h:'Feil sted',p:'Det stemmer ikke med meldingen. Prøv en annen forskyvning.'});
   pushAll();
 }
