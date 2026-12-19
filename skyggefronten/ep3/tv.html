@@ -90,7 +90,7 @@ table.tog{width:100%;border-collapse:collapse;font-size:.9em}table.tog td,table.
    <div><div class="small">Funnet</div><div class="parts" id="parts"></div></div>
    <div id="bbc"></div>
    <div id="log"></div>
-   <div class="ctl"><button class="pri" id="bnext">Neste fase</button><button id="bpause">Pause</button><button id="bmap">Hele kartet</button><button id="blag">Kart</button><button id="blyd">Lyd</button><button id="bhjelp" onclick="FX.hjelp()">Hvordan spiller vi?</button><button class="fxfs" onclick="FX.fullskjerm()">Fullskjerm</button><button onclick="FX.arkiv()">Arkiv</button></div>
+   <div class="ctl"><button class="pri" id="bnext">Neste fase</button><button id="bpause">Pause</button><button id="bmap">Hele kartet</button><button id="blag">Kart</button><button id="blyd">Lyd</button><button id="bhjelp" onclick="FX.hjelp()">Hvordan spiller vi?</button><button class="fxfs" onclick="FX.fullskjerm()">Fullskjerm</button><button onclick="FX.arkiv()">Arkiv</button><button onclick="if(confirm('Starte et helt nytt spill? Dette spillet blir borte, og alle må skanne QR-koden på nytt.')){try{localStorage.removeItem('skyggefronten-ep3-tv-1');FX.nullstill()}catch(e){}location.reload()}">Nytt spill</button></div>
   </aside>
  </section>
  <div id="ov"><div class="box" id="ovbox"></div></div>
