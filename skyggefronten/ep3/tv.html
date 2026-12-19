@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyggefronten · Over grensen · TV</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1318;--panel:#141c24;--line:#2c3a46;--ink:#efe4c8;--dim:#8f9aa3;--amber:#e8a13a;--fire:#d9622b;--red:#b3322a;--green:#55765a;--blue:#4f97b5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;overflow:hidden}
+h1,h2,h3,.tw{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:0}
+#stage{position:fixed;inset:0;margin:auto;aspect-ratio:16/9;max-width:100vw;max-height:100vh;background:radial-gradient(120% 80% at 70% 0%,#1d2a36,#0e1318 60%);overflow:hidden;font-size:min(1.6vw,2.85vh)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+button{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:.4em;padding:.35em .8em;cursor:pointer}
+button.pri{background:var(--amber);color:#0e1318;border-color:var(--amber)}
+button[aria-pressed=true]{background:var(--ink);color:#0e1318;border-color:var(--ink)}
+.hidden{display:none!important}
+#lobby{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3em;padding:3em 4em;align-items:center}
+#lobby h1{font-size:3.4em;color:var(--amber);text-shadow:0 0 .6em rgba(232,161,58,.35);letter-spacing:.05em}
+#lobby .sub{font-family:"Special Elite",monospace;color:var(--dim);margin:.3em 0 1.2em;font-size:1.1em}
+#qr{background:#efe4c8;padding:.8em;border-radius:.4em;width:13em;height:13em}
+#qr svg{width:100%;height:100%}
+.code{font-family:"Special Elite",monospace;font-size:2.6em;letter-spacing:.2em;color:var(--amber)}
+.opts{display:grid;gap:.6em;margin:1em 0}
+.opts div{display:flex;gap:.4em;flex-wrap:wrap;align-items:center}
+.opts span{width:7em;color:var(--dim)}
+#plist{display:grid;gap:.3em;margin:.8em 0;min-height:4em}
+#plist div{border-bottom:1px solid var(--line);padding:.2em 0}
+#game{position:absolute;inset:0;display:grid;grid-template-columns:64% 36%}
+#map{position:relative;overflow:hidden}
+#map svg{width:100%;height:100%;display:block}
+#side{padding:1em 1.3em;display:flex;flex-direction:column;gap:.7em;border-left:2px solid var(--line);background:rgba(10,14,18,.55);min-height:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1em}
+.clock{font-family:"Special Elite",monospace;font-size:3.2em;line-height:1;color:var(--amber)}
+.small{font-size:.8em;color:var(--dim)}
+.timer{font-family:"Special Elite",monospace;font-size:1.8em;text-align:right}
+.timer.out{color:var(--red);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
+.phases{display:flex;gap:.3em}.phases div{flex:1;text-align:center;padding:.25em;border-bottom:3px solid var(--line);color:var(--dim);font-size:.9em}.phases div.on{border-color:var(--amber);color:var(--ink)}
+.meter{display:flex;gap:.15em}.meter i{flex:1;height:.8em;background:var(--line)}.meter i.on{background:var(--red)}
+.parts{display:flex;gap:.4em;flex-wrap:wrap}.parts span{border:2px dashed var(--line);border-radius:1em;padding:.1em .7em;font-size:.85em}.parts .got{border-style:solid;border-color:var(--green)}
+table.tog{width:100%;border-collapse:collapse;font-size:.9em}table.tog td,table.tog th{border-bottom:1px solid var(--line);padding:.15em .3em;text-align:left}table.tog th{color:var(--dim);font-weight:400}
+.cipher{font-family:"Special Elite",monospace;background:#efe4c8;color:#0e1318;padding:.5em .7em;border-radius:.2em;letter-spacing:.12em;font-size:1.05em}
+#log{flex:1;min-height:0;overflow:hidden;font-size:.8em;color:var(--dim);display:flex;flex-direction:column-reverse;gap:.15em}
+.ctl{display:flex;gap:.4em}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,11,.72);opacity:0;pointer-events:none;transition:opacity .5s}
+#ov.on{opacity:1}
+#ov.bilde{background:linear-gradient(rgba(5,8,11,.35),rgba(5,8,11,.55)),var(--bg-img) center/cover no-repeat}
+#ov.bilde .box{background:rgba(14,19,24,.82)}
+#ov .box{max-width:60%;background:var(--panel);border:2px solid #8a7350;border-radius:.4em;padding:1.4em 1.8em;text-align:center;box-shadow:0 0 3em rgba(0,0,0,.6)}
+#ov .who{color:#c9a46a;font-size:.9em}
+#ov h2{font-size:2em;margin:.2em 0;color:var(--amber)}
+#ov .die{font-family:"Special Elite",monospace;font-size:5em;color:var(--amber);text-shadow:0 0 .4em rgba(232,161,58,.5);line-height:1}
+#ov p{font-size:1.2em;margin:.4em 0 0}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,8,11,.9);text-align:center;padding:3em}
+#end h1{font-size:3.5em;color:var(--amber)}#end p{font-size:1.3em;max-width:42em}
+#status{position:absolute;left:.8em;bottom:.5em;font-size:.7em;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="stage">
+ <section id="lobby">
+  <div>
+   <img src="../ikon-192.png" alt="" style="width:5em;height:5em;border-radius:1em;margin-bottom:.6em"><h1>SKYGGEFRONTEN</h1>
+   <div class="sub">Østmarka · desember 1944 · Episode 3: Over grensen</div>
+   <p>Lokfører Henrik Strand er avslørt. Han, kona og den sju år gamle datteren må over grensa til Sverige før daggry. Skann koden med mobilen for å bli med.</p>
+   <div class="opts">
+    <div><span>Lengde</span><button data-o="len" data-v="60">60 min</button><button data-o="len" data-v="90">90 min</button><button data-o="len" data-v="120">120 min</button></div>
+    <div><span>Hjelp fra London</span><button data-o="hint" data-v="mange">Mange hint</button><button data-o="hint" data-v="noen">Noen hint</button><button data-o="hint" data-v="ingen">Ingen hint</button></div>
+   </div>
+   <div id="plist"></div>
+   <button class="pri" id="bstart" style="font-size:1.3em">Start oppdraget</button>
+  </div>
+  <div style="text-align:center">
+   <div id="qr" style="margin:0 auto"></div>
+   <p class="small" style="margin-top:.8em">Romkode</p>
+   <div class="code" id="code">····</div>
+   <p class="small" id="joinurl"></p>
+  </div>
+ </section>
+ <section id="game" class="hidden">
+  <div id="map"></div>
+  <aside id="side">
+   <div class="top"><div><div class="clock" id="clock">18.00</div><div class="small" id="round"></div></div><div class="timer" id="timer">9:00</div></div>
+   <div class="phases" id="phases"><div>London</div><div>Agenter</div><div>Tyskere</div></div>
+   <div><div class="small">Alarm <b id="alarmn">0</b> av 10</div><div class="meter" id="meter"></div></div>
+   <div><div class="small">Familien Strand</div><div id="fam"></div></div>
+   <div><div class="small">Funnet</div><div class="parts" id="parts"></div></div>
+   <div id="bbc"></div>
+   <div id="log"></div>
+   <div class="ctl"><button class="pri" id="bnext">Neste fase</button><button id="bpause">Pause</button><button id="bmap">Hele kartet</button></div>
+  </aside>
+ </section>
+ <div id="ov"><div class="box" id="ovbox"></div></div>
+ <div id="end" class="hidden"></div>
+ <div class="grain"></div>
+ <div id="status">Kobler til …</div>
+</div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="kartdata3.js"></script>
+<script src="spill3.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const {K,ROLES,ITEMS,MARKA,CALLS,SVAR,CARDS,caesar,d6,shuffle,routes,path,hundPath,VIA,name}=SF;
+const KEY='skyggefronten-ep3-tv-1';
+let SAVED=null;try{SAVED=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const code=(SAVED&&SAVED.code)||Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
+let G=(SAVED&&SAVED.G)||{started:false,opts:{len:90,hint:'noen'},players:{}};
+const conns={};
+function save(){try{localStorage.setItem(KEY,JSON.stringify({code,G}))}catch(e){}}
+const norm=s=>String(s||'').toUpperCase().replace(/[^A-ZÆØÅ]/g,'');
+const inMarka=k=>MARKA.includes(k);
+const skog=k=>inMarka(k)||k==='SKU';
+
+/* ---------- oppsett ---------- */
+function hh(r){return String((G.startHour+r-1)%24).padStart(2,'0')+'.00'}
+const hour=()=>(G.startHour+G.round-1)%24;
+function log(t){G.log.push((G.started?hh(G.round)+' · ':'')+t);if(G.log.length>60)G.log.shift()}
+function startGame(){
+  if(!Object.keys(G.players).length){flash({h:'Ingen spillere ennå',p:'Skann QR-koden med mobilen først.'});return}
+  const kort=G.opts.len===60;const rounds=kort?8:12;
+  const call=CALLS[Math.floor(Math.random()*CALLS.length)];
+  const svar=SVAR[Math.floor(Math.random()*SVAR.length)];
+  const shift=d6();const plain=`LOSEN SPØR OM VÆRET SVAR ${svar}`;
+  const cont=shuffle([...ITEMS,'Tom','Felle']);const drops={};K.drops.forEach((k,i)=>drops[k]={c:cont[i],s:false});
+  Object.assign(G,{started:true,rounds,startHour:kort?22:18,round:1,phase:0,alarm:0,secsPer:Math.round(G.opts.len*60/rounds),call,svar,shift,plain,cipher:caesar(plain,shift),solved:false,
+    drops,fam:{pos:kort?'BOL':'VAL',moves:0,moved:false,losen:false,hidden:false,safe:false,caught:false},losenRound:null,losenDelay:0,losenMet:false,husly:false,
+    spor:[],tick:0,hund:null,pat:'BRY',deck:shuffle(CARDS.map((_,i)=>i)),over:null,flags:{},log:[],running:false});
+  G.losenRound=Math.max(1,21-G.startHour+1);if(kort)G.losenRound=1;
+  G.secs=G.secsPer;
+  const ids=Object.keys(G.players);const roles=shuffle(ROLES).slice(0,Math.max(ids.length,1));
+  ids.forEach((id,i)=>{const r=roles[i%roles.length];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:kort?'BOL':r.start,items:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}})});
+  log(`Oppdraget starter. Kallesignal ${call[0]}.`);
+  save();render();pushAll();
+  flash({who:'London',h:'Ordre: Over grensen',p:`Strand er brent. Få familien til Sverige før kl. 06.00. Losen venter ved Skullerud og vil se den halve fyrstikkesken og høre svaret fra BBC-meldingen. Kallesignal: ${call[0]}.`},10000);
+}
+const losenHere=()=>G.round>=G.losenRound+G.losenDelay;
+
+/* ---------- regler ---------- */
+const P=id=>G.players[id];
+function lim(zone){if(zone==='r')return 3;if(zone==='y')return G.alarm>=3?3:2;return 1}
+function drawCard(id){
+  const p=P(id);if(!p||p.drew||!G.deck.length)return;p.drew=true;
+  const c=CARDS[G.deck.shift()];
+  if(c.t==='Hemmelig'){p.cards.push(c.n);log(`${p.role} trakk et hemmelig kort.`);send(id,{type:'card',c,extra:''});}
+  else{log(`Kort: ${c.n}.`);flash({who:'Hendelseskort',h:c.n,p:c.x},8000);}
+  cardFx(c,id);
+}
+function cardFx(c,id){
+  const p=P(id);
+  switch(c.fx){
+    case 'sno':G.spor=[];break;
+    case 'mane':G.flags.mane=G.round;break;
+    case 'kulde':G.fam.moves=3;break;
+    case 'hyl':G.flags.hyl=G.round;break;
+    case 'bekk':p.fl.bekk=true;break;
+    case 'lastebil':p.fl.lastebil=true;break;
+    case 'fyrstikk':p.items.push('Halv fyrstikkeske');break;
+    case 'ski':p.fl.ski=true;break;
+    case 'nabo':{const r=d6();if(r<=3){setAlarm(G.alarm+2,'nabokjerringa ringte');send(id,{type:'msg',h:'Hun ringer',p:`Du kastet ${r}. Alarmen stiger med 2.`})}else send(id,{type:'msg',h:'Hun tier',p:`Du kastet ${r}. Gardinet glir igjen.`});break}
+    case 'melk':p.items.push('Varm melk');break;
+    case 'losen':if(!losenHere())G.losenDelay++;break;
+    case 'grense':G.flags.grense=true;break;
+  }
+}
+function fate(id,r){if(r===1||r===6)drawCard(id)}
+function kontroll(id,zone,why,limit,fam,who){
+  const p=P(id);if(!p||p.arrested)return;
+  const r=d6();const L=limit||lim(zone);
+  if(r>L){log(`${p.role}: kontrollkast ${r}, fri passasje.`);send(id,{type:'roll',r,h:'Fri passasje',p:why?`${why}. Ingen stopper dere.`:'Ingen stopper dere.'});fate(id,r);return}
+  log(`${p.role}: kontrollkast ${r} – kontroll!`);fate(id,r);
+  p.avhor=who||'soldat';p.famStake=!!fam;
+  flash({who:who==='grense'?'Grensepatruljen':'Kontrollpost',h:`Halt! ${p.role} blir stanset${fam?' sammen med familien':''}`,die:r,p:`${why?why+'. ':''}Avhøret skjer på mobilen.`},6000);
+  send(id,{type:'avhor',who:p.avhor,r,why:why||''});
+}
+function avhorRes(id,ok){
+  const p=P(id);if(!p||!p.avhor)return;const fam=p.famStake;p.avhor=false;p.famStake=false;
+  if(p.pendingSVE){p.pendingSVE=false;const r=ok?0:d6();if(ok||r>=4){G.fam.safe=true;if(!ok)setAlarm(G.alarm+1,'løp over grensa');pushAll();return grensa(id)}arrest(id,`terning ${r} ved grensa`);if(!famVakter().length)famTatt();return pushAll()}
+  if(ok){log(`${p.role} bløffet seg forbi.`);flash({who:'Kontroll',h:'Sluppet videre',p:fam?'Soldaten ser på barnet og vinker dem videre.':`${p.role} får papirene tilbake.`},4500);if(fam&&G.hund===G.fam.pos){setAlarm(G.alarm+1,'hunden ble trukket bort');G.hund='SKU'}return pushAll()}
+  const r=d6();
+  if(r>=4){setAlarm(G.alarm+1,`${p.role} slapp unna`);flash({who:'Kontroll',h:'Flukt!',die:r,p:`${fam?'Dere løper inn i mørket med familien.':`${p.role} river seg løs.`} Alarm +1.`},5000);send(id,{type:'roll',r,h:'Dere slapp unna',p:'Alarmen stiger med 1.'});if(fam&&G.hund===G.fam.pos)G.hund='SKU';return pushAll()}
+  arrest(id,`terning ${r}`);
+  if(fam&&G.fam.pos===p.pos&&!Object.values(G.players).some(q=>!q.arrested&&q.pos===G.fam.pos))famTatt();
+  pushAll();
+}
+function famTatt(){if(G.fam.caught||G.fam.safe)return;G.fam.caught=true;log('Familien Strand er tatt.');end('Familien er tatt','Familien Strand ble stoppet og ført tilbake til byen. London er taus.')}
+function arrest(id,why){
+  const p=P(id);p.arrested=true;p.items=[];log(`${p.role} arrestert (${why}).`);
+  flash({who:'Sipo',h:`${p.role} er arrestert`,p:'Ført til Møllergata 19.'},6000);
+  send(id,{type:'msg',h:'Arrestert',p:'Du sitter i Møllergata 19. Hver London-fase kan du prøve å smugle ut en beskjed (terning 6).'});
+  if(Object.values(G.players).every(x=>x.arrested))end('Hele cellen er tatt','Alle sitter i Møllergata 19. Familien Strand kommer seg ikke videre.');
+}
+function setAlarm(v,why){
+  const o=G.alarm;G.alarm=Math.max(0,Math.min(10,v));if(G.alarm!==o)log(`Alarm ${o} → ${G.alarm}${why?' ('+why+')':''}.`);
+  if(o<3&&G.alarm>=3)flash({who:'Alarm 3',h:'Flere patruljer',p:'Gul sone kontrolleres nå på 1–3. Hundepatruljen er på vei til Skullerud.'},5000);
+  if(o<5&&G.alarm>=5)flash({who:'Alarm 5',h:'Jakten trappes opp',p:'Hundepatruljen flytter ett ekstra felt hver runde.'},5000);
+  if(G.alarm>=10)end('Cellen er sprengt','Alarmen nådde 10. Tyskerne stenger alle veier, og familien kommer seg ikke ut.');
+}
+function leggSpor(k,p){if(p&&p.fl.bekk){p.fl.bekk=false;return}G.tick++;G.spor=G.spor.filter(s=>s.n!==k);G.spor.push({n:k,t:G.tick})}
+function move(id,to,via,withFam){
+  const p=P(id);if(!p||p.arrested||p.avhor)return;
+  if(G.phase!==1)return send(id,{type:'msg',h:'Vent',p:'Du kan bare flytte i agentfasen.'});
+  const extra=(p.role==='Spurven'&&!p.ability&&via==='gate')||p.fl.ski;
+  if(p.moved&&!extra)return send(id,{type:'msg',h:'Allerede flyttet',p:'Du har brukt flyttingen din denne runden.'});
+  if(!routes(p.pos).some(r=>r.to===to&&r.via===via))return send(id,{type:'msg',h:'Ikke mulig',p:'Den ruta går ikke derfra.'});
+  const F=G.fam;let fam=!!withFam&&F.pos===p.pos&&!F.caught&&!F.safe;
+  if(to==='SVE'&&!fam)return send(id,{type:'msg',h:'Ikke uten familien',p:'Grensa krysser du sammen med familien.'});
+  if(withFam&&!fam)return send(id,{type:'msg',h:'Familien er ikke her',p:'Du må stå på samme sted som familien for å ta dem med.'});
+  if(fam&&F.moved)return send(id,{type:'msg',h:'Familien har gått',p:'Familien har allerede flyttet denne runden.'});
+  if(fam&&(skog(to)&&(inMarka(to)||inMarka(p.pos)))&&!F.losen)return send(id,{type:'msg',h:'Uten losen?',p:'Familien finner ikke veien i skogen uten grenselosen.'});
+  if(fam&&F.moves>=3){if(p.items.includes('Varm melk')){p.items.splice(p.items.indexOf('Varm melk'),1);F.moves=2;send(id,{type:'msg',h:'Varm melk',p:'Liv drikker og orker litt til.'})}else return send(id,{type:'msg',h:'Liv må hvile',p:'Liv er for sliten. Familien må hvile én runde, eller få husly hos bonden på Vangen.'})}
+  if(p.moved){if(p.fl.ski)p.fl.ski=false;else p.ability=true}
+  const from=p.pos;p.pos=to;p.moved=true;p.hidden=false;
+  if(fam){F.pos=to;F.moves++;F.moved=true;F.hidden=false;if(to==='SKU'&&G.losenMet)F.losen=true}
+  log(`${p.role}${fam?' og familien':''}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
+  flash({img:via,who:VIA[via],h:`${p.role}${fam?' og familien':''} → ${name(to)}`},3500);
+  if(to==='SVE'){
+    const r=d6(),L=G.flags.grense?3:2;
+    if(r>L){F.safe=true;send(id,{type:'roll',r,h:'Over grensa',p:'Ingen patrulje i sikte.'});pushAll();return grensa(id)}
+    p.avhor='grense';p.famStake=true;p.pendingSVE=true;log(`Grensepatruljen stanser ${p.role} og familien (terning ${r}).`);
+    flash({who:'Grensepatruljen',h:'Halt! Ved riksgrensa',die:r,p:'Avhøret skjer på mobilen. Sverige er bare noen meter unna.'},6000);
+    send(id,{type:'avhor',who:'grense',r,why:'Grensepatruljen ved riksgrensa'});return pushAll();
+  }
+  const z=K.nodes[to].z;const fri=fam&&p.fl.lastebil;if(fri)p.fl.lastebil=false;
+  const papir=p.items.includes('Reisepapirer');
+  if(via==='sti'){leggSpor(to,p);send(id,{type:'msg',h:name(to),p:'Dere går i snøen. Sporene ligger bak dere.'})}
+  else if(via==='trikk'){
+    if(p.role==='Lokføreren'&&!p.fl.lok){p.fl.lok=true;send(id,{type:'msg',h:'Fyrbøterens snarvei',p:'Konduktøren kjenner deg. Ingen kontroll denne gangen.'})}
+    else if(fri)send(id,{type:'msg',h:'Lastebilen',p:'Dere kommer fram uten kontroll.'});
+    else kontroll(id,z,'Kontroll på trikken',fam&&!papir?3:null,fam);
+  }
+  else if(via==='vei'){if(fri)send(id,{type:'msg',h:'Lastebilen',p:'Dere sitter på lasset uten kontroll.'});else kontroll(id,'g','Patrulje på skogsveien',fam&&!papir?2:1,fam,'grense')}
+  else if(via==='baat'){const r=d6();if(r===1&&!(p.role==='Smeden'&&!p.ability)){setAlarm(G.alarm+2,'båten ble sett');flash({who:'Øyeren',h:'Båten er sett!',die:r,p:'En lyskaster sveiper over vannet. Alarm +2.'},6000);kontroll(id,'r','Båten ble sett fra land',3,fam,'grense')}else{if(r===1)p.ability=true;send(id,{type:'roll',r,h:'Over Øyeren',p:'Årene knirker, men ingen hører dere.'});fate(id,r)}}
+  else if(via==='bak'){const r=d6();if(r===1){setAlarm(G.alarm+1,'lyd i bakgården');send(id,{type:'roll',r,h:'En hund gjør',p:'Et vindu går opp. Alarm +1.'});drawCard(id)}else{send(id,{type:'roll',r,h:'Stille',p:'Dere glir gjennom bakgården.'});fate(id,r)}}
+  else if(via==='gate'&&z==='r'&&!fri)kontroll(id,'r',`Kontroll ved ${name(to)}`,fam&&!papir?3:null,fam);
+  else send(id,{type:'msg',h:name(to),p:'Dere er fremme.'});
+  pushAll();
+}
+function grensa(id){
+  const p=P(id);log('Familien Strand er over grensa!');
+  const arr=Object.values(G.players).filter(x=>x.arrested).length;
+  flash({who:'Riksgrensa',h:'Over grensa!',p:'Liv sover på ryggen til faren sin. En svensk grensevakt viser vei til en varm stue.'},8000);
+  end(arr?'Delvis seier':'Full seier',arr?`Familien Strand er i Sverige kl. ${hh(G.round)}, men ${arr} av cellen sitter i Møllergata 19.`:`Familien Strand er i Sverige kl. ${hh(G.round)}, og hele cellen kom seg hjem. Godt arbeid, ${G.call[0]}.`);
+}
+function act(id,what,arg){
+  const p=P(id);if(!p||p.arrested||p.avhor)return;
+  if(G.phase!==1)return send(id,{type:'msg',h:'Vent',p:'Handlinger gjøres i agentfasen.'});
+  if(what==='solve')return solve(id,arg);
+  if(what==='give')return give(id,arg);
+  if(what==='ability')return ability(id);
+  if(p.acted)return send(id,{type:'msg',h:'Allerede handlet',p:'Du har brukt handlingen din denne runden.'});
+  if(what==='search'){
+    const d=G.drops[p.pos];if(!d)return send(id,{type:'msg',h:'Ingen dropboks her',p:'Dropboksene ligger på stedene merket med rute på kartet.'});
+    if(d.s)return send(id,{type:'msg',h:'Allerede tømt',p:'Noen har vært her før deg.'});
+    p.acted=true;d.s=true;const r=d6();
+    if(ITEMS.includes(d.c)){p.items.push(d.c);log(`${p.role} fant ${d.c.toLowerCase()} ved ${name(p.pos)}!`);flash({who:name(p.pos),h:`Funnet: ${d.c}`,die:r,p:d.c==='Reisepapirer'?'Med papirene slipper familien lettere gjennom kontrollene.':'Kjennetegnet til losen.'},6000);send(id,{type:'roll',r,h:`Du fant ${d.c.toLowerCase()}`,p:'Du bærer det nå.'})}
+    else if(d.c==='Tom'){log(`Tom dropboks ved ${name(p.pos)}.`);send(id,{type:'roll',r,h:'Tomt',p:'Gjemmestedet er tomt.'})}
+    else{log(`Felle ved ${name(p.pos)}!`);setAlarm(G.alarm+2,'felle');send(id,{type:'roll',r,h:'Felle!',p:'En mann i lang frakk trer ut av porten. Alarm +2.'});kontroll(id,'r','Felle ved dropboksen')}
+    fate(id,r);return pushAll();
+  }
+  if(what==='losen'){
+    if(p.pos!=='SKU')return send(id,{type:'msg',h:'Ikke her',p:'Losen venter ved Skullerud.'});
+    if(!losenHere())return send(id,{type:'msg',h:'Ingen her',p:'Losen er ikke kommet ennå.'});
+    if(G.losenMet)return send(id,{type:'msg',h:'Losen',p:'Losen er allerede med dere.'});
+    if(!p.items.includes('Halv fyrstikkeske'))return send(id,{type:'msg',h:'Losen ser vekk',p:'Han vil se kjennetegnet: den halve fyrstikkesken.'});
+    if(!G.solved)return send(id,{type:'msg',h:'Losen venter',p:'Han ser på fyrstikkesken og venter på svaret. Knekk BBC-meldingen først.'});
+    p.acted=true;G.losenMet=true;if(G.fam.pos==='SKU')G.fam.losen=true;
+    log('Grenselosen er med cellen.');flash({who:'Skullerud',h:'Losen er med',p:'«Følg meg. Gå der jeg går, og snakk ikke.»'},7000);return pushAll();
+  }
+  if(what==='visk'){p.acted=true;const f=G.spor.length;G.spor=G.spor.filter(s=>s.n!==p.pos);log(`${p.role} visket ut sporene ved ${name(p.pos)}.`);send(id,{type:'msg',h:'Sporene er borte',p:G.spor.length<f?'Du dro en grankvist over snøen.':'Det var ingen spor her.'});return pushAll()}
+  if(what==='husly'){
+    if(p.pos!=='VAN'||G.fam.pos!=='VAN')return send(id,{type:'msg',h:'Ikke her',p:'Du og familien må stå på Vangen.'});
+    if(G.husly)return send(id,{type:'msg',h:'Bonden',p:'«Nei, nå må dere gå.»'});
+    p.acted=true;G.husly=true;G.fam.moves=0;G.fam.hidden=true;log('Bonden på Vangen gir familien husly.');
+    flash({who:'Vangen',h:'Husly',p:'Varm melk og en time i fjøset. Liv sovner med en gang.'},6000);return pushAll();
+  }
+  if(what==='hide'){
+    if(G.flags.mane===G.round)return send(id,{type:'msg',h:'Måneskinn',p:'Det er for lyst til å gjemme seg nå.'});
+    p.acted=true;p.hidden=true;if(G.fam.pos===p.pos)G.fam.hidden=true;log(`${p.role} gjemmer seg${G.fam.pos===p.pos?' med familien':''}.`);send(id,{type:'msg',h:'Dere gjemmer dere',p:'Patruljene ser dere ikke i tyskernes trekk.'});return pushAll();
+  }
+}
+function give(id,arg){
+  const p=P(id),q=P(arg&&arg.to);if(!q||q.arrested||!p.items.includes(arg.item))return;
+  if(q.pos!==p.pos)return send(id,{type:'msg',h:'For langt unna',p:'Dere må stå på samme sted.'});
+  p.items.splice(p.items.indexOf(arg.item),1);q.items.push(arg.item);log(`${p.role} ga ${arg.item.toLowerCase()} til ${q.role}.`);
+  send(arg.to,{type:'msg',h:`Du fikk ${arg.item.toLowerCase()}`,p:`Fra ${p.role}.`});pushAll();
+}
+function ability(id){
+  const p=P(id);if(p.ability)return;
+  if(p.role==='Telegrafen'){p.ability=true;send(id,{type:'msg',h:'Sentralbordet',p:`Patruljebilen står ved ${name(G.pat)}. Hundepatruljen: ${G.hund?name(G.hund):'ikke ute ennå'}.`});return pushAll()}
+  if(p.role==='Fiolinen'){p.ability=true;send(id,{type:'msg',h:'Ekstra hint',p:`London hvisker: forskyvningen er ${G.shift}.`});return pushAll()}
+  if(p.role==='Bibliotekaren'){p.ability=true;G.spor=G.spor.filter(s=>s.n!==p.pos);log(`Bibliotekaren visket ut sporene ved ${name(p.pos)}.`);send(id,{type:'msg',h:'Sporene er borte',p:'Du kjenner triksene fra turene dine.'});return pushAll()}
+  send(id,{type:'msg',h:p.role,p:p.f});
+}
+function solve(id,ans){
+  if(G.solved)return;
+  const v=norm(ans),s=norm(G.svar);
+  if(v.length>6&&(s.includes(v)||v.includes(s))){G.solved=true;log('BBC-meldingen er knekt. Cellen har svaret til losen.');flash({who:'BBC',h:'Meldingen er knekt',p:'Cellen kan svaret som losen vil høre.'},7000)}
+  else send(id,{type:'msg',h:'Feil',p:'Det stemmer ikke med meldingen. Prøv en annen forskyvning.'});
+  pushAll();
+}
+function famVakter(){return Object.keys(G.players).filter(i=>{const q=P(i);return !q.arrested&&q.pos===G.fam.pos&&!q.avhor})}
+function moteFamilie(kilde){
+  if(G.fam.hidden||G.fam.safe||G.fam.caught)return;
+  const v=famVakter();
+  if(!v.length){flash({who:kilde,h:'Familien er funnet',p:'Ingen fra cellen var hos dem.'},6000);return famTatt()}
+  kontroll(v[0],'r',kilde==='Hundepatruljen'?'Hundepatruljen har funnet dere':'Patruljebilen stopper ved familien',6,true,kilde==='Hundepatruljen'?'grense':'soldat');
+}
+function german(){
+  const F=G.fam;
+  // patruljebilen i byen
+  if(!skog(F.pos)){let r=d6(),st=r<=2?0:r<=4?1:2;const pth=path(G.pat,F.pos);for(let i=0;i<st&&pth.length;i++)G.pat=pth.shift();log(`Patruljebilen: terning ${r}, står ved ${name(G.pat)}.`);
+    if(G.pat===F.pos)moteFamilie('Patruljebilen');}
+  else if(G.pat!=='SKU'){const pth=path(G.pat,'SKU');if(pth.length)G.pat=pth.shift()}
+  Object.keys(G.players).forEach(i=>{const p=P(i);if(p.pos===G.pat&&!p.arrested&&!p.hidden&&!p.avhor&&p.pos!==F.pos)kontroll(i,'r','Patruljebilen stopper ved deg')});
+  // hundepatruljen
+  if(!G.hund&&(G.alarm>=3||hour()===23||(hour()>=0&&hour()<6))){G.hund='SKU';log('Hundepatruljen er ved Skullerud.');flash({who:'Hundepatruljen',h:'Hundene er sluppet',p:'En patrulje med hund har kommet til Skullerud. Den følger det nyeste sporet i snøen.'},6000)}
+  else if(G.hund){
+    let r=d6(),st=r<=2?0:r<=4?1:2;if(G.alarm>=5)st++;if(G.flags.hyl===G.round)st++;
+    let moved=0;
+    for(let i=0;i<st;i++){
+      const tgt=G.spor.length?G.spor.reduce((a,b)=>b.t>a.t?b:a).n:null;
+      if(!tgt||tgt===G.hund)break;const pth=hundPath(G.hund,tgt);if(!pth.length)break;
+      G.hund=pth[0];moved++;G.spor=G.spor.filter(s=>s.n!==G.hund);
+      if(G.hund===F.pos&&!F.hidden)break;
+    }
+    log(`Hundepatruljen: terning ${r}, ${moved?'følger sporet til '+name(G.hund):'står og snuser'}.`);
+    flash({who:'Tyskernes trekk',h:moved?`Hundepatruljen ved ${name(G.hund)}`:'Hundepatruljen står og snuser',die:r,p:''},5000);zoom(G.hund);
+    if(G.hund===F.pos)moteFamilie('Hundepatruljen');
+  } else flash({who:'Tyskernes trekk',h:`Patruljebilen ved ${name(G.pat)}`,p:''},4000);
+  setTimeout(newRound,5500);
+}
+function newRound(){
+  if(G.over)return;
+  if(G.round>=G.rounds){if(!G.fam.safe)end('Daggry','Klokka er 06.00, og familien er fortsatt på norsk side. Oppdraget mislyktes.');return}
+  G.round++;G.phase=0;G.secs=G.secsPer;G.running=false;
+  if(!G.fam.moved)G.fam.moves=0;G.fam.moved=false;G.fam.hidden=false;
+  Object.values(G.players).forEach(p=>{p.moved=false;p.acted=false;p.drew=false;p.hidden=false;p.fl.ski=false;if(p.arrested&&d6()===6)p.fl.smugle=true});
+  log(`Klokka er ${hh(G.round)}.`);
+  if(hour()>=3&&hour()<6)setAlarm(G.alarm+1,'natten går');
+  if(G.round===G.losenRound+G.losenDelay)flash({who:'Skullerud',h:'Losen er kommet',p:'En ung mann med øks på skulderen venter i skogkanten ved Skullerud.'},6000);
+  else if(G.round===bbcRound())flash({who:'BBC',h:'Her er London',p:'Noen personlige meldinger … Kodemeldingen med svaret til losen står på skjermen.'},7000);
+  else flash({who:'London',h:`Klokka er ${hh(G.round)}`,p:'Ny runde. Hver agent: én flytting og én handling.'},4000);
+  save();render();pushAll();
+}
+const bbcRound=()=>G.rounds===8?1:2;
+function nextPhase(){
+  if(!G.started||G.over)return;
+  if(Object.values(G.players).some(p=>p.avhor))return flash({who:'Vent',h:'Et avhør pågår',p:'Fullfør avhøret på mobilen først.'},3000);
+  if(G.phase===0){G.phase=1;G.running=true}
+  else if(G.phase===1){G.phase=2;G.running=false;german()}
+  save();render();pushAll();
+}
+function end(h,p){if(G.over)return;G.over={h,p};G.running=false;log(h+'.');save();render();pushAll()}
+
+/* ---------- visning ---------- */
+let curVB='0 0 1600 1150';
+function mapSvg(){
+  const n=K.nodes;let s=`<svg id="svg" viewBox="${curVB}" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="tre" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23 8 L31 26 L15 26 Z" fill="#1a2a22"/><rect x="21.5" y="26" width="3" height="6" fill="#1a2a22"/></pattern></defs><rect width="1600" height="1150" fill="#121a22"/>`;
+  s+=`<path d="M640 560 C760 520 980 560 1150 600 C1200 760 1180 1000 1150 1150 L620 1150 C640 980 600 760 640 560 Z" fill="url(#tre)" opacity=".9"/><text x="900" y="1100" text-anchor="middle" font-family="Georgia" font-size="30" fill="#3b5446" font-style="italic" letter-spacing="10">ØSTMARKA</text>`;
+  s+=`<path d="M1260 760 C1300 640 1290 520 1330 420 C1350 360 1400 330 1380 300 C1330 330 1280 400 1250 480 C1220 560 1200 680 1220 780 Z" fill="#0f2633"/><path d="M1380 0 C1420 120 1470 180 1600 260" stroke="#efe4c8" stroke-width="3" stroke-dasharray="14 10" fill="none" opacity=".6"/>`;
+  const L=(a,b,st)=>`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
+  K.gate.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3"'));
+  K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"'));
+  K.vei.forEach(([a,b])=>s+=L(a,b,'stroke="#c9b48a" stroke-width="7"')+L(a,b,'stroke="#121a22" stroke-width="2"'));
+  K.sti.forEach(([a,b])=>s+=L(a,b,'stroke="#efe4c8" stroke-width="3" stroke-dasharray="10 7"'));
+  K.baat.forEach(([a,b])=>s+=L(a,b,'stroke="#4f97b5" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"'));
+  K.trikk.forEach(([a,b])=>s+=L(a,b,'stroke="#d9622b" stroke-width="9" opacity=".9"')+L(a,b,'stroke="#121a22" stroke-width="2" stroke-dasharray="10 10"'));
+  const col={r:'#b3322a',y:'#e8a13a',g:'#55765a'};
+  const maxT=G.spor&&G.spor.length?Math.max(...G.spor.map(x=>x.t)):0;
+  for(const [k,v] of Object.entries(n)){
+    if(K.drops.includes(k)){const d=G.drops&&G.drops[k];s+=`<rect x="${v.x-38}" y="${v.y-38}" width="76" height="76" fill="none" stroke="${d&&d.s?'#3d4a55':'#e8a13a'}" stroke-width="2.5" stroke-dasharray="6 4" transform="rotate(45 ${v.x} ${v.y})"/>`}
+    const sp=G.spor&&G.spor.find(x=>x.n===k);if(sp){const o=sp.t===maxT?1:.55;for(let i=0;i<4;i++)s+=`<ellipse cx="${v.x-44+i*9}" cy="${v.y+34-(i%2)*8}" rx="3.5" ry="6" fill="#efe4c8" opacity="${o}"/>`}
+    s+=`<circle cx="${v.x}" cy="${v.y}" r="${k==='SVE'?34:27}" fill="${col[v.z]}" stroke="${k==='SVE'?'#efe4c8':'#0a0f14'}" stroke-width="3"/><text x="${v.x}" y="${v.y-40}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="21" fill="#efe4c8" stroke="#121a22" stroke-width="6" paint-order="stroke">${esc(v.n)}</text>`;
+  }
+  if(G.fam){const v=n[G.fam.pos];s+=`<g transform="translate(${v.x-36} ${v.y-8})"><rect x="-22" y="-16" width="44" height="32" rx="6" fill="${G.fam.caught?'#555':'#e8a13a'}" stroke="#0a0f14" stroke-width="3"/><text x="0" y="7" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="18" fill="#0e1318">FAM</text></g>`;
+    const lv=G.fam.losen?n[G.fam.pos]:(G.started&&losenHere()?n.SKU:null);if(lv)s+=`<g transform="translate(${lv.x-36} ${lv.y+26})"><rect x="-20" y="-12" width="40" height="24" rx="5" fill="#55765a" stroke="#efe4c8" stroke-width="2"/><text y="5" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="13" fill="#efe4c8">LOS</text></g>`}
+  const at={};Object.values(G.players||{}).forEach(p=>{if(!p.pos||p.arrested)return;(at[p.pos]=at[p.pos]||[]).push(p)});
+  for(const [k,ps] of Object.entries(at)){const v=n[k];ps.forEach((p,i)=>{const a=(i/ps.length)*Math.PI*2-Math.PI/2,x=v.x+Math.cos(a)*(ps.length>1?20:0),y=v.y+Math.sin(a)*(ps.length>1?20:0);
+    s+=`<g><circle cx="${x}" cy="${y}" r="17" fill="#efe4c8" stroke="#0a0f14" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">${esc((p.role||p.name||'?')[0])}</text></g>`})}
+  if(G.pat){const v=n[G.pat];s+=`<g transform="translate(${v.x+30} ${v.y+18})"><rect x="-28" y="-14" width="56" height="28" rx="6" fill="#b3322a" stroke="#0a0f14" stroke-width="3"/><text x="0" y="6" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="14" fill="#efe4c8">PATR</text></g>`}
+  if(G.hund){const v=n[G.hund];s+=`<g transform="translate(${v.x+30} ${v.y-22})"><rect x="-28" y="-14" width="56" height="28" rx="6" fill="#6b1d18" stroke="#efe4c8" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="14" fill="#efe4c8">HUND</text></g>`}
+  return s+'</svg>';
+}
+let zoomT=null;
+function zoom(k){const svg=$('svg');if(!svg)return;const v=K.nodes[k];if(!v)return;curVB=`${v.x-300} ${v.y-215} 600 430`;svg.setAttribute('viewBox',curVB);clearTimeout(zoomT);zoomT=setTimeout(fullMap,9000)}
+function fullMap(){curVB='0 0 1600 1150';const s=$('svg');s&&s.setAttribute('viewBox',curVB)}
+let ovT=null;
+const B1='https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-',B2='https://cdn.aituber.app/b4916df5-1a68-4b52-81c4-bd117328f327/image-fal-',
+  C1='https://cdn.aituber.app/b9ce6ef0-6398-492b-a2b3-e3476dfe7b08/image-fal-',C2='https://cdn.aituber.app/90eb61be-ec21-479b-b8b0-c55ac38fb5fd/image-fal-';
+const BILDE={kontroll:B1+'1797680257934-0.jpg',dropboks:B1+'1797680257964-2.jpg',bak:B1+'1797680270511-7.jpg',mollergata:B1+'1797680253530-8.jpg',patrulje:B2+'1797687436314-11.jpg',
+  kjeller:C1+'1797689381104-0.jpg',losen:C1+'1797689382296-1.jpg',hund:C1+'1797689381048-2.jpg',trikk:C1+'1797689381703-3.jpg',
+  sti:C2+'1797689515119-0.jpg',bonde:C2+'1797689530950-2.jpg',baat:C2+'1797689519969-4.jpg',grensa:C2+'1797689515676-6.jpg',vei:C2+'1797689574567-1.jpg'};
+Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
+function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';
+  if(w==='Kontrollpost'||w==='Kontroll')return BILDE.kontroll;if(w==='Grensepatruljen'||w==='Hundepatruljen'||/Hundepatruljen/.test(h))return BILDE.hund;if(w==='Sipo')return BILDE.mollergata;
+  if(/^Funnet/.test(h))return BILDE.dropboks;if(w==='Skullerud')return BILDE.losen;if(w==='Vangen')return BILDE.bonde;if(w==='Øyeren')return BILDE.baat;if(w==='Riksgrensa')return BILDE.grensa;
+  if(/Ordre: Over grensen/.test(h))return BILDE.kjeller;if(w==='Tyskernes trekk')return BILDE.patrulje;return null}
+function flash(o,ms){const im=velgBilde(o);$('ov').classList.toggle('bilde',!!im);if(im)$('ov').style.setProperty('--bg-img',`url("${im}")`);$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
+function livTekst(){const m=G.fam.moves;return G.fam.safe?'trygg i Sverige':G.fam.caught?'tatt':m>=3?'utslitt, må hvile':m===2?'sliten':'redd, men orker å gå'}
+function render(){
+  $('lobby').classList.toggle('hidden',!!G.started);$('game').classList.toggle('hidden',!G.started);
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(G.opts[b.dataset.o])===b.dataset.v));
+  $('plist').innerHTML=Object.values(G.players).map(p=>`<div>${esc(p.name)}${conns[p.id]&&conns[p.id].open?'':' <span class="small">(frakoblet)</span>'}</div>`).join('')||'<div class="small">Ingen spillere ennå.</div>';
+  if(!G.started)return;
+  $('map').innerHTML=mapSvg();
+  $('clock').textContent=hh(G.round);$('round').textContent=`Runde ${G.round} av ${G.rounds} · daggry kl. 06.00`;
+  [...$('phases').children].forEach((d,i)=>d.classList.toggle('on',i===G.phase));
+  $('alarmn').textContent=G.alarm;$('meter').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<G.alarm?'on':''}"></i>`).join('');
+  $('fam').innerHTML=`<table class="tog"><tr><td>Hvor</td><td><b>${esc(name(G.fam.pos))}</b></td></tr><tr><td>Liv</td><td>${esc(livTekst())}</td></tr><tr><td>Losen</td><td>${G.fam.losen?'med familien':G.losenMet?'venter ved Skullerud':losenHere()?'ved Skullerud, vil se kjennetegnet':'ikke kommet ennå'}</td></tr><tr><td>Hund</td><td>${G.hund?esc(name(G.hund)):'ikke ute'}</td></tr></table>`;
+  const all=Object.values(G.players).flatMap(p=>p.items||[]);
+  $('parts').innerHTML=['Halv fyrstikkeske','Reisepapirer'].map(x=>`<span class="${all.includes(x)?'got':''}">${x}${all.includes(x)?' ✓':''}</span>`).join('')+`<span class="${G.solved?'got':''}">Svaret${G.solved?' ✓':''}</span>`;
+  $('bbc').innerHTML=G.round<bbcRound()?`<div class="small">BBC-meldingen kommer kl. ${hh(bbcRound())}.</div>`:G.solved?`<div class="small">Meldingen er knekt. Cellen kan svaret til losen.</div>`:`<div class="small">BBC-melding (${G.opts.hint==='mange'?`Cæsar, ${G.shift} plasser fram`:G.opts.hint==='noen'?'Cæsar, norsk alfabet A–Å':'ingen hjelp'})</div><div class="cipher">${esc(G.cipher)}</div>`;
+  $('log').innerHTML=G.log.slice(-12).reverse().map(t=>`<div>${esc(t)}</div>`).join('');
+  $('bnext').textContent=['Til agentfasen','Tyskernes trekk','…'][G.phase];
+  $('bpause').textContent=G.running?'Pause':'Start tid';
+  timerDraw();
+  if(G.over){$('end').classList.remove('hidden');$('end').innerHTML=`<h1>${esc(G.over.h)}</h1><p>${esc(G.over.p)}</p><p class="small" style="margin-top:1.5em">Skyggefronten er oppdiktet. Men rundt 50 000 nordmenn flyktet til Sverige under krigen, de fleste hjulpet av grenseloser, ofte unge folk som kjente skogen. Flyktningeruta fra Skullerud gjennom Østmarka kan du gå i dag.</p><button id="bnew" style="margin-top:1.5em">Nytt spill</button>`;$('bnew').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
+  else $('end').classList.add('hidden');
+}
+function timerDraw(){const s=Math.max(0,G.secs||0);$('timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('timer').classList.toggle('out',G.started&&s<=0)}
+setInterval(()=>{if(G.started&&G.running&&!G.over){G.secs--;if(G.secs<=0){G.running=false;flash({who:'Tiden er ute',h:'Runden er over',p:'Trykk «Tyskernes trekk».'},6000);render()}else timerDraw();if(G.secs%10===0){save();pushAll()}}},1000);
+
+/* ---------- nett ---------- */
+function kjentTekst(){if(!G.fam)return'';const a=[`familien er ved ${name(G.fam.pos).toLowerCase()}`];a.push(G.fam.losen?'losen er med':G.losenMet?'losen venter ved Skullerud':'losen er ikke med ennå');if(G.solved)a.push('BBC-meldingen er knekt');if(G.hund)a.push(`hundepatruljen er ved ${name(G.hund).toLowerCase()}`);return a.join('; ')}
+function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.values(G.players).map(p=>({name:p.name}))};
+  return{started:true,round:G.round,rounds:G.rounds,clock:hh(G.round),phase:G.phase,alarm:G.alarm,secs:G.secs,running:G.running,call:G.call[0],hint:G.opts.hint,
+   solved:G.solved,cipher:G.round>=bbcRound()?G.cipher:null,shift:G.opts.hint==='mange'?G.shift:null,pat:G.pat,hund:G.hund,over:G.over,kjent:kjentTekst(),
+   fam:G.fam,liv:livTekst(),losenHere:losenHere(),losenMet:G.losenMet,husly:G.husly,spor:G.spor.map(s=>s.n),mane:G.flags.mane===G.round,
+   svarHint:G.solved?(G.opts.hint==='ingen'?'(cellen har knekt det selv)':G.svar):(G.opts.hint==='mange'?G.svar:'(du sier det ikke ordrett før cellen har prøvd selv)'),
+   drops:Object.fromEntries(K.drops.map(k=>[k,G.drops[k].s])),
+   players:Object.entries(G.players).map(([id,p])=>({id,name:p.name,role:p.role,pos:p.pos,arrested:p.arrested,items:p.items}))}}
+function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,items:p.items,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:p.avhor||false,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,ski:!!(p.fl&&p.fl.ski)}}
+function send(id,m){const c=conns[id];if(c&&c.open)try{c.send(m)}catch(e){}}
+function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render()}
+function onMsg(id,m){
+  if(m.type==='join'){const nm=String(m.name||'Agent').slice(0,24);if(!G.players[id]){if(G.started){G.players[id]={id,name:nm};const used=Object.values(G.players).map(p=>p.role);const r=ROLES.find(x=>!used.includes(x.n))||ROLES[0];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:r.start,items:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}});log(`${r.n} slutter seg til cellen.`)}else G.players[id]={id,name:nm}}else G.players[id].name=nm;save();pushAll();return}
+  if(!G.players[id])return;
+  if(m.type==='start')return startGame();
+  if(!G.started||G.over)return;
+  if(m.type==='next')return nextPhase();
+  if(m.type==='move')return move(id,m.to,m.via,m.fam);
+  if(m.type==='act')return act(id,m.what,m.arg);
+  if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
+  if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
+    if((m.hva==='sted'||m.hva==='scene')&&m.sted){const k=Object.keys(K.nodes).find(k=>K.nodes[k].n.toLowerCase()===String(m.sted).toLowerCase())||(/østmarka/i.test(m.sted)?'MIL':null);if(k)zoom(k)}
+    else if(m.hva==='kart')fullMap();
+    if(t||m.hva==='melding')flash({who:who,h:m.hva==='melding'?'':(m.sted||''),p:t},7000);
+    return}
+  if(m.type==='smugle'){const p=P(id);if(p.fl.smugle){p.fl.smugle=false;flash({who:'Fra Møllergata 19',h:'En lapp smuglet ut',p:String(m.text||'').slice(0,140)},8000);log(`${p.role} smuglet ut en beskjed.`)}return pushAll()}
+}
+try{
+ let tries=0;
+ function startPeer(){const peer=new Peer('skygge3-'+code);
+  peer.on('open',()=>{$('status').textContent='Klar · romkode '+code});
+  peer.on('connection',c=>{c.on('data',m=>{if(!m||!m.id)return;conns[m.id]=c;c._pid=m.id;onMsg(m.id,m)});c.on('close',()=>{render()})});
+  peer.on('disconnected',()=>setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500));
+  peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+' – prøver igjen …';if(e.type==='unavailable-id'){try{peer.destroy()}catch(x){}if(++tries<20)setTimeout(startPeer,3000);return}setTimeout(()=>{try{if(peer.disconnected)peer.reconnect()}catch(x){}},3000)});
+ }
+ startPeer();
+}catch(e){$('status').textContent='Kunne ikke starte tilkobling.'}
+const url=new URL('index.html?rom='+code,location.href).href;
+$('code').textContent=code;$('joinurl').textContent=url.replace(/^https?:\/\//,'');
+try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('qr').textContent=url}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{G.opts[b.dataset.o]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;save();render();pushAll()});
+$('bstart').onclick=startGame;$('bnext').onclick=nextPhase;
+$('bpause').onclick=()=>{if(!G.started)return;G.running=!G.running;render();pushAll()};
+$('bmap').onclick=fullMap;
+window.__G=()=>G;window.__onMsg=onMsg;
+save();render();
+}
+</script>
+</body>
+</html>
