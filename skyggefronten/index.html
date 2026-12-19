@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1318">
 <title>Skyggefronten · Agent</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e1318;--panel:#16202a;--line:#2c3a46;--ink:#efe4c8;--dim:#8f9aa3;--amber:#e8a13a;--red:#b3322a;--green:#55765a;--blue:#4f97b5}
@@ -153,7 +156,7 @@ function render(){
   const main=$('main');
   const inGame=S&&S.started&&ME;
   $('bar').classList.toggle('hidden',!inGame);$('tabs').classList.toggle('hidden',!inGame);
-  if(!L.name||!L.rom){main.innerHTML=`<div class="card" style="text-align:center;border-color:var(--amber)"><h1 style="font-size:36px;color:var(--amber)">SKYGGEFRONTEN</h1><p class="tw dim">Oslo · januar 1944</p></div>
+  if(!L.name||!L.rom){main.innerHTML=`<div class="card" style="text-align:center;border-color:var(--amber)"><img src="ikon-192.png" alt="" width="96" height="96" style="border-radius:20px"><h1 style="font-size:36px;color:var(--amber)">SKYGGEFRONTEN</h1><p class="tw dim">Oslo · januar 1944</p></div>
    <form class="card" id="fjoin"><h3>Bli med i cellen</h3><label>Ditt navn (bare for bordet)<input id="iname" value="${esc(L.name||'')}" autocomplete="off" required></label><label style="display:block;margin-top:10px">Romkode fra TV-en<input id="irom" value="${esc(L.rom||'')}" autocomplete="off" required style="text-transform:uppercase;letter-spacing:4px"></label><button class="pri" style="width:100%;margin-top:12px">Koble til</button></form>`;
    $('fjoin').onsubmit=e=>{e.preventDefault();L.name=$('iname').value.trim().slice(0,24);L.rom=$('irom').value.trim().toUpperCase();saveL();connect()};return}
   if(!S||!S.started||!ME){main.innerHTML=`<div class="card"><h3>Venter på TV-en</h3><p>${status?esc(status):`Du er med som <b>${esc(L.name)}</b> i rom <b>${esc(L.rom)}</b>.`}</p>${S&&S.players?`<p class="dim">I cellen: ${S.players.map(p=>esc(p.name)).join(', ')}</p>`:''}<div class="row"><button class="pri" id="bst">Start oppdraget</button><button id="bout">Bytt rom</button></div></div>`;
