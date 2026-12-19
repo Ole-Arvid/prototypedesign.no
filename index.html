@@ -5,115 +5,191 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PrototypeDesign — fra idé til fysisk modell</title>
   <meta name="description" content="PrototypeDesign i Telemark: CAD, 3D-print, scanning og proof of concept. Fra skisse til modell du kan holde i hånden.">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#0d100b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="PrototypeDesign — fra idé til fysisk modell">
+  <meta property="og:description" content="CAD, 3D-print, scanning og proof of concept fra Telemark.">
+  <meta property="og:image" content="https://prototypedesign.no/logo-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <header class="nav">
-    <a class="logo" href="#top">PrototypeDesign<span>.no</span></a>
+    <a class="logo" href="#top"><img src="favicon.svg" alt="" width="30" height="30">PrototypeDesign<span>.no</span></a>
     <nav>
       <a href="#tjenester">Tjenester</a>
       <a href="#slik">Slik jobber vi</a>
-      <a href="#kjentmann">Kjentmann</a>
-      <a href="#kanalen">Spill</a>
-      <a href="#skyggefronten">Skyggefronten</a>
+      <a href="#prosjekter">Prosjekter</a>
       <a href="#om">Om</a>
       <a href="#kontakt" class="btn btn-small">Kontakt</a>
     </nav>
   </header>
+
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Telemark · CAD · 3D-print · verksted</p>
-      <h1>Fra idé i hodet<br>til modell i hånden.</h1>
-      <p class="lead">PrototypeDesign hjelper firmaer og privatpersoner med CAD, 3D-modeller, scanning og proof of concept — slik at en tanke blir noe du kan vise, teste og produsere etter.</p>
-      <div class="actions">
-        <a class="btn" href="#kontakt">Send en forespørsel</a>
-        <a class="btn btn-ghost" href="#tjenester">Se tjenester</a>
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span>Telemark · CAD · 3D-print · verksted</p>
+        <h1>Fra idé i hodet<br>til <em>modell i hånden.</em></h1>
+        <p class="lead">PrototypeDesign hjelper firmaer og privatpersoner med CAD, 3D-modeller, scanning og proof of concept — slik at en tanke blir noe du kan vise, teste og produsere etter.</p>
+        <div class="actions">
+          <a class="btn" href="#kontakt">Send en forespørsel →</a>
+          <a class="btn btn-ghost" href="#tjenester">Se tjenester</a>
+        </div>
+        <ul class="facts">
+          <li><b>CAD</b><span>SolidWorks</span></li>
+          <li><b>3D</b><span>print og scan</span></li>
+          <li><b>FEM</b><span>styrkesjekk</span></li>
+        </ul>
+      </div>
+
+      <!-- Animasjon: tegning blir til ferdig del, lag for lag -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="-260 -260 520 520">
+          <defs>
+            <linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f290"/><stop offset="1" stop-color="#b6c84b"/></linearGradient>
+            <linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1b244"/><stop offset="1" stop-color="#66731f"/></linearGradient>
+            <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f8d30"/><stop offset="1" stop-color="#454f15"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#c4d36a" stop-opacity=".28"/><stop offset="1" stop-color="#c4d36a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle r="250" fill="url(#glow)"/>
+          <!-- skisse / wireframe -->
+          <g class="wire" fill="none" stroke="#c4d36a" stroke-width="2.5" stroke-dasharray="8 9" stroke-linecap="round">
+            <path d="M0 -190 L165 -95 L0 0 L-165 -95 Z"/>
+            <path d="M-165 -95 V95 L0 190 L165 95 V-95 M0 0 V190"/>
+          </g>
+          <!-- målsetting -->
+          <g class="dim" stroke="#8b927e" stroke-width="1.5" fill="#8b927e" font-family="Space Grotesk, sans-serif" font-size="15">
+            <path d="M-200 -95 V95 M-206 -95 H-194 M-206 95 H-194"/>
+            <text x="-232" y="5" transform="rotate(-90 -232 5)" text-anchor="middle" stroke="none">120</text>
+            <path d="M12 216 L177 121 M8 210 L16 222 M173 115 L181 127"/>
+            <text x="112" y="194" stroke="none" transform="rotate(-30 112 194)">80</text>
+          </g>
+          <!-- lagene som printes -->
+          <g class="layers">
+            <g class="layer" style="--i:0"><path d="M-165 95 L0 190 V170 L-165 75Z" fill="url(#l)"/><path d="M165 95 L0 190 V170 L165 75Z" fill="url(#r)"/></g>
+            <g class="layer" style="--i:1"><path d="M-165 75 L0 170 V150 L-165 55Z" fill="url(#l)"/><path d="M165 75 L0 170 V150 L165 55Z" fill="url(#r)"/></g>
+            <g class="layer" style="--i:2"><path d="M-165 55 L0 150 V130 L-165 35Z" fill="url(#l)"/><path d="M165 55 L0 150 V130 L165 35Z" fill="url(#r)"/></g>
+            <g class="layer" style="--i:3"><path d="M-165 35 L0 130 V110 L-165 15Z" fill="url(#l)"/><path d="M165 35 L0 130 V110 L165 15Z" fill="url(#r)"/></g>
+            <g class="layer" style="--i:4"><path d="M-165 15 L0 110 V90 L-165 -5Z" fill="url(#l)"/><path d="M165 15 L0 110 V90 L165 -5Z" fill="url(#r)"/></g>
+            <g class="layer" style="--i:5"><path d="M-165 -5 L0 90 V70 L-165 -25Z" fill="url(#l)"/><path d="M165 -5 L0 90 V70 L165 -25Z" fill="url(#r)"/><path d="M0 -120 L165 -25 L0 70 L-165 -25Z" fill="url(#t)"/></g>
+          </g>
+          <!-- dysen -->
+          <g class="nozzle">
+            <rect x="-14" y="-92" width="28" height="34" rx="6" fill="#ff8a3d"/>
+            <path d="M-10 -58 h20 l-10 18 z" fill="#ff8a3d"/>
+            <circle cy="-38" r="5" fill="#ffe0c2"/>
+          </g>
+        </svg>
       </div>
     </section>
+
     <section id="tjenester" class="section">
+      <p class="kicker">Tjenester</p>
       <h2>Hva jeg tar på meg</h2>
       <div class="grid">
-        <article><h3>CAD og modellering</h3><p>SolidWorks og 3D-modellering av deler, sammenstillinger og produkter i utviklingsfase. Outsourcing av tegnearbeid for bedrifter.</p></article>
-        <article><h3>3D-print og prototyper</h3><p>Fysiske modeller og proof of concept. Raskt nok til å teste form, passform og idé — før du binder penger i produksjon.</p></article>
-        <article><h3>3D-scanning</h3><p>Fra fysisk del til digital modell, og videre til justert print eller produksjonsunderlag.</p></article>
-        <article><h3>Filer til produksjon</h3><p>Korrekte filer til vannskjæring, sveiseunderlag og verksted. Det som skal skjæres eller sveises, skal stemme.</p></article>
-        <article><h3>FEM / bruddsjekk</h3><p>Enklere styrke- og bruddvurdering på konstruksjoner der det trengs før neste steg.</p></article>
-        <article><h3>Idé til underlag</h3><p>Har du noe på papir eller bare i hodet? Da lager vi tegning, modell og utprint du kan vise til verksted, kunde eller støtteordning.</p></article>
+        <article><span class="ico">⬡</span><h3>CAD og modellering</h3><p>SolidWorks og 3D-modellering av deler, sammenstillinger og produkter i utviklingsfase. Outsourcing av tegnearbeid for bedrifter.</p></article>
+        <article><span class="ico">▤</span><h3>3D-print og prototyper</h3><p>Fysiske modeller og proof of concept. Raskt nok til å teste form, passform og idé — før du binder penger i produksjon.</p></article>
+        <article><span class="ico">◎</span><h3>3D-scanning</h3><p>Fra fysisk del til digital modell, og videre til justert print eller produksjonsunderlag.</p></article>
+        <article><span class="ico">⌗</span><h3>Filer til produksjon</h3><p>Korrekte filer til vannskjæring, sveiseunderlag og verksted. Det som skal skjæres eller sveises, skal stemme.</p></article>
+        <article><span class="ico">△</span><h3>FEM / bruddsjekk</h3><p>Enklere styrke- og bruddvurdering på konstruksjoner der det trengs før neste steg.</p></article>
+        <article><span class="ico">✎</span><h3>Idé til underlag</h3><p>Har du noe på papir eller bare i hodet? Da lager vi tegning, modell og utprint du kan vise til verksted, kunde eller støtteordning.</p></article>
       </div>
     </section>
-    <section id="slik" class="section alt">
+
+    <section id="slik" class="section band">
+      <p class="kicker">Prosessen</p>
       <h2>Slik går det vanligvis</h2>
       <ol class="steps">
-        <li><strong>Du sender skisse, bilde eller en setning</strong> om hva som skal lages eller testes.</li>
-        <li><strong>Vi avklarer mål, materiale og neste steg</strong> — prototype, fil til verksted, eller begge deler.</li>
-        <li><strong>Du får modell, print eller produksjonsfil</strong> du kan holde, vise og bygge videre på.</li>
+        <li><span>01</span><strong>Du sender skisse, bilde eller en setning</strong> om hva som skal lages eller testes.</li>
+        <li><span>02</span><strong>Vi avklarer mål, materiale og neste steg</strong> — prototype, fil til verksted, eller begge deler.</li>
+        <li><span>03</span><strong>Du får modell, print eller produksjonsfil</strong> du kan holde, vise og bygge videre på.</li>
       </ol>
     </section>
-    <section id="om" class="section">
-      <h2>Verksted, ikke byråprat</h2>
-      <p>PrototypeDesign er drevet av Ole-Arvid Bjerke i Telemark. Maskiningeniør med lang praktisk verkstedbakgrunn: CAD, 3D-print, scanning og konstruksjoner som skal tåle virkeligheten — ikke bare se fine ut på skjermen.</p>
-    </section>
-    <section id="kjentmann" class="section alt">
-      <h2>Kjentmann – lokalhistorie langs stien</h2>
-      <div class="app-card">
-        <img src="kjentmann/ikon-192.png" alt="Kjentmann-logoen: fjell, stiplet sti og kartnål" width="96" height="96">
-        <div>
-          <p>Kjentmann er en gratis turapp laget av PrototypeDesign. En gammel kjentmann forteller om husmannsfolk, sagn, gruver, gamle veier og oldtid der du går – med kart, GPS og opplesning som virker også uten mobildekning.</p>
+
+    <section id="prosjekter" class="section">
+      <p class="kicker">Fra verkstedet</p>
+      <h2>Egne prosjekter</h2>
+      <p class="sub">Apper og spill laget av PrototypeDesign — lokalhistorie, mysterier og motstandskamp.</p>
+      <div class="projects">
+        <article id="kjentmann" class="project p-kjent">
+          <img src="kjentmann/ikon-512.png" alt="Kjentmann-logoen: fjell, stiplet sti og kartnål" width="88" height="88">
+          <p class="tag">Gratis turapp</p>
+          <h3>Kjentmann</h3>
+          <p>En gammel kjentmann forteller om husmannsfolk, sagn, gruver, gamle veier og oldtid der du går – med kart, GPS og opplesning som virker også uten mobildekning. Også bilpodkaster og radiodokumentarer.</p>
           <div class="actions">
             <a class="btn" href="kjentmann/">Åpne Kjentmann</a>
-            <a class="btn btn-ghost" href="https://ko-fi.com/kjentmann" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>Spander en kaffe</a>
+            <a class="btn btn-ghost" href="https://ko-fi.com/kjentmann">Spander en kaffe</a>
           </div>
-        </div>
-      </div>
-    </section>
-    <section id="kanalen" class="section">
-      <h2>Mysteriet på kanalen – detektivspill</h2>
-      <div class="app-card">
-        <img src="kanalen/ikon-hub-192.png" alt="Mysteriet på kanalen-ikonet: dampskip i slusene sett gjennom et forstørrelsesglass" width="96" height="96">
-        <div>
-          <p>En serie detektivspill for 2–4 voksne, med fysiske bevis på bordet og en egen app. Tre episoder langs Telemarkskanalen, der hver ny episode låses opp når den forrige er løst:</p>
+        </article>
+
+        <article id="kanalen" class="project p-kanal">
+          <img src="kanalen/ikon-hub-512.png" alt="Mysteriet på kanalen-ikonet: dampskip i slusene sett gjennom et forstørrelsesglass" width="88" height="88">
+          <p class="tag">Detektivspill · 2–4 voksne</p>
+          <h3>Mysteriet på kanalen</h3>
+          <p>Fysiske bevis på bordet og en egen app. Tre episoder langs Telemarkskanalen, der hver ny låses opp når den forrige er løst:</p>
           <ul>
             <li><b>Nr. 1 · Døden ved Vrangfoss</b> – om bord på kanalbåten i 1912.</li>
             <li><b>Nr. 2 · Slusevokterens hemmelighet</b> – ved slusene i 1953.</li>
-            <li><b>Nr. 3 · Søster Agnes</b> – på Klosterøya i Skien i dag, der klosterskatten endelig blir funnet.</li>
+            <li><b>Nr. 3 · Søster Agnes</b> – på Klosterøya i Skien i dag.</li>
           </ul>
-          <p>Spillerne leter i bevis, knekker koder, avhører de mistenkte med stemme og spør lensmannen om hjelp. Game Master styrer spillet fra mobilen og viser bevis og filmer på TV-en.</p>
+          <p>Let i bevis, knekk koder, avhør de mistenkte med stemme og spør lensmannen om hjelp. Game Master styrer fra mobilen og viser bevis og filmer på TV-en.</p>
           <div class="actions">
             <a class="btn" href="kanalen/velg.html">Velg episode</a>
-            <a class="btn btn-ghost" href="https://ko-fi.com/kjentmann" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg>Spander en kaffe</a>
           </div>
-        </div>
-      </div>
-    </section>
-    <section id="skyggefronten" class="section alt">
-      <h2>Skyggefronten – spillbare oppdrag fra motstandskampen</h2>
-      <div class="app-card">
-        <img src="skyggefronten/ikon-192.png" alt="Skyggefronten-ikonet: en agent med radioantenne på et tak i Oslo, lyskastere over himmelen" width="96" height="96">
-        <div>
-          <p>Et samarbeidsspill for familie og venner, spilt på TV-en med mobilen som hemmelig radio. Episode 1, «Første dropp», foregår i Oslo i januar 1944: en ny motstandscelle skal hente en radiosender i deler, knekke en BBC-melding og sende til London før daggry, mens en tysk peilebil leter i byen. Spillerne snakker med AI-figurer som London, kioskdama i Torggata og soldaten ved kontrollposten. Prototype – oppdiktet celle og oppdiktede personer.</p>
+        </article>
+
+        <article id="skyggefronten" class="project p-skygge">
+          <img src="skyggefronten/ikon-512.png" alt="Skyggefronten-ikonet: en agent med radioantenne på et tak i Oslo, lyskastere over himmelen" width="88" height="88">
+          <p class="tag">Samarbeidsspill · TV + mobil</p>
+          <h3>Skyggefronten</h3>
+          <p>Spillbare oppdrag fra motstandskampen. Episode 1, «Første dropp», foregår i Oslo i januar 1944: en ny motstandscelle skal hente en radiosender i deler, knekke en BBC-melding og sende til London før daggry, mens en tysk peilebil leter i byen. Snakk med AI-figurer som London, kioskdama i Torggata og soldaten ved kontrollposten.</p>
+          <p class="fine">Prototype – oppdiktet celle og oppdiktede personer.</p>
           <div class="actions">
             <a class="btn" href="skyggefronten/tv.html">Start på TV-en</a>
             <a class="btn btn-ghost" href="skyggefronten/">Bli med fra mobilen</a>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="om" class="section band">
+      <div class="about">
+        <img src="logo-512.png" alt="" width="120" height="120">
+        <div>
+          <p class="kicker">Om</p>
+          <h2>Verksted, ikke byråprat</h2>
+          <p>PrototypeDesign er drevet av Ole-Arvid Bjerke i Telemark. Maskiningeniør med lang praktisk verkstedbakgrunn: CAD, 3D-print, scanning og konstruksjoner som skal tåle virkeligheten — ikke bare se fine ut på skjermen.</p>
         </div>
       </div>
     </section>
+
     <section id="kontakt" class="section">
-      <h2>Kontakt</h2>
-      <p>Si hva du vil ha laget, så svarer jeg med om det passer og hva neste steg er.</p>
-      <form class="contact" action="mailto:post@prototypedesign.no" method="get" enctype="text/plain">
-        <input type="hidden" name="subject" value="Forespørsel PrototypeDesign.no">
-        <label>Hva skal lages
-          <textarea name="body" rows="5" required placeholder="Skisse, mål, materiale, frist…"></textarea>
-        </label>
-        <button class="btn" type="submit">Åpne e-post</button>
-      </form>
-      <p class="contact-line"><a href="mailto:post@prototypedesign.no">post@prototypedesign.no</a></p>
+      <div class="contact-box">
+        <div>
+          <p class="kicker">Kontakt</p>
+          <h2>Har du en idé?</h2>
+          <p>Si hva du vil ha laget, så svarer jeg med om det passer og hva neste steg er.</p>
+          <p class="contact-line"><a href="mailto:post@prototypedesign.no">post@prototypedesign.no</a></p>
+        </div>
+        <form class="contact" action="mailto:post@prototypedesign.no" method="get" enctype="text/plain">
+          <input type="hidden" name="subject" value="Forespørsel PrototypeDesign.no">
+          <label>Hva skal lages
+            <textarea name="body" rows="5" required placeholder="Skisse, mål, materiale, frist…"></textarea>
+          </label>
+          <button class="btn" type="submit">Åpne e-post →</button>
+        </form>
+      </div>
     </section>
   </main>
+
   <footer>
-    <p>PrototypeDesign · Telemark · prototypedesign.no</p>
+    <a class="logo" href="#top"><img src="favicon.svg" alt="" width="22" height="22">PrototypeDesign<span>.no</span></a>
+    <p>Telemark · CAD · 3D-print · verksted</p>
   </footer>
 </body>
 </html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d2419"/><stop offset="1" stop-color="#0b0e09"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3f08a"/><stop offset="1" stop-color="#b9cb4f"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fb043"/><stop offset="1" stop-color="#6f7d27"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7e8c30"/><stop offset="1" stop-color="#4c5719"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#c4d36a" stroke-opacity=".09" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#grid)"/>
+  <!-- isometrisk kube: halvt ferdig «printet» -->
+  <g transform="translate(256 270)">
+    <!-- wireframe for den uferdige toppen -->
+    <g fill="none" stroke="#c4d36a" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" opacity=".75">
+      <path d="M0 -170 L147 -85 L0 0 L-147 -85 Z"/>
+      <path d="M-147 -85 V-20 M147 -85 V-20 M0 0 V60"/>
+    </g>
+    <!-- massiv nedre del med laglinjer -->
+    <path d="M-147 -20 L0 65 L0 150 L-147 65 Z" fill="url(#left)"/>
+    <path d="M147 -20 L0 65 L0 150 L147 65 Z" fill="url(#right)"/>
+    <path d="M0 -105 L147 -20 L0 65 L-147 -20 Z" fill="url(#top)"/>
+    <g fill="none" stroke="#0b0e09" stroke-opacity=".3" stroke-width="3">
+      <path d="M-147 1 L0 86 L147 1 M-147 22 L0 107 L147 22 M-147 43 L0 128 L147 43"/>
+    </g>
+    <!-- dyse -->
+    <path d="M58 -78 l20 -34 h-40 z" fill="#ff8a3d"/>
+    <rect x="44" y="-150" width="28" height="38" rx="6" fill="#ff8a3d"/>
+    <circle cx="58" cy="-74" r="7" fill="#ffd2a8"/>
+  </g>
+</svg>
