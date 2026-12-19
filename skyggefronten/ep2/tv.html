@@ -246,7 +246,7 @@ function move(id,to,via){
   if(p.moved)p.ability=true;
   p.pos=to;p.moved=true;p.hidden=via==='spor';
   log(`${p.role}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
-  if(via==='trikk'||via==='bak')flash({img:via,who:VIA[via],h:`${p.role} → ${name(to)}`},3500);
+  if(via!=='gate')flash({img:via==='bak'&&enterLod?'gjerde':via,who:VIA[via],h:`${p.role} → ${name(to)}`},3500);
   if(p.fl.skygget){p.fl.skygget=false;if(via!=='spor'&&via!=='bak')setAlarm(G.alarm+1,`${p.role} ble skygget`)}
   const z=K.nodes[to].z;
   if(to==='PRT'&&enterLod)porten(id);
@@ -418,9 +418,15 @@ function zoom(k){const svg=$('svg');if(!svg)return;const v=K.nodes[k];if(!v)retu
 function fullMap(){curVB='0 0 1600 1150';const s=$('svg');s&&s.setAttribute('viewBox',curVB)}
 let ovT=null;
 const B='https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-';
-const BILDE={kontroll:B+'1797680257934-0.jpg',dropboks:B+'1797680257964-2.jpg',peilebil:B+'1797680270406-4.jpg',trikk:B+'1797680270614-5.jpg',bak:B+'1797680270511-7.jpg',mollergata:B+'1797680253530-8.jpg'};
+const B2='https://cdn.aituber.app/b4916df5-1a68-4b52-81c4-bd117328f327/image-fal-';
+const BILDE={kontroll:B+'1797680257934-0.jpg',dropboks:B+'1797680257964-2.jpg',trikk:B+'1797680270614-5.jpg',bak:B+'1797680270511-7.jpg',mollergata:B+'1797680253530-8.jpg',
+  kafe:B2+'1797687436349-0.jpg',sporbua:B2+'1797687436249-2.jpg',gjerde:B2+'1797687436173-4.jpg',spor:B2+'1797687431934-5.jpg',tog:B2+'1797687436862-6.jpg',port:B2+'1797687436132-7.jpg',lokstall:B2+'1797687436078-9.jpg',patrulje:B2+'1797687436314-11.jpg'};
 Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
-function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';if(w==='Kontrollpost')return BILDE.kontroll;if(w==='Sipo'||w==='Fra Møllergata 19')return BILDE.mollergata;if(/^Funnet/.test(h))return BILDE.dropboks;if(w==='Tyskernes trekk'||w==='Alarm 5')return BILDE.peilebil;return null}
+function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';
+  if(w==='Kontrollpost')return BILDE.kontroll;if(w==='Sipo'||w==='Fra Møllergata 19')return BILDE.mollergata;if(/^Funnet/.test(h))return BILDE.dropboks;
+  if(w==='Tyskernes trekk'||w==='Alarm 5')return BILDE.patrulje;if(w==='Lodalen port')return BILDE.port;if(w==='Kafeen ved Østbanen'||/Meldingen er knekt/.test(h))return BILDE.kafe;
+  if(w==='Sporskifterbua')return BILDE.sporbua;if(/^Tog .* er stoppet|Noe går galt|Sivile om bord|Represalier|Ordre: Lokomotivet/.test(h))return BILDE.tog;
+  if(w==='Alarm 7'||/Lyskasteren|Damp og røyk|Rutetabellen/.test(h))return BILDE.lokstall;return null}
 function flash(o,ms){const im=velgBilde(o);$('ov').classList.toggle('bilde',!!im);if(im)$('ov').style.setProperty('--bg-img',`url("${im}")`);$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
 function render(){
   $('lobby').classList.toggle('hidden',!!G.started);$('game').classList.toggle('hidden',!G.started);
