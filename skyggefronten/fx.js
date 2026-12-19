@@ -130,3 +130,21 @@ FX.fullskjerm=()=>{const d=document,e=d.documentElement;try{if(d.fullscreenEleme
 function fsTekst(){const p=!!(document.fullscreenElement||document.webkitFullscreenElement);document.querySelectorAll('.fxfs').forEach(b=>b.textContent=p?'Avslutt fullskjerm':'Fullskjerm')}
 document.addEventListener('fullscreenchange',fsTekst);document.addEventListener('webkitfullscreenchange',fsTekst);
 document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))FX.fullskjerm()});
+/* zoom og panorering på kartet (knapper, musehjul, dra, tastene + - 0) */
+function vbHent(){try{return window.__vb.get().split(' ').map(Number)}catch(e){return [0,0,1600,1150]}}
+function vbSett(v){const W=1600,H=1150;let [x,y,w,h]=v;w=Math.max(200,Math.min(W,w));h=w*H/W;x=Math.max(-w*.2,Math.min(W-w*.8,x));y=Math.max(-h*.2,Math.min(H-h*.8,y));
+ try{window.__vb.set([x,y,w,h].map(n=>Math.round(n)).join(' '))}catch(e){}}
+FX.zoom=(f,fx=.5,fy=.5)=>{const [x,y,w,h]=vbHent();const nw=w/f,nh=h/f;vbSett([x+(w-nw)*fx,y+(h-nh)*fy,nw,nh])};
+FX.zoomUt=()=>vbSett([0,0,1600,1150]);
+function lagZoomKnapper(){const m=document.getElementById('map');if(!m||document.getElementById('fxzoom'))return;
+ const d=document.createElement('div');d.id='fxzoom';d.innerHTML='<button title="Zoom inn (+)">+</button><button title="Zoom ut (−)">−</button><button title="Hele kartet (0)">⟲</button>';
+ const css=document.createElement('style');css.textContent='#fxzoom{position:absolute;right:.6em;top:.6em;z-index:4;display:flex;flex-direction:column;gap:.3em}#fxzoom button{width:2.2em;height:2.2em;padding:0;font-size:1.2em;background:rgba(14,19,24,.85)}#map{cursor:grab}#map.drar{cursor:grabbing}';document.head.appendChild(css);
+ const [a,b,c]=d.querySelectorAll('button');a.onclick=()=>FX.zoom(1.4);b.onclick=()=>FX.zoom(1/1.4);c.onclick=FX.zoomUt;
+ m.parentElement.style.position=m.parentElement.style.position||'relative';m.style.position='relative';m.appendChild(d);
+ const mo=new MutationObserver(()=>{if(!m.contains(d))m.appendChild(d)});mo.observe(m,{childList:true});
+ m.addEventListener('wheel',e=>{e.preventDefault();const r=m.getBoundingClientRect();FX.zoom(e.deltaY<0?1.2:1/1.2,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:false});
+ let dr=null;m.addEventListener('pointerdown',e=>{if(e.target.closest('#fxzoom'))return;dr={x:e.clientX,y:e.clientY,v:vbHent()};m.classList.add('drar')});
+ window.addEventListener('pointermove',e=>{if(!dr)return;const r=m.getBoundingClientRect();const [x,y,w,h]=dr.v;const sx=w/r.width,sy=h/r.height,s=Math.max(sx,sy);vbSett([x-(e.clientX-dr.x)*s,y-(e.clientY-dr.y)*s,w,h])});
+ window.addEventListener('pointerup',()=>{dr=null;m.classList.remove('drar')})}
+setInterval(lagZoomKnapper,1000);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='+'||e.key==='=')FX.zoom(1.4);else if(e.key==='-')FX.zoom(1/1.4);else if(e.key==='0')FX.zoomUt()});
