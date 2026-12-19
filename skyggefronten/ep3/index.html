@@ -192,7 +192,7 @@ function vMeg(main){
       ${ME.pos==='SKU'&&S.losenHere&&!S.losenMet?`<button id="blosen" class="pri" ${a}>Vis kjennetegnet til losen</button>`:''}
       ${S.spor.includes(ME.pos)?`<button id="bvisk" ${a}>Visk ut sporene her</button>`:''}
       ${ME.pos==='VAN'&&famHer&&!S.husly?`<button id="bhusly" ${a}>Be om husly hos bonden</button>`:''}
-      <button id="bhide" ${a||S.mane?'disabled':''}>Gjem deg${famHer?' med familien':''}</button></div>
+      <button id="bhide" ${a||S.mane?'disabled':''}>Gjem deg${famHer?' med familien':''}</button> <button id="bkort" ${ME.acted?'disabled':''}>🃏 Trekk kort</button> <button id="bferdig">✓ Alle ferdige – tyskernes trekk</button></div>
       ${ME.items.length&&here.length?`<div class="row" style="margin-top:10px"><select id="gpart">${ME.items.map(p=>`<option>${esc(p)}</option>`).join('')}</select><select id="gto">${here.map(p=>`<option value="${esc(p.id)}">${esc(p.role)}</option>`).join('')}</select><button id="bgive">Gi</button></div>`:''}</div>`;
     h+=`<div class="card"><p class="dim" style="margin:0 0 8px">Når alle har flyttet og handlet:</p><button class="pri" id="bnext">Tyskernes trekk</button></div>`;
    }
@@ -204,7 +204,7 @@ function vMeg(main){
   main.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>tx({type:'move',to:b.dataset.to,via:b.dataset.via,fam:famHer&&takeFam}));
   const on=(i,w)=>{$(i)&&($(i).onclick=()=>tx({type:'act',what:w}))};
   $('bnext')&&($('bnext').onclick=()=>tx({type:'next'}));
-  on('bsearch','search');on('bhide','hide');on('blosen','losen');on('bvisk','visk');on('bhusly','husly');on('bab','ability');
+  on('bsearch','search');on('bhide','hide');$('bkort')&&($('bkort').onclick=()=>tx({type:'act',what:'kort'}));$('bferdig')&&($('bferdig').onclick=()=>tx({type:'next'}));on('blosen','losen');on('bvisk','visk');on('bhusly','husly');on('bab','ability');
   $('bgive')&&($('bgive').onclick=()=>tx({type:'act',what:'give',arg:{item:$('gpart').value,to:$('gto').value}}));
   $('fsm')&&($('fsm').onsubmit=e=>{e.preventDefault();tx({type:'smugle',text:$('ism').value})});
 }
