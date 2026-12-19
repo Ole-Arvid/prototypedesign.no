@@ -231,9 +231,9 @@ function vKode(main){
   main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><div class="cipher">${esc(S.cipher)}</div>
    <p class="dim">Cæsar-chiffer med norsk alfabet: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Æ Ø Å. Hver bokstav er flyttet ${S.shift?`<b>${S.shift}</b> plasser`:'et terningkast (1–6) plasser'} fram. Tell bakover for å lese den.</p>
    ${S.solved?`<p><b>Knekt!</b> Dere kan svaret. Ta med den halve fyrstikkesken til losen ved Skullerud.</p>`:`<form id="fbbc" class="row"><input id="ibbc" placeholder="Hva er svaret til losen?" style="flex:1"><button class="pri">Sjekk</button></form>`}</div>
-   <div class="card"><h3>Tellehjelp</h3><p class="dim">Skriv inn en bokstav og se hva den blir med hver forskyvning.</p><input id="ihelp" maxlength="1" style="width:80px;text-transform:uppercase"><div id="ohelp" class="tw" style="margin-top:8px"></div></div>`;
+   <div class="card"><h3>Tellehjelp</h3><p class="dim">Skriv inn en bokstav og se hva den blir med hver forskyvning.</p><input id="ihelp" autocomplete="off" autocorrect="off" spellcheck="false" style="width:80px;text-transform:uppercase"><div id="ohelp" class="tw" style="margin-top:8px"></div></div>`;
   $('fbbc')&&($('fbbc').onsubmit=e=>{e.preventDefault();tx({type:'act',what:'solve',arg:$('ibbc').value})});
-  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';$('ihelp').oninput=e=>{const c=e.target.value.toUpperCase();const i=AB.indexOf(c);$('ohelp').textContent=i<0?'':[1,2,3,4,5,6].map(k=>`${k}: ${AB[(i-k+29)%29]}`).join('  ')};
+  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';$('ihelp').onfocus=$('ihelp').onclick=e=>e.target.select();$('ihelp').oninput=e=>{const c=e.target.value.slice(-1).toUpperCase();e.target.value=c;const i=AB.indexOf(c);$('ohelp').textContent=i<0?'':[1,2,3,4,5,6].map(k=>`${k}: ${AB[(i-k+29)%29]}`).join('  ')};
 }
 function vRegler(main){main.innerHTML=`<div class="card"><h3>Slik spiller dere</h3>
  <p><b>Målet:</b> Få familien Strand fra kjelleren på Vålerenga til Sverige før kl. 06.00.</p>
