@@ -117,7 +117,7 @@ function close(){$('modal').classList.add('hidden');open=false;if(Q.length)setTi
 function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src='../el-client.js';s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
 function vars(){return{spiller:ME?ME.role:'ukjent',klokke:S?S.clock:'18.00',alarm:String(S?S.alarm:0),kjent:S?S.kjent:'',kallesignal:S?S.call:'SVALE',svar_hint:S?S.svarHint:'',hint:S?S.hint:'noen',
   losen_ok:S&&S.losenMet?'ja':'nei',familie:S?`ved ${name(S.fam.pos)}`:'i kjelleren',hund:S&&S.hund?`ved ${name(S.hund)}`:'ikke sett',liv:S?S.liv:'redd',husly:S&&S.husly?'brukt':'ledig',dekkhistorie:ME?ME.d:''}}
-function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
+function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]&&!/^… ingen kontakt/.test(t))tx({type:'meet',k,r,t:String(t).slice(0,240)})}catch(e){}if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
 async function session(k,opts){
   const EL=await libEL();const A=AGENTS[k];
   return EL.Conversation.startSession({agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:vars(),
