@@ -7,7 +7,7 @@
 <title>Skyggefronten · Agent</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="skyggefronten.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e1318;--panel:#16202a;--line:#2c3a46;--ink:#efe4c8;--dim:#8f9aa3;--amber:#e8a13a;--red:#b3322a;--green:#55765a;--blue:#4f97b5}
@@ -247,5 +247,10 @@ saveL();connect();render();
 window.__T={onData,get S(){return S},get ME(){return ME}};
 }
 </script>
+<div id="sfinst" style="display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#16202a;border:2px solid #e8a13a;border-radius:12px;padding:10px 12px;align-items:center;gap:10px;font-size:15px"><span style="flex:1">📲 Lagre Skyggefronten som app på mobilen</span><button id="sfinstj" style="background:#e8a13a;color:#0e1318;border:0;border-radius:8px;padding:8px 12px;font:inherit">Legg til</button><button id="sfinstx" style="background:none;border:0;color:#8f9aa3;font:inherit;padding:4px">✕</button></div>
+<script>(()=>{let ev=null;const box=()=>document.getElementById('sfinst');const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let nei=false;try{nei=localStorage.getItem('sf-inst-nei')}catch(e){}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!st&&!nei&&box())box().style.display='flex'});addEventListener('appinstalled',()=>{if(box())box().style.display='none'});
+document.addEventListener('click',async e=>{if(e.target.id==='sfinstj'&&ev){ev.prompt();try{await ev.userChoice}catch(x){}ev=null;box().style.display='none'}if(e.target.id==='sfinstx'){box().style.display='none';try{localStorage.setItem('sf-inst-nei','1')}catch(x){}}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{})})();</script>
 </body>
 </html>
