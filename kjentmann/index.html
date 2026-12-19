@@ -631,19 +631,28 @@ function ruteIndeks(){
   if(!data) return null; if(data._ri!==undefined) return data._ri;
   const l=data.features.find(f=>f.geometry.type==="LineString"); if(!l){ data._ri=null; return null; }
   const c=l.geometry.coordinates, cum=[0]; for(let i=1;i<c.length;i++) cum.push(cum[i-1]+dist(c[i-1][1],c[i-1][0],c[i][1],c[i][0]));
-  data._ri={km:(la,lo)=>{ let b=0,bd=1e18; for(let i=0;i<c.length;i++){ const dd=dist(la,lo,c[i][1],c[i][0]); if(dd<bd){bd=dd;b=i;} } return {k:cum[b]/1000,d:bd}; }};
+  const km=(la,lo)=>{ let b=0,bd=1e18; for(let i=0;i<c.length;i++){ const dd=dist(la,lo,c[i][1],c[i][0]); if(dd<bd){bd=dd;b=i;} } return {k:cum[b]/1000,d:bd}; };
+  const pk=new Map();
+  data._ri={km, poiKm:f=>{ const id=f.properties.id; if(!pk.has(id)){ const q=f.properties.utlos||f.geometry.coordinates; pk.set(id,km(q[1],q[0]).k); } return pk.get(id); }};
   return data._ri;
 }
 function oppdaterNeste(){
   const box=$("neste"); if(watch===null||minLa===null||!data){ box.hidden=true; return; }
   const poster=data.features.filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt);
-  const igjen=poster.filter(f=>!varslet.has(f.properties.id));
-  // Neste post: den første foran deg langs ruta. Uten rute, eller langt fra ruta: den nærmeste.
-  let f=null, langs=null; const R=ruteIndeks();
-  if(R&&igjen.length){ const meg=R.km(minLa,minLo);
-    if(meg.d<1500){ const foran=igjen.map(x=>({x,k:R.km(x.geometry.coordinates[1],x.geometry.coordinates[0]).k})).filter(o=>o.k>=meg.k-0.2).sort((a,b)=>a.k-b.k);
-      if(foran.length){ f=foran[0].x; langs=Math.max(0,foran[0].k-meg.k); } } }
-  if(!f&&igjen.length) f=igjen.slice().sort((a,b)=>dist(minLa,minLo,a.geometry.coordinates[1],a.geometry.coordinates[0])-dist(minLa,minLo,b.geometry.coordinates[1],b.geometry.coordinates[0]))[0];
+  // Valget av neste post regnes bare ut på nytt når posisjonen eller besøkte poster endrer seg.
+  // (Kompasset kaller denne funksjonen mange ganger i sekundet – da skal bare pila snus.)
+  const nokkel=minLa+","+minLo+","+varslet.size+","+(data._id||"");
+  let f, langs;
+  if(window._nesteN===nokkel&&window._nesteD===data){ f=window._nesteF; langs=window._nesteL; }
+  else {
+    const igjen=poster.filter(f=>!varslet.has(f.properties.id));
+    f=null; langs=null; const R=ruteIndeks();
+    if(R&&igjen.length){ const meg=R.km(minLa,minLo);
+      if(meg.d<1500){ const foran=igjen.map(x=>({x,k:R.poiKm(x)})).filter(o=>o.k>=meg.k-0.2).sort((a,b)=>a.k-b.k);
+        if(foran.length){ f=foran[0].x; langs=Math.max(0,foran[0].k-meg.k); } } }
+    if(!f&&igjen.length) f=igjen.slice().sort((a,b)=>dist(minLa,minLo,a.geometry.coordinates[1],a.geometry.coordinates[0])-dist(minLa,minLo,b.geometry.coordinates[1],b.geometry.coordinates[0]))[0];
+    window._nesteN=nokkel; window._nesteD=data; window._nesteF=f; window._nesteL=langs;
+  }
   box.hidden=false;
   if(!f){ $("nPil").style.visibility="hidden"; $("nTekst").textContent=s_("ferdig"); return; }
   const [flo,fla]=f.geometry.coordinates, m=dist(minLa,minLo,fla,flo), b=peiling(minLa,minLo,fla,flo);
