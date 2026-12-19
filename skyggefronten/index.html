@@ -223,7 +223,7 @@ function drawChat(){const c=$('chat');if(!c||!bot)return;const A=AGENTS[bot];con
   c.innerHTML=(L2.length?L2.map(m=>`<div class="msg ${m.r}">${m.r==='a'?`<small>${esc(A.n)}</small>`:''}${esc(m.t.replace(/\b(BESTÅTT|AVSLØRT)\b\.?/g,'').trim())}</div>`).join(''):`<p class="dim">Ingen samtale ennå.</p>`)+(waiting?`<div class="msg a"><span class="typing"></span></div>`:'');
   c.scrollTop=c.scrollHeight;const b=$('bvoice');if(b)b.textContent=voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}
 function vKode(main){
-  if(!S.cipher){main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><p>London sender kodemeldingen kl. 20.00. Følg med på TV-en.</p></div>`;return}
+  if(!S.cipher){main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><p>London sender kodemeldingen etter den første timen. Følg med på TV-en.</p></div>`;return}
   main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><div class="cipher">${esc(S.cipher)}</div>
    <p class="dim">Cæsar-chiffer med norsk alfabet: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Æ Ø Å. Hver bokstav er flyttet ${S.shift?`<b>${S.shift}</b> plasser`:'et terningkast (1–6) plasser'} fram. Tell bakover for å lese den.</p>
    ${S.solved?`<p><b>Knekt!</b> Trygt hus: ${esc(name(S.safe))}.</p>`:`<form id="fbbc" class="row"><input id="ibbc" placeholder="Hvor er det trygge huset?" style="flex:1"><button class="pri">Sjekk</button></form>`}</div>
