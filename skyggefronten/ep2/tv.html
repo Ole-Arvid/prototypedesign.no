@@ -405,7 +405,7 @@ function mapSvg(){
   const col={r:'#b3322a',y:'#e8a13a',g:'#55765a'};
   for(const [k,v] of Object.entries(n)){
     if(K.drops.includes(k)){const d=G.drops&&G.drops[k];s+=`<rect x="${v.x-38}" y="${v.y-38}" width="76" height="76" fill="none" stroke="${d&&d.s?'#3d4a55':'#e8a13a'}" stroke-width="2.5" stroke-dasharray="6 4" transform="rotate(45 ${v.x} ${v.y})"/>`}
-    s+=`<circle cx="${v.x}" cy="${v.y}" r="27" fill="${col[v.z]}" stroke="#0a0f14" stroke-width="3"/><text x="${v.x}" y="${v.y-38}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="21" fill="#efe4c8" stroke="#121a22" stroke-width="6" paint-order="stroke">${esc(v.n)}</text>`;
+    s+=`<circle cx="${v.x}" cy="${v.y}" r="27" fill="${col[v.z]}" stroke="#0a0f14" stroke-width="3"/><text x="${v.x}" y="${v.y-40}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="28" fill="#efe4c8" stroke="#121a22" stroke-width="7" paint-order="stroke">${esc(v.n)}</text>`;
   }
   // togene på sporene
   if(G.trains){SPOR.forEach(k=>{const v=n[k];const t=TOG.find(x=>G.know.spor[x]===k);const st=G.stopped&&G.trains[G.stopped.tog].s===k;
