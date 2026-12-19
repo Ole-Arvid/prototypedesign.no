@@ -67,7 +67,7 @@ table.tog{width:100%;border-collapse:collapse;font-size:.9em}table.tog td,table.
    <div class="sub">Østmarka · desember 1944 · Episode 3: Over grensen</div>
    <p>Lokfører Henrik Strand er avslørt. Han, kona og den sju år gamle datteren må over grensa til Sverige før daggry. Skann koden med mobilen for å bli med.</p>
    <div class="opts">
-    <div><span>Lengde</span><button data-o="len" data-v="60">60 min</button><button data-o="len" data-v="90">90 min</button><button data-o="len" data-v="120">120 min</button></div>
+    <div><span>Lengde</span><button data-o="len" data-v="60">60 min (fra 20.00)</button><button data-o="len" data-v="90">90 min (fra 18.00)</button><button data-o="len" data-v="120">120 min (fra 16.00)</button></div>
     <div><span>Hjelp fra London</span><button data-o="hint" data-v="mange">Mange hint</button><button data-o="hint" data-v="noen">Noen hint</button><button data-o="hint" data-v="ingen">Ingen hint</button></div>
    </div>
    <div id="plist"></div>
@@ -124,12 +124,12 @@ const hour=()=>(G.startHour+G.round-1)%24;
 function log(t){G.log.push((G.started?hh(G.round)+' · ':'')+t);if(G.log.length>60)G.log.shift()}
 function startGame(){try{FX.nullstill()}catch(e){}
   if(!Object.keys(G.players).length){flash({h:'Ingen spillere ennå',p:'Skann QR-koden med mobilen først.'});return}
-  const kort=G.opts.len===60;const rounds=kort?8:12;
+  const kort=G.opts.len===60;const rounds=kort?10:G.opts.len===90?12:14;
   const call=CALLS[Math.floor(Math.random()*CALLS.length)];
   const svar=SVAR[Math.floor(Math.random()*SVAR.length)];
   const shift=d6();const plain=`LOSEN SPØR OM VÆRET SVAR ${svar}`;
   const cont=shuffle([...ITEMS,'Tom','Felle']);const drops={};K.drops.forEach((k,i)=>drops[k]={c:cont[i],s:false});
-  Object.assign(G,{started:true,rounds,startHour:kort?22:18,round:1,phase:0,alarm:0,secsPer:Math.round(G.opts.len*60/rounds),call,svar,shift,plain,cipher:caesar(plain,shift),solved:false,
+  Object.assign(G,{started:true,rounds,startHour:(30-rounds)%24,round:1,phase:0,alarm:0,secsPer:Math.round(G.opts.len*60/rounds),call,svar,shift,plain,cipher:caesar(plain,shift),solved:false,
     drops,fam:{pos:kort?'BOL':'VAL',moves:0,moved:false,losen:false,hidden:false,safe:false,caught:false},losenRound:null,losenDelay:0,losenMet:false,husly:false,
     spor:[],tick:0,hund:null,pat:'BRY',deck:shuffle(CARDS.map((_,i)=>i)),over:null,flags:{},log:[],running:false});
   G.losenRound=Math.max(1,21-G.startHour+1);if(kort)G.losenRound=1;
@@ -138,7 +138,7 @@ function startGame(){try{FX.nullstill()}catch(e){}
   ids.forEach((id,i)=>{const r=roles[i%roles.length];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:kort?'BOL':r.start,items:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}})});
   log(`Oppdraget starter. Kallesignal ${call[0]}.`);
   save();render();pushAll();
-  flash({who:'London',h:'Ordre: Over grensen',p:`Strand er brent. Få familien til Sverige før kl. 06.00. Losen venter ved Skullerud og vil se den halve fyrstikkesken og høre svaret fra BBC-meldingen. Kallesignal: ${call[0]}.`},10000);
+  flash({who:'London',h:'Ordre: Over grensen',p:`Strand er brent. Få familien til Sverige før kl. 06.00. Losen venter ved Skullerud og vil se den halve fyrstikkesken og høre svaret fra BBC-meldingen. Kallesignal: ${call[0]}.${G.opts.hint==='mange'?' '+dropTips():''}`},10000);
 }
 const losenHere=()=>G.round>=G.losenRound+G.losenDelay;
 
@@ -342,14 +342,18 @@ function newRound(){
   G.round++;G.phase=0;G.secs=G.secsPer;G.running=false;
   if(!G.fam.moved)G.fam.moves=0;G.fam.moved=false;G.fam.hidden=false;
   Object.values(G.players).forEach(p=>{p.moved=false;p.acted=false;p.drew=false;p.hidden=false;p.fl.ski=false;if(p.arrested&&d6()===6)p.fl.smugle=true});
-  log(`Klokka er ${hh(G.round)}.`);
+  log(`Klokka er ${hh(G.round)}.`);const tips=dropTips();
   if(hour()>=3&&hour()<6)setAlarm(G.alarm+1,'natten går');
   if(G.round===G.losenRound+G.losenDelay)flash({who:'Skullerud',h:'Losen er kommet',p:'En ung mann med øks på skulderen venter i skogkanten ved Skullerud.'},6000);
   else if(G.round===bbcRound())flash({who:'BBC',h:'Her er London',p:'Noen personlige meldinger … Kodemeldingen med svaret til losen står på skjermen.'},7000);
-  else flash({who:'London',h:`Klokka er ${hh(G.round)}`,p:'Ny runde. Hver agent: én flytting og én handling.'},4000);
+  else flash({who:'London',h:`Klokka er ${hh(G.round)}`,p:tips?tips+' Hver agent: én flytting og én handling.':'Ny runde. Hver agent: én flytting og én handling.'},tips?7000:4000);
   save();render();pushAll();
 }
-const bbcRound=()=>G.rounds===8?1:2;
+const bbcRound=()=>2;
+function dropTips(){if(!G.drops||G.opts.hint==='ingen')return '';if(G.opts.hint==='noen'&&G.round%2)return '';
+  const igjen=K.drops.filter(k=>!G.drops[k].s&&ITEMS.includes(G.drops[k].c)&&!(G.tipset||[]).includes(k));if(!igjen.length)return '';
+  const k=igjen[Math.floor(Math.random()*igjen.length)];G.tipset=(G.tipset||[]).concat(k);const t=`Kilde melder: noe er gjemt i dropboksen ved ${name(k)}.`;log('London: '+t);return t}
+
 function nextPhase(){
   if(!G.started||G.over)return;
   if(Object.values(G.players).some(p=>p.avhor))return flash({who:'Vent',h:'Et avhør pågår',p:'Fullfør avhøret på mobilen først.'},3000);
@@ -377,7 +381,7 @@ function mapSvg(){
   const col={r:'#b3322a',y:'#e8a13a',g:'#55765a'};
   const maxT=G.spor&&G.spor.length?Math.max(...G.spor.map(x=>x.t)):0;
   for(const [k,v] of Object.entries(n)){
-    if(K.drops.includes(k)){const d=G.drops&&G.drops[k];s+=`<rect x="${v.x-38}" y="${v.y-38}" width="76" height="76" fill="none" stroke="${d&&d.s?'#3d4a55':'#e8a13a'}" stroke-width="2.5" stroke-dasharray="6 4" transform="rotate(45 ${v.x} ${v.y})"/>`}
+    if(K.drops.includes(k)){const d=G.drops&&G.drops[k];const tom=d&&d.s;s+=`<rect x="${v.x-38}" y="${v.y-38}" width="76" height="76" fill="${tom?'none':'rgba(232,161,58,.18)'}" stroke="${tom?'#3d4a55':'#e8a13a'}" stroke-width="${tom?2.5:4}" stroke-dasharray="${tom?'6 4':'10 5'}" transform="rotate(45 ${v.x} ${v.y})"/>`+(tom?'':`<g transform="translate(${v.x-58} ${v.y+8}) scale(1.5)"><rect x="-14" y="-10" width="28" height="20" rx="2" fill="#e8a13a" stroke="#0a0f14" stroke-width="2.5"/><line x1="-14" y1="-3" x2="14" y2="-3" stroke="#0a0f14" stroke-width="2"/><rect x="-4" y="-6" width="8" height="6" fill="#0a0f14"/></g>`)}
     const sp=G.spor&&G.spor.find(x=>x.n===k);if(sp){const o=sp.t===maxT?1:.55;for(let i=0;i<4;i++)s+=`<ellipse cx="${v.x-44+i*9}" cy="${v.y+34-(i%2)*8}" rx="3.5" ry="6" fill="#efe4c8" opacity="${o}"/>`}
     s+=`<circle cx="${v.x}" cy="${v.y}" r="${k==='SVE'?34:27}" fill="${col[v.z]}" stroke="${k==='SVE'?'#efe4c8':'#0a0f14'}" stroke-width="3"/><text x="${v.x}" y="${v.y-42}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="28" fill="#efe4c8" stroke="#121a22" stroke-width="7" paint-order="stroke">${esc(v.n)}</text>`;
   }
