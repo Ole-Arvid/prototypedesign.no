@@ -119,12 +119,24 @@ function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.Eleven
 function vars(){return{spiller:ME?ME.role:'ukjent',klokke:S?S.clock:'18.00',alarm:String(S?S.alarm:0),kjent:S?S.kjent:'',kallesignal:S?S.call:'SVALE',svar_hint:S?S.svarHint:'',hint:S?S.hint:'noen',
   losen_ok:S&&S.losenMet?'ja':'nei',familie:S?`ved ${name(S.fam.pos)}`:'i kjelleren',hund:S&&S.hund?`ved ${name(S.hund)}`:'ikke sett',liv:S?S.liv:'redd',husly:S&&S.husly?'brukt':'ledig',dekkhistorie:ME?ME.d:''}}
 function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]&&!/^… ingen kontakt/.test(t))tx({type:'meet',k,r,t:String(t).slice(0,240)})}catch(e){}if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
+const STILLE_MS=5000; /* talechat lukkes etter 5 s stillhet når samtalen har stoppet opp */
+function vaktpost(opts){
+  const v={conv:null,t:null,snakker:false,venter:false,av:false,sist:0,stopp(){clearTimeout(v.t);v.av=true;try{v.mlyd&&v.mlyd()}catch(e){}},
+    nullstill(){clearTimeout(v.t);if(v.av||!opts||!opts.voice)return;if(v.snakker||v.venter){v.t=setTimeout(()=>{v.venter=false;v.nullstill()},20000);return}
+      v.t=setTimeout(()=>{if(v.snakker||v.venter||Date.now()-v.sist<STILLE_MS)return v.nullstill();stilleSlutt=true;try{v.conv&&v.conv.endSession()}catch(e){}render.force=true;try{render()}catch(e){}},STILLE_MS)}};
+  /* lytter på mikrofonen lokalt, så vi ikke legger på midt i en setning */
+  if(opts&&opts.voice&&opts.ms){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(opts.ms).connect(an);const b=new Uint8Array(an.fftSize);
+    const iv=setInterval(()=>{an.getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));if(m>18){v.sist=Date.now();v.nullstill()}},150);
+    v.mlyd=()=>{clearInterval(iv);try{ac.close()}catch(e){}try{opts.ms.getTracks().forEach(t=>t.stop())}catch(e){}}}catch(e){}}
+  return v}
+let stilleSlutt=false;
 async function session(k,opts){
-  const EL=await libEL();const A=AGENTS[k];
-  return EL.Conversation.startSession({agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:vars(),
+  const EL=await libEL();const A=AGENTS[k];const vp=vaktpost(opts);
+  const conv=await EL.Conversation.startSession({onModeChange:m=>{vp.snakker=!!(m&&m.mode==='speaking');if(vp.snakker)vp.venter=false;vp.nullstill()},agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:vars(),
     clientTools:{vis_pa_tv:p=>{tx({type:'tv',bot:A.n,hva:p.hva,sted:p.sted||'',tekst:p.tekst||''});return 'Vist på TV-en.'}},
-    onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';const t=String(p.message||'').trim();if(!t)return;if(opts&&opts.onA&&r==='a')opts.onA(t);if(r==='u'&&!(opts&&opts.voice))return;waiting=false;addChat(k,r,t)},
-    onDisconnect:()=>{delete sessions[k];if(voice&&voice.k===k)voice=null;drawChat()},onError:()=>{waiting=false;delete sessions[k];drawChat()}});
+    onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';vp.venter=r==='u';vp.sist=Date.now();vp.nullstill();const t=String(p.message||'').trim();if(!t)return;if(opts&&opts.onA&&r==='a')opts.onA(t);if(r==='u'&&!(opts&&opts.voice))return;waiting=false;addChat(k,r,t)},
+    onDisconnect:()=>{vp.stopp();delete sessions[k];if(voice&&voice.k===k)voice=null;drawChat()},onError:()=>{vp.stopp();waiting=false;delete sessions[k];drawChat()}});
+  vp.conv=conv;vp.sist=Date.now();vp.nullstill();return conv;
 }
 async function say(k,t){
   t=t.trim();if(!t)return;addChat(k,'u',t);waiting=true;drawChat();
@@ -133,9 +145,9 @@ async function say(k,t){
 }
 async function toggleVoice(k){
   if(voice){try{(await voice.c).endSession()}catch(e){}voice=null;drawChat();return}
-  try{await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return modal('Mikrofon','<p>Tillat mikrofon i nettleseren, eller skriv i stedet.</p>',[['OK',close]])}
+  let ms=null;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return modal('Mikrofon','<p>Tillat mikrofon i nettleseren, eller skriv i stedet.</p>',[['OK',close]])}
   if(sessions[k]){try{(await sessions[k]).endSession()}catch(e){}delete sessions[k]}
-  voice={k,c:session(k,{voice:true})};drawChat();
+  stilleSlutt=false;voice={k,c:session(k,{voice:true,ms})};drawChat();
 }
 /* avhør */
 let avhorWho='soldat';
@@ -232,7 +244,7 @@ function vKontakter(main){
   main.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h3>${esc(A.n)}</h3><div class="dim">${bot==='london'?`Kallesignal: <b>${esc(S.call)}</b>`:esc(A.tag)}</div></div>${bot==='soldat'||bot==='grense'?'':'<button id="bback">Tilbake</button>'}</div>
    <div class="chat" id="chat"></div>
    <form class="row" id="fchat" style="margin-top:10px"><input id="ichat" autocomplete="off" placeholder="${bot==='london'?esc(S.call)+' her …':'Skriv …'}" style="flex:1"><button class="pri">Send</button></form>
-   ${bot!=='soldat'&&bot!=='grense'?`<div class="row" style="margin-top:8px"><button id="bvoice">${voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}</button></div>`:`<button id="bfb" style="margin-top:8px">Soldaten svarer ikke? La bordet avgjøre</button>`}</div>`;
+   ${bot!=='soldat'&&bot!=='grense'?`<div class="row" style="margin-top:8px"><button id="bvoice">${voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}</button></div>${!voice&&stilleSlutt?'<p class="dim" style="margin:6px 0 0;font-size:.9em">Samtalen ble lagt på etter 5 sekunder stillhet. Trykk 🎤 for å snakke igjen.</p>':''}`:`<button id="bfb" style="margin-top:8px">Soldaten svarer ikke? La bordet avgjøre</button>`}</div>`;
   drawChat();
   $('fchat').onsubmit=e=>{e.preventDefault();const i=$('ichat');const t=i.value;i.value='';say(bot,t)};
   $('bback')&&($('bback').onclick=()=>{bot=null;render.force=true;render()});
