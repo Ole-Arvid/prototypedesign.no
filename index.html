@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,20 +11,44 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:title" content="PrototypeDesign — fra idé til fysisk modell">
   <meta property="og:description" content="CAD, 3D-print, CNC-fresing i aluminium, scanning og proof of concept fra Telemark.">
+  <link rel="canonical" href="https://prototypedesign.no/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prototypedesign.no/">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:site_name" content="PrototypeDesign">
   <meta property="og:image" content="https://prototypedesign.no/logo-512.png">
+  <meta property="og:image:alt" content="PrototypeDesign-logoen">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "PrototypeDesign",
+    "url": "https://prototypedesign.no/",
+    "logo": "https://prototypedesign.no/logo-512.png",
+    "image": "https://prototypedesign.no/logo-512.png",
+    "email": "post@prototypedesign.no",
+    "founder": {"@type": "Person", "name": "Ole-Arvid Bjerke"},
+    "areaServed": "Telemark",
+    "address": {"@type": "PostalAddress", "addressRegion": "Telemark", "addressCountry": "NO"},
+    "description": "CAD, 3D-print, CNC-fresing i aluminium, 3D-scanning, FEM og proof of concept.",
+    "sameAs": ["https://ko-fi.com/kjentmann"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+  <a class="skip" href="#tjenester">Hopp til innholdet</a>
   <header class="nav">
     <a class="logo" href="#top"><img src="favicon.svg" alt="" width="30" height="30">PrototypeDesign<span>.no</span></a>
     <nav>
       <a href="#tjenester">Tjenester</a>
       <a href="#slik">Slik jobber vi</a>
-      <a href="#prosjekter">Prosjekter</a>
+      <a href="#prosjekter" class="nav-spill">Prosjekter</a>
       <a href="#om">Om</a>
       <a href="#kontakt" class="btn btn-small">Kontakt</a>
     </nav>
@@ -126,7 +150,7 @@
       <p class="sub">Apper og spill laget av PrototypeDesign — lokalhistorie, mysterier og motstandskamp.</p>
       <div class="projects">
         <article id="kjentmann" class="project p-kjent">
-          <img src="kjentmann/ikon-512.png" alt="Kjentmann-logoen: fjell, stiplet sti og kartnål" width="88" height="88">
+          <img src="kjentmann/ikon-512.png" loading="lazy" alt="Kjentmann-logoen: fjell, stiplet sti og kartnål" width="88" height="88">
           <p class="tag">Gratis turapp</p>
           <h3>Kjentmann</h3>
           <p>En gammel kjentmann forteller om husmannsfolk, sagn, gruver, gamle veier og oldtid der du går – med kart, GPS og opplesning som virker også uten mobildekning. Også bilpodkaster og radiodokumentarer.</p>
@@ -137,7 +161,7 @@
         </article>
 
         <article id="kanalen" class="project p-kanal">
-          <img src="kanalen/ikon-hub-512.png" alt="Mysteriet på kanalen-ikonet: dampskip i slusene sett gjennom et forstørrelsesglass" width="88" height="88">
+          <img src="kanalen/ikon-hub-512.png" loading="lazy" alt="Mysteriet på kanalen-ikonet: dampskip i slusene sett gjennom et forstørrelsesglass" width="88" height="88">
           <p class="tag">Detektivspill · 2–4 voksne</p>
           <h3>Mysteriet på kanalen</h3>
           <p>Fysiske bevis på bordet og en egen app. Let i bevis, knekk koder, avhør de mistenkte med stemme og spør lensmannen om hjelp, mens Game Master viser bevis og filmer på TV-en. Hver ny episode låses opp når den forrige er løst. Velg en episode:</p>
@@ -148,7 +172,7 @@
         </article>
 
         <article id="skyggefronten" class="project p-skygge">
-          <img src="skyggefronten/ikon-512.png" alt="Skyggefronten-ikonet: en agent med radioantenne på et tak i Oslo, lyskastere over himmelen" width="88" height="88">
+          <img src="skyggefronten/ikon-512.png" loading="lazy" alt="Skyggefronten-ikonet: en agent med radioantenne på et tak i Oslo, lyskastere over himmelen" width="88" height="88">
           <p class="tag">Samarbeidsspill · TV + mobil</p>
           <h3>Skyggefronten</h3>
           <p>Spillbare oppdrag fra motstandskampen i Oslo 1944–45. Dere er en ny celle: hent utstyr fra dropbokser, knekk BBC-meldinger og snakk med AI-figurer på mobilen, mens tyskerne leter på kartet på TV-en. Velg en episode:</p>
@@ -160,7 +184,7 @@
 
     <section id="om" class="section band">
       <div class="about">
-        <img src="logo-512.png" alt="" width="120" height="120">
+        <img src="logo-512.png" alt="PrototypeDesign-logoen" width="120" height="120">
         <div>
           <p class="kicker">Om</p>
           <h2>Verksted, ikke byråprat</h2>
@@ -177,7 +201,7 @@
           <p>Si hva du vil ha laget, så svarer jeg med om det passer og hva neste steg er.</p>
           <p class="contact-line"><a href="mailto:post@prototypedesign.no">post@prototypedesign.no</a></p>
         </div>
-        <form class="contact" action="mailto:post@prototypedesign.no" method="get" enctype="text/plain">
+        <form class="contact" action="mailto:post@prototypedesign.no" method="get">
           <input type="hidden" name="subject" value="Forespørsel PrototypeDesign.no">
           <label>Hva skal lages
             <textarea name="body" rows="5" required placeholder="Skisse, mål, materiale, frist…"></textarea>
@@ -191,6 +215,13 @@
   <footer>
     <a class="logo" href="#top"><img src="favicon.svg" alt="" width="22" height="22">PrototypeDesign<span>.no</span></a>
     <p>Telemark · CAD · 3D-print · CNC · verksted</p>
+    <nav class="foot-links" aria-label="Snarveier">
+      <a href="kjentmann/">Kjentmann</a>
+      <a href="kanalen/velg.html">Mysteriet på kanalen</a>
+      <a href="skyggefronten/">Skyggefronten</a>
+      <a href="mailto:post@prototypedesign.no">post@prototypedesign.no</a>
+    </nav>
+    <p class="copy">© 2026 PrototypeDesign · Ole-Arvid Bjerke</p>
   </footer>
 <script src="kanalen/kanal-las.js" defer></script>
 <script src="kanalen/fliser.js?v=1" defer></script>

@@ -247,3 +247,23 @@ footer {
   nav a:not(.btn) { display: none; }
   .facts { gap: 1.4rem; }
 }
+
+/* Tilgjengelighet: hopp-lenke og tydelig fokus */
+.skip { position: absolute; left: -9999px; top: 0; z-index: 100; padding: .6rem 1rem; background: var(--accent); color: #0d100b; font-weight: 600; border-radius: 0 0 8px 0; }
+.skip:focus { left: 0; }
+a:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Bunntekst: snarveier og copyright */
+footer nav.foot-links { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; }
+footer nav.foot-links a { display: inline; color: var(--muted); font-size: .88rem; }
+footer nav.foot-links a:hover { color: var(--ink); }
+footer .copy { width: 100%; margin: 0; font-size: .8rem; opacity: .75; }
+
+@media (max-width: 640px) {
+  header.nav nav { flex-wrap: nowrap; gap: .7rem; }
+  header.nav nav a.nav-spill { display: inline; font-size: 0; color: var(--ink); white-space: nowrap; }
+  header.nav .logo { font-size: 1rem; white-space: nowrap; }
+  header.nav nav .btn-small { padding: .45rem .8rem; }
+  header.nav nav a.nav-spill::after { content: "🎲 Spill"; font-size: .93rem; }
+}
+@media (max-width: 380px) { header.nav .logo span { display: none; } }
