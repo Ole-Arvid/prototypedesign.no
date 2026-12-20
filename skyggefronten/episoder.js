@@ -16,8 +16,8 @@
       d: 'Natta før freden. Sipo brenner papirene sine ved daggry. Cellen må hente nøkkel, uniform og passerseddel, finne ut hvor arkivet er flyttet og redde kassene før bålet tennes.' },
     { id: 'g1', se: 2, n: 1, dato: '1941-09', t: 'Radioen i veggen', s: 'Skien · september 1941', tv: 'g1/tv.html', mob: 'g1/index.html', ik: 'radio', b: BILDE_G1,
       d: 'Radioene er levert inn, men én står murt inn i veggen. Fang BBC når London sender, sjekk ryktene som går i byen, og trykk det første nummeret av den illegale avisa før morgenen.' },
-    { id: 'g2', se: 2, n: 2, dato: '1943-07', t: 'Herøya', s: 'Porsgrunn · juli 1943', ik: 'fly', kommer: true,
-      d: 'Natta etter bombingen av Herøya. Hva skjedde egentlig – og hvem forteller sannheten?' },
+    { id: 'g2', se: 2, n: 2, dato: '1943-07', t: 'Herøya', s: 'Skien og Porsgrunn · juli 1943', tv: 'g2/tv.html', mob: 'g2/index.html', ik: 'fly',
+      d: 'Natta etter at amerikanske fly bombet fabrikken på Herøya. BBC, NS og ryktene forteller hver sin historie. Hør vitnene, sjekk ryktene og få ut en ekstrautgave av Dagsnytt før kirkeklokkene ringer – og velg hva som skal stå på forsiden.' },
     { id: 'g3', se: 2, n: 3, dato: '1944', t: 'Episode 3', s: 'Grenland · 1944', ik: 'avis', kommer: true, d: 'Kommer.' },
     { id: 'g4', se: 2, n: 4, dato: '1945-05', t: 'Siste illegale nummer', s: 'Grenland · mai 1945', ik: 'avis', kommer: true, d: 'Kommer.' }
   ];

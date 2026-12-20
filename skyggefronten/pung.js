@@ -29,7 +29,8 @@
     3: { key: 'kiosk', sted: 'kiosken før avreise – senere på telefon via sentralen', modus: 'salg' },
     4: { key: 'kiosk', sted: 'kiosken på Vippetangen', modus: 'salg' },
     5: { key: 'kiosk', sted: 'kiosken, frigjøringsmorgen 7. mai 1945', modus: 'salg' },
-    G1: { key: 'kiosk', sted: 'kiosken på Torget i Skien, september 1941', modus: 'stikkord' }
+    G1: { key: 'kiosk', sted: 'kiosken på Torget i Skien, september 1941', modus: 'stikkord' },
+    G2: { key: 'kiosk', sted: 'kiosken på Torget i Skien, natt til søndag 25. juli 1943, dagen etter at Herøya ble bombet. Hvis noen spør om du er i slekt med NS-ordføreren i Porsgrunn, som også heter Halvorsen, svarer du: «Halvorsen, ja. Ingen slekt, gudskjelov.»', modus: 'stikkord' }
   }[EP] || { key: 'kiosk', sted: 'kiosken', modus: 'salg' };
   const START = [{ m: 4, kr: 10 }, { m: 3, kr: 20 }, { m: 5, kr: 5 }, { m: 2, kr: 30 }, { m: 4, kr: 15 }, { m: 3, kr: 12 }];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
