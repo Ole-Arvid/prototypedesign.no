@@ -373,7 +373,7 @@ function mapSvg(){
   if(FX.kart())s+=`<path d="M1260 760 C1300 640 1290 520 1330 420 C1350 360 1400 330 1380 300 C1330 330 1280 400 1250 480 C1220 560 1200 680 1220 780 Z" fill="#0f2633"/><path d="M1380 0 C1420 120 1470 180 1600 260" stroke="#efe4c8" stroke-width="3" stroke-dasharray="14 10" fill="none" opacity=".6"/>`;
   const L=(a,b,st)=>FX.halo(n[a].x,n[a].y,n[b].x,n[b].y,st)+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
   K.gate.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3"'));
-  K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"'));
+  K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#0a0f14" stroke-width="9" opacity=".6" stroke-linecap="round"')+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" stroke="#8fc27f" stroke-width="6" stroke-dasharray="1 12" stroke-linecap="round"/>`);
   K.vei.forEach(([a,b])=>s+=L(a,b,'stroke="#c9b48a" stroke-width="7"')+L(a,b,'stroke="#121a22" stroke-width="2"'));
   K.sti.forEach(([a,b])=>s+=L(a,b,'stroke="#efe4c8" stroke-width="3" stroke-dasharray="10 7"'));
   K.baat.forEach(([a,b])=>s+=L(a,b,'stroke="#4f97b5" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"'));
