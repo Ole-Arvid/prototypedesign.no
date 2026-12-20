@@ -49,6 +49,19 @@ nav.tabs button[aria-pressed=true]{color:var(--amber);box-shadow:inset 0 3px 0 v
 #modal .die{font-family:"Special Elite",monospace;font-size:64px;text-align:center;color:var(--amber);text-shadow:0 0 18px rgba(232,161,58,.45)}
 .typing{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--amber);animation:p 1s infinite alternate}@keyframes p{to{opacity:.2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.enig{margin:14px 0;border-radius:10px;padding:8px 12px 12px;background:repeating-linear-gradient(92deg,#3b2414 0 3px,#4a2e19 3px 7px,#3f2716 7px 11px);border:2px solid #241409;box-shadow:inset 0 0 0 3px #6b4a2a,0 6px 14px rgba(0,0,0,.5)}
+.enig-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.enig-skrue{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e9d08a,#8a6a26);box-shadow:0 1px 1px #000}
+.enig-navn{font-family:"Special Elite","Courier New",monospace;letter-spacing:.35em;color:#d9bf7a;font-size:1.05em;text-shadow:0 1px 0 #000;padding:2px 10px;border:1px solid #8a6a26;border-radius:3px;background:#1c120a}
+.enig-kropp{display:flex;align-items:center;gap:14px;background:#141414;border-radius:6px;padding:10px 12px;box-shadow:inset 0 2px 6px #000}
+.enig-rotor{flex:none;width:58px;height:72px;border-radius:6px;background:repeating-linear-gradient(0deg,#555 0 2px,#2a2a2a 2px 4px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px #8a6a26}
+.enig-rotor input{width:38px;height:44px;padding:0;text-align:center;font:700 1.5em "Courier New",monospace;text-transform:uppercase;color:#1b1b1b;background:linear-gradient(#cfc6ae,#f3ecd8 45%,#cfc6ae);border:1px solid #000;border-radius:3px}
+.enig-lamper{display:grid;grid-template-columns:auto auto;gap:6px 18px}
+.enig-l{display:flex;align-items:center;gap:6px}
+.enig-l small{color:#9a8a66;font-family:"Courier New",monospace;width:.8em;text-align:right}
+.enig-l b{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 1.05em "Courier New",monospace;color:#5a5240;background:radial-gradient(circle at 40% 35%,#3a3a3a,#111);border:2px solid #6b6b6b;box-shadow:inset 0 1px 3px #000}
+.enig-l b.pa{color:#2a1a00;background:radial-gradient(circle at 45% 40%,#fff6c8,#ffd65a 45%,#c98a12);border-color:#8a6a26;box-shadow:0 0 10px rgba(255,200,80,.65)}
 </style>
 </head>
 <body>
@@ -264,9 +277,9 @@ function vKode(main){
   main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><div class="cipher">${esc(S.cipher)}</div>
    <p class="dim">Cæsar-chiffer med norsk alfabet: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Æ Ø Å. Hver bokstav er flyttet ${S.shift?`<b>${S.shift}</b> plasser`:'et terningkast (1–6) plasser'} fram. Tell bakover for å lese den.</p>
    ${S.solved?`<p><b>Knekt!</b> Arkivet er ved ${esc(name(S.safe))}.</p>`:`<form id="fbbc" class="row"><input id="ibbc" placeholder="Hvor er arkivet?" style="flex:1"><button class="pri">Sjekk</button></form>`}</div>
-   <div class="card"><h3>Tellehjelp</h3><p class="dim">Skriv inn en bokstav og se hva den blir med hver forskyvning.</p><input id="ihelp" autocomplete="off" autocorrect="off" spellcheck="false" style="width:80px;text-transform:uppercase"><div id="ohelp" class="tw" style="margin-top:8px"></div></div>`;
+   <div class="enig"><div class="enig-top"><span class="enig-skrue"></span><span class="enig-navn">ENIGMA</span><span class="enig-skrue"></span></div><div class="enig-kropp"><label class="enig-rotor"><input id="ihelp" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="2" placeholder="A"></label><div id="ohelp" class="enig-lamper"></div></div></div>`;
   $('fbbc')&&($('fbbc').onsubmit=e=>{e.preventDefault();tx({type:'act',what:'solve',arg:$('ibbc').value})});
-  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';$('ihelp').onfocus=$('ihelp').onclick=e=>e.target.select();$('ihelp').oninput=e=>{const c=e.target.value.slice(-1).toUpperCase();e.target.value=c;const i=AB.indexOf(c);$('ohelp').textContent=i<0?'':[1,2,3,4,5,6].map(k=>`${k}: ${AB[(i-k+29)%29]}`).join('  ')};
+  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';$('ihelp').onfocus=$('ihelp').onclick=e=>e.target.select();$('ihelp').oninput=e=>{const c=e.target.value.slice(-1).toUpperCase();e.target.value=c;const i=AB.indexOf(c);$('ohelp').innerHTML=[1,4,2,5,3,6].map(k=>`<div class="enig-l"><small>${k}</small><b class="${i<0?'':'pa'}">${i<0?'·':AB[(i-k+29)%29]}</b></div>`).join('')};
 }
 function vRegler(main){main.innerHTML=`<div class="card"><h3>Slik spiller dere</h3>
  <p><b>Målet:</b> Hent nøkkelen, uniformen og passersedelen fra dropboksene. Knekk BBC-meldingen for å finne ut hvor Sipo har flyttet arkivet. Samle alle tre delene der og redd arkivkassene før 05.00, når brenningen starter.</p>
