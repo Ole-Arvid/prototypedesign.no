@@ -3,15 +3,15 @@
    Ny episode: legg til én linje i EPS under. */
 (function () {
   const EPS = [
-    { n: 1, t: 'Første dropp', s: 'Oslo · januar 1944', tv: 'tv.html', mob: 'index.html', ik: 'fallskjerm',
+    { n: 1, t: 'Første dropp', s: 'Oslo · januar 1944', tv: 'tv.html', mob: 'index.html', ik: 'fallskjerm', b: 'https://cdn.aituber.app/0b9a0949-db71-419c-b573-88c1e3050121/image-fal-1797769193202-0.jpg',
       d: 'En ny motstandscelle skal hente en radiosender i deler, knekke en BBC-melding og sende til London før daggry, mens en tysk peilebil leter i byen.' },
-    { n: 2, t: 'Lokomotivet', s: 'Oslo øst · november 1944', tv: 'ep2/tv.html', mob: 'ep2/index.html', ik: 'tog',
+    { n: 2, t: 'Lokomotivet', s: 'Oslo øst · november 1944', tv: 'ep2/tv.html', mob: 'ep2/index.html', ik: 'tog', b: 'https://cdn.aituber.app/0b9a0949-db71-419c-b573-88c1e3050121/image-fal-1797769193179-1.jpg',
       d: 'Tre tog står klare i Lodalen. Cellen må finne og stoppe ammunisjonstoget uten å ramme toget med norske sivile.' },
-    { n: 3, t: 'Over grensen', s: 'Østmarka · desember 1944', tv: 'ep3/tv.html', mob: 'ep3/index.html', ik: 'snø',
+    { n: 3, t: 'Over grensen', s: 'Østmarka · desember 1944', tv: 'ep3/tv.html', mob: 'ep3/index.html', ik: 'snø', b: 'https://cdn.aituber.app/0b9a0949-db71-419c-b573-88c1e3050121/image-fal-1797769193206-4.jpg',
       d: 'Lokføreren, kona og den sju år gamle datteren skal over grensa til Sverige, mens en hundepatrulje følger sporene i snøen.' },
-    { n: 4, t: 'Havna', s: 'Oslo havn · februar 1945', tv: 'ep4/tv.html', mob: 'ep4/index.html', ik: 'anker',
+    { n: 4, t: 'Havna', s: 'Oslo havn · februar 1945', tv: 'ep4/tv.html', mob: 'ep4/index.html', ik: 'anker', b: 'https://cdn.aituber.app/0b9a0949-db71-419c-b573-88c1e3050121/image-fal-1797769189696-6.jpg',
       d: 'Et tysk forsyningsskip går ved daggry. Cellen må hente sprengstoff, tennere og havnekort, finne kaia og feste minene på skroget – med havnepatruljen i hælene.' },
-    { n: 5, t: 'Arkivet', s: 'Oslo · 7. mai 1945', tv: 'ep5/tv.html', mob: 'ep5/index.html', ik: 'arkiv',
+    { n: 5, t: 'Arkivet', s: 'Oslo · 7. mai 1945', tv: 'ep5/tv.html', mob: 'ep5/index.html', ik: 'arkiv', b: 'https://cdn.aituber.app/0b9a0949-db71-419c-b573-88c1e3050121/image-fal-1797769189860-8.jpg',
       d: 'Natta før freden. Sipo brenner papirene sine ved daggry. Cellen må hente nøkkel, uniform og passerseddel, finne ut hvor arkivet er flyttet og redde kassene før bålet tennes.' }
   ];
   const IK = {
@@ -30,8 +30,9 @@
   css.textContent = `
 #sf-eps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0 4px}
 .sf-flis{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
- padding:16px 10px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.12);color:inherit;
+ padding:10px 10px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.12);color:inherit;
  transition:transform .15s,border-color .15s,background .15s}
+.sf-flis img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:0 0 4px!important;box-shadow:none!important}
 .sf-flis svg{width:46px;height:46px;stroke:#e8a13a;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sf-flis b{font-size:1.02rem;line-height:1.2}
 .sf-flis small{opacity:.7;font-size:.82rem;line-height:1.25}
@@ -51,7 +52,7 @@
 
   el.setAttribute('role', 'list');
   el.innerHTML = EPS.map(e => `<button class="sf-flis" role="listitem" data-n="${e.n}" aria-label="Episode ${e.n}: ${e.t}, ${e.s}">
-    <svg viewBox="0 0 24 24" aria-hidden="true">${IK[e.ik]}</svg><b>${e.n} · ${e.t}</b><small>${e.s}</small>${spilt(e.n) ? '<span class="sf-ok">✓ Spilt</span>' : ''}</button>`).join('');
+    ${e.b ? `<img src="${e.b}" alt="" loading="lazy">` : `<svg viewBox="0 0 24 24" aria-hidden="true">${IK[e.ik]}</svg>`}<b>${e.n} · ${e.t}</b><small>${e.s}</small>${spilt(e.n) ? '<span class="sf-ok">✓ Spilt</span>' : ''}</button>`).join('');
 
   const dlg = document.createElement('dialog');
   dlg.id = 'sf-dlg';
