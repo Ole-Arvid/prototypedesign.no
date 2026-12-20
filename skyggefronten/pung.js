@@ -213,16 +213,33 @@
       b.style.cssText = 'position:fixed;right:10px;bottom:74px;z-index:60;background:#2a2116;color:#f2e6c9;border:1px solid #d9a441;border-radius:20px;padding:7px 12px;font:14px Georgia,serif;box-shadow:0 2px 8px rgba(0,0,0,.5)';
       b.onclick = aapne; document.body.appendChild(b);
     }
+    plasser(b);
     const R = S0.pung && S0.pung.radio;
     b.textContent = `💰 ${u.m} · ${u.kr} kr${R ? ` · 📻 ${Math.floor(R.igjen / 60)}m` : ''}`;
     const v = document.getElementById('pungvindu'); if (v && !v.contains(document.activeElement)) fyll(v);
   }
+  function plasser(b) {
+    const t = document.getElementById('tabs');
+    let h = 0;
+    if (t && !t.classList.contains('hidden') && getComputedStyle(t).display !== 'none') {
+      const vis = [...t.children].filter(c => getComputedStyle(c).display !== 'none');
+      const n = vis.length || 4;
+      if (t.dataset.pungCols !== String(n)) { t.style.gridTemplateColumns = 'repeat(' + n + ',minmax(0,1fr))'; t.dataset.pungCols = String(n); if (n > 4) vis.forEach(c => { c.style.fontSize = '0.92em'; c.style.paddingLeft = c.style.paddingRight = '2px'; }); }
+      h = t.getBoundingClientRect().height;
+    }
+    const bunn = Math.round(h + 10);
+    if (b) b.style.bottom = bunn + 'px';
+    const v = document.getElementById('pungvindu'); if (v) v.style.bottom = (bunn + 46) + 'px';
+    const pad = bunn + 48; if (document.body && document.body.dataset.pungPad !== String(pad)) { document.body.style.paddingBottom = pad + 'px'; document.body.dataset.pungPad = String(pad); }
+  }
+  addEventListener('resize', () => plasser(document.getElementById('pungknapp')));
+  setInterval(() => { const b = document.getElementById('pungknapp'); if (b) plasser(b); }, 800);
   function aapne() {
     let v = document.getElementById('pungvindu');
     if (v) { v.remove(); return; }
     v = document.createElement('div'); v.id = 'pungvindu';
     v.style.cssText = 'position:fixed;left:8px;right:8px;bottom:118px;z-index:61;background:#1d1710;color:#f2e6c9;border:1px solid #d9a441;border-radius:12px;padding:12px;font:15px/1.4 Georgia,serif;max-height:70vh;overflow:auto';
-    document.body.appendChild(v); fyll(v);
+    document.body.appendChild(v); fyll(v); plasser(document.getElementById('pungknapp'));
   }
   function fyll(v) {
     const u = ME0 && ME0.pung; if (!u) return;
