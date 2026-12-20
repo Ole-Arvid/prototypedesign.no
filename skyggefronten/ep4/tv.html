@@ -104,6 +104,7 @@ button[aria-pressed=true]{background:var(--ink);color:#0e1318;border-color:var(-
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="kartdata4.js"></script>
 <script src="spill4.js"></script>
+<script src="../pung.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -367,7 +368,7 @@ const BILDE={kontroll:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b
 Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
 function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';if(w==='Kontrollpost'||/^Alarm 7/.test(w))return BILDE.kontroll;if(w==='Sipo'||w==='Fra Møllergata 19')return BILDE.mollergata;if(/^Funnet/.test(h))return BILDE.dropboks;if(w==='Tyskernes trekk'||w==='Alarm 5')return BILDE.peilebil;if(/Meldingen er knekt|Tennerne svikter/.test(h))return BILDE.trygt;return null}
 function flash(o,ms){const im=velgBilde(o);$('ov').classList.toggle('bilde',!!im);if(im)$('ov').style.setProperty('--bg-img',`url("${im}")`);$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
-function render(){
+function render(){try{PUNG.tvRender(G)}catch(e){}
   try{FX.tick(G);$('blag').textContent='Kart: '+FX.lagNavn();$('blyd').textContent=FX.lydPaa()?'Lyd på':'Lyd av'}catch(e){}
   $('lobby').classList.toggle('hidden',!!G.started);$('game').classList.toggle('hidden',!G.started);
   document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(G.opts[b.dataset.o])===b.dataset.v));
@@ -399,12 +400,12 @@ let autoT=null;
 function autoNeste(){if(!G.started||G.over||G.phase!==1||autoT)return;const ps=Object.values(G.players).filter(p=>p.role&&!p.arrested);if(!ps.length||ps.some(p=>p.avhor))return;
   if(ps.every(p=>p.moved&&p.acted)){flash({who:'Alle er ferdige',h:'Tyskernes trekk',p:'Tyskerne flytter om et øyeblikk …'},3000);autoT=setTimeout(()=>{autoT=null;if(G.phase===1&&!G.over)nextPhase()},3500)}}
 function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.values(G.players).map(p=>({name:p.name}))};
-  return{started:true,round:G.round,rounds:G.rounds,clock:hh(G.round),phase:G.phase,alarm:G.alarm,secs:G.secs,running:G.running,call:G.call[0],hint:G.opts.hint,
+  return{started:true,pung:PUNG.tvPub(G),round:G.round,rounds:G.rounds,clock:hh(G.round),phase:G.phase,alarm:G.alarm,secs:G.secs,running:G.running,call:G.call[0],hint:G.opts.hint,
    solved:G.solved,safe:G.solved?G.safe:null,cipher:G.round>=bbcRound()?G.cipher:null,shift:G.opts.hint==='mange'?G.shift:null,peil:G.peil,lost:G.lost,over:G.over,
    flyalarm:G.flags.flyalarm===G.round,is:G.flags.is>=G.round,drops:Object.fromEntries(K.drops.map(k=>[k,G.drops[k].s])),
    logg:G.log.slice(-50),oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
    players:Object.entries(G.players).map(([id,p])=>({id,name:p.name,role:p.role,pos:p.pos,arrested:p.arrested,parts:p.parts}))}}
-function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,parts:p.parts,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:!!p.avhor,
+function mine(id){const p=P(id);if(!p)return null;return{id,pung:PUNG.tvMine(G,id),name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,parts:p.parts,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:!!p.avhor,
   stikkord:p.fl&&p.fl.stikkord?G.stikkord:null,kioskTips:G.kioskTips,stikkordKiosk:G.stikkord,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,konduktor:!!(p.fl&&p.fl.konduktor)}}
 function send(id,m){const c=conns[id];if(c&&c.open)try{c.send(m)}catch(e){}}
 function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render();try{autoNeste()}catch(e){}}
@@ -418,6 +419,7 @@ function onMsg(id,m){
   if(!G.players[id])return;
   if(m.type==='start')return startGame();
   if(!G.started)return;
+  if(m.type==='pung')return PUNG.tvMsg(G,id,m,{send,pushAll,save,flash});
   if(m.type==='next')return nextPhase();
   if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via);bonus(id);return r}
   if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
