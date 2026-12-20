@@ -134,7 +134,41 @@ function loggKnapper(){const l=document.getElementById('log');if(!l||document.ge
  const [u,n]=d.querySelectorAll('button');u.onclick=()=>l.scrollBy({top:-l.clientHeight*.8,behavior:'smooth'});n.onclick=()=>l.scrollBy({top:l.clientHeight*.8,behavior:'smooth'});
  w.appendChild(d)}
 function nyKnapp(){const c=document.querySelector('.ctl');if(c&&!document.getElementById('fxnyb')){const b=document.createElement('button');b.id='fxnyb';b.textContent='+ Ny agent';b.onclick=FX.nyAgent;c.appendChild(b)}}
-FX.tick=(G)=>{try{visOppdrag(G);nyKnapp();loggKnapper()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
+/* A: sjeldne knapper samles i «☰ Meny» – likt i alle episoder */
+function menyKnapp(){const c=document.querySelector('.ctl');if(!c||document.getElementById('fxmenyb'))return;
+ const st=document.createElement('style');st.textContent='#fxmeny{position:absolute;inset:0;z-index:70;background:rgba(5,8,11,.86);display:none;align-items:center;justify-content:center}#fxmeny.on{display:flex}#fxmeny .mb{background:#141c24;border:2px solid #e8a13a;border-radius:.5em;padding:1em 1.4em;display:flex;flex-direction:column;gap:.45em;min-width:30%}#fxmeny h3{font-family:"Special Elite",monospace;color:#e8a13a;margin:0 0 .3em;text-align:center}#fxmeny button{font-size:1.05em;padding:.5em 1em;text-align:left}#fxmeny button:focus{outline:3px solid #e8a13a;outline-offset:2px}.ctl{flex-wrap:nowrap!important}#side{display:flex!important;flex-direction:column!important;overflow:hidden}#side>*{flex-shrink:0}#side>#fxopp{flex:0 1 auto;min-height:3.2em;overflow-y:auto}#side>.fxlogw{flex:1 1 0;min-height:2.5em}#side>.ctl{margin-top:auto}#bbc{font-size:.9em}';document.head.appendChild(st);
+ const m=document.createElement('div');m.id='fxmeny';m.innerHTML='<div class="mb"><h3>MENY</h3><div id="fxmenyl" style="display:flex;flex-direction:column;gap:.45em"></div><button id="fxmenyx">✕ Lukk</button></div>';
+ (document.getElementById('stage')||document.body).appendChild(m);
+ const L=m.querySelector('#fxmenyl');const behold=['bnext','bpause','bmap'];
+ [...c.children].forEach(b=>{if(!behold.includes(b.id))L.appendChild(b)});
+ const lukk=()=>{m.classList.remove('on');const k=document.getElementById('fxmenyb');k&&k.focus()};
+ L.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(lukk,60)});
+ m.querySelector('#fxmenyx').onclick=lukk;m.onclick=e=>{if(e.target===m)lukk()};
+ m.addEventListener('keydown',e=>{const f=[...m.querySelectorAll('button')].filter(b=>b.offsetParent);const i=f.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){f[(i+1)%f.length].focus();e.preventDefault();e.stopPropagation()}
+  else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){f[(i-1+f.length)%f.length].focus();e.preventDefault();e.stopPropagation()}
+  else if(e.key==='Escape'||e.key==='Backspace'||e.key==='XF86Back'||e.keyCode===10009){lukk();e.preventDefault();e.stopPropagation()}});
+ const b=document.createElement('button');b.id='fxmenyb';b.textContent='☰ Meny';b.onclick=()=>{m.classList.add('on');setTimeout(()=>{const f=m.querySelector('#fxmenyl button');f&&f.focus()},30)};c.appendChild(b)}
+/* panelet krymper skrifta litt hvis innholdet ikke får plass, så knappene alltid synes */
+function sideOver(s){const c=s.querySelector('.ctl');return c&&c.getBoundingClientRect().bottom>s.getBoundingClientRect().bottom+1}
+function tilpassSide(){const s=document.getElementById('side');if(!s)return;let f=parseFloat(s.dataset.fs||'100');
+ for(let i=0;i<10&&(s.scrollHeight>s.clientHeight+1||sideOver(s))&&f>64;i++){f-=3;s.style.fontSize=f+'%'}
+ for(let i=0;i<10&&f<100&&s.scrollHeight<s.clientHeight-60;i++){f+=3;s.style.fontSize=f+'%';if(s.scrollHeight>s.clientHeight+1||sideOver(s)){f-=3;s.style.fontSize=f+'%';break}}
+ s.dataset.fs=f}
+setInterval(()=>{try{tilpassSide()}catch(e){}},400);
+/* B: neste mål som egen linje rett under klokka */
+function nesteMaal(G){const side=document.getElementById('side');if(!side)return;let d=document.getElementById('fxneste');
+ if(!G.started){if(d)d.remove();return}
+ if(!d){d=document.createElement('div');d.id='fxneste';d.style.cssText='font-weight:700;color:#e8a13a;font-size:.95em;line-height:1.25;padding:.2em .1em;border-bottom:1px solid rgba(232,161,58,.4)';const top=side.querySelector('.top');top?top.after(d):side.prepend(d)}
+ const L=window.__opp?window.__opp():[];const n=L.find(o=>!o.ok);const t=n?'➤ Neste: '+n.t:(L.length?'✔ Alle mål nådd':'');if(d.textContent!==t)d.textContent=t}
+/* C: knekt BBC-melding krymper til én linje */
+function bbcKort(G){const b=document.getElementById('bbc');if(!b)return;
+ const bruk=()=>{const g=window.__G?window.__G():G;const knekt=!!(g&&g.solved);b.style.fontSize=knekt?'.85em':'';
+  if(!knekt){delete b.dataset.kort;return}if(b.dataset.kort&&b.textContent===b.dataset.kort)return;
+  const t=[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' · ');const ny='📻 '+t+' ✓';b.dataset.kort=ny;b.textContent=ny};
+ if(!b.dataset.obs){b.dataset.obs='1';new MutationObserver(bruk).observe(b,{childList:true})}bruk()}
+
+FX.tick=(G)=>{try{visOppdrag(G);nyKnapp();loggKnapper();menyKnapp();nesteMaal(G);bbcKort(G);tilpassSide()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
  const L=G.log||[];const n={alarm:G.alarm||0,siste:L[L.length-1]||'',cipher:!!(G.cipher&&G.round>=(window.bbcRound?bbcRound():99))};
  if(forrige){if(n.alarm>=3&&forrige.alarm<3)sirene();else if(n.alarm>forrige.alarm&&n.alarm>=5)sirene();
   if(n.siste!==forrige.siste){const i=L.lastIndexOf(forrige.siste);const ny=L.slice(i+1);if(ny.some(t=>/trikk/i.test(t)))klokke();if(ny.some(t=>/BBC|London/i.test(t)))knitring()}
@@ -235,11 +269,3 @@ FX.arkiv=()=>{let d=document.getElementById('fxark');if(d){d.remove();return}
 FX.hjelpFilm=()=>{vis(`<video src="${HJELPFILM}" controls autoplay playsinline></video>`)};
 function vis(html){const v=el('fxvis',`<button class="x">Lukk ✕</button>${html}`);v.querySelector('.x').onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove()}}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='a'||e.key==='A')FX.arkiv();if(e.key==='Escape'){['fxvis','fxark'].forEach(i=>{const d=document.getElementById(i);if(d)d.remove()})}});
-
-/* TV-format: knapperaden i sidepanelet skal alltid synes, uansett hvor mye innhold episoden har (ep2 med togtabell m.m.) */
-(function(){const c=document.createElement('style');c.textContent=
-'#side{overflow-y:auto;scrollbar-width:none;gap:.5em!important}#side::-webkit-scrollbar{display:none}'+
-'#side>*{flex-shrink:0}#side>.fxlogw,#side>#log{flex:1 1 0;min-height:1.2em}'+
-'#side>.ctl{position:sticky;bottom:0;margin-top:auto;flex-wrap:wrap;background:#0d1318;padding:.35em 0 .15em;z-index:3;box-shadow:0 -6px 10px #0d1318}'+
-'table.tog{font-size:.8em!important}table.tog td,table.tog th{padding:.05em .3em!important}';
-(document.head||document.documentElement).appendChild(c)})();
