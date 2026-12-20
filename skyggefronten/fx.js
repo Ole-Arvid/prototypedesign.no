@@ -178,7 +178,7 @@ function bbcKort(G){const b=document.getElementById('bbc');if(!b)return;
   const t=[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' · ');const ny='📻 '+t+' ✓';b.dataset.kort=ny;b.textContent=ny};
  if(!b.dataset.obs){b.dataset.obs='1';new MutationObserver(bruk).observe(b,{childList:true})}bruk()}
 
-FX.tick=(G)=>{try{visOppdrag(G);nyKnapp();loggKnapper();menyKnapp();nesteMaal(G);bbcKort(G);tilpassSide()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
+FX.tick=(G)=>{try{visOppdrag(G);FX.tegnMerker(G);nyKnapp();loggKnapper();menyKnapp();nesteMaal(G);bbcKort(G);tilpassSide()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
  const L=G.log||[];const n={alarm:G.alarm||0,siste:L[L.length-1]||'',cipher:!!(G.cipher&&G.round>=(window.bbcRound?bbcRound():99))};
  if(forrige){if(n.alarm>=3&&forrige.alarm<3)sirene();else if(n.alarm>forrige.alarm&&n.alarm>=5)sirene();
   if(n.siste!==forrige.siste){const i=L.lastIndexOf(forrige.siste);const ny=L.slice(i+1);if(ny.some(t=>/trikk/i.test(t)))klokke();if(ny.some(t=>/BBC|London/i.test(t)))knitring()}
@@ -279,3 +279,54 @@ FX.arkiv=()=>{let d=document.getElementById('fxark');if(d){d.remove();return}
 FX.hjelpFilm=()=>{vis(`<video src="${HJELPFILM}" controls autoplay playsinline></video>`)};
 function vis(html){const v=el('fxvis',`<button class="x">Lukk ✕</button>${html}`);v.querySelector('.x').onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove()}}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='a'||e.key==='A')FX.arkiv();if(e.key==='Escape'){['fxvis','fxark'].forEach(i=>{const d=document.getElementById(i);if(d)d.remove()})}});
+
+/* Vaktposter: vises bare på kontrollpunkter dere har fått tips om. Antall vakter = styrken (1–3). */
+FX.vaktStyrke=(G,v)=>{if(!v||(v.z!=='r'&&v.z!=='y'))return 0;let L=1;try{L=lim(v.z)}catch(e){L=v.z==='r'?3:2}return Math.max(1,Math.min(3,L||1))};
+FX.vaktTips=(G)=>{try{if(!G||!G.opts||G.opts.hint==='ingen')return '';if(G.opts.hint==='noen'&&!(G.round%2))return '';
+ const n=(window.KART||{}).nodes||{};G.vaktTips=G.vaktTips||[];const igjen=Object.keys(n).filter(k=>FX.vaktStyrke(G,n[k])&&!G.vaktTips.includes(k));if(!igjen.length)return '';
+ const k=igjen[Math.floor(Math.random()*igjen.length)];G.vaktTips.push(k);const s=FX.vaktStyrke(G,n[k]);
+ const t=`Kilde melder: ${s===3?'sterk vaktpost':s===2?'to vakter':'én vakt'} ved ${n[k].n}.`;try{log('London: '+t)}catch(e){}return t}catch(e){return ''}};
+
+/* ===== Visuell logg: hendelser i loggen med et sted blir små merker på kartet (felles for alle episoder) =====
+   Ny regel = én linje i FX.LOGGMERKER. Merkene legges alltid der de ikke dekker stedsnavn, steder eller brikker. */
+FX.LOGGMERKER=[
+ {re:/Felle ved (.+?)[!.]?$/,type:'felle',varig:true},
+ {re:/(?:Husundersøkelse|Razzia) på (.+?)(?: \(|[!.]|$)/,type:'razzia',varig:false},
+];
+FX.VAKT='<path d="M-7 -21 Q0 -30 7 -21 L9 -17 L-9 -17 Z" fill="#4b5320" stroke="#111" stroke-width="1.2"/><rect x="-4.5" y="-17" width="9" height="6" rx="2" fill="#c9b79a"/><path d="M-8 -11 L8 -11 L9 6 L-9 6 Z" fill="#5a5f4a" stroke="#111" stroke-width="1.2"/><rect x="-6" y="6" width="4.5" height="11" fill="#2a2a24"/><rect x="1.5" y="6" width="4.5" height="11" fill="#2a2a24"/><line x1="10" y1="-14" x2="10" y2="12" stroke="#1a1a1a" stroke-width="2.4"/>';
+FX.MERKE={
+ felle:'<circle r="15" fill="#2a0d0b" stroke="#b3322a" stroke-width="3"/><path d="M-9 2 Q0 -12 9 2" fill="none" stroke="#efe4c8" stroke-width="2.6"/><path d="M-9 2 L-6 -3 L-3 2 L0 -4 L3 2 L6 -3 L9 2" fill="none" stroke="#efe4c8" stroke-width="2"/><line x1="-11" y1="6" x2="11" y2="6" stroke="#efe4c8" stroke-width="2.4"/>',
+ razzia:'<circle r="15" fill="#2a0d0b" stroke="#e8a13a" stroke-width="3"/><path d="M-10 -4 L-2 -4 L8 -11 L8 9 L-2 2 L-10 2 Z" fill="#efe4c8"/><path d="M-2 -4 L-2 2" stroke="#2a0d0b" stroke-width="1.5"/>'
+};
+let fxMerkLogg={},fxMerkSpill=null;
+function fxNodeFraNavn(t){const n=(window.KART||{}).nodes||{};t=(t||'').trim();let best=null,bl=0;for(const k in n){const nm=n[k].n||'';if(nm&&t.startsWith(nm)&&nm.length>bl){best=k;bl=nm.length}}return best}
+function fxSamleMerker(G){
+ const id=(G.started?'1':'0')+(G.startTime||'');if(fxMerkSpill!==id||!G.started){fxMerkLogg={};fxMerkSpill=id}
+ const n=(window.KART||{}).nodes||{},naa=(window.hh&&G.round)?hh(G.round):null;
+ (G.log||[]).forEach(l=>{const m=l.match(/^(\d\d\.\d\d) · (.*)$/);const tid=m?m[1]:null,tekst=m?m[2]:l;
+  FX.LOGGMERKER.forEach(r=>{const x=tekst.match(r.re);if(!x)return;const k=fxNodeFraNavn(x[1]);if(!k)return;fxMerkLogg[r.type+k+(r.varig?'':tid)]={type:r.type,k,tid,varig:r.varig}})});
+ const ut=[];
+ (G.vaktTips||[]).forEach(k=>{const a=FX.vaktStyrke(G,n[k]);if(a)ut.push({type:'vakt',k,a})});
+ Object.values(fxMerkLogg).forEach(m=>{if(m.varig||m.tid===naa)ut.push(m)});
+ return ut}
+function fxOverlapp(a,b){return Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))}
+FX.tegnMerker=(G)=>{try{const svg=document.getElementById('svg');if(!svg||!G)return;const merker=fxSamleMerker(G);
+ const sig=JSON.stringify(merker);let g=svg.querySelector('#fxmerk');if(g&&g.dataset.sig===sig)return;if(g)g.remove();if(!merker.length)return;
+ const hind=[];const M=svg.getScreenCTM();const inv=M&&M.inverse();
+ const tilSvg=el=>{const r=el.getBoundingClientRect();if(!r.width||!inv)return null;const p1=new DOMPoint(r.left,r.top).matrixTransform(inv),p2=new DOMPoint(r.right,r.bottom).matrixTransform(inv);return {x:Math.min(p1.x,p2.x),y:Math.min(p1.y,p2.y),w:Math.abs(p2.x-p1.x),h:Math.abs(p2.y-p1.y)}};
+ svg.querySelectorAll('text,circle,rect,g[transform],image,use').forEach(el=>{if(el.closest('#fxmerk'))return;const b=tilSvg(el);const t=el.tagName==='text';if(!b||b.w>(t?700:220)||b.h>220)return;hind.push({x:b.x-(t?6:2),y:b.y-(t?4:2),w:b.w+(t?12:4),h:b.h+(t?8:4),vekt:t?8:(el.tagName==='circle'?3:1)})});
+ const n=(window.KART||{}).nodes||{};let s='';
+ const perNode={};merker.forEach(m=>{(perNode[m.k]=perNode[m.k]||[]).push(m)});
+ for(const k in perNode){const v=n[k];if(!v)continue;
+  perNode[k].sort((a,b)=>a.type==='vakt'?-1:1).forEach(m=>{
+   const w=m.type==='vakt'?m.a*30+14:38,h=m.type==='vakt'?54:38;
+   const C=[];[36,62,92,124].forEach(r=>[90,0,180,45,135,315,225,270,22,158,338,202].forEach(g=>{const t=g*Math.PI/180;C.push([Math.cos(t)*(r+w/2),Math.sin(t)*(r+h/2)])}));
+   let best=null,bo=1e9;for(const [dx,dy] of C){const b={x:v.x+dx-w/2,y:v.y+dy-h/2,w,h};let o=Math.hypot(dx,dy)*.5;hind.forEach(q=>o+=fxOverlapp(b,q)*(q.vekt||1));if(o<bo){bo=o;best=b}}
+   hind.push(Object.assign({vekt:30},best));const cx=best.x+w/2,cy=best.y+h/2;const avst=Math.hypot(cx-v.x,cy-v.y);if(avst>60){const ux=(cx-v.x)/avst,uy=(cy-v.y)/avst;s+=`<line x1="${v.x+ux*30}" y1="${v.y+uy*30}" x2="${cx-ux*Math.min(w,h)/2}" y2="${cy-uy*Math.min(w,h)/2}" stroke="#0a0f14" stroke-width="6" opacity=".7"/><line x1="${v.x+ux*30}" y1="${v.y+uy*30}" x2="${cx-ux*Math.min(w,h)/2}" y2="${cy-uy*Math.min(w,h)/2}" stroke="#efe4c8" stroke-width="2.5" stroke-dasharray="6 4"/>`}
+   if(m.type==='vakt'){s+=`<g><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9" fill="rgba(10,15,20,.82)" stroke="${m.a===3?'#b3322a':'#c9a43a'}" stroke-width="3"/>`;for(let i=0;i<m.a;i++)s+=`<g transform="translate(${best.x+22+i*30} ${best.y+h/2+3}) scale(1.35)">${FX.VAKT}</g>`;s+='</g>'}
+   else s+=`<g transform="translate(${cx} ${cy}) scale(1.15)">${FX.MERKE[m.type]||''}</g>`;
+  })}
+ g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='fxmerk';g.dataset.sig=sig;g.setAttribute('pointer-events','none');g.innerHTML=s;svg.appendChild(g)}catch(e){}};
+FX.vakter=()=>'';
+(function(){const start=()=>{const m=document.getElementById('map');if(!m)return setTimeout(start,500);
+ new MutationObserver(()=>{if(window.__G)FX.tegnMerker(__G())}).observe(m,{childList:true,subtree:true})};start()})();
