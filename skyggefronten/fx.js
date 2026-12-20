@@ -235,3 +235,11 @@ FX.arkiv=()=>{let d=document.getElementById('fxark');if(d){d.remove();return}
 FX.hjelpFilm=()=>{vis(`<video src="${HJELPFILM}" controls autoplay playsinline></video>`)};
 function vis(html){const v=el('fxvis',`<button class="x">Lukk ✕</button>${html}`);v.querySelector('.x').onclick=()=>v.remove();v.onclick=e=>{if(e.target===v)v.remove()}}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='a'||e.key==='A')FX.arkiv();if(e.key==='Escape'){['fxvis','fxark'].forEach(i=>{const d=document.getElementById(i);if(d)d.remove()})}});
+
+/* TV-format: knapperaden i sidepanelet skal alltid synes, uansett hvor mye innhold episoden har (ep2 med togtabell m.m.) */
+(function(){const c=document.createElement('style');c.textContent=
+'#side{overflow-y:auto;scrollbar-width:none;gap:.5em!important}#side::-webkit-scrollbar{display:none}'+
+'#side>*{flex-shrink:0}#side>.fxlogw,#side>#log{flex:1 1 0;min-height:1.2em}'+
+'#side>.ctl{position:sticky;bottom:0;margin-top:auto;flex-wrap:wrap;background:#0d1318;padding:.35em 0 .15em;z-index:3;box-shadow:0 -6px 10px #0d1318}'+
+'table.tog{font-size:.8em!important}table.tog td,table.tog th{padding:.05em .3em!important}';
+(document.head||document.documentElement).appendChild(c)})();
