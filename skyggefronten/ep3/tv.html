@@ -216,7 +216,7 @@ function move(id,to,via,withFam){
   if(fam&&(skog(to)&&(inMarka(to)||inMarka(p.pos)))&&!F.losen)return send(id,{type:'msg',h:'Uten losen?',p:'Familien finner ikke veien i skogen uten grenselosen.'});
   if(fam&&F.moves>=3){if(p.items.includes('Varm melk')){p.items.splice(p.items.indexOf('Varm melk'),1);F.moves=2;send(id,{type:'msg',h:'Varm melk',p:'Liv drikker og orker litt til.'})}else return send(id,{type:'msg',h:'Liv må hvile',p:'Liv er for sliten. Familien må hvile én runde, eller få husly hos bonden på Vangen.'})}
   if(p.moved){if(p.fl.ski)p.fl.ski=false;else p.ability=true}
-  const from=p.pos;p.pos=to;p.moved=true;p.hidden=false;
+  const from=p.pos;p.pos=to;if(via==='trikk'&&window.FX&&FX.trikkTur)FX.trikkTur(from,to);p.moved=true;p.hidden=false;
   if(fam){F.pos=to;F.moves++;F.moved=true;F.hidden=false;if(to==='SKU'&&G.losenMet)F.losen=true}
   log(`${p.role}${fam?' og familien':''}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
   flash({img:via,who:VIA[via],h:`${p.role}${fam?' og familien':''} → ${name(to)}`},3500);
