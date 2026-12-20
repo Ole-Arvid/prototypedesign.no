@@ -81,6 +81,7 @@ nav.tabs button[aria-pressed=true]{color:var(--amber);box-shadow:inset 0 3px 0 v
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="kartdata.js"></script>
 <script src="spill.js"></script>
+<script src="pung.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -110,7 +111,7 @@ function connect(){
   peer.on('error',e=>{status=e.type==='peer-unavailable'?'Fant ikke rommet. Sjekk koden på TV-en.':'Tilkoblingsfeil – prøver igjen …';render();setTimeout(connect,4000)});
 }
 function onData(m){
-  if(m.type==='state'){S=m.S;ME=m.me;
+  if(m.type==='state'){S=m.S;ME=m.me;try{PUNG.fone(S,ME,tx)}catch(e){}
     if(ME&&ME.avhor&&!avhor)startAvhor();
     render();return}
   if(m.type==='roll')return modal(m.h,`<div class="die">${m.r}</div><p>${esc(m.p)}</p>`,[['OK',close]]);
@@ -144,21 +145,21 @@ function vaktpost(opts){
   return v}
 let stilleSlutt=false;
 async function session(k,opts){
-  const EL=await libEL();const A=AGENTS[k];const vp=vaktpost(opts);
-  const conv=await EL.Conversation.startSession({onModeChange:m=>{vp.snakker=!!(m&&m.mode==='speaking');if(vp.snakker)vp.venter=false;vp.nullstill()},agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:vars(),
+  const EL=await libEL();const A=AGENTS[k];const vp=vaktpost(opts);const pst=PUNG.start(k,!!(opts&&opts.voice));
+  const conv=await EL.Conversation.startSession({onModeChange:m=>{vp.snakker=!!(m&&m.mode==='speaking');if(vp.snakker)vp.venter=false;vp.nullstill()},agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:PUNG.vars(k,vars()),
     clientTools:{vis_pa_tv:p=>{tx({type:'tv',bot:A.n,hva:p.hva,sted:p.sted||'',tekst:p.tekst||''});return 'Vist på TV-en.'}},
     onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';vp.venter=r==='u';vp.sist=Date.now();vp.nullstill();const t=String(p.message||'').trim();if(!t)return;if(opts&&opts.onA&&r==='a')opts.onA(t);if(r==='u'&&!(opts&&opts.voice))return;waiting=false;addChat(k,r,t)},
-    onDisconnect:()=>{vp.stopp();delete sessions[k];if(voice&&voice.k===k)voice=null;drawChat()},onError:()=>{vp.stopp();waiting=false;delete sessions[k];drawChat()}});
+    onDisconnect:()=>{pst();vp.stopp();delete sessions[k];if(voice&&voice.k===k)voice=null;drawChat()},onError:()=>{pst();vp.stopp();waiting=false;delete sessions[k];drawChat()}});
   vp.conv=conv;vp.sist=Date.now();vp.nullstill();return conv;
 }
 async function say(k,t){
-  t=t.trim();if(!t)return;addChat(k,'u',t);waiting=true;drawChat();
+  t=t.trim();if(!t)return;if(!PUNG.kanSkrive()){addChat(k,'u',t);return addChat(k,'a',PUNG.standard(k))}PUNG.tekst();addChat(k,'u',t);waiting=true;drawChat();
   try{if(!sessions[k]){sessions[k]=session(k,{});}const c=await sessions[k];c.sendUserMessage(t)}
   catch(e){waiting=false;delete sessions[k];addChat(k,'a','… ingen kontakt. Sjekk nettet og prøv igjen …')}
 }
 async function toggleVoice(k){
   if(voice){try{(await voice.c).endSession()}catch(e){}voice=null;drawChat();return}
-  let ms=null;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return modal('Mikrofon','<p>Tillat mikrofon i nettleseren, eller skriv i stedet.</p>',[['OK',close]])}
+  if(!PUNG.kanTale())return modal('Radiotiden er brukt opp',PUNG.tomTekst(),[['OK',close]]);let ms=null;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return modal('Mikrofon','<p>Tillat mikrofon i nettleseren, eller skriv i stedet.</p>',[['OK',close]])}
   if(sessions[k]){try{(await sessions[k]).endSession()}catch(e){}delete sessions[k]}
   stilleSlutt=false;voice={k,c:session(k,{voice:true,ms})};drawChat();
 }
@@ -173,7 +174,7 @@ async function openAvhor(tekst){
   const sjekk=t=>{if(!avhor)return;avhor.n++;if(/BESTÅTT/i.test(t))finishAvhor(true);else if(/AVSLØRT/i.test(t))finishAvhor(false)};
   try{if(voice){(await voice.c).endSession()}}catch(e){}voice=null;
   try{if(sessions[k]){(await sessions[k]).endSession()}}catch(e){}delete sessions[k];
-  let ms=null;if(!tekst){try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tekst=true}}
+  if(!tekst&&!PUNG.kanTale())tekst=true;let ms=null;if(!tekst){try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tekst=true}}
   if(avhor)avhor.tale=!tekst;render.force=true;render();
   try{
     if(!tekst){const c=session(k,{voice:true,ms,noIdle:true,onA:sjekk});voice={k,c};sessions[k]=c;await c}
