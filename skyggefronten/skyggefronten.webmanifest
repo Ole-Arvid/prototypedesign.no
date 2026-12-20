@@ -17,6 +17,7 @@
   {"name": "Episode 1 · Første dropp", "short_name": "Episode 1", "url": "./index.html", "icons": [{"src": "ikon-192.png", "sizes": "192x192"}]},
   {"name": "Episode 2 · Lokomotivet", "short_name": "Episode 2", "url": "./ep2/index.html", "icons": [{"src": "ikon-192.png", "sizes": "192x192"}]},
   {"name": "Episode 3 · Over grensen", "short_name": "Episode 3", "url": "./ep3/index.html", "icons": [{"src": "ikon-192.png", "sizes": "192x192"}]},
-  {"name": "Episode 4 · Havna", "short_name": "Episode 4", "url": "./ep4/index.html", "icons": [{"src": "ikon-192.png", "sizes": "192x192"}]}
+  {"name": "Episode 4 · Havna", "short_name": "Episode 4", "url": "./ep4/index.html", "icons": [{"src": "ikon-192.png", "sizes": "192x192"}]},
+  {"name": "Episode 5 · Arkivet", "short_name": "Episode 5", "url": "./ep5/index.html", "icons": [{"src": "ikon-192.png", "sizes": "192x192"}]}
  ]
 }

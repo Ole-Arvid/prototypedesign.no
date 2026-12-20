@@ -10,12 +10,15 @@
     { n: 3, t: 'Over grensen', s: 'Østmarka · desember 1944', tv: 'ep3/tv.html', mob: 'ep3/index.html', ik: 'snø',
       d: 'Lokføreren, kona og den sju år gamle datteren skal over grensa til Sverige, mens en hundepatrulje følger sporene i snøen.' },
     { n: 4, t: 'Havna', s: 'Oslo havn · februar 1945', tv: 'ep4/tv.html', mob: 'ep4/index.html', ik: 'anker',
-      d: 'Et tysk forsyningsskip går ved daggry. Cellen må hente sprengstoff, tennere og havnekort, finne kaia og feste minene på skroget – med havnepatruljen i hælene.' }
+      d: 'Et tysk forsyningsskip går ved daggry. Cellen må hente sprengstoff, tennere og havnekort, finne kaia og feste minene på skroget – med havnepatruljen i hælene.' },
+    { n: 5, t: 'Arkivet', s: 'Oslo · 7. mai 1945', tv: 'ep5/tv.html', mob: 'ep5/index.html', ik: 'arkiv',
+      d: 'Natta før freden. Sipo brenner papirene sine ved daggry. Cellen må hente nøkkel, uniform og passerseddel, finne ut hvor arkivet er flyttet og redde kassene før bålet tennes.' }
   ];
   const IK = {
     fallskjerm: '<path d="M4 11a8 8 0 0 1 16 0"/><path d="M4 11c1.3-1.2 2.7-1.2 4 0 1.3-1.2 2.7-1.2 4 0 1.3-1.2 2.7-1.2 4 0 1.3-1.2 2.7-1.2 4 0"/><path d="M4 11l8 8 8-8M12 11v8"/><rect x="10.5" y="18.5" width="3" height="3" rx=".6"/>',
     tog: '<rect x="4" y="5" width="11" height="10" rx="1.5"/><path d="M15 9h3l2 3v3h-5M4 9h11"/><circle cx="7.5" cy="18" r="2"/><circle cx="13" cy="18" r="2"/><path d="M7 5V2.5h3V5"/>',
     snø: '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/>',
+    arkiv: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/><path d="M12 2c1 1 1 1.6 0 2"/>',
     anker: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8"/><path d="M4 13a8 8 0 0 0 16 0"/><path d="m4 13-1.5 2M20 13l1.5 2"/>'
   };
   const el = document.getElementById('sf-eps');
