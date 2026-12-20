@@ -432,7 +432,7 @@ const B2='https://cdn.aituber.app/b4916df5-1a68-4b52-81c4-bd117328f327/image-fal
 const BILDE={kontroll:B+'1797680257934-0.jpg',dropboks:B+'1797680257964-2.jpg',trikk:B+'1797680270614-5.jpg',bak:B+'1797680270511-7.jpg',mollergata:B+'1797680253530-8.jpg',
   kafe:B2+'1797687436349-0.jpg',sporbua:B2+'1797687436249-2.jpg',gjerde:B2+'1797687436173-4.jpg',spor:B2+'1797687431934-5.jpg',tog:B2+'1797687436862-6.jpg',port:B2+'1797687436132-7.jpg',lokstall:B2+'1797687436078-9.jpg',patrulje:B2+'1797687436314-11.jpg'};
 Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
-function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';
+function velgBilde(o){if(o.img)return BILDE[o.img]||o.img;const w=o.who||'',h=o.h||'';
   if(w==='Kontrollpost')return BILDE.kontroll;if(w==='Sipo'||w==='Fra Møllergata 19')return BILDE.mollergata;if(/^Funnet/.test(h))return BILDE.dropboks;
   if(w==='Tyskernes trekk'||w==='Alarm 5')return BILDE.patrulje;if(w==='Lodalen port')return BILDE.port;if(w==='Kafeen ved Østbanen'||/Meldingen er knekt/.test(h))return BILDE.kafe;
   if(w==='Sporskifterbua')return BILDE.sporbua;if(/^Tog .* er stoppet|Noe går galt|Sivile om bord|Represalier|Ordre: Lokomotivet/.test(h))return BILDE.tog;
