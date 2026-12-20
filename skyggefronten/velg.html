@@ -37,12 +37,13 @@ button{font:inherit;color:#0e1318;background:var(--amber);border:0;border-radius
 <a class="ep" href="index.html"><span class="n">1</span><span><b>Første dropp</b><small>Oslo · januar 1944</small></span></a>
 <a class="ep" href="ep2/index.html"><span class="n">2</span><span><b>Lokomotivet</b><small>Lodalen · november 1944</small></span></a>
 <a class="ep" href="ep3/index.html"><span class="n">3</span><span><b>Over grensen</b><small>Østmarka · desember 1944</small></span></a>
+<a class="ep" href="ep4/index.html"><span class="n">4</span><span><b>Havna</b><small>Oslo havn · februar 1945</small></span></a>
 <div id="instbox"></div>
 <p class="muted">Skyggefronten er oppdiktet. Steder og tidsbilde bygger på Oslo i 1944.</p>
 <script>
 (()=>{const sp=document.getElementById('splash');let vist=false;try{vist=sessionStorage.getItem('sf-splash')}catch(e){}
  if(vist){sp.remove()}else{setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},2000);try{sessionStorage.setItem('sf-splash','1')}catch(e){}}})();
-(()=>{const E=[['skyggefronten-agent-1','index.html','Første dropp'],['skyggefronten-ep2-agent-1','ep2/index.html','Lokomotivet'],['skyggefronten-ep3-agent-1','ep3/index.html','Over grensen']];
+(()=>{const E=[['skyggefronten-agent-1','index.html','Første dropp'],['skyggefronten-ep2-agent-1','ep2/index.html','Lokomotivet'],['skyggefronten-ep3-agent-1','ep3/index.html','Over grensen'],['skyggefronten-ep4-agent-1','ep4/index.html','Havna']];
  const h=E.map(([k,u,n])=>{try{const L=JSON.parse(localStorage.getItem(k)||'{}');if(L.rom&&L.name)return `<a class="ep" href="${u}" style="border-color:var(--amber)"><span class="n">▶</span><span><b>Fortsett: ${n}</b><small>Rom ${L.rom} · som ${String(L.name).replace(/</g,'&lt;')}</small></span></a>`}catch(e){}return ''}).join('');
  if(h)document.getElementById('fortsett').innerHTML='<p class="muted" style="margin:0">Koble rett til igjen:</p>'+h+'<p class="muted" style="margin:14px 0 0">Eller start en ny episode:</p>'})();
 let inst=null;const STAND=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);

@@ -1,13 +1,13 @@
 /* Skyggefronten · felles effekter for TV-sidene: kartlag, mørklegging, kontrollstempler, rutespor, BBC-ticker og lyd */
 (function(){
-const EP=window.FX_EP||'ep1', BASE=window.FX_BASE||'';
+const EP=window.FX_EP||'ep1', BASE=window.FX_BASE||'', KART=window.FX_KART||EP;
 const LAG=[
  {k:'de',n:'Tysk 1944',kilde:'Kart: Umgebungskarte von Oslo 1:25 000 (Generalstab des Heeres, 1940–44), UC Berkeley Library'+(EP==='ep3'?' · østover: Kartverket, historisk amtskart':'')},
  {k:'no',n:'Norsk',kilde:EP==='ep3'?'Kart: Kartverket (Norwegian Mapping Authority), historisk amtskart':'Kart: Kartverket (Norwegian Mapping Authority), Kristiania amt nr 106: Kart over Oslo, Sigurd Bjerkelund, 1938 (CC BY 4.0)'},
  {k:'lidar',n:'LiDAR',kilde:'Terreng: Kartverket, Nasjonal detaljert høydemodell (dagens terreng og bygninger), CC BY 4.0'},
  {k:'skjema',n:'Brett',kilde:''}];
 let li=0;try{const s=localStorage.getItem('sf-lag');const i=LAG.findIndex(l=>l.k===s);if(i>=0)li=i}catch(e){}
-LAG.forEach(l=>{if(l.k!=='skjema'){const im=new Image();im.src=BASE+'kart/'+EP+'_'+l.k+'.jpg'}});
+LAG.forEach(l=>{if(l.k!=='skjema'){const im=new Image();im.src=BASE+'kart/'+KART+'_'+l.k+'.jpg'}});
 const FX={};
 FX.lag=()=>LAG[li].k;
 FX.lagNavn=()=>LAG[li].n;
@@ -15,7 +15,7 @@ FX.nesteLag=()=>{li=(li+1)%LAG.length;try{localStorage.setItem('sf-lag',LAG[li].
 FX.kart=()=>LAG[li].k==='skjema';
 /* bakgrunn: returnerer svg-bit for valgt kartlag */
 FX.bakgrunn=()=>{const l=LAG[li];if(l.k==='skjema')return'';
- return`<image href="${BASE}kart/${EP}_${l.k}.jpg" x="0" y="0" width="1600" height="1150" preserveAspectRatio="none"/><rect width="1600" height="1150" fill="#0e1318" opacity="${l.k==='lidar'?'.05':'.08'}"/>`};
+ return`<image href="${BASE}kart/${KART}_${l.k}.jpg" x="0" y="0" width="1600" height="1150" preserveAspectRatio="none"/><rect width="1600" height="1150" fill="#0e1318" opacity="${l.k==='lidar'?'.05':'.08'}"/>`};
 /* linjer: mørk kant under når det ligger kart bak */
 FX.halo=(x1,y1,x2,y2,st)=>{if(LAG[li].k==='skjema')return'';const m=/stroke-width="([\d.]+)"/.exec(st||'');const w=m?+m[1]:3;
  return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0a0f14" stroke-width="${w+5}" opacity=".55" stroke-linecap="round"/>`};
@@ -43,6 +43,7 @@ FX.kilde=()=>{const k=LAG[li].kilde;return k?`<text x="1590" y="1140" text-ancho
 /* BBC-ticker */
 const MELD={ep1:['Tante Ragna har fått brev fra Bergen.','Det blir regn i morgen også.','Snømannen har mistet hatten.','Kongen er frisk og hilser hjemme.','Gutta på skauen får besøk til jul.'],
  ep2:['Toget fra Trondheim er forsinket.','Bestemor strikker grønne votter.','Lokomotivet har fått ny fyrbøter.','Det lukter kull i Lodalen.','Onkel Olav kommer ikke til middag.'],
+ ep4:['Måkene sover på Hovedøya.','Onkel Karl har kjøpt ny garnrull.','Fyrlykten blinker tre ganger.','Det er glatt på brygga i kveld.','Sjøen er stille som speil.'],
  ep3:['Liten fugl flyr over vannet.','Snøen ligger dyp på fjellet.','Losen har sko med lange snører.','Båten ligger klar ved bryggen.','Det er stille i skogen i natt.']}[EP]||[];
 let tick=null;
 function lagTicker(){if(tick)return;tick=document.createElement('div');tick.id='fxtick';
@@ -96,6 +97,9 @@ function hendelse(A){const c=A.c,t=c.currentTime,r=Math.random();
  else if(EP==='ep2'){ if(r<.45){[[440,0],[554,0]].forEach(([f])=>pip(c,A.master,f,t,2.4,.012));pip(c,A.master,440,t+2.8,1.2,.01);pip(c,A.master,554,t+2.8,1.2,.01)} /* damplok fløyter */
    else if(r<.8){const o=c.createBufferSource();o.buffer=stoy(c,2.5);const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=3000;const g=c.createGain();o.connect(f);f.connect(g);g.connect(A.master);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+2.4);o.start()} /* damp */
    else{for(let i=0;i<4;i++)rumling(c,A.master,.35,900)} } /* vogner som støter */
+ else if(EP==='ep4'){ if(r<.4){pip(c,A.master,98,t,3.4,.03);pip(c,A.master,147,t,3.4,.015)} /* skipsfløyte langt ute */
+   else if(r<.75){for(let i=0;i<5;i++)pip(c,A.master,1900+Math.random()*700,t+i*.45,.18,.006)} /* måker */
+   else{for(let i=0;i<3;i++)rumling(c,A.master,.6,500)} } /* kjetting og vinsj på kaia */
  else { if(r<.55){for(let i=0;i<6;i++){const o=c.createBufferSource();o.buffer=stoy(c,.25);const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=700+Math.random()*300;const g=c.createGain();o.connect(f);f.connect(g);g.connect(A.master);g.gain.setValueAtTime(.25,t+i*.62);g.gain.exponentialRampToValueAtTime(.001,t+i*.62+.22);o.start(t+i*.62)}} /* skritt i snøen */
    else rumling(c,A.master,9,120) } } /* vindkast / bølger på Øyeren */
 let nesteH=0;
@@ -173,11 +177,12 @@ setInterval(lagZoomKnapper,1000);
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='+'||e.key==='=')FX.zoom(1.4);else if(e.key==='-')FX.zoom(1/1.4);else if(e.key==='0')FX.zoomUt();else if(document.getElementById('game')&&!document.getElementById('game').classList.contains('hidden')&&!document.getElementById('fxark')&&!document.getElementById('fxhelp')){const p={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(p){e.preventDefault();FX.pan(p[0],p[1])}}});
 /* figurportretter, møter på TV og arkiv (filmer, bilder, møter) */
 var EP=window.FX_EP||"ep1";
-const PORT={london:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011910-0.jpg",kiosk:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011662-2.jpg",konduktor:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011666-3.jpg",gutten:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708008873-4.jpg",soldat:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011840-5.jpg",lok:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708005951-6.jpg",spor:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011809-8.jpg",kafe:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020593-0.jpg",vakt:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020533-2.jpg",losen:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020473-3.jpg",margit:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020127-6.jpg",bonde:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020447-8.jpg",grense:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020103-9.jpg"};
+const PORT={sjauer:"https://cdn.aituber.app/e807ff43-9dac-4a76-baaa-6d579b0a93ba/image-fal-1797729863943-1.jpg",skipper:"https://cdn.aituber.app/e807ff43-9dac-4a76-baaa-6d579b0a93ba/image-fal-1797729818365-3.jpg",fiskegutt:"https://cdn.aituber.app/e807ff43-9dac-4a76-baaa-6d579b0a93ba/image-fal-1797729809612-6.jpg",london:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011910-0.jpg",kiosk:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011662-2.jpg",konduktor:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011666-3.jpg",gutten:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708008873-4.jpg",soldat:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011840-5.jpg",lok:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708005951-6.jpg",spor:"https://cdn.aituber.app/222c65e5-b92b-4bf6-ab16-5507b106f992/image-fal-1797708011809-8.jpg",kafe:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020593-0.jpg",vakt:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020533-2.jpg",losen:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020473-3.jpg",margit:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020127-6.jpg",bonde:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020447-8.jpg",grense:"https://cdn.aituber.app/fe2516be-f87a-47f5-985e-5de827c11129/image-fal-1797708020103-9.jpg"};
 FX.PORT=PORT;Object.values(PORT).forEach(u=>{const i=new Image();i.src=u});
 const HJELPFILM='https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/3ce9688a-04f1-4adc-8718-a0476fb22042.mp4';
 const FILMER={ep1:[{id:'intro',n:'Første ordre',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/6c6316ea-cf59-419a-a65d-602abb43b2ef.mp4',naar:'start'},{id:'daggry',n:'Daggry',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/8f04c549-b0bc-49ff-99f4-93c8863a3b86.mp4',naar:'seier'},{id:'peilebil',n:'Peilebilen',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/d4baf65f-d9c5-4e4d-a73d-2c8b97fc5c4f.mp4',naar:'peilebil',hint:'kom nær peilebilen'},{id:'kontroll',n:'Kontrollposten',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/53111211-beef-4b10-98f4-1268149ee2c6.mp4',naar:'kontroll',hint:'bli stanset i kontroll'},{id:'tap',n:'Møllergata 19',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/943e61f5-9625-474b-931d-69ea26c32ba1.mp4',naar:'tap',hint:'tap oppdraget'}],
  ep2:[{id:'intro',n:'Lokomotivet',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/a9995b97-8c2a-4063-84d0-9e44a8790b54.mp4',naar:'start'},{id:'seier',n:'Toget stopper',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/f59a29ad-9e85-42e4-8915-afdf2e1a78af.mp4',naar:'seier'},{id:'tap',n:'Toget går',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/8451ece7-8532-4337-ab9f-f9c0a8de56ff.mp4',naar:'tap',hint:'tap oppdraget'}],
+ ep4:[{id:'intro',n:'Havna',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/e0603125-8aef-4384-8beb-af0426879db5.mp4',naar:'start'},{id:'seier',n:'Skipet går aldri ut',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/dfa0b143-f929-4055-be47-3e170d6cc9aa.mp4',naar:'seier'},{id:'tap',n:'Skipet seiler',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/934a2370-b3a1-4e30-850a-199795a02fe3.mp4',naar:'tap'}],
  ep3:[{id:'intro',n:'Over grensen',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/3b0be2e3-f278-4341-9ebc-743327227879.mp4',naar:'start'},{id:'hund',n:'Hundepatruljen',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/8f1975c4-4d44-4b04-8b8e-b6950251f6d2.mp4',naar:'hund',hint:'hundepatruljen får ferten'},{id:'seier',n:'Over grensen ved daggry',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/dc7a167f-1bc7-483d-b1b3-43613c2581be.mp4',naar:'seier'},{id:'tap',n:'Den tomme kjelleren',u:'https://cdn.aituber.app/exports/org_3NCFPtDF5AIiIviMpp2mNNn9k7v/2aa51c5a-96f5-48db-a5ed-bfc1be38d0fb.mp4',naar:'tap',hint:'tap oppdraget'}]}[EP]||[];
 FILMER.unshift({id:'hjelp',n:'Slik spiller dere',u:HJELPFILM,naar:'start'});
 const AK='sf-arkiv-'+EP;let ark={filmer:{},bilder:[],moter:[]};try{ark=Object.assign(ark,JSON.parse(localStorage.getItem(AK)||'{}'))}catch(e){}
@@ -218,7 +223,7 @@ setInterval(()=>{const ov=document.getElementById('ov');if(ov&&ov.classList.cont
    peilebil:!!G.peil&&Object.values(G.players||{}).some(p=>!p.arrested&&p.pos&&(p.pos===G.peil||(typeof path==='function'&&path(G.peil,p.pos).length<=2)))};
    FILMER.forEach(f=>{if(hit[f.naar])laasOpp('film',f.id,f.n)})}}catch(e){}},1200);
 FX.arkiv=()=>{let d=document.getElementById('fxark');if(d){d.remove();return}
- const filmer=FILMER.map(f=>{const ok=ark.filmer[f.id]&&f.u;if(!f.u&&!ark.filmer[f.id])return '';return `<div class="k${ok?'':' laast'}" ${ok?`data-film="${escH(f.u)}"`:''}><img src="${f.id==='daggry'?PORT.london:(PORT[{ep1:'london',ep2:'lok',ep3:'losen'}[EP]]||'')}" alt=""><div class="t">🎬 ${escH(f.n)}</div>${ok?'':`<div class="l">Låst · ${f.hint||(f.naar==='seier'?'vinn oppdraget':'start et spill')}</div>`}</div>`}).join('');
+ const filmer=FILMER.map(f=>{const ok=ark.filmer[f.id]&&f.u;if(!f.u&&!ark.filmer[f.id])return '';return `<div class="k${ok?'':' laast'}" ${ok?`data-film="${escH(f.u)}"`:''}><img src="${f.id==='daggry'?PORT.london:(PORT[{ep1:'london',ep2:'lok',ep3:'losen',ep4:'skipper'}[EP]]||'')}" alt=""><div class="t">🎬 ${escH(f.n)}</div>${ok?'':`<div class="l">Låst · ${f.hint||(f.naar==='seier'?'vinn oppdraget':'start et spill')}</div>`}</div>`}).join('');
  const bilder=ark.bilder.map(u=>`<div class="k" data-bilde="${escH(u)}"><img src="${escH(u)}" alt=""></div>`).join('')||'<p class="mt">Ingen ennå. Bilder låses opp når de vises på TV-en under spillet.</p>';
  const moter=ark.moter.slice().reverse().map((m,i)=>`<div class="k" data-mote="${ark.moter.length-1-i}"><img src="${PORT[m.k]||''}" alt=""><div class="t"><b>${escH(m.n)}</b><div class="mt">${escH(m.kl)} · ${m.l.length} replikker · «${escH((m.l.find(x=>!x.u)||m.l[0]).t.slice(0,60))} …»</div></div></div>`).join('')||'<p class="mt">Ingen møter ennå. Snakk med figurene i Kontakter på mobilen.</p>';
  const kjente=Object.keys(SF&&SF.AGENTS||{}).filter(k=>PORT[k]&&ark.moter.some(m=>m.k===k));
