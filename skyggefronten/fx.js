@@ -118,7 +118,12 @@ function visOppdrag(G){const side=document.getElementById('side'),log=document.g
  const fase=['London-fasen: les meldingen, så «Til agentfasen».','Agentfasen: hver agent flytter og gjør én handling.','Tyskernes trekk …'][G.phase]||'';
  const ps=G.phase===1?Object.values(G.players).filter(p=>p.role).map(p=>`<b>${String(p.role).replace(/</g,'&lt;')}</b> ${p.arrested?'⛓':(p.moved?'✓':'·')+'flytt '+(p.acted?'✓':'·')+'handling'}`).join(' &nbsp; '):'';
  d.innerHTML=`<h4>OPPDRAGET</h4>${rad}<div class="ps">${fase}${ps?'<br>'+ps:''}</div>`}
-FX.tick=(G)=>{try{visOppdrag(G)}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
+FX.nyAgent=()=>{let d=document.getElementById('fxny');if(d){d.remove();return}const q=document.getElementById('qr'),c=document.getElementById('code'),u=document.getElementById('joinurl');
+ d=document.createElement('div');d.id='fxny';d.style.cssText='position:absolute;inset:0;z-index:60;background:rgba(5,8,11,.88);display:flex;align-items:center;justify-content:center';
+ d.innerHTML=`<div style="background:#141c24;border:2px solid #e8a13a;border-radius:.5em;padding:1.4em 2em;text-align:center;max-width:70%"><h2 style="font-family:'Special Elite',monospace;color:#e8a13a;margin:0 0 .4em">NY AGENT</h2><p style="margin:.2em 0 .8em">Skann koden med mobilen. Den nye agenten får en ledig rolle og starter på sitt startsted.</p><div style="background:#efe4c8;padding:.8em;border-radius:.4em;width:13em;height:13em;margin:0 auto">${q?q.innerHTML:''}</div><div style="font-family:'Special Elite',monospace;font-size:2.2em;letter-spacing:.2em;color:#e8a13a;margin-top:.4em">${c?c.textContent:''}</div><div style="color:#8f9aa3">${u?u.textContent:''}</div><button style="margin-top:1em" onclick="FX.nyAgent()">Lukk ✕</button></div>`;
+ d.onclick=e=>{if(e.target===d)d.remove()};(document.getElementById('stage')||document.body).appendChild(d)};
+function nyKnapp(){const c=document.querySelector('.ctl');if(c&&!document.getElementById('fxnyb')){const b=document.createElement('button');b.id='fxnyb';b.textContent='+ Ny agent';b.onclick=FX.nyAgent;c.appendChild(b)}}
+FX.tick=(G)=>{try{visOppdrag(G);nyKnapp()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
  const L=G.log||[];const n={alarm:G.alarm||0,siste:L[L.length-1]||'',cipher:!!(G.cipher&&G.round>=(window.bbcRound?bbcRound():99))};
  if(forrige){if(n.alarm>=3&&forrige.alarm<3)sirene();else if(n.alarm>forrige.alarm&&n.alarm>=5)sirene();
   if(n.siste!==forrige.siste){const i=L.lastIndexOf(forrige.siste);const ny=L.slice(i+1);if(ny.some(t=>/trikk/i.test(t)))klokke();if(ny.some(t=>/BBC|London/i.test(t)))knitring()}
