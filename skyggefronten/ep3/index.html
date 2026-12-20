@@ -61,6 +61,7 @@ nav.tabs button[aria-pressed=true]{color:var(--amber);box-shadow:inset 0 3px 0 v
  <button data-t="meg" aria-pressed="true">Meg</button>
  <button data-t="kontakter" aria-pressed="false">Kontakter</button>
  <button data-t="kode" aria-pressed="false">BBC</button>
+ <button data-t="logg" aria-pressed="false">Logg</button>
  <button data-t="regler" aria-pressed="false">Regler</button>
 </nav>
 <div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
@@ -171,9 +172,13 @@ function render(){
   if(!render.force&&tab==='kontakter'&&bot&&$('chat')){drawChat();return}
   render.force=false;
   if(S.over){main.innerHTML=`<div class="card" style="border-color:var(--amber)"><h2 style="color:var(--amber)">${esc(S.over.h)}</h2><p>${esc(S.over.p)}</p></div>`;return}
-  ({meg:vMeg,kontakter:vKontakter,kode:vKode,regler:vRegler})[tab](main);
+  ({meg:vMeg,kontakter:vKontakter,kode:vKode,logg:vLogg,regler:vRegler})[tab](main);try{lagTab()}catch(e){}
 }
 let takeFam=true;
+function vLogg(main){const l=(S.logg||[]).slice().reverse();try{sistSett=l[0]||'';localStorage.setItem(LS+'-logg',sistSett)}catch(e){}
+  main.innerHTML=`<div class="card"><h3>Logg</h3><p class="dim" style="margin-top:0">Alt som har skjedd i spillet. Nyeste øverst.</p>${l.length?l.map((t,i)=>`<div style="padding:6px 0;border-bottom:1px solid var(--line);${i===0?'color:var(--ink)':'color:var(--dim)'}">${esc(t)}</div>`).join(''):'<p class="dim">Ingenting ennå.</p>'}</div>`;lagTab()}
+let sistSett='';try{sistSett=localStorage.getItem(LS+'-logg')||''}catch(e){}
+function lagTab(){const b=document.querySelector('[data-t="logg"]');if(!b||!S||!S.logg)return;const l=S.logg;const i=l.lastIndexOf(sistSett);const ny=tab==='logg'?0:(i<0?l.length:l.length-1-i);b.textContent=ny?`Logg (${ny})`:'Logg';b.style.color=ny?'var(--amber)':''}
 function nowCard(){if(!S||!S.started||!ME||S.over)return '';
   const L=S.oppdrag||[];const neste=L.find(o=>!o.ok);let steg='',tips='';
   if(ME.arrested)steg='Du sitter arrestert. Vent – cellen kan få deg ut.';
