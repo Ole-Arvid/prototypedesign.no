@@ -403,7 +403,7 @@ function mapSvg(){
   s+=`<path d="M1270 740 L1120 560 L1220 540 Z" fill="#efe4c8" opacity="${G.flags&&G.flags.lys===G.round?'.25':'.07'}"/><path d="M1270 740 L1520 600 L1540 680 Z" fill="#efe4c8" opacity="${G.flags&&G.flags.lys===G.round?'.25':'.07'}"/>`;
   const L=(a,b,st)=>FX.halo(n[a].x,n[a].y,n[b].x,n[b].y,st)+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
   K.gate.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3"'));
-  K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"'));
+  K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#0a0f14" stroke-width="9" opacity=".6" stroke-linecap="round"')+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" stroke="#8fc27f" stroke-width="6" stroke-dasharray="1 12" stroke-linecap="round"/>`);
   K.spor.forEach(([a,b])=>s+=L(a,b,'stroke="#9aa3a8" stroke-width="10"')+L(a,b,'stroke="#121a22" stroke-width="4"'));
   K.trikk.forEach(([a,b])=>s+=L(a,b,'stroke="#d9622b" stroke-width="9" opacity=".9"')+L(a,b,'stroke="#121a22" stroke-width="2" stroke-dasharray="10 10"'));
   s+=FX.under(G,K);
