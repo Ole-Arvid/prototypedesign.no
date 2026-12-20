@@ -245,7 +245,7 @@ function move(id,to,via){
     if(G.alarm>=7&&!p.fl.arbeid)return send(id,{type:'msg',h:'Porten er stengt',p:'Bare folk med arbeidskort slipper inn nå.'});
   }
   if(p.moved)p.ability=true;
-  p.pos=to;p.moved=true;p.hidden=via==='spor';
+  p.pos=to;p.moved=true;p.hidden=via==='spor';if(via==='trikk'&&window.FX&&FX.trikkTur)FX.trikkTur(from,to);
   log(`${p.role}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
   if(via!=='gate')flash({img:via==='bak'&&enterLod?'gjerde':via,who:VIA[via],h:`${p.role} → ${name(to)}`},3500);
   if(p.fl.skygget){p.fl.skygget=false;if(via!=='spor'&&via!=='bak')setAlarm(G.alarm+1,`${p.role} ble skygget`)}
