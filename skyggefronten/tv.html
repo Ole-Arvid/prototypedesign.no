@@ -391,15 +391,23 @@ function timerDraw(){const s=Math.max(0,G.secs||0);$('timer').textContent=`${Mat
 setInterval(()=>{if(G.started&&G.running&&!G.over){G.secs--;if(G.secs<=0){G.running=false;flash({who:'Tiden er ute',h:'Runden er over',p:'Trykk «Tyskernes trekk».'},6000);render()}else timerDraw();if(G.secs%10===0){save();pushAll()}}},1000);
 
 /* ---------- nett ---------- */
+function oppdrag(){const ps=Object.values(G.players);const har=n=>ps.some(p=>(p.parts||[]).includes(n));const cnt=PARTS.filter(har).length;
+  const samlet=G.solved&&PARTS.every(n=>ps.some(p=>!p.arrested&&p.pos===G.safe&&(p.parts||[]).includes(n)));
+  return [{ok:cnt===3,t:`Finn de 3 delene i dropboksene (${cnt}/3)`},{ok:G.solved,t:G.round<bbcRound()?`Knekk BBC-meldingen (kommer kl. ${hh(bbcRound())})`:'Knekk BBC-meldingen (BBC-fanen på mobilen)'},
+   {ok:samlet||!!G.sent,t:G.solved?`Samle alle tre delene på ${name(G.safe)}`:'Samle delene i det trygge huset'},{ok:!!G.sent,t:'Send til London før kl. 05.00'}]}
+let autoT=null;
+function autoNeste(){if(!G.started||G.over||G.phase!==1||autoT)return;const ps=Object.values(G.players).filter(p=>p.role&&!p.arrested);if(!ps.length||ps.some(p=>p.avhor))return;
+  if(ps.every(p=>p.moved&&p.acted)){flash({who:'Alle er ferdige',h:'Tyskernes trekk',p:'Tyskerne flytter om et øyeblikk …'},3000);autoT=setTimeout(()=>{autoT=null;if(G.phase===1&&!G.over)nextPhase()},3500)}}
 function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.values(G.players).map(p=>({name:p.name}))};
   return{started:true,round:G.round,rounds:G.rounds,clock:hh(G.round),phase:G.phase,alarm:G.alarm,secs:G.secs,running:G.running,call:G.call[0],hint:G.opts.hint,
    solved:G.solved,safe:G.solved?G.safe:null,cipher:G.round>=bbcRound()?G.cipher:null,shift:G.opts.hint==='mange'?G.shift:null,peil:G.peil,lost:G.lost,over:G.over,
    flyalarm:G.flags.flyalarm===G.round,is:G.flags.is>=G.round,drops:Object.fromEntries(K.drops.map(k=>[k,G.drops[k].s])),
+   oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
    players:Object.entries(G.players).map(([id,p])=>({id,name:p.name,role:p.role,pos:p.pos,arrested:p.arrested,parts:p.parts}))}}
 function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,parts:p.parts,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:!!p.avhor,
   stikkord:p.fl&&p.fl.stikkord?G.stikkord:null,kioskTips:G.kioskTips,stikkordKiosk:G.stikkord,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,konduktor:!!(p.fl&&p.fl.konduktor)}}
 function send(id,m){const c=conns[id];if(c&&c.open)try{c.send(m)}catch(e){}}
-function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render()}
+function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render();try{autoNeste()}catch(e){}}
 function antall(){return Object.values(G.players).filter(p=>p.role).length}
 function kap(){const n=antall();return n<=1?{m:2,a:2,t:'Solooppdrag'}:n===2?{m:2,a:1,t:'Liten celle'}:{m:1,a:1,t:''}}
 function bonus(id){const p=G.players[id];if(!p||!G.started)return;if(p.bR!==G.round){p.bR=G.round;const c=kap();p.bm=c.m-1;p.ba=c.a-1}
@@ -441,7 +449,7 @@ $('bpause').onclick=()=>{if(!G.started)return;G.running=!G.running;render();push
 $('bmap').onclick=fullMap;
 $('blag').onclick=()=>{FX.nesteLag();render()};$('blyd').onclick=()=>{FX.byttLyd();render()};
 document.addEventListener('keydown',e=>{if(e.key==='k'||e.key==='K'){FX.nesteLag();render()}});
-window.__G=()=>G;window.__vb={get:()=>curVB,set:v=>{curVB=v;clearTimeout(zoomT);const e=$('svg');if(e)e.setAttribute('viewBox',v)}};window.__onMsg=onMsg;
+window.__G=()=>G;window.__opp=()=>{try{return oppdrag()}catch(e){return []}};window.__vb={get:()=>curVB,set:v=>{curVB=v;clearTimeout(zoomT);const e=$('svg');if(e)e.setAttribute('viewBox',v)}};window.__onMsg=onMsg;
 save();render();
 }
 </script>

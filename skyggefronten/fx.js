@@ -110,7 +110,15 @@ function oppdaterAmb(G){const paa=lyd&&G.started&&!G.over;if(!amb){if(!paa||!ac|
 setInterval(()=>{try{if(window.__G)oppdaterAmb(window.__G())}catch(e){}},1500);
 
 let forrige=null;
-FX.tick=(G)=>{oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
+function visOppdrag(G){const side=document.getElementById('side'),log=document.getElementById('log');if(!side||!log)return;let d=document.getElementById('fxopp');
+ if(!G.started){if(d)d.remove();return}
+ if(!d){d=document.createElement('div');d.id='fxopp';side.insertBefore(d,log);const c=document.createElement('style');c.textContent='#fxopp{border:2px solid #e8a13a;border-radius:.4em;padding:.35em .6em;font-size:.82em;background:rgba(232,161,58,.07);flex-shrink:0}#fxopp h4{margin:0 0 .2em;font:400 1em "Special Elite",monospace;color:#e8a13a;letter-spacing:.06em}#fxopp .o{line-height:1.35}#fxopp .o.ok{color:#8f9aa3;text-decoration:line-through}#fxopp .o.neste{color:#efe4c8;font-weight:600}#fxopp .ps{margin-top:.3em;color:#8f9aa3;border-top:1px solid #2c3a46;padding-top:.2em}#fxopp .ps b{color:#efe4c8;font-weight:400}';document.head.appendChild(c)}
+ const L=(window.__opp?window.__opp():[]);let nesteSatt=false;
+ const rad=L.map(o=>{let k='o';if(o.ok)k+=' ok';else if(!nesteSatt){k+=' neste';nesteSatt=true}return `<div class="${k}">${o.ok?'☑':k.includes('neste')?'➤':'☐'} ${o.t.replace(/</g,'&lt;')}</div>`}).join('');
+ const fase=['London-fasen: les meldingen, så «Til agentfasen».','Agentfasen: hver agent flytter og gjør én handling.','Tyskernes trekk …'][G.phase]||'';
+ const ps=G.phase===1?Object.values(G.players).filter(p=>p.role).map(p=>`<b>${String(p.role).replace(/</g,'&lt;')}</b> ${p.arrested?'⛓':(p.moved?'✓':'·')+'flytt '+(p.acted?'✓':'·')+'handling'}`).join(' &nbsp; '):'';
+ d.innerHTML=`<h4>OPPDRAGET</h4>${rad}<div class="ps">${fase}${ps?'<br>'+ps:''}</div>`}
+FX.tick=(G)=>{try{visOppdrag(G)}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
  const L=G.log||[];const n={alarm:G.alarm||0,siste:L[L.length-1]||'',cipher:!!(G.cipher&&G.round>=(window.bbcRound?bbcRound():99))};
  if(forrige){if(n.alarm>=3&&forrige.alarm<3)sirene();else if(n.alarm>forrige.alarm&&n.alarm>=5)sirene();
   if(n.siste!==forrige.siste){const i=L.lastIndexOf(forrige.siste);const ny=L.slice(i+1);if(ny.some(t=>/trikk/i.test(t)))klokke();if(ny.some(t=>/BBC|London/i.test(t)))knitring()}
