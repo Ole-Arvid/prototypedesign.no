@@ -6,8 +6,11 @@ const LAG=[
  {k:'no',n:'Norsk',kilde:EP==='ep3'?'Kart: Kartverket (Norwegian Mapping Authority), historisk amtskart':'Kart: Kartverket (Norwegian Mapping Authority), Kristiania amt nr 106: Kart over Oslo, Sigurd Bjerkelund, 1938 (CC BY 4.0)'},
  {k:'lidar',n:'LiDAR',kilde:'Terreng: Kartverket, Nasjonal detaljert høydemodell (dagens terreng og bygninger), CC BY 4.0'},
  {k:'skjema',n:'Brett',kilde:''}];
-/* Grenland-episodene har foreløpig bare spillbrettet (historisk Skien-kart kommer) */
-if(/^g\d/.test(EP))LAG.splice(0,LAG.length-1);
+/* Grenland: norsk historisk kart + LiDAR (tysk kart over Skien er ikke funnet digitalt ennå) */
+if(/^g\d/.test(EP)){LAG.splice(0,LAG.length,
+ {k:'no',n:'Norsk',kilde:EP==='g1'?'Kart: Kartverket (Norwegian Mapping Authority), Bratsberg amt nr 54: Skiens omegn, øst, Johs. M. Holmboe, 1929 (CC BY 4.0), utsnitt':'Kart: Kartverket (Norwegian Mapping Authority), historiske kart WMS, georefererte gradteigskart fra 1800-tallet (CC BY 4.0)'},
+ {k:'lidar',n:'LiDAR',kilde:'Terreng: Kartverket, Nasjonal detaljert høydemodell (dagens terreng og bygninger), CC BY 4.0'},
+ {k:'skjema',n:'Brett',kilde:''})}
 let li=0;try{const s=localStorage.getItem('sf-lag');const i=LAG.findIndex(l=>l.k===s);if(i>=0)li=i}catch(e){}
 LAG.forEach(l=>{if(l.k!=='skjema'){const im=new Image();im.src=BASE+'kart/'+KART+'_'+l.k+'.jpg'}});
 const FX={};
