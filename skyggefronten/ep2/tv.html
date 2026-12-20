@@ -373,7 +373,7 @@ function newRound(){
   if(G.round>=G.rounds){if(G.stopped)return finish();end('Daggry','Klokka er '+hh(G.rounds+1)+', og ammunisjonstoget har forlatt Lodalen. Oppdraget mislyktes.');return}
   G.round++;G.phase=0;G.secs=G.secsPer;G.running=false;
   Object.values(G.players).forEach(p=>{p.moved=false;p.acted=false;p.drew=false;p.hidden=false;if(p.arrested&&d6()===6)p.fl.smugle=true});
-  log(`Klokka er ${hh(G.round)}.`);const tips=dropTips();
+  log(`Klokka er ${hh(G.round)}.`);const tips=[dropTips(),FX.vaktTips(G)].filter(Boolean).join(' ');
   const h=(G.startHour+G.round-1)%24;if(h>=2&&h<5)setAlarm(G.alarm+1,'natten går');
   if(G.round===bbcRound())flash({who:'BBC',h:'Her er London',p:'Noen personlige meldinger … Kodemeldingen med passordet står på skjermen.'},7000);
   else flash({who:'London',h:`Klokka er ${hh(G.round)}`,p:tips?tips+' Hver agent: én flytting og én handling.':'Ny runde. Hver agent: én flytting og én handling.'},tips?7000:4000);
