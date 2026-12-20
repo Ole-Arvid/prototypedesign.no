@@ -452,7 +452,7 @@ function render(){
   const all=Object.values(G.players).flatMap(p=>p.items||[]);
   $('parts').innerHTML=['Pakken fra London','Tobakk'].map(x=>`<span class="${all.includes(x)?'got':''}">${x}${all.includes(x)?' ✓':''}</span>`).join('')+`<span class="${k.sivil?'got':''}">Lastelisten${k.sivil?' ✓':''}</span>`;
   $('bbc').innerHTML=G.round<bbcRound()?`<div class="small">BBC-meldingen kommer kl. ${hh(bbcRound())}.</div>`:G.solved?`<div class="small">Passordet er knekt. Lokføreren sitter på kafeen ved Østbanen.</div>`:`<div class="small">BBC-melding (${G.opts.hint==='mange'?`Cæsar, ${G.shift} plasser fram`:G.opts.hint==='noen'?'Cæsar, norsk alfabet A–Å':'ingen hjelp'})</div><div class="cipher">${esc(G.cipher)}</div>`;
-  $('log').innerHTML=G.log.slice(-12).reverse().map(t=>`<div>${esc(t)}</div>`).join('');
+  $('log').innerHTML=G.log.slice(-60).reverse().map(t=>`<div>${esc(t)}</div>`).join('');
   $('bnext').textContent=['Til agentfasen','Tyskernes trekk','…'][G.phase];
   $('bpause').textContent=G.running?'Pause':'Start tid';
   timerDraw();
