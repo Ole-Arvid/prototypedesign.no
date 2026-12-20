@@ -380,7 +380,7 @@ function render(){
   const has=Object.values(G.players).flatMap(p=>p.parts);
   $('parts').innerHTML=PARTS.map(x=>`<span class="${has.includes(x)?'got':G.lost.includes(x)?'lost':''}">${x}${has.includes(x)?' ✓':G.lost.includes(x)?' · konfiskert':''}</span>`).join('');
   $('bbc').innerHTML=G.round<bbcRound()?`<div class="small">BBC-meldingen kommer kl. ${hh(bbcRound())}.</div>`:G.solved?`<div class="small">BBC-meldingen er knekt</div><div><b>Trygt hus: ${esc(name(G.safe))}</b></div>`:`<div class="small">BBC-melding (${G.opts.hint==='mange'?`Cæsar, ${G.shift} plasser fram`:G.opts.hint==='noen'?'Cæsar, norsk alfabet A–Å':'ingen hjelp'})</div><div class="cipher">${esc(G.cipher)}</div>`;
-  $('log').innerHTML=G.log.slice(-14).reverse().map(t=>`<div>${esc(t)}</div>`).join('');
+  $('log').innerHTML=G.log.slice(-60).reverse().map(t=>`<div>${esc(t)}</div>`).join('');
   $('bnext').textContent=['Til agentfasen','Tyskernes trekk','…'][G.phase];
   $('bpause').textContent=G.running?'Pause':'Start tid';
   timerDraw();
@@ -402,7 +402,7 @@ function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.val
   return{started:true,round:G.round,rounds:G.rounds,clock:hh(G.round),phase:G.phase,alarm:G.alarm,secs:G.secs,running:G.running,call:G.call[0],hint:G.opts.hint,
    solved:G.solved,safe:G.solved?G.safe:null,cipher:G.round>=bbcRound()?G.cipher:null,shift:G.opts.hint==='mange'?G.shift:null,peil:G.peil,lost:G.lost,over:G.over,
    flyalarm:G.flags.flyalarm===G.round,is:G.flags.is>=G.round,drops:Object.fromEntries(K.drops.map(k=>[k,G.drops[k].s])),
-   oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
+   logg:G.log.slice(-50),oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
    players:Object.entries(G.players).map(([id,p])=>({id,name:p.name,role:p.role,pos:p.pos,arrested:p.arrested,parts:p.parts}))}}
 function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,parts:p.parts,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:!!p.avhor,
   stikkord:p.fl&&p.fl.stikkord?G.stikkord:null,kioskTips:G.kioskTips,stikkordKiosk:G.stikkord,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,konduktor:!!(p.fl&&p.fl.konduktor)}}
