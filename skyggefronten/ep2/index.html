@@ -174,11 +174,23 @@ function render(){
   if(S.over){main.innerHTML=`<div class="card" style="border-color:var(--amber)"><h2 style="color:var(--amber)">${esc(S.over.h)}</h2><p>${esc(S.over.p)}</p></div>`;return}
   ({meg:vMeg,kontakter:vKontakter,kode:vKode,regler:vRegler})[tab](main);
 }
+function nowCard(){if(!S||!S.started||!ME||S.over)return '';
+  const L=S.oppdrag||[];const neste=L.find(o=>!o.ok);let steg='',tips='';
+  if(ME.arrested)steg='Du sitter arrestert. Vent – cellen kan få deg ut.';
+  else if(S.phase===0)steg='<b>London-fasen.</b> Les meldingen på TV-en. Når alle har lest: trykk «Til agentfasen» lenger ned.';
+  else if(S.phase===2)steg='<b>Tyskernes trekk.</b> Se på TV-en hva tyskerne gjør. Neste runde starter av seg selv.';
+  else{const a=ME.moved?'✅':'1️⃣',b=ME.acted?'✅':'2️⃣';steg=`<b>Din tur:</b> ${a} Flytt brikken &nbsp; ${b} Gjør én handling`+(ME.moved&&ME.acted?'<br><span class="dim">Du er ferdig. Runden går videre når alle er ferdige.</span>':'');
+    const drop=K.drops.includes(ME.pos)&&S.drops&&!S.drops[ME.pos];const t=(S.tips||[]).slice(-1)[0];
+    if(drop&&!ME.acted)tips='📦 Du står på en dropboks – trykk «Søk dropboks»!';
+    else if(t&&t!==ME.pos)tips=`📻 London tipser om dropboksen ved <b>${esc(name(t))}</b>.`;
+    else if(!ME.acted)tips='💡 Usikker? Spør en figur under «Kontakter», eller trykk «🃏 Trekk kort».'}
+  return `<div class="card" style="border-color:var(--amber);border-width:2px"><div class="dim" style="font-family:'Special Elite',monospace;color:var(--amber)">GJØR DETTE NÅ</div><p style="margin:6px 0">${steg}</p>${tips?`<p style="margin:6px 0">${tips}</p>`:''}${neste?`<p class="dim" style="margin:6px 0 0">Neste mål: <b style="color:var(--ink)">${esc(neste.t)}</b></p>`:''}
+   ${L.length?`<details style="margin-top:6px"><summary class="dim">Hele oppdraget</summary>${L.map(o=>`<div>${o.ok?'☑':'☐'} ${esc(o.t)}</div>`).join('')}</details>`:''}</div>`}
 function vMeg(main){
   const here=S.players.filter(p=>p.pos===ME.pos&&p.id!==ME.id&&!p.arrested);
   const rs=routes(ME.pos);const grouped={};rs.forEach(r=>{(grouped[r.to]=grouped[r.to]||[]).push(r.via)});
   const pakke=ME.items.includes('Pakken fra London');
-  let h=`<div class="card"><div class="dim">Kodenavn</div><h2 style="color:var(--amber);font-size:30px">${esc(ME.role)}</h2><p style="margin:6px 0">${esc(ME.d)}</p><p class="dim" style="margin:0">Ferdighet: ${esc(ME.f)}</p>${['Telegrafen','Fiolinen','Bremseren'].includes(ME.role)&&!ME.ability?`<button id="bab" style="margin-top:8px">Bruk ferdigheten</button>`:''}</div>`;
+  let h=nowCard()+`<div class="card"><div class="dim">Kodenavn</div><h2 style="color:var(--amber);font-size:30px">${esc(ME.role)}</h2><p style="margin:6px 0">${esc(ME.d)}</p><p class="dim" style="margin:0">Ferdighet: ${esc(ME.f)}</p>${['Telegrafen','Fiolinen','Bremseren'].includes(ME.role)&&!ME.ability?`<button id="bab" style="margin-top:8px">Bruk ferdigheten</button>`:''}</div>`;
   if(ME.arrested){h+=`<div class="card" style="border-color:var(--red)"><h3>Møllergata 19</h3><p>Du er arrestert og kan ikke flytte. ${ME.smugle?'Du har fått en sjanse: skriv en kort lapp som smugles ut og vises på TV-en.':'Hver ny runde har du én sjanse av seks til å smugle ut en beskjed.'}</p>${ME.smugle?`<form id="fsm" class="row"><input id="ism" maxlength="140" placeholder="Beskjed til cellen"><button class="pri">Smugle ut</button></form>`:''}</div>`;}
   h+=`<div class="card"><h3>Du står ved ${esc(name(ME.pos))}</h3><div class="parts">${ME.items.length?ME.items.map(p=>`<span>${esc(p)}</span>`).join(''):'<span class="dim" style="border:0">Du bærer ingenting.</span>'}</div>${here.length?`<p class="dim">Her er også: ${here.map(p=>esc(p.role)).join(', ')}</p>`:''}</div>`;
   if(!ME.arrested){
