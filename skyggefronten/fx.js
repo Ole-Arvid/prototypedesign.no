@@ -239,7 +239,9 @@ const FILMER={ep1:[{id:'intro',n:'Første ordre',u:'https://cdn.aituber.app/expo
 FILMER.unshift({id:'hjelp',n:'Slik spiller dere',u:HJELPFILM,naar:'start'});
 const AK='sf-arkiv-'+EP;let ark={filmer:{},bilder:[],moter:[]};try{ark=Object.assign(ark,JSON.parse(localStorage.getItem(AK)||'{}'))}catch(e){}
 function lagreArk(){try{localStorage.setItem(AK,JSON.stringify(ark))}catch(e){}}
-function laasOpp(type,v,navn){if(type==='film'){if(!ark.filmer[v]){ark.filmer[v]=1;lagreArk();FX.toast('Låst opp i arkivet: film «'+navn+'»')}}else if(type==='bilde'){if(v&&!ark.bilder.includes(v)){ark.bilder.push(v);lagreArk()}}}
+/* felles arkiv for begge seriene (vises fra episodelista) */
+function felles(o){try{const a=JSON.parse(localStorage.getItem('sf-arkiv-alle')||'[]');o.ep=EP;if(a.some(x=>x.ep===o.ep&&x.t===o.t&&x.u===o.u))return;a.push(o);if(a.length>200)a.shift();localStorage.setItem('sf-arkiv-alle',JSON.stringify(a))}catch(e){}}
+function laasOpp(type,v,navn){if(type==='film'){const f=FILMER.find(x=>x.id===v);if(f&&f.u&&v!=='hjelp')felles({t:'film',n:navn,u:f.u,img:PORT[{ep1:'london',ep2:'lok',ep3:'losen',ep4:'skipper',ep5:'vaktmester',g1:'presten'}[EP]]||''});if(!ark.filmer[v]){ark.filmer[v]=1;lagreArk();FX.toast('Låst opp i arkivet: film «'+navn+'»')}}else if(type==='bilde'){if(v){felles({t:'bilde',u:v});if(!ark.bilder.includes(v)){ark.bilder.push(v);lagreArk()}}}}
 (function(){const css=document.createElement('style');css.textContent=`
 #fxmote{position:absolute;left:1em;bottom:2.6em;z-index:6;width:24em;background:#0e1318;border:2px solid #8a7350;border-radius:.3em;overflow:hidden;box-shadow:0 0 2em rgba(0,0,0,.7);opacity:0;transform:translateY(1em);transition:opacity .5s,transform .5s;pointer-events:none}
 #fxmote.on{opacity:1;transform:none}#fxmote img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:contrast(1.05)}
@@ -261,7 +263,7 @@ FX.mote=(m,spiller,klokke)=>{const k=String(m.k||'');if(!PORT[k])return;const n=
  const fra=m.r==='u'?(spiller||'Agent'):n;
  const sist=ark.moter[ark.moter.length-1];const naa=Date.now();
  if(sist&&sist.k===k&&naa-sist.ts<4*60000){sist.ts=naa;sist.l.push({w:fra,u:m.r==='u',t:t.slice(0,240)});if(sist.l.length>16)sist.l.shift()}
- else{ark.moter.push({k,n,ts:naa,kl:klokke||'',l:[{w:fra,u:m.r==='u',t:t.slice(0,240)}]});if(ark.moter.length>40)ark.moter.shift()}
+ else{felles({t:'figur',n,u:PORT[k]});ark.moter.push({k,n,ts:naa,kl:klokke||'',l:[{w:fra,u:m.r==='u',t:t.slice(0,240)}]});if(ark.moter.length>40)ark.moter.shift()}
  lagreArk();
  const d=el('fxmote',`<img src="${PORT[k]}" alt=""><div class="tx"><div class="nv">${escH(n)}</div><div class="rp">${m.r==='u'?`<i>${escH(fra)}:</i> `:''}«${escH(t.length>200?t.slice(0,200)+' …':t)}»</div></div>`);
  d.classList.add('on');clearTimeout(moteT);moteT=setTimeout(()=>d.classList.remove('on'),m.r==='u'?6000:11000)};
