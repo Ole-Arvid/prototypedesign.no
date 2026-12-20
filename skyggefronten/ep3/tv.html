@@ -343,7 +343,7 @@ function newRound(){
   G.round++;G.phase=0;G.secs=G.secsPer;G.running=false;
   if(!G.fam.moved)G.fam.moves=0;G.fam.moved=false;G.fam.hidden=false;
   Object.values(G.players).forEach(p=>{p.moved=false;p.acted=false;p.drew=false;p.hidden=false;p.fl.ski=false;if(p.arrested&&d6()===6)p.fl.smugle=true});
-  log(`Klokka er ${hh(G.round)}.`);const tips=dropTips();
+  log(`Klokka er ${hh(G.round)}.`);const tips=[dropTips(),FX.vaktTips(G)].filter(Boolean).join(' ');
   if(hour()>=3&&hour()<6)setAlarm(G.alarm+1,'natten går');
   if(G.round===G.losenRound+G.losenDelay)flash({who:'Skullerud',h:'Losen er kommet',p:'En ung mann med øks på skulderen venter i skogkanten ved Skullerud.'},6000);
   else if(G.round===bbcRound())flash({who:'BBC',h:'Her er London',p:'Noen personlige meldinger … Kodemeldingen med svaret til losen står på skjermen.'},7000);
