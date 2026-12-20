@@ -41,6 +41,7 @@
     if (A) {
       const f = { id: HALV_ID, n: 'Fru Halvorsen', who: EP === 2 ? 'Kafeen ved Østbanen' : 'Kiosken – aviser, tobakk og kaffe', tag: EPI.modus === 'stikkord' ? 'Hun vil høre et stikkord. En kopp koster ett merke.' : 'Tips koster fem kroner. En kopp koster ett merke.' };
       if (A[EPI.key]) Object.assign(A[EPI.key], f); else A[EPI.key] = f;
+      if (A.london) A.london.tag = 'Svarer med telegram. Mikrofonen gir radiosamband (bruker radiotid). Bruk kallesignalet.';
     }
   } catch (e) {}
 
@@ -177,6 +178,30 @@
     return () => { if (ferdig) return; ferdig = true; if (tale && TX) TX({ type: 'pung', op: 'radio', sek: Math.round((Date.now() - t0) / 1000) }); };
   };
   P.tekst = () => { if (TX) TX({ type: 'pung', op: 'tekst' }); };
+
+  /* ---------- London som telegram (tekst) – stemme er fortsatt mulig ---------- */
+  const MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..', Æ: '.-.-', Ø: '---.', Å: '.--.-' };
+  let ac = null;
+  function morse(ord) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const e = 0.06; let tid = ac.currentTime + 0.05;
+      for (const ch of String(ord).toUpperCase().slice(0, 10)) {
+        const k = MORSE[ch]; if (!k) { tid += e * 7; continue; }
+        for (const s of k) {
+          const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 680; g.gain.value = 0.08;
+          o.connect(g); g.connect(ac.destination); const d = s === '.' ? e : e * 3; o.start(tid); o.stop(tid + d); tid += d + e;
+        }
+        tid += e * 2;
+      }
+    } catch (x) {}
+  }
+  P.mottatt = (k, t, r, tale) => {
+    if (k !== 'london' || r !== 'a' || tale) return t;
+    const tg = t.replace(/[«»"]/g, '').replace(/\s*[.!?]+(\s+|$)/g, ' STOPP ').replace(/\s+/g, ' ').trim().toUpperCase();
+    morse((tg.match(/[A-ZÆØÅ]+/) || ['QRV'])[0]);
+    return '📟 TELEGRAM: ' + tg;
+  };
 
   function tegnKnapp() {
     if (!document.body) return;
