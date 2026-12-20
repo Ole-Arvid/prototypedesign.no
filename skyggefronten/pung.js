@@ -21,14 +21,15 @@
   };
   const vis = (c, o, ms) => { try { c.flash(o, ms); } catch (e) {} };           // kroner for et tips hos Fru Halvorsen (episoder uten stikkord)
 
-  const m = location.pathname.match(/\/ep(\d)\//);
-  const EP = m ? +m[1] : 1;
+  const m = location.pathname.match(/\/ep(\d)\//), mg = location.pathname.match(/\/g(\d)\//);
+  const EP = mg ? 'G' + mg[1] : (m ? +m[1] : 1);
   const EPI = {
     1: { key: 'kiosk', sted: 'kiosken i Torggata', modus: 'stikkord' },
     2: { key: 'kafe', sted: 'kafeen ved Østbanen, som hun har overtatt', modus: 'stikkord' },
     3: { key: 'kiosk', sted: 'kiosken før avreise – senere på telefon via sentralen', modus: 'salg' },
     4: { key: 'kiosk', sted: 'kiosken på Vippetangen', modus: 'salg' },
-    5: { key: 'kiosk', sted: 'kiosken, frigjøringsmorgen 7. mai 1945', modus: 'salg' }
+    5: { key: 'kiosk', sted: 'kiosken, frigjøringsmorgen 7. mai 1945', modus: 'salg' },
+    G1: { key: 'kiosk', sted: 'kiosken på Torget i Skien, september 1941', modus: 'stikkord' }
   }[EP] || { key: 'kiosk', sted: 'kiosken', modus: 'salg' };
   const START = [{ m: 4, kr: 10 }, { m: 3, kr: 20 }, { m: 5, kr: 5 }, { m: 2, kr: 30 }, { m: 4, kr: 15 }, { m: 3, kr: 12 }];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

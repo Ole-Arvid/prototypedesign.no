@@ -6,6 +6,8 @@ const LAG=[
  {k:'no',n:'Norsk',kilde:EP==='ep3'?'Kart: Kartverket (Norwegian Mapping Authority), historisk amtskart':'Kart: Kartverket (Norwegian Mapping Authority), Kristiania amt nr 106: Kart over Oslo, Sigurd Bjerkelund, 1938 (CC BY 4.0)'},
  {k:'lidar',n:'LiDAR',kilde:'Terreng: Kartverket, Nasjonal detaljert høydemodell (dagens terreng og bygninger), CC BY 4.0'},
  {k:'skjema',n:'Brett',kilde:''}];
+/* Grenland-episodene har foreløpig bare spillbrettet (historisk Skien-kart kommer) */
+if(/^g\d/.test(EP))LAG.splice(0,LAG.length-1);
 let li=0;try{const s=localStorage.getItem('sf-lag');const i=LAG.findIndex(l=>l.k===s);if(i>=0)li=i}catch(e){}
 LAG.forEach(l=>{if(l.k!=='skjema'){const im=new Image();im.src=BASE+'kart/'+KART+'_'+l.k+'.jpg'}});
 const FX={};
@@ -45,6 +47,7 @@ const MELD={ep1:['Tante Ragna har fått brev fra Bergen.','Det blir regn i morge
  ep2:['Toget fra Trondheim er forsinket.','Bestemor strikker grønne votter.','Lokomotivet har fått ny fyrbøter.','Det lukter kull i Lodalen.','Onkel Olav kommer ikke til middag.'],
  ep5:['Syrinene blomstrer snart.','Onkel Per har funnet flagget.','Bakeren har fått hvetemel.','Våren kommer tidlig i år.','Kirkeklokkene skal ringe i morgen.'],
  ep4:['Måkene sover på Hovedøya.','Onkel Karl har kjøpt ny garnrull.','Fyrlykten blinker tre ganger.','Det er glatt på brygga i kveld.','Sjøen er stille som speil.'],
+ g1:['Kirkeklokkene i Skien ringer i morgen.','Tante Ingrid har strikket ferdig.','Elva går stri etter regnet.','Bakeren har fått rugmel igjen.','Kongen hilser alle hjemme i Norge.'],
  ep3:['Liten fugl flyr over vannet.','Snøen ligger dyp på fjellet.','Losen har sko med lange snører.','Båten ligger klar ved bryggen.','Det er stille i skogen i natt.']}[EP]||[];
 let tick=null;
 function lagTicker(){if(tick)return;tick=document.createElement('div');tick.id='fxtick';
@@ -98,6 +101,9 @@ function hendelse(A){const c=A.c,t=c.currentTime,r=Math.random();
  else if(EP==='ep2'){ if(r<.45){[[440,0],[554,0]].forEach(([f])=>pip(c,A.master,f,t,2.4,.012));pip(c,A.master,440,t+2.8,1.2,.01);pip(c,A.master,554,t+2.8,1.2,.01)} /* damplok fløyter */
    else if(r<.8){const o=c.createBufferSource();o.buffer=stoy(c,2.5);const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=3000;const g=c.createGain();o.connect(f);f.connect(g);g.connect(A.master);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+2.4);o.start()} /* damp */
    else{for(let i=0;i<4;i++)rumling(c,A.master,.35,900)} } /* vogner som støter */
+ else if(EP==='g1'){ if(r<.4){rumling(c,A.master,10,90)} /* Damfoss: fossen durer under byen */
+   else if(r<.75){for(let i=0;i<4;i++)pip(c,A.master,330-i*12,t+i*1.1,.7,.012)} /* Skien kirke slår timen */
+   else{rumling(c,A.master,5,220)} } /* rutebil på brosteinen langt borte */
  else if(EP==='ep4'){ if(r<.4){pip(c,A.master,98,t,3.4,.03);pip(c,A.master,147,t,3.4,.015)} /* skipsfløyte langt ute */
    else if(r<.75){for(let i=0;i<5;i++)pip(c,A.master,1900+Math.random()*700,t+i*.45,.18,.006)} /* måker */
    else{for(let i=0;i<3;i++)rumling(c,A.master,.6,500)} } /* kjetting og vinsj på kaia */
@@ -341,7 +347,7 @@ FX.RUTER=[['gate','Gate','<line x1="2" y1="8" x2="38" y2="8" stroke="#8a7350" st
  ['vei','Landevei','<line x1="2" y1="8" x2="38" y2="8" stroke="#c9b48a" stroke-width="7"/><line x1="2" y1="8" x2="38" y2="8" stroke="#121a22" stroke-width="2"/>'],
  ['sti','Skogssti','<line x1="2" y1="8" x2="38" y2="8" stroke="#efe4c8" stroke-width="3" stroke-dasharray="10 7"/>'],
  ['baat','Båt','<line x1="2" y1="8" x2="38" y2="8" stroke="#4f97b5" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>']];
-FX.RUTENAVN={ep4:{elv:'Vannvei – skjult for havnepatruljen'}};
+FX.RUTENAVN={ep4:{elv:'Vannvei – skjult for havnepatruljen'},g1:{trikk:'Rutebil – kontroll',elv:'Skienselva – skjult for peilebilen',bak:'Bakgård – en hund kan gjø (terning 1)'}};
 FX.legende=()=>{try{const K=window.KART;const map=document.getElementById('map');if(!K||!map)return;let d=document.getElementById('fxleg');
  if(!d){d=document.createElement('div');d.id='fxleg';const p=map.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(d)}
  const r=FX.RUTER.filter(x=>Array.isArray(K[x[0]])&&K[x[0]].length);const nv=(FX.RUTENAVN[window.FX_EP]||{});const h=r.map(x=>`<span><svg width="100" height="40" viewBox="0 0 40 16">${x[2]}</svg>${nv[x[0]]||x[1]}</span>`).join('');if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h};try{const p=d.parentElement.getBoundingClientRect(),m=map.getBoundingClientRect(),pp=document.getElementById('pungpanel');let v=m.left-p.left+14;if(pp){const r=pp.getBoundingClientRect();if(r.width&&r.top<m.bottom)v=Math.max(v,r.right-p.left+16)}d.style.left=v+'px';d.style.maxWidth=Math.max(300,m.right-p.left-v-14)+'px'}catch(e){}}catch(e){}};
