@@ -320,11 +320,11 @@ FX.tegnMerker=(G)=>{try{const svg=document.getElementById('svg');if(!svg||!G)ret
  const perNode={};merker.forEach(m=>{(perNode[m.k]=perNode[m.k]||[]).push(m)});
  for(const k in perNode){const v=n[k];if(!v)continue;
   perNode[k].sort((a,b)=>a.type==='vakt'?-1:1).forEach(m=>{
-   const w=m.type==='vakt'?m.a*34+12:38,h=m.type==='vakt'?72:38;
+   const w=m.type==='vakt'?46:38,h=m.type==='vakt'?72:38;
    const C=[];[36,62,92,124].forEach(r=>[90,0,180,45,135,315,225,270,22,158,338,202].forEach(g=>{const t=g*Math.PI/180;C.push([Math.cos(t)*(r+w/2),Math.sin(t)*(r+h/2)])}));
    let best=null,bo=1e9;for(const [dx,dy] of C){const b={x:v.x+dx-w/2,y:v.y+dy-h/2,w,h};let o=Math.hypot(dx,dy)*.5;hind.forEach(q=>o+=fxOverlapp(b,q)*(q.vekt||1));if(o<bo){bo=o;best=b}}
    hind.push(Object.assign({vekt:30},best));const cx=best.x+w/2,cy=best.y+h/2;const avst=Math.hypot(cx-v.x,cy-v.y);if(avst>60){const ux=(cx-v.x)/avst,uy=(cy-v.y)/avst;s+=`<line x1="${v.x+ux*30}" y1="${v.y+uy*30}" x2="${cx-ux*Math.min(w,h)/2}" y2="${cy-uy*Math.min(w,h)/2}" stroke="#0a0f14" stroke-width="6" opacity=".7"/><line x1="${v.x+ux*30}" y1="${v.y+uy*30}" x2="${cx-ux*Math.min(w,h)/2}" y2="${cy-uy*Math.min(w,h)/2}" stroke="#efe4c8" stroke-width="2.5" stroke-dasharray="6 4"/>`}
-   if(m.type==='vakt'){const kf=FX.VAKTFARGE[m.a]||'#efe4c8';s+=`<g><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9" fill="rgba(10,15,20,.8)" stroke="#3a444d" stroke-width="2"/>`;for(let i=0;i<m.a;i++)s+=`<g transform="translate(${best.x+23+i*34} ${best.y+h/2+3}) scale(1.25)">${FX.VAKT.replace('KANT',kf)}</g>`;s+='</g>'}
+   if(m.type==='vakt'){const kf=FX.VAKTFARGE[m.a]||'#efe4c8';s+=`<g><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9" fill="rgba(10,15,20,.8)" stroke="${kf}" stroke-width="2.5"/>`;s+=`<g transform="translate(${best.x+w/2-1} ${best.y+h/2+3}) scale(1.25)">${FX.VAKT.replace('KANT',kf)}</g>`;s+='</g>'}
    else s+=`<g transform="translate(${cx} ${cy}) scale(1.15)">${FX.MERKE[m.type]||''}</g>`;
   })}
  g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='fxmerk';g.dataset.sig=sig;g.setAttribute('pointer-events','none');g.innerHTML=s;svg.appendChild(g)}catch(e){}};
