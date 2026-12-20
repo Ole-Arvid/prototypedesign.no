@@ -178,7 +178,7 @@ function bbcKort(G){const b=document.getElementById('bbc');if(!b)return;
   const t=[...b.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' · ');const ny='📻 '+t+' ✓';b.dataset.kort=ny;b.textContent=ny};
  if(!b.dataset.obs){b.dataset.obs='1';new MutationObserver(bruk).observe(b,{childList:true})}bruk()}
 
-FX.tick=(G)=>{try{visOppdrag(G);FX.tegnMerker(G);nyKnapp();loggKnapper();menyKnapp();nesteMaal(G);bbcKort(G);tilpassSide()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
+FX.tick=(G)=>{try{visOppdrag(G);FX.tegnMerker(G);FX.legende();nyKnapp();loggKnapper();menyKnapp();nesteMaal(G);bbcKort(G);tilpassSide()}catch(e){}oppdaterTicker(G);try{oppdaterAmb(G)}catch(e){}if(!G.started){forrige=null;return}
  const L=G.log||[];const n={alarm:G.alarm||0,siste:L[L.length-1]||'',cipher:!!(G.cipher&&G.round>=(window.bbcRound?bbcRound():99))};
  if(forrige){if(n.alarm>=3&&forrige.alarm<3)sirene();else if(n.alarm>forrige.alarm&&n.alarm>=5)sirene();
   if(n.siste!==forrige.siste){const i=L.lastIndexOf(forrige.siste);const ny=L.slice(i+1);if(ny.some(t=>/trikk/i.test(t)))klokke();if(ny.some(t=>/BBC|London/i.test(t)))knitring()}
@@ -293,7 +293,8 @@ FX.LOGGMERKER=[
  {re:/Felle ved (.+?)[!.]?$/,type:'felle',varig:true},
  {re:/(?:Husundersøkelse|Razzia) på (.+?)(?: \(|[!.]|$)/,type:'razzia',varig:false},
 ];
-FX.VAKT='<path d="M-7 -21 Q0 -30 7 -21 L9 -17 L-9 -17 Z" fill="#4b5320" stroke="#111" stroke-width="1.2"/><rect x="-4.5" y="-17" width="9" height="6" rx="2" fill="#c9b79a"/><path d="M-8 -11 L8 -11 L9 6 L-9 6 Z" fill="#5a5f4a" stroke="#111" stroke-width="1.2"/><rect x="-6" y="6" width="4.5" height="11" fill="#2a2a24"/><rect x="1.5" y="6" width="4.5" height="11" fill="#2a2a24"/><line x1="10" y1="-14" x2="10" y2="12" stroke="#1a1a1a" stroke-width="2.4"/>';
+FX.VAKT='<g stroke="KANT" stroke-width="1.4" stroke-linejoin="round"><rect x="-7" y="16" width="5.5" height="8" rx="1" fill="#2b2b28"/><rect x="1.5" y="16" width="5.5" height="8" rx="1" fill="#2b2b28"/><path d="M-9 -8 L9 -8 L11.5 17 L-11.5 17 Z" fill="#74776f"/><path d="M-9 -7 L-12.5 9 L-9.5 10 L-7 -2" fill="#686b63"/><path d="M9 -7 L12 7 L9.5 8 L7 -2" fill="#686b63"/><path d="M-4 -14 L4 -14 L4 -8 L-4 -8 Z" fill="#c9b79a"/><path d="M-9.5 -11 L-6.5 -13 Q-7 -22 0 -22.5 Q7 -22 6.5 -13 L9.5 -11 L6.5 -11.5 L-6.5 -11.5 Z" fill="#5a5d56"/></g><rect x="-9.5" y="2" width="19" height="2.6" fill="#24241f"/><rect x="-7.5" y="2.6" width="3.6" height="3.4" fill="#3a3a33"/><rect x="3.9" y="2.6" width="3.6" height="3.4" fill="#3a3a33"/><line x1="0" y1="-7" x2="0" y2="16" stroke="#55584f" stroke-width="1"/><line x1="10.5" y1="-27" x2="13.5" y2="13" stroke="#3b2a1a" stroke-width="2.4" stroke-linecap="round"/><line x1="10.3" y1="-30" x2="10.6" y2="-25" stroke="#cfcfcf" stroke-width="1.2"/>';
+FX.VAKTFARGE={3:'#e0392c',2:'#f0b83a',1:'#62b85a'};
 FX.MERKE={
  felle:'<circle r="15" fill="#2a0d0b" stroke="#b3322a" stroke-width="3"/><path d="M-9 2 Q0 -12 9 2" fill="none" stroke="#efe4c8" stroke-width="2.6"/><path d="M-9 2 L-6 -3 L-3 2 L0 -4 L3 2 L6 -3 L9 2" fill="none" stroke="#efe4c8" stroke-width="2"/><line x1="-11" y1="6" x2="11" y2="6" stroke="#efe4c8" stroke-width="2.4"/>',
  razzia:'<circle r="15" fill="#2a0d0b" stroke="#e8a13a" stroke-width="3"/><path d="M-10 -4 L-2 -4 L8 -11 L8 9 L-2 2 L-10 2 Z" fill="#efe4c8"/><path d="M-2 -4 L-2 2" stroke="#2a0d0b" stroke-width="1.5"/>'
@@ -319,14 +320,29 @@ FX.tegnMerker=(G)=>{try{const svg=document.getElementById('svg');if(!svg||!G)ret
  const perNode={};merker.forEach(m=>{(perNode[m.k]=perNode[m.k]||[]).push(m)});
  for(const k in perNode){const v=n[k];if(!v)continue;
   perNode[k].sort((a,b)=>a.type==='vakt'?-1:1).forEach(m=>{
-   const w=m.type==='vakt'?m.a*30+14:38,h=m.type==='vakt'?54:38;
+   const w=m.type==='vakt'?m.a*34+12:38,h=m.type==='vakt'?72:38;
    const C=[];[36,62,92,124].forEach(r=>[90,0,180,45,135,315,225,270,22,158,338,202].forEach(g=>{const t=g*Math.PI/180;C.push([Math.cos(t)*(r+w/2),Math.sin(t)*(r+h/2)])}));
    let best=null,bo=1e9;for(const [dx,dy] of C){const b={x:v.x+dx-w/2,y:v.y+dy-h/2,w,h};let o=Math.hypot(dx,dy)*.5;hind.forEach(q=>o+=fxOverlapp(b,q)*(q.vekt||1));if(o<bo){bo=o;best=b}}
    hind.push(Object.assign({vekt:30},best));const cx=best.x+w/2,cy=best.y+h/2;const avst=Math.hypot(cx-v.x,cy-v.y);if(avst>60){const ux=(cx-v.x)/avst,uy=(cy-v.y)/avst;s+=`<line x1="${v.x+ux*30}" y1="${v.y+uy*30}" x2="${cx-ux*Math.min(w,h)/2}" y2="${cy-uy*Math.min(w,h)/2}" stroke="#0a0f14" stroke-width="6" opacity=".7"/><line x1="${v.x+ux*30}" y1="${v.y+uy*30}" x2="${cx-ux*Math.min(w,h)/2}" y2="${cy-uy*Math.min(w,h)/2}" stroke="#efe4c8" stroke-width="2.5" stroke-dasharray="6 4"/>`}
-   if(m.type==='vakt'){s+=`<g><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9" fill="rgba(10,15,20,.82)" stroke="${m.a===3?'#b3322a':'#c9a43a'}" stroke-width="3"/>`;for(let i=0;i<m.a;i++)s+=`<g transform="translate(${best.x+22+i*30} ${best.y+h/2+3}) scale(1.35)">${FX.VAKT}</g>`;s+='</g>'}
+   if(m.type==='vakt'){const kf=FX.VAKTFARGE[m.a]||'#efe4c8';s+=`<g><rect x="${best.x}" y="${best.y}" width="${w}" height="${h}" rx="9" fill="rgba(10,15,20,.8)" stroke="#3a444d" stroke-width="2"/>`;for(let i=0;i<m.a;i++)s+=`<g transform="translate(${best.x+23+i*34} ${best.y+h/2+3}) scale(1.25)">${FX.VAKT.replace('KANT',kf)}</g>`;s+='</g>'}
    else s+=`<g transform="translate(${cx} ${cy}) scale(1.15)">${FX.MERKE[m.type]||''}</g>`;
   })}
  g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='fxmerk';g.dataset.sig=sig;g.setAttribute('pointer-events','none');g.innerHTML=s;svg.appendChild(g)}catch(e){}};
 FX.vakter=()=>'';
 (function(){const start=()=>{const m=document.getElementById('map');if(!m)return setTimeout(start,500);
  new MutationObserver(()=>{if(window.__G)FX.tegnMerker(__G())}).observe(m,{childList:true,subtree:true})};start()})();
+
+/* Rutetegnforklaring nederst til venstre på kartet (felles; viser bare rutetyper episoden har) */
+FX.RUTER=[['gate','Gate','<line x1="2" y1="8" x2="38" y2="8" stroke="#8a7350" stroke-width="3"/>'],
+ ['bak','Bakgård – ingen kontroll','<line x1="2" y1="8" x2="38" y2="8" stroke="#0a0f14" stroke-width="9" opacity=".6" stroke-linecap="round"/><line x1="4" y1="8" x2="38" y2="8" stroke="#8fc27f" stroke-width="6" stroke-dasharray="1 12" stroke-linecap="round"/>'],
+ ['elv','Elva – skjult for peilebilen','<line x1="3" y1="8" x2="37" y2="8" stroke="#1f5873" stroke-width="15" stroke-linecap="round"/><line x1="3" y1="8" x2="37" y2="8" stroke="#4f97b5" stroke-width="9" stroke-linecap="round"/><line class="fxflyt" x1="3" y1="8" x2="37" y2="8" stroke="#c9ecf7" stroke-width="2.5" stroke-dasharray="14 16"/>'],
+ ['trikk','Trikk','<line x1="2" y1="8" x2="38" y2="8" stroke="#d9622b" stroke-width="9"/><line x1="2" y1="8" x2="38" y2="8" stroke="#121a22" stroke-width="2" stroke-dasharray="10 10"/>'],
+ ['spor','Jernbane','<line x1="2" y1="8" x2="38" y2="8" stroke="#9aa3a8" stroke-width="10"/><line x1="2" y1="8" x2="38" y2="8" stroke="#121a22" stroke-width="4"/>'],
+ ['vei','Landevei','<line x1="2" y1="8" x2="38" y2="8" stroke="#c9b48a" stroke-width="7"/><line x1="2" y1="8" x2="38" y2="8" stroke="#121a22" stroke-width="2"/>'],
+ ['sti','Skogssti','<line x1="2" y1="8" x2="38" y2="8" stroke="#efe4c8" stroke-width="3" stroke-dasharray="10 7"/>'],
+ ['baat','Båt','<line x1="2" y1="8" x2="38" y2="8" stroke="#4f97b5" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>']];
+FX.RUTENAVN={ep4:{elv:'Vannvei – skjult for havnepatruljen'}};
+FX.legende=()=>{try{const K=window.KART;const map=document.getElementById('map');if(!K||!map)return;let d=document.getElementById('fxleg');
+ if(!d){d=document.createElement('div');d.id='fxleg';const p=map.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(d)}
+ const r=FX.RUTER.filter(x=>Array.isArray(K[x[0]])&&K[x[0]].length);const nv=(FX.RUTENAVN[window.FX_EP]||{});const h=r.map(x=>`<span><svg width="40" height="16" viewBox="0 0 40 16">${x[2]}</svg>${nv[x[0]]||x[1]}</span>`).join('');if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h}}catch(e){}};
+(function(){const st=document.createElement('style');st.textContent='.fxflyt{animation:fxflyt 2.4s linear infinite}@keyframes fxflyt{to{stroke-dashoffset:-60}}#fxleg{position:absolute;left:14px;bottom:62px;z-index:4;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:60%;padding:6px 10px;border-radius:8px;background:rgba(10,15,20,.72);font:15px Georgia,serif;color:#efe4c8;pointer-events:none}#fxleg span{display:flex;align-items:center;gap:6px}';document.head.appendChild(st)})();
