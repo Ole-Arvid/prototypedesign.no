@@ -32,14 +32,11 @@ button{font:inherit;color:#0e1318;background:var(--amber);border:0;border-radius
 <body>
 <div id="splash"><img src="ikon-512.png" alt=""><div>SKYGGEFRONTEN</div><span class="muted">Spillbare oppdrag fra motstandskampen</span></div>
 <h1>SKYGGEFRONTEN</h1>
-<p class="sub">Velg episoden dere spiller. Skann så QR-koden på TV-en, eller skriv romkoden.</p>
+<p class="sub">Velg episoden dere spiller. Start den på TV-en, og bli med fra mobilen med QR-koden eller romkoden.</p>
 <div id="fortsett"></div>
-<a class="ep" href="index.html"><span class="n">1</span><span><b>Første dropp</b><small>Oslo · januar 1944</small></span></a>
-<a class="ep" href="ep2/index.html"><span class="n">2</span><span><b>Lokomotivet</b><small>Lodalen · november 1944</small></span></a>
-<a class="ep" href="ep3/index.html"><span class="n">3</span><span><b>Over grensen</b><small>Østmarka · desember 1944</small></span></a>
-<a class="ep" href="ep4/index.html"><span class="n">4</span><span><b>Havna</b><small>Oslo havn · februar 1945</small></span></a>
+<div id="sf-eps" data-base=""></div>
 <div id="instbox"></div>
-<p class="muted">Skyggefronten er oppdiktet. Steder og tidsbilde bygger på Oslo i 1944.</p>
+<p class="muted">Skyggefronten er oppdiktet. Steder og tidsbilde bygger på Oslo i 1944–45.</p>
 <script>
 (()=>{const sp=document.getElementById('splash');let vist=false;try{vist=sessionStorage.getItem('sf-splash')}catch(e){}
  if(vist){sp.remove()}else{setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},2000);try{sessionStorage.setItem('sf-splash','1')}catch(e){}}})();
@@ -54,5 +51,6 @@ function vis(){const b=document.getElementById('instbox');if(STAND){b.innerHTML=
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;vis()});addEventListener('appinstalled',()=>{inst=null;vis()});vis();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
 </script>
+<script src="episoder.js?v=1"></script>
 </body>
 </html>
