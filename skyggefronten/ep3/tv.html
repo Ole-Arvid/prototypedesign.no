@@ -407,7 +407,7 @@ const BILDE={kontroll:B1+'1797680257934-0.jpg',dropboks:B1+'1797680257964-2.jpg'
   kjeller:C1+'1797689381104-0.jpg',losen:C1+'1797689382296-1.jpg',hund:C1+'1797689381048-2.jpg',trikk:C1+'1797689381703-3.jpg',
   sti:C2+'1797689515119-0.jpg',bonde:C2+'1797689530950-2.jpg',baat:C2+'1797689519969-4.jpg',grensa:C2+'1797689515676-6.jpg',vei:C2+'1797689574567-1.jpg'};
 Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
-function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';
+function velgBilde(o){if(o.img)return BILDE[o.img]||o.img;const w=o.who||'',h=o.h||'';
   if(w==='Kontrollpost'||w==='Kontroll')return BILDE.kontroll;if(w==='Grensepatruljen'||w==='Hundepatruljen'||/Hundepatruljen/.test(h))return BILDE.hund;if(w==='Sipo')return BILDE.mollergata;
   if(/^Funnet/.test(h))return BILDE.dropboks;if(w==='Skullerud')return BILDE.losen;if(w==='Vangen')return BILDE.bonde;if(w==='Øyeren')return BILDE.baat;if(w==='Riksgrensa')return BILDE.grensa;
   if(/Ordre: Over grensen/.test(h))return BILDE.kjeller;if(w==='Tyskernes trekk')return BILDE.patrulje;return null}
