@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyggefronten · Arkivet · TV</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1318;--panel:#141c24;--line:#2c3a46;--ink:#efe4c8;--dim:#8f9aa3;--amber:#e8a13a;--fire:#d9622b;--red:#b3322a;--green:#55765a;--blue:#4f97b5}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:"Source Serif 4",Georgia,serif;overflow:hidden}
+h1,h2,h3,.tw{font-family:"Special Elite","Courier New",monospace;font-weight:400;margin:0}
+#stage{position:fixed;inset:0;margin:auto;aspect-ratio:16/9;max-width:100vw;max-height:100vh;background:radial-gradient(120% 80% at 70% 0%,#1d2a36,#0e1318 60%);overflow:hidden;font-size:min(1.6vw,2.85vh)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+button{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:.4em;padding:.35em .8em;cursor:pointer}
+button.pri{background:var(--amber);color:#0e1318;border-color:var(--amber)}
+button[aria-pressed=true]{background:var(--ink);color:#0e1318;border-color:var(--ink)}
+.hidden{display:none!important}
+/* lobby */
+#lobby{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3em;padding:3em 4em;align-items:center}
+#lobby h1{font-size:3.4em;color:var(--amber);text-shadow:0 0 .6em rgba(232,161,58,.35);letter-spacing:.05em}
+#lobby .sub{font-family:"Special Elite",monospace;color:var(--dim);margin:.3em 0 1.2em;font-size:1.1em}
+#qr{background:#efe4c8;padding:.8em;border-radius:.4em;width:13em;height:13em}
+#qr svg{width:100%;height:100%}
+.code{font-family:"Special Elite",monospace;font-size:2.6em;letter-spacing:.2em;color:var(--amber)}
+.opts{display:grid;gap:.6em;margin:1em 0}
+.opts div{display:flex;gap:.4em;flex-wrap:wrap;align-items:center}
+.opts span{width:7em;color:var(--dim)}
+#plist{display:grid;gap:.3em;margin:.8em 0;min-height:4em}
+#plist div{border-bottom:1px solid var(--line);padding:.2em 0}
+/* game */
+#game{position:absolute;inset:0;display:grid;grid-template-columns:64% 36%}
+#map{position:relative;overflow:hidden}
+#map svg{width:100%;height:100%;display:block;transition:transform 1.2s ease}
+#side{padding:1.1em 1.3em;display:flex;flex-direction:column;gap:.8em;border-left:2px solid var(--line);background:rgba(10,14,18,.55);min-height:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1em}
+.clock{font-family:"Special Elite",monospace;font-size:3.2em;line-height:1;color:var(--amber)}
+.small{font-size:.8em;color:var(--dim)}
+.timer{font-family:"Special Elite",monospace;font-size:1.8em;text-align:right}
+.timer.out{color:var(--red);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
+.phases{display:flex;gap:.3em}.phases div{flex:1;text-align:center;padding:.25em;border-bottom:3px solid var(--line);color:var(--dim);font-size:.9em}.phases div.on{border-color:var(--amber);color:var(--ink)}
+.meter{display:flex;gap:.15em}.meter i{flex:1;height:.8em;background:var(--line)}.meter i.on{background:var(--red)}
+.parts{display:flex;gap:.4em;flex-wrap:wrap}.parts span{border:2px dashed var(--line);border-radius:1em;padding:.1em .7em;font-size:.9em}.parts .got{border-style:solid;border-color:var(--green)}.parts .lost{border-color:var(--red)}
+.cipher{font-family:"Special Elite",monospace;background:#efe4c8;color:#0e1318;padding:.5em .7em;border-radius:.2em;letter-spacing:.12em;font-size:1.05em}
+#log{flex:1;min-height:0;overflow:hidden;font-size:.82em;color:var(--dim);display:flex;flex-direction:column-reverse;gap:.15em}
+.ctl{display:flex;gap:.4em}
+/* overlay */
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,11,.72);opacity:0;pointer-events:none;transition:opacity .5s}
+#ov.on{opacity:1}
+#ov.bilde{background:linear-gradient(rgba(5,8,11,.35),rgba(5,8,11,.55)),var(--bg-img) center/cover no-repeat}
+#ov.bilde .box{background:rgba(14,19,24,.82)}
+#ov .box{max-width:60%;background:var(--panel);border:2px solid #8a7350;border-radius:.4em;padding:1.4em 1.8em;text-align:center;box-shadow:0 0 3em rgba(0,0,0,.6)}
+#ov .who{color:#c9a46a;font-size:.9em}
+#ov h2{font-size:2em;margin:.2em 0;color:var(--amber)}
+#ov .die{font-family:"Special Elite",monospace;font-size:5em;color:var(--amber);text-shadow:0 0 .4em rgba(232,161,58,.5);line-height:1}
+#ov p{font-size:1.2em;margin:.4em 0 0}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,8,11,.8);text-align:center;padding:3em}
+#end h1{font-size:3.5em;color:var(--amber)}#end p{font-size:1.4em;max-width:40em}
+#status{position:absolute;left:.8em;bottom:.5em;font-size:.7em;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="stage">
+ <section id="lobby">
+  <div>
+   <img src="../ikon-192.png" alt="" style="width:5em;height:5em;border-radius:1em;margin-bottom:.6em"><h1>SKYGGEFRONTEN</h1>
+   <div class="sub">Oslo · 7. mai 1945 · Arkivet</div>
+   <p>Skann koden med mobilen for å bli med i motstandscellen. Hver spiller får et kodenavn og en dekkhistorie.</p>
+   <div class="opts">
+    <div><span>Lengde</span><button data-o="len" data-v="60">60 min (fra 21.00)</button><button data-o="len" data-v="90">90 min (fra 19.00)</button><button data-o="len" data-v="120">120 min (fra 17.00)</button></div>
+    <div><span>Hjelp fra London</span><button data-o="hint" data-v="mange">Mange hint</button><button data-o="hint" data-v="noen">Noen hint</button><button data-o="hint" data-v="ingen">Ingen hint</button></div>
+   </div>
+   <div id="plist"></div>
+   <button class="pri" id="bstart" style="font-size:1.3em">Start oppdraget</button> <button id="bhjelp0" onclick="FX.hjelp()" style="font-size:1.1em">Hvordan spiller vi?</button> <button class="fxfs" onclick="FX.fullskjerm()" style="font-size:1.1em">Fullskjerm</button> <button onclick="FX.arkiv()" style="font-size:1.1em">Arkiv</button>
+  </div>
+  <div style="text-align:center">
+   <div id="qr" style="margin:0 auto"></div>
+   <p class="small" style="margin-top:.8em">Romkode</p>
+   <div class="code" id="code">····</div>
+   <p class="small" id="joinurl"></p>
+  </div>
+ </section>
+ <section id="game" class="hidden">
+  <div id="map"></div>
+  <aside id="side">
+   <div class="top"><div><div class="clock" id="clock">19.00</div><div class="small" id="round"></div></div><div class="timer" id="timer">9:00</div></div>
+   <div class="phases" id="phases"><div>London</div><div>Agenter</div><div>Tyskere</div></div>
+   <div><div class="small">Alarm <b id="alarmn">0</b> av 10</div><div class="meter" id="meter"></div></div>
+   <div><div class="small">Utstyret</div><div class="parts" id="parts"></div></div>
+   <div id="bbc"></div>
+   <div id="log"></div>
+   <div class="ctl"><button class="pri" id="bnext">Neste fase</button><button id="bpause">Pause</button><button id="bmap">Hele kartet</button><button id="blag">Kart</button><button id="blyd">Lyd</button><button id="bhjelp" onclick="FX.hjelp()">Hvordan spiller vi?</button><button class="fxfs" onclick="FX.fullskjerm()">Fullskjerm</button><button onclick="FX.arkiv()">Arkiv</button><button onclick="if(confirm('Starte et helt nytt spill? Dette spillet blir borte, og alle må skanne QR-koden på nytt.')){try{localStorage.removeItem('skyggefronten-ep5-tv-1');FX.nullstill()}catch(e){}location.reload()}">Nytt spill</button></div>
+  </aside>
+ </section>
+ <div id="ov"><div class="box" id="ovbox"></div></div>
+ <div id="end" class="hidden"></div>
+ <div class="grain"></div>
+ <div id="status">Kobler til …</div>
+</div>
+<script>window.FX_EP="ep5";window.FX_BASE="../";window.FX_KART="ep1";window.FX_REGLER="<h3>Slik kommer dere i gang</h3>\n<p><b>1.</b> Alle skanner QR-koden på TV-en med mobilen (eller går til adressen og skriver romkoden). <b>2.</b> Skriv navnet ditt og velg rolle. <b>3.</b> Når alle er inne, trykker dere «Start oppdraget» på TV-en.</p>\n<p><b>Mobilen</b> er din egen: Meg (din brikke, flytt og handling), Kontakter (snakk med figurene), BBC (kodemeldingen) og Regler. <b>TV-en</b> er brettet alle ser på.</p>\n<p><b>Figurene</b> i Kontakter er AI-personer dere kan skrive eller snakke med. London svarer bare når dere bruker kallesignalet deres (det står på mobilen), for eksempel «ORRHANE her …». Be gjerne en figur om å vise noe på TV-en.</p>\n<p><b>Knappene på TV-en:</b> Neste fase, Pause, Hele kartet, Kart (bytt mellom tysk kart 1944, norsk kart, LiDAR og spillbrett; tasten K gjør det samme) Lyd og Fullskjerm (tasten F). <b>Arkiv</b> (tasten A) viser filmer, figurer, møter og bilder dere har låst opp. Zoom på kartet med + og − i hjørnet, musehjulet eller tastene + − 0, og dra for å flytte kartet. Trykk én gang på TV-siden for å få lyd.</p><h3>Slik spiller dere</h3>\n <p><b>Målet:</b> Hent nøkkelen, uniformen og passersedelen fra dropboksene. Knekk BBC-meldingen for å finne ut hvor Sipo har flyttet arkivet. Samle alle tre delene der og redd arkivkassene før 05.00, når brenningen starter.</p>\n <p><b>Hver runde</b> er én time: London-fasen, agentfasen (hver spiller flytter én gang og gjør én handling) og tyskernes trekk (Sipo-bilen kjører).</p>\n <p><b>Ruter:</b> Gate = 1 felt. Trikk = opptil 3 felt, men kontroll. Akerselva = 2 felt, skjult for Sipo-bilen. Bakgård = snarvei, men noen kan høre deg.</p>\n <p><b>Kontroll:</b> Rød sone stopper deg på 1–3, gul på 1–2, grønn på 1. Da avhører den tyske soldaten deg på mobilen. Bløff med dekkhistorien!</p>\n <p><b>Dropboksene</b> er merket med en gul boks på kartet. Tre av dem har delene, to er tomme og to er feller. Med «Mange hint» eller «Noen hint» tipser London om en dropboks med noe i ved starten av rundene. Vaktmesteren, Drosjesjåføren og Avisgutten kan også vite noe – spør dem!</p>\n <p><b>Terning 1 eller 6</b> gir et hendelseskort. Hemmelige kort ser bare du.</p>\n <p><b>Kontakter:</b> London, Vaktmesteren, Drosjesjåføren og Avisgutten kan hjelpe – og vise ting på TV-en.</p>\n <p><b>Alarm 10</b> eller klokka 05.00 uten at arkivet er reddet: papirene brenner, og cellen har tapt.</p><p><i>Skyggefronten er oppdiktet. Steder og tidsbilde bygger på Oslo i mai 1945. Ingen ekte motstandsfolk er figurer i spillet.</i></p>";</script><script src="../fx.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="kartdata5.js"></script>
+<script src="spill5.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const {K,ROLES,PARTS,SAFES,CALLS,STIKKORD,CARDS,caesar,d6,shuffle,routes,path,VIA,name}=SF;
+const KEY='skyggefronten-ep5-tv-1';
+let SAVED=null;try{SAVED=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const code=(SAVED&&SAVED.code)||Array.from({length:4},()=>'ABCDEFGHJKLMNPRSTUVWXYZ'[Math.floor(Math.random()*23)]).join('');
+let G=(SAVED&&SAVED.G)||{started:false,opts:{len:90,hint:'noen'},players:{}};
+const conns={};// id -> conn
+function save(){try{localStorage.setItem(KEY,JSON.stringify({code,G}))}catch(e){}}
+
+/* ---------- oppsett ---------- */
+function hh(r){return String((G.startHour+r-1)%24).padStart(2,'0')+'.00'}
+function log(t){G.log.push((G.started?hh(G.round)+' · ':'')+t);if(G.log.length>60)G.log.shift()}
+function startGame(){try{FX.nullstill()}catch(e){}
+  if(!Object.keys(G.players).length){flash({h:'Ingen spillere ennå',p:'Skann QR-koden med mobilen først.'});return}
+  const rounds=G.opts.len===60?8:G.opts.len===90?10:12;
+  const call=CALLS[Math.floor(Math.random()*CALLS.length)];
+  const safe=SAFES[Math.floor(Math.random()*SAFES.length)];
+  const shift=d6();
+  const plain=`ARKIVET ER FLYTTET TIL ${name(safe).toUpperCase().replace(/\./g,'')} STOPP REDD DET FØR DAGGRY`;
+  const cont=shuffle([...PARTS,'Tom','Tom','Felle','Felle']);
+  const drops={};K.drops.forEach((k,i)=>drops[k]={c:cont[i],s:false});
+  const kd=K.drops.filter(k=>PARTS.includes(drops[k].c))[Math.floor(Math.random()*3)];
+  Object.assign(G,{started:true,rounds,startHour:(29-rounds)%24,round:1,phase:0,alarm:0,secsPer:Math.round(G.opts.len*60/rounds),call,safe,shift,plain,cipher:caesar(plain,shift),solved:false,
+    drops,stikkord:STIKKORD[Math.floor(Math.random()*STIKKORD.length)],kioskTips:`${drops[kd].c} ligger gjemt ved ${name(kd)}`,deck:shuffle(CARDS.map((_,i)=>i)),
+    peil:'VIC',lost:[],sent:false,over:null,flags:{},log:[],running:false});
+  G.secs=G.secsPer;
+  const ids=Object.keys(G.players);const roles=shuffle(ROLES).slice(0,Math.max(ids.length,1));
+  ids.forEach((id,i)=>{const r=roles[i%roles.length];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:r.start,parts:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}})});
+  const lib=ids.find(id=>G.players[id].role==='Bibliotekaren')||ids[0];G.players[lib].fl.stikkord=true;
+  log(`Oppdraget starter. Kallesignal ${call[0]}.`);
+  save();render();pushAll();
+  flash({who:'London',h:'Første ordre',p:`Hent nøkkelen, uniformen og passersedelen fra dropboksene (merket med gul boks på kartet). Knekk BBC-meldingen for å finne ut hvor arkivet er, og redd det før klokka 05.00, når brenningen starter. Kallesignal: ${call[0]}.${G.opts.hint==='mange'?' '+dropTips():''}`},9000);
+}
+
+/* ---------- regler ---------- */
+const P=id=>G.players[id];
+function lim(zone){
+  if(zone==='r')return 3;
+  if(zone==='y')return (G.alarm>=3||G.flags.patrulje>=G.round)?3:2;
+  return 1;
+}
+function drawCard(id){
+  const p=P(id);if(!p||p.drew||!G.deck.length)return;p.drew=true;
+  const c=CARDS[G.deck.shift()];
+  if(c.t==='Hemmelig'){p.cards.push(c.n);log(`${p.role} trakk et hemmelig kort.`);send(id,{type:'card',c,extra:cardExtra(c,id)});}
+  else{log(`Kort: ${c.n}.`);flash({who:'Hendelseskort',h:c.n,p:c.x},8000);}
+  cardFx(c,id);
+}
+function cardExtra(c,id){
+  if(c.fx==='kiosk'){const l=K.drops.filter(k=>!G.drops[k].s);if(!l.length)return'Alle dropboksene er tømt.';const k=l[Math.floor(Math.random()*l.length)];return `${name(k)}: ${G.drops[k].c}`}
+  if(c.fx==='telefon')return `Sipo-bilen står ved ${name(G.peil)}.`;
+  return '';
+}
+function cardFx(c,id){
+  const p=P(id);
+  switch(c.fx){
+    case 'flyalarm':G.flags.flyalarm=G.round;break;
+    case 'trikkekontroll':G.flags.trikkekontroll=G.round+1;break;
+    case 'ko':G.flags.ko=G.round;break;
+    case 'peil2':movePeil(2);break;
+    case 'is':G.flags.is=G.round+1;break;
+    case 'strom':G.peil='STO';break;
+    case 'ski':G.flags.ski=true;setAlarm(G.alarm+1,'prøvesending');break;
+    case 'hus':{const r=d6();const z=r<=3?'GRO':'GRU';log(`Husundersøkelse på ${name(z)} (terning ${r}).`);Object.keys(G.players).forEach(i=>{if(P(i).pos===z&&!P(i).arrested)kontroll(i,'r',`Husundersøkelse på ${name(z)}`)});break}
+    case 'patrulje':G.flags.patrulje=G.round+2;break;
+    case 'angiver':{const r=d6();if(r<=3){setAlarm(G.alarm+2,'angiver');send(id,{type:'msg',h:'Naboen ringer',p:`Du kastet ${r}. Alarmen stiger med 2.`})}else send(id,{type:'msg',h:'Han tror deg',p:`Du kastet ${r}. Naboen lukker døra.`});break}
+    case 'konduktor':p.fl.konduktor=true;break;
+    case 'papirer':p.fl.papirer=true;break;
+    case 'skygget':p.fl.skygget=true;break;
+    case 'skolekamerat':kontroll(id,'r','En gammel skolekamerat roper navnet ditt');break;
+  }
+}
+function fate(id,r){if(r===1||r===6)drawCard(id)}
+function kontroll(id,zone,why,limit){
+  const p=P(id);if(!p||p.arrested)return;
+  if(G.flags.ko===G.round&&['GRU','GRO','GOS'].includes(p.pos)){send(id,{type:'msg',h:'Køen gir dekning',p:'Soldatene ser ikke på deg.'});return}
+  const r=d6();const L=limit||lim(zone);
+  if(r>L){log(`${p.role}: kontrollkast ${r}, fri passasje.`);send(id,{type:'roll',r,h:'Fri passasje',p:why?`${why}. Soldaten ser ikke opp.`:'Soldaten ser ikke opp.'});fate(id,r);return}
+  log(`${p.role}: kontrollkast ${r} – kontroll!`);fate(id,r);
+  if(p.fl.papirer){p.fl.papirer=false;send(id,{type:'roll',r,h:'Falske papirer',p:'Stempelet holder. Du blir vinket videre.'});return}
+  p.avhor=true;flash({who:'Kontrollpost',h:`Halt! ${p.role} blir stanset`,die:r,p:`${why?why+'. ':''}Avhøret skjer på mobilen.`},6000);
+  send(id,{type:'avhor',r,why:why||''});
+}
+function avhorRes(id,ok){
+  const p=P(id);if(!p||!p.avhor)return;p.avhor=false;
+  if(ok){log(`${p.role} bløffet seg forbi soldaten.`);flash({who:'Kontrollpost',h:'Sluppet videre',p:`${p.role} får papirene tilbake.`},4000);pushAll();return}
+  const r=d6();
+  if(r>=4){setAlarm(G.alarm+1,`${p.role} rev seg løs`);flash({who:'Kontrollpost',h:'Flukt!',die:r,p:`${p.role} river seg løs og forsvinner i mørket. Alarm +1.`},5000);send(id,{type:'roll',r,h:'Du slapp unna',p:'Alarmen stiger med 1.'})}
+  else arrest(id,`terning ${r}`);
+}
+function arrest(id,why){
+  const p=P(id);p.arrested=true;
+  if(p.parts.length){G.lost.push(...p.parts);log(`${p.parts.join(' og ')} konfiskert.`)}
+  p.parts=[];p.pos='MOL';log(`${p.role} arrestert (${why}).`);
+  flash({who:'Sipo',h:`${p.role} er arrestert`,p:'Ført til Møllergata 19.'},6000);
+  send(id,{type:'msg',h:'Arrestert',p:'Du sitter i Møllergata 19. Hver London-fase kan du prøve å smugle ut en beskjed (terning 6).'});
+  if(Object.values(G.players).every(x=>x.arrested))end('Hele cellen er tatt','Alle sitter i Møllergata 19. Arkivet brenner ved daggry.');
+}
+function setAlarm(v,why){
+  const o=G.alarm;G.alarm=Math.max(0,Math.min(10,v));if(G.alarm!==o)log(`Alarm ${o} → ${G.alarm}${why?' ('+why+')':''}.`);
+  if(o<3&&G.alarm>=3)flash({who:'Alarm 3',h:'Flere patruljer',p:'Gul sone kontrolleres nå på 1–3.'},5000);
+  if(o<5&&G.alarm>=5)flash({who:'Alarm 5',h:'Sipo-bilen trapper opp',p:'Den flytter ett ekstra felt hver runde.'},5000);
+  if(o<7&&G.alarm>=7&&!G.flags.razzia){G.flags.razzia=true;const r=d6();const z=r<=2?'GRO':r<=4?'GRU':'MAJ';flash({who:'Alarm 7',h:`Razzia på ${name(z)}!`,die:r,p:'Alle spillere der må gjennom kontroll.'},6000);Object.keys(G.players).forEach(i=>{if(P(i).pos===z&&!P(i).arrested)kontroll(i,'r','Razzia')})}
+  if(G.alarm>=10)end('Cellen er sprengt','Alarmen nådde 10. Tyskerne ruller opp hele nettverket før daggry.');
+}
+function move(id,to,via){
+  const p=P(id);if(!p||p.arrested||p.avhor)return;
+  if(G.phase!==1)return send(id,{type:'msg',h:'Vent',p:'Du kan bare flytte i agentfasen.'});
+  if(p.moved&&!(p.role==='Spurven'&&!p.ability&&via==='gate'))return send(id,{type:'msg',h:'Allerede flyttet',p:'Du har brukt flyttingen din denne runden.'});
+  const ok=routes(p.pos,{notrikk:G.flags.flyalarm===G.round,is:G.flags.is>=G.round}).some(r=>r.to===to&&r.via===via);
+  if(!ok)return send(id,{type:'msg',h:'Ikke mulig',p:'Den ruta går ikke derfra.'});
+  if(p.moved)p.ability=true;
+  const from=p.pos;p.pos=to;p.moved=true;p.hidden=via==='elv';
+  log(`${p.role}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
+  if(via!=='gate')flash({img:via,who:VIA[via],h:`${p.role} → ${name(to)}`},3500);
+  if(p.fl.skygget){p.fl.skygget=false;if(via!=='elv'&&via!=='bak')setAlarm(G.alarm+1,`${p.role} ble skygget`)}
+  const z=K.nodes[to].z;
+  if(via==='trikk'){
+    if(p.role==='Lokføreren'&&!p.fl.lok){p.fl.lok=true;send(id,{type:'msg',h:'Fyrbøterens snarvei',p:'Du kjenner konduktøren. Ingen kontroll denne gangen.'})}
+    else kontroll(id,z,'Kontroll på trikken',G.flags.trikkekontroll>=G.round?3:null);
+  }
+  else if(via==='bak'){const r=d6();if(r===1){setAlarm(G.alarm+1,'lyd i bakgården');send(id,{type:'roll',r,h:'En hund gjør',p:'Et vindu går opp. Alarm +1.'});drawCard(id)}else{send(id,{type:'roll',r,h:'Stille',p:'Du glir gjennom bakgården uten en lyd.'});fate(id,r)}}
+  else if(via==='gate'&&z==='r')kontroll(id,'r',`Kontroll ved ${name(to)}`);
+  else send(id,{type:'msg',h:name(to),p:via==='elv'?'Du følger elva i mørket. Sipo-bilen mister deg av syne.':'Du er fremme.'});
+  pushAll();
+}
+function act(id,what,arg){
+  const p=P(id);if(!p||p.arrested||p.avhor)return;
+  if(G.phase!==1)return send(id,{type:'msg',h:'Vent',p:'Handlinger gjøres i agentfasen.'});
+  if(what==='solve')return solve(id,arg);
+  if(what==='give')return give(id,arg);
+  if(what==='ability')return ability(id);
+  if(what==='kort'){if(p.acted)return send(id,{type:'msg',h:'Allerede handlet',p:'Du har brukt handlingen din denne runden.'});if(p.drew)return send(id,{type:'msg',h:'Allerede trukket',p:'Du har trukket et kort denne runden.'});if(!G.deck||!G.deck.length)return send(id,{type:'msg',h:'Bunken er tom',p:'Det er ingen kort igjen.'});p.acted=true;drawCard(id);save();render();return pushAll()}
+  if(p.acted)return send(id,{type:'msg',h:'Allerede handlet',p:'Du har brukt handlingen din denne runden.'});
+  if(what==='search'){
+    if(p.pos==='VIC'&&G.lost.length){p.acted=true;const r=d6();if(r>=5){p.parts.push(...G.lost);log(`${p.role} hentet ${G.lost.join(' og ')} fra Victoria Terrasse!`);flash({who:'Victoria Terrasse',h:'Hentet!',die:r,p:'Et vaktskifte gir ti sekunder. De konfiskerte delene er tilbake.'},6000);G.lost=[]}else kontroll(id,'r','Victoria Terrasse',6);fate(id,r);return pushAll()}
+    const d=G.drops[p.pos];if(!d)return send(id,{type:'msg',h:'Ingen dropboks her',p:'Dropboksene ligger på stedene merket med rute på kartet.'});
+    if(d.s)return send(id,{type:'msg',h:'Allerede tømt',p:'Noen har vært her før deg.'});
+    p.acted=true;d.s=true;const r=d6();
+    if(PARTS.includes(d.c)){p.parts.push(d.c);log(`${p.role} fant ${d.c.toLowerCase()} ved ${name(p.pos)}!`);flash({who:name(p.pos),h:`Funnet: ${d.c}`,die:r,p:'Pakket i avispapir under en løs trappetrinn.'},6000);send(id,{type:'roll',r,h:`Du fant ${d.c.toLowerCase()}`,p:'Du bærer den nå.'})}
+    else if(d.c==='Tom'){log(`Tom dropboks ved ${name(p.pos)}.`);send(id,{type:'roll',r,h:'Tomt',p:'Gjemmestedet er tomt.'})}
+    else{log(`Felle ved ${name(p.pos)}!`);setAlarm(G.alarm+2,'felle');send(id,{type:'roll',r,h:'Felle!',p:'En mann i lang frakk trer ut av porten. Alarm +2.'});kontroll(id,'r','Felle ved dropboksen')}
+    fate(id,r);return pushAll();
+  }
+  if(what==='send')return sendLondon(id);
+  if(what==='hide'){p.acted=true;p.hidden=true;log(`${p.role} gjemmer seg.`);send(id,{type:'msg',h:'Du gjemmer deg',p:'Sipo-bilen ser deg ikke i tyskernes trekk.'});return pushAll()}
+}
+function give(id,arg){
+  const p=P(id),q=P(arg&&arg.to);if(!q||q.arrested||!p.parts.includes(arg.part))return;
+  if(q.pos!==p.pos&&!p.fl.konduktor)return send(id,{type:'msg',h:'For langt unna',p:'Dere må stå på samme sted.'});
+  if(q.pos!==p.pos)p.fl.konduktor=false;
+  p.parts=p.parts.filter(x=>x!==arg.part);q.parts.push(arg.part);log(`${p.role} ga ${arg.part.toLowerCase()} til ${q.role}.`);
+  send(arg.to,{type:'msg',h:`Du fikk ${arg.part.toLowerCase()}`,p:`Fra ${p.role}.`});pushAll();
+}
+function ability(id){
+  const p=P(id);if(p.ability&&p.role!=='Telegrafen')return;
+  if(p.role==='Telegrafen'){if(p.fl.tel)return;p.fl.tel=true;send(id,{type:'msg',h:'Sentralbordet',p:`Sipo-bilen står ved ${name(G.peil)} og jakter på ${carrierTarget()?name(P(carrierTarget()).pos):'Stortinget'}.`});return}
+  if(p.role==='Fiolinen'){p.ability=true;send(id,{type:'msg',h:'Ekstra hint',p:`London hvisker: forskyvningen er ${G.shift}.`});return}
+  send(id,{type:'msg',h:p.role,p:p.f});
+}
+function solve(id,ans){
+  if(G.solved)return;
+  const v=String(ans||'').toLowerCase().replace(/[^a-zæøå]/g,''),s=name(G.safe).toLowerCase().replace(/[^a-zæøå]/g,'');
+  if(v.length>4&&(s.includes(v)||v.includes(s))){G.solved=true;log(`BBC-meldingen er knekt! Arkivet er ved ${name(G.safe)}.`);flash({who:'BBC',h:'Meldingen er knekt',p:`Arkivet er ved ${name(G.safe)}. Få alle tre delene dit og send.`},8000);zoom(G.safe)}
+  else send(id,{type:'msg',h:'Feil sted',p:'Det stemmer ikke med meldingen. Prøv en annen forskyvning.'});
+  pushAll();
+}
+function sendLondon(id){
+  const p=P(id);
+  if(!G.solved)return send(id,{type:'msg',h:'Hvor er arkivet?',p:'Knekk BBC-meldingen først.'});
+  if(p.pos!==G.safe){p.acted=true;setAlarm(G.alarm+1,'sendt fra utrygt sted');return send(id,{type:'msg',h:'Feil sted',p:'Arkivet er ikke her. En vaktmann ble mistenksom. Alarm +1.'})}
+  const here=Object.values(G.players).filter(x=>x.pos===p.pos&&!x.arrested).flatMap(x=>x.parts);
+  const miss=PARTS.filter(x=>!here.includes(x));
+  if(miss.length)return send(id,{type:'msg',h:'Utstyret er ikke komplett',p:'Mangler her: '+miss.join(', ')+'.'});
+  p.acted=true;const r=G.flags.ski?6:d6();G.flags.ski=false;
+  if(r===1&&!(p.role==='Smeden'&&!p.ability)){log('Arkivet: døra holder.');movePeil(2);flash({who:name(p.pos),h:'Døra holder',die:r,p:'Nøkkelen går ikke rundt i låsen. Prøv igjen neste runde. Sipo-bilen kommer nærmere.'},6000);return pushAll()}
+  if(r===1)p.ability=true;
+  G.sent=true;const arr=Object.values(G.players).filter(x=>x.arrested).length;
+  log(`Arkivkassene er reddet ut kl. ${hh(G.round)}.`);
+  end(arr?'Delvis seier':'Full seier',arr?`Arkivet ble reddet kl. ${hh(G.round)} – men ${arr} av cellen sitter i Møllergata 19 den siste natta.`:`Arkivet ble reddet kl. ${hh(G.round)}, og hele cellen er fri. I morgen er det fred. Godt arbeid, ${G.call[0]}.`);
+}
+function carrierTarget(){
+  let best=null,bd=99;
+  for(const [id,p] of Object.entries(G.players)){if(p.arrested||p.hidden||!p.parts.length)continue;const d=path(G.peil,p.pos).length;if(d<bd){bd=d;best=id}}
+  return best;
+}
+function movePeil(n){
+  const t=carrierTarget();const goal=t?P(t).pos:'STO';const pth=path(G.peil,goal);
+  for(let i=0;i<n&&pth.length;i++)G.peil=pth.shift();
+}
+function german(){
+  let r=d6(),steps=r<=2?0:r<=4?1:2;if(antall()<=1)steps=r<=3?0:r<=5?1:2;if(G.alarm>=5)steps++;if(G.flags.flyalarm===G.round)steps=0;
+  const before=G.peil;movePeil(steps);
+  log(`Tyskernes trekk: terning ${r}. Sipo-bilen ${G.peil===before?'står stille':'kjører til '+name(G.peil)}.`);
+  flash({who:'Tyskernes trekk',h:G.peil===before?'Sipo-bilen står stille':`Sipo-bilen kjører til ${name(G.peil)}`,die:r,p:''},5000);
+  zoom(G.peil);
+  Object.keys(G.players).forEach(i=>{const p=P(i);if(p.pos===G.peil&&!p.arrested&&!p.hidden)kontroll(i,'r','Sipo-bilen stopper ved deg')});
+  setTimeout(newRound,5500);
+}
+function newRound(){
+  if(G.over)return;
+  if(G.round>=G.rounds){if(!G.sent)end('Daggry','Klokka er 05.00. Røyken stiger fra bålene, og arkivet brenner. Oppdraget mislyktes.');return}
+  G.round++;G.phase=0;G.secs=G.secsPer;G.running=false;
+  Object.values(G.players).forEach(p=>{p.moved=false;p.acted=false;p.drew=false;p.hidden=false;if(p.arrested&&d6()===6)p.fl.smugle=true});
+  log(`Klokka er ${hh(G.round)}.`);
+  const tips=dropTips();
+  const h=(G.startHour+G.round-1)%24;if(h>=1&&h<5)setAlarm(G.alarm+1,'natten går');
+  if(G.round===bbcRound())flash({who:'BBC',h:'Her er London',p:'Noen personlige meldinger … Kodemeldingen står på skjermen.'},7000);
+  else flash({who:'London',h:`Klokka er ${hh(G.round)}`,p:tips?tips+' Hver agent: én flytting og én handling.':'Ny runde. Hver agent: én flytting og én handling.'},tips?7000:4000);
+  save();render();pushAll();
+}
+const bbcRound=()=>2;
+function dropTips(){if(!G.drops||G.opts.hint==='ingen')return '';if(G.opts.hint==='noen'&&G.round%2)return '';
+  const igjen=K.drops.filter(k=>!G.drops[k].s&&PARTS.includes(G.drops[k].c)&&!(G.tipset||[]).includes(k));if(!igjen.length)return '';
+  const k=igjen[Math.floor(Math.random()*igjen.length)];G.tipset=(G.tipset||[]).concat(k);const t=`Kilde melder: noe er gjemt i dropboksen ved ${name(k)}.`;log('London: '+t);return t}
+function nextPhase(){
+  if(!G.started||G.over)return;
+  if(Object.values(G.players).some(p=>p.avhor))return flash({who:'Vent',h:'Et avhør pågår',p:'Fullfør avhøret på mobilen først.'},3000);
+  if(G.phase===0){G.phase=1;G.running=true}
+  else if(G.phase===1){G.phase=2;G.running=false;german()}
+  save();render();pushAll();
+}
+function end(h,p){if(G.over)return;G.over={h,p};G.running=false;log(h+'.');save();render();pushAll()}
+
+/* ---------- visning ---------- */
+let curVB='0 0 1600 1150';
+function mapSvg(){
+  const n=K.nodes;let s=`<svg id="svg" viewBox="${curVB}" xmlns="http://www.w3.org/2000/svg"><rect width="1600" height="1150" fill="#121a22"/>`;
+  s+=FX.bakgrunn();
+  if(FX.kart())s+=`<path d="M0 1150 L0 900 C200 870 330 820 430 850 C520 880 600 900 700 880 C850 850 950 900 1100 930 C1250 960 1400 920 1600 950 L1600 1150 Z" fill="#0a0f14"/>`;
+  if(FX.kart())s+=`<text x="200" y="1060" font-family="Georgia" font-size="34" fill="#3d5566" font-style="italic" letter-spacing="8">BJØRVIKA · OSLOFJORDEN</text>`;
+  if(FX.kart())s+=`<path d="M780 40 C820 120 880 170 870 230 C860 290 900 320 895 380 C890 450 910 500 900 560 C890 640 900 760 900 880" stroke="#22465a" stroke-width="26" fill="none" opacity=".8" stroke-linecap="round"/>`;
+  const L=(a,b,st)=>FX.halo(n[a].x,n[a].y,n[b].x,n[b].y,st)+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
+  K.gate.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3"'));
+  K.bak.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"'));
+  K.elv.forEach(([a,b])=>s+=L(a,b,'stroke="#4f97b5" stroke-width="7"'));
+  K.trikk.forEach(([a,b])=>s+=L(a,b,'stroke="#d9622b" stroke-width="9" opacity=".9"')+L(a,b,'stroke="#121a22" stroke-width="2" stroke-dasharray="10 10"'));
+  s+=FX.under(G,K);
+  const col={r:'#b3322a',y:'#e8a13a',g:'#55765a'};
+  for(const [k,v] of Object.entries(n)){
+    if(K.drops.includes(k)){const d=G.drops&&G.drops[k];const tom=d&&d.s;s+=`<rect x="${v.x-38}" y="${v.y-38}" width="76" height="76" fill="${tom?'none':'rgba(232,161,58,.18)'}" stroke="${tom?'#3d4a55':'#e8a13a'}" stroke-width="${tom?2.5:4}" stroke-dasharray="${tom?'6 4':'10 5'}" transform="rotate(45 ${v.x} ${v.y})"/>`+(tom?'':`<g transform="translate(${v.x-58} ${v.y+8}) scale(1.5)"><rect x="-14" y="-10" width="28" height="20" rx="2" fill="#e8a13a" stroke="#0a0f14" stroke-width="2.5"/><line x1="-14" y1="-3" x2="14" y2="-3" stroke="#0a0f14" stroke-width="2"/><rect x="-4" y="-6" width="8" height="6" fill="#0a0f14"/></g>`)}
+    if(G.solved&&k===G.safe)s+=`<circle cx="${v.x}" cy="${v.y}" r="46" fill="none" stroke="#efe4c8" stroke-width="4"><animate attributeName="r" values="40;54;40" dur="2.5s" repeatCount="indefinite"/></circle>`;
+    s+=`<circle cx="${v.x}" cy="${v.y}" r="27" fill="${col[v.z]}" stroke="#0a0f14" stroke-width="3"/><text x="${v.x}" y="${k==='VES'?v.y+58:v.y-40}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="28" fill="#efe4c8" stroke="#121a22" stroke-width="7" paint-order="stroke">${esc(v.n)}</text>`;
+  }
+  // brikker
+  const at={};Object.values(G.players||{}).forEach(p=>{if(!p.pos)return;(at[p.pos]=at[p.pos]||[]).push(p)});
+  for(const [k,ps] of Object.entries(at)){const v=n[k];ps.forEach((p,i)=>{const a=(i/ps.length)*Math.PI*2-Math.PI/2,x=v.x+Math.cos(a)*(ps.length>1?20:0),y=v.y+Math.sin(a)*(ps.length>1?20:0);
+    s+=`<g><circle cx="${x}" cy="${y}" r="17" fill="${p.arrested?'#555':'#efe4c8'}" stroke="${p.parts&&p.parts.length?'#e8a13a':'#0a0f14'}" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">${esc((p.role||p.name||'?')[0])}</text></g>`})}
+  if(G.peil){const v=n[G.peil];s+=`<g transform="translate(${v.x+44} ${v.y+58}) scale(1.7)"><ellipse cx="0" cy="-4" rx="42" ry="28" fill="#b3322a" opacity=".45"/><path d="M-2 -19 L34 -34 L34 -14 Z" fill="#f3e2a0" opacity=".55"/><rect x="-6" y="-22" width="8" height="6" rx="1.5" fill="#111" stroke="#efe4c8" stroke-width="1.4"/><circle cx="2" cy="-19" r="2" fill="#f3e2a0"/><path d="M-33 8 L-33 -2 Q-33 -5 -29 -6 L-20 -7 L-12 -16 Q-10 -17 -7 -17 L10 -17 Q13 -17 15 -14 L21 -6 L30 -4 Q33 -3 33 1 L33 8 Z" fill="#111" stroke="#efe4c8" stroke-width="1.6"/><path d="M-17 -7 L-10 -14 L-1 -14 L-1 -7 Z M2 -14 L11 -14 L16 -7 L2 -7 Z" fill="#4f97b5" opacity=".7"/><circle cx="-19" cy="9" r="7.5" fill="#111" stroke="#efe4c8" stroke-width="1.6"/><circle cx="-19" cy="9" r="3.8" fill="#efe4c8"/><circle cx="20" cy="9" r="7.5" fill="#111" stroke="#efe4c8" stroke-width="1.6"/><circle cx="20" cy="9" r="3.8" fill="#efe4c8"/><circle cx="32" cy="1" r="2" fill="#e8a13a"/></g>`}
+  s+=FX.over(G,K)+FX.kilde();
+  return s+'</svg>';
+}
+let zoomT=null;
+function zoom(k){const svg=$('svg');if(!svg)return;const v=K.nodes[k];if(!v)return;curVB=`${v.x-300} ${v.y-215} 600 430`;svg.setAttribute('viewBox',curVB);clearTimeout(zoomT);zoomT=setTimeout(fullMap,9000)}
+function fullMap(){curVB='0 0 1600 1150';const s=$('svg');s&&s.setAttribute('viewBox',curVB)}
+let ovT=null;
+const BILDE={kontroll:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680257934-0.jpg',dropboks:'https://cdn.aituber.app/6e33ff03-3177-402a-b166-9ee294bafe22/image-fal-1797764294918-9.jpg',peilebil:'https://cdn.aituber.app/6e33ff03-3177-402a-b166-9ee294bafe22/image-fal-1797764297235-14.jpg',trikk:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270614-5.jpg',elv:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270129-6.jpg',bak:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680270511-7.jpg',mollergata:'https://cdn.aituber.app/801c8bf1-87ef-40ce-a0ce-6311fca6b3ca/image-fal-1797680253530-8.jpg',trygt:'https://cdn.aituber.app/6e33ff03-3177-402a-b166-9ee294bafe22/image-fal-1797764298518-3.jpg'};
+Object.values(BILDE).forEach(u=>{const i=new Image();i.src=u});
+function velgBilde(o){if(o.img)return BILDE[o.img];const w=o.who||'',h=o.h||'';if(w==='Kontrollpost'||/^Alarm 7/.test(w))return BILDE.kontroll;if(w==='Sipo'||w==='Fra Møllergata 19')return BILDE.mollergata;if(/^Funnet/.test(h))return BILDE.dropboks;if(w==='Tyskernes trekk'||w==='Alarm 5')return BILDE.peilebil;if(/Meldingen er knekt|Døra holder/.test(h))return BILDE.trygt;return null}
+function flash(o,ms){const im=velgBilde(o);$('ov').classList.toggle('bilde',!!im);if(im)$('ov').style.setProperty('--bg-img',`url("${im}")`);$('ovbox').innerHTML=`${o.who?`<div class="who">${esc(o.who)}</div>`:''}${o.die?`<div class="die">${o.die}</div>`:''}<h2>${esc(o.h||'')}</h2>${o.p?`<p>${esc(o.p)}</p>`:''}`;$('ov').classList.add('on');clearTimeout(ovT);ovT=setTimeout(()=>$('ov').classList.remove('on'),ms||4500)}
+function render(){
+  try{FX.tick(G);$('blag').textContent='Kart: '+FX.lagNavn();$('blyd').textContent=FX.lydPaa()?'Lyd på':'Lyd av'}catch(e){}
+  $('lobby').classList.toggle('hidden',!!G.started);$('game').classList.toggle('hidden',!G.started);
+  document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(G.opts[b.dataset.o])===b.dataset.v));
+  $('plist').innerHTML=Object.values(G.players).map(p=>`<div>${esc(p.name)}${conns[p.id]&&conns[p.id].open?'':' <span class="small">(frakoblet)</span>'}</div>`).join('')||'<div class="small">Ingen spillere ennå.</div>';
+  if(!G.started)return;
+  $('map').innerHTML=mapSvg();
+  $('clock').textContent=hh(G.round);$('round').textContent=`Runde ${G.round} av ${G.rounds}${kap().t?' · '+kap().t:''}`;
+  [...$('phases').children].forEach((d,i)=>d.classList.toggle('on',i===G.phase));
+  $('alarmn').textContent=G.alarm;$('meter').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<G.alarm?'on':''}"></i>`).join('');
+  const has=Object.values(G.players).flatMap(p=>p.parts);
+  $('parts').innerHTML=PARTS.map(x=>`<span class="${has.includes(x)?'got':G.lost.includes(x)?'lost':''}">${x}${has.includes(x)?' ✓':G.lost.includes(x)?' · konfiskert':''}</span>`).join('');
+  $('bbc').innerHTML=G.round<bbcRound()?`<div class="small">BBC-meldingen kommer kl. ${hh(bbcRound())}.</div>`:G.solved?`<div class="small">BBC-meldingen er knekt</div><div><b>Arkivet er ved ${esc(name(G.safe))}</b></div>`:`<div class="small">BBC-melding (${G.opts.hint==='mange'?`Cæsar, ${G.shift} plasser fram`:G.opts.hint==='noen'?'Cæsar, norsk alfabet A–Å':'ingen hjelp'})</div><div class="cipher">${esc(G.cipher)}</div>`;
+  $('log').innerHTML=G.log.slice(-60).reverse().map(t=>`<div>${esc(t)}</div>`).join('');
+  $('bnext').textContent=['Til agentfasen','Tyskernes trekk','…'][G.phase];
+  $('bpause').textContent=G.running?'Pause':'Start tid';
+  timerDraw();
+  if(G.over){$('end').classList.remove('hidden');$('end').innerHTML=`<h1>${esc(G.over.h)}</h1><p>${esc(G.over.p)}</p><p class="small" style="margin-top:2em">Skyggefronten er oppdiktet. Men i mai 1945 brente tyske myndigheter i Oslo virkelig store mengder papirer før kapitulasjonen, og etter freden ble arkiver som ble berget, brukt i landssvikoppgjøret.</p><button id="bnew" style="margin-top:1.5em">Nytt spill</button>`;$('bnew').onclick=()=>{try{localStorage.removeItem(KEY);FX.nullstill()}catch(e){}location.reload()}}
+  else $('end').classList.add('hidden');
+}
+function timerDraw(){const s=Math.max(0,G.secs||0);$('timer').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('timer').classList.toggle('out',G.started&&s<=0)}
+setInterval(()=>{if(G.started&&G.running&&!G.over){G.secs--;if(G.secs<=0){G.running=false;flash({who:'Tiden er ute',h:'Runden er over',p:'Trykk «Tyskernes trekk».'},6000);render()}else timerDraw();if(G.secs%10===0){save();pushAll()}}},1000);
+
+/* ---------- nett ---------- */
+function oppdrag(){const ps=Object.values(G.players);const har=n=>ps.some(p=>(p.parts||[]).includes(n));const cnt=PARTS.filter(har).length;
+  const samlet=G.solved&&PARTS.every(n=>ps.some(p=>!p.arrested&&p.pos===G.safe&&(p.parts||[]).includes(n)));
+  return [{ok:cnt===3,t:`Finn de 3 delene i dropboksene (${cnt}/3)`},{ok:G.solved,t:G.round<bbcRound()?`Knekk BBC-meldingen (kommer kl. ${hh(bbcRound())})`:'Knekk BBC-meldingen (BBC-fanen på mobilen)'},
+   {ok:samlet||!!G.sent,t:G.solved?`Samle alle tre delene ved ${name(G.safe)}`:'Samle delene der arkivet er'},{ok:!!G.sent,t:'Redd arkivet før kl. 05.00'}]}
+let autoT=null;
+function autoNeste(){if(!G.started||G.over||G.phase!==1||autoT)return;const ps=Object.values(G.players).filter(p=>p.role&&!p.arrested);if(!ps.length||ps.some(p=>p.avhor))return;
+  if(ps.every(p=>p.moved&&p.acted)){flash({who:'Alle er ferdige',h:'Tyskernes trekk',p:'Tyskerne flytter om et øyeblikk …'},3000);autoT=setTimeout(()=>{autoT=null;if(G.phase===1&&!G.over)nextPhase()},3500)}}
+function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.values(G.players).map(p=>({name:p.name}))};
+  return{started:true,round:G.round,rounds:G.rounds,clock:hh(G.round),phase:G.phase,alarm:G.alarm,secs:G.secs,running:G.running,call:G.call[0],hint:G.opts.hint,
+   solved:G.solved,safe:G.solved?G.safe:null,cipher:G.round>=bbcRound()?G.cipher:null,shift:G.opts.hint==='mange'?G.shift:null,peil:G.peil,lost:G.lost,over:G.over,
+   flyalarm:G.flags.flyalarm===G.round,is:G.flags.is>=G.round,drops:Object.fromEntries(K.drops.map(k=>[k,G.drops[k].s])),
+   logg:G.log.slice(-50),oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
+   players:Object.entries(G.players).map(([id,p])=>({id,name:p.name,role:p.role,pos:p.pos,arrested:p.arrested,parts:p.parts}))}}
+function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,parts:p.parts,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:!!p.avhor,
+  stikkord:p.fl&&p.fl.stikkord?G.stikkord:null,kioskTips:G.kioskTips,stikkordKiosk:G.stikkord,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability,konduktor:!!(p.fl&&p.fl.konduktor)}}
+function send(id,m){const c=conns[id];if(c&&c.open)try{c.send(m)}catch(e){}}
+function pushAll(){const s=pub();for(const id in conns)send(id,{type:'state',S:s,me:mine(id)});render();try{autoNeste()}catch(e){}}
+function antall(){return Object.values(G.players).filter(p=>p.role).length}
+function kap(){const n=antall();return n<=1?{m:2,a:2,t:'Solooppdrag'}:n===2?{m:2,a:1,t:'Liten celle'}:{m:1,a:1,t:''}}
+function bonus(id){const p=G.players[id];if(!p||!G.started)return;if(p.bR!==G.round){p.bR=G.round;const c=kap();p.bm=c.m-1;p.ba=c.a-1}
+  let ch=false;if(p.moved&&p.bm>0){p.bm--;p.moved=false;ch=true}if(p.acted&&p.ba>0){p.ba--;p.acted=false;ch=true}if(ch){save();render();pushAll()}}
+function onMsg(id,m){
+  if(m&&m.type==='meet'){try{FX.mote(m,(G.players[id]||{}).name,G.started?hh(G.round):'')}catch(e){}return}
+  if(m.type==='join'){const nm=String(m.name||'Agent').slice(0,24);if(!G.players[id]){if(G.started){G.players[id]={id,name:nm};const used=Object.values(G.players).map(p=>p.role);const r=ROLES.find(x=>!used.includes(x.n))||ROLES[0];Object.assign(G.players[id],{role:r.n,d:r.d,f:r.f,pos:r.start,parts:[],arrested:false,cards:[],moved:false,acted:false,drew:false,ability:false,fl:{}});log(`${r.n} slutter seg til cellen.`)}else G.players[id]={id,name:nm}}else G.players[id].name=nm;save();pushAll();return}
+  if(!G.players[id])return;
+  if(m.type==='start')return startGame();
+  if(!G.started)return;
+  if(m.type==='next')return nextPhase();
+  if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via);bonus(id);return r}
+  if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
+  if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
+  if(m.type==='card')return drawCard(id);
+  if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
+    if((m.hva==='sted'||m.hva==='scene')&&m.sted){const k=Object.keys(K.nodes).find(k=>K.nodes[k].n.toLowerCase()===String(m.sted).toLowerCase())||(m.sted==='Akerselva'?'AKE':m.sted==='trikken'?'STO':null);if(k)zoom(k)}
+    else if(m.hva==='kart')fullMap();
+    if(t||m.hva==='melding')flash({who:who,h:m.hva==='melding'?'':(m.sted||''),p:t},7000);
+    return}
+  if(m.type==='smugle'){const p=P(id);if(p.fl.smugle){p.fl.smugle=false;flash({who:'Fra Møllergata 19',h:'En lapp smuglet ut',p:String(m.text||'').slice(0,140)},8000);log(`${p.role} smuglet ut en beskjed.`)}return pushAll()}
+}
+try{
+ let tries=0;
+ function startPeer(){const peer=new Peer('skygge5-'+code);
+  peer.on('open',()=>{$('status').textContent='Klar · romkode '+code});
+  peer.on('connection',c=>{c.on('data',m=>{if(!m||!m.id)return;conns[m.id]=c;c._pid=m.id;onMsg(m.id,m)});c.on('close',()=>{render()})});
+  peer.on('disconnected',()=>setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500));
+  peer.on('error',e=>{$('status').textContent='Tilkoblingsfeil: '+e.type+' – prøver igjen …';if(e.type==='unavailable-id'){try{peer.destroy()}catch(x){}if(++tries<20)setTimeout(startPeer,3000);return}setTimeout(()=>{try{if(peer.disconnected)peer.reconnect()}catch(x){}},3000)});
+ }
+ startPeer();
+}catch(e){$('status').textContent='Kunne ikke starte tilkobling.'}
+const url=new URL('index.html?rom='+code,location.href).href;
+$('code').textContent=code;$('joinurl').textContent=url.replace(/^https?:\/\//,'');
+try{const q=qrcode(0,'M');q.addData(url);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('qr').textContent=url}
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{G.opts[b.dataset.o]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;save();render();pushAll()});
+$('bstart').onclick=startGame;$('bnext').onclick=nextPhase;
+$('bpause').onclick=()=>{if(!G.started)return;G.running=!G.running;render();pushAll()};
+$('bmap').onclick=fullMap;
+$('blag').onclick=()=>{FX.nesteLag();render()};$('blyd').onclick=()=>{FX.byttLyd();render()};
+document.addEventListener('keydown',e=>{if(e.key==='k'||e.key==='K'){FX.nesteLag();render()}});
+window.__G=()=>G;window.__opp=()=>{try{return oppdrag()}catch(e){return []}};window.__vb={get:()=>curVB,set:v=>{curVB=v;clearTimeout(zoomT);const e=$('svg');if(e)e.setAttribute('viewBox',v)}};window.__onMsg=onMsg;
+save();render();
+}
+</script>
+</body>
+</html>

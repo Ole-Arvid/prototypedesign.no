@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1318">
+<title>Skyggefronten · Arkivet · Agent</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../skyggefronten.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1318;--panel:#16202a;--line:#2c3a46;--ink:#efe4c8;--dim:#8f9aa3;--amber:#e8a13a;--red:#b3322a;--green:#55765a;--blue:#4f97b5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(120% 50% at 75% 0%,#1d2a36,transparent 65%);background-attachment:fixed;color:var(--ink);font:17px/1.5 "Source Serif 4",Georgia,serif;padding:env(safe-area-inset-top) 0 calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,.tw{font-family:"Special Elite","Courier New",monospace;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border:1.5px solid var(--line);background:var(--panel);border-radius:6px;padding:8px 14px;cursor:pointer}
+button.pri{background:var(--amber);border-color:var(--amber);color:#0e1318}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input,textarea,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:6px;background:#0b1015}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:14px}
+.card h3{font-size:21px;margin-bottom:6px}
+.dim{color:var(--dim);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hidden{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar .clk{font-family:"Special Elite",monospace;font-size:28px;color:var(--amber);line-height:1}
+.meter{display:flex;gap:2px;margin-top:3px}.meter i{width:8px;height:12px;background:var(--line)}.meter i.on{background:var(--red)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{border:0;border-radius:0;background:none;min-height:60px;font-size:14px;color:var(--dim)}
+nav.tabs button[aria-pressed=true]{color:var(--amber);box-shadow:inset 0 3px 0 var(--amber)}
+.routes{display:grid;gap:6px}
+.routes button{display:flex;justify-content:space-between;text-align:left;width:100%}
+.via{font-size:13px;color:var(--dim)}
+.parts span{display:inline-block;border:1.5px solid var(--green);border-radius:20px;padding:2px 10px;margin:2px;font-size:15px}
+.bots{display:grid;gap:8px}.bots button{text-align:left;display:block;width:100%}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow-y:auto;padding:4px 0}
+.msg{max-width:88%;padding:8px 12px;border-radius:10px;font-size:16px}
+.msg.u{align-self:flex-end;background:#2b3a33}.msg.a{align-self:flex-start;background:#1c2a31;font-family:"Special Elite",monospace}
+.msg small{display:block;color:var(--dim);font-family:"Source Serif 4",serif;font-size:12px}
+.cipher{font-family:"Special Elite",monospace;background:#efe4c8;color:#0e1318;padding:10px;border-radius:4px;letter-spacing:2px;word-break:break-word}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:#141c24;border:1.5px solid #8a7350;border-radius:8px;padding:20px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto}
+#modal h2{font-size:26px;margin-bottom:8px}
+#modal .tag{font-size:13px;color:#c9a46a}
+#modal .die{font-family:"Special Elite",monospace;font-size:64px;text-align:center;color:var(--amber);text-shadow:0 0 18px rgba(232,161,58,.45)}
+.typing{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--amber);animation:p 1s infinite alternate}@keyframes p{to{opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar hidden" id="bar">
+ <div><div class="clk" id="hclk">19.00</div><div class="dim" id="hph">London</div></div>
+ <div style="text-align:right"><div class="dim">Alarm <b id="hal">0</b>/10 · <span id="htime"></span></div><div class="meter" id="hmeter"></div></div>
+</header>
+<main class="wrap" id="main"></main>
+<nav class="tabs hidden" id="tabs">
+ <button data-t="meg" aria-pressed="true">Meg</button>
+ <button data-t="kontakter" aria-pressed="false">Kontakter</button>
+ <button data-t="kode" aria-pressed="false">BBC</button>
+ <button data-t="logg" aria-pressed="false">Logg</button>
+ <button data-t="regler" aria-pressed="false">Regler</button>
+</nav>
+<div id="modal" class="hidden" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="kartdata5.js"></script>
+<script src="spill5.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const {K,PARTS,AGENTS,routes,VIA,name}=SF;
+const qs0=new URLSearchParams(location.search);const LS='skyggefronten-ep5-agent-1'+(qs0.get('p')||'');
+let L={};try{L=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+if(!L.pid)L.pid='p'+Math.random().toString(36).slice(2,10);
+L.chats=L.chats||{};
+const qs=new URLSearchParams(location.search);if(qs.get('rom'))L.rom=qs.get('rom').toUpperCase();
+function saveL(){try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){}}
+let S=null,ME=null,tab='meg',bot=null,conn=null,peer=null,status='';
+const sessions={};let waiting=false,avhor=null,voice=null;
+
+/* ---------- nett ---------- */
+function tx(m){if(conn&&conn.open)try{conn.send({...m,id:L.pid})}catch(e){}}
+function connect(){
+  if(!L.rom||!L.name)return render();
+  status='Kobler til rom '+L.rom+' …';render();
+  try{if(peer)peer.destroy()}catch(e){}
+  peer=new Peer();
+  peer.on('open',()=>{conn=peer.connect('skygge5-'+L.rom,{reliable:true});
+    conn.on('open',()=>{status='';tx({type:'join',name:L.name})});
+    conn.on('data',onData);
+    conn.on('close',()=>{status='Mistet kontakten med TV-en. Prøver igjen …';render();setTimeout(connect,3000)});
+    conn.on('error',()=>{setTimeout(connect,3000)})});
+  peer.on('error',e=>{status=e.type==='peer-unavailable'?'Fant ikke rommet. Sjekk koden på TV-en.':'Tilkoblingsfeil – prøver igjen …';render();setTimeout(connect,4000)});
+}
+function onData(m){
+  if(m.type==='state'){S=m.S;ME=m.me;
+    if(ME&&ME.avhor&&!avhor)startAvhor();
+    render();return}
+  if(m.type==='roll')return modal(m.h,`<div class="die">${m.r}</div><p>${esc(m.p)}</p>`,[['OK',close]]);
+  if(m.type==='msg')return modal(m.h,`<p>${esc(m.p)}</p>`,[['OK',close]]);
+  if(m.type==='card'){const c=m.c;return modal('Hemmelig kort',`<p class="dim">Bare du ser dette.</p>`,[['Vis kortet',()=>{close();modal(c.n,`<p>${esc(c.x)}</p>${m.extra?`<p class="tw" style="color:var(--amber)">${esc(m.extra)}</p>`:''}`,[['OK',close]],c.t)}]],'Hemmelig')}
+  if(m.type==='avhor'){avhorWhy=m.why;startAvhor(m.r);return}
+}
+let avhorWhy='';
+
+/* ---------- modal ---------- */
+const Q=[];let open=false;
+function modal(h,html,acts,tag){if(open){Q.push(()=>modal(h,html,acts,tag));return}open=true;$('modal').classList.remove('hidden');
+  $('mbox').innerHTML=`${tag?`<div class="tag">${esc(tag)}</div>`:''}<h2>${esc(h)}</h2>${html}<div class="row" style="margin-top:14px">${acts.map((a,i)=>`<button data-i="${i}" class="${i===0?'pri':''}">${esc(a[0])}</button>`).join('')}</div>`;
+  $('mbox').querySelectorAll('.row>button[data-i]').forEach(b=>b.onclick=()=>acts[+b.dataset.i][1]())}
+function close(){$('modal').classList.add('hidden');open=false;if(Q.length)setTimeout(()=>{if(!open&&Q.length)Q.shift()()},50)}
+
+/* ---------- AI-kontakter ---------- */
+function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src='../el-client.js';s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
+function vars(){const team=S?S.players.flatMap(p=>p.parts):[];return{spiller:ME?ME.role:'ukjent',klokke:S?S.clock:'19.00',alarm:String(S?S.alarm:0),deler:team.length?team.join(', '):'ingen',
+  trygt_hus:S&&S.solved?name(S.safe):'ukjent',hint:S?S.hint:'noen',kallesignal:S?S.call:'SVALE',kiosk_tips:ME?ME.kioskTips:'',stikkord:ME?ME.stikkordKiosk:'',peilebil:S?name(S.peil):'Stortinget',dekkhistorie:ME?ME.d:''}}
+function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]&&!/^… ingen kontakt/.test(t))tx({type:'meet',k,r,t:String(t).slice(0,240)})}catch(e){}if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
+const STILLE_MS=5000; /* talechat lukkes etter 5 s stillhet når samtalen har stoppet opp */
+function vaktpost(opts){
+  const v={conv:null,t:null,snakker:false,venter:false,av:false,sist:0,stopp(){clearTimeout(v.t);v.av=true;try{v.mlyd&&v.mlyd()}catch(e){}},
+    nullstill(){clearTimeout(v.t);if(v.av||!opts||!opts.voice||opts.noIdle)return;if(v.snakker||v.venter){v.t=setTimeout(()=>{v.venter=false;v.nullstill()},20000);return}
+      v.t=setTimeout(()=>{if(v.snakker||v.venter||Date.now()-v.sist<STILLE_MS)return v.nullstill();stilleSlutt=true;try{v.conv&&v.conv.endSession()}catch(e){}render.force=true;try{render()}catch(e){}},STILLE_MS)}};
+  /* lytter på mikrofonen lokalt, så vi ikke legger på midt i en setning */
+  if(opts&&opts.voice&&opts.ms){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(opts.ms).connect(an);const b=new Uint8Array(an.fftSize);
+    const iv=setInterval(()=>{an.getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));if(m>18){v.sist=Date.now();v.nullstill()}},150);
+    v.mlyd=()=>{clearInterval(iv);try{ac.close()}catch(e){}try{opts.ms.getTracks().forEach(t=>t.stop())}catch(e){}}}catch(e){}}
+  return v}
+let stilleSlutt=false;
+async function session(k,opts){
+  const EL=await libEL();const A=AGENTS[k];const vp=vaktpost(opts);
+  const conv=await EL.Conversation.startSession({onModeChange:m=>{vp.snakker=!!(m&&m.mode==='speaking');if(vp.snakker)vp.venter=false;vp.nullstill()},agentId:A.id,textOnly:!(opts&&opts.voice),connectionType:opts&&opts.voice?'webrtc':undefined,dynamicVariables:vars(),
+    clientTools:{vis_pa_tv:p=>{tx({type:'tv',bot:A.n,hva:p.hva,sted:p.sted||'',tekst:p.tekst||''});return 'Vist på TV-en.'}},
+    onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';vp.venter=r==='u';vp.sist=Date.now();vp.nullstill();const t=String(p.message||'').trim();if(!t)return;if(opts&&opts.onA&&r==='a')opts.onA(t);if(r==='u'&&!(opts&&opts.voice))return;waiting=false;addChat(k,r,t)},
+    onDisconnect:()=>{vp.stopp();delete sessions[k];if(voice&&voice.k===k)voice=null;drawChat()},onError:()=>{vp.stopp();waiting=false;delete sessions[k];drawChat()}});
+  vp.conv=conv;vp.sist=Date.now();vp.nullstill();return conv;
+}
+async function say(k,t){
+  t=t.trim();if(!t)return;addChat(k,'u',t);waiting=true;drawChat();
+  try{if(!sessions[k]){sessions[k]=session(k,{});}const c=await sessions[k];c.sendUserMessage(t)}
+  catch(e){waiting=false;delete sessions[k];addChat(k,'a','… ingen kontakt. Sjekk nettet og prøv igjen …')}
+}
+async function toggleVoice(k){
+  if(voice){try{(await voice.c).endSession()}catch(e){}voice=null;drawChat();return}
+  let ms=null;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return modal('Mikrofon','<p>Tillat mikrofon i nettleseren, eller skriv i stedet.</p>',[['OK',close]])}
+  if(sessions[k]){try{(await sessions[k]).endSession()}catch(e){}delete sessions[k]}
+  stilleSlutt=false;voice={k,c:session(k,{voice:true,ms})};drawChat();
+}
+/* avhør */
+function startAvhor(r){
+  if(avhor)return;avhor={done:false,n:0};tab='meg';
+  const k='soldat';L.chats[k]=[];saveL();
+  modal('Halt! Papiere!',`${r?`<div class="die">${r}</div>`:''}<p>${esc(avhorWhy||'Kontrollpost')}. Den tyske soldaten vil avhøre deg om dekkhistorien din:</p><p class="tw" style="color:var(--amber)">${esc(ME?ME.d:'')}</p><p class="dim">Avhøret skjer med stemme: snakk med vakten på mobilen. Svar kort og troverdig – to svar avgjør. Går ikke mikrofonen, kan du skrive.</p>`,[['Til avhøret',()=>{close();openAvhor()}]],'Kontroll');
+}
+async function openAvhor(tekst){
+  const k=(typeof avhorWho!=='undefined'&&avhorWho)||'soldat';bot=k;tab='kontakter';
+  const sjekk=t=>{if(!avhor)return;avhor.n++;if(/BESTÅTT/i.test(t))finishAvhor(true);else if(/AVSLØRT/i.test(t))finishAvhor(false)};
+  try{if(voice){(await voice.c).endSession()}}catch(e){}voice=null;
+  try{if(sessions[k]){(await sessions[k]).endSession()}}catch(e){}delete sessions[k];
+  let ms=null;if(!tekst){try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tekst=true}}
+  if(avhor)avhor.tale=!tekst;render.force=true;render();
+  try{
+    if(!tekst){const c=session(k,{voice:true,ms,noIdle:true,onA:sjekk});voice={k,c};sessions[k]=c;await c}
+    else{sessions[k]=session(k,{onA:sjekk});await sessions[k]}
+  }catch(e){voice=null;delete sessions[k];if(!tekst)return openAvhor(true);avhorFallback()}
+  render.force=true;render();
+}
+function avhorFallback(){modal('Ingen soldat på linja',`<p>AI-soldaten svarer ikke. Spilleren til venstre er soldaten og stiller to spørsmål om dekkhistorien. Bordet stemmer: var bløffen overbevisende?</p>`,[['Overbevisende',()=>{close();finishAvhor(true)}],['Ikke overbevisende',()=>{close();finishAvhor(false)}]])}
+function finishAvhor(ok){if(!avhor||avhor.done)return;avhor.done=true;voice=null;setTimeout(async()=>{try{(await sessions.soldat).endSession()}catch(e){}delete sessions.soldat;tx({type:'avhorRes',ok});avhor=null;bot=null;tab='meg';render.force=true;render();modal(ok?'Gehen Sie':'Kommen Sie mit!',`<p>${ok?'Soldaten gir deg papirene tilbake. Du er fri.':'Soldaten griper armen din. Terningen avgjør om du river deg løs …'}</p>`,[['OK',close]])},1800)}
+
+/* ---------- visning ---------- */
+const tw=t=>`<span class="tw">${esc(t)}</span>`;
+function render(){
+  const main=$('main');
+  const inGame=S&&S.started&&ME;
+  $('bar').classList.toggle('hidden',!inGame);$('tabs').classList.toggle('hidden',!inGame);
+  if(!L.name||!L.rom){main.innerHTML=`<div class="card" style="text-align:center;border-color:var(--amber)"><img src="../ikon-192.png" alt="" width="96" height="96" style="border-radius:20px"><h1 style="font-size:36px;color:var(--amber)">SKYGGEFRONTEN</h1><p class="tw dim">Oslo · mai 1945</p></div>
+   <form class="card" id="fjoin"><h3>Bli med i cellen</h3><label>Ditt navn (bare for bordet)<input id="iname" value="${esc(L.name||'')}" autocomplete="off" required></label><label style="display:block;margin-top:10px">Romkode fra TV-en<input id="irom" value="${esc(L.rom||'')}" autocomplete="off" required style="text-transform:uppercase;letter-spacing:4px"></label><button class="pri" style="width:100%;margin-top:12px">Koble til</button></form>`;
+   $('fjoin').onsubmit=e=>{e.preventDefault();L.name=$('iname').value.trim().slice(0,24);L.rom=$('irom').value.trim().toUpperCase();saveL();connect()};return}
+  if(!S||!S.started||!ME){main.innerHTML=`<div class="card"><h3>Venter på TV-en</h3><p>${status?esc(status):`Du er med som <b>${esc(L.name)}</b> i rom <b>${esc(L.rom)}</b>.`}</p>${S&&S.players?`<p class="dim">I cellen: ${S.players.map(p=>esc(p.name)).join(', ')}</p>`:''}<div class="row"><button class="pri" id="bst">Start oppdraget</button><button id="bout">Bytt rom</button></div></div>`;
+   $('bst').onclick=()=>tx({type:'start'});$('bout').onclick=()=>{L.rom='';saveL();render()};return}
+  $('hclk').textContent=S.clock;$('hph').textContent=['London-fasen','Agentfasen','Tyskernes trekk'][S.phase]+` · runde ${S.round}/${S.rounds}`;
+  $('hal').textContent=S.alarm;$('hmeter').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<S.alarm?'on':''}"></i>`).join('');
+  $('htime').textContent=`${Math.floor(Math.max(0,S.secs)/60)}:${String(Math.max(0,S.secs)%60).padStart(2,'0')}`;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  const ae=document.activeElement;if(!render.force&&ae&&main.contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))return;
+  if(!render.force&&tab==='kontakter'&&bot&&$('chat')){drawChat();return}
+  render.force=false;
+  if(S.over){main.innerHTML=`<div class="card" style="border-color:var(--amber)"><h2 style="color:var(--amber)">${esc(S.over.h)}</h2><p>${esc(S.over.p)}</p></div>`;return}
+  ({meg:vMeg,kontakter:vKontakter,kode:vKode,logg:vLogg,regler:vRegler})[tab](main);try{lagTab()}catch(e){}
+}
+function vLogg(main){const l=(S.logg||[]).slice().reverse();try{sistSett=l[0]||'';localStorage.setItem(LS+'-logg',sistSett)}catch(e){}
+  main.innerHTML=`<div class="card"><h3>Logg</h3><p class="dim" style="margin-top:0">Alt som har skjedd i spillet. Nyeste øverst.</p>${l.length?l.map((t,i)=>`<div style="padding:6px 0;border-bottom:1px solid var(--line);${i===0?'color:var(--ink)':'color:var(--dim)'}">${esc(t)}</div>`).join(''):'<p class="dim">Ingenting ennå.</p>'}</div>`;lagTab()}
+let sistSett='';try{sistSett=localStorage.getItem(LS+'-logg')||''}catch(e){}
+function lagTab(){const b=document.querySelector('[data-t="logg"]');if(!b||!S||!S.logg)return;const l=S.logg;const i=l.lastIndexOf(sistSett);const ny=tab==='logg'?0:(i<0?l.length:l.length-1-i);b.textContent=ny?`Logg (${ny})`:'Logg';b.style.color=ny?'var(--amber)':''}
+function nowCard(){if(!S||!S.started||!ME||S.over)return '';
+  const L=S.oppdrag||[];const neste=L.find(o=>!o.ok);let steg='',tips='';
+  if(ME.arrested)steg='Du sitter arrestert. Vent – cellen kan få deg ut.';
+  else if(S.phase===0)steg='<b>London-fasen.</b> Les meldingen på TV-en. Når alle har lest: trykk «Til agentfasen» lenger ned.';
+  else if(S.phase===2)steg='<b>Tyskernes trekk.</b> Se på TV-en hva tyskerne gjør. Neste runde starter av seg selv.';
+  else{const a=ME.moved?'✅':'1️⃣',b=ME.acted?'✅':'2️⃣';steg=`<b>Din tur:</b> ${a} Flytt brikken &nbsp; ${b} Gjør én handling`+(ME.moved&&ME.acted?'<br><span class="dim">Du er ferdig. Runden går videre når alle er ferdige.</span>':'');
+    const drop=K.drops.includes(ME.pos)&&S.drops&&!S.drops[ME.pos];const t=(S.tips||[]).slice(-1)[0];
+    if(drop&&!ME.acted)tips='📦 Du står på en dropboks – trykk «Søk dropboks»!';
+    else if(t&&t!==ME.pos)tips=`📻 London tipser om dropboksen ved <b>${esc(name(t))}</b>.`;
+    else if(!ME.acted)tips='💡 Usikker? Spør en figur under «Kontakter», eller trykk «🃏 Trekk kort».'}
+  return `<div class="card" style="border-color:var(--amber);border-width:2px"><div class="dim" style="font-family:'Special Elite',monospace;color:var(--amber)">GJØR DETTE NÅ</div><p style="margin:6px 0">${steg}</p>${tips?`<p style="margin:6px 0">${tips}</p>`:''}${neste?`<p class="dim" style="margin:6px 0 0">Neste mål: <b style="color:var(--ink)">${esc(neste.t)}</b></p>`:''}
+   ${L.length?`<details style="margin-top:6px"><summary class="dim">Hele oppdraget</summary>${L.map(o=>`<div>${o.ok?'☑':'☐'} ${esc(o.t)}</div>`).join('')}</details>`:''}</div>`}
+function vMeg(main){
+  const here=S.players.filter(p=>p.pos===ME.pos&&p.id!==ME.id&&!p.arrested);
+  const rs=routes(ME.pos,{notrikk:S.flyalarm,is:S.is});
+  const grouped={};rs.forEach(r=>{(grouped[r.to]=grouped[r.to]||[]).push(r.via)});
+  const agent=S.phase===1&&!ME.arrested;
+  let h=nowCard()+`<div class="card"><div class="dim">Kodenavn</div><h2 style="color:var(--amber);font-size:30px">${esc(ME.role)}</h2><p style="margin:6px 0">${esc(ME.d)}</p><p class="dim" style="margin:0">Ferdighet: ${esc(ME.f)}</p>${['Telegrafen','Fiolinen'].includes(ME.role)&&!ME.ability?`<button id="bab" style="margin-top:8px">Bruk ferdigheten</button>`:''}</div>`;
+  if(ME.arrested){h+=`<div class="card" style="border-color:var(--red)"><h3>Møllergata 19</h3><p>Du er arrestert og kan ikke flytte. ${ME.smugle?'Du har fått en sjanse: skriv en kort lapp som smugles ut og vises på TV-en.':'Hver ny runde har du én sjanse av seks til å smugle ut en beskjed.'}</p>${ME.smugle?`<form id="fsm" class="row"><input id="ism" maxlength="140" placeholder="Beskjed til cellen"><button class="pri">Smugle ut</button></form>`:''}</div>`;}
+  h+=`<div class="card"><h3>Du står ved ${esc(name(ME.pos))}</h3><div class="parts">${ME.parts.length?ME.parts.map(p=>`<span>${esc(p)}</span>`).join(''):'<span class="dim" style="border:0">Du bærer ingen deler.</span>'}</div>${here.length?`<p class="dim">Her er også: ${here.map(p=>esc(p.role)).join(', ')}</p>`:''}</div>`;
+  if(!ME.arrested){
+   if(S.phase!==1)h+=`<div class="card"><p>${S.phase===0?'London-fasen. Les meldingen på TV-en, og gå videre når alle er klare.':'Tyskerne gjør sitt trekk …'}</p>${S.phase===0?'<button class="pri" id="bnext">Til agentfasen</button>':''}</div>`;
+   else{
+    h+=`<div class="card"><h3>Flytt ${ME.moved?'<span class="dim">(brukt)</span>':''}</h3><div class="routes">${Object.entries(grouped).map(([to,vias])=>vias.map(v=>`<button data-to="${to}" data-via="${v}" ${ME.moved&&!(ME.role==='Spurven'&&!ME.ability&&v==='gate')?'disabled':''}><span>${esc(name(to))}</span><span class="via">${VIA[v]}${v==='trikk'?' · kontroll':v==='bak'?' · lydkast':v==='elv'?' · skjult':K.nodes[to].z==='r'?' · rød sone':''}</span></button>`).join('')).join('')}</div></div>`;
+    const drop=K.drops.includes(ME.pos)&&!S.drops[ME.pos];
+    h+=`<div class="card"><h3>Handling ${ME.acted?'<span class="dim">(brukt)</span>':''}</h3><div class="row">
+      <button id="bsearch" ${ME.acted||!(drop||(ME.pos==='VIC'&&S.lost.length))?'disabled':''}>${ME.pos==='VIC'&&S.lost.length?'Hent konfiskerte deler':'Søk dropboks'}</button>
+      <button id="bhide" ${ME.acted?'disabled':''}>Gjem deg</button> <button id="bkort" ${ME.acted?'disabled':''}>🃏 Trekk kort</button> <button id="bferdig">✓ Alle ferdige – tyskernes trekk</button>
+      <button id="bsend" ${ME.acted?'disabled':''}>📦 Redd arkivet</button></div>
+      ${ME.parts.length&&(here.length||ME.konduktor)?`<div class="row" style="margin-top:10px"><select id="gpart">${ME.parts.map(p=>`<option>${esc(p)}</option>`).join('')}</select><select id="gto">${(ME.konduktor?S.players.filter(p=>p.id!==ME.id&&!p.arrested):here).map(p=>`<option value="${esc(p.id)}">${esc(p.role)}</option>`).join('')}</select><button id="bgive">Gi del</button></div>`:''}</div>`;
+    h+=`<div class="card"><p class="dim" style="margin:0 0 8px">Når alle har flyttet og handlet:</p><button class="pri" id="bnext">Tyskernes trekk</button></div>`;
+   }
+  }
+  if(ME.stikkord)h+=`<div class="card"><h3>Hemmelig stikkord</h3><p>Vaktmesteren på Victoria Terrasse stoler på den som sier: <span class="tw" style="color:var(--amber)">«${esc(ME.stikkord)}»</span></p></div>`;
+  if(ME.cards.length)h+=`<div class="card"><h3>Dine hemmelige kort</h3><p class="dim">${ME.cards.map(esc).join(' · ')}</p></div>`;
+  main.innerHTML=h;
+  main.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>tx({type:'move',to:b.dataset.to,via:b.dataset.via}));
+  $('bnext')&&($('bnext').onclick=()=>tx({type:'next'}));
+  $('bsearch')&&($('bsearch').onclick=()=>tx({type:'act',what:'search'}));
+  $('bhide')&&($('bhide').onclick=()=>tx({type:'act',what:'hide'}));$('bkort')&&($('bkort').onclick=()=>tx({type:'act',what:'kort'}));$('bferdig')&&($('bferdig').onclick=()=>tx({type:'next'}));
+  $('bsend')&&($('bsend').onclick=()=>tx({type:'act',what:'send'}));
+  $('bgive')&&($('bgive').onclick=()=>tx({type:'act',what:'give',arg:{part:$('gpart').value,to:$('gto').value}}));
+  $('bab')&&($('bab').onclick=()=>tx({type:'act',what:'ability'}));
+  $('fsm')&&($('fsm').onsubmit=e=>{e.preventDefault();tx({type:'smugle',text:$('ism').value})});
+}
+function vKontakter(main){
+  if(!bot){main.innerHTML=`<div class="card"><h3>Kontakter</h3><p class="dim">Skriv til en kontakt. Be dem gjerne vise noe på TV-en, for eksempel «vis kartet over Grünerløkka».</p><div class="bots">${Object.entries(AGENTS).filter(([k])=>k!=='soldat').map(([k,a])=>`<button data-b="${k}"><b>${esc(a.n)}</b><br><span class="dim">${esc(a.who)} · ${esc(a.tag)}</span></button>`).join('')}</div></div>${k1()}`;
+   main.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{bot=b.dataset.b;render.force=true;render()});return}
+  const A=AGENTS[bot];
+  main.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h3>${esc(A.n)}</h3><div class="dim">${bot==='london'?`Kallesignal: <b>${esc(S.call)}</b>`:esc(A.tag)}</div></div>${bot==='soldat'?'':'<button id="bback">Tilbake</button>'}</div>
+   <div class="chat" id="chat"></div>
+   <form class="row" id="fchat" style="margin-top:10px"><input id="ichat" autocomplete="off" placeholder="${bot==='london'?esc(S.call)+' her …':'Skriv …'}" style="flex:1"><button class="pri">Send</button></form>
+   ${bot!=='soldat'?`<div class="row" style="margin-top:8px"><button id="bvoice">${voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}</button></div>${!voice&&stilleSlutt?'<p class="dim" style="margin:6px 0 0;font-size:.9em">Samtalen ble lagt på etter 5 sekunder stillhet. Trykk 🎤 for å snakke igjen.</p>':''}`:`${avhor&&avhor.tale?'<p class="dim" style="margin:8px 0 0">🔊 Avhøret går på stemme. Snakk med vakten – mikrofonen er på.</p>':''}<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${avhor&&avhor.tale?'<button id="bavskriv">⌨️ Skriv i stedet</button>':'<button id="bavtale">🎤 Snakk med vakten</button>'}<button id="bfb">Vakten svarer ikke? La bordet avgjøre</button></div>`}</div>`;
+  drawChat();
+  $('fchat').onsubmit=e=>{e.preventDefault();const i=$('ichat');const t=i.value;i.value='';say(bot,t)};
+  $('bback')&&($('bback').onclick=()=>{bot=null;render.force=true;render()});
+  $('bvoice')&&($('bvoice').onclick=()=>toggleVoice(bot));
+  $('bfb')&&($('bfb').onclick=avhorFallback);$('bavskriv')&&($('bavskriv').onclick=()=>openAvhor(true));$('bavtale')&&($('bavtale').onclick=()=>openAvhor(false));
+}
+const k1=()=>`<p class="dim" style="padding:0 4px">Kontaktene er AI-figurer med egen personlighet. De kjenner stillingen i spillet, men røper aldri hemmeligheter.</p>`;
+function drawChat(){const c=$('chat');if(!c||!bot)return;const A=AGENTS[bot];const L2=L.chats[bot]||[];
+  c.innerHTML=(L2.length?L2.map(m=>`<div class="msg ${m.r}">${m.r==='a'?`<small>${esc(A.n)}</small>`:''}${esc(m.t.replace(/\b(BESTÅTT|AVSLØRT)\b\.?/g,'').trim())}</div>`).join(''):`<p class="dim">Ingen samtale ennå.</p>`)+(waiting?`<div class="msg a"><span class="typing"></span></div>`:'');
+  c.scrollTop=c.scrollHeight;const b=$('bvoice');if(b)b.textContent=voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}
+function vKode(main){
+  if(!S.cipher){main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><p>London sender kodemeldingen etter den første timen. Følg med på TV-en.</p></div>`;return}
+  main.innerHTML=`<div class="card"><h3>BBC-meldingen</h3><div class="cipher">${esc(S.cipher)}</div>
+   <p class="dim">Cæsar-chiffer med norsk alfabet: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Æ Ø Å. Hver bokstav er flyttet ${S.shift?`<b>${S.shift}</b> plasser`:'et terningkast (1–6) plasser'} fram. Tell bakover for å lese den.</p>
+   ${S.solved?`<p><b>Knekt!</b> Arkivet er ved ${esc(name(S.safe))}.</p>`:`<form id="fbbc" class="row"><input id="ibbc" placeholder="Hvor er arkivet?" style="flex:1"><button class="pri">Sjekk</button></form>`}</div>
+   <div class="card"><h3>Tellehjelp</h3><p class="dim">Skriv inn en bokstav og se hva den blir med hver forskyvning.</p><input id="ihelp" autocomplete="off" autocorrect="off" spellcheck="false" style="width:80px;text-transform:uppercase"><div id="ohelp" class="tw" style="margin-top:8px"></div></div>`;
+  $('fbbc')&&($('fbbc').onsubmit=e=>{e.preventDefault();tx({type:'act',what:'solve',arg:$('ibbc').value})});
+  const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';$('ihelp').onfocus=$('ihelp').onclick=e=>e.target.select();$('ihelp').oninput=e=>{const c=e.target.value.slice(-1).toUpperCase();e.target.value=c;const i=AB.indexOf(c);$('ohelp').textContent=i<0?'':[1,2,3,4,5,6].map(k=>`${k}: ${AB[(i-k+29)%29]}`).join('  ')};
+}
+function vRegler(main){main.innerHTML=`<div class="card"><h3>Slik spiller dere</h3>
+ <p><b>Målet:</b> Hent nøkkelen, uniformen og passersedelen fra dropboksene. Knekk BBC-meldingen for å finne ut hvor Sipo har flyttet arkivet. Samle alle tre delene der og redd arkivkassene før 05.00, når brenningen starter.</p>
+ <p><b>Hver runde</b> er én time: London-fasen, agentfasen (hver spiller flytter én gang og gjør én handling) og tyskernes trekk (Sipo-bilen kjører).</p>
+ <p><b>Ruter:</b> Gate = 1 felt. Trikk = opptil 3 felt, men kontroll. Akerselva = 2 felt, skjult for Sipo-bilen. Bakgård = snarvei, men noen kan høre deg.</p>
+ <p><b>Kontroll:</b> Rød sone stopper deg på 1–3, gul på 1–2, grønn på 1. Da avhører den tyske soldaten deg på mobilen. Bløff med dekkhistorien!</p>
+ <p><b>Terning 1 eller 6</b> gir et hendelseskort. Hemmelige kort ser bare du.</p>
+ <p><b>Kontakter:</b> London, Vaktmesteren, Drosjesjåføren og Avisgutten kan hjelpe – og vise ting på TV-en.</p>
+ <p><b>Alarm 10</b> eller klokka 05.00 uten at arkivet er reddet: papirene brenner, og cellen har tapt.</p></div>
+ <div class="card"><p class="dim">Skyggefronten er oppdiktet. Steder og tidsbilde bygger på Oslo i mai 1945. Ingen ekte motstandsfolk er figurer i spillet.</p><button id="bleave">Forlat rommet</button></div>`;
+ $('bleave').onclick=()=>{L.rom='';L.chats={};saveL();location.href=location.pathname}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;if(tab!=='kontakter'&&!avhor)bot=null;render.force=true;render();window.scrollTo(0,0)};
+setInterval(()=>{if(S&&S.running&&S.secs>0){S.secs--;const el=$('htime');if(el)el.textContent=`${Math.floor(S.secs/60)}:${String(S.secs%60).padStart(2,'0')}`}},1000);
+saveL();connect();render();
+window.__T={onData,get S(){return S},get ME(){return ME}};
+}
+</script>
+<div id="sfinst" style="display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:#16202a;border:2px solid #e8a13a;border-radius:12px;padding:10px 12px;align-items:center;gap:10px;font-size:15px"><span style="flex:1">📲 Lagre Skyggefronten som app på mobilen</span><button id="sfinstj" style="background:#e8a13a;color:#0e1318;border:0;border-radius:8px;padding:8px 12px;font:inherit">Legg til</button><button id="sfinstx" style="background:none;border:0;color:#8f9aa3;font:inherit;padding:4px">✕</button></div>
+<script>(()=>{let ev=null;const box=()=>document.getElementById('sfinst');const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let nei=false;try{nei=localStorage.getItem('sf-inst-nei')}catch(e){}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!st&&!nei&&box())box().style.display='flex'});addEventListener('appinstalled',()=>{if(box())box().style.display='none'});
+document.addEventListener('click',async e=>{if(e.target.id==='sfinstj'&&ev){ev.prompt();try{await ev.userChoice}catch(x){}ev=null;box().style.display='none'}if(e.target.id==='sfinstx'){box().style.display='none';try{localStorage.setItem('sf-inst-nei','1')}catch(x){}}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'./'}).catch(()=>{})})();</script>
+</body>
+</html>
