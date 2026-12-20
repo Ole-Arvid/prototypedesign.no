@@ -33,6 +33,7 @@ button{font:inherit;color:#0e1318;background:var(--amber);border:0;border-radius
 <div id="splash"><img src="ikon-512.png" alt=""><div>SKYGGEFRONTEN</div><span class="muted">Spillbare oppdrag fra motstandskampen</span></div>
 <h1>SKYGGEFRONTEN</h1>
 <p class="sub">Velg episoden dere spiller. Skann så QR-koden på TV-en, eller skriv romkoden.</p>
+<div id="fortsett"></div>
 <a class="ep" href="index.html"><span class="n">1</span><span><b>Første dropp</b><small>Oslo · januar 1944</small></span></a>
 <a class="ep" href="ep2/index.html"><span class="n">2</span><span><b>Lokomotivet</b><small>Lodalen · november 1944</small></span></a>
 <a class="ep" href="ep3/index.html"><span class="n">3</span><span><b>Over grensen</b><small>Østmarka · desember 1944</small></span></a>
@@ -41,6 +42,9 @@ button{font:inherit;color:#0e1318;background:var(--amber);border:0;border-radius
 <script>
 (()=>{const sp=document.getElementById('splash');let vist=false;try{vist=sessionStorage.getItem('sf-splash')}catch(e){}
  if(vist){sp.remove()}else{setTimeout(()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),650)},2000);try{sessionStorage.setItem('sf-splash','1')}catch(e){}}})();
+(()=>{const E=[['skyggefronten-agent-1','index.html','Første dropp'],['skyggefronten-ep2-agent-1','ep2/index.html','Lokomotivet'],['skyggefronten-ep3-agent-1','ep3/index.html','Over grensen']];
+ const h=E.map(([k,u,n])=>{try{const L=JSON.parse(localStorage.getItem(k)||'{}');if(L.rom&&L.name)return `<a class="ep" href="${u}" style="border-color:var(--amber)"><span class="n">▶</span><span><b>Fortsett: ${n}</b><small>Rom ${L.rom} · som ${String(L.name).replace(/</g,'&lt;')}</small></span></a>`}catch(e){}return ''}).join('');
+ if(h)document.getElementById('fortsett').innerHTML='<p class="muted" style="margin:0">Koble rett til igjen:</p>'+h+'<p class="muted" style="margin:14px 0 0">Eller start en ny episode:</p>'})();
 let inst=null;const STAND=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 function vis(){const b=document.getElementById('instbox');if(STAND){b.innerHTML='';return}
  if(inst){b.innerHTML='<button id="inst">📲 Legg til på startskjermen</button><p class="muted">Da får du Skyggefronten-ikonet på mobilen og kommer rett hit neste gang.</p>';document.getElementById('inst').onclick=async()=>{inst.prompt();try{await inst.userChoice}catch(e){}inst=null;vis()}}
