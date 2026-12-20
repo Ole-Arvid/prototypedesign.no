@@ -2,7 +2,7 @@
    Bruk: <div id="sf-eps" data-base="skyggefronten/"></div><script src=".../episoder.js"></script>
    Ny episode: legg til én linje i EPS under. */
 (function () {
-  const BILDE_G1 = '';
+  const BILDE_G1 = '/skyggefronten/bilder/g1/radio.jpg';
   const EPS = [
     { id: 'ep1', se: 1, n: 1, dato: '1944-01', t: 'Første dropp', s: 'Oslo · januar 1944', tv: 'tv.html', mob: 'index.html', ik: 'fallskjerm', b: 'https://cdn.aituber.app/0b9a0949-db71-419c-b573-88c1e3050121/image-fal-1797769193202-0.jpg',
       d: 'En ny motstandscelle skal hente en radiosender i deler, knekke en BBC-melding og sende til London før daggry, mens en tysk peilebil leter i byen.' },
