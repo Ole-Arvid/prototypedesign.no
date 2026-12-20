@@ -346,3 +346,37 @@ FX.legende=()=>{try{const K=window.KART;const map=document.getElementById('map')
  if(!d){d=document.createElement('div');d.id='fxleg';const p=map.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(d)}
  const r=FX.RUTER.filter(x=>Array.isArray(K[x[0]])&&K[x[0]].length);const nv=(FX.RUTENAVN[window.FX_EP]||{});const h=r.map(x=>`<span><svg width="40" height="16" viewBox="0 0 40 16">${x[2]}</svg>${nv[x[0]]||x[1]}</span>`).join('');if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h}}catch(e){}};
 (function(){const st=document.createElement('style');st.textContent='.fxflyt{animation:fxflyt 2.4s linear infinite}@keyframes fxflyt{to{stroke-dashoffset:-60}}#fxleg{position:absolute;left:14px;bottom:62px;z-index:4;display:flex;flex-wrap:wrap;gap:4px 14px;max-width:60%;padding:6px 10px;border-radius:8px;background:rgba(10,15,20,.72);font:15px Georgia,serif;color:#efe4c8;pointer-events:none}#fxleg span{display:flex;align-items:center;gap:6px}';document.head.appendChild(st)})();
+
+/* ===== Trikketur: kort film med bilder, trikkelyd og konduktøren som roper stoppet (felles for alle episoder) ===== */
+FX.TRIKKBILDER=['https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780888283-0.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780907912-1.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780907150-6.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780894768-4.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780904847-5.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780889014-3.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780894778-8.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780887386-10.jpg'];
+FX.TRIKKSTEMNING=['Konduktøren klipper billetten uten å se opp.','En tysk soldat står på bakre plattform og røyker.','Vinduene er dekket med blendingspapir. Bare en smal stripe lys slipper ut.','En kvinne med handlenett later som hun sover.','Strømavtakeren gnistrer i kontaktledningen over gata.','Noen har risset et lite V i treverket på benken.','Det er iskaldt i vognen. Pusten står som røyk.','Mannen foran deg har et Hird-merke på jakkeslaget.','På setet ligger Fritt Folk. Ingen rører den.','Trikken krenger i svingen, og skinnene hviner.','En gutt i for stor lue nikker nesten umerkelig til deg.','Konduktøren roper at det er siste avgang før portforbudet.'];
+FX.slug=t=>(t||'').split('/')[0].trim().toLowerCase().replace(/ø/g,'o').replace(/å/g,'a').replace(/æ/g,'ae').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function fxTrikkVei(fra,til){const K=window.KART||{};const e=K.trikk||[];const nb={};e.forEach(([a,b])=>{(nb[a]=nb[a]||[]).push(b);(nb[b]=nb[b]||[]).push(a)});const prev={[fra]:null},q=[fra];while(q.length){const c=q.shift();if(c===til)break;(nb[c]||[]).forEach(n=>{if(!(n in prev)){prev[n]=c;q.push(n)}})}if(!(til in prev))return [til];const p=[];let c=til;while(c&&c!==fra){p.unshift(c);c=prev[c]}return p}
+let fxTrikkAktiv=false,fxKo=[];
+(function(){const st=document.createElement('style');st.textContent=`#fxtrikk{position:fixed;inset:0;z-index:60;background:#05080b;opacity:0;transition:opacity .6s;overflow:hidden;font-family:Georgia,serif;color:#efe4c8}#fxtrikk.on{opacity:1}
+#fxtrikk .b{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;filter:sepia(.25) contrast(1.08) brightness(.82)}#fxtrikk .b.vis{opacity:1;animation:fxkb 7s ease-out forwards}@keyframes fxkb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+#fxtrikk .sl{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}#fxtrikk .bar{position:absolute;left:0;right:0;height:9vh;background:#000}#fxtrikk .bar.t{top:0}#fxtrikk .bar.u{bottom:0}
+#fxtrikk .topp{position:absolute;top:11vh;left:6vw;font:600 2.2vw "Special Elite","Courier New",monospace;letter-spacing:.2em;color:#e8a13a;text-shadow:0 2px 8px #000}
+#fxtrikk .stopp{position:absolute;left:6vw;bottom:14vh;max-width:80vw;text-shadow:0 3px 14px #000}#fxtrikk .stopp small{display:block;font-size:1.6vw;letter-spacing:.15em;color:#c9b79a;text-transform:uppercase}#fxtrikk .stopp b{display:block;font-size:5.2vw;font-weight:400;line-height:1.05}
+#fxtrikk .stem{position:absolute;right:6vw;top:11vh;max-width:34vw;text-align:right;font-style:italic;font-size:1.6vw;color:#e9dcc0;text-shadow:0 2px 8px #000;opacity:0;transition:opacity 1s}#fxtrikk .stem.vis{opacity:1}
+#fxtrikk .hopp{position:absolute;right:6vw;bottom:11vh;font-size:1.1vw;color:#8a8070}`;document.head.appendChild(st)})();
+const fxFlashOrig=()=>window.__fxFlash||window.flash;
+FX.trikkTur=(fra,til)=>{try{const K=window.KART||{},n=K.nodes||{};if(!n[til])return;const vei=fxTrikkVei(fra,til);
+ if(typeof window.flash==='function'&&!window.__fxFlash){window.__fxFlash=window.flash;window.flash=function(o,ms){if(fxTrikkAktiv){fxKo.push([o,ms]);return}return window.__fxFlash(o,ms)}}
+ fxTrikkAktiv=true;let d=document.getElementById('fxtrikk');if(d)d.remove();d=document.createElement('div');d.id='fxtrikk';
+ const bilder=FX.TRIKKBILDER.slice();const stem=FX.TRIKKSTEMNING.slice().sort(()=>Math.random()-.5).slice(0,2);
+ d.innerHTML=bilder.map(u=>`<div class="b" style="background-image:url('${u}')"></div>`).join('')+`<div class="sl"></div><div class="bar t"></div><div class="bar u"></div><div class="topp">TRIKKEN · fra ${(n[fra]||{}).n||''}</div><div class="stem"></div><div class="stopp"><small>Neste stopp</small><b></b></div><div class="hopp">OK = hopp over</div>`;
+ document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
+ const B=[...d.querySelectorAll('.b')];let bi=0;const visB=()=>{B.forEach((x,i)=>x.classList.toggle('vis',i===bi%B.length));bi++};visB();const bT=setInterval(visB,2200);
+ const lyd=FX.lydPaa?FX.lydPaa():true;let sfx=null;if(lyd){try{sfx=new Audio(BASE+'lyd/trikk/trikk.mp3');sfx.volume=.75;sfx.play().catch(()=>{})}catch(e){}}
+ const st=d.querySelector('.stopp'),sm=st.querySelector('small'),sb=st.querySelector('b'),se=d.querySelector('.stem');
+ const T=[];let t=900;
+ vei.forEach((k,i)=>{const siste=i===vei.length-1;T.push(setTimeout(()=>{sm.textContent=siste?'Stopp':'Neste stopp';sb.textContent=n[k].n;
+   if(siste&&lyd){try{const a=new Audio(BASE+'lyd/trikk/'+FX.slug(n[k].n)+'.mp3');a.volume=1;a.play().catch(()=>{})}catch(e){}}},t));t+=siste?0:2600});
+ T.push(setTimeout(()=>{se.textContent=stem[0];se.classList.add('vis')},1600));if(vei.length>1)T.push(setTimeout(()=>{se.classList.remove('vis');setTimeout(()=>{se.textContent=stem[1];se.classList.add('vis')},900)},5200));
+ const slutt=()=>{if(!fxTrikkAktiv)return;fxTrikkAktiv=false;T.forEach(clearTimeout);clearInterval(bT);removeEventListener('keydown',tast,true);d.classList.remove('on');
+  if(sfx){const s0=sfx;let v=s0.volume;const f=setInterval(()=>{v-=.08;if(v<=0){clearInterval(f);s0.pause()}else s0.volume=v},80)}
+  setTimeout(()=>d.remove(),700);const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,ms])=>{setTimeout(()=>window.__fxFlash(o,ms),tt);tt+=Math.min(ms||4000,4500)})};
+ const tast=e=>{if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){e.preventDefault();e.stopPropagation();slutt()}};addEventListener('keydown',tast,true);
+ T.push(setTimeout(slutt,t+3800));
+}catch(e){fxTrikkAktiv=false}};
