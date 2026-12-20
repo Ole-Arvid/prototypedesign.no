@@ -477,7 +477,7 @@ function pub(){if(!G.started)return{started:false,opts:G.opts,players:Object.val
    solved:G.solved,cipher:G.round>=bbcRound()?G.cipher:null,shift:G.opts.hint==='mange'?G.shift:null,pat:G.pat,over:G.over,know:G.know,kjent:kjentTekst(),stopped:G.stopped,
    nyttpw:!!G.flags.nyttpw,passordHint:G.solved?(G.opts.hint==='ingen'?'(cellen har knekt det selv)':G.pw):(G.opts.hint==='mange'?G.pw:'(du sier det ikke ordrett før cellen har prøvd selv)'),
    drops:Object.fromEntries(K.drops.map(k=>[k,G.drops[k].s])),
-   oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
+   logg:G.log.slice(-50),oppdrag:oppdrag(),tips:(G.tipset||[]).filter(k=>G.drops[k]&&!G.drops[k].s),
    players:Object.entries(G.players).map(([id,p])=>({id,name:p.name,role:p.role,pos:p.pos,arrested:p.arrested,items:p.items}))}}
 function mine(id){const p=P(id);if(!p)return null;return{id,name:p.name,role:p.role,d:p.d,f:p.f,pos:p.pos,items:p.items,arrested:p.arrested,cards:p.cards,moved:p.moved,acted:p.acted,avhor:p.avhor||false,
   stikkord:p.fl&&p.fl.stikkord?G.stikkord:null,kafeTips:G.kafeTips,stikkordKafe:G.stikkord,smugle:!!(p.fl&&p.fl.smugle),ability:p.ability}}
