@@ -219,7 +219,7 @@ function move(id,to,via){
   const ok=routes(p.pos,{notrikk:G.flags.flyalarm===G.round,is:G.flags.is>=G.round}).some(r=>r.to===to&&r.via===via);
   if(!ok)return send(id,{type:'msg',h:'Ikke mulig',p:'Den ruta går ikke derfra.'});
   if(p.moved)p.ability=true;
-  const from=p.pos;p.pos=to;p.moved=true;p.hidden=via==='elv';
+  const from=p.pos;p.pos=to;if(via==='trikk'&&window.FX&&FX.trikkTur)FX.trikkTur(from,to);p.moved=true;p.hidden=via==='elv';
   log(`${p.role}: ${name(from)} → ${name(to)} (${VIA[via].toLowerCase()}).`);
   if(via!=='gate')flash({img:via,who:VIA[via],h:`${p.role} → ${name(to)}`},3500);
   if(p.fl.skygget){p.fl.skygget=false;if(via!=='elv'&&via!=='bak')setAlarm(G.alarm+1,`${p.role} ble skygget`)}
