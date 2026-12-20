@@ -122,7 +122,7 @@ function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]
 const STILLE_MS=5000; /* talechat lukkes etter 5 s stillhet når samtalen har stoppet opp */
 function vaktpost(opts){
   const v={conv:null,t:null,snakker:false,venter:false,av:false,sist:0,stopp(){clearTimeout(v.t);v.av=true;try{v.mlyd&&v.mlyd()}catch(e){}},
-    nullstill(){clearTimeout(v.t);if(v.av||!opts||!opts.voice)return;if(v.snakker||v.venter){v.t=setTimeout(()=>{v.venter=false;v.nullstill()},20000);return}
+    nullstill(){clearTimeout(v.t);if(v.av||!opts||!opts.voice||opts.noIdle)return;if(v.snakker||v.venter){v.t=setTimeout(()=>{v.venter=false;v.nullstill()},20000);return}
       v.t=setTimeout(()=>{if(v.snakker||v.venter||Date.now()-v.sist<STILLE_MS)return v.nullstill();stilleSlutt=true;try{v.conv&&v.conv.endSession()}catch(e){}render.force=true;try{render()}catch(e){}},STILLE_MS)}};
   /* lytter på mikrofonen lokalt, så vi ikke legger på midt i en setning */
   if(opts&&opts.voice&&opts.ms){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(opts.ms).connect(an);const b=new Uint8Array(an.fftSize);
@@ -154,15 +154,23 @@ let avhorWho='soldat';
 function startAvhor(r){
   if(avhor)return;avhor={done:false,n:0};tab='meg';const k=avhorWho;L.chats[k]=[];saveL();
   const vakt=k==='grense';
-  modal(vakt?'Halt! Stehen bleiben!':'Halt! Papiere!',`${r?`<div class="die">${r}</div>`:''}<p>${esc(avhorWhy||(vakt?'Grensepatruljen':'Kontrollpost'))}. ${vakt?'Grensepatruljen vil vite hva du gjør i skogen midt på natta. Dekkhistorien din:':'Den tyske soldaten vil avhøre deg om dekkhistorien din:'}</p><p class="tw" style="color:var(--amber)">${esc(ME?ME.d:'')}</p><p class="dim">Svar kort og troverdig. To svar avgjør.</p>`,[['Til avhøret',()=>{close();openAvhor()}]],vakt?'Patrulje':'Kontroll');
+  modal(vakt?'Halt! Stehen bleiben!':'Halt! Papiere!',`${r?`<div class="die">${r}</div>`:''}<p>${esc(avhorWhy||(vakt?'Grensepatruljen':'Kontrollpost'))}. ${vakt?'Grensepatruljen vil vite hva du gjør i skogen midt på natta. Dekkhistorien din:':'Den tyske soldaten vil avhøre deg om dekkhistorien din:'}</p><p class="tw" style="color:var(--amber)">${esc(ME?ME.d:'')}</p><p class="dim">Avhøret skjer med stemme: snakk med vakten på mobilen. Svar kort og troverdig – to svar avgjør. Går ikke mikrofonen, kan du skrive.</p>`,[['Til avhøret',()=>{close();openAvhor()}]],vakt?'Patrulje':'Kontroll');
 }
-async function openAvhor(){
-  const k=avhorWho;bot=k;tab='kontakter';render.force=true;render();
-  try{sessions[k]=session(k,{onA:t=>{avhor.n++;if(/BESTÅTT/i.test(t))finishAvhor(true);else if(/AVSLØRT/i.test(t))finishAvhor(false)}});await sessions[k]}
-  catch(e){avhorFallback()}
+async function openAvhor(tekst){
+  const k=(typeof avhorWho!=='undefined'&&avhorWho)||'soldat';bot=k;tab='kontakter';
+  const sjekk=t=>{if(!avhor)return;avhor.n++;if(/BESTÅTT/i.test(t))finishAvhor(true);else if(/AVSLØRT/i.test(t))finishAvhor(false)};
+  try{if(voice){(await voice.c).endSession()}}catch(e){}voice=null;
+  try{if(sessions[k]){(await sessions[k]).endSession()}}catch(e){}delete sessions[k];
+  let ms=null;if(!tekst){try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tekst=true}}
+  if(avhor)avhor.tale=!tekst;render.force=true;render();
+  try{
+    if(!tekst){const c=session(k,{voice:true,ms,noIdle:true,onA:sjekk});voice={k,c};sessions[k]=c;await c}
+    else{sessions[k]=session(k,{onA:sjekk});await sessions[k]}
+  }catch(e){voice=null;delete sessions[k];if(!tekst)return openAvhor(true);avhorFallback()}
+  render.force=true;render();
 }
 function avhorFallback(){modal('Ingen svar på linja',`<p>AI-figuren svarer ikke. Spilleren til venstre tar rollen og stiller to spørsmål om dekkhistorien. Bordet stemmer: var bløffen overbevisende?</p>`,[['Overbevisende',()=>{close();finishAvhor(true)}],['Ikke overbevisende',()=>{close();finishAvhor(false)}]])}
-function finishAvhor(ok){if(!avhor||avhor.done)return;avhor.done=true;const k=avhorWho;setTimeout(async()=>{try{(await sessions[k]).endSession()}catch(e){}delete sessions[k];tx({type:'avhorRes',ok});avhor=null;bot=null;tab='meg';render.force=true;render();
+function finishAvhor(ok){if(!avhor||avhor.done)return;avhor.done=true;voice=null;const k=avhorWho;setTimeout(async()=>{try{(await sessions[k]).endSession()}catch(e){}delete sessions[k];tx({type:'avhorRes',ok});avhor=null;bot=null;tab='meg';render.force=true;render();
   modal(ok?'Gehen Sie':'Kommen Sie mit!',`<p>${ok?'Soldaten gir deg papirene tilbake og går videre.':'Terningen avgjør hva som skjer nå …'}</p>`,[['OK',close]])},1800)}
 
 /* ---------- visning ---------- */
@@ -244,12 +252,12 @@ function vKontakter(main){
   main.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><div><h3>${esc(A.n)}</h3><div class="dim">${bot==='london'?`Kallesignal: <b>${esc(S.call)}</b>`:esc(A.tag)}</div></div>${bot==='soldat'||bot==='grense'?'':'<button id="bback">Tilbake</button>'}</div>
    <div class="chat" id="chat"></div>
    <form class="row" id="fchat" style="margin-top:10px"><input id="ichat" autocomplete="off" placeholder="${bot==='london'?esc(S.call)+' her …':'Skriv …'}" style="flex:1"><button class="pri">Send</button></form>
-   ${bot!=='soldat'&&bot!=='grense'?`<div class="row" style="margin-top:8px"><button id="bvoice">${voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}</button></div>${!voice&&stilleSlutt?'<p class="dim" style="margin:6px 0 0;font-size:.9em">Samtalen ble lagt på etter 5 sekunder stillhet. Trykk 🎤 for å snakke igjen.</p>':''}`:`<button id="bfb" style="margin-top:8px">Soldaten svarer ikke? La bordet avgjøre</button>`}</div>`;
+   ${bot!=='soldat'&&bot!=='grense'?`<div class="row" style="margin-top:8px"><button id="bvoice">${voice?'⏹ Avslutt samtalen':'🎤 Snakk med stemme'}</button></div>${!voice&&stilleSlutt?'<p class="dim" style="margin:6px 0 0;font-size:.9em">Samtalen ble lagt på etter 5 sekunder stillhet. Trykk 🎤 for å snakke igjen.</p>':''}`:`${avhor&&avhor.tale?'<p class="dim" style="margin:8px 0 0">🔊 Avhøret går på stemme. Snakk med vakten – mikrofonen er på.</p>':''}<div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap">${avhor&&avhor.tale?'<button id="bavskriv">⌨️ Skriv i stedet</button>':'<button id="bavtale">🎤 Snakk med vakten</button>'}<button id="bfb">Vakten svarer ikke? La bordet avgjøre</button></div>`}</div>`;
   drawChat();
   $('fchat').onsubmit=e=>{e.preventDefault();const i=$('ichat');const t=i.value;i.value='';say(bot,t)};
   $('bback')&&($('bback').onclick=()=>{bot=null;render.force=true;render()});
   $('bvoice')&&($('bvoice').onclick=()=>toggleVoice(bot));
-  $('bfb')&&($('bfb').onclick=avhorFallback);
+  $('bfb')&&($('bfb').onclick=avhorFallback);$('bavskriv')&&($('bavskriv').onclick=()=>openAvhor(true));$('bavtale')&&($('bavtale').onclick=()=>openAvhor(false));
 }
 const k1=()=>`<p class="dim" style="padding:0 4px">Kontaktene er AI-figurer med egen personlighet. De kjenner stillingen i spillet, men røper aldri hemmeligheter.</p>`;
 function drawChat(){const c=$('chat');if(!c||!bot)return;const A=AGENTS[bot];const L2=L.chats[bot]||[];
