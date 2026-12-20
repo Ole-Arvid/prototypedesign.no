@@ -12,7 +12,14 @@
   const RADIO_SEK = 30 * 60;     // stemmetid per spillkveld
   const TEKST_MAKS = 200;        // sikkerhetsgrense for tekstmeldinger per kveld
   const PAAFYLL_SEK = 15 * 60;   // en radiokode gir 15 min
-  const TIPS_PRIS = 5;           // kroner for et tips hos Fru Halvorsen (episoder uten stikkord)
+  const TIPS_PRIS = 5;
+  const IMG = {
+    lapp: 'https://cdn.aituber.app/3b3935ab-9cd5-454e-9c73-13050929effd/image-fal-1797784381661-4.jpg',
+    kaffe: 'https://cdn.aituber.app/3b3935ab-9cd5-454e-9c73-13050929effd/image-fal-1797784377989-2.jpg',
+    flatt: 'https://cdn.aituber.app/c48d69a2-31a4-466c-b3db-d8c2585701d0/image-fal-1797785176895-2.jpg',
+    batteri: 'https://cdn.aituber.app/c48d69a2-31a4-466c-b3db-d8c2585701d0/image-fal-1797785173188-3.jpg'
+  };
+  const vis = (c, o, ms) => { try { c.flash(o, ms); } catch (e) {} };           // kroner for et tips hos Fru Halvorsen (episoder uten stikkord)
 
   const m = location.pathname.match(/\/ep(\d)\//);
   const EP = m ? +m[1] : 1;
@@ -96,15 +103,17 @@
         c.send(msg.to, { type: 'msg', h: 'Du fikk noe i pungen', p: `Fra ${p.role}: ${mm} merker, ${kk} kr.` });
         return ferdig();
       }
-      case 'kaffe': if (u && u.m > 0) { u.m--; } return ferdig();
+      case 'kaffe': if (u && u.m > 0) { u.m--; vis(c, { who: 'Fru Halvorsen', h: 'En kopp kaffeerstatning', p: `${p.role} tar seg en kopp. Ett merke på disken.`, img: IMG.kaffe }, 4000); } return ferdig();
       case 'kjoptips': {
         if (!u) return;
         if (u.tips) return svar('Fru Halvorsen', u.tips);
         if (u.kr < TIPS_PRIS) return svar('Fru Halvorsen', `«Fem kroner på disken først, vennen.» Du har ${u.kr} kr.`);
         u.kr -= TIPS_PRIS; u.tips = tips(G); logg(G, `${p.role} kjøpte et tips hos Fru Halvorsen.`);
-        svar('Fru Halvorsen hvisker', u.tips); return ferdig();
+        svar('Fru Halvorsen hvisker', u.tips); vis(c, { who: 'Fru Halvorsen', h: 'En lapp under disken', p: `${p.role} har kjøpt et tips.`, img: IMG.lapp }, 5000); return ferdig();
       }
-      case 'radio': R.brukt += Math.max(0, Math.min(3600, +msg.sek || 0)); return ferdig();
+      case 'radio': R.brukt += Math.max(0, Math.min(3600, +msg.sek || 0));
+        if (R.brukt >= R.grense && !R.tomVarslet) { R.tomVarslet = true; logg(G, 'Radiobatteriet er flatt.'); vis(c, { who: 'London', h: 'Batteriet er flatt', p: 'Radiotiden er brukt opp i kveld. Figurene svarer skriftlig. Støtt spillet på Ko-fi for en radiokode.', img: IMG.flatt }, 9000); }
+        return ferdig();
       case 'tekst': R.tekst++; return ferdig();
       case 'kode': {
         const k = String(msg.kode || '').toUpperCase().trim();
@@ -112,7 +121,7 @@
         if (R.koder.includes(k)) return svar('Radiokode', 'Koden er allerede brukt i kveld.');
         R.koder.push(k); R.grense += PAAFYLL_SEK; R.tekst = Math.max(0, R.tekst - 50);
         logg(G, `Radiobatteriet ladet: +${PAAFYLL_SEK / 60} min radiotid.`);
-        try { c.flash({ who: 'London', h: 'Nytt batteri levert', p: `Takk for støtten! ${PAAFYLL_SEK / 60} minutter ekstra radiotid.` }, 6000); } catch (e) {}
+        R.tomVarslet = false; vis(c, { who: 'London', h: 'Nytt batteri levert', p: `Takk for støtten! ${PAAFYLL_SEK / 60} minutter ekstra radiotid.`, img: IMG.batteri }, 7000);
         return ferdig();
       }
     }
