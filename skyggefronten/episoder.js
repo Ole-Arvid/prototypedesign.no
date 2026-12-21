@@ -18,7 +18,8 @@
       d: 'Radioene er levert inn, men én står murt inn i veggen. Fang BBC når London sender, sjekk ryktene som går i byen, og trykk det første nummeret av den illegale avisa før morgenen.' },
     { id: 'g2', se: 2, n: 2, dato: '1943-07', t: 'Herøya', s: 'Skien og Porsgrunn · juli 1943', tv: 'g2/tv.html', mob: 'g2/index.html', ik: 'fly',
       d: 'Natta etter at amerikanske fly bombet fabrikken på Herøya. BBC, NS og ryktene forteller hver sin historie. Hør vitnene, sjekk ryktene og få ut en ekstrautgave av Dagsnytt før kirkeklokkene ringer – og velg hva som skal stå på forsiden.' },
-    { id: 'g3', se: 2, n: 3, dato: '1944', t: 'Episode 3', s: 'Grenland · 1944', ik: 'avis', kommer: true, d: 'Kommer.' },
+    { id: 'g3', se: 2, n: 3, dato: '1944-06', t: 'Parolen', s: 'Skien og Gjerpen · forsommeren 1944', tv: 'g3/tv.html', mob: 'g3/index.html', ik: 'avis', b: BILDE_G1,
+      d: 'NS kaller unge menn født i 1921, 1922 og 1923 inn til registrering. Hjemmefronten sier: ikke møt. Snakk med de unge, sjekk ryktene og få parolen ut på løpesedler før arbeidskontoret åpner.' },
     { id: 'g4', se: 2, n: 4, dato: '1945-05', t: 'Siste illegale nummer', s: 'Grenland · mai 1945', ik: 'avis', kommer: true, d: 'Kommer.' }
   ];
   const SERIER = { 1: { t: 'Serie 1 · Sabotasje', s: 'Oslo 1944–45' }, 2: { t: 'Serie 2 · Ordet er et våpen', s: 'Grenland 1941–45' } };
