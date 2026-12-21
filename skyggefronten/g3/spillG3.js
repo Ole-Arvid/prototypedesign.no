@@ -28,11 +28,13 @@ window.SF = (function () {
     g22: { n: 'Fabrikkgutten', t: 'Kameratene sier det står telt og ei hytte innover i skogen, og at folk på bygda kommer med mat.', k: 'Oppdiktet figur · Store norske leksikon, «gutta på skauen»' },
     g23: { n: 'Gårdsgutten', t: 'Far sier det bare er noen uker med spadearbeid. Men hvorfor sier Hjemmefronten nei, da?', k: 'Oppdiktet figur · Lokalhistoriewiki, «Arbeidstjenesten» (4–8 uker)' }
   };
-  /* Folkemunne natta før registreringen, forsommeren 1944. s = sant eller ikke. */
+  /* Folkemunne natt til mandag 22. mai 1944, natta før registreringen i Skien. s = sant eller ikke. */
   const RYKTER = [
     { t: 'Alle som registrerer seg, blir sendt rett til østfronten!', s: false, f: 'Ikke bekreftet. Hjemmefronten fryktet at registreringen var første steg mot å mobilisere 75 000 unge til tysk krigstjeneste. Avisa bør skrive det som en frykt, ikke som et faktum.', k: 'Store norske leksikon, «gutta på skauen»' },
     { t: 'Det gjelder alle gutter født i 1921, 1922 og 1923.', s: true, f: 'Stemmer: innkallingen gjaldt årsklassene 1921, 1922 og 1923.', k: 'Store norske leksikon, «gutta på skauen»' },
-    { t: 'De skal møte på arbeidskontoret og registrere seg.', s: true, f: 'Stemmer: NS kalte dem inn til registrering for arbeidstjeneste ved de lokale arbeidskontorene.', k: 'Store norske leksikon, «gutta på skauen»' },
+    { t: 'De skal møte på arbeidskontoret og registrere seg.', s: true, f: 'Stemmer: arbeidskontoret for Skien, Gjerpen og Solum tar imot fra mandag 22. til lørdag 27. mai, kl. 9–15. Å la være å møte er straffbart.', k: 'Porsgrunns Dagblad 20.5.1944, s. 2 (annonse)' },
+    { t: 'Er du A til D, må du møte alt i morgen tidlig.', s: true, f: 'Stemmer: etternavn på A–D møter mandag 22. mai, E–H tirsdag, og så videre til T–Å lørdag 27. mai.', k: 'Porsgrunns Dagblad 20.5.1944, s. 2 (annonse)' },
+    { t: 'De som blir tatt ut, sendes bort i et halvt år.', s: true, f: 'Stemmer: de kan bli overført til jordbruk, skogbruk, bygg og anlegg eller viktige bedrifter i 6 måneder.', k: 'Porsgrunns Dagblad 19. og 20.5.1944' },
     { t: 'Folk på bygda skaffer mat til gutta i skogen.', s: true, f: 'Stemmer: lokale grupper skaffet telt, hytter, avsidesliggende gårder og mat.', k: 'Store norske leksikon, «gutta på skauen»' },
     { t: 'Arbeidstjenesten varer i flere år.', s: false, f: 'Arbeidstjenesten (AT) varte vanligvis fire til åtte uker.', k: 'Lokalhistoriewiki, «Arbeidstjenesten»' },
     { t: 'I AT må alle hilse «Heil og sæl».', s: true, f: 'Stemmer: NS-hilsenen «Heil og sæl» var påbudt i Arbeidstjenesten.', k: 'Lokalhistoriewiki, «Arbeidstjenesten»' },

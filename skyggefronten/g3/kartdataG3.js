@@ -1,4 +1,4 @@
-/* Skyggefronten · Grenland 3 «Parolen» · Skien og Gjerpen, forsommeren 1944. Samme brett som Grenland 1.
+/* Skyggefronten · Grenland 3 «Parolen» · Skien og Gjerpen, mai 1944. Samme brett som Grenland 1.
    Stedene står på sine virkelige plasser på «Kart over Skien» 1900 (Kartverket, Bratsberg amt nr 29).
    Bykjernen er forstørret (kartet er strukket mot sentrum) så navnene får plass. Gjerpen og Skien stasjon ligger nord for bykjernen. */
 window.KART={"nodes":{
@@ -10,7 +10,7 @@ window.KART={"nodes":{
 "KIR":{"n":"Skien kirke","x":751,"y":439,"z":"g","m":"Presten"},
 "HOY":{"n":"Høyers Hotel","x":1120,"y":781,"z":"y","m":"Start: Redaktøren"},
 "TOR":{"n":"Torget","x":804,"y":681,"z":"y","m":"Start: Kontaktmannen · Fru Halvorsens kiosk"},
-"RAD":{"n":"Rådhuset","x":1060,"y":704,"z":"r","m":"Arbeidskontoret · registreringen"},
+"RAD":{"n":"Rådhuset","x":1060,"y":704,"z":"r","m":"NS-ordføreren"},
 "POL":{"n":"Politikammeret","x":951,"y":620,"z":"r","m":"Radioene lagres her · peilebilen starter"},
 "FES":{"n":"Festiviteten","x":810,"y":516,"z":"r","m":"Hirden"},
 "TEL":{"n":"Telegrafen","x":1104,"y":562,"z":"y","m":"Start: Telefondamen"},
