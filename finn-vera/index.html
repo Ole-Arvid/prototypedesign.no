@@ -58,6 +58,10 @@ button:disabled{opacity:.45}
 #heat{position:absolute;left:14px;right:14px;bottom:82px;height:34px;border-radius:999px;background:rgba(255,255,255,.88);overflow:hidden}
 #heatFill{height:100%;width:0;background:linear-gradient(90deg,#7fd3ff,#ffd23f,#ff4d4d);transition:width .3s}
 #heatTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#bubble.alarm{border-color:#e02020;background:#fff0f0;color:#b00000;font-size:24px}
+#bubble.alarm::after{border-right-color:#e02020}
+#map{position:absolute;top:64px;right:10px;width:120px;height:120px;border-radius:14px;background:rgba(255,255,255,.88);border:2px solid #fff;display:none}
+#heat.out #heatFill{background:#e02020}
 #bottom{position:absolute;bottom:14px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 #bottom button{min-height:48px;padding:8px 16px;font-size:17px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -111,7 +115,7 @@ button:disabled{opacity:.45}
       <h2>🏠 Inne – snu deg rundt</h2>
       <p>Vennene gjemmer seg rundt deg. Hold mobilen opp og snu deg sakte. Pilen, varm/kald-måleren og Anya viser vei. Se rett på en venn, så dukker hen opp!</p>
       <h2>🌳 Ute – skattejakt</h2>
-      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
+      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Spillområdet:</b> Mobilen lager et kart-rutenett (grønn firkant oppe til høyre) rundt gjemmestedene og der du startet, med 15 meter ekstra. Går barnet utenfor, sier Anya «Oi! Nå går vi feil vei. Snu!», og fortsetter det, kommer en sterk beskjed: «STOPP! Snu med en gang!» med alarm og vibrasjon. Pilen peker da tilbake.<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
       <h2>Anya hjelper</h2>
       <p>Anya sier «høyre», «venstre» og «rett frem». Snur du feil vei, sier hun ifra – fin trening på høyre og venstre! Noen ganger ber hun deg rope på vennen. Rop høyt, så svarer vennen – lytt hvor lyden kommer fra (best med hodetelefoner).</p>
       <h2>Tips</h2>
@@ -122,6 +126,7 @@ button:disabled{opacity:.45}
 
   <div id="hud">
     <div id="top"><span class="pill" id="count"></span><button id="bQuit" class="alt" style="padding:6px 16px;min-height:44px;font-size:16px">Avslutt</button></div>
+    <canvas id="map" width="240" height="240" aria-label="Kart over spillområdet"></canvas>
     <svg id="arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 56 L64 56 L64 94 L36 94 L36 56 L12 56 Z" fill="#3cc46e" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
     <div id="bubble">Hei! Jeg er Anya!</div>
     <svg id="anya" viewBox="0 0 120 150" aria-hidden="true"><g class="body">
@@ -450,7 +455,13 @@ function setHeat(h, txt) {
   $('heatFill').style.width = (h * 100) + '%';
   $('heatTxt').textContent = txt ?? (h > .85 ? 'Kokvarmt! 🔥' : h > .6 ? 'Varmt!' : h > .3 ? 'Lunkent' : 'Kaldt 🥶');
 }
-function anya(text, shout = false) { speak(text, ANYA_VOICE, true, shout); }
+function anya(text, shout = false) { $('bubble').classList.remove('alarm'); speak(text, ANYA_VOICE, true, shout); }
+function anyaAlarm(text) {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  speak(text, { pitch: 1.6, rate: 1.05 }, true, true); $('bubble').classList.add('alarm');
+  [0, .35, .7].forEach(t => { osc('square', 880, [[.15, 880]], .16, .35, 4000, 0, 0, t); osc('square', 660, [[.15, 660]], .16, .35, 4000, 0, 0, t + .17); });
+  buzz([300, 100, 300, 100, 300]);
+}
 const album = () => new Set(store.get('fv-album', []));
 function addAlbum(id) { const a = album(); a.add(id); store.set('fv-album', [...a]); }
 
@@ -594,9 +605,9 @@ function openUte() {
     show('uteStart');
   } else openSetup();
 }
-let measuring = null, setupHidden = {};
+let measuring = null, setupHidden = {}, setupStart = null;
 function openSetup() {
-  show('uteSetup'); startGps(); setupHidden = {};
+  show('uteSetup'); startGps(); setupHidden = {}; setupStart = null;
   $('hideList').innerHTML = CHARS.map(ch => `<div class="item">${portrait(ch.id)}<div><b>${ch.name}</b><span id="st-${ch.id}">Ikke gjemt</span></div><button id="hb-${ch.id}" class="green">📍 Gjem her</button></div>`).join('');
   CHARS.forEach(ch => $('hb-' + ch.id).onclick = () => measure(ch));
   $('bStartHunt').disabled = true;
@@ -624,10 +635,62 @@ function measure(ch) {
   }, 250);
 }
 function onGps() {
+  if ($('uteSetup').classList.contains('on') && gps && !setupStart && gps.acc < 30) setupStart = { lat: gps.lat, lon: gps.lon };
   if ($('uteSetup').classList.contains('on') && gps) $('gpsInfo').textContent = `GPS-nøyaktighet nå: ±${Math.round(gps.acc)} m` + (gps.acc > 20 ? ' (vent litt, eller gå mer ut i det åpne)' : ' 👍');
+}
+// Spillområde (kart-grid): rute rundt gjemmestedene + der den voksne startet, med 15 m margin
+const toXY = (a, p) => [(p.lon - a.lon0) * Math.cos(a.lat0 * DEG) * 111320, (p.lat - a.lat0) * 110540];
+function makeArea(pts) {
+  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length, lon0 = pts.reduce((s, p) => s + p.lon, 0) / pts.length, a = { lat0, lon0 };
+  const xy = pts.map(p => toXY(a, p)), M = 15;
+  let x0 = Math.min(...xy.map(q => q[0])) - M, x1 = Math.max(...xy.map(q => q[0])) + M, y0 = Math.min(...xy.map(q => q[1])) - M, y1 = Math.max(...xy.map(q => q[1])) + M;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hw = Math.max(15, (x1 - x0) / 2), hh = Math.max(15, (y1 - y0) / 2);
+  return { lat0, lon0, x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh };
+}
+function areaCenter(a) { const cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2; return { lat: a.lat0 + cy / 110540, lon: a.lon0 + cx / (Math.cos(a.lat0 * DEG) * 111320) }; }
+let outState = 0, outWarnAt = 0, outStrong = 0;
+function drawMap(h) {
+  const cv = $('map'), a = hunt?.area; if (!a) return;
+  const x = cv.getContext('2d'), W = cv.width, pad = 16, span = Math.max(a.x1 - a.x0, a.y1 - a.y0) + 20, sc = (W - 2 * pad) / span;
+  const cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2, P = (px, py) => [W / 2 + (px - cx) * sc, W / 2 - (py - cy) * sc];
+  x.clearRect(0, 0, W, W);
+  x.strokeStyle = 'rgba(58,16,48,.15)'; x.lineWidth = 1;
+  for (let g = Math.floor((cx - span / 2) / 10) * 10; g < cx + span / 2; g += 10) { const [p] = P(g, 0); x.beginPath(); x.moveTo(p, 0); x.lineTo(p, W); x.stroke(); }
+  for (let g = Math.floor((cy - span / 2) / 10) * 10; g < cy + span / 2; g += 10) { const [, p] = P(0, g); x.beginPath(); x.moveTo(0, p); x.lineTo(W, p); x.stroke(); }
+  const [ax, ay] = P(a.x0, a.y1), [bx, by] = P(a.x1, a.y0);
+  x.fillStyle = 'rgba(60,196,110,.18)'; x.fillRect(ax, ay, bx - ax, by - ay);
+  x.strokeStyle = outState ? '#e02020' : '#23864a'; x.lineWidth = 5; x.strokeRect(ax, ay, bx - ax, by - ay);
+  chars.forEach(c => { if (!c.userData.found) return; const [fx, fy] = P(...toXY(a, c.userData.tg)); x.fillStyle = '#ff6fb5'; x.beginPath(); x.arc(fx, fy, 7, 0, 7); x.fill(); });
+  if (gps) {
+    let [px, py] = P(...toXY(a, gps)); px = Math.max(8, Math.min(W - 8, px)); py = Math.max(8, Math.min(W - 8, py));
+    x.save(); x.translate(px, py); x.rotate(h * DEG); x.fillStyle = 'rgba(47,127,216,.35)'; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 30, -Math.PI / 2 - .5, -Math.PI / 2 + .5); x.fill(); x.restore();
+    x.fillStyle = '#2f7fd8'; x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(px, py, 9, 0, 7); x.fill(); x.stroke();
+  }
+  x.fillStyle = '#3a1030'; x.font = '800 20px sans-serif'; x.fillText('N', W / 2 - 7, 20);
+}
+// Anya passer på at barnet holder seg i spillområdet
+function checkArea(now, h) {
+  const a = hunt?.area; if (!a || !gps) return false;
+  const [px, py] = toXY(a, gps), out = Math.max(a.x0 - px, px - a.x1, a.y0 - py, py - a.y1, 0);
+  const thr = Math.max(3, Math.min(gps.acc, 15) * .5);
+  if (out > thr) {
+    if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!'); }
+    else if (now - outWarnAt > 7000) {
+      outState = 2; outWarnAt = now; outStrong++; busyUntil = now + 5000;
+      anyaAlarm(outStrong >= 3 ? 'STOPP! Stå stille og rop på en voksen!' : rnd(['STOPP! Snu med en gang! Gå tilbake!', 'Nei! Ikke lenger! Snu NÅ og gå tilbake!']));
+    }
+    const c = areaCenter(a), db = distBearing(gps, c);
+    $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
+    $('heat').classList.add('out'); setHeat(1, '⛔ Utenfor spillområdet – snu!');
+    return true;
+  }
+  if (outState) { outState = 0; $('heat').classList.remove('out'); busyUntil = now + 3000; nextAnya = now + 4000; anya('Bra! Nå er vi inne i spillområdet igjen.'); }
+  return false;
 }
 function startHunt(fromSaved) {
   if (!fromSaved) hunt = { targets: CHARS.filter(ch => setupHidden[ch.id]).map(ch => ({ id: ch.id, ...setupHidden[ch.id], found: false })) };
+  if (!hunt.area) hunt.area = makeArea([...hunt.targets, ...(setupStart && !fromSaved ? [setupStart] : [])]);
+  outState = 0; $('heat').classList.remove('out'); $('map').style.display = 'block';
   store.set('fv-hunt', hunt);
   mode = 'ute'; clearChars(); show('hud'); startCamera(); startGps();
   $('bRehide').style.display = 'none'; $('arrow').style.display = 'block';
@@ -645,7 +708,8 @@ function renderUte() {
   if (foundN < total) {
     if (!gps) setHeat(0, 'Venter på GPS …');
     else {
-      const h = heading();
+      const h = heading(); drawMap(h);
+      if (checkArea(now, h)) { chars.forEach(c => { if (!c.userData.found) c.visible = false; }); chars.forEach(c => animateChar(c, time, dt)); renderer.render(scene, camera); return; }
       const t = nearestTarget(c => { const db = distBearing(gps, c.userData.tg); return { score: db.d, d: db.d, br: db.br, diff: norm(db.br - h) }; });
       if (t) {
         const nearR = Math.max(8, Math.min(gps.acc, 15));
@@ -682,7 +746,7 @@ function openAlbum() {
 }
 
 /* ---------- Knapper ---------- */
-function toStart() { renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+function toStart() { $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
 $('bInne').onclick = () => { speak(' '); startInne(); };
 $('bUte').onclick = () => { speak(' '); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
