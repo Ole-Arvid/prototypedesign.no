@@ -248,14 +248,21 @@ async function lensSend(txt){txt=txt.trim().slice(0,500);if(!txt)return;lensMsg=
    onMessage:p=>{if((p.role||p.source)==='user')return;const t=(p.message||'').trim();if(!t)return;lensWaiting=false;lensAdd('a',t);lensShare('a',t)},
    onDisconnect:()=>{LC=null},onError:()=>lensErr()})}
   LC.sendUserMessage(txt)}catch(e){LC=null;lensErr()}}
-async function lensVoice(){if(LV){const v=LV;LV=null;LVstate='';try{await v.endSession()}catch(e){}lensDraw();return}
- lensMsg='';try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop())}catch(e){lensErr('Mikrofonen er ikke tillatt. Tillat mikrofon i nettleseren, eller skriv spørsmålet.');return}
+async function lensVoice(){if(LV){const v=LV;LV=null;LVstate='';try{LVvakt&&LVvakt()}catch(e){}try{await v.endSession()}catch(e){}lensDraw();return}
+ lensMsg='';let ms=null;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){lensErr('Mikrofonen er ikke tillatt. Tillat mikrofon i nettleseren, eller skriv spørsmålet.');return}
  if(LC){try{LC.endSession()}catch(e){}LC=null}
  LVstate='kobler';LV={endSession(){}};lensDraw();
+ /* dvale: samtalen legges på etter 5 s stillhet (samme som Skyggefronten), og alltid etter 3 min (makstak). Lytter på mikrofonen lokalt, så den ikke legger på midt i en setning */
+ const STILLE_MS=5000,MAKS_MS=180000;const start=Date.now();let sist=Date.now(),snakker=false,venter=false,iv=null,ac=null;
+ const stopp=()=>{clearInterval(iv);iv=null;try{ac&&ac.close()}catch(e){}try{ms&&ms.getTracks().forEach(t=>t.stop())}catch(e){}LVvakt=null};LVvakt=stopp;
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(ms).connect(an);const b=new Uint8Array(an.fftSize);
+  iv=setInterval(()=>{an.getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));if(m>18)sist=Date.now();
+   const grense=venter?20000:STILLE_MS;if(LV&&LV.endSession&&((!snakker&&Date.now()-sist>grense)||Date.now()-start>MAKS_MS)){const v=LV;LV=null;LVstate='';stopp();try{v.endSession()}catch(e){}lensDraw()}},150)}catch(e){}
  try{const EL=await lensLib();const conv=await EL.Conversation.startSession({agentId:LENS.id,connectionType:'webrtc',dynamicVariables:lensVars(),
-   onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';const t=(p.message||'').trim();if(!t)return;lensAdd(r,t,r==='u'?S.team:'');lensShare(r,t)},
-   onModeChange:m=>{LVmode=m&&m.mode||'';lensDraw()},onDisconnect:()=>{LV=null;LVstate='';lensDraw()},onError:()=>lensErr()});
-  if(!LV){try{conv.endSession()}catch(e){}return}LV=conv;LVstate='';lensDraw()}catch(e){LV=null;LVstate='';lensErr()}}
+   onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';venter=r==='u';sist=Date.now();const t=(p.message||'').trim();if(!t)return;lensAdd(r,t,r==='u'?S.team:'');lensShare(r,t)},
+   onModeChange:m=>{LVmode=m&&m.mode||'';snakker=LVmode==='speaking';if(snakker)venter=false;sist=Date.now();lensDraw()},onDisconnect:()=>{stopp();LV=null;LVstate='';lensDraw()},onError:()=>{stopp();lensErr()}});
+  if(!LV){stopp();try{conv.endSession()}catch(e){}return}LV=conv;LVstate='';sist=Date.now();lensDraw()}catch(e){stopp();LV=null;LVstate='';lensErr()}}
+let LVvakt=null;
 document.addEventListener('click',e=>{if(e.target.closest('#lensmic'))lensVoice()});
 document.addEventListener('submit',e=>{if(e.target.id==='lensf'){e.preventDefault();e.stopImmediatePropagation();const i=$('lensin');const t=i.value;i.value='';lensSend(t);i.focus()}},true);
 const KOBLE=new URLSearchParams(location.search).has('koble');
