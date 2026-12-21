@@ -51,7 +51,7 @@ const MELD={ep1:['Tante Ragna har fått brev fra Bergen.','Det blir regn i morge
  ep5:['Syrinene blomstrer snart.','Onkel Per har funnet flagget.','Bakeren har fått hvetemel.','Våren kommer tidlig i år.','Kirkeklokkene skal ringe i morgen.'],
  ep4:['Måkene sover på Hovedøya.','Onkel Karl har kjøpt ny garnrull.','Fyrlykten blinker tre ganger.','Det er glatt på brygga i kveld.','Sjøen er stille som speil.'],
  g2:['Fabrikken har stengt for i dag.','Fergen går ikke i natt.','Bestemor har fått nye briller.','Det blir regn over fjorden.','BBC: Amerikanske fly har angrepet Herøya.'],
- g3:['Sauene er sluppet på beite.','Onkel har kjøpt ny sag.','Bestefar går tidlig til skogs.','Det blir tørt i morgen.','BBC: De allierte er i land i Normandie.'],
+ g3:['Sauene er sluppet på beite.','Onkel har kjøpt ny sag.','Bestefar går tidlig til skogs.','Det blir tørt i morgen.','BBC: De allierte har tatt Cassino.'],
  g1:['Kirkeklokkene i Skien ringer i morgen.','Tante Ingrid har strikket ferdig.','Elva går stri etter regnet.','Bakeren har fått rugmel igjen.','Kongen hilser alle hjemme i Norge.'],
  ep3:['Liten fugl flyr over vannet.','Snøen ligger dyp på fjellet.','Losen har sko med lange snører.','Båten ligger klar ved bryggen.','Det er stille i skogen i natt.']}[EP]||[];
 let tick=null;
