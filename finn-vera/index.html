@@ -54,11 +54,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d0a1a;font-family:'B
     <h1 style="font-size:34px;text-align:center;width:100%">Slik spiller du</h1>
     <div class="guide">
       <h2>1. Voksen gjemmer Vera</h2>
-      <p>Trykk <b>Start AR-gjemsel</b>. Pek mobilen litt ned mot gulvet og beveg den sakte fra side til side i noen sekunder. Da finner mobilen gulvet, og Vera dukker opp der du sikter. Flytt sikte til riktig sted og trykk <b>📍 Gjem her</b> (eller trykk på skjermen). Veraene du har gjemt, blir stående synlige til du trykker <b>Ferdig gjemt</b>. Du kan gjemme opptil 8.</p>
+      <p>Trykk <b>Start AR-gjemsel</b>. Pek mobilen litt ned mot gulvet og beveg den sakte fra side til side i noen sekunder. Da finner mobilen gulvet, og Vera dukker opp der du sikter. Flytt sikte til riktig sted og trykk <b>📍 Gjem her</b>. Når stedet er godkjent, blir måleren grønn med «✅ Vera er gjemt!», Vera forsvinner og varm/kald-måleren starter. Vil du gjemme flere, trykk <b>＋ Gjem en til</b> før du gir mobilen videre.</p>
       <h2>2. Flytte en Vera</h2>
-      <p>Satt hun feil? Trykk <b>↩ Angre</b>, så forsvinner den siste Veraen. Sikt på et nytt sted og trykk <b>📍 Gjem her</b>.</p>
+      <p>Satt hun feil? Trykk <b>🔁 Gjem på nytt</b> og gjem henne et annet sted. Finner mobilen ikke gulvet (f.eks. i et mørkt rom), setter den Vera på gulvet ca. 1 meter foran deg etter noen sekunder.</p>
       <h2>3. Gi mobilen til barnet</h2>
-      <p>Trykk <b>Ferdig gjemt</b>. Vera blir usynlig. Barnet går rundt og ser gjennom kameraet. Varme-måleren og pipelyden blir sterkere jo nærmere barnet kommer. Gå helt bort (ca. 1 meter) og se rett på henne – da sier hun «Fant meg!» og blåser i snabelen.</p>
+      <p>Barnet går rundt og ser gjennom kameraet. Varme-måleren og pipelyden blir sterkere jo nærmere barnet kommer. Gå helt bort (ca. 1 meter) og se rett på henne – da sier hun «Fant meg!» og blåser i snabelen.</p>
       <h2>4. Nytt spill</h2>
       <p>Når alle er funnet, trykk <b>🔁 Gjem på nytt</b>. AR-en fortsetter, og den voksne kan gjemme Vera på nye steder. Midt i en runde kan den voksne også trykke <b>🔁 Gjem på nytt</b> nederst for å starte gjemmingen på nytt.</p>
       <h2>Gode gjemmesteder</h2>
@@ -82,6 +82,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d0a1a;font-family:'B
       <button id="btnUndo" class="alt" style="display:none">↩ Angre</button>
       <button id="btnPlace" style="display:none">📍 Gjem her</button>
       <button id="btnDone" style="display:none">Ferdig gjemt</button>
+      <button id="btnMore" class="alt" style="display:none">＋ Gjem en til</button>
       <button id="btnRehide" class="alt" style="display:none">🔁 Gjem på nytt</button>
     </div>
   </div>
@@ -216,6 +217,7 @@ let elephants = [], mode = null, phase = null, foundN = 0, heat = 0, nextBeep = 
 const clock = new THREE.Clock();
 function updateCount() { $('count').textContent = `🐘 ${foundN} / ${elephants.length}`; }
 function setHeat(h) {
+  if (performance.now() < verifyUntil) return;
   heat = h; $('heatFill').style.width = (h * 100) + '%';
   $('heatTxt').textContent = h > .85 ? 'Kokvarmt! 🔥' : h > .6 ? 'Varmt!' : h > .3 ? 'Lunkent' : 'Kaldt 🥶';
 }
@@ -226,7 +228,7 @@ function hintTick(now) {
 function onFound(el, cameraPos) {
   const u = el.userData; u.found = true; el.visible = true;
   el.lookAt(cameraPos.x, el.position.y, cameraPos.z);
-  foundN++; updateCount(); speak('Fant meg!'); buzz(80);
+  foundN++; updateCount(); $('btnMore').style.display = 'none'; speak('Fant meg!'); buzz(80);
   setTimeout(() => { u.smile = .001; u.jump = 0; trumpet(); buzz([200, 80, 300]); }, 900);
   say(foundN < elephants.length ? `Fant deg! 🐘 Bare ${elephants.length - foundN} igjen` : 'Du fant alle!');
   if (foundN >= elephants.length) setTimeout(win, 2200);
@@ -240,7 +242,7 @@ function clearElephants() { elephants.forEach(e => { e.userData.anchor?.delete?.
 function showHud() { $('start').style.display = 'none'; $('win').style.display = 'none'; $('hud').style.display = 'block'; }
 
 /* ================= AR-modus (WebXR) ================= */
-let session, hitSource, xrRefSpace, lastHit = null, hitSeen = 0, ghost = null;
+let session, hitSource, hitAny, xrRefSpace, lastHit = null, hitSeen = 0, ghost = null, noHitSince = 0, fallback = false, verifyUntil = 0;
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), dir = new THREE.Vector3();
 const tPos = new THREE.Vector3(), tQuat = new THREE.Quaternion(), tScl = new THREE.Vector3(), tmpM = new THREE.Matrix4();
 // Sikte: tydelig ring + prikk som legger seg flatt på gulv/bord
@@ -248,7 +250,7 @@ const reticle = new THREE.Group();
 reticle.add(new THREE.Mesh(new THREE.RingGeometry(.09, .12, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff3fa0 })));
 reticle.add(new THREE.Mesh(new THREE.CircleGeometry(.025, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff })));
 reticle.visible = false; scene.add(reticle);
-['btnDone', 'btnQuit', 'btnAgain', 'btnUndo', 'btnRehide', 'btnHome', 'btnPlace'].forEach(id => $(id)?.addEventListener('beforexrselect', e => e.preventDefault()));
+['btnDone', 'btnQuit', 'btnAgain', 'btnUndo', 'btnRehide', 'btnHome', 'btnPlace', 'btnMore'].forEach(id => $(id)?.addEventListener('beforexrselect', e => e.preventDefault()));
 
 async function startXR() {
   audio();
@@ -265,41 +267,59 @@ async function startXR() {
   xrRefSpace = renderer.xr.getReferenceSpace();
   const viewer = await session.requestReferenceSpace('viewer');
   // Bare ekte flater (gulv/bord) gir mer nøyaktig plassering enn løse punkter
-  try { hitSource = await session.requestHitTestSource({ space: viewer, entityTypes: ['plane'] }); }
-  catch (e) { hitSource = await session.requestHitTestSource({ space: viewer }); }
+  try { hitSource = await session.requestHitTestSource({ space: viewer, entityTypes: ['plane'] }); } catch (e) { hitSource = null; }
+  try { hitAny = await session.requestHitTestSource({ space: viewer, entityTypes: ['plane', 'point'] }); } catch (e) { hitAny = await session.requestHitTestSource({ space: viewer }); }
+  noHitSince = performance.now();
   session.addEventListener('select', placeHere);
-  session.addEventListener('end', () => { hitSource = null; session = null; renderer.xr.enabled = false; if (ghost) { scene.remove(ghost); ghost = null; } backToStart(); });
+  session.addEventListener('end', () => { hitSource = hitAny = null; session = null; renderer.xr.enabled = false; if (ghost) { scene.remove(ghost); ghost = null; } backToStart(); });
   if (!ghost) { ghost = makeElephant(COLORS[0]); ghost.scale.setScalar(.17); ghost.visible = false; scene.add(ghost); }
   showHud(); phase = 'hide'; updateCount(); hideButtons();
   say('Voksen: beveg mobilen sakte mot gulvet til Vera står der. Trykk så «📍 Gjem her».');
   renderer.setAnimationLoop(renderXR);
 }
-function hideButtons() { ['btnDone', 'btnUndo', 'btnRehide'].forEach(i => $(i).style.display = 'none'); $('btnPlace').style.display = phase === 'hide' ? 'inline-block' : 'none'; }
+function hideButtons() { ['btnDone', 'btnUndo', 'btnRehide', 'btnMore'].forEach(i => $(i).style.display = 'none'); $('btnPlace').style.display = phase === 'hide' ? 'inline-block' : 'none'; }
 function placeHere() {
   if (phase !== 'hide') return;
   if (!reticle.visible || hitSeen < 6) { say('Finner ikke gulvet ennå – beveg mobilen sakte fra side til side, og pek litt ned.'); buzz(30); return; }
-  if (elephants.length >= 8) { say('Maks 8 Veraer. Trykk «Ferdig gjemt».'); return; }
+  if (elephants.length >= 8) { say('Maks 8 Veraer.'); return; }
   const el = makeElephant(COLORS[elephants.length % COLORS.length]);
   el.scale.setScalar(.17); el.position.copy(reticle.position); el.userData.base = el.position.y;
   renderer.xr.getCamera().getWorldPosition(v1); el.lookAt(v1.x, el.position.y, v1.z);
-  scene.add(el); elephants.push(el); trumpetSoft(); buzz(50);
-  // Anker: ARCore holder Vera fast på stedet selv om kartet over rommet justeres
-  if (lastHit?.createAnchor) lastHit.createAnchor().then(a => { if (elephants.includes(el)) el.userData.anchor = a; else a.delete?.(); }).catch(() => {});
-  updateCount(); $('btnDone').style.display = 'inline-block'; $('btnUndo').style.display = 'inline-block';
-  say(`Gjemt ${elephants.length}! Flytt sikte og trykk «📍 Gjem her» igjen – eller «Ferdig gjemt».`);
+  scene.add(el); elephants.push(el); trumpetSoft(); buzz([60, 40, 60]);
+  if (lastHit?.createAnchor && !fallback) lastHit.createAnchor().then(a => { if (elephants.includes(el)) el.userData.anchor = a; else a.delete?.(); }).catch(() => {});
+  // Godkjent: Vera er gjemt -> varm/kald-måler dukker opp og letingen starter
+  phase = 'seek'; updateCount();
+  $('btnPlace').style.display = 'none'; $('btnUndo').style.display = 'none'; $('btnDone').style.display = 'none';
+  $('btnMore').style.display = 'inline-block'; $('btnRehide').style.display = 'inline-block';
+  verifyUntil = performance.now() + 2500; $('heat').style.display = 'block';
+  $('heatFill').style.width = '100%'; $('heatFill').style.background = '#3ccf6e'; $('heatTxt').textContent = '✅ Vera er gjemt!';
+  say(elephants.length > 1 ? `✅ ${elephants.length} Veraer er gjemt. Gi mobilen til barnet!` : '✅ Vera er gjemt! Gi mobilen til barnet.');
+  setTimeout(() => { if (phase === 'seek' && !el.userData.found) el.visible = false; }, 1500);
+  setTimeout(() => { $('heatFill').style.background = ''; if (phase === 'seek' && foundN === 0) { say('Barn: let gjennom kameraet! Følg varme-måleren.'); speak('Hvor er jeg?'); } }, 2600);
+}
+function hideMore() {
+  if (mode !== 'xr') return;
+  phase = 'hide'; $('heat').style.display = 'none'; $('btnMore').style.display = 'none'; $('btnRehide').style.display = 'none'; $('btnPlace').style.display = 'inline-block';
+  say('Voksen: sikt mot et nytt sted og trykk «📍 Gjem her».');
 }
 function trumpetSoft() { if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(400, t); o.frequency.exponentialRampToValueAtTime(800, t + .15); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .32); }
 function renderXR(t, frame) {
   const dt = clock.getDelta(), now = performance.now(), time = clock.elapsedTime;
-  if (frame && hitSource && phase === 'hide') {
-    const hits = frame.getHitTestResults(hitSource);
+  if (frame && phase === 'hide') {
+    let hits = hitSource ? frame.getHitTestResults(hitSource) : [];
+    if (!hits.length && hitAny) hits = frame.getHitTestResults(hitAny);
     if (hits.length) {
-      lastHit = hits[0];
+      fallback = false; noHitSince = now; lastHit = hits[0];
       const pose = lastHit.getPose(xrRefSpace);
       tmpM.fromArray(pose.transform.matrix).decompose(tPos, tQuat, tScl);
       if (!reticle.visible || tPos.distanceTo(reticle.position) > .5) { reticle.position.copy(tPos); reticle.quaternion.copy(tQuat); }
-      else { reticle.position.lerp(tPos, .3); reticle.quaternion.slerp(tQuat, .3); } // demper skjelving
+      else { reticle.position.lerp(tPos, .3); reticle.quaternion.slerp(tQuat, .3); }
       reticle.visible = true; hitSeen++;
+    } else if (now - noHitSince > 4000) {
+      // Reserve: finner ikke flate (mørkt rom) -> anta gulv ca. 1,2 m under mobilen, 1,3 m fremfor
+      fallback = true; lastHit = null;
+      const xc = renderer.xr.getCamera(); xc.getWorldPosition(v1); xc.getWorldDirection(dir); dir.y = 0;
+      if (dir.lengthSq() > 1e-4) { dir.normalize(); tPos.copy(v1).addScaledVector(dir, 1.3); tPos.y = v1.y - 1.2; reticle.position.lerp(tPos, reticle.visible ? .3 : 1); reticle.quaternion.identity(); reticle.visible = true; hitSeen = 99; }
     } else { reticle.visible = false; hitSeen = 0; lastHit = null; }
   } else reticle.visible = false;
   if (ghost) {
@@ -356,6 +376,9 @@ function placeGyroElephants() {
     scene.add(el); elephants.push(el);
   }
   phase = 'seek'; updateCount(); $('btnRehide').style.display = 'inline-block';
+  verifyUntil = performance.now() + 2000; $('heat').style.display = 'block';
+  $('heatFill').style.width = '100%'; $('heatFill').style.background = '#3ccf6e'; $('heatTxt').textContent = '✅ Vera har gjemt seg!';
+  setTimeout(() => { $('heatFill').style.background = ''; }, 2000);
 }
 function applyOrientation() {
   if (gotOri && ori) {
@@ -389,7 +412,7 @@ function backToStart() {
   renderer.setAnimationLoop(null); phase = null; mode = null; clearElephants();
   stream?.getTracks().forEach(t => t.stop()); stream = null; cam.style.display = 'none';
   removeEventListener('deviceorientation', onOri); gotOri = false;
-  $('hud').style.display = 'none'; ['btnUndo','btnDone','btnRehide','btnPlace'].forEach(i => $(i).style.display = 'none'); $('heat').style.display = 'none'; $('win').style.display = 'none'; $('start').style.display = 'flex';
+  $('hud').style.display = 'none'; ['btnUndo','btnDone','btnRehide','btnPlace','btnMore'].forEach(i => $(i).style.display = 'none'); $('heat').style.display = 'none'; $('win').style.display = 'none'; $('start').style.display = 'flex';
 }
 function alertBox(t) { say(t); }
 $('btnXR').onclick = () => { speak(' '); startXR(); };
@@ -401,11 +424,12 @@ $('btnDone').onclick = () => {
 };
 $('btnQuit').onclick = () => { if (session) session.end(); else backToStart(); };
 function rehide() {
-  clearElephants(); holdT = {}; $('win').style.display = 'none'; $('btnRehide').style.display = 'none'; $('btnDone').style.display = 'none'; $('btnUndo').style.display = 'none';
+  clearElephants(); holdT = {}; $('win').style.display = 'none'; $('btnRehide').style.display = 'none'; $('btnDone').style.display = 'none'; $('btnUndo').style.display = 'none'; $('btnMore').style.display = 'none';
   if (mode === 'xr') { phase = 'hide'; $('heat').style.display = 'none'; $('btnPlace').style.display = 'inline-block'; updateCount(); say('Voksen: sikt mot gulvet til Vera står der, og trykk «📍 Gjem her».'); }
   else if (mode === 'gyro') { $('heat').style.display = 'block'; placeGyroElephants(); say('Vera har gjemt seg på nye steder! Snu deg rundt.'); }
 }
 $('btnPlace').onclick = placeHere;
+$('btnMore').onclick = hideMore;
 $('btnAgain').onclick = rehide;
 $('btnRehide').onclick = rehide;
 $('btnHome').onclick = () => { if (session) session.end(); else backToStart(); };
