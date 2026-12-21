@@ -1,5 +1,5 @@
 /* Skyggefronten · Grenland 2 «Herøya» · Skien–Porsgrunn–Herøya, natt til 25. juli 1943.
-   Stedene står på sine virkelige plasser. Hovedkartet er Kartverkets historiske kart (WMS), dreid og med Porsgrunn litt forstørret.
+   Stedene står på sine virkelige plasser. Hovedkartet er Kartverkets historiske kart (WMS), dreid uten forstørring.
    Skien sentrum vises i en innfelt rute øverst til venstre («Kart over Skien» 1900). */
 window.KART={"nodes":{
 "KLO":{"n":"Klosterøya","x":468,"y":485,"z":"y","m":"Start: Trykkeren"},
@@ -8,24 +8,25 @@ window.KART={"nodes":{
 "TEL":{"n":"Telefonsentralen","x":620,"y":200,"z":"y","m":"Start: Telefondamen"},
 "SYK":{"n":"Sykehuset","x":770,"y":263,"z":"y","m":"Vitne: Sykepleiersken"},
 "SOL":{"n":"Solum","x":192,"y":343,"z":"g","m":"Mulig trykkested"},
-"MEN":{"n":"Menstad","x":1065,"y":327,"z":"g","m":"Start: Lytteren · kaia"},
-"BOL":{"n":"Bøle","x":1028,"y":234,"z":"g","m":"Mulig trykkested"},
-"BOR":{"n":"Borgestad","x":1214,"y":404,"z":"y","m":"Start: Redaktøren"},
-"POR":{"n":"Porsgrunn torg","x":1316,"y":577,"z":"y","m":"Start: Kureren"},
-"FER":{"n":"Fergestedet","x":1141,"y":645,"z":"g","m":"Vitne: Fergemannen"},
-"OSE":{"n":"Osebakken","x":1182,"y":497,"z":"g","m":"Mulig trykkested"},
-"ROL":{"n":"Roligheten","x":1104,"y":803,"z":"r","m":"Kaia · luftvern"},
-"HER":{"n":"Herøya","x":1205,"y":890,"z":"r","m":"Fabrikken · røyk"},
-"MHH":{"n":"Menighetshuset","x":1260,"y":728,"z":"y","m":"Vitne: Hydro-arbeideren · hjelpekomiteen"},
+"MEN":{"n":"Menstad","x":1077,"y":347,"z":"g","m":"Start: Lytteren · kaia"},
+"BOL":{"n":"Bøle","x":1028,"y":254,"z":"g","m":"Mulig trykkested"},
+"BOR":{"n":"Borgestad","x":1207,"y":429,"z":"y","m":"Start: Redaktøren"},
+"POR":{"n":"Porsgrunn torg","x":1346,"y":598,"z":"y","m":"Start: Kureren"},
+"FER":{"n":"Fergestedet","x":1093,"y":610,"z":"g","m":"Vitne: Fergemannen"},
+"OSE":{"n":"Osebakken","x":1191,"y":522,"z":"g","m":"Mulig trykkested"},
+"ROL":{"n":"Roligheten","x":1112,"y":766,"z":"r","m":"Kaia · luftvern"},
+"HER":{"n":"Herøya","x":1208,"y":883,"z":"r","m":"Fabrikken · røyk"},
+"MHH":{"n":"Menighetshuset","x":1247,"y":685,"z":"y","m":"Vitne: Hydro-arbeideren · hjelpekomiteen"},
 "EID":{"n":"Eidanger","x":1512,"y":704,"z":"g","m":"Mulig trykkested"},
-"GUN":{"n":"Gunneklev","x":1360,"y":815,"z":"g","m":""},
+"GUN":{"n":"Gunneklev","x":1349,"y":804,"z":"g","m":""},
 "SKJ":{"n":"Skjelsvik","x":1540,"y":897,"z":"g","m":""}},
 "drops":["KLO","SOL","MEN","BOL","OSE","GUN","SKJ"],
 "vitner":{"SYK":"syk","MHH":"hydro","FER":"ferge"},
-"luftvern":[{"n":"Roligheten-kaia","x":1089,"y":890,"ut":true},{"n":"Kasinoet","x":1313,"y":901,"ut":false},{"n":"Tollnes","x":1055,"y":452,"ut":false},{"n":"Flakvarp","x":961,"y":858,"ut":false},{"n":"Herresiden","x":1186,"y":1024,"ut":true},{"n":"Rafnes ↓","x":1022,"y":1055,"ut":false}],
+"luftvern":[{"n":"Roligheten-kaia","x":1096,"y":867,"ut":true},{"n":"Kasinoet","x":1311,"y":894,"ut":false},{"n":"Tollnes","x":1061,"y":466,"ut":false},{"n":"Flakvarp","x":973,"y":839,"ut":false},{"n":"Herresiden","x":1186,"y":1003,"ut":true},{"n":"Rafnes ↓","x":1022,"y":1055,"ut":false}],
 "gate":[["KLO","TOR"],["KLO","SOL"],["TOR","POL"],["POL","TEL"],["TOR","SYK"],["SOL","SYK"],["SYK","MEN"],["MEN","FER"],["POR","FER"],["POR","MHH"],["HER","MHH"],["MHH","GUN"],["GUN","SKJ"],["EID","SKJ"],["EID","GUN"],["BOR","MEN"]],
 "trikk":[["TOR","TEL"],["TEL","BOL"],["BOL","BOR"],["BOR","OSE"],["OSE","POR"],["POR","EID"]],
 "elv":[["KLO","MEN"],["MEN","FER"],["FER","ROL"],["ROL","HER"]],
 "bak":[["SYK","POL"],["FER","BOR"],["MHH","EID"],["HER","GUN"],["TEL","BOL"]],
 "innfelt":[30,30,700,560],
-"lupe":{"box":[30,622,588,1104],"steder":[{"n":"Fergestedet","p":[205,966]},{"n":"Menighetshuset (Østre kirke)","p":[406,732]},{"n":"← Porsgrunn torg","p":[36,780]}]}};
+"lupe":{"box":[30,622,588,1104],"steder":[{"n":"Fergestedet","p":[205,966]},{"n":"Menighetshuset (Østre kirke)","p":[406,732]},{"n":"← Porsgrunn torg","p":[36,780]}]},
+"ekte":{"BOL":[1030,289],"BOR":[1197,490],"POR":[1235,589],"FER":[1207,618],"ROL":[1153,759],"HER":[1220,834],"MHH":[1221,645],"GUN":[1306,816]}};
