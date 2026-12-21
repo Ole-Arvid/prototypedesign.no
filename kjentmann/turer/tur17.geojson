@@ -494,13 +494,17 @@
       "tittel": "⏳ Natta på Tubås, september 1720",
       "tekst": "Det er september 1720. På Tubås har amtmannen innkvartert en korporal fra Næglers kompani. Bonden vil ikke ha ham. Løytnant Klein kommer for å mekle, men det ender med at han slår bonden med stokken. Natta etter banker det på døra. Lensmann Ole Hovdejord står der med fire bønder, bevæpnet med sabler og stokker. De går rett inn i kammerset der to underoffiserer sover. «Opp, karer!» Etterpå har de to soldatene til sammen 13 sår. Dagen etter vil kapteinen arrestere lensmannen. Da sender lensmannen ut budstikka. Bøndene samler seg med våpen og marsjerer til kapteinens gård. Kapteinen har bare seks mann. Han lover det bøndene krever. På vei hjem skyter bøndene i lufta, til hån.",
       "tittel_en": "⏳ The night at Tubås, September 1720",
-      "tekst_en": "It is September 1720. At Tubås the county governor has quartered a corporal from Nægler's company. The farmer does not want him. Lieutenant Klein comes to mediate, but it ends with him striking the farmer with his stick. The next night there is a knock at the door. The sheriff Ole Hovdejord stands there with four farmers, armed with sabres and sticks. They walk straight into the room where two non-commissioned officers are asleep. «Up, lads!» Afterwards the two soldiers have 13 wounds between them. The next day the captain wants to arrest the sheriff. Then the sheriff sends out the war arrow. The farmers gather with weapons and march to the captain's farm. The captain has only six men. He promises what the farmers demand. On the way home the farmers fire into the air, in mockery."
+      "tekst_en": "It is September 1720. At Tubås the county governor has quartered a corporal from Nægler's company. The farmer does not want him. Lieutenant Klein comes to mediate, but it ends with him striking the farmer with his stick. The next night there is a knock at the door. The sheriff Ole Hovdejord stands there with four farmers, armed with sabres and sticks. They walk straight into the room where two non-commissioned officers are asleep. «Up, lads!» Afterwards the two soldiers have 13 wounds between them. The next day the captain wants to arrest the sheriff. Then the sheriff sends out the war arrow. The farmers gather with weapons and march to the captain's farm. The captain has only six men. He promises what the farmers demand. On the way home the farmers fire into the air, in mockery.",
+      "lyd": "lyd/t17-tm_1.mp3",
+      "lyd_en": "lyd/en/t17-tm_1.mp3"
      },
      {
       "tittel": "⏳ Kapteinens stue, 6. august 1722",
       "tekst": "To år har gått. 6. august 1722 får lensmannen bud fra løytnant Hegermann. Kapteinen vil snakke om et pantebrev. Lensmannen kommer alene og uten våpen. Kapteinen står i nattøy. Det tar ikke lang tid før ordene blir harde. Ifølge kapteinen skjeller lensmannen ham ut og trekker kniv. Kapteinen griper to pistoler og skyter to skudd med løst krutt rett i ansiktet hans. Lensmannen er svart av krutt og tror han er blind. Da kommer Hegermann inn og hugger med sabelen. Lensmannen forklarte senere at han fikk 13 hogg i hodet og armene, og at det fjortende tok den venstre hånda. Hånda falt på gulvet.",
       "tittel_en": "⏳ The captain's room, 6 August 1722",
-      "tekst_en": "Two years have passed. On 6 August 1722 the sheriff gets a message from Lieutenant Hegermann. The captain wants to talk about a mortgage deed. The sheriff comes alone and unarmed. The captain is in his nightclothes. It does not take long before the words get harsh. According to the captain, the sheriff curses him and draws a knife. The captain grabs two pistols and fires two shots of blank powder straight into his face. The sheriff is black with powder and thinks he is blind. Then Hegermann comes in and hacks with his sabre. The sheriff later said he got 13 blows to the head and arms, and that the fourteenth took his left hand. The hand fell to the floor."
+      "tekst_en": "Two years have passed. On 6 August 1722 the sheriff gets a message from Lieutenant Hegermann. The captain wants to talk about a mortgage deed. The sheriff comes alone and unarmed. The captain is in his nightclothes. It does not take long before the words get harsh. According to the captain, the sheriff curses him and draws a knife. The captain grabs two pistols and fires two shots of blank powder straight into his face. The sheriff is black with powder and thinks he is blind. Then Hegermann comes in and hacks with his sabre. The sheriff later said he got 13 blows to the head and arms, and that the fourteenth took his left hand. The hand fell to the floor.",
+      "lyd": "lyd/t17-tm_2.mp3",
+      "lyd_en": "lyd/en/t17-tm_2.mp3"
      },
      {
       "tittel": "Kapteinens side",
@@ -527,7 +531,9 @@
       "tekst_en": "The sheriff did not accept the verdict. He travelled to Copenhagen himself in 1723 and wrote letter after letter to the palace. According to the newspaper Telen he received the king's pardon on 25 June 1723. On 6 September the same year Captain Nægler was moved to a regiment in Smålenene, and the case with the sheriff was given as the reason. Nægler went on with his career and ended up as a lieutenant colonel. It is told that King Frederik IV called the sheriff a «bloodhound», and that he answered by showing his stump. But that is an anecdote without a reliable source. The legend in the parish says the captain cut off the hand on the drill ground here at Ryen, threw it after him and shouted: «There's your paw!» The sheriff is said to have thrust the stump into the forge of a smithy to stop the bleeding. Afterwards he got a hand of silver for feast days and one of iron for every day. The iron hand is today in the Norwegian Folk Museum."
      }
     ],
-    "poi": true
+    "poi": true,
+    "lyd": "lyd/t17-tm.mp3",
+    "lyd_en": "lyd/en/t17-tm.mp3"
    }
   },
   {
