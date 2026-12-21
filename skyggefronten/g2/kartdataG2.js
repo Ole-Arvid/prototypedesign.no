@@ -27,4 +27,5 @@ window.KART={"nodes":{
 "trikk":[["TOR","TEL"],["TEL","BOL"],["BOL","BOR"],["BOR","OSE"],["OSE","POR"],["POR","EID"]],
 "elv":[["KLO","MEN"],["MEN","FER"],["FER","ROL"],["ROL","HER"]],
 "bak":[["SYK","POL"],["FER","BOR"],["MHH","EID"],["HER","GUN"],["TEL","BOL"]],
-"innfelt":[30,30,700,560]};
+"innfelt":[30,30,700,560],
+"lupe":{"box":[30,622,588,1104],"steder":[{"n":"Fergestedet","p":[205,966]},{"n":"Menighetshuset (Østre kirke)","p":[406,732]},{"n":"← Porsgrunn torg","p":[36,780]}]}};
