@@ -115,7 +115,7 @@ button:disabled{opacity:.45}
       <h2>🏠 Inne – snu deg rundt</h2>
       <p>Vennene gjemmer seg rundt deg. Hold mobilen opp og snu deg sakte. Pilen, varm/kald-måleren og Anya viser vei. Se rett på en venn, så dukker hen opp!</p>
       <h2>🌳 Ute – skattejakt</h2>
-      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Spillområdet:</b> Mobilen lager et kart-rutenett (grønn firkant oppe til høyre) rundt gjemmestedene og der du startet, med 15 meter ekstra. Går barnet utenfor, sier Anya «Oi! Nå går vi feil vei. Snu!», og fortsetter det, kommer en sterk beskjed: «STOPP! Snu med en gang!» med alarm og vibrasjon. Pilen peker da tilbake.<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
+      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Spillområdet:</b> Mobilen lager et kart-rutenett (grønn firkant oppe til høyre) rundt gjemmestedene og der du startet, med 15 meter ekstra. Går barnet utenfor, sier Anya «Oi! Nå går vi feil vei. Snu!», og fortsetter det, kommer en sterk beskjed: «STOPP! Snu med en gang!» med alarm og vibrasjon. Går barnet fortsatt videre, blir siste beskjed: «STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!» Pilen peker da tilbake.<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
       <h2>Anya hjelper</h2>
       <p>Anya sier «høyre», «venstre» og «rett frem». Snur du feil vei, sier hun ifra – fin trening på høyre og venstre! Noen ganger ber hun deg rope på vennen. Rop høyt, så svarer vennen – lytt hvor lyden kommer fra (best med hodetelefoner).</p>
       <h2>Tips</h2>
@@ -677,7 +677,7 @@ function checkArea(now, h) {
     if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!'); }
     else if (now - outWarnAt > 7000) {
       outState = 2; outWarnAt = now; outStrong++; busyUntil = now + 5000;
-      anyaAlarm(outStrong >= 3 ? 'STOPP! Stå stille og rop på en voksen!' : rnd(['STOPP! Snu med en gang! Gå tilbake!', 'Nei! Ikke lenger! Snu NÅ og gå tilbake!']));
+      anyaAlarm(outStrong >= 3 ? 'STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!' : rnd(['STOPP! Snu med en gang! Gå tilbake!', 'Nei! Ikke lenger! Snu NÅ og gå tilbake!']));
     }
     const c = areaCenter(a), db = distBearing(gps, c);
     $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
