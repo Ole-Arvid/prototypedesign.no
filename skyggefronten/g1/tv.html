@@ -170,7 +170,7 @@ function startGame(){try{FX.nullstill()}catch(e){}
   log(`Oppdraget starter. Kallesignal ${call[0]}. Radioen står i veggen ved ${name(radio)}.`);
   nyttRykte();
   save();render();pushAll();
-  flash({who:'London',h:'Første ordre',p:`Radioene i Telemark ble levert inn 14. september. Dere har én igjen, murt inn i veggen ved ${name(radio)}. BBC sender kl. 21, 23, 01 og 03. Fang sendingen, hent hektografmassen, papiret og blekket, knekk koden som sier hvor dere skal trykke, og få ut det første nummeret før 05.00. Kallesignal: ${call[0]}.${G.opts.hint==='mange'?' '+dropTips():''}`},11000);
+  G.vaktTips=['POL'];log('London: Kjent vaktpost: Statspolitiet ved Politikammeret.');flash({who:'London',h:'Første ordre',p:`Radioene i Telemark ble levert inn 14. september. Dere har én igjen, murt inn i veggen ved ${name(radio)}. BBC sender kl. 21, 23, 01 og 03. Fang sendingen, hent hektografmassen, papiret og blekket, knekk koden som sier hvor dere skal trykke, og få ut det første nummeret før 05.00. Kallesignal: ${call[0]}.${G.opts.hint==='mange'?' '+dropTips():''}`},11000);
 }
 
 /* ---------- folkestemning og folkemunne ---------- */
