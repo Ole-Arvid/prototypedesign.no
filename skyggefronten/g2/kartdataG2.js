@@ -22,7 +22,7 @@ window.KART={"nodes":{
 "SKJ":{"n":"Skjelsvik","x":1540,"y":897,"z":"g","m":""}},
 "drops":["KLO","SOL","MEN","BOL","OSE","GUN","SKJ"],
 "vitner":{"SYK":"syk","MHH":"hydro","FER":"ferge"},
-"luftvern":[{"n":"Roligheten-kaia","x":1101,"y":886,"ut":true},{"n":"Kasinoet","x":1305,"y":885,"ut":false},{"n":"Tollnes","x":1063,"y":473,"ut":false},{"n":"Flakvarp","x":977,"y":857,"ut":false},{"n":"Herresiden","x":1186,"y":983,"ut":true},{"n":"Rafnes ↓","x":1037,"y":1074,"ut":false}],
+"luftvern":[{"n":"Roligheten-kaia","x":1089,"y":890,"ut":true},{"n":"Kasinoet","x":1313,"y":901,"ut":false},{"n":"Tollnes","x":1055,"y":452,"ut":false},{"n":"Flakvarp","x":961,"y":858,"ut":false},{"n":"Herresiden","x":1186,"y":1024,"ut":true},{"n":"Rafnes ↓","x":1022,"y":1055,"ut":false}],
 "gate":[["KLO","TOR"],["KLO","SOL"],["TOR","POL"],["POL","TEL"],["TOR","SYK"],["SOL","SYK"],["SYK","MEN"],["MEN","FER"],["POR","FER"],["POR","MHH"],["HER","MHH"],["MHH","GUN"],["GUN","SKJ"],["EID","SKJ"],["EID","GUN"],["BOR","MEN"]],
 "trikk":[["TOR","TEL"],["TEL","BOL"],["BOL","BOR"],["BOR","OSE"],["OSE","POR"],["POR","EID"]],
 "elv":[["KLO","MEN"],["MEN","FER"],["FER","ROL"],["ROL","HER"]],
