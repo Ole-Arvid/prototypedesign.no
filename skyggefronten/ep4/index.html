@@ -133,7 +133,7 @@ function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.Eleven
 function vars(){const team=S?S.players.flatMap(p=>p.parts):[];return{spiller:ME?ME.role:'ukjent',klokke:S?S.clock:'19.00',alarm:String(S?S.alarm:0),deler:team.length?team.join(', '):'ingen',
   trygt_hus:S&&S.solved?name(S.safe):'ukjent',hint:S?S.hint:'noen',kallesignal:S?S.call:'SVALE',kiosk_tips:ME?ME.kioskTips:'',stikkord:ME?ME.stikkordKiosk:'',peilebil:S?name(S.peil):'Stortinget',dekkhistorie:ME?ME.d:''}}
 function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]&&!/^… ingen kontakt/.test(t))tx({type:'meet',k,r,t:String(t).slice(0,240)})}catch(e){}if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}
-const STILLE_MS=5000; /* talechat lukkes etter 5 s stillhet når samtalen har stoppet opp */
+const STILLE_MS=5000,MAKS_MS=180000; /* makstak: talesamtale legges alltid på etter 3 min */ /* talechat lukkes etter 5 s stillhet når samtalen har stoppet opp */
 function vaktpost(opts){
   const v={conv:null,t:null,snakker:false,venter:false,av:false,sist:0,stopp(){clearTimeout(v.t);v.av=true;try{v.mlyd&&v.mlyd()}catch(e){}},
     nullstill(){clearTimeout(v.t);if(v.av||!opts||!opts.voice||opts.noIdle)return;if(v.snakker||v.venter){v.t=setTimeout(()=>{v.venter=false;v.nullstill()},20000);return}
@@ -150,7 +150,7 @@ async function session(k,opts){
     clientTools:{vis_pa_tv:p=>{tx({type:'tv',bot:A.n,hva:p.hva,sted:p.sted||'',tekst:p.tekst||''});return 'Vist på TV-en.'}},
     onMessage:p=>{const r=(p.role||p.source)==='user'?'u':'a';vp.venter=r==='u';vp.sist=Date.now();vp.nullstill();let t=String(p.message||'').trim();if(!t)return;try{t=PUNG.mottatt(k,t,r,!!(opts&&opts.voice))}catch(e){}if(opts&&opts.onA&&r==='a')opts.onA(t);if(r==='u'&&!(opts&&opts.voice))return;waiting=false;addChat(k,r,t)},
     onDisconnect:()=>{pst();vp.stopp();delete sessions[k];if(voice&&voice.k===k)voice=null;drawChat()},onError:()=>{pst();vp.stopp();waiting=false;delete sessions[k];drawChat()}});
-  vp.conv=conv;vp.sist=Date.now();vp.nullstill();return conv;
+  vp.conv=conv;vp.sist=Date.now();vp.nullstill();if(opts&&opts.voice){const mk=setTimeout(()=>{if(vp.av)return;stilleSlutt=true;try{conv.endSession()}catch(e){}},MAKS_MS);const st=vp.stopp;vp.stopp=()=>{clearTimeout(mk);st()}}return conv;
 }
 async function say(k,t){
   t=t.trim();if(!t)return;if(!PUNG.kanSkrive()){addChat(k,'u',t);return addChat(k,'a',PUNG.standard(k))}PUNG.tekst();addChat(k,'u',t);waiting=true;drawChat();
