@@ -19,14 +19,16 @@ button.pri{background:var(--amber);color:#0e1318;border-color:var(--amber)}
 button[aria-pressed=true]{background:var(--ink);color:#0e1318;border-color:var(--ink)}
 .hidden{display:none!important}
 /* lobby */
-#lobby{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3em;padding:3em 4em;align-items:center}
+#lobby{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2.5em;padding:2em 3em;align-items:center;overflow:hidden}
+#lobby #qr svg{width:100%;max-width:16em;height:auto}
 #lobby h1{font-size:3.4em;color:var(--amber);text-shadow:0 0 .6em rgba(232,161,58,.35);letter-spacing:.05em}
 #lobby .sub{font-family:"Special Elite",monospace;color:var(--dim);margin:.3em 0 1.2em;font-size:1.1em}
 #qr{background:#efe4c8;padding:.8em;border-radius:.4em;width:13em;height:13em}
 #qr svg{width:100%;height:100%}
 .code{font-family:"Special Elite",monospace;font-size:2.6em;letter-spacing:.2em;color:var(--amber)}
 .opts{display:grid;gap:.6em;margin:1em 0}
-.opts div{display:flex;gap:.4em;flex-wrap:wrap;align-items:center}
+.opts div{display:flex;gap:.4em;flex-wrap:nowrap;align-items:center}
+.opts button{white-space:nowrap}
 .opts span{width:7em;color:var(--dim)}
 #plist{display:grid;gap:.3em;margin:.8em 0;min-height:4em}
 #plist div{border-bottom:1px solid var(--line);padding:.2em 0}
@@ -567,6 +569,14 @@ document.addEventListener('keydown',e=>{if(e.key==='k'||e.key==='K'){FX.nesteLag
 window.__G=()=>G;window.__opp=()=>{try{return oppdrag()}catch(e){return []}};window.__vb={get:()=>curVB,set:v=>{curVB=v;clearTimeout(zoomT);const e=$('svg');if(e)e.setAttribute('viewBox',v)}};window.__onMsg=onMsg;
 save();render();
 }
+</script>
+<script>
+/* lobbyen skaleres ned til den får plass på skjermen (TV-nettlesere med zoom) */
+(function(){const el=document.getElementById('lobby');if(!el)return;
+ function fit(){if(el.classList.contains('hidden'))return;let f=Math.min(18,Math.max(9,window.innerWidth/80));el.style.fontSize=f+'px';
+  while((el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)&&f>7){f-=.5;el.style.fontSize=f+'px'}}
+ window.addEventListener('resize',fit);window.addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1500);
+ new MutationObserver(()=>fit()).observe(el,{childList:true,subtree:true});})();
 </script>
 </body>
 </html>
