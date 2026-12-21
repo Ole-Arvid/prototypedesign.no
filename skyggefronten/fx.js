@@ -173,10 +173,12 @@ function menyKnapp(){const c=document.querySelector('.ctl');if(!c||document.getE
   else if(e.key==='Escape'||e.key==='Backspace'||e.key==='XF86Back'||e.keyCode===10009){lukk();e.preventDefault();e.stopPropagation()}});
  const b=document.createElement('button');b.id='fxmenyb';b.textContent='☰ Meny';b.onclick=()=>{m.classList.add('on');setTimeout(()=>{const f=m.querySelector('#fxmenyl button');f&&f.focus()},30)};c.appendChild(b)}
 /* panelet krymper skrifta litt hvis innholdet ikke får plass, så knappene alltid synes */
-function sideOver(s){const c=s.querySelector('.ctl');return c&&c.getBoundingClientRect().bottom>s.getBoundingClientRect().bottom+1}
+function sideOver(s){const c=s.querySelector('.ctl');if(c&&c.getBoundingClientRect().bottom>s.getBoundingClientRect().bottom+1)return true;
+ /* oppdragsboksen skal vises helt, og loggen skal ha plass til minst tre linjer */
+ const o=document.getElementById('fxopp');if(o&&o.scrollHeight>o.clientHeight+2)return true;const l=s.querySelector('.fxlogw');if(l&&l.clientHeight<parseFloat(getComputedStyle(l).fontSize)*3.6)return true;return false}
 function tilpassSide(){const s=document.getElementById('side');if(!s)return;let f=parseFloat(s.dataset.fs||'100');
- for(let i=0;i<10&&(s.scrollHeight>s.clientHeight+1||sideOver(s))&&f>64;i++){f-=3;s.style.fontSize=f+'%'}
- for(let i=0;i<10&&f<100&&s.scrollHeight<s.clientHeight-60;i++){f+=3;s.style.fontSize=f+'%';if(s.scrollHeight>s.clientHeight+1||sideOver(s)){f-=3;s.style.fontSize=f+'%';break}}
+ for(let i=0;i<10&&(s.scrollHeight>s.clientHeight+1||sideOver(s))&&f>58;i++){f-=3;s.style.fontSize=f+'%'}
+ for(let i=0;i<14&&f<100;i++){f+=3;s.style.fontSize=f+'%';if(s.scrollHeight>s.clientHeight+1||sideOver(s)){f-=3;s.style.fontSize=f+'%';break}}
  s.dataset.fs=f}
 setInterval(()=>{try{tilpassSide()}catch(e){}},400);
 /* B: neste mål som egen linje rett under klokka */
@@ -361,8 +363,17 @@ FX.RUTER=[['gate','Gate','<line x1="2" y1="8" x2="38" y2="8" stroke="#8a7350" st
 FX.RUTENAVN={ep4:{elv:'Vannvei – skjult for havnepatruljen'},g2:{trikk:'Rutebil Skien–Porsgrunn – kontroll',elv:'Elva – skjult for peilebilen',bak:'Snarvei – kan høres (terning 1)'},g1:{trikk:'Rutebil – kontroll',elv:'Skienselva – skjult for peilebilen',bak:'Bakgård – en hund kan gjø (terning 1)'}};
 FX.legende=()=>{try{const K=window.KART;const map=document.getElementById('map');if(!K||!map)return;let d=document.getElementById('fxleg');
  if(!d){d=document.createElement('div');d.id='fxleg';const p=map.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative';p.appendChild(d)}
- const r=FX.RUTER.filter(x=>Array.isArray(K[x[0]])&&K[x[0]].length);const nv=(FX.RUTENAVN[window.FX_EP]||{});const h=r.map(x=>`<span><svg width="100" height="40" viewBox="0 0 40 16">${x[2]}</svg>${nv[x[0]]||x[1]}</span>`).join('');if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h};try{const p=d.parentElement.getBoundingClientRect(),m=map.getBoundingClientRect(),pp=document.getElementById('pungpanel');let v=m.left-p.left+14;if(pp){const r=pp.getBoundingClientRect();if(r.width&&r.top<m.bottom)v=Math.max(v,r.right-p.left+16)}d.style.left=v+'px';d.style.maxWidth=Math.max(300,m.right-p.left-v-14)+'px'}catch(e){}}catch(e){}};
-(function(){const st=document.createElement('style');st.textContent='.fxflyt{animation:fxflyt 2.4s linear infinite}@keyframes fxflyt{to{stroke-dashoffset:-60}}#fxleg{position:absolute;left:14px;bottom:62px;z-index:4;display:flex;flex-wrap:wrap;gap:6px 26px;max-width:60%;padding:8px 14px;border-radius:10px;background:rgba(10,15,20,.78);font:20px Georgia,serif;color:#efe4c8;pointer-events:none}#fxleg span{display:flex;align-items:center;gap:10px}';document.head.appendChild(st)})();
+ const r=FX.RUTER.filter(x=>Array.isArray(K[x[0]])&&K[x[0]].length);const nv=(FX.RUTENAVN[window.FX_EP]||{});const h=r.map(x=>`<span><svg width="2.6em" height="1.05em" viewBox="0 0 40 16" preserveAspectRatio="none">${x[2]}</svg>${nv[x[0]]||x[1]}</span>`).join('');if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h};try{const p=d.parentElement.getBoundingClientRect(),m=map.getBoundingClientRect(),pp=document.getElementById('pungpanel');let v=m.left-p.left+14;if(pp){const r=pp.getBoundingClientRect();if(r.width&&r.top<m.bottom)v=Math.max(v,r.right-p.left+16)}d.style.left=v+'px';d.style.maxWidth=Math.max(220,m.right-p.left-v-14)+'px';
+ /* skaler tegnforklaringen etter kartets størrelse, og hold den over BBC-tickeren */
+ const tk=document.getElementById('fxtick');let bunn=14;if(tk&&tk.offsetHeight){const t=tk.getBoundingClientRect();if(t.top<m.bottom)bunn=Math.max(bunn,p.bottom-t.top+8)}d.style.bottom=bunn+'px';
+ let f=Math.max(10,Math.min(20,m.width/62));d.style.fontSize=f+'px';
+ for(let i=0;i<12&&d.offsetHeight>m.height*.16&&f>9;i++){f-=.5;d.style.fontSize=f+'px'}}catch(e){}
+ try{FX.plasserPung()}catch(e){}}catch(e){}};
+/* Radiotid-boksen (pung.js) skal ikke dekke BBC-tickeren, og skal skalere med skjermen */
+FX.plasserPung=()=>{const pp=document.getElementById('pungpanel');if(!pp)return;const tk=document.getElementById('fxtick');
+ let bunn=10;if(tk&&tk.offsetHeight){const t=tk.getBoundingClientRect();bunn=Math.max(10,window.innerHeight-t.top+8)}pp.style.bottom=bunn+'px';
+ const f=Math.max(10,Math.min(18,window.innerWidth/110));pp.style.fontSize=f+'px';pp.style.maxWidth=Math.round(f*19)+'px'};
+(function(){const st=document.createElement('style');st.textContent='.fxflyt{animation:fxflyt 2.4s linear infinite}@keyframes fxflyt{to{stroke-dashoffset:-60}}#fxleg{position:absolute;left:14px;bottom:62px;z-index:4;display:flex;flex-wrap:wrap;gap:.3em 1.4em;max-width:60%;padding:.4em .8em;border-radius:.6em;background:rgba(10,15,20,.72);font:15px/1.25 Georgia,serif;color:#efe4c8;pointer-events:none}#fxleg span{display:flex;align-items:center;gap:.5em;white-space:nowrap}#ov{z-index:30}';document.head.appendChild(st)})();
 
 /* ===== Trikketur: kort film med bilder, trikkelyd og konduktøren som roper stoppet (felles for alle episoder) ===== */
 FX.TRIKKBILDER=['https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780888283-0.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780907912-1.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780907150-6.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780894768-4.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780904847-5.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780889014-3.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780894778-8.jpg','https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/image-fal-1797780887386-10.jpg'];
