@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Finn Vera</title>
 <meta name="description" content="Gratis gjemselspill for barn fra 3 år: finn elefanten Vera og vennene hennes gjennom mobilkameraet, inne eller ute med GPS. Papegøyen Anya hjelper deg.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff6fb5">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Finn Vera">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#ff6fb5;--ink:#3a1030;--green:#3cc46e}
@@ -80,6 +86,7 @@ button:disabled{opacity:.45}
     <button id="bUte" class="green">🌳 Ute – skattejakt</button>
     <button id="bAlbum" class="alt">📒 Vennealbum</button>
     <button id="bHelp" class="alt">❓ Slik spiller du</button>
+    <button id="bInstall" class="alt" style="display:none">📲 Installer som app</button>
     <p class="small">Lek der det er trygt, alltid med en voksen. Ute: bare i hagen eller et avgrenset område. Skru opp lyden!</p>
   </div>
 
@@ -130,7 +137,7 @@ button:disabled{opacity:.45}
       <h2>Anya hjelper</h2>
       <p>Anya sier «høyre», «venstre» og «rett frem». Snur du feil vei, sier hun ifra – fin trening på høyre og venstre! Noen ganger ber hun deg rope på vennen. Rop høyt, så svarer vennen – lytt hvor lyden kommer fra (best med hodetelefoner).</p>
       <h2>Tips</h2>
-      <p>Skru opp lyden. GPS virker bare ute, og treffer på ca. 3–10 meter. Er det mye feil, stå stille litt så GPS-en roer seg.</p>
+      <p>Legg Finn Vera på hjemskjermen med «📲 Installer som app» (eller Chrome-menyen ⋮ → «Legg til på startsiden»). Appen oppdaterer seg selv når mobilen har nett. Skru opp lyden. GPS virker bare ute, og treffer på ca. 3–10 meter. Er det mye feil, stå stille litt så GPS-en roer seg.</p>
     </div>
     <button id="bHelpBack" class="alt">Tilbake</button>
   </div>
@@ -782,7 +789,7 @@ function openAlbum() {
 }
 
 /* ---------- Knapper ---------- */
-function toStart() { $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+function toStart() { if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
 $('bInne').onclick = () => { speak(' '); startInne(); };
 $('bUte').onclick = () => { speak(' '); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
@@ -804,6 +811,18 @@ $('bShout').onclick = () => {
   busyUntil = 0; nextAnya = 0; callFriend(CHARS.find(x => x.id === c.userData.id), null);
   calling.at = performance.now() + 4000;
 };
+
+/* ---------- App (PWA): installering og oppdateringer ---------- */
+let installEvt = null, pendingReload = false;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('bInstall').style.display = 'inline-block'; });
+$('bInstall').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $('bInstall').style.display = 'none'; };
+addEventListener('appinstalled', () => { $('bInstall').style.display = 'none'; });
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => { setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000); }).catch(() => {});
+  // Ny versjon: last inn på nytt med en gang hvis ingen spiller, ellers når runden er ferdig
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController) return; if (!mode) location.reload(); else pendingReload = true; });
+}
 
 /* ---------- Forhåndsvisning: #venner viser alle figurene ---------- */
 if (location.hash === '#venner' || location.hash === '#vera') {
