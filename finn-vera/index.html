@@ -18,7 +18,7 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #c2408a}
 button.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #d9b3c8}
 button.green{background:var(--green);box-shadow:0 5px 0 #23864a}
 button:disabled{opacity:.45}
-.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;pointer-events:auto;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#ffe3f1 0,#ffb6da 45%,#ff7fbf 100%)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;pointer-events:auto;overflow-y:auto;overflow-x:hidden;background:radial-gradient(circle at 50% 30%,#ffe3f1 0,#ffb6da 45%,#ff7fbf 100%)}
 .screen.on{display:flex}
 .screen.top{justify-content:flex-start}
 .screen h1{font-size:44px;line-height:1;margin:0;color:#fff;text-shadow:0 4px 0 #c2408a}
@@ -96,6 +96,17 @@ button:disabled{opacity:.45}
     <p><b>Voksen:</b> Gå til et gjemmested og trykk «Gjem her». Stå stille mens mobilen måler. Gjem vennene minst 10 meter fra hverandre. Du trenger ikke gjemme alle.</p>
     <p id="gpsInfo" style="font-weight:800">Venter på GPS …</p>
     <div class="list" id="hideList"></div>
+    <div class="card">
+      <label style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;margin-top:8px"><input type="checkbox" id="alertOn" style="width:28px;height:28px;flex:none"> 🔔 Varsle voksen-mobil</label>
+      <p class="small">Av som standard. Når den er på, får en voksen-mobil et varsel hvis barnet går ut av spillområdet og ikke snur. Varselet sendes uten posisjon.</p>
+      <div id="alertBox" style="display:none">
+        <p>1. Installer appen <b>ntfy</b> på voksen-mobilen: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></p>
+        <p>2. Trykk + i appen og skriv inn kanalnavnet <b id="alertTopic"></b>, eller skann QR-koden med voksen-mobilen.</p>
+        <div id="alertQr" style="background:#fff;padding:8px;width:max-content;max-width:100%;margin:8px auto;white-space:normal"></div>
+        <p style="text-align:center"><button id="bAlertTest" class="alt">Send testvarsel</button></p>
+        <p id="alertStatus" class="small" style="text-align:center"></p>
+      </div>
+    </div>
     <button id="bStartHunt" class="green" disabled>▶ Start jakten</button>
     <button id="bSetupBack" class="alt">Tilbake</button>
   </div>
@@ -115,7 +126,7 @@ button:disabled{opacity:.45}
       <h2>🏠 Inne – snu deg rundt</h2>
       <p>Vennene gjemmer seg rundt deg. Hold mobilen opp og snu deg sakte. Pilen, varm/kald-måleren og Anya viser vei. Se rett på en venn, så dukker hen opp!</p>
       <h2>🌳 Ute – skattejakt</h2>
-      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Spillområdet:</b> Mobilen lager et kart-rutenett (grønn firkant oppe til høyre) rundt gjemmestedene og der du startet, med 15 meter ekstra. Går barnet utenfor, sier Anya «Oi! Nå går vi feil vei. Snu!», og fortsetter det, kommer en sterk beskjed: «STOPP! Snu med en gang!» med alarm og vibrasjon. Går barnet fortsatt videre, blir siste beskjed: «STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!» Pilen peker da tilbake.<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
+      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Spillområdet:</b> Mobilen lager et kart-rutenett (grønn firkant oppe til høyre) rundt gjemmestedene og der du startet, med 15 meter ekstra. Går barnet utenfor, sier Anya «Oi! Nå går vi feil vei. Snu!», og fortsetter det, kommer en sterk beskjed: «STOPP! Snu med en gang!» med alarm og vibrasjon. Går barnet fortsatt videre, blir siste beskjed: «STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!»<br><b>🔔 Varsle voksen-mobil</b> (av som standard): Slå på under «Gjem vennene». Installer appen ntfy på voksen-mobilen og abonner på kanalnavnet som vises. Da får voksen-mobilen et varsel når siste beskjed gis, og et nytt når barnet er tilbake. Varselet sendes uten posisjon. Pilen peker da tilbake.<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
       <h2>Anya hjelper</h2>
       <p>Anya sier «høyre», «venstre» og «rett frem». Snur du feil vei, sier hun ifra – fin trening på høyre og venstre! Noen ganger ber hun deg rope på vennen. Rop høyt, så svarer vennen – lytt hvor lyden kommer fra (best med hodetelefoner).</p>
       <h2>Tips</h2>
@@ -610,7 +621,7 @@ function openSetup() {
   show('uteSetup'); startGps(); setupHidden = {}; setupStart = null;
   $('hideList').innerHTML = CHARS.map(ch => `<div class="item">${portrait(ch.id)}<div><b>${ch.name}</b><span id="st-${ch.id}">Ikke gjemt</span></div><button id="hb-${ch.id}" class="green">📍 Gjem her</button></div>`).join('');
   CHARS.forEach(ch => $('hb-' + ch.id).onclick = () => measure(ch));
-  $('bStartHunt').disabled = true;
+  $('bStartHunt').disabled = true; renderAlertUI();
   if (gps) onGps();
 }
 function measure(ch) {
@@ -648,7 +659,29 @@ function makeArea(pts) {
   return { lat0, lon0, x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh };
 }
 function areaCenter(a) { const cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2; return { lat: a.lat0 + cy / 110540, lon: a.lon0 + cx / (Math.cos(a.lat0 * DEG) * 111320) }; }
-let outState = 0, outWarnAt = 0, outStrong = 0;
+let outState = 0, outWarnAt = 0, outStrong = 0, alertSent = false;
+/* ---------- Varsel til voksen-mobil (ntfy.sh), av som standard ---------- */
+const alertCfg = store.get('fv-alert', { on: false, topic: null });
+function alertTopic() {
+  if (!alertCfg.topic) { const a = new Uint8Array(10); crypto.getRandomValues(a); alertCfg.topic = 'finnvera-' + [...a].map(b => b.toString(36).padStart(2, '0')).join('').slice(0, 16); store.set('fv-alert', alertCfg); }
+  return alertCfg.topic;
+}
+async function sendAlert(msg, prio = 'urgent') {
+  if (!alertCfg.on) return false;
+  try { const r = await fetch(`https://ntfy.sh/${alertTopic()}?title=${encodeURIComponent('Finn Vera')}&priority=${prio}&tags=${prio === 'urgent' ? 'warning' : 'elephant'}`, { method: 'POST', body: msg }); return r.ok; }
+  catch (e) { return false; }
+}
+let qrLoaded = null;
+const loadQr = () => qrLoaded ??= new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+function renderAlertUI() {
+  $('alertOn').checked = alertCfg.on; $('alertBox').style.display = alertCfg.on ? 'block' : 'none';
+  if (!alertCfg.on) return;
+  const t = alertTopic(); $('alertTopic').textContent = t;
+  loadQr().then(() => { $('alertQr').innerHTML = ''; new QRCode($('alertQr'), { text: 'https://ntfy.sh/' + t, width: 150, height: 150 }); })
+    .catch(() => { $('alertQr').textContent = 'QR-koden kunne ikke lastes – skriv inn kanalnavnet i appen.'; });
+}
+$('alertOn').onchange = () => { alertCfg.on = $('alertOn').checked; store.set('fv-alert', alertCfg); renderAlertUI(); };
+$('bAlertTest').onclick = async () => { $('alertStatus').textContent = 'Sender …'; const ok = await sendAlert('Testvarsel fra Finn Vera – det virker!', 'default'); $('alertStatus').textContent = ok ? '✅ Sendt – sjekk voksen-mobilen' : '❌ Fikk ikke sendt – sjekk at mobilen har nett'; };
 function drawMap(h) {
   const cv = $('map'), a = hunt?.area; if (!a) return;
   const x = cv.getContext('2d'), W = cv.width, pad = 16, span = Math.max(a.x1 - a.x0, a.y1 - a.y0) + 20, sc = (W - 2 * pad) / span;
@@ -677,14 +710,17 @@ function checkArea(now, h) {
     if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!'); }
     else if (now - outWarnAt > 7000) {
       outState = 2; outWarnAt = now; outStrong++; busyUntil = now + 5000;
-      anyaAlarm(outStrong >= 3 ? 'STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!' : rnd(['STOPP! Snu med en gang! Gå tilbake!', 'Nei! Ikke lenger! Snu NÅ og gå tilbake!']));
+      if (outStrong >= 3 && alertCfg.on) {
+        anyaAlarm('STOPP! Gå tilbake NÅ! Nå sier jeg ifra til en voksen!');
+        if (!alertSent) { alertSent = true; sendAlert('⚠️ Barnet har gått utenfor spillområdet og snur ikke. Gå og se etter barnet!'); }
+      } else anyaAlarm(outStrong >= 3 ? 'STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!' : rnd(['STOPP! Snu med en gang! Gå tilbake!', 'Nei! Ikke lenger! Snu NÅ og gå tilbake!']));
     }
     const c = areaCenter(a), db = distBearing(gps, c);
     $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
     $('heat').classList.add('out'); setHeat(1, '⛔ Utenfor spillområdet – snu!');
     return true;
   }
-  if (outState) { outState = 0; $('heat').classList.remove('out'); busyUntil = now + 3000; nextAnya = now + 4000; anya('Bra! Nå er vi inne i spillområdet igjen.'); }
+  if (outState) { if (alertSent) { alertSent = false; sendAlert('✅ Barnet er tilbake i spillområdet.', 'default'); } outState = 0; $('heat').classList.remove('out'); busyUntil = now + 3000; nextAnya = now + 4000; anya('Bra! Nå er vi inne i spillområdet igjen.'); }
   return false;
 }
 function startHunt(fromSaved) {
