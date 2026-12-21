@@ -4,36 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Finn Vera</title>
-<meta name="description" content="AR-gjemselspill for barn: en voksen gjemmer en liten rosa elefant i rommet, barnet leter gjennom mobilkameraet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Gratis gjemselspill for barn fra 3 år: finn elefanten Vera og vennene hennes gjennom mobilkameraet, inne eller ute med GPS. Papegøyen Anya hjelper deg.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#ff6fb5;--pink2:#ffd1e8;--ink:#3a1030;--sky:#7fd3ff}
+:root{--pink:#ff6fb5;--ink:#3a1030;--green:#3cc46e}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#1d0a1a;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
 #cam,#gl{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
 #cam{display:none}
-#ui{position:fixed;inset:0;pointer-events:none;z-index:5}
-#ui button{pointer-events:auto;font:800 20px 'Baloo 2',sans-serif;border:0;border-radius:999px;padding:14px 26px;min-height:56px;background:var(--pink);color:#fff;box-shadow:0 6px 0 #c2408a}
-#ui button:active{transform:translateY(3px);box-shadow:0 3px 0 #c2408a}
-#ui button.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #d9b3c8}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;pointer-events:auto;background:radial-gradient(circle at 50% 35%,#ffe3f1 0,#ffb6da 45%,#ff7fbf 100%)}
+#ui{position:fixed;inset:0;z-index:5;pointer-events:none}
+button{font:800 19px 'Baloo 2',system-ui,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:52px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #c2408a;pointer-events:auto;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c2408a}
+button.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #d9b3c8}
+button.green{background:var(--green);box-shadow:0 5px 0 #23864a}
+button:disabled{opacity:.45}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;pointer-events:auto;overflow-y:auto;background:radial-gradient(circle at 50% 30%,#ffe3f1 0,#ffb6da 45%,#ff7fbf 100%)}
+.screen.on{display:flex}
+.screen.top{justify-content:flex-start}
 .screen h1{font-size:44px;line-height:1;margin:0;color:#fff;text-shadow:0 4px 0 #c2408a}
 .screen p{max-width:30em;margin:0;font-size:17px;font-weight:500}
-.small{font-size:14px!important;opacity:.8}
-.guide{max-width:34em;background:rgba(255,255,255,.9);border-radius:20px;padding:4px 18px 12px}
-.guide h2{font-size:20px;margin:14px 0 2px;color:#c2408a}.guide p{font-size:16px;margin:0}
-#hud{display:none;position:absolute;inset:0}
-#top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pill{background:rgba(255,255,255,.92);border-radius:999px;padding:6px 16px;font-weight:800;font-size:18px}
-#msg{position:absolute;left:50%;top:72px;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:20px;padding:10px 18px;font-size:19px;font-weight:800;text-align:center;width:max-content;max-width:90vw}
-#heat{position:absolute;left:16px;right:16px;bottom:100px;height:30px;border-radius:999px;background:rgba(255,255,255,.85);overflow:hidden;display:none}
-#heatFill{height:100%;width:0;background:linear-gradient(90deg,var(--sky),#ffd23f,#ff4d4d);transition:width .2s}
-#heatTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800}
-#bottom{position:absolute;bottom:20px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-#win{display:none}
-#starsEl{font-size:46px;letter-spacing:6px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.small{font-size:14px!important;opacity:.85}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.row svg{width:44px;height:54px}
+.card{background:rgba(255,255,255,.93);border-radius:20px;padding:6px 16px 14px;max-width:34em;width:100%;text-align:left}
+.card h2{font-size:20px;margin:12px 0 2px;color:#c2408a}.card p{font-size:16px;margin:0}
+.list{display:grid;gap:8px;width:100%;max-width:30em}
+.item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.93);border-radius:18px;padding:6px 10px;text-align:left}
+.item svg{width:46px;height:56px;flex:none}
+.item b{font-size:19px}.item span{display:block;font-size:14px}
+.item button{margin-left:auto;font-size:16px;padding:8px 14px;min-height:44px}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:30em}
+.album div{background:rgba(255,255,255,.93);border-radius:18px;padding:6px;text-align:center;font-weight:800}
+.album svg{width:100%;height:92px}
+.album .no svg{filter:grayscale(1) brightness(.3);opacity:.55}
+.album span{display:block;font-size:13px;font-weight:500}
+#hud{position:absolute;inset:0;display:none}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:rgba(255,255,255,.93);border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px}
+#bubble{position:absolute;left:124px;right:12px;bottom:146px;background:#fff;border:3px solid var(--green);border-radius:20px;padding:8px 14px;font-size:21px;font-weight:800;line-height:1.2;min-height:48px}
+#bubble::after{content:"";position:absolute;left:-14px;bottom:14px;border:8px solid transparent;border-right:10px solid var(--green)}
+#anya{position:absolute;left:2px;bottom:118px;width:122px;height:150px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+#anya .body{animation:bob 2.4s ease-in-out infinite;transform-origin:60px 140px}
+#anya .head{transform-origin:60px 70px;transition:transform .2s}
+#anya.talk .head{animation:tilt .9s ease-in-out infinite}
+#anya .jaw{transform-origin:60px 70px;transition:transform .08s}
+#anya.mouth .jaw{transform:translateY(6px) rotate(8deg)}
+#anya .wingL{transform-origin:40px 92px}#anya .wingR{transform-origin:80px 92px}
+#anya.shout .wingL{animation:flapL .3s ease-in-out infinite}#anya.shout .wingR{animation:flapR .3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes tilt{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes flapL{50%{transform:rotate(-35deg)}}@keyframes flapR{50%{transform:rotate(35deg)}}
+#arrow{position:absolute;left:50%;top:38%;width:110px;height:110px;margin:-55px 0 0 -55px;transition:transform .25s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+#heat{position:absolute;left:14px;right:14px;bottom:82px;height:34px;border-radius:999px;background:rgba(255,255,255,.88);overflow:hidden}
+#heatFill{height:100%;width:0;background:linear-gradient(90deg,#7fd3ff,#ffd23f,#ff4d4d);transition:width .3s}
+#heatTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#bottom{position:absolute;bottom:14px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#bottom button{min-height:48px;padding:8px 16px;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -41,414 +68,652 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1d0a1a;font-family:'B
 <canvas id="gl"></canvas>
 
 <div id="ui">
-  <div id="start" class="screen">
+  <div id="start" class="screen on">
     <h1>Finn Vera</h1>
-    <p>En voksen gjemmer Vera og vennene hennes rundt i rommet. Så leter barnet gjennom kameraet – mobilen blir varmere jo nærmere du kommer!</p>
-    <button id="btnXR">🔍 Start AR-gjemsel</button>
-    <button id="btnGyro" class="alt">Enkel modus (snu deg rundt)</button>
-    <button id="btnHelp" class="alt">❓ Slik spiller du</button>
-    <p class="small">AR-gjemsel krever Chrome på Android med ARCore. Enkel modus virker på de fleste mobiler. Lek der det er trygt å gå rundt, med en voksen i nærheten.</p>
+    <div class="row" id="startRow"></div>
+    <p>Vera og vennene hennes har gjemt seg! Papegøyen Anya hjelper deg å finne dem.</p>
+    <button id="bInne">🏠 Inne – snu deg rundt</button>
+    <button id="bUte" class="green">🌳 Ute – skattejakt</button>
+    <button id="bAlbum" class="alt">📒 Vennealbum</button>
+    <button id="bHelp" class="alt">❓ Slik spiller du</button>
+    <p class="small">Lek der det er trygt, alltid med en voksen. Ute: bare i hagen eller et avgrenset område. Skru opp lyden!</p>
   </div>
 
-  <div id="help" class="screen" style="display:none;justify-content:flex-start;overflow-y:auto;text-align:left">
-    <h1 style="font-size:34px;text-align:center;width:100%">Slik spiller du</h1>
-    <div class="guide">
-      <h2>1. Voksen gjemmer Vera</h2>
-      <p>Trykk <b>Start AR-gjemsel</b>. Pek mobilen litt ned mot gulvet og beveg den sakte fra side til side i noen sekunder. Da finner mobilen gulvet, og Vera dukker opp der du sikter. Flytt sikte til riktig sted og trykk <b>📍 Gjem her</b>. Når stedet er godkjent, blir måleren grønn med «✅ Vera er gjemt!», Vera forsvinner og varm/kald-måleren starter. Vil du gjemme flere, trykk <b>＋ Gjem en til</b> før du gir mobilen videre.</p>
-      <h2>2. Flytte en Vera</h2>
-      <p>Satt hun feil? Trykk <b>🔁 Gjem på nytt</b> og gjem henne et annet sted. Finner mobilen ikke gulvet (f.eks. i et mørkt rom), setter den Vera på gulvet ca. 1 meter foran deg etter noen sekunder.</p>
-      <h2>3. Gi mobilen til barnet</h2>
-      <p>Barnet går rundt og ser gjennom kameraet. Varme-måleren og pipelyden blir sterkere jo nærmere barnet kommer. Gå helt bort (ca. 1 meter) og se rett på henne – da sier hun «Fant meg!» og blåser i snabelen.</p>
-      <h2>4. Nytt spill</h2>
-      <p>Når alle er funnet, trykk <b>🔁 Gjem på nytt</b>. AR-en fortsetter, og den voksne kan gjemme Vera på nye steder. Midt i en runde kan den voksne også trykke <b>🔁 Gjem på nytt</b> nederst for å starte gjemmingen på nytt.</p>
-      <h2>Gode gjemmesteder</h2>
-      <p>Bak en stol, inne i en åpen skuff, ved siden av senga, under trappa, i hagen bak en busk. Start lett: gjem første Vera der barnet ser den nesten med en gang.</p>
+  <div id="uteStart" class="screen">
+    <h1 style="font-size:36px">Skattejakt ute</h1>
+    <p id="uteStartTxt"></p>
+    <button id="bUteCont" class="green">▶ Fortsett jakten</button>
+    <button id="bUteNew">📍 Gjem vennene på nytt</button>
+    <button id="bUteBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="uteSetup" class="screen top">
+    <h1 style="font-size:34px">Gjem vennene</h1>
+    <p><b>Voksen:</b> Gå til et gjemmested og trykk «Gjem her». Stå stille mens mobilen måler. Gjem vennene minst 10 meter fra hverandre. Du trenger ikke gjemme alle.</p>
+    <p id="gpsInfo" style="font-weight:800">Venter på GPS …</p>
+    <div class="list" id="hideList"></div>
+    <button id="bStartHunt" class="green" disabled>▶ Start jakten</button>
+    <button id="bSetupBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="album" class="screen top">
+    <h1 style="font-size:34px">Vennealbum</h1>
+    <p>Her samler du alle vennene du har funnet.</p>
+    <div class="album" id="albumGrid"></div>
+    <button id="bAlbumBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="help" class="screen top">
+    <h1 style="font-size:34px">Slik spiller du</h1>
+    <div class="card">
+      <h2>Vennene</h2>
+      <p>Vera (elefant), Truls (skilpadde), Ugla (sort katt), Gunnar (neshorn), Helene (høne) og Gudmund (geitebukk) har gjemt seg. Papegøyen Anya sitter i hjørnet og hjelper deg.</p>
+      <h2>🏠 Inne – snu deg rundt</h2>
+      <p>Vennene gjemmer seg rundt deg. Hold mobilen opp og snu deg sakte. Pilen, varm/kald-måleren og Anya viser vei. Se rett på en venn, så dukker hen opp!</p>
+      <h2>🌳 Ute – skattejakt</h2>
+      <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
+      <h2>Anya hjelper</h2>
+      <p>Anya sier «høyre», «venstre» og «rett frem». Snur du feil vei, sier hun ifra – fin trening på høyre og venstre! Noen ganger ber hun deg rope på vennen. Rop høyt, så svarer vennen – lytt hvor lyden kommer fra (best med hodetelefoner).</p>
       <h2>Tips</h2>
-      <p>Lek på et ryddig gulv der det er trygt å gå. En voksen er alltid med. Skru opp lyden. Det fungerer best i et godt opplyst rom med litt mønster på gulvet (ikke helt blankt, mørkt eller speilende). Er det mørkt, slå på mer lys – da treffer plasseringen mye bedre.</p>
-      <h2>Enkel modus</h2>
-      <p>Her gjemmer mobilen selv 3 Veraer rundt deg. Snu deg sakte rundt. Trykk <b>🔁 Gjem på nytt</b> for å få dem på nye steder.</p>
+      <p>Skru opp lyden. GPS virker bare ute, og treffer på ca. 3–10 meter. Er det mye feil, stå stille litt så GPS-en roer seg.</p>
     </div>
-    <button id="btnHelpClose">Tilbake</button>
+    <button id="bHelpBack" class="alt">Tilbake</button>
   </div>
 
   <div id="hud">
-    <div id="top">
-      <span class="pill" id="count">0 / 0</span>
-      <button id="btnQuit" class="alt" style="padding:6px 16px;min-height:44px;font-size:16px">Avslutt</button>
-    </div>
-    <div id="msg"></div>
-    <div id="heat"><div id="heatFill"></div><div id="heatTxt">Kaldt</div></div>
+    <div id="top"><span class="pill" id="count"></span><button id="bQuit" class="alt" style="padding:6px 16px;min-height:44px;font-size:16px">Avslutt</button></div>
+    <svg id="arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 56 L64 56 L64 94 L36 94 L36 56 L12 56 Z" fill="#3cc46e" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+    <div id="bubble">Hei! Jeg er Anya!</div>
+    <svg id="anya" viewBox="0 0 120 150" aria-hidden="true"><g class="body">
+      <path d="M52 124 L46 146 L56 128 Z" fill="#ff4d4d"/><path d="M60 126 L60 148 L64 128 Z" fill="#2f7fd8"/><path d="M68 124 L74 146 L64 128 Z" fill="#ffcf3f"/>
+      <ellipse cx="60" cy="102" rx="24" ry="28" fill="#3cc46e"/>
+      <ellipse class="wingL" cx="36" cy="104" rx="9" ry="18" fill="#2f7fd8"/><ellipse class="wingR" cx="84" cy="104" rx="9" ry="18" fill="#2f7fd8"/>
+      <ellipse cx="60" cy="108" rx="13" ry="16" fill="#ffe08a"/>
+      <path d="M50 130 l-4 6 M54 131 l0 6 M66 131 l0 6 M70 130 l4 6" stroke="#ffa62b" stroke-width="3" stroke-linecap="round"/>
+      <g class="head">
+        <ellipse cx="52" cy="30" rx="4" ry="11" fill="#ff4d4d" transform="rotate(-20 52 30)"/><ellipse cx="60" cy="26" rx="4" ry="12" fill="#ffa62b"/><ellipse cx="68" cy="30" rx="4" ry="11" fill="#ff4d4d" transform="rotate(20 68 30)"/>
+        <circle cx="60" cy="58" r="26" fill="#3cc46e"/>
+        <circle cx="49" cy="54" r="9" fill="#fff"/><circle cx="71" cy="54" r="9" fill="#fff"/>
+        <circle cx="49" cy="55" r="4.5" fill="#2a1a20"/><circle cx="50.5" cy="53" r="1.6" fill="#fff"/>
+        <circle cx="71" cy="55" r="4.5" fill="#2a1a20"/><circle cx="72.5" cy="53" r="1.6" fill="#fff"/>
+        <ellipse cx="41" cy="68" rx="4" ry="2.3" fill="#ff7ab0" opacity=".6"/><ellipse cx="79" cy="68" rx="4" ry="2.3" fill="#ff7ab0" opacity=".6"/>
+        <path class="jaw" d="M55 69 Q60 83 65 69 Z" fill="#e8a91f"/>
+        <path d="M53 64 Q60 59 67 64 Q65 72 60 75 Q55 72 53 64 Z" fill="#ffcf3f"/>
+      </g>
+    </g></svg>
+    <div id="heat"><div id="heatFill"></div><div id="heatTxt"></div></div>
     <div id="bottom">
-      <button id="btnUndo" class="alt" style="display:none">↩ Angre</button>
-      <button id="btnPlace" style="display:none">📍 Gjem her</button>
-      <button id="btnDone" style="display:none">Ferdig gjemt</button>
-      <button id="btnMore" class="alt" style="display:none">＋ Gjem en til</button>
-      <button id="btnRehide" class="alt" style="display:none">🔁 Gjem på nytt</button>
+      <button id="bShout" class="alt">📣 Rop!</button>
+      <button id="bRehide" class="alt">🔁 Gjem på nytt</button>
     </div>
   </div>
 
   <div id="win" class="screen">
-    <div id="starsEl">⭐⭐⭐</div>
+    <div class="row" id="winRow"></div>
     <h1>Hurra!</h1>
-    <p id="winTxt">Du fant alle elefantene!</p>
-    <button id="btnAgain">🔁 Gjem på nytt</button>
-    <button id="btnHome" class="alt">Til start</button>
+    <p id="winTxt">Du fant alle vennene!</p>
+    <button id="bAgain">🔁 Spill igjen</button>
+    <button id="bHome" class="alt">Til start</button>
   </div>
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-
+{
 const $ = id => document.getElementById(id);
-const ui = $('ui'), msg = $('msg'), cam = $('cam');
-const say = t => { msg.textContent = t; msg.style.display = t ? 'block' : 'none'; };
+const DEG = Math.PI / 180;
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
 
-/* ---------- Renderer & scene ---------- */
+/* ---------- Figurene ---------- */
+const CHARS = [
+  { id: 'vera', name: 'Vera', what: 'elefant', say: 'Fant meg!', voice: { pitch: 1.8, rate: 1.05 }, hint: 'Jeg hører en liten snabel som tuter et sted!', call: 'Veeeraaa!' },
+  { id: 'truls', name: 'Truls', what: 'skilpadde', say: 'Endelig! Jeg gikk så fort jeg kunne.', voice: { pitch: .6, rate: .8 }, hint: 'Truls er så treg – han kan ikke ha gått langt!', call: 'Trulsssss! Trulsssss!' },
+  { id: 'ugla', name: 'Ugla', what: 'sort katt', say: 'Mjau! Du har jo ugleøyne, du også!', voice: { pitch: 1.5, rate: 1 }, hint: 'Ugla liker å gjemme seg i mørke kroker.', call: 'Uuuglaaa! Pus pus pus!' },
+  { id: 'gunnar', name: 'Gunnar', what: 'neshorn', say: 'Hoho! Det er ikke lett å gjemme seg når man er så stor!', voice: { pitch: .4, rate: .9 }, hint: 'Gunnar er så stor, han burde være lett å få øye på!', call: 'Guuunnaaar!' },
+  { id: 'helene', name: 'Helene', what: 'høne', say: 'Kakeli-ko! Så flink du er!', voice: { pitch: 1.6, rate: 1.2 }, hint: 'Jeg hører noen som kakler … kakeli-ko!', call: 'Heleeene! Tipp tipp tipp!' },
+  { id: 'gudmund', name: 'Gudmund', what: 'geitebukk', say: 'Mæææ! Du fant meg!', voice: { pitch: 1, rate: 1.1 }, hint: 'Gudmund liker å klatre høyt opp!', call: 'Guuudmuuund!' },
+];
+const ANYA_VOICE = { pitch: 2, rate: 1.15 };
+const PORTRAITS = {"vera": "<circle cx=\"26\" cy=\"58\" r=\"20\" fill=\"#ff9ccc\"/><circle cx=\"26\" cy=\"58\" r=\"12\" fill=\"#ffd0e6\"/><circle cx=\"94\" cy=\"58\" r=\"20\" fill=\"#ff9ccc\"/><circle cx=\"94\" cy=\"58\" r=\"12\" fill=\"#ffd0e6\"/><rect x=\"44\" y=\"120\" width=\"12\" height=\"17\" rx=\"6\" fill=\"#ff9ccc\"/><rect x=\"64\" y=\"120\" width=\"12\" height=\"17\" rx=\"6\" fill=\"#ff9ccc\"/><ellipse cx=\"60\" cy=\"114\" rx=\"24\" ry=\"18\" fill=\"#ffaad4\"/><circle cx=\"60\" cy=\"62\" r=\"35\" fill=\"#ffb3d9\"/><circle cx=\"47\" cy=\"60\" r=\"7\" fill=\"#3a1030\"/><circle cx=\"49\" cy=\"57\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"73\" cy=\"60\" r=\"7\" fill=\"#3a1030\"/><circle cx=\"75\" cy=\"57\" r=\"2.5\" fill=\"#fff\"/><ellipse cx=\"38\" cy=\"75\" rx=\"6\" ry=\"3.5\" fill=\"#ff6fb0\" opacity=\".55\"/><ellipse cx=\"82\" cy=\"75\" rx=\"6\" ry=\"3.5\" fill=\"#ff6fb0\" opacity=\".55\"/><path d=\"M60 72 Q60 84 66 84 Q70 84 69 80\" stroke=\"#ff9ccc\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/>", "truls": "<ellipse cx=\"30\" cy=\"130\" rx=\"10\" ry=\"7\" fill=\"#7fbf5e\"/><ellipse cx=\"90\" cy=\"130\" rx=\"10\" ry=\"7\" fill=\"#7fbf5e\"/><ellipse cx=\"60\" cy=\"112\" rx=\"46\" ry=\"9\" fill=\"#e2b46a\"/><path d=\"M16 112 Q18 72 60 70 Q102 72 104 112 Z\" fill=\"#c98a3c\"/><ellipse cx=\"40\" cy=\"96\" rx=\"9\" ry=\"7\" fill=\"#a86d28\"/><ellipse cx=\"62\" cy=\"88\" rx=\"10\" ry=\"7\" fill=\"#a86d28\"/><ellipse cx=\"84\" cy=\"98\" rx=\"9\" ry=\"7\" fill=\"#a86d28\"/><circle cx=\"60\" cy=\"58\" r=\"27\" fill=\"#8cc66a\"/><circle cx=\"50\" cy=\"55\" r=\"7\" fill=\"#fff\"/><circle cx=\"50\" cy=\"56\" r=\"4.5\" fill=\"#2a1a20\"/><circle cx=\"70\" cy=\"55\" r=\"7\" fill=\"#fff\"/><circle cx=\"70\" cy=\"56\" r=\"4.5\" fill=\"#2a1a20\"/><circle cx=\"50\" cy=\"55\" r=\"10\" fill=\"none\" stroke=\"#5a3a20\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"55\" r=\"10\" fill=\"none\" stroke=\"#5a3a20\" stroke-width=\"2\"/><path d=\"M58 55 L62 55\" stroke=\"#5a3a20\" stroke-width=\"2\"/><path d=\"M53 70 Q60 76 67 70\" stroke=\"#2a1a20\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>", "ugla": "<path d=\"M84 122 Q112 112 102 84\" stroke=\"#2b2433\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"112\" rx=\"26\" ry=\"22\" fill=\"#2b2433\"/><ellipse cx=\"60\" cy=\"116\" rx=\"10\" ry=\"12\" fill=\"#efe9f5\"/><path d=\"M33 52 L37 20 L58 38 Z\" fill=\"#2b2433\"/><path d=\"M87 52 L83 20 L62 38 Z\" fill=\"#2b2433\"/><path d=\"M39 44 L41 28 L52 38 Z\" fill=\"#ff9cc8\"/><path d=\"M81 44 L79 28 L68 38 Z\" fill=\"#ff9cc8\"/><circle cx=\"60\" cy=\"64\" r=\"30\" fill=\"#2b2433\"/><circle cx=\"48\" cy=\"60\" r=\"10\" fill=\"#ffd23f\"/><ellipse cx=\"48\" cy=\"61\" rx=\"3.5\" ry=\"7\" fill=\"#140c18\"/><circle cx=\"72\" cy=\"60\" r=\"10\" fill=\"#ffd23f\"/><ellipse cx=\"72\" cy=\"61\" rx=\"3.5\" ry=\"7\" fill=\"#140c18\"/><path d=\"M57 74 L63 74 L60 78 Z\" fill=\"#ff8fbf\"/>", "gunnar": "<rect x=\"36\" y=\"118\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#8796a8\"/><rect x=\"70\" y=\"118\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#8796a8\"/><ellipse cx=\"60\" cy=\"110\" rx=\"34\" ry=\"24\" fill=\"#9aa7b8\"/><ellipse cx=\"38\" cy=\"38\" rx=\"7\" ry=\"10\" fill=\"#9aa7b8\"/><ellipse cx=\"82\" cy=\"38\" rx=\"7\" ry=\"10\" fill=\"#9aa7b8\"/><ellipse cx=\"60\" cy=\"64\" rx=\"32\" ry=\"28\" fill=\"#a9b6c6\"/><ellipse cx=\"60\" cy=\"84\" rx=\"20\" ry=\"13\" fill=\"#c1ccd8\"/><path d=\"M53 74 Q58 52 54 40 Q66 52 66 74 Z\" fill=\"#f3ead7\"/><circle cx=\"45\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"45\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"75\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"75\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"54\" cy=\"86\" r=\"2\" fill=\"#6d7a8c\"/><circle cx=\"66\" cy=\"86\" r=\"2\" fill=\"#6d7a8c\"/>", "helene": "<path d=\"M48 128 L46 140 M72 128 L74 140\" stroke=\"#ffa62b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"52\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"60\" cy=\"46\" r=\"8\" fill=\"#ff4d4d\"/><circle cx=\"70\" cy=\"52\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"60\" cy=\"94\" r=\"38\" fill=\"#fff6e6\" stroke=\"#e8d9bd\" stroke-width=\"1\"/><ellipse cx=\"25\" cy=\"100\" rx=\"9\" ry=\"17\" fill=\"#f2e3c6\"/><ellipse cx=\"95\" cy=\"100\" rx=\"9\" ry=\"17\" fill=\"#f2e3c6\"/><circle cx=\"50\" cy=\"80\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"50\" cy=\"81\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"70\" cy=\"80\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"70\" cy=\"81\" r=\"4.2\" fill=\"#2a1a20\"/><path d=\"M55 89 L65 89 L60 98 Z\" fill=\"#ffb627\"/><ellipse cx=\"60\" cy=\"102\" rx=\"3.5\" ry=\"4.5\" fill=\"#ff4d4d\"/><circle cx=\"46\" cy=\"114\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"53\" cy=\"117\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"60\" cy=\"118\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"67\" cy=\"117\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"74\" cy=\"114\" r=\"2.6\" fill=\"#f5d0e2\"/>", "gudmund": "<rect x=\"38\" y=\"118\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#d9b88f\"/><rect x=\"71\" y=\"118\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#d9b88f\"/><ellipse cx=\"60\" cy=\"112\" rx=\"28\" ry=\"20\" fill=\"#d9b88f\"/><path d=\"M46 44 Q30 26 44 16\" stroke=\"#8a6a48\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 44 Q90 26 76 16\" stroke=\"#8a6a48\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"66\" rx=\"26\" ry=\"30\" fill=\"#e8cfa8\"/><path d=\"M53 90 L60 114 L67 90 Z\" fill=\"#f7f0e6\"/><circle cx=\"49\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"49\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"71\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"71\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><ellipse cx=\"60\" cy=\"82\" rx=\"10\" ry=\"7\" fill=\"#d4a99a\"/>", "anya": "<path d=\"M52 124 L46 144 L56 128 Z\" fill=\"#ff4d4d\"/><path d=\"M60 126 L60 146 L64 128 Z\" fill=\"#2f7fd8\"/><path d=\"M68 124 L74 144 L64 128 Z\" fill=\"#ffcf3f\"/><ellipse cx=\"60\" cy=\"102\" rx=\"24\" ry=\"28\" fill=\"#3cc46e\"/><ellipse cx=\"36\" cy=\"104\" rx=\"9\" ry=\"18\" fill=\"#2f7fd8\"/><ellipse cx=\"84\" cy=\"104\" rx=\"9\" ry=\"18\" fill=\"#2f7fd8\"/><ellipse cx=\"60\" cy=\"108\" rx=\"13\" ry=\"16\" fill=\"#ffe08a\"/><ellipse cx=\"52\" cy=\"30\" rx=\"4\" ry=\"11\" fill=\"#ff4d4d\" transform=\"rotate(-20 52 30)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"4\" ry=\"12\" fill=\"#ffa62b\"/><ellipse cx=\"68\" cy=\"30\" rx=\"4\" ry=\"11\" fill=\"#ff4d4d\" transform=\"rotate(20 68 30)\"/><circle cx=\"60\" cy=\"58\" r=\"26\" fill=\"#3cc46e\"/><circle cx=\"49\" cy=\"54\" r=\"9\" fill=\"#fff\"/><circle cx=\"71\" cy=\"54\" r=\"9\" fill=\"#fff\"/><circle cx=\"49\" cy=\"55\" r=\"4.5\" fill=\"#2a1a20\"/><circle cx=\"71\" cy=\"55\" r=\"4.5\" fill=\"#2a1a20\"/><path d=\"M53 64 Q60 59 67 64 Q66 78 60 82 Q54 78 53 64 Z\" fill=\"#ffcf3f\"/>"};
+const portrait = id => `<svg viewBox="0 10 120 140" aria-hidden="true">${PORTRAITS[id]}</svg>`;
+$('startRow').innerHTML = [...CHARS.map(c => c.id), 'anya'].map(portrait).join('');
+
+/* ---------- Lyd, tale og vibrasjon ---------- */
+let ac;
+function audio() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); return ac; }
+// pan: -1 venstre … 1 høyre, vol: styrke
+function osc(type, f0, pts, dur, vol = .5, filt = 3000, vib = 0, vibD = 0, t0 = 0, pan = 0) {
+  const a = audio(), t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+  o.type = type; o.frequency.setValueAtTime(f0, t); pts.forEach(([dt, fr]) => o.frequency.exponentialRampToValueAtTime(fr, t + dt));
+  f.type = 'lowpass'; f.frequency.value = filt;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  if (vib) { const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = vib; lg.gain.value = vibD; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + dur); }
+  let node = o.connect(f).connect(g);
+  if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); node = node.connect(p); }
+  node.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const SOUND = {
+  vera: (v = .35, p = 0) => [0, 7, -5].forEach(d => osc('sawtooth', 240 * (1 + d / 100), [[.3, 700], [.6, 520], [1, 760], [1.5, 380]], 1.55, v, 2600, 7, 18, 0, p)),
+  truls: (v = .5, p = 0) => [0, .25, .5].forEach((t, i) => osc('sine', 300 + i * 120, [[.15, 500 + i * 120]], .2, v, 3000, 0, 0, t, p)),
+  ugla: (v = .6, p = 0) => osc('triangle', 500, [[.2, 900], [.6, 600]], .65, v, 1800, 0, 0, 0, p),
+  gunnar: (v = .6, p = 0) => osc('sawtooth', 100, [[.4, 160], [1, 120]], 1.1, v, 700, 0, 0, 0, p),
+  helene: (v = .25, p = 0) => { [0, .15, .3, .45].forEach(t => osc('square', 700, [[.08, 500]], .1, v, 2500, 0, 0, t, p)); osc('square', 600, [[.3, 900]], .45, v, 2500, 0, 0, .65, p); },
+  gudmund: (v = .4, p = 0) => osc('sawtooth', 380, [[.8, 330]], .9, v, 2200, 11, 45, 0, p),
+  anya: (v = .3) => [0, .12, .24].forEach((t, i) => osc('sine', 1300 + i * 200, [[.08, 1900 + i * 150]], .1, v, 6000, 0, 0, t)),
+};
+const blip = f => { if (ac) osc('sine', f, [[.1, f * 1.01]], .12, .12, 5000); };
+const buzz = p => navigator.vibrate?.(p);
+
+let voices = [];
+const loadVoices = () => { try { voices = speechSynthesis.getVoices(); } catch (e) {} };
+loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+const anyaEl = $('anya');
+let mouthTimer = null;
+function speak(text, v = ANYA_VOICE, isAnya = false, shout = false) {
+  if (isAnya) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); startMouth(text); }
+  try {
+    const u = new SpeechSynthesisUtterance(text.replace(/[📣🔁✅]/gu, ''));
+    u.lang = 'nb-NO'; u.pitch = v.pitch; u.rate = v.rate; u.volume = 1;
+    const nb = voices.find(x => /^(nb|no|nn)/i.test(x.lang)); if (nb) u.voice = nb;
+    if (isAnya) {
+      u.onboundary = () => { anyaEl.classList.add('mouth'); setTimeout(() => anyaEl.classList.remove('mouth'), 110); };
+      u.onend = u.onerror = stopMouth;
+    }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+// Nebbet går opp og ned mens Anya prater (fungerer også om talen mangler ordgrenser)
+function startMouth(text) {
+  clearInterval(mouthTimer); let n = 0; const max = Math.max(4, Math.round(text.length / 3));
+  mouthTimer = setInterval(() => { anyaEl.classList.toggle('mouth'); if (++n > max * 2) stopMouth(); }, 120);
+}
+function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth', 'talk', 'shout'); }
+
+/* ---------- 3D-scene ---------- */
 const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.01, 50);
+const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, .01, 80);
 scene.add(new THREE.HemisphereLight(0xffffff, 0xffc0e0, 1.6));
 const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(1, 3, 2); scene.add(sun);
-addEventListener('resize', () => {
-  if (renderer.xr.isPresenting) return;
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-/* ---------- Original elefant: Vera ---------- */
 const TOON = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
-const OUTLINE = new THREE.MeshBasicMaterial({ color: 0x5a1540, side: THREE.BackSide });
-const COLORS = [0xff8fc8, 0xffa3d6, 0xff7ab8, 0xf9a8e8, 0xffb0c8];
-function makeElephant(color) {
-  const g = new THREE.Group();
-  const m = c => new THREE.MeshToonMaterial({ color: c, gradientMap: TOON });
-  const pink = m(color), dark = m(new THREE.Color(color).multiplyScalar(.82)), black = m(0x2a1020), white = m(0xffffff);
-  const sph = (r, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), mat); o.position.set(x, y, z); o.scale.set(sx, sy, sz); g.add(o); return o; };
-  const pale = m(0xffd0e6), blush = m(0xff6fb0);
-  sph(.42, pink, 0, .45, -.05, 1, .85, 1.05);     // liten kropp
-  sph(.55, pink, 0, 1.05, .25);                    // stort baby-hode
-  const ears = [];
-  for (const s of [-1, 1]) {
-    const p = new THREE.Group(); p.position.set(.52 * s, 1.2, .1); g.add(p);
-    const e = new THREE.Mesh(new THREE.SphereGeometry(.3, 24, 16), dark); e.scale.set(1, 1, .22); e.position.set(.08 * s, 0, 0); p.add(e);
-    const i = new THREE.Mesh(new THREE.SphereGeometry(.2, 20, 14), pale); i.scale.set(1, 1, .22); i.position.set(.08 * s, 0, .05); p.add(i);
-    ears.push({ p, s });
+const OUT = new THREE.MeshBasicMaterial({ color: 0x4a1438, side: THREE.BackSide });
+const mat = c => new THREE.MeshToonMaterial({ color: c, gradientMap: TOON });
+const W = mat(0xffffff), K = mat(0x2a1020), BLUSH = mat(0xff6fb0);
+function B(g) {
+  const add = (geo, m, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0, p = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.set(rx, ry, rz); p.add(o); return o; };
+  return {
+    s: (r, m, x, y, z, sx, sy, sz, p) => add(new THREE.SphereGeometry(r, 24, 18), m, x, y, z, sx, sy, sz, 0, 0, 0, p),
+    c: (rt, rb, h, m, x, y, z, rx = 0, ry = 0, rz = 0) => add(new THREE.CylinderGeometry(rt, rb, h, 16), m, x, y, z, 1, 1, 1, rx, ry, rz),
+    k: (r, h, m, x, y, z, rx = 0, ry = 0, rz = 0) => add(new THREE.ConeGeometry(r, h, 16), m, x, y, z, 1, 1, 1, rx, ry, rz),
+    t: (pts, r, m, p = g) => { const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(a => new THREE.Vector3(...a))), 24, r, 10, false), m); p.add(o); return o; },
+  };
+}
+function eyes(b, x, y, z, r = .085) { for (const s of [-1, 1]) { b.s(r * 1.4, W, s * x, y, z - .02, 1, 1.15, .6); b.s(r, K, s * x, y - .01, z + .03, 1, 1.15, .6); b.s(r * .38, W, s * x + r * .35, y + r * .45, z + .08, 1, 1, .5); } }
+function cheeks(b, x, y, z) { for (const s of [-1, 1]) b.s(.07, BLUSH, s * x, y, z, 1, .55, .3); }
+function smile(g, y, z, sc = .6) { const m = new THREE.Mesh(new THREE.TorusGeometry(.1, .02, 8, 20, Math.PI), K); m.rotation.set(-.6, 0, Math.PI); m.position.set(0, y, z); m.scale.setScalar(sc); g.add(m); return m; }
+
+const BUILD = {
+  vera() {
+    const g = new THREE.Group(), b = B(g), pink = mat(0xff8fc8), dark = mat(0xe875b0), pale = mat(0xffd0e6);
+    b.s(.42, pink, 0, .45, -.05, 1, .85, 1.05); b.s(.55, pink, 0, 1.05, .25);
+    const ears = [];
+    for (const s of [-1, 1]) { const p = new THREE.Group(); p.position.set(.52 * s, 1.2, .1); g.add(p); b.s(.3, dark, .08 * s, 0, 0, 1, 1, .22, p); b.s(.2, pale, .08 * s, 0, .05, 1, 1, .22, p); ears.push({ p, s }); }
+    const trunk = new THREE.Group(); trunk.position.set(0, .93, .77); g.add(trunk);
+    b.t([[0, 0, 0], [0, -.16, .12], [0, -.32, .17], [0, -.43, .28], [0, -.4, .4], [0, -.3, .42]], .085, pink, trunk);
+    b.s(.1, pink, 0, -.3, .42, 1, .8, 1, trunk); b.s(.05, dark, 0, -.24, .43, 1, .5, 1, trunk);
+    for (const [x, z] of [[-.2, .2], [.2, .2], [-.2, -.25], [.2, -.25]]) { b.c(.12, .13, .3, pink, x, .15, z); b.s(.12, W, x, .01, z + .02, 1, .25, 1); }
+    eyes(b, .2, 1.12, .72); cheeks(b, .33, .95, .66);
+    b.c(.02, .02, .22, pink, 0, .45, -.5, .6);
+    Object.assign(g.userData, { ears, trunk, mouth: smile(g, .76, .68) });
+    return g;
+  },
+  truls() {
+    const g = new THREE.Group(), b = B(g), gr = mat(0x8cc66a), sh = mat(0xc98a3c), shd = mat(0xa86d28), rim = mat(0xe2b46a), br = mat(0x5a3a20);
+    for (const [x, z] of [[-.38, .3], [.38, .3], [-.38, -.3], [.38, -.3]]) b.s(.14, gr, x, .12, z, 1, .8, 1.2);
+    b.c(.62, .62, .07, rim, 0, .28, 0);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(.6, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), sh); dome.scale.set(1, .8, 1.1); dome.position.y = .3; g.add(dome);
+    for (const [x, y, z] of [[0, .77, 0], [.3, .68, .2], [-.3, .68, .2], [.3, .66, -.25], [-.3, .66, -.25], [0, .66, .42], [0, .64, -.45]]) b.s(.12, shd, x, y, z, 1, .35, 1);
+    b.k(.06, .15, gr, 0, .3, -.7, -Math.PI / 2);
+    b.s(.36, gr, 0, .62, .64);
+    eyes(b, .14, .7, .92, .07); cheeks(b, .25, .54, .9);
+    for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.11, .018, 8, 24), br); r.position.set(.14 * s, .69, .99); g.add(r); }
+    b.c(.012, .012, .07, br, 0, .7, .99, 0, 0, Math.PI / 2);
+    g.userData.mouth = smile(g, .55, .96, .5);
+    return g;
+  },
+  ugla() {
+    const g = new THREE.Group(), b = B(g), bl = mat(0x2b2433), wh = mat(0xefe9f5), pk = mat(0xff9cc8), ye = mat(0xffd23f), wm = mat(0x8a8199);
+    b.s(.4, bl, 0, .42, -.05, 1, .9, 1.1); b.s(.2, wh, 0, .48, .3, 1, 1.2, .5);
+    b.s(.12, bl, -.18, .08, .25, 1, .6, 1.3); b.s(.12, bl, .18, .08, .25, 1, .6, 1.3);
+    b.t([[0, .35, -.45], [0, .3, -.7], [.05, .6, -.85], [.15, .85, -.75]], .06, bl);
+    b.s(.48, bl, 0, 1.05, .12);
+    for (const s of [-1, 1]) { b.k(.17, .34, bl, .3 * s, 1.48, .05, 0, 0, -.35 * s); b.k(.09, .2, pk, .29 * s, 1.44, .13, 0, 0, -.35 * s); }
+    for (const s of [-1, 1]) { b.s(.15, ye, .19 * s, 1.1, .52, 1, 1.1, .55); b.s(.06, K, .19 * s, 1.1, .6, .55, 1.25, .5); b.s(.025, W, .19 * s + .04, 1.16, .64, 1, 1, .5); }
+    b.s(.045, pk, 0, .96, .6, 1.3, .8, .8); cheeks(b, .3, .9, .48);
+    for (const s of [-1, 1]) for (const dy of [-.02, .04]) b.c(.006, .006, .3, wm, .34 * s, .93 + dy, .48, 0, 0, Math.PI / 2 + s * dy * 3);
+    return g;
+  },
+  gunnar() {
+    const g = new THREE.Group(), b = B(g), gr = mat(0x9aa7b8), gl = mat(0xb4c0ce), sn = mat(0xc8d2de), cr = mat(0xf3ead7), dk = mat(0x6d7a8c);
+    for (const [x, z] of [[-.32, .3], [.32, .3], [-.32, -.3], [.32, -.3]]) b.c(.15, .16, .36, gr, x, .18, z);
+    b.s(.55, gr, 0, .58, -.05, 1.12, .85, 1.2);
+    b.s(.48, gl, 0, 1.0, .5, 1.12, 1, 1);
+    b.s(.3, sn, 0, .84, .88, 1.1, .85, 1);
+    b.k(.14, .48, cr, 0, 1.2, 1.0, .45); b.k(.08, .2, cr, 0, 1.38, .78, .25);
+    for (const s of [-1, 1]) b.s(.1, gr, .32 * s, 1.42, .38, .8, 1.3, .5);
+    eyes(b, .22, 1.08, .9, .07); cheeks(b, .38, .92, .82);
+    b.s(.035, dk, -.1, .84, 1.17); b.s(.035, dk, .1, .84, 1.17);
+    b.c(.03, .02, .2, gr, 0, .6, -.72, .7);
+    return g;
+  },
+  helene() {
+    const g = new THREE.Group(), b = B(g), wh = mat(0xfff6e6), wg = mat(0xf2e3c6), rd = mat(0xff4d4d), ye = mat(0xffb627), or = mat(0xffa62b), pk = mat(0xf5d0e2);
+    for (const s of [-1, 1]) { b.c(.025, .025, .3, or, .16 * s, .15, .05); b.s(.06, or, .16 * s, .02, .12, 1, .4, 1.6); }
+    b.s(.55, wh, 0, .75, 0, 1, 1, 1.05);
+    for (const s of [-1, 1]) b.s(.22, wg, .5 * s, .75, -.02, .4, .9, 1.2);
+    for (const [y, z] of [[1.22, -.38], [1.1, -.48], [1.3, -.28]]) b.s(.12, wg, 0, y, z, .35, 1.2, .6);
+    b.s(.09, rd, -.09, 1.3, .22); b.s(.1, rd, 0, 1.34, .28); b.s(.09, rd, .09, 1.3, .22);
+    b.k(.07, .18, ye, 0, .98, .6, Math.PI / 2);
+    b.s(.05, rd, 0, .87, .56, 1, 1.3, .8);
+    eyes(b, .17, 1.1, .41, .07); cheeks(b, .3, .95, .44);
+    for (let i = -4; i <= 4; i++) { const a = i * .22; b.s(.035, pk, Math.sin(a) * .56, .62 + Math.abs(i) * .03, Math.cos(a) * .59); }
+    return g;
+  },
+  gudmund() {
+    const g = new THREE.Group(), b = B(g), tn = mat(0xd9b88f), lt = mat(0xe8cfa8), hn = mat(0x8a6a48), hf = mat(0x5a4030), bd = mat(0xf7f0e6), mz = mat(0xe0b3a3);
+    for (const [x, z] of [[-.25, .28], [.25, .28], [-.25, -.28], [.25, -.28]]) { b.c(.1, .1, .36, tn, x, .22, z); b.c(.11, .11, .08, hf, x, .04, z); }
+    b.s(.45, tn, 0, .6, -.05, 1.15, .85, 1.15);
+    b.s(.38, lt, 0, 1.08, .42, .95, 1.1, 1);
+    b.s(.2, mz, 0, .92, .72, 1.1, .85, 1);
+    for (const s of [-1, 1]) { b.t([[.14 * s, 1.42, .36], [.22 * s, 1.62, .25], [.35 * s, 1.66, .05], [.42 * s, 1.5, -.08]], .05, hn); b.s(.16, lt, .42 * s, 1.12, .35, 1.3, .45, .6); }
+    b.k(.09, .26, bd, 0, .7, .7, Math.PI);
+    eyes(b, .15, 1.15, .74, .065); cheeks(b, .27, 1, .68);
+    b.s(.025, hf, -.06, .95, .92); b.s(.025, hf, .06, .95, .92);
+    b.c(.03, .01, .18, tn, 0, .75, -.55, -.8);
+    return g;
+  },
+  anya() {
+    const g = new THREE.Group(), b = B(g), gn = mat(0x3cc46e), bl = mat(0x2f7fd8), ye = mat(0xffe08a), bk = mat(0xffcf3f), rd = mat(0xff4d4d), or = mat(0xffa62b);
+    for (const s of [-1, 1]) b.s(.07, or, .12 * s, .06, .12, 1.2, .5, 1.6);
+    for (const [x, m] of [[-.08, rd], [0, bl], [.08, bk]]) b.s(.07, m, x, .3, -.38, 1, 3.2, .6);
+    b.s(.38, gn, 0, .62, 0, 1, 1.25, .95);
+    b.s(.24, ye, 0, .58, .22, 1, 1.35, .55);
+    for (const s of [-1, 1]) b.s(.2, bl, .36 * s, .62, -.03, .4, 1.4, .9);
+    b.s(.36, gn, 0, 1.2, .05);
+    for (const [x, rz, m] of [[-.09, .35, rd], [0, 0, or], [.09, -.35, rd]]) b.s(.06, m, x, 1.6, -.02, 1, 3, 1).rotation.z = rz;
+    for (const s of [-1, 1]) { b.s(.14, W, .15 * s, 1.25, .33, 1, 1.1, .5); b.s(.065, K, .15 * s, 1.25, .39, 1, 1.1, .5); b.s(.025, W, .15 * s + .025, 1.29, .42, 1, 1, .5); }
+    b.s(.09, bk, 0, 1.12, .38, 1, .9, 1); b.k(.08, .22, bk, 0, 1.04, .44, Math.PI * .85);
+    cheeks(b, .25, 1.08, .3);
+    return g;
+  },
+};
+function outline(g) {
+  const ms = []; g.traverse(o => { if (o.isMesh) ms.push(o); });
+  for (const o of ms) {
+    const p = o.geometry.parameters || {}, type = o.geometry.type;
+    if (o.material === W || o.material === K || o.material === BLUSH || type === 'TorusGeometry') continue;
+    if (type === 'TubeGeometry') { o.parent.add(new THREE.Mesh(new THREE.TubeGeometry(p.path, 24, p.radius + .02, 10, false), OUT)); continue; }
+    if ((p.radius ?? p.radiusTop ?? 1) < .08) continue;
+    const h = new THREE.Mesh(o.geometry, OUT); h.scale.setScalar(1.06); o.add(h);
   }
-  const trunkP = new THREE.Group(); trunkP.position.set(0, .93, .77); g.add(trunkP);
-  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -.16, .12), new THREE.Vector3(0, -.32, .17), new THREE.Vector3(0, -.43, .28), new THREE.Vector3(0, -.4, .4), new THREE.Vector3(0, -.3, .42)]);
-  trunkP.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, .085, 14, false), pink));
-  { const tip = new THREE.Mesh(new THREE.SphereGeometry(.1, 18, 12), pink); tip.position.set(0, -.3, .42); tip.scale.set(1, .8, 1); trunkP.add(tip);
-    const nose = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 8), dark); nose.position.set(0, -.24, .43); nose.scale.set(1, .5, 1); trunkP.add(nose); }
-  for (const [x, z] of [[-.2, .2], [.2, .2], [-.2, -.25], [.2, -.25]]) {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(.12, .13, .3, 16), pink); leg.position.set(x, .15, z); g.add(leg);
-    sph(.12, white, x, .01, z + .02, 1, .25, 1);
-  }
-  for (const s of [-1, 1]) {
-    sph(.13, white, .2 * s, 1.13, .7, 1, 1.15, .6);  // øyehvite
-    sph(.085, black, .2 * s, 1.11, .76, 1, 1.15, .6); // stor pupill
-    sph(.032, white, .2 * s + .03, 1.15, .8, 1, 1, .5);       // glimt
-    sph(.016, white, .2 * s - .025, 1.08, .8, 1, 1, .5);      // lite glimt
-    sph(.08, blush, .33 * s, .95, .66, 1, .55, .3); // rosa kinn
-  }
-  const tail = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, .22, 8), pink); tail.position.set(0, .45, -.5); tail.rotation.x = .6; g.add(tail);
-  sph(.045, dark, 0, .36, -.58);
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(.1, .02, 8, 20, Math.PI), black);
-  mouth.rotation.set(-.6, 0, Math.PI); mouth.position.set(0, .76, .68); mouth.scale.setScalar(.55); g.add(mouth);
-  // tegneserie-omriss (inverted hull)
-  const meshes = []; g.traverse(o => { if (o.isMesh) meshes.push(o); });
-  for (const o of meshes) {
-    const p = o.geometry.parameters || {};
-    if (o.geometry.type === 'TubeGeometry') { o.parent.add(new THREE.Mesh(new THREE.TubeGeometry(p.path, 32, p.radius + .02, 14, false), OUTLINE)); continue; }
-    if (o.geometry.type === 'TorusGeometry' || (p.radius !== undefined && p.radius < .1) || o.material === white) continue;
-    const h = new THREE.Mesh(o.geometry, OUTLINE); h.scale.setScalar(1.06); o.add(h);
-  }
-  g.userData = { ears, trunkP, mouth, base: 0, jump: -1, smile: 0, found: false, phase: Math.random() * 6 };
+}
+function makeChar(id) {
+  const g = BUILD[id](); outline(g);
+  Object.assign(g.userData, { id, base: 0, jump: -1, smile: 0, spin: 0, yaw: 0, phase: Math.random() * 6, found: false });
   return g;
 }
-function animateElephant(el, t, dt) {
-  const u = el.userData, k = t + u.phase;
-  u.ears.forEach(({ p, s }) => p.rotation.y = s * (Math.sin(k * 5) * .35 + .15));
-  const blowing = u.smile > 0 && u.smile < 2.2;
-  if (u.smile > 0) u.smile += dt;
-  const sm = u.smile > 0 ? Math.min(1, u.smile * 4) : 0;
-  u.mouth.scale.setScalar(.6 + sm * .45);
-  u.trunkP.rotation.x = blowing ? -1.0 + Math.sin(k * 30) * .08 : Math.sin(k * 2) * .25;
+function faceOrigin(c) { c.userData.yaw = Math.atan2(-c.position.x, -c.position.z); }
+function animateChar(c, t, dt) {
+  const u = c.userData, k = t + u.phase;
+  u.ears?.forEach(({ p, s }) => p.rotation.y = s * (Math.sin(k * 5) * .35 + .15));
+  const blowing = u.smile > 0 && u.smile < 2.2; if (u.smile > 0) u.smile += dt;
+  if (u.mouth) u.mouth.scale.setScalar(.6 + (u.smile > 0 ? Math.min(1, u.smile * 4) : 0) * .45);
+  if (u.trunk) u.trunk.rotation.x = blowing ? -1 + Math.sin(k * 30) * .08 : Math.sin(k * 2) * .25;
   let y = Math.abs(Math.sin(k * 3)) * .03;
-  if (u.jump >= 0) { u.jump += dt; y += Math.abs(Math.sin(u.jump * 9)) * .5 * Math.max(0, 1 - u.jump / 2); el.rotation.y += dt * 4 * Math.max(0, 1 - u.jump / 2); }
-  el.children.forEach(c => c.position.y += 0); // (kroppsdeler står i ro)
-  el.position.y = u.base + y * el.scale.y;
+  if (u.jump >= 0) { u.jump += dt; const f = Math.max(0, 1 - u.jump / 2); y += Math.abs(Math.sin(u.jump * 9)) * .5 * f; u.spin += dt * 5 * f; }
+  c.rotation.set(0, u.yaw + u.spin, Math.sin(k * 2.2) * .04);
+  c.position.y = u.base + y * c.scale.y;
 }
 
-/* ---------- Lyd & vibrasjon ---------- */
-let ac;
-function audio() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); return ac; }
-function trumpet() {
-  const a = audio(), t = a.currentTime, out = a.createGain(), f = a.createBiquadFilter(), lfo = a.createOscillator(), lg = a.createGain();
-  f.type = 'lowpass'; f.frequency.value = 2600;
-  out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(1, t + .06); out.gain.setValueAtTime(1, t + 1.1); out.gain.exponentialRampToValueAtTime(.001, t + 1.6);
-  lfo.frequency.value = 7; lg.gain.value = 18; lfo.connect(lg);
-  for (const det of [0, 7, -5]) {
-    const o = a.createOscillator(); o.type = 'sawtooth'; o.detune.value = det * 10;
-    o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(700, t + .3); o.frequency.exponentialRampToValueAtTime(520, t + .6); o.frequency.exponentialRampToValueAtTime(760, t + 1.0); o.frequency.exponentialRampToValueAtTime(380, t + 1.55);
-    lg.connect(o.frequency); o.connect(f); o.start(t); o.stop(t + 1.65);
+/* ---------- Kamera og retning ---------- */
+const cam = $('cam');
+let stream = null;
+async function startCamera() {
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); cam.srcObject = stream; cam.style.display = 'block'; document.body.style.background = '#1d0a1a'; }
+  catch (e) { document.body.style.background = 'linear-gradient(#bfe8ff,#d6f5c9)'; }
+}
+function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; cam.style.display = 'none'; }
+const zee = new THREE.Vector3(0, 0, 1), eul = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5));
+let oriRel = null, oriAbs = null, dragYaw = 0, dragPitch = 0;
+addEventListener('deviceorientation', e => {
+  if (e.alpha == null) return;
+  oriRel = { a: e.alpha, b: e.beta, g: e.gamma };
+  if (e.webkitCompassHeading != null) oriAbs = { a: 360 - e.webkitCompassHeading, b: e.beta, g: e.gamma }; // iPhone
+});
+addEventListener('deviceorientationabsolute', e => { if (e.alpha != null) oriAbs = { a: e.alpha, b: e.beta, g: e.gamma }; });
+function applyOrientation(absolute) {
+  const o = absolute ? (oriAbs || oriRel) : oriRel;
+  if (o) {
+    const orient = (screen.orientation?.angle || window.orientation || 0) * DEG;
+    eul.set(o.b * DEG, o.a * DEG, -o.g * DEG, 'YXZ');
+    camera.quaternion.setFromEuler(eul); camera.quaternion.multiply(q1); camera.quaternion.multiply(q0.setFromAxisAngle(zee, -orient));
+  } else camera.rotation.set(dragPitch, dragYaw, 0, 'YXZ');
+}
+// PC uten sensorer: dra med musa for å snu deg
+let lx = null, ly = null;
+addEventListener('pointerdown', e => { lx = e.clientX; ly = e.clientY; });
+addEventListener('pointermove', e => { if (lx == null || oriRel || !mode) return; dragYaw += (e.clientX - lx) * .005; dragPitch = THREE.MathUtils.clamp(dragPitch + (e.clientY - ly) * .005, -1.2, 1.2); lx = e.clientX; ly = e.clientY; });
+addEventListener('pointerup', () => lx = null);
+const fwd = new THREE.Vector3(), upv = new THREE.Vector3(), tmp = new THREE.Vector3();
+function heading() { // grader, 0 = nord (ute) / start (inne), med klokka
+  fwd.set(0, 0, -1).applyQuaternion(camera.quaternion);
+  let f = fwd; if (Math.abs(f.y) > .85) f = upv.set(0, 1, 0).applyQuaternion(camera.quaternion);
+  return (Math.atan2(f.x, -f.z) / DEG + 360) % 360;
+}
+const pitch = () => Math.asin(THREE.MathUtils.clamp(fwd.set(0, 0, -1).applyQuaternion(camera.quaternion).y, -1, 1)) / DEG;
+const norm = d => ((d + 540) % 360) - 180;
+
+/* ---------- GPS ---------- */
+let gps = null, gpsWatch = null, fixListeners = [];
+function startGps() {
+  if (gpsWatch != null || !navigator.geolocation) return;
+  gpsWatch = navigator.geolocation.watchPosition(p => {
+    gps = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+    fixListeners.forEach(f => f(gps)); onGps();
+  }, err => { $('gpsInfo').textContent = 'Får ikke GPS: ' + (err.code === 1 ? 'tillat posisjon for nettsiden i nettleseren.' : 'gå ut under åpen himmel.'); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+}
+function stopGps() { if (gpsWatch != null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; }
+function distBearing(a, b) {
+  const R = 6371000, f1 = a.lat * DEG, f2 = b.lat * DEG, df = (b.lat - a.lat) * DEG, dl = (b.lon - a.lon) * DEG;
+  const h = Math.sin(df / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) ** 2;
+  const d = 2 * R * Math.asin(Math.sqrt(h));
+  const br = (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / DEG + 360) % 360;
+  return { d, br };
+}
+
+/* ---------- Spilltilstand ---------- */
+let mode = null, chars = [], foundN = 0, total = 0, busyUntil = 0, nextAnya = 0, holdT = {}, lastDir = null, lastDist = null, calling = null;
+const screens = ['start', 'uteStart', 'uteSetup', 'album', 'help', 'win'];
+function show(id) { screens.forEach(s => $(s).classList.toggle('on', s === id)); $('hud').style.display = id === 'hud' ? 'block' : 'none'; }
+function clearChars() { chars.forEach(c => scene.remove(c)); chars = []; foundN = 0; holdT = {}; }
+function updateCount() { $('count').textContent = `Funnet ${foundN} / ${total}`; }
+function setHeat(h, txt) {
+  $('heatFill').style.width = (h * 100) + '%';
+  $('heatTxt').textContent = txt ?? (h > .85 ? 'Kokvarmt! 🔥' : h > .6 ? 'Varmt!' : h > .3 ? 'Lunkent' : 'Kaldt 🥶');
+}
+function anya(text, shout = false) { speak(text, ANYA_VOICE, true, shout); }
+const album = () => new Set(store.get('fv-album', []));
+function addAlbum(id) { const a = album(); a.add(id); store.set('fv-album', [...a]); }
+
+/* ---------- Anya: hint, rop og høyre/venstre-trening ---------- */
+const L = {
+  fwd: ['Rett frem!', 'Ja! Akkurat den veien!', 'Fortsett rett frem!', 'Du er på rett vei!'],
+  fwdIn: ['Se rett frem – der et sted!', 'Ja! Akkurat den veien!', 'Rett foran deg nå!'],
+  right: ['Snu deg til høyre!', 'Litt mer til høyre!', 'Høyre, høyre!'],
+  left: ['Snu deg til venstre!', 'Litt mer til venstre!', 'Venstre, venstre!'],
+  back: ['Den er bak deg! Snu deg rundt!', 'Snu deg helt rundt!'],
+  up: ['Se litt opp!', 'Høyere opp!'], down: ['Se litt ned!', 'Lenger ned!'],
+  warmer: ['Varmere!', 'Det blir varmere!', 'Ja, varmere og varmere!'],
+  colder: ['Kaldere … snu!', 'Brrr, nå ble det kaldere!'],
+  near: ['Kjempevarmt! Se deg rundt med kameraet!', 'Nå er du kjempenær! Hvor er hen?'],
+  wrongR: ['Nei, nei! Den andre høyre!', 'Nei, nei – det der var venstre! Snu deg til høyre!', 'Hihi, den andre veien! Høyre!'],
+  wrongL: ['Nei, nei! Den andre venstre!', 'Nei, nei – det der var høyre! Snu deg til venstre!', 'Hihi, den andre veien! Venstre!'],
+  goodR: ['Ja! Det var høyre! Så flink!', 'Riktig, høyre!'], goodL: ['Ja! Det var venstre! Så flink!', 'Riktig, venstre!'],
+  fun: ['Squawk! Anya hjelper deg!', 'Jeg er en papegøye, jeg ser alt!', 'Kom igjen, vi finner dem!'],
+};
+function nearestTarget(getDiff) { let best = null; for (const c of chars) { if (c.userData.found) continue; const d = getDiff(c); if (!best || d.score < best.score) best = { c, ...d }; } return best; }
+function anyaTick(now, t) {
+  if (!t || now < busyUntil) return;
+  const ch = CHARS.find(x => x.id === t.c.userData.id), ad = Math.abs(t.diff);
+  // Sjekk om barnet snudde riktig vei etter «høyre»/«venstre»
+  if (lastDir && t.c === lastDir.c && now - lastDir.t > 1300 && now - lastDir.t < 4000 && !lastDir.checked) {
+    lastDir.checked = true;
+    if (ad > lastDir.ad + 25) { anya(rnd(lastDir.side === 'r' ? L.wrongR : L.wrongL)); buzz([40, 60, 40]); nextAnya = now + 3500; lastDir.t = now; lastDir.checked = false; lastDir.ad = ad; return; }
+    if (ad < lastDir.ad - 25) { anya(rnd(lastDir.side === 'r' ? L.goodR : L.goodL)); nextAnya = now + 2600; return; }
   }
-  const c = a.createDynamicsCompressor(); f.connect(out).connect(c).connect(a.destination); lfo.start(t); lfo.stop(t + 1.65);
+  if (now < nextAnya) return;
+  nextAnya = now + 3500 + Math.random() * 2500;
+  const roll = Math.random();
+  if (roll < .14) { callFriend(ch, t); return; }
+  if (roll < .22) { anya(rnd([ch.hint, ...L.fun])); return; }
+  let line;
+  if (t.near) line = rnd(L.near);
+  else if (ad < 22) {
+    if (mode === 'inne' && Math.abs(t.pitchDiff) > 18) line = rnd(t.pitchDiff > 0 ? L.up : L.down);
+    else if (mode === 'ute' && t.trend) line = rnd(t.trend > 0 ? L.warmer : L.colder);
+    else line = rnd(mode === 'inne' ? L.fwdIn : L.fwd);
+  } else if (ad > 120) line = rnd(L.back);
+  else { const side = t.diff > 0 ? 'r' : 'l'; line = rnd(side === 'r' ? L.right : L.left); lastDir = { side, ad, t: now, c: t.c, checked: false }; }
+  anya(line);
 }
-function speak(text) {
-  try {
-    const ss = speechSynthesis; ss.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'nb-NO'; u.pitch = 1.8; u.rate = 1.05; u.volume = 1;
-    const v = ss.getVoices().find(v => /^(nb|no|nn)/i.test(v.lang)); if (v) u.voice = v;
-    ss.speak(u);
-  } catch (e) {}
+// Anya roper på vennen, barnet roper med, og vennen svarer fra riktig retning
+function callFriend(ch, t) {
+  if (!ch) return;
+  busyUntil = performance.now() + 6000; nextAnya = busyUntil + 1500;
+  anya(`La oss rope på ${ch.name}! Rop med meg: ${ch.call}`, true); buzz(60);
+  calling = { id: ch.id, at: performance.now() + 4800 };
 }
-function blip(freq) {
-  if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), gn = ac.createGain();
-  o.frequency.value = freq; gn.gain.setValueAtTime(.12, t); gn.gain.exponentialRampToValueAtTime(.001, t + .12);
-  o.connect(gn).connect(ac.destination); o.start(t); o.stop(t + .13);
+function friendAnswers(now, t) {
+  if (!calling || now < calling.at) return;
+  const c = chars.find(x => x.userData.id === calling.id && !x.userData.found); calling = null;
+  if (!c || !t) return;
+  const heat = Math.max(.25, t.heat), pan = Math.sin(t.diff * DEG);
+  SOUND[c.userData.id](.15 + heat * .5, pan);
+  setTimeout(() => anya(rnd([`Hørte du? ${CHARS.find(x => x.id === c.userData.id).name} svarte!`, 'Hør! Hvor kom lyden fra?', 'Der! Lytt godt!'])), 1600);
 }
-const buzz = p => navigator.vibrate?.(p);
 
-/* ---------- Felles spill-tilstand ---------- */
-let elephants = [], mode = null, phase = null, foundN = 0, heat = 0, nextBeep = 0;
-const clock = new THREE.Clock();
-function updateCount() { $('count').textContent = `🐘 ${foundN} / ${elephants.length}`; }
-function setHeat(h) {
-  if (performance.now() < verifyUntil) return;
-  heat = h; $('heatFill').style.width = (h * 100) + '%';
-  $('heatTxt').textContent = h > .85 ? 'Kokvarmt! 🔥' : h > .6 ? 'Varmt!' : h > .3 ? 'Lunkent' : 'Kaldt 🥶';
-}
-function hintTick(now) {
-  if (phase !== 'seek' || foundN >= elephants.length) return;
-  if (now > nextBeep) { blip(300 + heat * 700); if (heat > .7) buzz(40); nextBeep = now + 1300 - heat * 1100; }
-}
-function onFound(el, cameraPos) {
-  const u = el.userData; u.found = true; el.visible = true;
-  el.lookAt(cameraPos.x, el.position.y, cameraPos.z);
-  foundN++; updateCount(); $('btnMore').style.display = 'none'; speak('Fant meg!'); buzz(80);
-  setTimeout(() => { u.smile = .001; u.jump = 0; trumpet(); buzz([200, 80, 300]); }, 900);
-  say(foundN < elephants.length ? `Fant deg! 🐘 Bare ${elephants.length - foundN} igjen` : 'Du fant alle!');
-  if (foundN >= elephants.length) setTimeout(win, 2200);
+/* ---------- Når en venn blir funnet ---------- */
+function onFound(c) {
+  const u = c.userData, ch = CHARS.find(x => x.id === u.id);
+  u.found = true; c.visible = true; u.jump = 0; faceOrigin(c);
+  if (u.id === 'vera') u.smile = .001;
+  foundN++; updateCount(); addAlbum(u.id); lastDir = null; calling = null;
+  busyUntil = performance.now() + 5000; nextAnya = busyUntil + 1500;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  stopMouth(); $('bubble').textContent = `${ch.name}: «${ch.say}»`;
+  speak(ch.say, ch.voice); buzz([80, 60, 160]);
+  setTimeout(() => SOUND[u.id](), 900);
+  if (mode === 'ute') saveHunt();
+  setTimeout(() => {
+    if (foundN >= total) { anya('Hurra! Du fant alle sammen!'); setTimeout(win, 2200); }
+    else anya(rnd([`Bra jobba! Nå er det ${total - foundN} igjen.`, `Supert! Bare ${total - foundN} igjen å finne!`]));
+  }, 3200);
 }
 function win() {
-  $('winTxt').textContent = "Du fant Vera og alle vennene hennes!";
-  $('starsEl').textContent = '⭐'.repeat(Math.min(5, elephants.length));
-  $('win').style.display = 'flex'; $('heat').style.display = 'none';
+  $('winRow').innerHTML = chars.map(c => portrait(c.userData.id)).join('');
+  $('winTxt').textContent = total === 6 ? 'Du fant Vera og alle vennene hennes!' : `Du fant alle ${total}!`;
+  show('win'); SOUND.vera();
+  if (mode === 'ute') store.set('fv-hunt', null);
 }
-function clearElephants() { elephants.forEach(e => { e.userData.anchor?.delete?.(); scene.remove(e); }); elephants = []; foundN = 0; }
-function showHud() { $('start').style.display = 'none'; $('win').style.display = 'none'; $('hud').style.display = 'block'; }
 
-/* ================= AR-modus (WebXR) ================= */
-let session, hitSource, hitAny, xrRefSpace, lastHit = null, hitSeen = 0, ghost = null, noHitSince = 0, fallback = false, verifyUntil = 0;
-const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), dir = new THREE.Vector3();
-const tPos = new THREE.Vector3(), tQuat = new THREE.Quaternion(), tScl = new THREE.Vector3(), tmpM = new THREE.Matrix4();
-// Sikte: tydelig ring + prikk som legger seg flatt på gulv/bord
-const reticle = new THREE.Group();
-reticle.add(new THREE.Mesh(new THREE.RingGeometry(.09, .12, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff3fa0 })));
-reticle.add(new THREE.Mesh(new THREE.CircleGeometry(.025, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff })));
-reticle.visible = false; scene.add(reticle);
-['btnDone', 'btnQuit', 'btnAgain', 'btnUndo', 'btnRehide', 'btnHome', 'btnPlace', 'btnMore'].forEach(id => $(id)?.addEventListener('beforexrselect', e => e.preventDefault()));
-
-async function startXR() {
-  audio();
-  if (!navigator.xr || !(await navigator.xr.isSessionSupported('immersive-ar').catch(() => false))) {
-    alertBox('AR-gjemsel støttes ikke her (trenger Chrome + ARCore, og siden må ligge på https). Starter enkel modus.');
-    return startGyro();
-  }
-  try {
-    session = await navigator.xr.requestSession('immersive-ar', { requiredFeatures: ['hit-test'], optionalFeatures: ['dom-overlay', 'anchors'], domOverlay: { root: ui } });
-  } catch (e) { alertBox('Fikk ikke startet AR: ' + e.message); return startGyro(); }
-  mode = 'xr'; clearElephants();
-  renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local');
-  await renderer.xr.setSession(session);
-  xrRefSpace = renderer.xr.getReferenceSpace();
-  const viewer = await session.requestReferenceSpace('viewer');
-  // Bare ekte flater (gulv/bord) gir mer nøyaktig plassering enn løse punkter
-  try { hitSource = await session.requestHitTestSource({ space: viewer, entityTypes: ['plane'] }); } catch (e) { hitSource = null; }
-  try { hitAny = await session.requestHitTestSource({ space: viewer, entityTypes: ['plane', 'point'] }); } catch (e) { hitAny = await session.requestHitTestSource({ space: viewer }); }
-  noHitSince = performance.now();
-  session.addEventListener('select', placeHere);
-  session.addEventListener('end', () => { hitSource = hitAny = null; session = null; renderer.xr.enabled = false; if (ghost) { scene.remove(ghost); ghost = null; } backToStart(); });
-  if (!ghost) { ghost = makeElephant(COLORS[0]); ghost.scale.setScalar(.17); ghost.visible = false; scene.add(ghost); }
-  showHud(); phase = 'hide'; updateCount(); hideButtons();
-  say('Voksen: beveg mobilen sakte mot gulvet til Vera står der. Trykk så «📍 Gjem her».');
-  renderer.setAnimationLoop(renderXR);
+/* ================= INNE: snu deg rundt ================= */
+function startInne() {
+  audio(); mode = 'inne'; clearChars(); show('hud'); startCamera();
+  $('bRehide').style.display = 'inline-block'; $('arrow').style.display = 'block';
+  anya('Hei! Jeg er Anya! Vennene mine har gjemt seg rundt deg. Snu deg sakte, så hjelper jeg deg!');
+  busyUntil = performance.now() + 5000; nextAnya = busyUntil;
+  setTimeout(placeInne, 600);
+  renderer.setAnimationLoop(renderInne);
 }
-function hideButtons() { ['btnDone', 'btnUndo', 'btnRehide', 'btnMore'].forEach(i => $(i).style.display = 'none'); $('btnPlace').style.display = phase === 'hide' ? 'inline-block' : 'none'; }
-function placeHere() {
-  if (phase !== 'hide') return;
-  if (!reticle.visible || hitSeen < 6) { say('Finner ikke gulvet ennå – beveg mobilen sakte fra side til side, og pek litt ned.'); buzz(30); return; }
-  if (elephants.length >= 8) { say('Maks 8 Veraer.'); return; }
-  const el = makeElephant(COLORS[elephants.length % COLORS.length]);
-  el.scale.setScalar(.17); el.position.copy(reticle.position); el.userData.base = el.position.y;
-  renderer.xr.getCamera().getWorldPosition(v1); el.lookAt(v1.x, el.position.y, v1.z);
-  scene.add(el); elephants.push(el); trumpetSoft(); buzz([60, 40, 60]);
-  if (lastHit?.createAnchor && !fallback) lastHit.createAnchor().then(a => { if (elephants.includes(el)) el.userData.anchor = a; else a.delete?.(); }).catch(() => {});
-  // Godkjent: Vera er gjemt -> varm/kald-måler dukker opp og letingen starter
-  phase = 'seek'; updateCount();
-  $('btnPlace').style.display = 'none'; $('btnUndo').style.display = 'none'; $('btnDone').style.display = 'none';
-  $('btnMore').style.display = 'inline-block'; $('btnRehide').style.display = 'inline-block';
-  verifyUntil = performance.now() + 2500; $('heat').style.display = 'block';
-  $('heatFill').style.width = '100%'; $('heatFill').style.background = '#3ccf6e'; $('heatTxt').textContent = '✅ Vera er gjemt!';
-  say(elephants.length > 1 ? `✅ ${elephants.length} Veraer er gjemt. Gi mobilen til barnet!` : '✅ Vera er gjemt! Gi mobilen til barnet.');
-  setTimeout(() => { if (phase === 'seek' && !el.userData.found) el.visible = false; }, 1500);
-  setTimeout(() => { $('heatFill').style.background = ''; if (phase === 'seek' && foundN === 0) { say('Barn: let gjennom kameraet! Følg varme-måleren.'); speak('Hvor er jeg?'); } }, 2600);
+function placeInne() {
+  clearChars(); applyOrientation(false);
+  const y0 = heading(), n = CHARS.length;
+  CHARS.forEach((ch, i) => {
+    const yaw = (y0 + 45 + i * (270 / (n - 1)) + (Math.random() - .5) * 20) * DEG, r = 3;
+    const c = makeChar(ch.id); c.scale.setScalar(.55);
+    c.position.set(Math.sin(yaw) * r, -1.1 + Math.random() * 1.1, -Math.cos(yaw) * r);
+    c.userData.base = c.position.y; faceOrigin(c); c.visible = false;
+    scene.add(c); chars.push(c);
+  });
+  total = chars.length; updateCount();
+  setHeat(1, '✅ Alle har gjemt seg!'); $('heatFill').style.background = '#3ccf6e';
+  setTimeout(() => $('heatFill').style.background = '', 2000);
 }
-function hideMore() {
-  if (mode !== 'xr') return;
-  phase = 'hide'; $('heat').style.display = 'none'; $('btnMore').style.display = 'none'; $('btnRehide').style.display = 'none'; $('btnPlace').style.display = 'inline-block';
-  say('Voksen: sikt mot et nytt sted og trykk «📍 Gjem her».');
-}
-function trumpetSoft() { if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(400, t); o.frequency.exponentialRampToValueAtTime(800, t + .15); g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .32); }
-function renderXR(t, frame) {
+const clock = new THREE.Clock();
+function renderInne() {
   const dt = clock.getDelta(), now = performance.now(), time = clock.elapsedTime;
-  if (frame && phase === 'hide') {
-    let hits = hitSource ? frame.getHitTestResults(hitSource) : [];
-    if (!hits.length && hitAny) hits = frame.getHitTestResults(hitAny);
-    if (hits.length) {
-      fallback = false; noHitSince = now; lastHit = hits[0];
-      const pose = lastHit.getPose(xrRefSpace);
-      tmpM.fromArray(pose.transform.matrix).decompose(tPos, tQuat, tScl);
-      if (!reticle.visible || tPos.distanceTo(reticle.position) > .5) { reticle.position.copy(tPos); reticle.quaternion.copy(tQuat); }
-      else { reticle.position.lerp(tPos, .3); reticle.quaternion.slerp(tQuat, .3); }
-      reticle.visible = true; hitSeen++;
-    } else if (now - noHitSince > 4000) {
-      // Reserve: finner ikke flate (mørkt rom) -> anta gulv ca. 1,2 m under mobilen, 1,3 m fremfor
-      fallback = true; lastHit = null;
-      const xc = renderer.xr.getCamera(); xc.getWorldPosition(v1); xc.getWorldDirection(dir); dir.y = 0;
-      if (dir.lengthSq() > 1e-4) { dir.normalize(); tPos.copy(v1).addScaledVector(dir, 1.3); tPos.y = v1.y - 1.2; reticle.position.lerp(tPos, reticle.visible ? .3 : 1); reticle.quaternion.identity(); reticle.visible = true; hitSeen = 99; }
-    } else { reticle.visible = false; hitSeen = 0; lastHit = null; }
-  } else reticle.visible = false;
-  if (ghost) {
-    ghost.visible = reticle.visible && phase === 'hide' && hitSeen >= 6;
-    if (ghost.visible) { ghost.position.copy(reticle.position); ghost.userData.base = reticle.position.y; renderer.xr.getCamera().getWorldPosition(v1); ghost.lookAt(v1.x, ghost.position.y, v1.z); animateElephant(ghost, time, dt); }
-  }
-  // Ankrede Veraer følger ARCore sin oppdaterte posisjon
-  if (frame) for (const el of elephants) {
-    const a = el.userData.anchor; if (!a) continue;
-    const p = frame.getPose(a.anchorSpace, xrRefSpace);
-    if (p) { const q = p.transform.position; el.position.x = q.x; el.position.z = q.z; el.userData.base = q.y; }
-  }
-  if (phase === 'seek') {
-    const xc = renderer.xr.getCamera(); xc.getWorldPosition(v1); xc.getWorldDirection(dir);
-    let best = 99;
-    for (const el of elephants) {
-      if (el.userData.found) continue;
-      v2.copy(el.position).sub(v1); const d = v2.length(); best = Math.min(best, d);
-      const ang = dir.angleTo(v2.normalize()) * 180 / Math.PI;
-      if (d < 1.3 && ang < 25) onFound(el, v1);
-    }
-    setHeat(best > 90 ? 0 : THREE.MathUtils.clamp(1 - (best - .6) / 3.4, 0, 1));
-    hintTick(now);
-  }
-  elephants.forEach(e => animateElephant(e, time, dt));
-  renderer.render(scene, camera);
-}
-
-/* ================= Enkel modus (kamera + gyro) ================= */
-const DEG = Math.PI / 180, zee = new THREE.Vector3(0, 0, 1), eul = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5));
-let ori = null, dragYaw = 0, dragPitch = 0, gotOri = false, holdT = {}, stream;
-function onOri(e) { if (e.alpha == null) return; ori = e; gotOri = true; }
-async function startGyro() {
-  audio(); mode = 'gyro'; clearElephants(); showHud();
-  $('btnDone').style.display = 'none'; $('heat').style.display = 'block';
-  try { if (typeof DeviceOrientationEvent?.requestPermission === 'function') await DeviceOrientationEvent.requestPermission(); } catch (e) {}
-  addEventListener('deviceorientation', onOri);
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-    cam.srcObject = stream; cam.style.display = 'block';
-  } catch (e) { document.body.style.background = 'linear-gradient(#bfe8ff,#ffe0f0)'; }
-  say('Snu deg rundt sakte og se gjennom skjermen. Følg varme-måleren!');
-  setTimeout(placeGyroElephants, 700);
-  renderer.setAnimationLoop(renderGyro);
-}
-function placeGyroElephants() {
-  applyOrientation(); const f = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
-  const yaw0 = Math.atan2(f.x, -f.z), n = 3;
-  for (let i = 0; i < n; i++) {
-    const yaw = yaw0 + (70 + i * 100 + Math.random() * 40) * DEG, r = 3;
-    const el = makeElephant(COLORS[i]); el.scale.setScalar(.55);
-    el.position.set(Math.sin(yaw) * r, -1.1 + Math.random() * .9, -Math.cos(yaw) * r);
-    el.userData.base = el.position.y; el.lookAt(0, el.position.y, 0); el.visible = false;
-    scene.add(el); elephants.push(el);
-  }
-  phase = 'seek'; updateCount(); $('btnRehide').style.display = 'inline-block';
-  verifyUntil = performance.now() + 2000; $('heat').style.display = 'block';
-  $('heatFill').style.width = '100%'; $('heatFill').style.background = '#3ccf6e'; $('heatTxt').textContent = '✅ Vera har gjemt seg!';
-  setTimeout(() => { $('heatFill').style.background = ''; }, 2000);
-}
-function applyOrientation() {
-  if (gotOri && ori) {
-    const orient = (screen.orientation?.angle || window.orientation || 0) * DEG;
-    eul.set(ori.beta * DEG, ori.alpha * DEG, -ori.gamma * DEG, 'YXZ');
-    camera.quaternion.setFromEuler(eul); camera.quaternion.multiply(q1); camera.quaternion.multiply(q0.setFromAxisAngle(zee, -orient));
-  } else { camera.rotation.set(dragPitch, dragYaw, 0, 'YXZ'); }
-}
-let lastX = null, lastY = null;
-addEventListener('pointerdown', e => { lastX = e.clientX; lastY = e.clientY; });
-addEventListener('pointermove', e => { if (lastX == null || mode !== 'gyro' || gotOri) return; dragYaw += (e.clientX - lastX) * .005; dragPitch = THREE.MathUtils.clamp(dragPitch + (e.clientY - lastY) * .005, -1.2, 1.2); lastX = e.clientX; lastY = e.clientY; });
-addEventListener('pointerup', () => lastX = null);
-function renderGyro() {
-  const dt = clock.getDelta(), now = performance.now(), time = clock.elapsedTime;
-  applyOrientation(); camera.position.set(0, 0, 0);
-  if (phase === 'seek') {
-    camera.getWorldDirection(dir); let best = 180;
-    elephants.forEach((el, i) => {
-      if (el.userData.found) return;
-      const ang = dir.angleTo(v2.copy(el.position).normalize()) / DEG; best = Math.min(best, ang);
-      if (ang < 12) { holdT[i] = (holdT[i] || 0) + dt; if (holdT[i] > .4) onFound(el, camera.position); } else holdT[i] = 0;
+  applyOrientation(false); camera.position.set(0, 0, 0);
+  if (chars.length && foundN < total) {
+    const h = heading(), p = pitch();
+    camera.getWorldDirection(tmp);
+    const t = nearestTarget(c => {
+      const br = (Math.atan2(c.position.x, -c.position.z) / DEG + 360) % 360, diff = norm(br - h);
+      const el = Math.atan2(c.position.y, Math.hypot(c.position.x, c.position.z)) / DEG;
+      const ang = tmp.angleTo(c.position.clone().normalize()) / DEG;
+      return { score: ang, diff, pitchDiff: el - p, ang };
     });
-    setHeat(THREE.MathUtils.clamp(1 - (best - 10) / 100, 0, 1)); hintTick(now);
+    if (t) {
+      t.heat = THREE.MathUtils.clamp(1 - (t.ang - 8) / 110, 0, 1);
+      if (now > busyUntil - 3000) setHeat(t.heat);
+      $('arrow').style.transform = `rotate(${Math.abs(t.diff) < 15 ? (t.pitchDiff > 15 ? 0 : t.pitchDiff < -15 ? 180 : 0) : t.diff}deg)`;
+      $('arrow').style.opacity = Math.abs(t.diff) < 12 && Math.abs(t.pitchDiff) < 12 ? .25 : 1;
+      chars.forEach((c, i) => { if (c.userData.found) return; const a = tmp.angleTo(c.position.clone().normalize()) / DEG; if (a < 12) { holdT[i] = (holdT[i] || 0) + dt; if (holdT[i] > .4) onFound(c); } else holdT[i] = 0; });
+      anyaTick(now, t); friendAnswers(now, t);
+    }
   }
-  elephants.forEach(e => animateElephant(e, time, dt));
+  chars.forEach(c => animateChar(c, time, dt));
   renderer.render(scene, camera);
+}
+
+/* ================= UTE: GPS-skattejakt ================= */
+let hunt = null; // { targets: [{id, lat, lon, acc, found}] }
+function saveHunt() { if (!hunt) return; hunt.targets.forEach(tg => { const c = chars.find(x => x.userData.id === tg.id); if (c) tg.found = c.userData.found; }); store.set('fv-hunt', hunt); }
+function openUte() {
+  audio(); const saved = store.get('fv-hunt', null);
+  if (saved?.targets?.length && saved.targets.some(t => !t.found)) {
+    hunt = saved; $('uteStartTxt').textContent = `Du har en jakt på gang: ${saved.targets.filter(t => t.found).length} av ${saved.targets.length} funnet.`;
+    show('uteStart');
+  } else openSetup();
+}
+let measuring = null, setupHidden = {};
+function openSetup() {
+  show('uteSetup'); startGps(); setupHidden = {};
+  $('hideList').innerHTML = CHARS.map(ch => `<div class="item">${portrait(ch.id)}<div><b>${ch.name}</b><span id="st-${ch.id}">Ikke gjemt</span></div><button id="hb-${ch.id}" class="green">📍 Gjem her</button></div>`).join('');
+  CHARS.forEach(ch => $('hb-' + ch.id).onclick = () => measure(ch));
+  $('bStartHunt').disabled = true;
+  if (gps) onGps();
+}
+function measure(ch) {
+  if (measuring) return;
+  if (!gps) { $('gpsInfo').textContent = 'Venter på GPS … gå ut under åpen himmel.'; return; }
+  const btn = $('hb-' + ch.id), samples = [], end = Date.now() + 8000;
+  measuring = ch.id; btn.disabled = true;
+  const take = p => samples.push(p); fixListeners.push(take); take(gps);
+  const tick = setInterval(() => {
+    const left = Math.ceil((end - Date.now()) / 1000);
+    btn.textContent = `Måler … ${Math.max(0, left)}`;
+    if (Date.now() < end) return;
+    clearInterval(tick); fixListeners = fixListeners.filter(f => f !== take); measuring = null; btn.disabled = false; btn.textContent = '📍 Flytt hit';
+    let sw = 0, la = 0, lo = 0, best = 999;
+    for (const s of samples) { const w = 1 / Math.max(1, s.acc) ** 2; sw += w; la += s.lat * w; lo += s.lon * w; best = Math.min(best, s.acc); }
+    const pos = { lat: la / sw, lon: lo / sw, acc: Math.round(best) };
+    if (best > 30) { $('st-' + ch.id).textContent = `For dårlig GPS (±${pos.acc} m) – prøv igjen ute i det fri`; return; }
+    const close = Object.entries(setupHidden).find(([id, p]) => id !== ch.id && distBearing(p, pos).d < 8);
+    setupHidden[ch.id] = pos; blip(880); buzz([60, 40, 60]);
+    $('st-' + ch.id).textContent = `✅ Gjemt (±${pos.acc} m)` + (close ? ` – nær ${CHARS.find(c => c.id === close[0]).name}, flytt gjerne lenger unna` : '');
+    $('bStartHunt').disabled = !Object.keys(setupHidden).length;
+  }, 250);
+}
+function onGps() {
+  if ($('uteSetup').classList.contains('on') && gps) $('gpsInfo').textContent = `GPS-nøyaktighet nå: ±${Math.round(gps.acc)} m` + (gps.acc > 20 ? ' (vent litt, eller gå mer ut i det åpne)' : ' 👍');
+}
+function startHunt(fromSaved) {
+  if (!fromSaved) hunt = { targets: CHARS.filter(ch => setupHidden[ch.id]).map(ch => ({ id: ch.id, ...setupHidden[ch.id], found: false })) };
+  store.set('fv-hunt', hunt);
+  mode = 'ute'; clearChars(); show('hud'); startCamera(); startGps();
+  $('bRehide').style.display = 'none'; $('arrow').style.display = 'block';
+  hunt.targets.forEach(tg => { const c = makeChar(tg.id); c.scale.setScalar(.7); c.visible = false; c.userData.found = !!tg.found; c.userData.tg = tg; scene.add(c); chars.push(c); });
+  total = chars.length; foundN = chars.filter(c => c.userData.found).length; updateCount();
+  setHeat(1, '✅ Vennene er gjemt!'); $('heatFill').style.background = '#3ccf6e';
+  setTimeout(() => $('heatFill').style.background = '', 2000);
+  anya(`Hei! Jeg er Anya! ${total === 1 ? 'En venn' : total + ' venner'} har gjemt seg ute. Følg pilen og hør på meg!`);
+  busyUntil = performance.now() + 6000; nextAnya = busyUntil; lastDist = null;
+  renderer.setAnimationLoop(renderUte);
+}
+function renderUte() {
+  const dt = clock.getDelta(), now = performance.now(), time = clock.elapsedTime;
+  applyOrientation(true); camera.position.set(0, 0, 0);
+  if (foundN < total) {
+    if (!gps) setHeat(0, 'Venter på GPS …');
+    else {
+      const h = heading();
+      const t = nearestTarget(c => { const db = distBearing(gps, c.userData.tg); return { score: db.d, d: db.d, br: db.br, diff: norm(db.br - h) }; });
+      if (t) {
+        const nearR = Math.max(8, Math.min(gps.acc, 15));
+        t.near = t.d < nearR;
+        t.heat = THREE.MathUtils.clamp(1 - (t.d - 5) / 60, 0, 1);
+        if (lastDist != null && Math.abs(t.d - lastDist.d) > 3 && lastDist.c === t.c) t.trend = t.d < lastDist.d ? 1 : -1;
+        if (!lastDist || lastDist.c !== t.c || now - lastDist.t > 5000) lastDist = { d: t.d, c: t.c, t: now };
+        if (now > busyUntil - 3000) setHeat(t.heat, (t.near ? 'Kjempenær! 🔥' : t.heat > .6 ? 'Varmt!' : t.heat > .3 ? 'Lunkent' : 'Kaldt 🥶') + ` · ca. ${Math.round(t.d)} m`);
+        $('arrow').style.transform = `rotate(${t.diff}deg)`; $('arrow').style.opacity = t.near ? .3 : 1;
+        // Nær: vennen dukker opp i kameraet i riktig retning
+        chars.forEach(c => { if (!c.userData.found && c !== t.c) c.visible = false; });
+        const c = t.c;
+        if (t.near) {
+          const r = 4, b = t.br * DEG;
+          c.position.set(Math.sin(b) * r, -1.1, -Math.cos(b) * r); c.userData.base = -1.1; faceOrigin(c); c.visible = true;
+          camera.getWorldDirection(tmp);
+          const a = tmp.angleTo(c.position.clone().normalize()) / DEG;
+          if (a < 16) { holdT[c.userData.id] = (holdT[c.userData.id] || 0) + dt; if (holdT[c.userData.id] > .5) onFound(c); } else holdT[c.userData.id] = 0;
+        } else c.visible = false;
+        anyaTick(now, t); friendAnswers(now, t);
+      }
+    }
+  }
+  chars.forEach(c => { if (c.userData.found && c.userData.jump > 3) c.visible = false; animateChar(c, time, dt); });
+  renderer.render(scene, camera);
+}
+
+/* ---------- Album ---------- */
+function openAlbum() {
+  const a = album();
+  $('albumGrid').innerHTML = CHARS.map(ch => `<div class="${a.has(ch.id) ? '' : 'no'}">${portrait(ch.id)}${a.has(ch.id) ? ch.name : '?'}<span>${a.has(ch.id) ? ch.what : 'ikke funnet ennå'}</span></div>`).join('')
+    + `<div>${portrait('anya')}Anya<span>papegøye – hjelperen din</span></div>`;
+  show('album');
 }
 
 /* ---------- Knapper ---------- */
-function backToStart() {
-  renderer.setAnimationLoop(null); phase = null; mode = null; clearElephants();
-  stream?.getTracks().forEach(t => t.stop()); stream = null; cam.style.display = 'none';
-  removeEventListener('deviceorientation', onOri); gotOri = false;
-  $('hud').style.display = 'none'; ['btnUndo','btnDone','btnRehide','btnPlace','btnMore'].forEach(i => $(i).style.display = 'none'); $('heat').style.display = 'none'; $('win').style.display = 'none'; $('start').style.display = 'flex';
-}
-function alertBox(t) { say(t); }
-$('btnXR').onclick = () => { speak(' '); startXR(); };
-$('btnGyro').onclick = () => { speak(' '); startGyro(); };
-$('btnDone').onclick = () => {
-  if (!elephants.length) return;
-  phase = 'seek'; elephants.forEach(e => e.visible = false); $('btnPlace').style.display = 'none'; $('btnDone').style.display = 'none'; $('btnUndo').style.display = 'none'; $('btnRehide').style.display = 'inline-block'; $('heat').style.display = 'block';
-  say('Barn: let gjennom kameraet! Gå nær og se rett på Vera.'); speak('Hvor er jeg?');
+function toStart() { renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+$('bInne').onclick = () => { speak(' '); startInne(); };
+$('bUte').onclick = () => { speak(' '); openUte(); };
+$('bUteCont').onclick = () => startHunt(true);
+$('bUteNew').onclick = openSetup;
+$('bUteBack').onclick = toStart;
+$('bSetupBack').onclick = toStart;
+$('bStartHunt').onclick = () => startHunt(false);
+$('bAlbum').onclick = openAlbum;
+$('bAlbumBack').onclick = () => show('start');
+$('bHelp').onclick = () => show('help');
+$('bHelpBack').onclick = () => show('start');
+$('bQuit').onclick = () => { if (mode === 'ute') saveHunt(); toStart(); };
+$('bHome').onclick = toStart;
+$('bAgain').onclick = () => { if (mode === 'ute') { toStart(); openUte(); } else startInne(); };
+$('bRehide').onclick = () => { if (mode === 'inne') { anya('Nå gjemmer vennene seg på nytt! Lukk øynene … tell til tre!'); busyUntil = performance.now() + 4500; setTimeout(placeInne, 400); } };
+$('bShout').onclick = () => {
+  if (!mode || foundN >= total) return;
+  const c = chars.find(x => !x.userData.found); if (!c) return;
+  busyUntil = 0; nextAnya = 0; callFriend(CHARS.find(x => x.id === c.userData.id), null);
+  calling.at = performance.now() + 4000;
 };
-$('btnQuit').onclick = () => { if (session) session.end(); else backToStart(); };
-function rehide() {
-  clearElephants(); holdT = {}; $('win').style.display = 'none'; $('btnRehide').style.display = 'none'; $('btnDone').style.display = 'none'; $('btnUndo').style.display = 'none'; $('btnMore').style.display = 'none';
-  if (mode === 'xr') { phase = 'hide'; $('heat').style.display = 'none'; $('btnPlace').style.display = 'inline-block'; updateCount(); say('Voksen: sikt mot gulvet til Vera står der, og trykk «📍 Gjem her».'); }
-  else if (mode === 'gyro') { $('heat').style.display = 'block'; placeGyroElephants(); say('Vera har gjemt seg på nye steder! Snu deg rundt.'); }
-}
-$('btnPlace').onclick = placeHere;
-$('btnMore').onclick = hideMore;
-$('btnAgain').onclick = rehide;
-$('btnRehide').onclick = rehide;
-$('btnHome').onclick = () => { if (session) session.end(); else backToStart(); };
-$('btnUndo').onclick = () => {
-  if (phase !== 'hide' || !elephants.length) return;
-  { const e = elephants.pop(); e.userData.anchor?.delete?.(); scene.remove(e); } updateCount(); blip(260);
-  if (!elephants.length) { $('btnDone').style.display = 'none'; $('btnUndo').style.display = 'none'; say('Trykk der Vera skal gjemme seg.'); }
-  else say(`Fjernet. ${elephants.length} gjemt – trykk et nytt sted.`);
-};
-$('btnHelp').onclick = () => { $('start').style.display = 'none'; $('help').style.display = 'flex'; };
-$('btnHelpClose').onclick = () => { $('help').style.display = 'none'; $('start').style.display = 'flex'; };
-say('');
 
-/* ---------- Forhåndsvisning: åpne siden med #vera for å se figuren ---------- */
-if (location.hash === '#vera') {
-  $('start').style.display = 'none'; document.body.style.background = '#ffe3f1';
-  const el = makeElephant(COLORS[0]); scene.add(el); camera.position.set(0, .95, 3.2); camera.lookAt(0, .75, 0);
-  let tStart = performance.now();
-  renderer.setAnimationLoop(() => { const dt = clock.getDelta(), time = clock.elapsedTime; el.rotation.y = Math.sin(time * .6) * .5; if (performance.now() - tStart > 1500 && el.userData.smile === 0) { el.userData.smile = .001; } animateElephant(el, time, dt); renderer.render(scene, camera); });
+/* ---------- Forhåndsvisning: #venner viser alle figurene ---------- */
+if (location.hash === '#venner' || location.hash === '#vera') {
+  show(null); document.body.style.background = '#ffe3f1'; $('ui').style.display = 'none';
+  const ids = location.hash === '#vera' ? ['vera'] : [...CHARS.map(c => c.id), 'anya'];
+  ids.forEach((id, i) => { const c = makeChar(id); const x = (i - (ids.length - 1) / 2) * 1.35; c.position.set(x, 0, 0); c.userData.base = 0; c.userData.yaw = -x * .08; scene.add(c); chars.push(c); });
+  camera.fov = ids.length > 1 ? 34 : 50; camera.updateProjectionMatrix();
+  camera.position.set(0, 1.4, ids.length > 1 ? 9.5 : 3); camera.lookAt(0, .75, 0);
+  renderer.setAnimationLoop(() => { const dt = clock.getDelta(), t = clock.elapsedTime; chars.forEach(c => animateChar(c, t, dt)); renderer.render(scene, camera); });
+}
 }
 </script>
 </body>
