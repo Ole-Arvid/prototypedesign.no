@@ -30,7 +30,7 @@ window.SF = (function () {
   };
   /* Folkemunne natt til mandag 22. mai 1944, natta før registreringen i Skien. s = sant eller ikke. */
   const RYKTER = [
-    { t: 'Alle som registrerer seg, blir sendt rett til østfronten!', s: false, f: 'Ikke bekreftet. Hjemmefronten fryktet at registreringen var første steg mot å mobilisere 75 000 unge til tysk krigstjeneste. Avisa bør skrive det som en frykt, ikke som et faktum.', k: 'Store norske leksikon, «gutta på skauen»' },
+    { t: 'Alle som registrerer seg, blir sendt rett til østfronten!', s: false, f: 'Ikke bekreftet. Hjemmefronten fryktet at registreringen var første steg mot å mobilisere 75 000 unge til tysk krigstjeneste. Avisa bør skrive det som en frykt, ikke som et faktum. NS benektet det: Quisling sa 5. juni at det ikke var en «kamuflert militær mobilisering».', k: 'Store norske leksikon, «gutta på skauen» · Fylkesavisen 6.6.1944' },
     { t: 'Det gjelder alle gutter født i 1921, 1922 og 1923.', s: true, f: 'Stemmer: innkallingen gjaldt årsklassene 1921, 1922 og 1923.', k: 'Store norske leksikon, «gutta på skauen»' },
     { t: 'De skal møte på arbeidskontoret og registrere seg.', s: true, f: 'Stemmer: arbeidskontoret for Skien, Gjerpen og Solum tar imot fra mandag 22. til lørdag 27. mai, kl. 9–15. Å la være å møte er straffbart.', k: 'Porsgrunns Dagblad 20.5.1944, s. 2 (annonse)' },
     { t: 'Er du A til D, må du møte alt i morgen tidlig.', s: true, f: 'Stemmer: etternavn på A–D møter mandag 22. mai, E–H tirsdag, og så videre til T–Å lørdag 27. mai.', k: 'Porsgrunns Dagblad 20.5.1944, s. 2 (annonse)' },
