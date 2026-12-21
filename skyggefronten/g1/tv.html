@@ -435,9 +435,10 @@ function mapSvg(){
   const n=K.nodes;let s=`<svg id="svg" viewBox="${curVB}" xmlns="http://www.w3.org/2000/svg"><rect width="1600" height="1150" fill="#121a22"/>`;
   s+=FX.bakgrunn();
   if(FX.kart()){
-    s+=`<path d="M700 0 C680 70 600 110 520 150 C430 200 380 300 330 400 C280 500 220 600 190 690 C170 780 300 870 420 940 C520 1000 700 1060 900 1150 L540 1150 C400 1080 220 990 130 900 C60 820 120 650 170 560 C240 440 300 300 380 200 C450 120 560 60 600 0 Z" fill="#163444" opacity=".9"/>`;
-    s+=`<text x="250" y="280" font-family="Georgia" font-size="30" fill="#3d6b80" font-style="italic" letter-spacing="6" transform="rotate(-58 250 280)">SKIENSELVA</text>`;
-    s+=`<text x="300" y="1060" font-family="Georgia" font-size="30" fill="#3d6b80" font-style="italic" letter-spacing="6">BRYGGEVANNET · MOT PORSGRUNN</text>`;
+    s+=`<path d="M774 1149 L773 1138 L714 1132 L696 1100 L694 1073 L687 1065 L687 1034 L702 1029 L708 1017 L731 1005 L737 959 L727 945 L673 944 L671 915 L713 915 L714 901 L742 901 L765 934 L780 934 L776 906 L754 886 L750 865 L742 864 L740 847 L729 840 L729 828 L713 826 L713 809 L706 806 L705 790 L699 789 L691 753 L672 753 L664 802 L657 806 L657 824 L650 832 L656 895 L649 896 L648 921 L616 928 L614 937 L566 934 L543 918 L524 918 L524 949 L487 961 L479 972 L386 993 L382 1000 L322 1009 L290 1009 L261 998 L90 974 L74 966 L70 942 L60 928 L46 928 L40 960 L16 968 L16 1010 L53 1019 L75 1039 L89 1040 L114 1058 L121 1072 L208 1073 L236 1081 L529 1083 L600 1090 L630 1105 L631 1113 L682 1136 L683 1149 Z M857 811 L865 866 L873 871 L873 899 L913 921 L912 952 L880 957 L878 965 L870 966 L869 979 L831 984 L831 998 L847 998 L869 1016 L864 1061 L875 1063 L881 1076 L968 1070 L971 1077 L1001 1078 L1004 1096 L1018 1096 L1034 1105 L1035 1113 L1047 1116 L1050 1149 L1125 1149 L1125 1082 L1113 1081 L1113 1052 L1121 1051 L1113 993 L1095 977 L1040 969 L1039 925 L1053 905 L1053 891 L1023 887 L1022 864 L1015 852 L928 845 L893 814 Z" fill="#163444" opacity=".9"/>`;
+    s+=`<text x="420" y="1010" font-family="Georgia" font-size="26" fill="#3d6b80" font-style="italic" letter-spacing="5" transform="rotate(-20 420 1010)">HJELLEVANNET</text>`;
+    s+=`<text x="960" y="1050" font-family="Georgia" font-size="26" fill="#3d6b80" font-style="italic" letter-spacing="5" transform="rotate(70 960 1050)">SKIENSELVA</text>`;
+    s+=`<text x="905" y="880" font-family="Georgia" font-size="22" fill="#3d6b80" font-style="italic" letter-spacing="4">BRYGGEVANNET</text>`;
   }
   const L=(a,b,st)=>FX.halo(n[a].x,n[a].y,n[b].x,n[b].y,st)+`<line x1="${n[a].x}" y1="${n[a].y}" x2="${n[b].x}" y2="${n[b].y}" ${st}/>`;
   K.gate.forEach(([a,b])=>s+=L(a,b,'stroke="#8a7350" stroke-width="3"'));
