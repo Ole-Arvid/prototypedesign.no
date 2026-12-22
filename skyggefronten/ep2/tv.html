@@ -203,8 +203,9 @@ function porten(id){
   p.avhor='vakt';flash({who:'Lodalen port',h:`Vaktmannen stopper ${p.role}`,p:'Avhøret skjer på mobilen.'},5000);
   send(id,{type:'avhor',who:'vakt',why:'Vaktmannen ved porten til Lodalen'});
 }
-function avhorRes(id,ok){
+function avhorRes(id,ok,hard){
   const p=P(id);if(!p||!p.avhor)return;const who=p.avhor;p.avhor=false;
+  if(hard&&!ok){arrest(id,'røpet seg i avhøret');try{save()}catch(e){}pushAll();return}
   if(who==='vakt'){
     if(ok){log(`${p.role} snakket seg forbi vaktmannen.`);flash({who:'Lodalen port',h:'Sluppet inn',p:`Vaktmannen tenner en sigarett og ser bort.`},4000);return pushAll()}
     const r=d6();
@@ -500,7 +501,7 @@ function onMsg(id,m){
   if(m.type==='next')return nextPhase();
   if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via);bonus(id);return r}
   if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
-  if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
+  if(m.type==='avhorRes')return avhorRes(id,!!m.ok,!!m.hard);
   if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
     if((m.hva==='sted'||m.hva==='scene')&&m.sted){const k=Object.keys(K.nodes).find(k=>K.nodes[k].n.toLowerCase()===String(m.sted).toLowerCase())||(/lodalen/i.test(m.sted)?'LOD':null);if(k)zoom(k)}
     else if(m.hva==='kart')fullMap();
