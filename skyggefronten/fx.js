@@ -705,7 +705,7 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
 
 /* ===== Lesetid for beskjeder på TV-en =====
    Korte beskjeder står minst 4,5 s og lenger jo flere ord (ca. 180 ord i minuttet + 3 s).
-   Lange beskjeder (over 20 ord) står til noen trykker OK eller «Til agentfasen» – men alltid minst 10 s.
+   Lange beskjeder (over 20 ord) står i lesetiden (minst 10 s) og lukker seg selv. OK, Enter eller et trykk hvor som helst på TV-en lukker dem når 10 s er gått.
    Beskjeder som kommer mens en lang står, venter i kø. */
 (function(){
  const ord=o=>String((o&&o.h||'')+' '+(o&&o.p||'')).trim().split(/\s+/).filter(Boolean).length;
@@ -716,15 +716,15 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  const prov=()=>{if(aktiv&&aktiv.ferdig&&Date.now()-aktiv.start>=10000)lukk()};
  const vis=(org,o,ms)=>{const n=ord(o),les=3000+n*330;
   if(n>20){org(o,1e9);aktiv={start:Date.now(),ferdig:false,t:null};
-   const gml=document.getElementById('fxles');if(gml)gml.remove();const box=document.getElementById('ov');if(box){const d=document.createElement('div');d.id='fxles';d.innerHTML='<i><b></b></i><span>OK = lukk (står minst 10 s)</span>';box.appendChild(d);requestAnimationFrame(()=>{const b=d.querySelector('b');b.style.transitionDuration='10s';b.style.width='100%'})}
-   const a=aktiv;a.t=setTimeout(()=>{if(aktiv===a){a.ti=true;const s=document.querySelector('#fxles span');if(s)s.textContent='Trykk OK eller «Til agentfasen» for å lukke';prov()}},10000);
-   /* står uansett ikke lenger enn lesetid × 3 hvis ingen trykker – men minst 45 s */
-   setTimeout(()=>{if(aktiv===a)lukk()},Math.max(45000,les*3));
+   const gml=document.getElementById('fxles');if(gml)gml.remove();const box=document.getElementById('ov');if(box){const d=document.createElement('div');d.id='fxles';const tot=Math.max(10000,les);d.innerHTML='<i><b></b></i><span>Lukkes selv om '+Math.round(tot/1000)+' s · OK = lukk</span>';box.appendChild(d);requestAnimationFrame(()=>{const b=d.querySelector('b');b.style.transitionDuration=tot+'ms';b.style.width='100%'})}
+   const a=aktiv;a.t=setTimeout(()=>{if(aktiv===a){a.ti=true;const s=document.querySelector('#fxles span');if(s)s.textContent='OK eller trykk på skjermen lukker';prov()}},10000);
+   /* lukker seg selv når lesetiden er ute (minst 10 s) – ingen beskjed skal henge */
+   setTimeout(()=>{if(aktiv===a)lukk()},Math.max(10000,les));
   }else{org(o,Math.max(ms||4500,les,4500))}};
  const lag=org=>{if(org&&org.__les)return org;const ny=function(o,ms){if(aktiv){ko.push([o,ms]);return}return vis(org,o,ms)};ny.__les=true;return ny};
  /* kobles inn før terning-broen (FXK), så også beskjeder fra spillernes trekk får lesetid */
  if(window.FXK&&FXK.koble&&!FXK.koble.__les){const kk=FXK.koble;FXK.koble=function(api){try{const f=api.hent('flash');if(typeof f==='function')api.sett('flash',lag(f))}catch(e){}return kk.apply(this,arguments)};FXK.koble.__les=true}
  const inst=()=>{if(typeof window.flash!=='function')return setTimeout(inst,500);if(window.flash.__les)return;window.flash=lag(window.flash)};inst();
  addEventListener('keydown',e=>{if(!aktiv)return;if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){aktiv.ferdig=true;if(Date.now()-aktiv.start<10000){const s=document.querySelector('#fxles span');if(s)s.textContent='Lukkes når 10 s er gått …'}prov();if(Date.now()-aktiv.start<10000){const a=aktiv;setTimeout(()=>{if(aktiv===a)lukk()},10000-(Date.now()-a.start))}}},true);
- addEventListener('click',e=>{if(!aktiv)return;const t=e.target&&e.target.closest&&e.target.closest('#bnext,#ov');if(!t)return;aktiv.ferdig=true;const a=aktiv;const rest=10000-(Date.now()-a.start);if(rest<=0)lukk();else setTimeout(()=>{if(aktiv===a)lukk()},rest)},true);
+ addEventListener('click',e=>{if(!aktiv)return;/* #ov tar ikke imot trykk (pointer-events:none), så et trykk hvor som helst teller */aktiv.ferdig=true;const a=aktiv;const rest=10000-(Date.now()-a.start);if(rest<=0)lukk();else setTimeout(()=>{if(aktiv===a)lukk()},rest)},true);
 })();
