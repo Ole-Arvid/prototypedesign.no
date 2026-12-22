@@ -171,7 +171,7 @@ function startAvhor(r){
 }
 async function openAvhor(tekst){
   const k=(typeof avhorWho!=='undefined'&&avhorWho)||'soldat';bot=k;tab='kontakter';
-  const sjekk=t=>{if(!avhor)return;avhor.n++;if(/BESTÅTT/i.test(t))finishAvhor(true);else if(/AVSLØRT/i.test(t))finishAvhor(false)};
+  const sjekk=t=>{if(!avhor)return;avhor.n++;if(/BESTÅTT/i.test(t))finishAvhor(true);else if(/AVSLØRT/i.test(t))finishAvhor(false,/ARRESTERT/i.test(t))};
   try{if(voice){(await voice.c).endSession()}}catch(e){}voice=null;
   try{if(sessions[k]){(await sessions[k]).endSession()}}catch(e){}delete sessions[k];
   if(!tekst&&!PUNG.kanTale())tekst=true;let ms=null;if(!tekst){try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tekst=true}}
@@ -183,7 +183,7 @@ async function openAvhor(tekst){
   render.force=true;render();
 }
 function avhorFallback(){modal('Ingen soldat på linja',`<p>AI-soldaten svarer ikke. Spilleren til venstre er soldaten og stiller to spørsmål om dekkhistorien. Bordet stemmer: var bløffen overbevisende?</p>`,[['Overbevisende',()=>{close();finishAvhor(true)}],['Ikke overbevisende',()=>{close();finishAvhor(false)}]])}
-function finishAvhor(ok){if(!avhor||avhor.done)return;avhor.done=true;voice=null;setTimeout(async()=>{try{(await sessions.soldat).endSession()}catch(e){}delete sessions.soldat;tx({type:'avhorRes',ok});avhor=null;bot=null;tab='meg';render.force=true;render();modal(ok?'Gehen Sie':'Kommen Sie mit!',`<p>${ok?'Soldaten gir deg papirene tilbake. Du er fri.':'Soldaten griper armen din. Terningen avgjør om du river deg løs …'}</p>`,[['OK',close]])},1800)}
+function finishAvhor(ok,hard){if(!avhor||avhor.done)return;avhor.done=true;voice=null;setTimeout(async()=>{try{(await sessions.soldat).endSession()}catch(e){}delete sessions.soldat;tx({type:'avhorRes',ok,hard:!!hard});avhor=null;bot=null;tab='meg';render.force=true;render();modal(ok?'Gehen Sie':hard?'Sie sind verhaftet!':'Kommen Sie mit!',`<p>${ok?'Soldaten gir deg papirene tilbake. Du er fri.':hard?'Du sa for mye. Soldaten vrir armen din bak ryggen – du er arrestert!':'Soldaten griper armen din. Terningen avgjør om du river deg løs …'}</p>`,[['OK',close]])},1800)}
 
 /* ---------- visning ---------- */
 const tw=t=>`<span class="tw">${esc(t)}</span>`;

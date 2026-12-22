@@ -509,3 +509,52 @@ setInterval(()=>{try{const G=window.__G&&window.__G();if(!G||!G.over){window.__f
  const film=document.getElementById('fxvis');const vent=Date.now()-window.__fxSeierT0.t;
  if(film){window.__fxSeierT0.sett=1;return}
  if((window.__fxSeierT0.sett&&vent>800)||vent>9000){window.__fxSeierVist=nk;FX.seierSekvens(G)}}catch(e){}},700);
+
+/* ===== Arrestasjonsscene på TV (felles for alle episoder) ===== */
+FX.ARRESTFILMER=['https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944429638-0.mp4','https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944430208-1.mp4'];
+FX.AVHORFILM='https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944431664-2.mp4';
+FX.F24FILMER={g1:'https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944432941-3.mp4',g2:'https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944432941-3.mp4',g3:'https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944432941-3.mp4',ep1:'https://cdn.aituber.app/5c93fef8-00a7-4d9c-95e9-d37e6be33fb6/video-fal-h3-max-turbo-1797944435600-4.mp4',ep2:'https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-fal-h3-max-turbo-1797944643697-4.mp4',ep3:'https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-fal-h3-max-turbo-1797944643477-5.mp4',ep4:'https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-fal-h3-max-turbo-1797944643996-8.mp4',ep5:'https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-fal-h3-max-turbo-1797944645303-9.mp4'};
+FX.MORSEFILM='https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-fal-h3-max-turbo-1797944651243-0.mp4';
+FX.UTEFILM='https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-fal-h3-max-turbo-1797944649378-3.mp4';
+(function(){const st=document.createElement('style');st.textContent=`#fxarrest{position:fixed;inset:0;z-index:88;background:#05080b;opacity:0;transition:opacity .5s;overflow:hidden;font-family:Georgia,serif;color:#efe4c8}#fxarrest.on{opacity:1}
+#fxarrest video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:sepia(.2) contrast(1.08) brightness(.85)}#fxarrest video.vis{opacity:1}
+#fxarrest .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%)}
+#fxarrest .st{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-7deg) scale(4);opacity:0;font:700 8vw "Special Elite","Courier New",monospace;color:#d8362c;border:.6vw solid #d8362c;padding:.4vw 2.2vw;border-radius:.6vw;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+#fxarrest .st.ned{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:.95}
+#fxarrest .tx{position:absolute;left:0;right:0;bottom:12vh;text-align:center;opacity:0;transition:opacity .8s;text-shadow:0 .3vw 1.2vw #000}#fxarrest .tx.vis{opacity:1}#fxarrest .tx b{display:block;font-size:4vw;font-weight:400}#fxarrest .tx small{font-size:1.8vw;color:#c9b79a;letter-spacing:.1em}`;document.head.appendChild(st)})();
+function fxBrak(){const c=fxCtx();if(!c||!(FX.lydPaa?FX.lydPaa():true))return;const t=c.currentTime;for(let k=0;k<2;k++){const b=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=900;g.gain.value=1.4;s.buffer=b;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t+k*.42)}fxTone(c,55,t,.6,.5,'sawtooth')}
+FX.arrestScene=(p)=>{try{if(document.getElementById('fxarrest'))return;
+ if(typeof window.flash==='function'&&!window.__fxFlash){window.__fxFlash=window.flash;window.flash=function(o,ms){if(fxTrikkAktiv){fxKo.push([o,ms]);return}return window.__fxFlash(o,ms)}}
+ fxTrikkAktiv=true;const EPN=window.FX_EP||'ep1';const sted=String(EPN).startsWith('g')?'Politikammeret i Skien':'Møllergata 19';
+ const d=document.createElement('div');d.id='fxarrest';d.innerHTML=(FX.ARRESTFILMER||[]).map(u=>`<video src="${u}" muted playsinline preload="auto"></video>`).join('')+`<div class="vig"></div><div class="st">ARRESTERT</div><div class="tx"><b>${(p.role||p.name||'Agenten')}</b><small>FØRT TIL ${sted.toUpperCase()}</small></div>`;
+ document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const vs=[...d.querySelectorAll('video')];
+ const spill=i=>{const v=vs[i];if(!v)return;try{v.currentTime=0;const q=v.play();q&&q.catch(()=>{})}catch(e){}v.classList.add('vis');vs.forEach((x,j)=>{if(j!==i)setTimeout(()=>x.classList.remove('vis'),800)})};
+ const T=[];const film=vs.length>0;if(film){spill(0);if(vs[1])T.push(setTimeout(()=>spill(1),5200))}
+ T.push(setTimeout(()=>{d.querySelector('.st').classList.add('ned');fxBrak()},film?2600:600),setTimeout(()=>d.querySelector('.tx').classList.add('vis'),film?3600:1500));
+ const slutt=()=>{T.forEach(clearTimeout);removeEventListener('keydown',tast,true);d.classList.remove('on');setTimeout(()=>d.remove(),600);fxTrikkAktiv=false;const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,ms])=>{setTimeout(()=>window.__fxFlash(o,ms),tt);tt+=Math.min(ms||4000,4500)})};
+ const tast=e=>{if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){e.preventDefault();e.stopPropagation();slutt()}};addEventListener('keydown',tast,true);
+ T.push(setTimeout(slutt,film?10500:5500));
+}catch(e){fxTrikkAktiv=false}};
+(function(){let kjent=null;setInterval(()=>{try{const G=window.__G&&window.__G();if(!G||!G.started){kjent=null;return}
+ const tatt=Object.entries(G.players||{}).filter(([id,p])=>p.arrested).map(([id])=>id);
+ if(kjent===null){kjent=new Set(tatt);return}
+ const nye=tatt.filter(id=>!kjent.has(id));kjent=new Set(tatt);
+ if(nye.length&&!document.getElementById('fxtrikk'))FX.arrestScene(G.players[nye[0]])}catch(e){}},600)})();
+
+/* ===== Korte fengselsklipp: Fange nr. 24 og cella ===== */
+FX.klipp=(url,tittel,under,ms)=>{try{if(!url||document.getElementById('fxklipp')||document.getElementById('fxarrest'))return;
+ if(typeof window.flash==='function'&&!window.__fxFlash){window.__fxFlash=window.flash;window.flash=function(o,m){if(fxTrikkAktiv){fxKo.push([o,m]);return}return window.__fxFlash(o,m)}}
+ fxTrikkAktiv=true;const d=document.createElement('div');d.id='fxarrest';d.dataset.klipp='1';
+ d.innerHTML=`<video src="${url}" muted playsinline preload="auto" class="vis"></video><div class="vig"></div><div class="tx vis"><b>${tittel||''}</b><small>${under||''}</small></div>`;
+ document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));const v=d.querySelector('video');try{const q=v.play();q&&q.catch(()=>{})}catch(e){}
+ const slutt=()=>{clearTimeout(T);removeEventListener('keydown',tast,true);d.classList.remove('on');setTimeout(()=>d.remove(),600);fxTrikkAktiv=false;const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,m])=>{setTimeout(()=>window.__fxFlash(o,m),tt);tt+=Math.min(m||4000,4500)})};
+ const tast=e=>{if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){e.preventDefault();e.stopPropagation();slutt()}};addEventListener('keydown',tast,true);
+ const T=setTimeout(slutt,ms||7500);
+}catch(e){fxTrikkAktiv=false}};
+(function(){let n=-1,vist={};setInterval(()=>{try{const G=window.__G&&window.__G();if(!G||!G.started||!G.log||!G.log.length){n=-1;return}
+ const L=G.log,sist=L[L.length-1];if(n<0){n=sist;return}if(sist===n)return;const i=L.lastIndexOf(n);const ny=i>=0?L.slice(i+1):L.slice(-1);n=sist;
+ for(const t of ny.slice(-3)){const s=String(t);const ep=String(window.FX_EP||'ep1').toLowerCase();
+  if(/Fange nr\. 24/.test(s)&&!vist.f24){vist.f24=1;FX.klipp(FX.F24FILMER[ep]||FX.F24FILMER.ep1,'Fange nr. 24','HAN SITTER FOR BAGATELLER – SIER HAN')}
+  else if(/kom seg ut av/.test(s)&&FX.UTEFILM){FX.klipp(FX.UTEFILM,'Ute igjen','PORTEN GÅR OPP',6500)}
+  else if(/røpet seg|hørte vaktskiftet/.test(s)&&FX.MORSEFILM&&!vist.m){vist.m=1;FX.klipp(FX.MORSEFILM,'Bank i veggen','TIPS FRA INNSIDEN',6000)}}
+}catch(e){}},900)})();

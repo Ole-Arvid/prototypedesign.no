@@ -83,6 +83,7 @@
   }
   P.tvPub = G => {
     if (!G.started) { Object.values(G.players || {}).forEach(p => { delete p.pung; }); delete G.radio; return null; }
+    try { fengselSjekk(G); } catch (e) {}
     const R = radio(G);
     const liste = Object.entries(G.players || {}).map(([id, p]) => { const u = oppdater(G, id, p); return u ? { id, role: p.role, m: u.m, kr: u.kr } : null; }).filter(Boolean);
     return { liste, radio: { igjen: Math.max(0, R.grense - R.brukt), grense: R.grense, tekst: R.tekst, tekstMaks: TEKST_MAKS }, kofi: KOFI };
@@ -90,7 +91,7 @@
   P.tvMine = (G, id) => {
     if (!G.started) return null;
     const p = G.players[id]; const u = oppdater(G, id, p); if (!u) return null;
-    return { m: u.m, kr: u.kr, tips: u.tips, ep: EP };
+    return { m: u.m, kr: u.kr, tips: u.tips, ep: EP, fengsel: fengselPub(G, p) };
   };
   P.tvMsg = (G, id, msg, c) => {
     const p = G.players[id]; if (!p) return; const u = oppdater(G, id, p); const R = radio(G);
@@ -118,6 +119,7 @@
       case 'radio': R.brukt += Math.max(0, Math.min(3600, +msg.sek || 0));
         if (R.brukt >= R.grense && !R.tomVarslet) { R.tomVarslet = true; logg(G, 'Radiobatteriet er flatt.'); vis(c, { who: 'London', h: 'Batteriet er flatt', p: 'Radiotiden er brukt opp i kveld. Figurene svarer skriftlig. Støtt spillet på Ko-fi for en radiokode.', img: IMG.flatt }, 9000); }
         return ferdig();
+      case 'celle': fengselOp(G, id, p, u, msg, c); return ferdig();
       case 'tekst': R.tekst++; return ferdig();
       case 'kode': {
         const k = String(msg.kode || '').toUpperCase().trim();
@@ -217,6 +219,7 @@
       b.onclick = aapne; document.body.appendChild(b);
     }
     plasser(b);
+    try { tegnCelle(b); } catch (e) {}
     const R = S0.pung && S0.pung.radio;
     b.textContent = `💰 ${u.m} · ${u.kr} kr${R ? ` · 📻 ${Math.floor(R.igjen / 60)}m` : ''}`;
     const v = document.getElementById('pungvindu'); if (v && !v.contains(document.activeElement)) fyll(v);
@@ -261,5 +264,117 @@
     if ($('pggi')) $('pggi').onclick = () => { TX({ type: 'pung', op: 'gi', to: $('pgtil').value, m: +$('pgm').value || 0, kr: +$('pgkr').value || 0 }); $('pgm').value = ''; $('pgkr').value = ''; };
     if ($('pgtips')) $('pgtips').onclick = () => TX({ type: 'pung', op: 'kjoptips' });
     $('pgkodeb').onclick = () => { const k = $('pgkode').value.trim(); if (k) TX({ type: 'pung', op: 'kode', kode: k }); $('pgkode').value = ''; };
+  }
+
+  /* ================= FENGSELET (felles for alle episoder) =================
+     Arrestert spiller får ett lite oppdrag per runde, avgjort med terning.
+     Fange nr. 24 går igjen i hele serien; tilliten huskes mellom spillkvelder. */
+  const FENGSEL = String(EP).startsWith('G') ? 'Politikammeret i Skien' : 'Møllergata 19';
+  const T24 = 'sf-nr24-tillit';
+  const t24Les = () => { try { return Math.min(5, +localStorage.getItem(T24) || 0); } catch (e) { return 0; } };
+  const t24Skriv = n => { try { if (n > t24Les()) localStorage.setItem(T24, String(n)); } catch (e) {} };
+  const d6 = () => 1 + Math.floor(Math.random() * 6);
+  const nodeNavn = k => { try { return ((window.KART||{}).nodes && KART.nodes[k] && KART.nodes[k].n) || k; } catch (e) { return k; } };
+  function fengselData(G, p) {
+    if (!p.fengsel) p.fengsel = { nr: 14 + Object.values(G.players || {}).filter(q => q.fengsel).length, sist: 0, tillit: Math.min(2, t24Les()), bonus: 0, straff: 0, siste: null, logg: [] };
+    return p.fengsel;
+  }
+  function fengselPub(G, p) {
+    if (!p || !p.arrested) return null;
+    const f = fengselData(G, p), r = G.round || 1;
+    return { sted: FENGSEL, nr: f.nr, kan: f.sist !== r && f.straff !== r, straff: f.straff === r, tillit: f.tillit, bonus: f.bonus, siste: f.siste, mål: G.nr24 && !G.nr24.ok ? nodeNavn(G.nr24.k) : null, merker: (p.pung && p.pung.m) || 0 };
+  }
+  function vaktTipsInne(G) {
+    try {
+      const n = window.KART.nodes; G.vaktTips = G.vaktTips || [];
+      const inne = new Set(Object.values(G.players || {}).filter(q => q.arrested).map(q => q.pos)); const ks = Object.keys(n).filter(k => (n[k].z === 'r' || n[k].z === 'y') && !G.vaktTips.includes(k) && !inne.has(k) && !/fengsel|møllergata|politikammer|arrest/i.test(n[k].n + ' ' + (n[k].m || '')));
+      if (!ks.length) return null; const k = ks[Math.floor(Math.random() * ks.length)]; G.vaktTips.push(k); return n[k].n;
+    } catch (e) { return null; }
+  }
+  function fengselOp(G, id, p, u, msg, c) {
+    if (!p || !p.arrested) return;
+    const f = fengselData(G, p), r = G.round || 1;
+    const svar = (h, t) => { f.siste = { h, t }; c.send(id, { type: 'msg', h, p: t }); };
+    if (f.sist === r) return svar('Cella', 'Du har allerede gjort noe denne runden. Vent til neste.');
+    if (f.straff === r) return svar('Cella', 'Vaktene holder øye med deg. Denne runden må du sitte stille.');
+    f.sist = r; const t = d6();
+    if (msg.a === 'lytt') {
+      if (t >= 4) { const nm = vaktTipsInne(G); const tx = nm ? `Du hører vaktene snakke om posten ved ${nm}.` : 'Du hører vaktene banne over kulda – ingenting nytt.';
+        logg(G, `Fra fengselet: ${p.role} hørte vaktskiftet${nm ? ` – vakter ved ${nm}` : ''}.`); svar(`Terning ${t} · Lytt ved døra`, tx + ' Tipset er sendt ut til cellen.');
+        vis(c, { who: FENGSEL, h: 'Tips fra innsiden', die: t, p: nm ? `${p.role} hørte vaktskiftet: vakter ved ${nm}.` : `${p.role} hørte ingenting nyttig.` }, 5000); }
+      else if (t === 1) { f.straff = r + 1; svar(`Terning ${t} · Oppdaget`, '«Weg von der Tür!» Vakten slår i døra. Neste runde får du ikke gjøre noe.'); }
+      else svar(`Terning ${t} · Lytt ved døra`, 'Bare skritt i korridoren. Prøv igjen neste runde.');
+    } else if (msg.a === 'nr24') {
+      if (t >= 3) {
+        f.tillit = Math.min(5, f.tillit + 1); t24Skriv(f.tillit);
+        const L = f.tillit; let tx = '';
+        if (L === 1) tx = 'Han ser på deg lenge. «Hva sitter du for, da?» Han lyver om sitt eget.';
+        else if (L === 2) { const nm = G.peil ? nodeNavn(G.peil) : null; tx = nm ? `Han hvisker: «Den grå bilen med antenna? Den sto ved ${nm} i kveld.»` : '«Vaktene bytter på hel time. Da er gangen tom i to minutter.»'; if (nm) logg(G, `Fange nr. 24: peilebilen sto ved ${nm}.`); }
+        else if (L === 3) { const her = new Set(Object.values(G.players || {}).map(q => q.pos)); const ks = Object.keys(G.drops || {}).filter(k => !her.has(k)); const k = ks.length ? ks[Math.floor(Math.random() * ks.length)] : null;
+          if (k) { G.nr24 = { k, ok: false }; tx = `«Gjør meg en tjeneste. Gjengen din kan hente pakken min ved ${nodeNavn(k)}. Det skal lønne seg.»`; logg(G, `Fange nr. 24 har et oppdrag ute: hent pakken hans ved ${nodeNavn(k)}.`);
+            vis(c, { who: 'Fange nr. 24', h: 'Ekstra oppdrag på utsiden', p: `Hent pakken hans ved ${nodeNavn(k)}. Det skal lønne seg.` }, 7000); } else tx = '«Ikke nå. Kom tilbake senere.»'; }
+        else if (L === 4) { f.bonus = Math.max(f.bonus, 2); tx = 'Han trekker en gammel nøkkel fram fra sokken. «Neste gang du prøver å komme deg ut – vent på meg.» (+2 på neste rømningskast)'; }
+        else { f.bonus = Math.max(f.bonus, 3); tx = 'Han lener seg mot gitteret. «Jeg er ingen småtyv. London sendte meg hit for å holde øye med folk som deg.»'; logg(G, 'Fange nr. 24 avslørte hvem han egentlig er.');
+          vis(c, { who: 'Fange nr. 24', h: '«London sendte meg»', p: `${p.role} har fått full tillit hos Fange nr. 24.` }, 7000); }
+        svar(`Terning ${t} · Fange nr. 24 · tillit ${L}/5`, tx);
+      } else if (t === 1) { f.tillit = Math.max(0, f.tillit - 1); svar(`Terning ${t} · Fange nr. 24`, '«Halt kjeft, eller jeg roper på vakta.» Han snur seg bort. Tilliten synker.'); }
+      else svar(`Terning ${t} · Fange nr. 24`, 'Han tygger på fyrstikken og sier ingenting.');
+    } else if (msg.a === 'ut') {
+      const bestikk = Math.min(3, Math.floor(((u && u.m) || 0) / 2)); if (u && bestikk) u.m -= bestikk * 2;
+      const trengs = Math.max(2, 6 - f.bonus - bestikk);
+      if (t >= trengs) {
+        p.arrested = false; f.bonus = 0; delete p.fengsel; logg(G, `${p.role} kom seg ut av ${FENGSEL} (terning ${t}).`);
+        c.send(id, { type: 'msg', h: `Terning ${t} · Du er ute!`, p: bestikk ? 'Vakten teller merkene og ser en annen vei. Porten går opp.' : 'Avhøret ga dem ingenting. «Raus!» Du er sluppet – men vaktene kjenner deg nå.' });
+        vis(c, { who: FENGSEL, h: `${p.role} er ute igjen!`, die: t, p: bestikk ? 'Bestukket seg ut av fengselet.' : 'Sluppet for mangel på bevis.' }, 7000);
+      } else {
+        if (t === 1) { f.straff = r + 1; svar(`Terning ${t} · Tatt på fersk gjerning`, '«Verdammt!» Du blir kastet i isolat. Neste runde får du ikke gjøre noe.'); }
+        else svar(`Terning ${t} · Ikke nå`, `Du trengte ${trengs} eller mer${bestikk ? ` (bestikkelse ${bestikk * 2} merker brukt)` : ''}. Porten forblir stengt.`);
+      }
+    }
+  }
+  function fengselSjekk(G) {
+    const o = G.nr24; if (!o || o.ok) return;
+    const fri = Object.values(G.players || {}).filter(p => p.role && !p.arrested);
+    if (fri.some(p => p.pos === o.k)) {
+      o.ok = true; fri.forEach(p => { if (p.pung) p.pung.m += 2; });
+      Object.values(G.players || {}).forEach(p => { if (p.arrested && p.fengsel) p.fengsel.bonus = Math.max(p.fengsel.bonus, 2); });
+      logg(G, `Pakken til Fange nr. 24 er hentet ved ${nodeNavn(o.k)}: +2 merker til alle ute, og han hjelper de som sitter inne (+2 på rømning).`);
+    }
+  }
+  /* --- mobil: knapp og vindu for cella --- */
+  function tegnCelle(pb) {
+    const f = ME0 && ME0.pung && ME0.pung.fengsel;
+    let b = document.getElementById('celleknapp');
+    if (!f || !ME0.arrested) { if (b) b.remove(); const v = document.getElementById('cellevindu'); if (v) v.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.id = 'celleknapp'; b.onclick = aapneCelle; document.body.appendChild(b);
+      const st = document.createElement('style'); st.textContent = '@keyframes cellep{50%{box-shadow:0 0 0 6px rgba(200,50,42,.35)}}#celleknapp.ny{animation:cellep 1.4s infinite}'; document.head.appendChild(st); }
+    b.style.cssText = `position:fixed;left:10px;bottom:${pb ? pb.style.bottom : '74px'};z-index:60;background:#3a0f0c;color:#f2e6c9;border:1px solid #c8322a;border-radius:20px;padding:7px 12px;font:14px Georgia,serif`;
+    b.className = f.kan ? 'ny' : '';
+    b.textContent = `⛓ Celle ${f.nr}${f.kan ? ' · ny runde' : ''}`;
+    const v = document.getElementById('cellevindu'); if (v) fyllCelle(v);
+    if (f.kan && !b.dataset.vist) { b.dataset.vist = '1'; aapneCelle(); } if (!f.kan) delete b.dataset.vist;
+  }
+  function aapneCelle() {
+    let v = document.getElementById('cellevindu'); if (v) { v.remove(); return; }
+    v = document.createElement('div'); v.id = 'cellevindu';
+    const pb = document.getElementById('pungknapp');
+    v.style.cssText = `position:fixed;left:8px;right:8px;bottom:${pb ? (parseInt(pb.style.bottom) + 46) + 'px' : '118px'};z-index:62;background:#160d0b;color:#f2e6c9;border:1px solid #c8322a;border-radius:12px;padding:14px;font:15px/1.45 Georgia,serif;max-height:72vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.7)`;
+    document.body.appendChild(v); fyllCelle(v);
+  }
+  function fyllCelle(v) {
+    const f = ME0 && ME0.pung && ME0.pung.fengsel; if (!f) return;
+    const st = '★'.repeat(f.tillit) + '☆'.repeat(5 - f.tillit);
+    const ut = Math.max(2, 6 - f.bonus - Math.min(3, Math.floor((f.merker || 0) / 2)));
+    v.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Courier New',monospace;letter-spacing:.1em;color:#e05a4e">${esc(f.sted).toUpperCase()} · CELLE ${f.nr}</b><button id="clukk" style="background:none;border:0;color:#f2e6c9;font-size:20px">✕</button></div>
+      <p style="margin:6px 0 10px;opacity:.85">Du er arrestert. Gjengen fortsetter ute. Hver runde kan du gjøre én ting her inne – terningen avgjør.</p>
+      ${f.siste ? `<div style="background:#2a1a14;border:1px solid #6b2a20;border-radius:10px;padding:8px 10px;margin-bottom:10px"><b>${esc(f.siste.h)}</b><br>${esc(f.siste.t)}</div>` : ''}
+      ${f.straff ? '<p style="color:#e05a4e"><b>Isolat:</b> vaktene holder øye med deg denne runden.</p>' : f.kan ? `
+      <button data-a="lytt" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:#d9a441;color:#1a1208;font:15px Georgia,serif;text-align:left"><b>👂 Lytt ved døra</b> – 4+ gir vakttips ute · 1 = oppdaget</button>
+      <button data-a="nr24" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🚬 Snakk med Fange nr. 24</b> – 3+ gir tillit (${st})</button>
+      <button data-a="ut" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🗝 Prøv å komme ut</b> – trenger ${ut}+${f.merker >= 2 ? ' (bruker merker som bestikkelse)' : ''}</button>` : '<p style="opacity:.8">Du har gjort ditt denne runden. Vent på neste.</p>'}
+      ${f.mål ? `<p style="margin:8px 0 0;font-size:14px">Fange nr. 24 venter på pakken sin ved <b>${esc(f.mål)}</b> – be gjengen hente den.</p>` : ''}
+      <p style="margin:8px 0 0;font-size:13px;opacity:.75">Tillit hos Fange nr. 24: ${st}. Gjengen kan gi deg merker via pungen – 2 merker = +1 på rømningskastet.</p>`;
+    v.querySelector('#clukk').onclick = () => v.remove();
+    v.querySelectorAll('button[data-a]').forEach(x => x.onclick = () => { if (TX) TX({ type: 'pung', op: 'celle', a: x.dataset.a }); v.querySelectorAll('button[data-a]').forEach(y => y.disabled = true); });
   }
 })();
