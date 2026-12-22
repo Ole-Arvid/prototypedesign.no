@@ -22,16 +22,16 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-/* tegnebrett-rutenett i bakgrunnen */
+/* bakgrunn: gammel verkstedtegning (sepia) + elektroskjema (blått), svakt gjennomsiktig */
 body::before {
   content: "";
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image:
-    linear-gradient(rgba(196, 211, 106, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(196, 211, 106, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+  background-image: url(bg-verksted.svg), url(bg-elektro.svg);
+  background-size: 900px 600px, 780px 520px;
+  background-position: 0 0, 430px 300px;
+  opacity: .12;
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.6) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.6) 100%);
 }
 
 h1, h2, h3, .logo { font-family: var(--head); }
