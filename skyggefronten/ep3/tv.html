@@ -182,8 +182,9 @@ function kontroll(id,zone,why,limit,fam,who){
   flash({who:who==='grense'?'Grensepatruljen':'Kontrollpost',h:`Halt! ${p.role} blir stanset${fam?' sammen med familien':''}`,die:r,p:`${why?why+'. ':''}Avhøret skjer på mobilen.`},6000);
   send(id,{type:'avhor',who:p.avhor,r,why:why||''});
 }
-function avhorRes(id,ok){
+function avhorRes(id,ok,hard){
   const p=P(id);if(!p||!p.avhor)return;const fam=p.famStake;p.avhor=false;p.famStake=false;
+  if(hard&&!ok){arrest(id,'røpet seg i avhøret');try{save()}catch(e){}pushAll();return}
   if(p.pendingSVE){p.pendingSVE=false;const r=ok?0:d6();if(ok||r>=4){G.fam.safe=true;if(!ok)setAlarm(G.alarm+1,'løp over grensa');pushAll();return grensa(id)}arrest(id,`terning ${r} ved grensa`);if(!famVakter().length)famTatt();return pushAll()}
   if(ok){log(`${p.role} bløffet seg forbi.`);flash({who:'Kontroll',h:'Sluppet videre',p:fam?'Soldaten ser på barnet og vinker dem videre.':`${p.role} får papirene tilbake.`},4500);if(fam&&G.hund===G.fam.pos){setAlarm(G.alarm+1,'hunden ble trukket bort');G.hund='SKU'}return pushAll()}
   const r=d6();
@@ -472,7 +473,7 @@ function onMsg(id,m){
   if(m.type==='next')return nextPhase();
   if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via,m.fam);bonus(id);return r}
   if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
-  if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
+  if(m.type==='avhorRes')return avhorRes(id,!!m.ok,!!m.hard);
   if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
     if((m.hva==='sted'||m.hva==='scene')&&m.sted){const k=Object.keys(K.nodes).find(k=>K.nodes[k].n.toLowerCase()===String(m.sted).toLowerCase())||(/østmarka/i.test(m.sted)?'MIL':null);if(k)zoom(k)}
     else if(m.hva==='kart')fullMap();
