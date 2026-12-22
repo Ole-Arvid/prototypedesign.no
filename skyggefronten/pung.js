@@ -448,3 +448,36 @@
     v.querySelectorAll('button[data-a]').forEach(x => x.onclick = () => { if (TX) TX({ type: 'pung', op: 'celle', a: x.dataset.a }); v.querySelectorAll('button[data-a]').forEach(y => y.disabled = true); });
   }
 })();
+
+/* ===== Terningkast: spilleren kaster selv på mobilen (CL-22.12.26-96 d) ===== */
+(function () {
+  /* TV-en: alle kast går via FXK, så kast som tilhører en spiller kan vente på mobilen */
+  if (window.SF && typeof SF.d6 === 'function' && !SF.__d6) { SF.__d6 = SF.d6; SF.d6 = () => (window.FXK ? FXK.d6(SF.__d6) : SF.__d6()); }
+  /* mobilen: vis «Kast terningen» når TV-en venter på deg */
+  if (!window.PUNG || typeof PUNG.fone !== 'function') return;
+  const PIP = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  const flate = n => Array.from({ length: 9 }, (_, i) => `<i style="width:16px;height:16px;border-radius:50%;place-self:center;background:${PIP[n].includes(i) ? '#2a1f10' : 'transparent'}"></i>`).join('');
+  const st = document.createElement('style');
+  st.textContent = `#pkast{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,10,14,.9);color:#f3ead3;font:700 22px Georgia,serif;text-align:center;padding:20px}
+#pkast.on{display:flex}#pkast button{width:150px;height:150px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:22px;background:#f3ead3;border:3px solid #5a4a2a;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:pkv 1.2s ease-in-out infinite}
+#pkast button:active{transform:scale(.92)}#pkast small{font:400 15px Georgia,serif;color:#c9b79a}
+@keyframes pkv{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.05)}}`;
+  document.head.appendChild(st);
+  let sendt = false, flt = 5, blink = null;
+  const vis = (paa, tx) => {
+    let o = document.getElementById('pkast');
+    if (!paa) { if (o) o.classList.remove('on'); sendt = false; clearInterval(blink); return; }
+    if (!o) { o = document.createElement('div'); o.id = 'pkast'; document.body.appendChild(o); }
+    if (o.classList.contains('on')) return;
+    o.innerHTML = `<div>Din tur å kaste</div><button type="button" aria-label="Kast terningen">${flate(flt)}</button><small>Trykk på terningen. Den ruller på TV-en.</small>`;
+    o.classList.add('on');
+    const b = o.querySelector('button');
+    clearInterval(blink); const t = blink = setInterval(() => { flt = 1 + Math.floor(Math.random() * 6); b.innerHTML = flate(flt); }, 220);
+    b.onclick = () => { if (sendt) return; sendt = true; clearInterval(t); b.style.animation = 'none'; tx({ type: 'kast' }); o.querySelector('small').textContent = 'Se på TV-en …'; setTimeout(() => o.classList.remove('on'), 900); };
+  };
+  const of = PUNG.fone;
+  PUNG.fone = function (S, ME, tx) {
+    try { vis(!!(S && ME && Array.isArray(S.kast) && S.kast.includes(ME.id)), tx); } catch (e) {}
+    return of.apply(this, arguments);
+  };
+})();

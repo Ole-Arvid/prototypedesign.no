@@ -639,3 +639,61 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
   /* også i ☰ Meny, så fjernkontrollen når den */
   const iMeny=()=>{const L=document.getElementById('fxmenyl');if(!L)return setTimeout(iMeny,800);if(document.getElementById('fxsymm'))return;const m=document.createElement('button');m.id='fxsymm';m.textContent='ⓘ Symboler og ikoner';m.onclick=()=>setTimeout(apne,80);L.insertBefore(m,L.firstChild)};iMeny();
  };lag()})();
+
+/* ===== Terningkast (CL-22.12.26-96 d): spilleren kaster selv på mobilen, terningen ruller på TV-en.
+   Tyskernes og andre automatiske kast vises som rullende terning i meldingsboksen. Felles for alle episoder. ===== */
+(function(){
+ if(window.FXK)return;
+ const K=window.FXK={auto:0,probe:null,seed:[],need:false,pend:{},sist:null,NEED:{fxkNeed:1}};
+ K.d6=o=>{if(K.auto||!K.probe)return o();if(K.seed.length)return K.seed.shift();K.need=true;throw K.NEED};
+ const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+ const flate=n=>Array.from({length:9},(_,i)=>`<i class="${(PIP[n]||[]).includes(i)?'p':''}"></i>`).join('');
+ K.flate=flate;
+ const st=document.createElement('style');st.textContent=`
+.fxd{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:1em;height:1em;padding:.13em;box-sizing:border-box;background:#f3ead3;border:.04em solid #5a4a2a;border-radius:.2em;box-shadow:0 .06em .18em rgba(0,0,0,.5),inset 0 -.05em 0 rgba(0,0,0,.18);vertical-align:middle}
+.fxd i{width:.17em;height:.17em;border-radius:50%;place-self:center}.fxd i.p{background:#2a1f10}
+.fxd.rull{animation:fxrull 1.1s cubic-bezier(.2,.7,.3,1)}
+@keyframes fxrull{0%{transform:translate(-2.2em,-1.2em) rotate(-720deg) scale(.5)}55%{transform:translate(.15em,.08em) rotate(25deg) scale(1.1)}75%{transform:translate(-.05em,0) rotate(-8deg)}100%{transform:none}}
+#fxkast{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:.35em;background:rgba(8,10,14,.72);font:700 34px Georgia,serif;color:#f3ead3;text-align:center}
+#fxkast.on{display:flex}#fxkast .fxd{font-size:200px}#fxkast .fxres{font-size:1.1em;color:#e8a13a;min-height:1.3em}
+#ov .die .fxd{font-size:90px}#ov .die{font-size:inherit!important}
+@media (prefers-reduced-motion:reduce){.fxd.rull{animation:none}}`;
+ document.head.appendChild(st);
+ const lagDie=(n,rull)=>{const d=document.createElement('span');d.className='fxd'+(rull?' rull':'');d.innerHTML=flate(n);return d};
+ const flimmer=(d,n,ms,cb)=>{let k=0;const t=setInterval(()=>{d.innerHTML=flate(1+Math.floor(Math.random()*6));if((k+=90)>=ms){clearInterval(t);d.innerHTML=flate(n);cb&&cb()}},90)};
+ /* stor terning midt på TV-en: spillerens eget kast */
+ K.vis=(r,navn,cb)=>{let o=document.getElementById('fxkast');if(!o){o=document.createElement('div');o.id='fxkast';document.body.appendChild(o)}
+  o.innerHTML=`<div>${String(navn).replace(/[<&>]/g,'')} kaster terningen</div>`;const d=lagDie(1,true);o.appendChild(d);const res=document.createElement('div');res.className='fxres';o.appendChild(res);o.classList.add('on');
+  flimmer(d,r,950,()=>{res.textContent=r;setTimeout(()=>{o.classList.remove('on');cb&&cb()},1100)})};
+ /* terning i meldingsboksen (tyskernes trekk, kontroll, razzia …) ruller fram */
+ const ovObs=()=>{const box=document.getElementById('ovbox');if(!box)return setTimeout(ovObs,800);
+  new MutationObserver(()=>{const e=box.querySelector('.die');if(!e||e.dataset.fx)return;const n=parseInt(e.textContent,10);if(!(n>=1&&n<=6))return;e.dataset.fx=1;
+   const nylig=K.sist&&K.sist.r===n&&Date.now()-K.sist.t<5000;e.textContent='';const d=lagDie(n,!nylig);e.appendChild(d);if(!nylig)flimmer(d,n,950)}).observe(box,{childList:true,subtree:true})};
+ document.addEventListener('DOMContentLoaded',ovObs);
+ /* motoren: kast som tilhører en spiller venter på at spilleren trykker «Kast» på mobilen.
+    Hver tv.html kaller FXK.koble(api) inne i spillblokka, slik at vi kan bytte ut funksjonene der. */
+ K.koble=api=>{
+  if(!window.SF||!SF.__d6||K.koblet)return;K.koblet=true;
+  ['startGame','cardFx','setAlarm','german','newRound'].forEach(n=>{const f=api.hent(n);if(typeof f!=='function')return;api.sett(n,function(){K.auto++;try{return f.apply(this,arguments)}finally{K.auto--}})});
+  const BUF=['send','flash','pushAll','render','save'],orig={};let buf=null;
+  BUF.forEach(n=>{const f=api.hent(n);if(typeof f!=='function')return;orig[n]=f;api.sett(n,function(){if(buf){buf.push([n,arguments]);return}return f.apply(this,arguments)})});
+  const op=api.hent('pub');if(typeof op==='function')api.sett('pub',function(){const s=op.apply(this,arguments);try{s.kast=Object.keys(K.pend)}catch(e){}return s});
+  const om=api.hent('onMsg');
+  const kjor=(id,m,seed)=>{const G=api.G();const snap=JSON.stringify(G);K.probe=id;K.seed=seed.slice();K.need=false;buf=[];let err=null;
+   try{om(id,m)}catch(e){if(e!==K.NEED)err=e}
+   const b=buf;buf=null;K.probe=null;
+   if(K.need){const g=JSON.parse(snap);Object.keys(G).forEach(k=>delete G[k]);Object.assign(G,g);return false}
+   b.forEach(([n,a])=>{try{orig[n].apply(null,a)}catch(e){}});if(err)throw err;return true};
+  const gjor=(id,m,seed)=>{if(kjor(id,m,seed))return;
+   K.pend[id]={m,seed,t:setTimeout(()=>ny(id,{type:'kast',id}),25000)};orig.pushAll&&orig.pushAll()};
+  const ny=function(id,m){
+   const G=api.G();
+   if(!m||!G||!G.started||m.type==='join'||m.type==='meet')return om(id,m);
+   if(m.type==='kast'){const p=K.pend[id];if(!p)return;delete K.pend[id];clearTimeout(p.t);const r=SF.__d6();const nm=(G.players[id]||{}).name||'Agent';
+    orig.pushAll&&orig.pushAll();K.vis(r,nm,()=>{p.seed.push(r);K.sist={r,t:Date.now()};gjor(id,p.m,p.seed)});return}
+   if(K.pend[id]){orig.send&&orig.send(id,{type:'msg',h:'Kast terningen først',p:'Trykk på terningen på skjermen din.'});return}
+   gjor(id,m,[])};
+  api.sett('onMsg',ny);window.__onMsg=ny;
+ };
+
+})();
