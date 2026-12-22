@@ -2,13 +2,15 @@
 // Selve spillet (index.html) hentes alltid fra nett først, så nye versjoner kommer med en gang
 // når mobilen er på nett. Uten nett brukes siste lagrede versjon.
 // Bytt VERSION når ikoner eller andre filer enn index.html endres.
-const VERSION = 'fv-2026-12-21-1';
+const VERSION = 'fv-2026-12-22-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './ikon-192.png', './ikon-512.png', './ikon-maskable-512.png'];
+const LYD = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund"].map(k => `./lyd/${k}.mp3`);
 const CDN = ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(async c => {
     await c.addAll(CORE);
+    await Promise.all(LYD.map(u => c.add(u).catch(() => {})));
     await Promise.all(CDN.map(u => c.add(u).catch(() => {})));
   }).then(() => self.skipWaiting()));
 });

@@ -194,12 +194,12 @@ const store = {
 
 /* ---------- Figurene ---------- */
 const CHARS = [
-  { id: 'vera', name: 'Vera', what: 'elefant', say: 'Fant meg!', voice: { pitch: 1.8, rate: 1.05 }, hint: 'Jeg hører en liten snabel som tuter et sted!', call: 'Veeeraaa!' },
-  { id: 'truls', name: 'Truls', what: 'skilpadde', say: 'Endelig! Jeg gikk så fort jeg kunne.', voice: { pitch: .6, rate: .8 }, hint: 'Truls er så treg – han kan ikke ha gått langt!', call: 'Trulsssss! Trulsssss!' },
-  { id: 'ugla', name: 'Ugla', what: 'sort katt', say: 'Mjau! Du har jo ugleøyne, du også!', voice: { pitch: 1.5, rate: 1 }, hint: 'Ugla liker å gjemme seg i mørke kroker.', call: 'Uuuglaaa! Pus pus pus!' },
-  { id: 'gunnar', name: 'Gunnar', what: 'neshorn', say: 'Hoho! Det er ikke lett å gjemme seg når man er så stor!', voice: { pitch: .4, rate: .9 }, hint: 'Gunnar er så stor, han burde være lett å få øye på!', call: 'Guuunnaaar!' },
-  { id: 'helene', name: 'Helene', what: 'høne', say: 'Kakeli-ko! Så flink du er!', voice: { pitch: 1.6, rate: 1.2 }, hint: 'Jeg hører noen som kakler … kakeli-ko!', call: 'Heleeene! Tipp tipp tipp!' },
-  { id: 'gudmund', name: 'Gudmund', what: 'geitebukk', say: 'Mæææ! Du fant meg!', voice: { pitch: 1, rate: 1.1 }, hint: 'Gudmund liker å klatre høyt opp!', call: 'Guuudmuuund!' },
+  { id: 'vera', name: 'Vera', what: 'elefant', say: 'Hihi! Fant meg! Nå blåser jeg i snabelen min! Tuuut!', voice: { pitch: 1.8, rate: 1.05 }, hint: 'Jeg hører en liten snabel som tuter et sted!', call: 'Veeeraaa!' },
+  { id: 'truls', name: 'Truls', what: 'skilpadde', say: 'Hei … jeg er Truls. Endelig fant du meg. Jeg gikk så fort jeg kunne.', voice: { pitch: .6, rate: .8 }, hint: 'Truls er så treg – han kan ikke ha gått langt!', call: 'Trulsssss! Trulsssss!' },
+  { id: 'ugla', name: 'Ugla', what: 'sort katt', say: 'Mjaaau! Du har jo ugleøyne, du også!', voice: { pitch: 1.5, rate: 1 }, hint: 'Ugla liker å gjemme seg i mørke kroker.', call: 'Uuuglaaa! Pus pus pus!' },
+  { id: 'gunnar', name: 'Gunnar', what: 'neshorn', say: 'Ho ho ho! Det er ikke lett å gjemme seg når man er så stor som meg!', voice: { pitch: .4, rate: .9 }, hint: 'Gunnar er så stor, han burde være lett å få øye på!', call: 'Guuunnaaar!' },
+  { id: 'helene', name: 'Helene', what: 'høne', say: 'Kakeli-ko! Så flink du er! Jeg har lagt et egg til deg!', voice: { pitch: 1.6, rate: 1.2 }, hint: 'Jeg hører noen som kakler … kakeli-ko!', call: 'Heleeene! Tipp tipp tipp!' },
+  { id: 'gudmund', name: 'Gudmund', what: 'geitebukk', say: 'Mæææ! Du fant meg! Jeg sto jo her oppe på steinen hele tiden, vettu!', voice: { pitch: 1, rate: 1.1 }, hint: 'Gudmund liker å klatre høyt opp!', call: 'Guuudmuuund!' },
 ];
 const ANYA_VOICE = { pitch: 2, rate: 1.15 };
 const PORTRAITS = {"vera": "<circle cx=\"26\" cy=\"58\" r=\"20\" fill=\"#ff9ccc\"/><circle cx=\"26\" cy=\"58\" r=\"12\" fill=\"#ffd0e6\"/><circle cx=\"94\" cy=\"58\" r=\"20\" fill=\"#ff9ccc\"/><circle cx=\"94\" cy=\"58\" r=\"12\" fill=\"#ffd0e6\"/><rect x=\"44\" y=\"120\" width=\"12\" height=\"17\" rx=\"6\" fill=\"#ff9ccc\"/><rect x=\"64\" y=\"120\" width=\"12\" height=\"17\" rx=\"6\" fill=\"#ff9ccc\"/><ellipse cx=\"60\" cy=\"114\" rx=\"24\" ry=\"18\" fill=\"#ffaad4\"/><circle cx=\"60\" cy=\"62\" r=\"35\" fill=\"#ffb3d9\"/><circle cx=\"47\" cy=\"60\" r=\"7\" fill=\"#3a1030\"/><circle cx=\"49\" cy=\"57\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"73\" cy=\"60\" r=\"7\" fill=\"#3a1030\"/><circle cx=\"75\" cy=\"57\" r=\"2.5\" fill=\"#fff\"/><ellipse cx=\"38\" cy=\"75\" rx=\"6\" ry=\"3.5\" fill=\"#ff6fb0\" opacity=\".55\"/><ellipse cx=\"82\" cy=\"75\" rx=\"6\" ry=\"3.5\" fill=\"#ff6fb0\" opacity=\".55\"/><path d=\"M60 72 Q60 84 66 84 Q70 84 69 80\" stroke=\"#ff9ccc\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/>", "truls": "<ellipse cx=\"30\" cy=\"130\" rx=\"10\" ry=\"7\" fill=\"#7fbf5e\"/><ellipse cx=\"90\" cy=\"130\" rx=\"10\" ry=\"7\" fill=\"#7fbf5e\"/><ellipse cx=\"60\" cy=\"112\" rx=\"46\" ry=\"9\" fill=\"#e2b46a\"/><path d=\"M16 112 Q18 72 60 70 Q102 72 104 112 Z\" fill=\"#c98a3c\"/><ellipse cx=\"40\" cy=\"96\" rx=\"9\" ry=\"7\" fill=\"#a86d28\"/><ellipse cx=\"62\" cy=\"88\" rx=\"10\" ry=\"7\" fill=\"#a86d28\"/><ellipse cx=\"84\" cy=\"98\" rx=\"9\" ry=\"7\" fill=\"#a86d28\"/><circle cx=\"60\" cy=\"58\" r=\"27\" fill=\"#8cc66a\"/><circle cx=\"50\" cy=\"55\" r=\"7\" fill=\"#fff\"/><circle cx=\"50\" cy=\"56\" r=\"4.5\" fill=\"#2a1a20\"/><circle cx=\"70\" cy=\"55\" r=\"7\" fill=\"#fff\"/><circle cx=\"70\" cy=\"56\" r=\"4.5\" fill=\"#2a1a20\"/><circle cx=\"50\" cy=\"55\" r=\"10\" fill=\"none\" stroke=\"#5a3a20\" stroke-width=\"2\"/><circle cx=\"70\" cy=\"55\" r=\"10\" fill=\"none\" stroke=\"#5a3a20\" stroke-width=\"2\"/><path d=\"M58 55 L62 55\" stroke=\"#5a3a20\" stroke-width=\"2\"/><path d=\"M53 70 Q60 76 67 70\" stroke=\"#2a1a20\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/>", "ugla": "<path d=\"M84 122 Q112 112 102 84\" stroke=\"#2b2433\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"112\" rx=\"26\" ry=\"22\" fill=\"#2b2433\"/><ellipse cx=\"60\" cy=\"116\" rx=\"10\" ry=\"12\" fill=\"#efe9f5\"/><path d=\"M33 52 L37 20 L58 38 Z\" fill=\"#2b2433\"/><path d=\"M87 52 L83 20 L62 38 Z\" fill=\"#2b2433\"/><path d=\"M39 44 L41 28 L52 38 Z\" fill=\"#ff9cc8\"/><path d=\"M81 44 L79 28 L68 38 Z\" fill=\"#ff9cc8\"/><circle cx=\"60\" cy=\"64\" r=\"30\" fill=\"#2b2433\"/><circle cx=\"48\" cy=\"60\" r=\"10\" fill=\"#ffd23f\"/><ellipse cx=\"48\" cy=\"61\" rx=\"3.5\" ry=\"7\" fill=\"#140c18\"/><circle cx=\"72\" cy=\"60\" r=\"10\" fill=\"#ffd23f\"/><ellipse cx=\"72\" cy=\"61\" rx=\"3.5\" ry=\"7\" fill=\"#140c18\"/><path d=\"M57 74 L63 74 L60 78 Z\" fill=\"#ff8fbf\"/>", "gunnar": "<rect x=\"36\" y=\"118\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#8796a8\"/><rect x=\"70\" y=\"118\" width=\"14\" height=\"18\" rx=\"6\" fill=\"#8796a8\"/><ellipse cx=\"60\" cy=\"110\" rx=\"34\" ry=\"24\" fill=\"#9aa7b8\"/><ellipse cx=\"38\" cy=\"38\" rx=\"7\" ry=\"10\" fill=\"#9aa7b8\"/><ellipse cx=\"82\" cy=\"38\" rx=\"7\" ry=\"10\" fill=\"#9aa7b8\"/><ellipse cx=\"60\" cy=\"64\" rx=\"32\" ry=\"28\" fill=\"#a9b6c6\"/><ellipse cx=\"60\" cy=\"84\" rx=\"20\" ry=\"13\" fill=\"#c1ccd8\"/><path d=\"M53 74 Q58 52 54 40 Q66 52 66 74 Z\" fill=\"#f3ead7\"/><circle cx=\"45\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"45\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"75\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"75\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"54\" cy=\"86\" r=\"2\" fill=\"#6d7a8c\"/><circle cx=\"66\" cy=\"86\" r=\"2\" fill=\"#6d7a8c\"/>", "helene": "<path d=\"M48 128 L46 140 M72 128 L74 140\" stroke=\"#ffa62b\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"52\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"60\" cy=\"46\" r=\"8\" fill=\"#ff4d4d\"/><circle cx=\"70\" cy=\"52\" r=\"7\" fill=\"#ff4d4d\"/><circle cx=\"60\" cy=\"94\" r=\"38\" fill=\"#fff6e6\" stroke=\"#e8d9bd\" stroke-width=\"1\"/><ellipse cx=\"25\" cy=\"100\" rx=\"9\" ry=\"17\" fill=\"#f2e3c6\"/><ellipse cx=\"95\" cy=\"100\" rx=\"9\" ry=\"17\" fill=\"#f2e3c6\"/><circle cx=\"50\" cy=\"80\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"50\" cy=\"81\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"70\" cy=\"80\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"70\" cy=\"81\" r=\"4.2\" fill=\"#2a1a20\"/><path d=\"M55 89 L65 89 L60 98 Z\" fill=\"#ffb627\"/><ellipse cx=\"60\" cy=\"102\" rx=\"3.5\" ry=\"4.5\" fill=\"#ff4d4d\"/><circle cx=\"46\" cy=\"114\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"53\" cy=\"117\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"60\" cy=\"118\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"67\" cy=\"117\" r=\"2.6\" fill=\"#f5d0e2\"/><circle cx=\"74\" cy=\"114\" r=\"2.6\" fill=\"#f5d0e2\"/>", "gudmund": "<rect x=\"38\" y=\"118\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#d9b88f\"/><rect x=\"71\" y=\"118\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#d9b88f\"/><ellipse cx=\"60\" cy=\"112\" rx=\"28\" ry=\"20\" fill=\"#d9b88f\"/><path d=\"M46 44 Q30 26 44 16\" stroke=\"#8a6a48\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M74 44 Q90 26 76 16\" stroke=\"#8a6a48\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"60\" cy=\"66\" rx=\"26\" ry=\"30\" fill=\"#e8cfa8\"/><path d=\"M53 90 L60 114 L67 90 Z\" fill=\"#f7f0e6\"/><circle cx=\"49\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"49\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><circle cx=\"71\" cy=\"60\" r=\"6.5\" fill=\"#fff\"/><circle cx=\"71\" cy=\"61\" r=\"4.2\" fill=\"#2a1a20\"/><ellipse cx=\"60\" cy=\"82\" rx=\"10\" ry=\"7\" fill=\"#d4a99a\"/>", "anya": "<path d=\"M52 124 L46 144 L56 128 Z\" fill=\"#ff4d4d\"/><path d=\"M60 126 L60 146 L64 128 Z\" fill=\"#2f7fd8\"/><path d=\"M68 124 L74 144 L64 128 Z\" fill=\"#ffcf3f\"/><ellipse cx=\"60\" cy=\"102\" rx=\"24\" ry=\"28\" fill=\"#3cc46e\"/><ellipse cx=\"36\" cy=\"104\" rx=\"9\" ry=\"18\" fill=\"#2f7fd8\"/><ellipse cx=\"84\" cy=\"104\" rx=\"9\" ry=\"18\" fill=\"#2f7fd8\"/><ellipse cx=\"60\" cy=\"108\" rx=\"13\" ry=\"16\" fill=\"#ffe08a\"/><ellipse cx=\"52\" cy=\"30\" rx=\"4\" ry=\"11\" fill=\"#ff4d4d\" transform=\"rotate(-20 52 30)\"/><ellipse cx=\"60\" cy=\"26\" rx=\"4\" ry=\"12\" fill=\"#ffa62b\"/><ellipse cx=\"68\" cy=\"30\" rx=\"4\" ry=\"11\" fill=\"#ff4d4d\" transform=\"rotate(20 68 30)\"/><circle cx=\"60\" cy=\"58\" r=\"26\" fill=\"#3cc46e\"/><circle cx=\"49\" cy=\"54\" r=\"9\" fill=\"#fff\"/><circle cx=\"71\" cy=\"54\" r=\"9\" fill=\"#fff\"/><circle cx=\"49\" cy=\"55\" r=\"4.5\" fill=\"#2a1a20\"/><circle cx=\"71\" cy=\"55\" r=\"4.5\" fill=\"#2a1a20\"/><path d=\"M53 64 Q60 59 67 64 Q66 78 60 82 Q54 78 53 64 Z\" fill=\"#ffcf3f\"/>"};
@@ -256,6 +256,25 @@ function startMouth(text) {
   mouthTimer = setInterval(() => { anyaEl.classList.toggle('mouth'); if (++n > max * 2) stopMouth(); }, 120);
 }
 function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth', 'talk', 'shout'); }
+
+/* ---------- Ekte stemmer: ElevenLabs-opptak i mappen lyd/ (robotstemme bare som reserve) ---------- */
+const CLIPS = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund"];
+const buffers = {}; let clipsLoading = null, curSrc = null;
+function loadClips() {
+  if (clipsLoading) return clipsLoading;
+  const a = audio();
+  clipsLoading = Promise.all(CLIPS.map(k => fetch(`lyd/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => a.decodeAudioData(b)).then(buf => { buffers[k] = buf; }).catch(() => {})));
+  return clipsLoading;
+}
+function playClip(key, { pan = 0, vol = 1, talk = false, shout = false, text = '' } = {}) {
+  const buf = buffers[key]; if (!buf) return false;
+  const a = audio(); try { curSrc?.stop(); } catch (e) {}
+  const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = vol;
+  let n = src.connect(g); if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = pan; n = n.connect(p); }
+  n.connect(a.destination); src.start(); curSrc = src;
+  if (talk) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); clearInterval(mouthTimer); mouthTimer = setInterval(() => anyaEl.classList.toggle('mouth'), 120); src.onended = stopMouth; }
+  return true;
+}
 
 /* ---------- 3D-scene ---------- */
 const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true });
@@ -473,10 +492,16 @@ function setHeat(h, txt) {
   $('heatFill').style.width = (h * 100) + '%';
   $('heatTxt').textContent = txt ?? (h > .85 ? 'Kokvarmt! 🔥' : h > .6 ? 'Varmt!' : h > .3 ? 'Lunkent' : 'Kaldt 🥶');
 }
-function anya(text, shout = false) { $('bubble').classList.remove('alarm'); speak(text, ANYA_VOICE, true, shout); }
-function anyaAlarm(text) {
+function anya(text, shout = false, key = null) {
+  $('bubble').classList.remove('alarm'); try { speechSynthesis.cancel(); } catch (e) {}
+  if (key && playClip(key, { talk: true, shout, text })) return;
+  speak(text, ANYA_VOICE, true, shout);
+}
+const say = ([text, key], shout = false) => anya(text, shout, key);
+function anyaAlarm(text, key = null) {
   try { speechSynthesis.cancel(); } catch (e) {}
-  speak(text, { pitch: 1.6, rate: 1.05 }, true, true); $('bubble').classList.add('alarm');
+  if (!(key && playClip(key, { talk: true, shout: true, text }))) speak(text, { pitch: 1.6, rate: 1.05 }, true, true);
+  $('bubble').classList.add('alarm');
   [0, .35, .7].forEach(t => { osc('square', 880, [[.15, 880]], .16, .35, 4000, 0, 0, t); osc('square', 660, [[.15, 660]], .16, .35, 4000, 0, 0, t + .17); });
   buzz([300, 100, 300, 100, 300]);
 }
@@ -485,19 +510,15 @@ function addAlbum(id) { const a = album(); a.add(id); store.set('fv-album', [...
 
 /* ---------- Anya: hint, rop og høyre/venstre-trening ---------- */
 const L = {
-  fwd: ['Rett frem!', 'Ja! Akkurat den veien!', 'Fortsett rett frem!', 'Du er på rett vei!'],
-  fwdIn: ['Se rett frem – der et sted!', 'Ja! Akkurat den veien!', 'Rett foran deg nå!'],
-  right: ['Snu deg til høyre!', 'Litt mer til høyre!', 'Høyre, høyre!'],
-  left: ['Snu deg til venstre!', 'Litt mer til venstre!', 'Venstre, venstre!'],
-  back: ['Den er bak deg! Snu deg rundt!', 'Snu deg helt rundt!'],
-  up: ['Se litt opp!', 'Høyere opp!'], down: ['Se litt ned!', 'Lenger ned!'],
-  warmer: ['Varmere!', 'Det blir varmere!', 'Ja, varmere og varmere!'],
-  colder: ['Kaldere … snu!', 'Brrr, nå ble det kaldere!'],
-  near: ['Kjempevarmt! Se deg rundt med kameraet!', 'Nå er du kjempenær! Hvor er hen?'],
-  wrongR: ['Nei, nei! Den andre høyre!', 'Nei, nei – det der var venstre! Snu deg til høyre!', 'Hihi, den andre veien! Høyre!'],
-  wrongL: ['Nei, nei! Den andre venstre!', 'Nei, nei – det der var høyre! Snu deg til venstre!', 'Hihi, den andre veien! Venstre!'],
-  goodR: ['Ja! Det var høyre! Så flink!', 'Riktig, høyre!'], goodL: ['Ja! Det var venstre! Så flink!', 'Riktig, venstre!'],
-  fun: ['Squawk! Anya hjelper deg!', 'Jeg er en papegøye, jeg ser alt!', 'Kom igjen, vi finner dem!'],
+  fwd: [['Rett frem! Du er på rett vei!', 'anya_rett']], fwdIn: [['Rett frem! Du er på rett vei!', 'anya_rett']],
+  right: [['Snu deg til høyre!', 'anya_hoyre']], left: [['Snu deg til venstre!', 'anya_venstre']],
+  back: [['Den er bak deg! Snu deg rundt!', 'anya_bak']],
+  up: [['Se litt opp! Høyere opp!', 'anya_opp']], down: [['Se litt ned! Lenger ned!', 'anya_ned']],
+  warmer: [['Varmere! Varmere!', 'anya_varmere']], colder: [['Brrr, kaldere! Snu!', 'anya_kaldere']],
+  near: [['Kjempevarmt! Se deg rundt med kameraet!', 'anya_naer']],
+  wrongR: [['Nei, nei! Den andre høyre!', 'anya_feil_hoyre']], wrongL: [['Nei, nei! Den andre venstre!', 'anya_feil_venstre']],
+  goodR: [['Ja! Det var høyre! Så flink!', 'anya_riktig_hoyre']], goodL: [['Ja! Det var venstre! Så flink!', 'anya_riktig_venstre']],
+  fun: [['Squawk! Anya hjelper deg! Kom igjen, vi finner dem!', 'anya_squawk']],
 };
 function nearestTarget(getDiff) { let best = null; for (const c of chars) { if (c.userData.found) continue; const d = getDiff(c); if (!best || d.score < best.score) best = { c, ...d }; } return best; }
 function anyaTick(now, t) {
@@ -506,14 +527,14 @@ function anyaTick(now, t) {
   // Sjekk om barnet snudde riktig vei etter «høyre»/«venstre»
   if (lastDir && t.c === lastDir.c && now - lastDir.t > 1300 && now - lastDir.t < 4000 && !lastDir.checked) {
     lastDir.checked = true;
-    if (ad > lastDir.ad + 25) { anya(rnd(lastDir.side === 'r' ? L.wrongR : L.wrongL)); buzz([40, 60, 40]); nextAnya = now + 3500; lastDir.t = now; lastDir.checked = false; lastDir.ad = ad; return; }
-    if (ad < lastDir.ad - 25) { anya(rnd(lastDir.side === 'r' ? L.goodR : L.goodL)); nextAnya = now + 2600; return; }
+    if (ad > lastDir.ad + 25) { say(rnd(lastDir.side === 'r' ? L.wrongR : L.wrongL)); buzz([40, 60, 40]); nextAnya = now + 3500; lastDir.t = now; lastDir.checked = false; lastDir.ad = ad; return; }
+    if (ad < lastDir.ad - 25) { say(rnd(lastDir.side === 'r' ? L.goodR : L.goodL)); nextAnya = now + 2600; return; }
   }
   if (now < nextAnya) return;
   nextAnya = now + 3500 + Math.random() * 2500;
   const roll = Math.random();
   if (roll < .14) { callFriend(ch, t); return; }
-  if (roll < .22) { anya(rnd([ch.hint, ...L.fun])); return; }
+  if (roll < .2) { say(rnd(L.fun)); return; }
   let line;
   if (t.near) line = rnd(L.near);
   else if (ad < 22) {
@@ -522,13 +543,13 @@ function anyaTick(now, t) {
     else line = rnd(mode === 'inne' ? L.fwdIn : L.fwd);
   } else if (ad > 120) line = rnd(L.back);
   else { const side = t.diff > 0 ? 'r' : 'l'; line = rnd(side === 'r' ? L.right : L.left); lastDir = { side, ad, t: now, c: t.c, checked: false }; }
-  anya(line);
+  say(line);
 }
 // Anya roper på vennen, barnet roper med, og vennen svarer fra riktig retning
 function callFriend(ch, t) {
   if (!ch) return;
   busyUntil = performance.now() + 6000; nextAnya = busyUntil + 1500;
-  anya(`La oss rope på ${ch.name}! Rop med meg: ${ch.call}`, true); buzz(60);
+  anya(`La oss rope på ${ch.name}! Rop med meg: ${ch.call}`, true, 'rop_' + ch.id); buzz(60);
   calling = { id: ch.id, at: performance.now() + 4800 };
 }
 function friendAnswers(now, t) {
@@ -537,7 +558,7 @@ function friendAnswers(now, t) {
   if (!c || !t) return;
   const heat = Math.max(.25, t.heat), pan = Math.sin(t.diff * DEG);
   SOUND[c.userData.id](.15 + heat * .5, pan);
-  setTimeout(() => anya(rnd([`Hørte du? ${CHARS.find(x => x.id === c.userData.id).name} svarte!`, 'Hør! Hvor kom lyden fra?', 'Der! Lytt godt!'])), 1600);
+  setTimeout(() => say(['Hørte du? Hvor kom lyden fra?', 'anya_horte']), 1600);
 }
 
 /* ---------- Når en venn blir funnet ---------- */
@@ -549,13 +570,14 @@ function onFound(c) {
   busyUntil = performance.now() + 5000; nextAnya = busyUntil + 1500;
   try { speechSynthesis.cancel(); } catch (e) {}
   stopMouth(); $('bubble').textContent = `${ch.name}: «${ch.say}»`;
-  speak(ch.say, ch.voice); buzz([80, 60, 160]);
-  setTimeout(() => SOUND[u.id](), 900);
+  if (!playClip('fant_' + u.id)) speak(ch.say, ch.voice);
+  buzz([80, 60, 160]);
+  setTimeout(() => SOUND[u.id](), (buffers['fant_' + u.id]?.duration || .7) * 1000 + 200);
   if (mode === 'ute') saveHunt();
   setTimeout(() => {
-    if (foundN >= total) { anya('Hurra! Du fant alle sammen!'); setTimeout(win, 2200); }
-    else anya(rnd([`Bra jobba! Nå er det ${total - foundN} igjen.`, `Supert! Bare ${total - foundN} igjen å finne!`]));
-  }, 3200);
+    if (foundN >= total) { anya('Hurra! Du fant alle sammen!', false, 'anya_alle'); setTimeout(win, 2600); }
+    else anya(`Bra jobba! Vi finner resten også! (${total - foundN} igjen)`, false, 'anya_bra');
+  }, (buffers['fant_' + u.id]?.duration || 2.5) * 1000 + 1600);
 }
 function win() {
   $('winRow').innerHTML = chars.map(c => portrait(c.userData.id)).join('');
@@ -568,7 +590,7 @@ function win() {
 function startInne() {
   audio(); mode = 'inne'; clearChars(); show('hud'); startCamera();
   $('bRehide').style.display = 'inline-block'; $('arrow').style.display = 'block';
-  anya('Hei! Jeg er Anya! Vennene mine har gjemt seg rundt deg. Snu deg sakte, så hjelper jeg deg!');
+  anya('Hei! Jeg er Anya! Vennene mine har gjemt seg rundt deg. Snu deg sakte, så hjelper jeg deg!', false, 'anya_intro_inne');
   busyUntil = performance.now() + 5000; nextAnya = busyUntil;
   setTimeout(placeInne, 600);
   renderer.setAnimationLoop(renderInne);
@@ -714,20 +736,20 @@ function checkArea(now, h) {
   const [px, py] = toXY(a, gps), out = Math.max(a.x0 - px, px - a.x1, a.y0 - py, py - a.y1, 0);
   const thr = Math.max(3, Math.min(gps.acc, 15) * .5);
   if (out > thr) {
-    if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!'); }
+    if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!', 'anya_alarm1'); }
     else if (now - outWarnAt > 7000) {
       outState = 2; outWarnAt = now; outStrong++; busyUntil = now + 5000;
       if (outStrong >= 3 && alertCfg.on) {
-        anyaAlarm('STOPP! Gå tilbake NÅ! Nå sier jeg ifra til en voksen!');
+        anyaAlarm('STOPP! Gå tilbake NÅ! Nå sier jeg ifra til en voksen!', 'anya_alarm3_varsel');
         if (!alertSent) { alertSent = true; sendAlert('⚠️ Barnet har gått utenfor spillområdet og snur ikke. Gå og se etter barnet!'); }
-      } else anyaAlarm(outStrong >= 3 ? 'STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!' : rnd(['STOPP! Snu med en gang! Gå tilbake!', 'Nei! Ikke lenger! Snu NÅ og gå tilbake!']));
+      } else if (outStrong >= 3) anyaAlarm('STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!', 'anya_alarm3'); else anyaAlarm('STOPP! Snu med en gang! Gå tilbake!', 'anya_alarm2');
     }
     const c = areaCenter(a), db = distBearing(gps, c);
     $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
     $('heat').classList.add('out'); setHeat(1, '⛔ Utenfor spillområdet – snu!');
     return true;
   }
-  if (outState) { if (alertSent) { alertSent = false; sendAlert('✅ Barnet er tilbake i spillområdet.', 'default'); } outState = 0; $('heat').classList.remove('out'); busyUntil = now + 3000; nextAnya = now + 4000; anya('Bra! Nå er vi inne i spillområdet igjen.'); }
+  if (outState) { if (alertSent) { alertSent = false; sendAlert('✅ Barnet er tilbake i spillområdet.', 'default'); } outState = 0; $('heat').classList.remove('out'); busyUntil = now + 3000; nextAnya = now + 4000; anya('Bra! Nå er vi inne i spillområdet igjen.', false, 'anya_inne_igjen'); }
   return false;
 }
 function startHunt(fromSaved) {
@@ -741,7 +763,7 @@ function startHunt(fromSaved) {
   total = chars.length; foundN = chars.filter(c => c.userData.found).length; updateCount();
   setHeat(1, '✅ Vennene er gjemt!'); $('heatFill').style.background = '#3ccf6e';
   setTimeout(() => $('heatFill').style.background = '', 2000);
-  anya(`Hei! Jeg er Anya! ${total === 1 ? 'En venn' : total + ' venner'} har gjemt seg ute. Følg pilen og hør på meg!`);
+  anya('Hei! Jeg er Anya! Vennene har gjemt seg ute. Følg pilen og hør på meg!', false, 'anya_intro_ute');
   busyUntil = performance.now() + 6000; nextAnya = busyUntil; lastDist = null;
   renderer.setAnimationLoop(renderUte);
 }
@@ -790,8 +812,8 @@ function openAlbum() {
 
 /* ---------- Knapper ---------- */
 function toStart() { if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
-$('bInne').onclick = () => { speak(' '); startInne(); };
-$('bUte').onclick = () => { speak(' '); openUte(); };
+$('bInne').onclick = () => { speak(' '); loadClips(); startInne(); };
+$('bUte').onclick = () => { speak(' '); loadClips(); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
 $('bUteNew').onclick = openSetup;
 $('bUteBack').onclick = toStart;
@@ -804,7 +826,7 @@ $('bHelpBack').onclick = () => show('start');
 $('bQuit').onclick = () => { if (mode === 'ute') saveHunt(); toStart(); };
 $('bHome').onclick = toStart;
 $('bAgain').onclick = () => { if (mode === 'ute') { toStart(); openUte(); } else startInne(); };
-$('bRehide').onclick = () => { if (mode === 'inne') { anya('Nå gjemmer vennene seg på nytt! Lukk øynene … tell til tre!'); busyUntil = performance.now() + 4500; setTimeout(placeInne, 400); } };
+$('bRehide').onclick = () => { if (mode === 'inne') { anya('Nå gjemmer vennene seg på nytt! Lukk øynene og tell til tre!', false, 'anya_gjem_igjen'); busyUntil = performance.now() + 4500; setTimeout(placeInne, 400); } };
 $('bShout').onclick = () => {
   if (!mode || foundN >= total) return;
   const c = chars.find(x => !x.userData.found); if (!c) return;
