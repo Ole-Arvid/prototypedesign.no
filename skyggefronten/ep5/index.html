@@ -62,6 +62,8 @@ nav.tabs button[aria-pressed=true]{color:var(--amber);box-shadow:inset 0 3px 0 v
 .enig-l small{color:#9a8a66;font-family:"Courier New",monospace;width:.8em;text-align:right}
 .enig-l b{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 1.05em "Courier New",monospace;color:#5a5240;background:radial-gradient(circle at 40% 35%,#3a3a3a,#111);border:2px solid #6b6b6b;box-shadow:inset 0 1px 3px #000}
 .enig-l b.pa{color:#2a1a00;background:radial-gradient(circle at 45% 40%,#fff6c8,#ffd65a 45%,#c98a12);border-color:#8a6a26;box-shadow:0 0 10px rgba(255,200,80,.65)}
+.enig-l b.pa{cursor:pointer;-webkit-tap-highlight-color:transparent}.enig-l b.pa:active{transform:scale(.9);box-shadow:0 0 18px rgba(255,220,120,.95)}
+.enig-red{display:flex;align-items:center;gap:8px;margin-top:10px;padding:6px 10px;background:#0c0c0c;border-radius:8px}.enig-red span{flex:1;font:700 1.1em "Courier New",monospace;color:#ffd65a;letter-spacing:.12em;min-height:1.3em;overflow-wrap:anywhere}.enig-red span:empty{color:#6b6b6b}.enig-red button{min-width:46px;height:40px;border-radius:8px;border:2px solid #6b6b6b;background:#222;color:#efe4c8;font:700 1.1em Georgia,serif}
 </style>
 </head>
 <body>
@@ -281,6 +283,11 @@ function vKode(main){
    <div class="enig"><div class="enig-top"><span class="enig-skrue"></span><span class="enig-navn">ENIGMA</span><span class="enig-skrue"></span></div><div class="enig-kropp"><label class="enig-rotor"><input id="ihelp" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="2" placeholder="A"></label><div id="ohelp" class="enig-lamper"></div></div></div>`;
   $('fbbc')&&($('fbbc').onsubmit=e=>{e.preventDefault();tx({type:'act',what:'solve',arg:$('ibbc').value})});
   const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';$('ihelp').onfocus=$('ihelp').onclick=e=>e.target.select();$('ihelp').oninput=e=>{const c=e.target.value.slice(-1).toUpperCase();e.target.value=c;const i=AB.indexOf(c);$('ohelp').innerHTML=[1,4,2,5,3,6].map(k=>`<div class="enig-l"><small>${k}</small><b class="${i<0?'':'pa'}">${i<0?'·':AB[(i-k+29)%29]}</b></div>`).join('')};
+  /* gule lamper = knapper: trykk skriver bokstaven inn i svaret */
+  $('ohelp').onclick=e=>{const b=e.target.closest('b.pa');const f=$('ibbc');if(!b||!f)return;f.value+=b.textContent;const r=$('ihelp');r.value='';r.dispatchEvent(new Event('input'));r.focus();vis()};
+  const vis=()=>{const f=$('ibbc'),o=$('enigsvar');if(o&&f){o.textContent=f.value||'Trykk en gul lampe';o.style.color=f.value?'':'#6b6b6b'}};
+  if($('ibbc')){const k=$('ohelp').parentElement;const d=document.createElement('div');d.className='enig-red';d.innerHTML='<span id="enigsvar"></span><button type="button" id="enigmel">␣</button><button type="button" id="enigvisk">⌫</button>';k.after(d);vis();
+   $('enigmel').onclick=()=>{$('ibbc').value+=' ';vis()};$('enigvisk').onclick=()=>{const f=$('ibbc');f.value=f.value.slice(0,-1);vis()};$('ibbc').addEventListener('input',vis)}
 }
 function vRegler(main){main.innerHTML=`<div class="card"><h3>Slik spiller dere</h3>
  <p><b>Målet:</b> Hent nøkkelen, uniformen og passersedelen fra dropboksene. Knekk BBC-meldingen for å finne ut hvor Sipo har flyttet arkivet. Samle alle tre delene der og redd arkivkassene før 05.00, når brenningen starter.</p>
