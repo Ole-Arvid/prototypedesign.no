@@ -407,7 +407,7 @@ FX.trikkTur=(fra,til)=>{try{const K=window.KART||{},n=K.nodes||{};if(!n[til])ret
  vei.forEach((k,i)=>{const siste=i===vei.length-1;if(film)t=siste?7300:900+i*Math.min(2600,5800/Math.max(1,vei.length-1));T.push(setTimeout(()=>{sm.textContent=siste?'Stopp':'Neste stopp';sb.textContent=n[k].n;
    if(siste&&lyd){FX.spillFil(FXB+'lyd/trikk/'+FX.slug(n[k].n)+'.mp3',1.1)}},t));t+=siste?0:2600});
  T.push(setTimeout(()=>{se.textContent=stem[0];se.classList.add('vis')},1600));if(vei.length>1)T.push(setTimeout(()=>{se.classList.remove('vis');setTimeout(()=>{se.textContent=stem[1];se.classList.add('vis')},900)},5200));
- const slutt=()=>{if(!fxTrikkAktiv)return;fxTrikkAktiv=false;T.forEach(clearTimeout);clearInterval(bT);removeEventListener('keydown',tast,true);d.classList.remove('on');
+ let ferdig=false;const slutt=()=>{if(ferdig)return;ferdig=true;fxTrikkAktiv=false;T.forEach(clearTimeout);clearInterval(bT);removeEventListener('keydown',tast,true);d.classList.remove('on');
   if(sfx)sfx.stopp(900);if(vid){try{vid.pause()}catch(e){}}
   setTimeout(()=>d.remove(),700);const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,ms])=>{setTimeout(()=>window.__fxFlash(o,ms),tt);tt+=Math.min(ms||4000,4500)})};
  const tast=e=>{if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){e.preventDefault();e.stopPropagation();slutt()}};addEventListener('keydown',tast,true);
@@ -523,7 +523,7 @@ FX.UTEFILM='https://cdn.aituber.app/49ed1b31-2073-4631-a1ba-6841392ed565/video-f
 #fxarrest .st.ned{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:.95}
 #fxarrest .tx{position:absolute;left:0;right:0;bottom:12vh;text-align:center;opacity:0;transition:opacity .8s;text-shadow:0 .3vw 1.2vw #000}#fxarrest .tx.vis{opacity:1}#fxarrest .tx b{display:block;font-size:4vw;font-weight:400}#fxarrest .tx small{font-size:1.8vw;color:#c9b79a;letter-spacing:.1em}`;document.head.appendChild(st)})();
 function fxBrak(){const c=fxCtx();if(!c||!(FX.lydPaa?FX.lydPaa():true))return;const t=c.currentTime;for(let k=0;k<2;k++){const b=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,4);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=900;g.gain.value=1.4;s.buffer=b;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t+k*.42)}fxTone(c,55,t,.6,.5,'sawtooth')}
-FX.arrestScene=(p)=>{try{if(document.getElementById('fxarrest'))return;
+FX.arrestScene=(p)=>{try{if(document.getElementById('fxarrest'))return;if(document.getElementById('fxtrikk')){setTimeout(()=>FX.arrestScene(p),2500);return}
  if(typeof window.flash==='function'&&!window.__fxFlash){window.__fxFlash=window.flash;window.flash=function(o,ms){if(fxTrikkAktiv){fxKo.push([o,ms]);return}return window.__fxFlash(o,ms)}}
  fxTrikkAktiv=true;const EPN=window.FX_EP||'ep1';const sted=String(EPN).startsWith('g')?'Politikammeret i Skien':'Møllergata 19';
  const d=document.createElement('div');d.id='fxarrest';d.innerHTML=(FX.ARRESTFILMER||[]).map(u=>`<video src="${u}" muted playsinline preload="auto"></video>`).join('')+`<div class="vig"></div><div class="st">ARRESTERT</div><div class="tx"><b>${(p.role||p.name||'Agenten')}</b><small>FØRT TIL ${sted.toUpperCase()}</small></div>`;
@@ -542,7 +542,7 @@ FX.arrestScene=(p)=>{try{if(document.getElementById('fxarrest'))return;
  if(nye.length&&!document.getElementById('fxtrikk'))FX.arrestScene(G.players[nye[0]])}catch(e){}},600)})();
 
 /* ===== Korte fengselsklipp: Fange nr. 24 og cella ===== */
-FX.klipp=(url,tittel,under,ms)=>{try{if(!url||document.getElementById('fxklipp')||document.getElementById('fxarrest'))return;
+FX.klipp=(url,tittel,under,ms)=>{try{if(!url||document.getElementById('fxklipp')||document.getElementById('fxarrest'))return;if(document.getElementById('fxtrikk')||document.getElementById('fxseier')){setTimeout(()=>FX.klipp(url,tittel,under,ms),2500);return}
  if(typeof window.flash==='function'&&!window.__fxFlash){window.__fxFlash=window.flash;window.flash=function(o,m){if(fxTrikkAktiv){fxKo.push([o,m]);return}return window.__fxFlash(o,m)}}
  fxTrikkAktiv=true;const d=document.createElement('div');d.id='fxarrest';d.dataset.klipp='1';
  d.innerHTML=`<video src="${url}" muted playsinline preload="auto" class="vis"></video><div class="vig"></div><div class="tx vis"><b>${tittel||''}</b><small>${under||''}</small></div>`;
@@ -697,3 +697,8 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  };
 
 })();
+
+/* ===== Vaktbikkje: ingen filmoverlegg får henge (trikk, arrestasjon, klipp) ===== */
+(function(){const sett={};setInterval(()=>{['fxtrikk','fxarrest','fxvis2'].forEach(id=>{const e=document.getElementById(id);if(!e){delete sett[id];return}sett[id]=sett[id]||Date.now();
+ if(Date.now()-sett[id]>(id==='fxtrikk'?22000:16000)){try{e.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(x){}})}catch(x){}e.remove();delete sett[id];fxTrikkAktiv=false;
+  try{const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,ms])=>{setTimeout(()=>window.__fxFlash&&window.__fxFlash(o,ms),tt);tt+=Math.min(ms||4000,4500)})}catch(x){}}})},2000)})();
