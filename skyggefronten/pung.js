@@ -279,7 +279,8 @@
   const T24 = 'sf-nr24-tillit';
   const t24Les = () => { try { return Math.min(5, +localStorage.getItem(T24) || 0); } catch (e) { return 0; } };
   const t24Skriv = n => { try { if (n > t24Les()) localStorage.setItem(T24, String(n)); } catch (e) {} };
-  const d6 = () => 1 + Math.floor(Math.random() * 6);
+  /* bruker spillets terning (SF.d6) så kastene i cella også kastes på mobilen og ruller på TV-en (CL-23.12.26-97) */
+  const d6 = () => (window.SF && typeof SF.d6 === 'function' ? SF.d6() : 1 + Math.floor(Math.random() * 6));
   const nodeNavn = k => { try { return ((window.KART||{}).nodes && KART.nodes[k] && KART.nodes[k].n) || k; } catch (e) { return k; } };
   function fengselData(G, p) {
     if (!p.fengsel) p.fengsel = { nr: 14 + Object.values(G.players || {}).filter(q => q.fengsel).length, sist: 0, tillit: Math.min(2, t24Les()), bonus: 0, straff: 0, siste: null, logg: [] };

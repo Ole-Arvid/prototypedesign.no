@@ -705,19 +705,19 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
 
 /* ===== Lesetid for beskjeder på TV-en =====
    Korte beskjeder står minst 4,5 s og lenger jo flere ord (ca. 180 ord i minuttet + 3 s).
-   Lange beskjeder (over 20 ord) står i lesetiden (minst 10 s) og lukker seg selv. OK, Enter eller et trykk hvor som helst på TV-en lukker dem når 10 s er gått.
+   Lange beskjeder (over 20 ord) står i lesetiden (minst 10 s) og lukker seg selv. Knappen «Lukk ✕» på skjermen lukker med en gang; Enter eller et klikk hvor som helst lukker når 10 s er gått.
    Beskjeder som kommer mens en lang står, venter i kø. */
 (function(){
  const ord=o=>String((o&&o.h||'')+' '+(o&&o.p||'')).trim().split(/\s+/).filter(Boolean).length;
  let aktiv=null,ko=[];
- const st=document.createElement('style');st.textContent=`#fxles{position:absolute;left:50%;transform:translateX(-50%);bottom:9%;width:min(520px,60%);background:rgba(10,15,20,.85);padding:.5em .9em;border-radius:.5em;font:15px Georgia,serif;color:#c9b79a;display:flex;align-items:center;gap:.7em}#fxles i{flex:1;height:4px;background:rgba(232,161,58,.25);border-radius:2px;overflow:hidden}#fxles i b{display:block;height:100%;width:0;background:#e8a13a;transition:width linear}`;document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent=`#fxles{position:absolute;left:50%;transform:translateX(-50%);bottom:9%;width:min(520px,60%);background:rgba(10,15,20,.85);padding:.5em .9em;border-radius:.5em;font:15px Georgia,serif;color:#c9b79a;display:flex;align-items:center;gap:.7em;pointer-events:auto}#fxles button{pointer-events:auto;cursor:pointer;font:700 16px Georgia,serif;padding:.35em 1.1em;border-radius:.4em;border:2px solid #e8a13a;background:#e8a13a;color:#1b1308}#fxles button:hover{background:#f2b75a}#fxles i{flex:1;height:4px;background:rgba(232,161,58,.25);border-radius:2px;overflow:hidden}#fxles i b{display:block;height:100%;width:0;background:#e8a13a;transition:width linear}`;document.head.appendChild(st);
  const lukk=()=>{if(!aktiv)return;const a=aktiv;aktiv=null;clearTimeout(a.t);const fl=document.getElementById('fxles');if(fl)fl.remove();const ov=document.getElementById('ov');if(ov)ov.classList.remove('on');
   if(ko.length){const [o,ms]=ko.shift();setTimeout(()=>window.flash(o,ms),450)}};
  const prov=()=>{if(aktiv&&aktiv.ferdig&&Date.now()-aktiv.start>=10000)lukk()};
  const vis=(org,o,ms)=>{const n=ord(o),les=3000+n*330;
   if(n>20){org(o,1e9);aktiv={start:Date.now(),ferdig:false,t:null};
-   const gml=document.getElementById('fxles');if(gml)gml.remove();const box=document.getElementById('ov');if(box){const d=document.createElement('div');d.id='fxles';const tot=Math.max(10000,les);d.innerHTML='<i><b></b></i><span>Lukkes selv om '+Math.round(tot/1000)+' s · OK = lukk</span>';box.appendChild(d);requestAnimationFrame(()=>{const b=d.querySelector('b');b.style.transitionDuration=tot+'ms';b.style.width='100%'})}
-   const a=aktiv;a.t=setTimeout(()=>{if(aktiv===a){a.ti=true;const s=document.querySelector('#fxles span');if(s)s.textContent='OK eller trykk på skjermen lukker';prov()}},10000);
+   const gml=document.getElementById('fxles');if(gml)gml.remove();const box=document.getElementById('ov');if(box){const d=document.createElement('div');d.id='fxles';const tot=Math.max(10000,les);d.innerHTML='<i><b></b></i><span>Lukkes selv om '+Math.round(tot/1000)+' s</span><button type="button" id="fxlukk">Lukk ✕</button>';box.appendChild(d);d.querySelector('button').onclick=e=>{e.stopPropagation();lukk()};requestAnimationFrame(()=>{const b=d.querySelector('b');b.style.transitionDuration=tot+'ms';b.style.width='100%'})}
+   const a=aktiv;a.t=setTimeout(()=>{if(aktiv===a){a.ti=true;const s=document.querySelector('#fxles span');if(s)s.textContent='Lukk-knappen, Enter eller et klikk lukker';prov()}},10000);
    /* lukker seg selv når lesetiden er ute (minst 10 s) – ingen beskjed skal henge */
    setTimeout(()=>{if(aktiv===a)lukk()},Math.max(10000,les));
   }else{org(o,Math.max(ms||4500,les,4500))}};
