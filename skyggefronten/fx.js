@@ -702,3 +702,29 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
 (function(){const sett={};setInterval(()=>{['fxtrikk','fxarrest','fxvis2'].forEach(id=>{const e=document.getElementById(id);if(!e){delete sett[id];return}sett[id]=sett[id]||Date.now();
  if(Date.now()-sett[id]>(id==='fxtrikk'?22000:16000)){try{e.querySelectorAll('video').forEach(v=>{try{v.pause()}catch(x){}})}catch(x){}e.remove();delete sett[id];fxTrikkAktiv=false;
   try{const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,ms])=>{setTimeout(()=>window.__fxFlash&&window.__fxFlash(o,ms),tt);tt+=Math.min(ms||4000,4500)})}catch(x){}}})},2000)})();
+
+/* ===== Lesetid for beskjeder på TV-en =====
+   Korte beskjeder står minst 4,5 s og lenger jo flere ord (ca. 180 ord i minuttet + 3 s).
+   Lange beskjeder (over 20 ord) står til noen trykker OK eller «Til agentfasen» – men alltid minst 10 s.
+   Beskjeder som kommer mens en lang står, venter i kø. */
+(function(){
+ const ord=o=>String((o&&o.h||'')+' '+(o&&o.p||'')).trim().split(/\s+/).filter(Boolean).length;
+ let aktiv=null,ko=[];
+ const st=document.createElement('style');st.textContent=`#fxles{position:absolute;left:50%;transform:translateX(-50%);bottom:9%;width:min(520px,60%);background:rgba(10,15,20,.85);padding:.5em .9em;border-radius:.5em;font:15px Georgia,serif;color:#c9b79a;display:flex;align-items:center;gap:.7em}#fxles i{flex:1;height:4px;background:rgba(232,161,58,.25);border-radius:2px;overflow:hidden}#fxles i b{display:block;height:100%;width:0;background:#e8a13a;transition:width linear}`;document.head.appendChild(st);
+ const lukk=()=>{if(!aktiv)return;const a=aktiv;aktiv=null;clearTimeout(a.t);const fl=document.getElementById('fxles');if(fl)fl.remove();const ov=document.getElementById('ov');if(ov)ov.classList.remove('on');
+  if(ko.length){const [o,ms]=ko.shift();setTimeout(()=>window.flash(o,ms),450)}};
+ const prov=()=>{if(aktiv&&aktiv.ferdig&&Date.now()-aktiv.start>=10000)lukk()};
+ const vis=(org,o,ms)=>{const n=ord(o),les=3000+n*330;
+  if(n>20){org(o,1e9);aktiv={start:Date.now(),ferdig:false,t:null};
+   const gml=document.getElementById('fxles');if(gml)gml.remove();const box=document.getElementById('ov');if(box){const d=document.createElement('div');d.id='fxles';d.innerHTML='<i><b></b></i><span>OK = lukk (står minst 10 s)</span>';box.appendChild(d);requestAnimationFrame(()=>{const b=d.querySelector('b');b.style.transitionDuration='10s';b.style.width='100%'})}
+   const a=aktiv;a.t=setTimeout(()=>{if(aktiv===a){a.ti=true;const s=document.querySelector('#fxles span');if(s)s.textContent='Trykk OK eller «Til agentfasen» for å lukke';prov()}},10000);
+   /* står uansett ikke lenger enn lesetid × 3 hvis ingen trykker – men minst 45 s */
+   setTimeout(()=>{if(aktiv===a)lukk()},Math.max(45000,les*3));
+  }else{org(o,Math.max(ms||4500,les,4500))}};
+ const lag=org=>{if(org&&org.__les)return org;const ny=function(o,ms){if(aktiv){ko.push([o,ms]);return}return vis(org,o,ms)};ny.__les=true;return ny};
+ /* kobles inn før terning-broen (FXK), så også beskjeder fra spillernes trekk får lesetid */
+ if(window.FXK&&FXK.koble&&!FXK.koble.__les){const kk=FXK.koble;FXK.koble=function(api){try{const f=api.hent('flash');if(typeof f==='function')api.sett('flash',lag(f))}catch(e){}return kk.apply(this,arguments)};FXK.koble.__les=true}
+ const inst=()=>{if(typeof window.flash!=='function')return setTimeout(inst,500);if(window.flash.__les)return;window.flash=lag(window.flash)};inst();
+ addEventListener('keydown',e=>{if(!aktiv)return;if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){aktiv.ferdig=true;if(Date.now()-aktiv.start<10000){const s=document.querySelector('#fxles span');if(s)s.textContent='Lukkes når 10 s er gått …'}prov();if(Date.now()-aktiv.start<10000){const a=aktiv;setTimeout(()=>{if(aktiv===a)lukk()},10000-(Date.now()-a.start))}}},true);
+ addEventListener('click',e=>{if(!aktiv)return;const t=e.target&&e.target.closest&&e.target.closest('#bnext,#ov');if(!t)return;aktiv.ferdig=true;const a=aktiv;const rest=10000-(Date.now()-a.start);if(rest<=0)lukk();else setTimeout(()=>{if(aktiv===a)lukk()},rest)},true);
+})();
