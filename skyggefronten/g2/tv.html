@@ -247,8 +247,9 @@ function kontroll(id,zone,why,limit){
   p.avhor=true;flash({who:'Kontrollpost',h:`Halt! ${p.role} blir stanset`,die:r,p:`${why?why+'. ':''}Avhøret skjer på mobilen.`},6000);
   send(id,{type:'avhor',r,why:why||''});
 }
-function avhorRes(id,ok){
+function avhorRes(id,ok,hard){
   const p=P(id);if(!p||!p.avhor)return;p.avhor=false;
+  if(hard&&!ok){arrest(id,'røpet seg i avhøret');try{save()}catch(e){}pushAll();return}
   if(ok){log(`${p.role} bløffet seg forbi vakten.`);flash({who:'Kontrollpost',h:'Sluppet videre',p:`${p.role} får papirene tilbake.`},4000);pushAll();return}
   const r=d6();
   if(r>=4){setAlarm(G.alarm+1,`${p.role} rev seg løs`);flash({who:'Kontrollpost',h:'Flukt!',die:r,p:`${p.role} river seg løs og forsvinner i mørket. Alarm +1.`},5000);send(id,{type:'roll',r,h:'Du slapp unna',p:'Alarmen stiger med 1.'})}
@@ -577,7 +578,7 @@ function onMsg(id,m){
   if(m.type==='next')return nextPhase();
   if(m.type==='move'){bonus(id);const r=move(id,m.to,m.via);bonus(id);return r}
   if(m.type==='act'){bonus(id);const r=act(id,m.what,m.arg);bonus(id);return r}
-  if(m.type==='avhorRes')return avhorRes(id,!!m.ok);
+  if(m.type==='avhorRes')return avhorRes(id,!!m.ok,!!m.hard);
   if(m.type==='card')return drawCard(id);
   if(m.type==='tv'){const who=String(m.bot||'');const t=String(m.tekst||'').slice(0,160);
     if((m.hva==='sted'||m.hva==='scene')&&m.sted){const q=String(m.sted).toLowerCase();const k=Object.keys(K.nodes).find(k=>K.nodes[k].n.toLowerCase()===q||K.nodes[k].n.toLowerCase().startsWith(q))||(/elv/.test(q)?'FER':/herøya|fabrikk/.test(q)?'HER':/kirke/.test(q)?'KIR':null);if(k)zoom(k)}
