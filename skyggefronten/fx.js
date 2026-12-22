@@ -558,3 +558,84 @@ FX.klipp=(url,tittel,under,ms)=>{try{if(!url||document.getElementById('fxklipp')
   else if(/kom seg ut av/.test(s)&&FX.UTEFILM){FX.klipp(FX.UTEFILM,'Ute igjen','PORTEN GÅR OPP',6500)}
   else if(/røpet seg|hørte vaktskiftet/.test(s)&&FX.MORSEFILM&&!vist.m){vist.m=1;FX.klipp(FX.MORSEFILM,'Bank i veggen','TIPS FRA INNSIDEN',6000)}}
 }catch(e){}},900)})();
+
+/* ===== Fengsler og fangeleirer på brettet + «Symboler»-meny (felles for alle episoder) =====
+   Kilder: lokalhistoriewiki «Fengsler og fangeleire under andre verdenskrig» (Etterstad, Grini, Akershus, Møllergata 19),
+   Porsgrunn bibliotek «Den utenlandske arbeidskraft på Nordisk Lettmetall» (Lager Franken, Hovenga), norvegica.com (krigsfangeleir på Herøya). */
+FX.MERKE.fengsel='<circle r="17" fill="#1b1f24" stroke="#c9b79a" stroke-width="3"/><rect x="-9" y="-9" width="18" height="18" fill="#3a2f22" stroke="#c9b79a" stroke-width="1.5"/><path d="M-4.5 -9V9M0 -9V9M4.5 -9V9" stroke="#efe4c8" stroke-width="2"/>';
+FX.MERKE.krigsfanger='<circle r="17" fill="#1b1f24" stroke="#b3322a" stroke-width="3"/><path d="M-11 9V-2M11 9V-2M-11 1H11M-11 6H11" stroke="#c9b79a" stroke-width="1.6"/><path d="M-9 1l2 -2M-4 1l2 -2M1 1l2 -2M6 1l2 -2M-9 6l2 -2M-4 6l2 -2M1 6l2 -2M6 6l2 -2" stroke="#efe4c8" stroke-width="1.2"/><path d="M-3 -2V-11H3V-2" fill="#5a4a36" stroke="#efe4c8" stroke-width="1.3"/><path d="M-5 -11H5L0 -15Z" fill="#efe4c8"/>';
+FX.FANGER={
+ ep1:{noder:[['MOL','fengsel'],['AKH','fengsel']],kant:[{t:'krigsfanger',n:'Etterstad',u:'sovjetiske krigsfanger 1942–45',km:3,x:1555,y:735,a:0},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180}]},
+ ep4:{noder:[['MOL','fengsel'],['AKH','fengsel']],kant:[{t:'krigsfanger',n:'Etterstad',u:'sovjetiske krigsfanger 1942–45',km:3,x:1555,y:700,a:0},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180}]},
+ ep5:{noder:[['MOL','fengsel'],['AKH','fengsel']],kant:[{t:'krigsfanger',n:'Etterstad',u:'sovjetiske krigsfanger 1942–45',km:3,x:1555,y:735,a:0},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180}]},
+ ep2:{noder:[['ETT','krigsfanger']],kant:[{t:'fengsel',n:'Møllergata 19',u:'politiets fengsel',km:1,x:45,y:250,a:180},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:11,x:45,y:780,a:180}]},
+ ep3:{noder:[['ETT','krigsfanger']],kant:[{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:14,x:45,y:560,a:180}]},
+ g1:{noder:[['POL','fengsel']],kant:[]},
+ g2:{noder:[['POL','fengsel'],['HER','krigsfanger'],['ROL','krigsfanger']],kant:[]},
+ g3:{noder:[['POL','fengsel']],kant:[{t:'krigsfanger',n:'Herøya og Lager Franken',u:'krigsfanger og tvangsarbeidere',km:9,x:1290,y:985,a:95,ned:1}]}
+};
+FX.FANGENAVN={ROL:'Lager Franken (Hovenga)',HER:'Krigsfangeleir på Herøya',ETT:'Etterstad krigsfangeleir'};
+(function(){
+ const eld=fxSamleMerker;
+ fxSamleMerker=function(G){const ut=eld(G);try{const f=FX.FANGER[window.FX_EP||'ep1'];const n=(window.KART||{}).nodes||{};if(f&&G.started)f.noder.forEach(([k,t])=>{if(n[k])ut.push({type:t,k,varig:true})})}catch(e){}return ut};
+ const over=FX.over;
+ FX.over=(G,K)=>{let s=over(G,K);try{const f=FX.FANGER[window.FX_EP||'ep1'];if(!f||!G.started)return s;
+  f.kant.forEach(l=>{const rad=l.a*Math.PI/180,ax=Math.cos(rad),ay=Math.sin(rad);const opp=ay>.5&&!l.ned,y1=opp?l.y-72:l.y+66,y2=opp?l.y-48:l.y+96;
+   s+=`<g transform="translate(${l.x} ${l.y})"><path d="M${(ax*40).toFixed(0)} ${(ay*40).toFixed(0)} l${(ax*-14-ay*8).toFixed(0)} ${(ay*-14+ax*8).toFixed(0)} m${(ay*16).toFixed(0)} ${(-ax*16).toFixed(0)} l${(ax*14-ay*8).toFixed(0)} ${(ay*14+ax*8).toFixed(0)}" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><g transform="scale(2)">${FX.MERKE[l.t]}</g></g>`+
+    `<text x="${Math.min(1520,Math.max(80,l.x))}" y="${y1}" text-anchor="${l.x<200?'start':l.x>1400?'end':'middle'}" font-family="Georgia" font-size="27" font-weight="700" fill="#f3ead2" stroke="#121a22" stroke-width="7" paint-order="stroke">${l.n}</text>`+
+    `<text x="${Math.min(1520,Math.max(80,l.x))}" y="${y2}" text-anchor="${l.x<200?'start':l.x>1400?'end':'middle'}" font-family="Georgia" font-size="20" fill="#e8dcc0" stroke="#121a22" stroke-width="4" paint-order="stroke">${l.u} · ca. ${l.km} km</text>`});
+ }catch(e){}return s};
+})();
+
+/* «Symboler»-meny: forklarer alle ikoner og symboler på brettet */
+FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(window.__G&&__G())||{};const ikon=(inn,vb='-26 -26 52 52')=>`<svg viewBox="${vb}" width="2.4em" height="2.4em">${inn}</svg>`;
+ const rader=[];const grp=t=>rader.push(`<h4>${t}</h4>`);const rad=(i,t,f)=>rader.push(`<div class="sr">${i}<div><b>${t}</b>${f?`<br><span>${f}</span>`:''}</div></div>`);
+ const gr=ep.startsWith('g');
+ grp('Steder på kartet');
+ rad(ikon('<circle r="20" fill="#b3322a" stroke="#0a0f14" stroke-width="3"/>'),'Rød sone','Tysk kontroll. Du stoppes på terning 1–3 og må gjennom avhør.');
+ rad(ikon('<circle r="20" fill="#e8a13a" stroke="#0a0f14" stroke-width="3"/>'),'Gul sone','Kontroll på 1–2 (på 1–3 når alarmen er 3 eller mer).');
+ rad(ikon('<circle r="20" fill="#55765a" stroke="#0a0f14" stroke-width="3"/>'),'Grønn sone','Rolig område. Kontroll bare på 1.');
+ rad(ikon('<g transform="rotate(-8)"><rect x="-24" y="-9" width="48" height="18" fill="none" stroke="#b3322a" stroke-width="3"/><text x="0" y="5" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="10" fill="#b3322a">KONTROLLE</text></g>'),'KONTROLLE-stempel','Står ved alle røde soner. Blir tydeligere jo høyere alarmen er.');
+ rad(ikon('<rect x="-17" y="-17" width="34" height="34" fill="rgba(232,161,58,.18)" stroke="#e8a13a" stroke-width="3" stroke-dasharray="7 4" transform="rotate(45)"/><rect x="-9" y="-6" width="18" height="12" rx="1.5" fill="#e8a13a" stroke="#0a0f14" stroke-width="2"/>'),'Dropboks','Her ligger en del, rasjoneringsmerker eller en beskjed. Stiplet grå når den er tømt.');
+ grp('Brikker');
+ rad(ikon('<circle r="17" fill="#efe4c8" stroke="#0a0f14" stroke-width="4"/><text y="7" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">S</text>'),'Agent (spiller)','Forbokstaven i rollen.');
+ rad(ikon('<circle r="17" fill="#efe4c8" stroke="#e8a13a" stroke-width="4"/><text y="7" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">S</text>'),'Oransje kant','Agenten bærer en del av oppdraget.');
+ rad(ikon('<circle r="17" fill="#555" stroke="#0a0f14" stroke-width="4"/><text y="7" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">S</text>'),'Grå brikke','Agenten er arrestert og sitter i cella.');
+ rad(ikon('<g transform="scale(.62)"><ellipse cx="0" cy="-6" rx="42" ry="30" fill="#b3322a" opacity=".45"/><circle cx="-8" cy="-31" r="7" fill="none" stroke="#efe4c8" stroke-width="2.6"/><path d="M-32 8 L-32 -12 Q-32 -16 -28 -16 L10 -16 Q14 -16 16 -12 L22 -4 L30 -2 Q33 -1 33 3 L33 8 Z" fill="#111" stroke="#efe4c8" stroke-width="1.6"/><circle cx="-19" cy="9" r="7.5" fill="#111" stroke="#efe4c8" stroke-width="1.6"/><circle cx="20" cy="9" r="7.5" fill="#111" stroke="#efe4c8" stroke-width="1.6"/></g>'),'Peilebilen','Leter etter radiosendere. Unngå å sende når den er nær.');
+ grp('Tips og hendelser');
+ [[3,'Vakthold – sterkt','Rødt omriss: mange vakter.'],[2,'Vakthold – middels','Gult omriss.'],[1,'Vakthold – svakt','Grønt omriss. Vises bare når dere har fått tips.']].forEach(([a,t,f])=>rad(ikon(`<rect x="-16" y="-24" width="32" height="48" rx="7" fill="rgba(10,15,20,.8)" stroke="${FX.VAKTFARGE[a]}" stroke-width="2.5"/><g transform="translate(0 2) scale(.9)">${FX.VAKT.replace('KANT',FX.VAKTFARGE[a])}</g>`),t,f));
+ rad(ikon(FX.MERKE.felle),'Felle','Noen har gått i en felle her denne runden.');
+ rad(ikon(FX.MERKE.razzia),'Razzia','Tyskerne gjennomsøker stedet denne runden.');
+ const ruter=FX.RUTER.filter(x=>Array.isArray(K[x[0]])&&K[x[0]].length);const nv=FX.RUTENAVN[ep]||{};
+ if(ruter.length){grp('Veier og ruter');ruter.forEach(x=>rad(`<svg viewBox="0 0 40 16" width="2.4em" height="1em" preserveAspectRatio="none">${x[2]}</svg>`,nv[x[0]]||x[1],''))}
+ rad(`<svg viewBox="0 0 40 16" width="2.4em" height="1em"><polyline points="2,12 14,4 26,10 38,3" fill="none" stroke="#e8a13a" stroke-width="3"/></svg>`,'Farget strek','Sporet hver agent har gått i kveld.');
+ grp('Fengsler og fangeleirer');
+ rad(ikon(FX.MERKE.fengsel),'Fengsel',gr?'Politikammeret i Skien. Hit føres arresterte agenter.':'Møllergata 19, Akershus festning og Grini. Hit føres arresterte nordmenn.');
+ rad(ikon(FX.MERKE.krigsfanger),'Krigsfangeleir / tvangsarbeid',gr?'Herøya og Lager Franken på Hovenga i Porsgrunn: sovjetiske krigsfanger og utenlandske tvangsarbeidere for Nordisk Lettmetall.':'Etterstad: leir for sovjetiske krigsfanger 1942–45.');
+ rad(ikon('<path d="M-6 -10 L8 0 L-6 10" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round"/>'),'Pil ved kanten','Stedet ligger utenfor kartet. Pila viser retning, og avstanden står under.');
+ if(Array.isArray(K.leirer)&&K.leirer.length)rad(ikon('<path d="M-18 12 L0 -12 L18 12 Z" fill="#6b7a4a" stroke="#1d2414" stroke-width="2"/><g transform="translate(0 -20) scale(.7)"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></g>'),'Skogsleir','Gutta på skauen, mai–juli 1944. Stiplet ring: usikkert sted.');
+ if(Array.isArray(K.luftvern)&&K.luftvern.length)rad(ikon('<circle r="20" fill="#b3322a" opacity=".2" stroke="#b3322a" stroke-width="2.5"/><path d="M-12 8 L12 8 M-8 12 L8 4 M-8 4 L8 12" stroke="#2a2d2a" stroke-width="3"/><path d="M0 4 L12 -14" stroke="#5b6150" stroke-width="4"/>'),'Luftvern','Tysk luftvernstilling. Grå og stiplet: ute av drift.');
+ grp('Folk og ting i oppdraget');
+ [['familie','Familie','Flyktninger dere skal hjelpe.'],['los','Los / kontakt','Viser vei over grensen eller sjøen.'],['hund','Sporhund','Tyskernes hunder. Elv og bekk skjuler sporet.'],['tog','Tog','Godstoget i oppdraget.']].forEach(([k,t,f])=>rad(`<svg viewBox="-28 -28 56 56" width="2.4em" height="2.4em">${FX.ikon(k,0,0)}</svg>`,t,f+' Vises bare i episodene der de er med.'));
+ if(ep!=='g1')rad(ikon('<circle r="18" fill="#3a0f0c" stroke="#d9a441" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="17" fill="#f2e6c9">K</text>'),'Kolja','Rømt russisk krigsfange. Gjemmestedet står i loggen og i pungen på mobilen.');
+ return rader.join('')};
+(function(){
+ const st=document.createElement('style');st.textContent=`#fxsymb{position:absolute;top:12px;right:14px;z-index:42;background:rgba(10,15,20,.86);color:#efe4c8;border:2px solid #e8a13a;border-radius:.5em;padding:.35em .8em;font:bold 16px Georgia,serif;cursor:pointer}
+#fxsymb:focus{outline:3px solid #efe4c8}#fxsymp{position:absolute;top:56px;right:14px;z-index:43;width:min(560px,46%);max-height:76%;overflow:auto;background:rgba(14,20,26,.97);border:2px solid #e8a13a;border-radius:.6em;padding:.6em 1em 1em;color:#efe4c8;font:16px/1.3 Georgia,serif;display:none;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#fxsymp.on{display:block}#fxsymp h4{font-family:"Special Elite","Courier New",monospace;color:#e8a13a;letter-spacing:.08em;margin:.9em 0 .3em;font-size:1em;text-transform:uppercase}#fxsymp .sr{display:flex;align-items:center;gap:.8em;padding:.25em 0;border-bottom:1px solid rgba(232,161,58,.15)}#fxsymp .sr>svg{flex:0 0 auto}#fxsymp .sr span{color:#c9b79a;font-size:.9em}#fxsymp .hint{font-size:.8em;color:#c9b79a;margin:0 0 .3em}`;document.head.appendChild(st);
+ const lag=()=>{const map=document.getElementById('map');if(!map)return setTimeout(lag,600);const p=map.parentElement;if(getComputedStyle(p).position==='static')p.style.position='relative';
+  if(document.getElementById('fxsymb'))return;
+  const b=document.createElement('button');b.id='fxsymb';b.textContent='ⓘ Symboler ▾';p.appendChild(b);
+  const d=document.createElement('div');d.id='fxsymp';p.appendChild(d);
+  const apne=()=>{d.innerHTML='<p class="hint">Pil opp/ned blar · OK eller Tilbake lukker · tast I</p>'+FX.symboler();d.classList.add('on');b.textContent='ⓘ Symboler ▴';d.scrollTop=0};
+  const lukk=()=>{d.classList.remove('on');b.textContent='ⓘ Symboler ▾'};
+  const plasser=()=>{try{const m=map.getBoundingClientRect(),q=p.getBoundingClientRect();if(!m.width)return;b.style.right=Math.round(q.right-m.right+14)+'px';b.style.top=Math.round(m.top-q.top+12)+'px';d.style.right=b.style.right;d.style.top=Math.round(m.top-q.top+12+b.offsetHeight+6)+'px';d.style.width=Math.round(Math.min(600,m.width*.62))+'px';d.style.maxHeight=Math.round(m.height-b.offsetHeight-40)+'px';const f=Math.max(13,Math.min(18,m.width/62));d.style.fontSize=f+'px';b.style.fontSize=f+'px'}catch(e){}};
+  plasser();setInterval(plasser,1000);addEventListener('resize',plasser);
+  FX.symbolerVis=()=>d.classList.contains('on')?lukk():apne();
+  b.onclick=e=>{e.stopPropagation();FX.symbolerVis()};
+  addEventListener('keydown',e=>{const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;
+   if(d.classList.contains('on')){if(e.key==='ArrowDown'){d.scrollBy({top:d.clientHeight*.6,behavior:'smooth'})}else if(e.key==='ArrowUp'){d.scrollBy({top:-d.clientHeight*.6,behavior:'smooth'})}else if(['Escape','Backspace','Enter','i','I'].includes(e.key)||e.keyCode===10009){lukk()}else return;e.preventDefault();e.stopPropagation();return}
+   if(e.key==='i'||e.key==='I'){apne();e.preventDefault()}},true);
+  /* også i ☰ Meny, så fjernkontrollen når den */
+  const iMeny=()=>{const L=document.getElementById('fxmenyl');if(!L)return setTimeout(iMeny,800);if(document.getElementById('fxsymm'))return;const m=document.createElement('button');m.id='fxsymm';m.textContent='ⓘ Symboler og ikoner';m.onclick=()=>setTimeout(apne,80);L.insertBefore(m,L.firstChild)};iMeny();
+ };lag()})();
