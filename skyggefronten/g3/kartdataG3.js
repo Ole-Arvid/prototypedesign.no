@@ -20,6 +20,7 @@ window.KART={"nodes":{
 "SNI":{"n":"Snipetorp","x":1402,"y":851,"z":"g","m":"Mulig trygt hus"},
 "BRG":{"n":"Bryggevannet","x":1048,"y":957,"z":"g","m":""},
 "FAL":{"n":"Falkum","x":95,"y":602,"z":"g","m":""}},
+"leirer":[{"n": "Luksefjell", "km": 17, "x": 985, "y": 200, "a": -69, "s": "Lille-Økter og Henningsdalen"}, {"n": "Siljan", "km": 11, "x": 1515, "y": 379, "a": -23}, {"n": "Skifjell", "km": 6, "x": 1515, "y": 690, "a": 6}, {"n": "Melum", "km": 11, "x": 78, "y": 380, "a": -173}, {"n": "Kilebygda", "km": 14, "x": 78, "y": 990, "a": 166}, {"n": "Bamble", "km": 22, "x": 470, "y": 990, "a": 128, "u": true}],
 "vitner":{"LUN":"g21","KLO":"g22","GJE":"g23"},
 "drops":["KLO","BRE","KAP","LUN","SOL","SNI","FAL"],
 "gate":[["KIR","FES"],["KIR","STA"],["KIR","FAL"],["FES","TOR"],["FES","POL"],["TOR","POL"],["TOR","RAD"],["POL","TEL"],["POL","RAD"],["RAD","HOY"],["TEL","HOY"],["TEL","BRE"],["HOY","SNI"],["BRE","SNI"],["STA","GJE"],["SNI","KAP"],["HOY","BRG"],["BRG","KAP"],["TOR","LUN"],["LUN","SOL"],["LUN","FAL"],["DAM","KLO"],["SOL","FAL"],["STA","TEL"]],

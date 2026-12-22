@@ -472,6 +472,14 @@ function mapSvg(){
     if(G.solved&&k===G.safe)s+=`<circle cx="${v.x}" cy="${v.y}" r="46" fill="none" stroke="#efe4c8" stroke-width="4"><animate attributeName="r" values="40;54;40" dur="2.5s" repeatCount="indefinite"/></circle>`;
     s+=`<circle cx="${v.x}" cy="${v.y}" r="27" fill="${col[v.z]}" stroke="#0a0f14" stroke-width="3"/><text x="${v.x}" y="${v.y-40}" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="28" fill="#efe4c8" stroke="#121a22" stroke-width="7" paint-order="stroke">${esc(v.n)}</text>`;
   }
+  /* skogsleirer for gutta på skauen, mai–juli 1944 (Birkenes: Milorg i D 17, s. 174). Ligger utenfor bykartet: ikonet står ved kanten i riktig retning, med avstand fra Torget. */
+  (K.leirer||[]).forEach(l=>{const rad=l.a*Math.PI/180,ax=Math.cos(rad),ay=Math.sin(rad);
+    s+=`<g transform="translate(${l.x} ${l.y})"><path d="M${(ax*44).toFixed(0)} ${(ay*44).toFixed(0)} l${(ax*-14-ay*8).toFixed(0)} ${(ay*-14+ax*8).toFixed(0)} m${(ay*16).toFixed(0)} ${(-ax*16).toFixed(0)} l${(ax*14-ay*8).toFixed(0)} ${(ay*14+ax*8).toFixed(0)}" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`+
+    `<circle r="34" fill="#1f3a28" opacity=".55" stroke="#e8dcc0" stroke-width="2" stroke-dasharray="${l.u?'4 5':'0'}"/>`+
+    `<path d="M-24 16 L0 -16 L24 16 Z" fill="#6b7a4a" stroke="#1d2414" stroke-width="2" stroke-linejoin="round"/><path d="M0 -16 L0 16 M-6 16 L0 4 L6 16" stroke="#1d2414" stroke-width="2" fill="#2b3320"/>`+
+    `<path d="M0 -16 L0 -34" stroke="#d8cfb8" stroke-width="2"/><g transform="translate(0 -34)"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></g></g>`+
+    `<text x="${l.x}" y="${l.y+54}" text-anchor="middle" font-size="20" font-weight="700" fill="#f3ead2" stroke="#121a22" stroke-width="5" paint-order="stroke">${l.n}${l.u?' (sted usikkert)':''}</text>`+
+    `<text x="${l.x}" y="${l.y+74}" text-anchor="middle" font-size="16" fill="#e8dcc0" stroke="#121a22" stroke-width="4" paint-order="stroke">leir · ca. ${l.km} km</text>`});
   /* luftvernstillinger (kilder: Porsgrunn kommune, Norsk Tidend 7.8.1943). Ikonene dekker ikke stedsnavn. */
   /* luftvernkanon (tysk 2 cm Flak på korsfot med skjold, sandsekker rundt). Kilder: Porsgrunn kommune, Norsk Tidend 7.8.1943. */
   (K.luftvern||[]).forEach(l=>{const c=l.ut?'#7a7a74':'#5b6150',r=l.ut?'#8a8a84':'#b3322a',o=l.ut?.62:1;
