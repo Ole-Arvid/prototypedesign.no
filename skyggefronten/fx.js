@@ -11,6 +11,8 @@ if(/^g\d/.test(EP)){LAG.splice(0,LAG.length,
  {k:'no',n:'Norsk',kilde:KART==='g1'?'Kart: Kartverket (Norwegian Mapping Authority), Bratsberg amt nr 29: Kart over Skien, 1900, 1:10 000. Bykjernen er forstørret':'Kart: Kartverket (Norwegian Mapping Authority), historiske kart WMS (georefererte gradteigskart, 1800-tallet), dreid · innfelt: Bratsberg amt nr 29, Kart over Skien 1900, og nr 22, Kart over Porsgrund 1887 (N. S. Krum)'},
  {k:'lidar',n:'LiDAR',kilde:'Terreng: Kartverket, Nasjonal detaljert høydemodell (dagens terreng og bygninger), CC BY 4.0'},
  {k:'skjema',n:'Brett',kilde:''})}
+/* G1 og G3 (Skien): også kart over Skien 1905 (forsikringskart, to blad) */
+if(KART==='g1'){LAG[0].n='Skien 1900';LAG.splice(1,0,{k:'1905',n:'Skien 1905',kilde:'Kart: Kartverket (Norwegian Mapping Authority), Bratsberg amt nr 32 nord og sør: Kart over Skien, 1905 (Krums Opmaalingskontor). Bykjernen er forstørret'})}
 let li=0;try{const s=localStorage.getItem('sf-lag');const i=LAG.findIndex(l=>l.k===s);if(i>=0)li=i}catch(e){}
 LAG.forEach(l=>{if(l.k!=='skjema'){const im=new Image();im.src=BASE+'kart/'+KART+'_'+l.k+'.jpg'}});
 const FX={};
