@@ -606,7 +606,7 @@ $('bpause').onclick=()=>{if(!G.started)return;G.running=!G.running;render();push
 $('bmap').onclick=fullMap;
 $('blag').onclick=()=>{FX.nesteLag();render()};$('blyd').onclick=()=>{FX.byttLyd();render()};
 document.addEventListener('keydown',e=>{if(e.key==='k'||e.key==='K'){FX.nesteLag();render()}});
-window.__G=()=>G;window.__opp=()=>{try{return oppdrag()}catch(e){return []}};window.__vb={get:()=>curVB,set:v=>{curVB=v;clearTimeout(zoomT);const e=$('svg');if(e)e.setAttribute('viewBox',v)}};window.__onMsg=onMsg;
+window.__G=()=>G;window.__opp=()=>{try{return oppdrag()}catch(e){return []}};window.__vb={get:()=>curVB,set:v=>{curVB=v;clearTimeout(zoomT);const e=$('svg');if(e)e.setAttribute('viewBox',v)}};window.__onMsg=onMsg;try{window.FXK&&FXK.koble({G:()=>G,hent:n=>({onMsg,send,flash,pushAll,render,save,pub,startGame,cardFx,setAlarm,german,newRound})[n],sett:(n,f)=>{switch(n){case'onMsg':onMsg=f;break;case'send':send=f;break;case'flash':flash=f;break;case'pushAll':pushAll=f;break;case'render':render=f;break;case'save':save=f;break;case'pub':pub=f;break;case'startGame':startGame=f;break;case'cardFx':cardFx=f;break;case'setAlarm':setAlarm=f;break;case'german':german=f;break;case'newRound':newRound=f;break}}})}catch(e){}
 save();render();
 }
 </script>
