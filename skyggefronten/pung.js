@@ -157,12 +157,13 @@
   let S0 = null, ME0 = null, TX = null;
   const LKEY = 'sf-halvorsen-minne';
   const minne = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch (e) { return []; } };
-  P.fone = (S, ME, tx) => { S0 = S; ME0 = ME; TX = tx; tegnKnapp(); };
+  P.fone = (S, ME, tx) => { S0 = S; ME0 = ME; TX = tx; try { nr24Kontakt(); } catch (e) {} tegnKnapp(); };
   P.kanTale = () => !(S0 && S0.pung && S0.pung.radio.igjen <= 0);
   P.kanSkrive = () => !(S0 && S0.pung && S0.pung.radio.igjen <= 0 && S0.pung.radio.tekst >= S0.pung.radio.tekstMaks);
   P.standard = k => k === EPI.key ? 'Fru Halvorsen rekker deg en lapp over disken: «Linja er død i kveld. Følg kortene og dropboksene.»' : '… radioen er stille. London sender bare standardtelegram: «FORTSETT ETTER PLANEN STOPP SJEKK DROPBOKSENE STOPP»';
   P.tomTekst = () => `<p>Kveldens radiotid er brukt opp. Figurene svarer fortsatt skriftlig.</p><p>Vil dere snakke mer, kan dere støtte spillet på <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a> og få en radiokode (+${PAAFYLL_SEK / 60} min). Koden skrives inn under 💰 Pung.</p>`;
   P.vars = (k, v) => {
+    if (k === 'nr24') { const f = ME0 && ME0.pung && ME0.pung.fengsel; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), tillit: String(f ? f.tillit : 0), fengsel: FENGSEL, sted: FENGSEL, tidligere: nr24Minne().filter(x => x.ep !== EP).slice(-3).map(x => `Episode ${x.ep}: ${x.t}`).join(' ') || 'ingenting', merker: String(ME0 && ME0.pung ? ME0.pung.m : 0), kroner: String(ME0 && ME0.pung ? ME0.pung.kr : 0) }); }
     if (k !== EPI.key) return v;
     const u = ME0 && ME0.pung;
     const o = Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0', hint: 'noen' }, v, {
@@ -176,6 +177,7 @@
   };
   P.start = (k, tale) => {
     const t0 = Date.now(); let ferdig = false;
+    if (k === 'nr24') { try { const f = ME0 && ME0.pung && ME0.pung.fengsel; const l = nr24Minne().filter(x => x.ep !== EP); l.push({ ep: EP, t: `satt sammen med ${ME0 && ME0.role ? ME0.role : 'en agent'} i ${FENGSEL}, tillit ${f ? f.tillit : 0} av 5.` }); localStorage.setItem('sf-nr24-minne', JSON.stringify(l.slice(-6))); } catch (e) {} }
     if (k === EPI.key && TX) {
       TX({ type: 'pung', op: 'kaffe' });
       try { const l = minne().filter(x => x.ep !== EP); l.push({ ep: EP, t: `kom innom som ${ME0 && ME0.role ? ME0.role : 'ukjent'}.` }); localStorage.setItem(LKEY, JSON.stringify(l.slice(-5))); } catch (e) {}
@@ -341,6 +343,19 @@
       logg(G, `Pakken til Fange nr. 24 er hentet ved ${nodeNavn(o.k)}: +2 merker til alle ute, og han hjelper de som sitter inne (+2 på rømning).`);
     }
   }
+  const NR24_ID = 'agent_4301maf1d3pwe3ba9xf9qd94tr55';
+  const nr24Minne = () => { try { return JSON.parse(localStorage.getItem('sf-nr24-minne') || '[]'); } catch (e) { return []; } };
+  function nr24Kontakt() {
+    const A = window.SF && SF.AGENTS; if (!A) return;
+    const inne = !!(ME0 && ME0.arrested && ME0.pung && ME0.pung.fengsel);
+    if (inne && !A.nr24) A.nr24 = { id: NR24_ID, n: 'Fange nr. 24', who: 'I cella ved siden av – ' + FENGSEL, tag: 'Lun og hes. Stoler ikke på noen. Bruker radiotid.' };
+    if (!inne && A.nr24) { delete A.nr24; try { if (bot === 'nr24') bot = null; } catch (e) {} }
+  }
+  function snakkNr24() {
+    const v = document.getElementById('cellevindu'); if (v) v.remove();
+    try { nr24Kontakt(); const t = document.querySelector('#tabs [data-t="kontakter"]'); if (t) t.click();
+      setTimeout(() => { const b = document.querySelector('[data-b="nr24"]'); if (b) b.click(); }, 120); } catch (e) {}
+  }
   /* --- mobil: knapp og vindu for cella --- */
   function tegnCelle(pb) {
     const f = ME0 && ME0.pung && ME0.pung.fengsel;
@@ -372,9 +387,11 @@
       <button data-a="lytt" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:#d9a441;color:#1a1208;font:15px Georgia,serif;text-align:left"><b>👂 Lytt ved døra</b> – 4+ gir vakttips ute · 1 = oppdaget</button>
       <button data-a="nr24" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🚬 Snakk med Fange nr. 24</b> – 3+ gir tillit (${st})</button>
       <button data-a="ut" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🗝 Prøv å komme ut</b> – trenger ${ut}+${f.merker >= 2 ? ' (bruker merker som bestikkelse)' : ''}</button>` : '<p style="opacity:.8">Du har gjort ditt denne runden. Vent på neste.</p>'}
+      <button id="cprat" style="display:block;width:100%;margin:4px 0 8px;padding:10px;border-radius:10px;border:1px dashed #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>💬 Hvisk med Fange nr. 24</b> – prat med ham, skriv eller snakk</button>
       ${f.mål ? `<p style="margin:8px 0 0;font-size:14px">Fange nr. 24 venter på pakken sin ved <b>${esc(f.mål)}</b> – be gjengen hente den.</p>` : ''}
       <p style="margin:8px 0 0;font-size:13px;opacity:.75">Tillit hos Fange nr. 24: ${st}. Gjengen kan gi deg merker via pungen – 2 merker = +1 på rømningskastet.</p>`;
     v.querySelector('#clukk').onclick = () => v.remove();
+    const cp = v.querySelector('#cprat'); if (cp) cp.onclick = snakkNr24;
     v.querySelectorAll('button[data-a]').forEach(x => x.onclick = () => { if (TX) TX({ type: 'pung', op: 'celle', a: x.dataset.a }); v.querySelectorAll('button[data-a]').forEach(y => y.disabled = true); });
   }
 })();
