@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signaljakt — finn Wi-Fi og Bluetooth med mobilen</title>
+  <meta name="description" content="Android-app som måler Wi-Fi og Bluetooth, anslår retning og avstand, og tegner kart over dekningen mens du går.">
+  <meta name="theme-color" content="#0d100b">
+  <link rel="canonical" href="https://prototypedesign.no/signaljakt/">
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Signaljakt">
+  <meta property="og:description" content="Android-app som finner Wi-Fi og Bluetooth og tegner kart over dekningen.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prototypedesign.no/signaljakt/">
+  <meta property="og:image" content="https://prototypedesign.no/signaljakt/ikon-512.png">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <style>
+    .sj { max-width: 1040px; margin: 0 auto; padding: 3rem 6vw 4rem; }
+    .sj h1 { font-family: var(--head); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.1; }
+    .sj h2 { font-size: 1.5rem; margin: 3rem 0 1rem; }
+    .sj p { color: var(--muted); max-width: 62ch; }
+    .sj .topp { display: flex; gap: 1.4rem; align-items: center; margin-bottom: 1.2rem; }
+    .sj .topp img { border-radius: 22px; }
+    .sj ul, .sj ol { padding-left: 1.2rem; color: var(--muted); display: grid; gap: .5rem; max-width: 62ch; }
+    .sj b { color: var(--ink); font-weight: 600; }
+    .bilder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .bilder img { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); display: block; }
+    .bilder figcaption { color: var(--muted); font-size: .88rem; margin-top: .5rem; }
+    .las { margin-top: 2rem; padding: 1.6rem; border-radius: 22px; background: var(--card); border: 1px solid rgba(196,211,106,.3); }
+    .las h2 { margin: 0 0 .5rem; display: flex; gap: .6rem; align-items: center; }
+    .las .btn { margin-top: 1.1rem; border: 0; font-family: inherit; }
+    .las .btn[aria-disabled=true] { background: #262d22; color: var(--ink); box-shadow: none; cursor: default; transform: none; }
+    @media (max-width: 760px) { .bilder { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#innhold">Hopp til innholdet</a>
+  <header class="nav">
+    <a class="logo" href="../"><img src="../favicon.svg" alt="" width="30" height="30">PrototypeDesign<span>.no</span></a>
+    <nav><a href="../#prosjekter" class="nav-spill">Prosjekter</a></nav>
+  </header>
+  <main id="innhold" class="sj">
+    <div class="topp"><img src="ikon.svg" alt="" width="88" height="88"><h1>Signaljakt</h1></div>
+    <p>Gå rundt med mobilen og se hvor signalene kommer fra. Tallet blir grønt når du nærmer deg og rødt når du går feil vei. Appen kan hjelpe deg å finne igjen ørepropper og nøkkelbrikker, og å velge plass til en Wi-Fi-forsterker.</p>
+
+    <section class="las" aria-labelledby="las-t">
+      <h2 id="las-t"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c4d36a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Last ned versjon 1.5</h2>
+      <p id="las-p">Nedlastingen åpnes når du kjøper appen på Ko-fi. Ko-fi-siden er ikke klar ennå, så appen kan ikke kjøpes eller lastes ned akkurat nå.</p>
+      <a id="kjop" class="btn" role="link" aria-disabled="true">Åpner snart på Ko-fi</a>
+      <p class="fine">Android 10 eller nyere. 1,4 MB. Finnes ikke for iPhone.</p>
+    </section>
+
+    <h2>Slik ser den ut</h2>
+    <div class="bilder">
+      <figure><img src="jakt.webp" width="469" height="1000" alt="Jakt på nøkler: tallet −70 i grønt, kurve og radar med anslått retning"><figcaption>Jakt på én enhet, med retning og avstand</figcaption></figure>
+      <figure><img src="kart.webp" width="469" height="1000" loading="lazy" alt="Kotekart over signalstyrken med ruten som er gått"><figcaption>Kart som tegnes mens du går</figcaption></figure>
+      <figure><img src="maaling.webp" width="469" height="1000" loading="lazy" alt="Tre kolonner: Wi-Fi, Bluetooth og andre signaler, sterkest øverst"><figcaption>Alle signaler, sterkest øverst</figcaption></figure>
+      <figure><img src="kunde.webp" width="469" height="1000" loading="lazy" alt="Plantegning med varmekart og forslag til plassering av forsterker"><figcaption>Dekning på plantegning, med forslag til forsterker</figcaption></figure>
+    </div>
+    <p class="fine">Skjermbildene viser oppdiktede eksempeldata.</p>
+
+    <h2>Dette kan den</h2>
+    <ul>
+      <li><b>Finne ting:</b> gå i en sirkel, så anslår appen retning og avstand.</li>
+      <li><b>Måle dekning:</b> varmekart før og etter, kanalråd, fartstest og rapport som PDF.</li>
+      <li><b>Kjenne igjen enheter:</b> produsent og type, automatisk eller satt av deg.</li>
+      <li><b>Passe på:</b> varsel når den samme ukjente sporingsbrikken er hørt flere steder.</li>
+    </ul>
+
+    <h2>Greit å vite før du kjøper</h2>
+    <ul>
+      <li>Dette er en tidlig versjon. Versjon 1.3 er prøvd på én telefon, en Samsung S21 Ultra. Versjon 1.5 er bare prøvd i simulering. Fartstest, kamera, stemme og ESP32-kort er ikke prøvd på ekte utstyr ennå.</li>
+      <li>Retning og avstand er anslag. Vegger, metall og kroppen din påvirker signalet.</li>
+      <li>Enheten du leter etter, må være slått på og sende. Ørepropper i lukket etui gjør det sjelden.</li>
+      <li>Appen ber om posisjon og Bluetooth, fordi Android krever det for å vise signaler.</li>
+    </ul>
+
+    <h2>Slik installerer du</h2>
+    <ol>
+      <li>Kjøp appen på Ko-fi og last ned APK-filen på mobilen.</li>
+      <li>Åpne filen. Android spør om du vil tillate installering fra nettleseren. Velg Innstillinger og tillat det.</li>
+      <li>Trykk Installer, åpne Signaljakt og godta tillatelsene. Du kan slå av installering fra nettleseren igjen etterpå.</li>
+    </ol>
+    <p style="margin-top:1.5rem">Spørsmål? Skriv til <a href="mailto:post@prototypedesign.no" style="color:var(--accent)">post@prototypedesign.no</a>.</p>
+  </main>
+  <footer>
+    <a class="logo" href="../"><img src="../favicon.svg" alt="" width="22" height="22">PrototypeDesign<span>.no</span></a>
+    <p class="copy">© 2026 PrototypeDesign · Ole-Arvid Bjerke</p>
+  </footer>
+  <script>
+    // Lås: selve APK-en ligger ALDRI i dette repoet (det er offentlig). Ko-fi leverer filen etter betaling.
+    // Når varen finnes i Ko-fi-butikken: lim inn vareadressen her, så åpnes kjøpsknappen.
+    const KOFI_VARE = "";
+    if (KOFI_VARE) {
+      const k = document.getElementById("kjop");
+      k.href = KOFI_VARE; k.target = "_blank"; k.rel = "noopener";
+      k.removeAttribute("aria-disabled"); k.removeAttribute("role");
+      k.textContent = "Kjøp på Ko-fi og last ned";
+      document.getElementById("las-p").textContent = "Nedlastingen åpnes når du kjøper appen på Ko-fi. Du får filen med en gang betalingen er godkjent.";
+    }
+  </script>
+</body>
+</html>
