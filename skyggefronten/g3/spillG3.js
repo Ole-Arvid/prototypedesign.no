@@ -25,7 +25,7 @@ window.SF = (function () {
   /* De tre unge mennene er oppdiktet. Det de sier om parolen og registreringen bygger på kildene i k. */
   const VITNER = {
     g21: { n: 'Bryggerigutten', t: 'Mor er redd for hva som skjer hvis jeg ikke møter. Men jeg har hørt at parolen sier: ikke møt.', k: 'Oppdiktet figur · parolen: Store norske leksikon, «gutta på skauen»' },
-    g22: { n: 'Fabrikkgutten', t: 'Kameratene sier det står telt og ei hytte innover i skogen, og at folk på bygda kommer med mat.', k: 'Oppdiktet figur · Store norske leksikon, «gutta på skauen»' },
+    g22: { n: 'Fabrikkgutten', t: 'Kameratene sier vi samles ved hytta på Ryggen og går over Skyer til Luksefjell. Folk på bygda kommer med mat.', k: 'Oppdiktet figur · «Vi er fri! Skien i krigsårene» (1995), s. 133' },
     g23: { n: 'Gårdsgutten', t: 'Far sier det bare er noen uker med spadearbeid. Men hvorfor sier Hjemmefronten nei, da?', k: 'Oppdiktet figur · Lokalhistoriewiki, «Arbeidstjenesten» (4–8 uker)' }
   };
   /* Folkemunne natt til mandag 22. mai 1944, natta før registreringen i Skien. s = sant eller ikke. */
@@ -39,6 +39,8 @@ window.SF = (function () {
     { t: 'Arbeidstjenesten varer i flere år.', s: false, f: 'Arbeidstjenesten (AT) varte vanligvis fire til åtte uker.', k: 'Lokalhistoriewiki, «Arbeidstjenesten»' },
     { t: 'I AT må alle hilse «Heil og sæl».', s: true, f: 'Stemmer: NS-hilsenen «Heil og sæl» var påbudt i Arbeidstjenesten.', k: 'Lokalhistoriewiki, «Arbeidstjenesten»' },
     { t: 'Hjemmefronten sier at det er best å møte opp.', s: false, f: 'Motsatt: Hjemmefrontens parole var å boikotte innkallingen.', k: 'Store norske leksikon, «gutta på skauen»' },
+    { t: 'Milorg har brent AT-arkivet i Skien.', s: true, f: 'Stemmer: natt til 5. mai 1944 brøt Milorg seg inn på AT-kontoret i P. A. Munchs gate og ødela arkivet. Rullene over alle AT-registrerte i fylket ble uskadeliggjort.', k: 'Jon Birkenes, «Milorg i D 17» (1982), s. 173 · «Vi er fri! Skien i krigsårene» (1995), s. 131–132' },
+    { t: 'Gutta samles ved en hytte på Ryggen og går til Luksefjell.', s: true, f: 'Stemmer: guttene ble samlet på avholdsforeningens hytte på Ryggen 22. mai og gikk over Skyer til Lille-Økter i Luksefjell.', k: '«Vi er fri! Skien i krigsårene» (1995), s. 133' },
     { t: 'Loven om arbeidsinnsats kom alt i fjor vinter.', s: true, f: 'Stemmer: loven om nasjonal arbeidsinnsats ble kunngjort 22. februar 1943.', k: 'Store norske leksikon' }
   ];
   const CARDS = [
