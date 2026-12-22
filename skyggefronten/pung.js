@@ -164,7 +164,7 @@
   P.standard = k => k === EPI.key ? 'Fru Halvorsen rekker deg en lapp over disken: «Linja er død i kveld. Følg kortene og dropboksene.»' : '… radioen er stille. London sender bare standardtelegram: «FORTSETT ETTER PLANEN STOPP SJEKK DROPBOKSENE STOPP»';
   P.tomTekst = () => `<p>Kveldens radiotid er brukt opp. Figurene svarer fortsatt skriftlig.</p><p>Vil dere snakke mer, kan dere støtte spillet på <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a> og få en radiokode (+${PAAFYLL_SEK / 60} min). Koden skrives inn under 💰 Pung.</p>`;
   P.vars = (k, v) => {
-    if (k === 'kolja') { const q = ME0 && ME0.pung && ME0.pung.kolja; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), sted: q ? q.sted : 'et skur', mat: String(q ? q.mat : 0) }); }
+    if (k === 'kolja') { const q = ME0 && ME0.pung && ME0.pung.kolja; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), sted: q ? q.sted : 'et skur', mat: String(q ? q.mat : 0), leir: String(EP).startsWith('G') ? 'anlegget til Nordisk Lettmetall på Herøya i Porsgrunn' : 'fangeleiren på Etterstad i Oslo' }); }
     if (k === 'nr24') { const f = ME0 && ME0.pung && ME0.pung.fengsel; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), tillit: String(f ? f.tillit : 0), fengsel: FENGSEL, sted: FENGSEL, tidligere: nr24Minne().filter(x => x.ep !== EP).slice(-3).map(x => `Episode ${x.ep}: ${x.t}`).join(' ') || 'ingenting', merker: String(ME0 && ME0.pung ? ME0.pung.m : 0), kroner: String(ME0 && ME0.pung ? ME0.pung.kr : 0) }); }
     if (k !== EPI.key) return v;
     const u = ME0 && ME0.pung;
