@@ -91,7 +91,7 @@
   P.tvMine = (G, id) => {
     if (!G.started) return null;
     const p = G.players[id]; const u = oppdater(G, id, p); if (!u) return null;
-    return { m: u.m, kr: u.kr, tips: u.tips, ep: EP, fengsel: fengselPub(G, p) };
+    return { m: u.m, kr: u.kr, tips: u.tips, ep: EP, fengsel: fengselPub(G, p), kolja: koljaPub(G, p) };
   };
   P.tvMsg = (G, id, msg, c) => {
     const p = G.players[id]; if (!p) return; const u = oppdater(G, id, p); const R = radio(G);
@@ -120,6 +120,7 @@
         if (R.brukt >= R.grense && !R.tomVarslet) { R.tomVarslet = true; logg(G, 'Radiobatteriet er flatt.'); vis(c, { who: 'London', h: 'Batteriet er flatt', p: 'Radiotiden er brukt opp i kveld. Figurene svarer skriftlig. Støtt spillet på Ko-fi for en radiokode.', img: IMG.flatt }, 9000); }
         return ferdig();
       case 'celle': fengselOp(G, id, p, u, msg, c); return ferdig();
+      case 'kolja': koljaOp(G, id, p, u, c); return ferdig();
       case 'tekst': R.tekst++; return ferdig();
       case 'kode': {
         const k = String(msg.kode || '').toUpperCase().trim();
@@ -157,12 +158,13 @@
   let S0 = null, ME0 = null, TX = null;
   const LKEY = 'sf-halvorsen-minne';
   const minne = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch (e) { return []; } };
-  P.fone = (S, ME, tx) => { S0 = S; ME0 = ME; TX = tx; try { nr24Kontakt(); } catch (e) {} tegnKnapp(); };
+  P.fone = (S, ME, tx) => { S0 = S; ME0 = ME; TX = tx; try { nr24Kontakt(); koljaKontakt(); } catch (e) {} tegnKnapp(); };
   P.kanTale = () => !(S0 && S0.pung && S0.pung.radio.igjen <= 0);
   P.kanSkrive = () => !(S0 && S0.pung && S0.pung.radio.igjen <= 0 && S0.pung.radio.tekst >= S0.pung.radio.tekstMaks);
   P.standard = k => k === EPI.key ? 'Fru Halvorsen rekker deg en lapp over disken: «Linja er død i kveld. Følg kortene og dropboksene.»' : '… radioen er stille. London sender bare standardtelegram: «FORTSETT ETTER PLANEN STOPP SJEKK DROPBOKSENE STOPP»';
   P.tomTekst = () => `<p>Kveldens radiotid er brukt opp. Figurene svarer fortsatt skriftlig.</p><p>Vil dere snakke mer, kan dere støtte spillet på <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a> og få en radiokode (+${PAAFYLL_SEK / 60} min). Koden skrives inn under 💰 Pung.</p>`;
   P.vars = (k, v) => {
+    if (k === 'kolja') { const q = ME0 && ME0.pung && ME0.pung.kolja; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), sted: q ? q.sted : 'et skur', mat: String(q ? q.mat : 0) }); }
     if (k === 'nr24') { const f = ME0 && ME0.pung && ME0.pung.fengsel; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), tillit: String(f ? f.tillit : 0), fengsel: FENGSEL, sted: FENGSEL, tidligere: nr24Minne().filter(x => x.ep !== EP).slice(-3).map(x => `Episode ${x.ep}: ${x.t}`).join(' ') || 'ingenting', merker: String(ME0 && ME0.pung ? ME0.pung.m : 0), kroner: String(ME0 && ME0.pung ? ME0.pung.kr : 0) }); }
     if (k !== EPI.key) return v;
     const u = ME0 && ME0.pung;
@@ -258,6 +260,7 @@
       <p style="margin:4px 0;font-size:13px;opacity:.8">Du får merker i dropbokser og ved rasjonering hver 3. time. En kopp hos Fru Halvorsen koster 1 merke. Ved avhør tømmer soldaten halve lommene – blir du arrestert, tar Gestapo alt.</p>
       ${andre.length ? `<div style="margin-top:8px"><b>Gi til en i cellen</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><select id="pgtil">${andre.map(p => `<option value="${esc(p.id)}">${esc(p.role)}</option>`).join('')}</select><input id="pgm" type="number" min="0" placeholder="merker" style="width:70px"><input id="pgkr" type="number" min="0" placeholder="kr" style="width:60px"><button id="pggi">Gi</button></div></div>` : ''}
       ${EPI.modus === 'salg' ? `<div style="margin-top:10px"><b>Fru Halvorsen</b><br>${u.tips ? `Tipset ditt: <i>${esc(u.tips)}</i>` : `<button id="pgtips">Legg ${TIPS_PRIS} kr på disken for et tips</button>`}</div>` : ''}
+      ${u.kolja ? `<div style="margin-top:10px"><b>Kolja</b> <span style="opacity:.8">– rømt russisk krigsfange ved ${esc(u.kolja.sted)} (fått mat ${u.kolja.mat} ganger)</span><br>${u.kolja.her ? (u.kolja.kan ? '<button id="pgkolja">Gi Kolja brød (2 merker)</button>' : '<i>Du har vært hos ham denne runden.</i>') : `<i>Gå til ${esc(u.kolja.sted)} for å gi ham mat.</i>`}</div>` : ''}
       ${R ? `<div style="margin-top:10px"><b>📻 Radiotid i kveld:</b> ${Math.floor(R.igjen / 60)} min igjen</div>` : ''}
       <div style="margin-top:6px;display:flex;gap:6px"><input id="pgkode" placeholder="Radiokode (RT-1234)" style="flex:1"><button id="pgkodeb">Bruk</button></div>
       <p style="font-size:13px;margin:8px 0 0">Liker dere spillet? <a href="${KOFI}" target="_blank" rel="noopener" style="color:#d9a441">Spander en ekte kaffe på Ko-fi</a> – da holder vi radioen i gang.</p>`;
@@ -265,6 +268,7 @@
     $('pglukk').onclick = () => v.remove();
     if ($('pggi')) $('pggi').onclick = () => { TX({ type: 'pung', op: 'gi', to: $('pgtil').value, m: +$('pgm').value || 0, kr: +$('pgkr').value || 0 }); $('pgm').value = ''; $('pgkr').value = ''; };
     if ($('pgtips')) $('pgtips').onclick = () => TX({ type: 'pung', op: 'kjoptips' });
+    if ($('pgkolja')) $('pgkolja').onclick = () => TX({ type: 'pung', op: 'kolja' });
     $('pgkodeb').onclick = () => { const k = $('pgkode').value.trim(); if (k) TX({ type: 'pung', op: 'kode', kode: k }); $('pgkode').value = ''; };
   }
 
@@ -342,6 +346,55 @@
       Object.values(G.players || {}).forEach(p => { if (p.arrested && p.fengsel) p.fengsel.bonus = Math.max(p.fengsel.bonus, 2); });
       logg(G, `Pakken til Fange nr. 24 er hentet ved ${nodeNavn(o.k)}: +2 merker til alle ute, og han hjelper de som sitter inne (+2 på rømning).`);
     }
+  }
+  /* ================= KOLJA – rømt sovjetisk krigsfange (ikke i G1, høsten 1941) ================= */
+  const KOLJA_ID = 'agent_8901maf27jv5ea3v1ytvjpg82scf';
+  const KOLJA_PAA = EP !== 'G1';
+  function koljaSted(G) {
+    if (!KOLJA_PAA) return null;
+    if (G.kolja && G.kolja.k) return G.kolja;
+    try {
+      const n = window.KART.nodes; const start = new Set(Object.values(G.players || {}).map(q => q.pos));
+      let ks = Object.keys(n).filter(k => n[k].z !== 'r' && !start.has(k) && !/start|fengsel|møllergata|politikammer/i.test(n[k].n + ' ' + (n[k].m || '')));
+      if (!ks.length) ks = Object.keys(n);
+      const k = ks[Math.floor(Math.random() * ks.length)];
+      G.kolja = { k, mat: 0, runde: {} };
+      logg(G, `Rykte: en rømt russisk krigsfange gjemmer seg ved ${nodeNavn(k)}.`);
+      return G.kolja;
+    } catch (e) { return null; }
+  }
+  function koljaPub(G, p) {
+    const K = koljaSted(G); if (!K || !p) return null;
+    return { k: K.k, sted: nodeNavn(K.k), mat: K.mat, her: p.pos === K.k && !p.arrested, kan: K.runde[p.role] !== (G.round || 1) };
+  }
+  function koljaOp(G, id, p, u, c) {
+    const K = koljaSted(G); if (!K || !p || !u) return;
+    const svar = (h, t) => c.send(id, { type: 'msg', h, p: t });
+    if (p.arrested) return;
+    if (p.pos !== K.k) return svar('Kolja', `Du må stå ved ${nodeNavn(K.k)} for å gi ham mat.`);
+    if (K.runde[p.role] === (G.round || 1)) return svar('Kolja', 'Du har allerede vært hos ham denne runden.');
+    if (u.m < 2) return svar('Kolja', 'Du har ikke rasjoneringsmerker nok til brød (2 merker).');
+    u.m -= 2; K.mat++; K.runde[p.role] = G.round || 1; const t = d6();
+    if (t >= 3) {
+      const nm = vaktTipsInne(G);
+      const tx = nm ? `«Spasibo, drug. Nemtsy … mange ved ${nm}. Jeg se.»` : '«Spasibo, drug. Peilebilen … den kjører sakte i natt. Pass på.»';
+      logg(G, `${p.role} ga Kolja brød${nm ? ` – han så vakter ved ${nm}` : ''}.`);
+      svar(`Terning ${t} · Kolja`, tx);
+      vis(c, { who: 'Kolja', h: 'Brød mot et tips', die: t, p: nm ? `Den rømte krigsfangen har sett vakter ved ${nm}.` : 'Kolja er takknemlig.' }, 5500);
+    } else if (t === 1) {
+      G.alarm = Math.min(10, (G.alarm || 0) + 1);
+      logg(G, `En nabo så ${p.role} med den russiske fangen. Alarm ${G.alarm}.`);
+      svar(`Terning ${t} · Sett!`, 'En gardin rører seg i vinduet over. Noen så dere. Alarmen stiger.');
+      vis(c, { who: 'Kolja', h: 'Noen så dere', die: t, p: `En nabo så ${p.role} gi mat til en russisk fange. Alarm +1.` }, 5500);
+    } else svar(`Terning ${t} · Kolja`, '«Spasibo … spasibo.» Han spiser i stillhet. Ingen tips denne gangen.');
+    if (K.mat === 3) logg(G, 'Kolja spør om gjengen kan hjelpe ham over grensen til Sverige.');
+  }
+  function koljaKontakt() {
+    const A = window.SF && SF.AGENTS; if (!A) return;
+    const k = ME0 && ME0.pung && ME0.pung.kolja;
+    const vis = !!(KOLJA_PAA && k && !(ME0 && ME0.arrested));
+    if (vis) A.kolja = { id: KOLJA_ID, n: 'Kolja', who: 'Rømt russisk krigsfange · gjemmer seg ved ' + k.sted, tag: 'Sulten og redd. Kan lite norsk. Gi ham brød, så får du tips.' };
+    else if (A.kolja) delete A.kolja;
   }
   const NR24_ID = 'agent_4301maf1d3pwe3ba9xf9qd94tr55';
   const nr24Minne = () => { try { return JSON.parse(localStorage.getItem('sf-nr24-minne') || '[]'); } catch (e) { return []; } };
