@@ -316,8 +316,8 @@
           if (k) { G.nr24 = { k, ok: false }; tx = `«Gjør meg en tjeneste. Gjengen din kan hente pakken min ved ${nodeNavn(k)}. Det skal lønne seg.»`; logg(G, `Fange nr. 24 har et oppdrag ute: hent pakken hans ved ${nodeNavn(k)}.`);
             vis(c, { who: 'Fange nr. 24', h: 'Ekstra oppdrag på utsiden', p: `Hent pakken hans ved ${nodeNavn(k)}. Det skal lønne seg.` }, 7000); } else tx = '«Ikke nå. Kom tilbake senere.»'; }
         else if (L === 4) { f.bonus = Math.max(f.bonus, 2); tx = 'Han trekker en gammel nøkkel fram fra sokken. «Neste gang du prøver å komme deg ut – vent på meg.» (+2 på neste rømningskast)'; }
-        else { f.bonus = Math.max(f.bonus, 3); tx = 'Han lener seg mot gitteret. «Jeg er ingen småtyv. London sendte meg hit for å holde øye med folk som deg.»'; logg(G, 'Fange nr. 24 avslørte hvem han egentlig er.');
-          vis(c, { who: 'Fange nr. 24', h: '«London sendte meg»', p: `${p.role} har fått full tillit hos Fange nr. 24.` }, 7000); }
+        else { f.bonus = Math.max(f.bonus, 3); tx = 'Han lener seg mot gitteret. «Jeg er ingen småtyv. Jeg er motstandsmann, som deg. Jeg lar meg ta for bagateller så jeg kan passe på våre folk her inne.»'; logg(G, 'Fange nr. 24 avslørte hvem han egentlig er.');
+          vis(c, { who: 'Fange nr. 24', h: '«Jeg er en av dere»', p: `${p.role} har fått full tillit hos Fange nr. 24.` }, 7000); }
         svar(`Terning ${t} · Fange nr. 24 · tillit ${L}/5`, tx);
       } else if (t === 1) { f.tillit = Math.max(0, f.tillit - 1); svar(`Terning ${t} · Fange nr. 24`, '«Halt kjeft, eller jeg roper på vakta.» Han snur seg bort. Tilliten synker.'); }
       else svar(`Terning ${t} · Fange nr. 24`, 'Han tygger på fyrstikken og sier ingenting.');
