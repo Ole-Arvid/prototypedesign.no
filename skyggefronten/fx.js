@@ -384,7 +384,7 @@ FX.TRIKKBILDER=['https://cdn.aituber.app/e3fd4fbe-f467-46d9-aec6-8d59b6831215/im
 FX.TRIKKFILMER=['https://cdn.aituber.app/98505e35-df59-4aa6-9621-adc7a9285bef/video-fal-h3-max-turbo-1797943064039-0.mp4','https://cdn.aituber.app/98505e35-df59-4aa6-9621-adc7a9285bef/video-fal-h3-max-turbo-1797943066251-1.mp4','https://cdn.aituber.app/98505e35-df59-4aa6-9621-adc7a9285bef/video-fal-h3-max-turbo-1797943062957-2.mp4'];
 FX.TRIKKSTEMNING=['Konduktøren klipper billetten uten å se opp.','En tysk soldat står på bakre plattform og røyker.','Vinduene er dekket med blendingspapir. Bare en smal stripe lys slipper ut.','En kvinne med handlenett later som hun sover.','Strømavtakeren gnistrer i kontaktledningen over gata.','Noen har risset et lite V i treverket på benken.','Det er iskaldt i vognen. Pusten står som røyk.','Mannen foran deg har et Hird-merke på jakkeslaget.','På setet ligger Fritt Folk. Ingen rører den.','Trikken krenger i svingen, og skinnene hviner.','En gutt i for stor lue nikker nesten umerkelig til deg.','Konduktøren roper at det er siste avgang før portforbudet.'];
 FX.slug=t=>(t||'').split('/')[0].trim().toLowerCase().replace(/ø/g,'o').replace(/å/g,'a').replace(/æ/g,'ae').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function fxTrikkVei(fra,til){const K=window.KART||{};const e=K.trikk||[];const nb={};e.forEach(([a,b])=>{(nb[a]=nb[a]||[]).push(b);(nb[b]=nb[b]||[]).push(a)});const prev={[fra]:null},q=[fra];while(q.length){const c=q.shift();if(c===til)break;(nb[c]||[]).forEach(n=>{if(!(n in prev)){prev[n]=c;q.push(n)}})}if(!(til in prev))return [til];const p=[];let c=til;while(c&&c!==fra){p.unshift(c);c=prev[c]}return p}
+function fxTrikkVei(fra,til,kant){const K=window.KART||{};const e=K[kant||'trikk']||[];const nb={};e.forEach(([a,b])=>{(nb[a]=nb[a]||[]).push(b);(nb[b]=nb[b]||[]).push(a)});const prev={[fra]:null},q=[fra];while(q.length){const c=q.shift();if(c===til)break;(nb[c]||[]).forEach(n=>{if(!(n in prev)){prev[n]=c;q.push(n)}})}if(!(til in prev))return [til];const p=[];let c=til;while(c&&c!==fra){p.unshift(c);c=prev[c]}return p}
 let fxTrikkAktiv=false,fxKo=[];
 (function(){const st=document.createElement('style');st.textContent=`#fxtrikk{position:fixed;inset:0;z-index:60;background:#05080b;opacity:0;transition:opacity .6s;overflow:hidden;font-family:Georgia,serif;color:#efe4c8}#fxtrikk.on{opacity:1}
 #fxtrikk .b{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;filter:sepia(.25) contrast(1.08) brightness(.82)}#fxtrikk .b.vis{opacity:1;animation:fxkb 7s ease-out forwards}@keyframes fxkb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
@@ -394,25 +394,33 @@ let fxTrikkAktiv=false,fxKo=[];
 #fxtrikk .stem{position:absolute;right:6vw;top:11vh;max-width:34vw;text-align:right;font-style:italic;font-size:1.6vw;color:#e9dcc0;text-shadow:0 2px 8px #000;opacity:0;transition:opacity 1s}#fxtrikk .stem.vis{opacity:1}
 #fxtrikk video.tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;filter:sepia(.2) contrast(1.05) brightness(.9)}#fxtrikk video.tv.vis{opacity:1}#fxtrikk .hopp{position:absolute;right:6vw;bottom:11vh;font-size:1.1vw;color:#8a8070}`;document.head.appendChild(st)})();
 const fxFlashOrig=()=>window.__fxFlash||window.flash;
-FX.trikkTur=(fra,til)=>{try{const K=window.KART||{},n=K.nodes||{};if(!n[til])return;const vei=fxTrikkVei(fra,til);
+FX.trikkTur=(fra,til,C)=>{try{C=C||{};const K=window.KART||{},n=K.nodes||{};if(!n[til])return;const vei=fxTrikkVei(fra,til,C.kant);
  if(typeof window.flash==='function'&&!window.__fxFlash){window.__fxFlash=window.flash;window.flash=function(o,ms){if(fxTrikkAktiv){fxKo.push([o,ms]);return}return window.__fxFlash(o,ms)}}
  fxTrikkAktiv=true;let d=document.getElementById('fxtrikk');if(d)d.remove();d=document.createElement('div');d.id='fxtrikk';
- const bilder=FX.TRIKKBILDER.slice();const stem=FX.TRIKKSTEMNING.slice().sort(()=>Math.random()-.5).slice(0,2);
- d.innerHTML=bilder.map(u=>`<div class="b" style="background-image:url('${u}')"></div>`).join('')+(FX.TRIKKFILMER||[]).map((f,i)=>`<video class="tv" data-i="${i}" src="${f}" muted playsinline preload="auto"></video>`).join('')+`<div class="sl"></div><div class="bar t"></div><div class="bar u"></div><div class="topp">TRIKKEN · fra ${(n[fra]||{}).n||''}</div><div class="stem"></div><div class="stopp"><small>Neste stopp</small><b></b></div><div class="hopp">OK = hopp over</div>`;
+ const bilder=(C.bilder||FX.TRIKKBILDER).slice();const stem=(C.stem||FX.TRIKKSTEMNING).slice().sort(()=>Math.random()-.5).slice(0,2);
+ d.innerHTML=bilder.map(u=>`<div class="b" style="background-image:url('${u}')"></div>`).join('')+(C.filmer||FX.TRIKKFILMER||[]).map((f,i)=>`<video class="tv" data-i="${i}" src="${f}" muted playsinline preload="auto"></video>`).join('')+`<div class="sl"></div><div class="bar t"></div><div class="bar u"></div><div class="topp">${C.tittel||'TRIKKEN'} · fra ${(n[fra]||{}).n||''}</div><div class="stem"></div><div class="stopp"><small>Neste stopp</small><b></b></div><div class="hopp">Klikk eller Enter = hopp over</div>`;
  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));
  const vids=[...d.querySelectorAll('video.tv')];const film=vids.length>0;const vid={pause(){vids.forEach(v=>{try{v.pause()}catch(e){}})}};const visV=i=>{const v=vids[i];if(!v)return;try{v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}catch(e){}v.classList.add('vis');vids.forEach((x,j)=>{if(j<i)setTimeout(()=>x.classList.remove('vis'),900)})};vids.forEach(v=>v.addEventListener('error',()=>v.remove()));const B=[...d.querySelectorAll('.b')];let bi=0;const visB=()=>{B.forEach((x,i)=>x.classList.toggle('vis',i===bi%B.length));bi++};visB();const bT=setInterval(visB,2200);
- const lyd=FX.lydPaa?FX.lydPaa():true;let sfx=null;if(lyd){sfx=FX.spillFil(FXB+'lyd/trikk/trikk.mp3',.8)}
+ const lyd=FX.lydPaa?FX.lydPaa():true;let sfx=null;if(lyd&&C.lyd!==null){sfx=FX.spillFil(C.lyd||FXB+'lyd/trikk/trikk.mp3',.8)}
  const st=d.querySelector('.stopp'),sm=st.querySelector('small'),sb=st.querySelector('b'),se=d.querySelector('.stem');
  const T=[];let t=900;if(film){visV(0);T.push(setTimeout(()=>visV(1),4200),setTimeout(()=>visV(2),6600))}
  vei.forEach((k,i)=>{const siste=i===vei.length-1;if(film)t=siste?7300:900+i*Math.min(2600,5800/Math.max(1,vei.length-1));T.push(setTimeout(()=>{sm.textContent=siste?'Stopp':'Neste stopp';sb.textContent=n[k].n;
-   if(siste&&lyd){FX.spillFil(FXB+'lyd/trikk/'+FX.slug(n[k].n)+'.mp3',1.1)}},t));t+=siste?0:2600});
+   if(siste&&lyd&&!C.ingenRop){FX.spillFil(FXB+'lyd/trikk/'+FX.slug(n[k].n)+'.mp3',1.1)}},t));t+=siste?0:2600});
  T.push(setTimeout(()=>{se.textContent=stem[0];se.classList.add('vis')},1600));if(vei.length>1)T.push(setTimeout(()=>{se.classList.remove('vis');setTimeout(()=>{se.textContent=stem[1];se.classList.add('vis')},900)},5200));
  let ferdig=false;const slutt=()=>{if(ferdig)return;ferdig=true;fxTrikkAktiv=false;T.forEach(clearTimeout);clearInterval(bT);removeEventListener('keydown',tast,true);d.classList.remove('on');
   if(sfx)sfx.stopp(900);if(vid){try{vid.pause()}catch(e){}}
   setTimeout(()=>d.remove(),700);const ko=fxKo.splice(0);let tt=300;ko.forEach(([o,ms])=>{setTimeout(()=>window.__fxFlash(o,ms),tt);tt+=Math.min(ms||4000,4500)})};
- const tast=e=>{if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){e.preventDefault();e.stopPropagation();slutt()}};addEventListener('keydown',tast,true);
+ const tast=e=>{if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){e.preventDefault();e.stopPropagation();slutt()}};addEventListener('keydown',tast,true);d.addEventListener('click',slutt);
  T.push(setTimeout(slutt,film?10800:t+3800));
 }catch(e){fxTrikkAktiv=false}};
+
+/* ===== Båttur på elva i Grenland (G-episodene): kanalbåtene var Grenlands trikkeskinner.
+   Klipp fra «Mysteriet på kanalen» (nr 1 og 2), uten tekst, flagg og ansikter, i mørk sepia. ===== */
+FX.BAATFILMER=[1,2,3,4,5,6,7,8].map(i=>'/skyggefronten/film/baat/b'+i+'.mp4');
+FX.BAATBILDER=[1,4,6,7].map(i=>'/skyggefronten/film/baat/b'+i+'.jpg');
+FX.BAATSTEMNING=['Du sitter mellom vedsekkene på dekk, med lua godt ned.','Maskinisten fyrer med ved. Kullet går til tyskerne.','Lanternene er skrudd ned. Elva er svart.','En tysk soldat står ved rekka og røyker.','Skipperen nikker, men sier ingenting.','Det lukter tjære og våt ull.','Båten glir forbi tømmerlensene ved Klosterøya.','Ved slusa står en vakt med lommelykt.','Noen har gjemt en bunke aviser under en presenning.','Damptrompeten tuter én gang, kort.'];
+FX.baatTur=(fra,til)=>{const f=FX.BAATFILMER.slice().sort(()=>Math.random()-.5).slice(0,3);
+ return FX.trikkTur(fra,til,{kant:'elv',tittel:'BÅTEN',filmer:f,bilder:FX.BAATBILDER,stem:FX.BAATSTEMNING,lyd:null,ingenRop:true})};
 
 /* ===== Lyd via WebAudio (låses opp ved første klikk eller tastetrykk på fjernkontrollen) ===== */
 const FXB=window.FX_BASE||'';
