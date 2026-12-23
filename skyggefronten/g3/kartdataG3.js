@@ -8,7 +8,7 @@ window.KART={"nodes":{
 "SOL":{"n":"Vestsiden (Solum)","x":260,"y":898,"z":"g","m":"Mulig trygt hus"},
 "BRE":{"n":"Brekkeparken","x":1324,"y":684,"z":"g","m":"Mulig trygt hus"},
 "KIR":{"n":"Skien kirke","x":751,"y":439,"z":"g","m":"Presten"},
-"HOY":{"n":"Høyers Hotel","x":1120,"y":781,"z":"y","m":"Start: Redaktøren"},
+"HOY":{"n":"Høyers Hotel","x":1120,"y":781,"lx":34,"z":"y","m":"Start: Redaktøren"},
 "TOR":{"n":"Torget","x":804,"y":681,"z":"y","m":"Start: Kontaktmannen · Fru Halvorsens kiosk"},
 "RAD":{"n":"Rådhuset","x":1060,"y":704,"z":"r","m":"NS-ordføreren"},
 "POL":{"n":"Politikammeret","x":951,"y":620,"z":"r","m":"Radioene lagres her · peilebilen starter"},
