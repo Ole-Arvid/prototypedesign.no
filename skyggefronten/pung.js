@@ -129,9 +129,9 @@
         const norm = x => String(x || '').toUpperCase().replace(/[^A-ZÆØÅ]/g, '');
         const gj = norm(msg.svar);
         if (gj && (gj === norm(m.svar) || norm(m.navn).includes(gj) && gj.length >= 4)) {
-          m.løst = true; m.av = p.role; if (u) u.m += 1;
+          m.løst = true; m.av = p.role; if (u) u.m += 1; if (m.k && m.skjul) m.skjul.forEach(l => { G[l] = G[l] || []; if (!G[l].includes(m.k)) G[l].push(m.k); });
           logg(G, `${p.role} knakk morsen fra London: «${m.kode}» = ${m.navn} (+1 merke).`);
-          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.` }, 6000);
+          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.${m.skjul && m.skjul.length ? ' Stedet er nå merket på kartet.' : ''}` }, 6000);
           svar('Morse knekt!', `«${m.kode}» = ${m.navn}. +1 merke.`);
         } else svar('Morse', `«${msg.svar}» stemmer ikke. Prøv en annen lampe på Enigma.`);
         return ferdig();
@@ -384,6 +384,15 @@
           try { if (window.FX && FX.feiring) FX.feiring({ tittel: 'NR. 24 ER MED VIDERE', tekst: 'Han kom rett fra forrige oppdrag', liten: 'Bonusspiller: nr. 24 følger dere gjennom spillet!', kort: true }); } catch (e) {}
           nr24Lagre(G);
         } } catch (e) {} }
+    /* London minner om nr. 24 til han er ute */
+    if (!G.nr24fri) { const r0 = G.round || 1;
+      if (G.nr24London !== r0 && (r0 === 2 || (r0 > 2 && r0 % 3 === 2))) { G.nr24London = r0;
+        const T = [`Fange nr. 24 sitter i ${FENGSEL}. Han vet hvor tyskerne gjemmer ting. Få ham ut.`,
+          `Prioritert oppdrag: nr. 24 i ${FENGSEL} må reddes. Den som havner i cella, vinn tilliten hans – tre stjerner, så kan dere bryte ut.`,
+          `Nr. 24 er fortsatt inne. Et offer kan lønne seg: én av dere i cella kan få ham ut. Han er verdt det.`];
+        const t = T[(G.nr24LondonN = (G.nr24LondonN || 0) + 1) % T.length];
+        logg(G, 'London: ' + t);
+        try { if (typeof window.flash === 'function') setTimeout(() => window.flash({ who: 'London', morse: 1, h: 'Redd nr. 24', p: t }), 2500); } catch (e) {} } }
     const o = G.nr24fri; if (!o) return;
     const n = (window.KART || {}).nodes || {};
     /* hemmelig oppdrag som bare nr. 24 kjenner */
