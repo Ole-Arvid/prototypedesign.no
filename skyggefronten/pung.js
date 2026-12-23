@@ -682,3 +682,6 @@
       else if(!S||!S.over){knapp.style.display='none';const o=document.getElementById('ptilbake');if(o)o.style.display='none';vistFor=''}}catch(e){}
     return of.apply(this,arguments)};
 })();
+
+/* ===== Avisutklipp fra krigsårene (avis.js) lastes inn på TV og mobil ===== */
+(function () { try { const c = document.currentScript; if (!c || !c.src) return; const s = document.createElement('script'); s.src = c.src.replace(/pung\.js(\?.*)?$/, 'avis.js'); document.head.appendChild(s); } catch (e) {} })();

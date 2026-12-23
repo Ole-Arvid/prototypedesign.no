@@ -321,7 +321,7 @@ function act(id,what,arg){
     if(d.s)return send(id,{type:'msg',h:'Allerede tømt',p:'Noen har vært her før deg.'});
     p.acted=true;d.s=true;const r=d6();
     if(PARTS.includes(d.c)){p.parts.push(d.c);log(`${p.role} fant ${d.c.toLowerCase()} ved ${name(p.pos)}!`);flash({who:name(p.pos),h:`Funnet: ${d.c}`,die:r,p:'Pakket i gammel avis under et løst bord.'},6000);send(id,{type:'roll',r,h:`Du fant ${d.c.toLowerCase()}`,p:'Du bærer det nå.'})}
-    else if(d.c==='Tom'){log(`Tom dropboks ved ${name(p.pos)}.`);send(id,{type:'roll',r,h:'Tomt',p:'Gjemmestedet er tomt.'})}
+    else if(d.c==='Tom'){log(`Tom dropboks ved ${name(p.pos)}.`);send(id,{type:'roll',r,h:'Tomt',p:window.SFAVIS?SFAVIS.dropp(G,id):'Gjemmestedet er tomt.'})}
     else{log(`Felle ved ${name(p.pos)}!`);setAlarm(G.alarm+2,'felle');setStemning(G.stemning-1,'en felle');send(id,{type:'roll',r,h:'Felle!',p:'En mann i lang frakk trer ut av porten. Alarm +2.'});kontroll(id,'r','Felle ved dropboksen')}
     fate(id,r);return pushAll();
   }

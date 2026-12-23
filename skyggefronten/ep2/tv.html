@@ -282,7 +282,7 @@ function act(id,what,arg){
       if(d.c==='Lastelisten'){G.know.sivil=togMed('Sivil vogn');log(`${p.role} fant lastelisten: tog ${G.know.sivil} har en vogn med sivile!`);flash({who:name(p.pos),h:'Funnet: Lastelisten',die:r,p:`Tog ${G.know.sivil} har en vogn med norske sivile.`},7000);send(id,{type:'roll',r,h:'Lastelisten',p:`Tog ${G.know.sivil} har en vogn med norske sivile.`})}
       else{p.items.push(d.c);log(`${p.role} fant ${d.c.toLowerCase()} ved ${name(p.pos)}!`);flash({who:name(p.pos),h:`Funnet: ${d.c}`,die:r,p:d.c==='Tobakk'?'Ekte tobakk. Vaktmannen ved porten vil sette pris på den.':'Pakket i voksduk under en løs flis.'},6000);send(id,{type:'roll',r,h:`Du fant ${d.c.toLowerCase()}`,p:'Du bærer den nå.'})}
     }
-    else if(d.c==='Tom'){log(`Tom dropboks ved ${name(p.pos)}.`);send(id,{type:'roll',r,h:'Tomt',p:'Gjemmestedet er tomt.'})}
+    else if(d.c==='Tom'){log(`Tom dropboks ved ${name(p.pos)}.`);send(id,{type:'roll',r,h:'Tomt',p:window.SFAVIS?SFAVIS.dropp(G,id):'Gjemmestedet er tomt.'})}
     else{log(`Felle ved ${name(p.pos)}!`);setAlarm(G.alarm+2,'felle');send(id,{type:'roll',r,h:'Felle!',p:'En mann i lang frakk trer ut av porten. Alarm +2.'});kontroll(id,'r','Felle ved dropboksen')}
     fate(id,r);return pushAll();
   }
