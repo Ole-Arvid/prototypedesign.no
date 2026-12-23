@@ -129,9 +129,9 @@
         const norm = x => String(x || '').toUpperCase().replace(/[^A-ZÆØÅ]/g, '');
         const gj = norm(msg.svar);
         if (gj && (gj === norm(m.svar) || norm(m.navn).includes(gj) && gj.length >= 4)) {
-          m.løst = true; m.av = p.role; if (u) u.m += 1; if (m.k && m.skjul) m.skjul.forEach(l => { G[l] = G[l] || []; if (!G[l].includes(m.k)) G[l].push(m.k); });
+          m.løst = true; m.av = p.role; if (u) u.m += 1;
           logg(G, `${p.role} knakk morsen fra London: «${m.kode}» = ${m.navn} (+1 merke).`);
-          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.${m.skjul && m.skjul.length ? ' Stedet er nå merket på kartet.' : ''}` }, 6000);
+          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.` }, 6000);
           svar('Morse knekt!', `«${m.kode}» = ${m.navn}. +1 merke.`);
         } else svar('Morse', `«${msg.svar}» stemmer ikke. Prøv en annen lampe på Enigma.`);
         return ferdig();
@@ -661,7 +661,7 @@
       const navn=o.querySelector('#ptb_navn').value.trim(),epost=o.querySelector('#ptb_epost').value.trim();
       const data={_subject:'Skyggefronten '+ep()+' – tilbakemelding',_template:'table',_captcha:'false',episode:ep(),rolle:(ME_&&ME_.role)||'',navn:navn||'(ikke oppgitt)',melding:tekst,tid:new Date().toLocaleString('nb-NO')};
       if(epost){data.email=epost;data._replyto=epost}
-      try{const r=await fetch(MOTTAK,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+      try{const ac=new AbortController();setTimeout(()=>ac.abort(),15000);const r=await fetch(MOTTAK,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
         if(r.ok&&String(j.success)!=='false'){status.className='ok';status.textContent='Takk! Beskjeden er sendt.';o.querySelector('#ptb_tekst').value='';setTimeout(()=>{o.style.display='none';knapp.style.display='block'},2500)}
         else throw new Error(j.message||r.status)}
       catch(e){status.className='feil';status.innerHTML='Kunne ikke sende nå. Du kan skrive til <a style="color:#e8c27a" href="mailto:post@prototypedesign.no?subject='+encodeURIComponent('Skyggefronten '+ep())+'&body='+encodeURIComponent(tekst)+'">post@prototypedesign.no</a>.';sb.disabled=false}
