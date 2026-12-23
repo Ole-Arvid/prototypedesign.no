@@ -86,13 +86,13 @@
     if (!G.started) { Object.values(G.players || {}).forEach(p => { delete p.pung; }); delete G.radio; return null; }
     try { fengselSjekk(G); } catch (e) {}
     const R = radio(G);
-    const liste = Object.entries(G.players || {}).map(([id, p]) => { const u = oppdater(G, id, p); return u ? { id, role: p.role, m: u.m, kr: u.kr } : null; }).filter(Boolean);
-    return { liste, radio: { igjen: Math.max(0, R.grense - R.brukt), grense: R.grense, tekst: R.tekst, tekstMaks: TEKST_MAKS }, kofi: KOFI };
+    const liste = Object.entries(G.players || {}).map(([id, p]) => { const u = oppdater(G, id, p); return u ? { id, role: p.role, m: u.m, kr: u.kr, legende: !!p.legende } : null; }).filter(Boolean);
+    return { liste, nr24: G.nr24fri ? { av: G.nr24fri.av, arvet: !!G.nr24fri.arvet } : null, radio: { igjen: Math.max(0, R.grense - R.brukt), grense: R.grense, tekst: R.tekst, tekstMaks: TEKST_MAKS }, kofi: KOFI };
   };
   P.tvMine = (G, id) => {
     if (!G.started) return null;
     const p = G.players[id]; const u = oppdater(G, id, p); if (!u) return null;
-    return { m: u.m, kr: u.kr, tips: u.tips, ep: EP, fengsel: fengselPub(G, p), kolja: koljaPub(G, p) };
+    return { m: u.m, kr: u.kr, tips: u.tips, ep: EP, fengsel: fengselPub(G, p), kolja: koljaPub(G, p), legende: !!p.legende, nr24: G.nr24fri ? { av: G.nr24fri.av, mål: G.nr24fri.k && !G.nr24fri.ok ? nodeNavn(G.nr24fri.k) : null } : null };
   };
   P.tvMsg = (G, id, msg, c) => {
     const p = G.players[id]; if (!p) return; const u = oppdater(G, id, p); const R = radio(G);
@@ -152,7 +152,7 @@
     let qr = '';
     if (lav) { try { if (!qrUrl && window.qrcode) { const q = qrcode(0, 'M'); q.addData(S.kofi); q.make(); qrUrl = q.createDataURL(3, 2); } } catch (e) {} qr = `<div style="margin-top:4px">${R.igjen ? 'Lite strøm på radioen.' : 'Radiobatteriet er flatt – figurene svarer skriftlig.'} Støtt spillet og få radiokode:</div>${qrUrl ? `<img src="${qrUrl}" alt="Ko-fi">` : `<div>${esc(S.kofi)}</div>`}`; }
     d.innerHTML = `<div>📻 Radiotid: <b>${min} min</b> igjen</div><div class="bar${lav ? ' tom' : ''}"><i style="width:${Math.round(andel * 100)}%"></i></div>` +
-      S.liste.map(x => `<div>${esc(x.role)}: <b>${x.m}</b> merker · <b>${x.kr}</b> kr</div>`).join('') + qr;
+      (S.nr24 ? `<div style="color:#f2c14e">👑 Nr. 24 er med dere${S.nr24.av ? ` · befridd av ${esc(S.nr24.av)}` : ''}</div>` : '') + S.liste.map(x => `<div>${x.legende ? '👑 ' : ''}${esc(x.role)}: <b>${x.m}</b> merker · <b>${x.kr}</b> kr</div>`).join('') + qr;
   };
 
   /* ================= MOBIL ================= */
@@ -290,7 +290,7 @@
   function fengselPub(G, p) {
     if (!p || !p.arrested) return null;
     const f = fengselData(G, p), r = G.round || 1;
-    return { sted: FENGSEL, nr: f.nr, kan: f.sist !== r && f.straff !== r, straff: f.straff === r, tillit: f.tillit, bonus: f.bonus, siste: f.siste, mål: G.nr24 && !G.nr24.ok ? nodeNavn(G.nr24.k) : null, merker: (p.pung && p.pung.m) || 0 };
+    return { sted: FENGSEL, nr: f.nr, kan: f.sist !== r && f.straff !== r, straff: f.straff === r, tillit: f.tillit, bonus: f.bonus, siste: f.siste, mål: G.nr24 && !G.nr24.ok ? nodeNavn(G.nr24.k) : null, merker: (p.pung && p.pung.m) || 0, befri: !G.nr24fri && f.tillit >= 3, fri24: !!G.nr24fri, pakke: !!(G.nr24 && G.nr24.ok) };
   }
   function vaktTipsInne(G) {
     try {
@@ -327,6 +327,21 @@
         svar(`Terning ${t} · Fange nr. 24 · tillit ${L}/5`, tx);
       } else if (t === 1) { f.tillit = Math.max(0, f.tillit - 1); svar(`Terning ${t} · Fange nr. 24`, '«Halt kjeft, eller jeg roper på vakta.» Han snur seg bort. Tilliten synker.'); }
       else svar(`Terning ${t} · Fange nr. 24`, 'Han tygger på fyrstikken og sier ingenting.');
+    } else if (msg.a === 'befri') {
+      if (G.nr24fri) return svar('Cella', 'Nr. 24 er allerede ute.');
+      if (f.tillit < 3) return svar('Cella', '«Hvorfor skulle jeg stole på deg?» Han trenger mer tillit (3 stjerner).');
+      const pk = G.nr24 && G.nr24.ok ? 1 : 0, v = Math.min(6, t + pk);
+      if (v >= 5) {
+        const begge = v === 6;
+        G.nr24fri = { av: p.role, r, k: null, ok: false, sist: r };
+        p.legende = true; nr24Lagre(G);
+        if (begge) { p.arrested = false; f.bonus = 0; delete p.fengsel; }
+        logg(G, begge ? `${p.role} og Fange nr. 24 rømte sammen fra ${FENGSEL}! ${p.role} er nå LEGENDE.` : `${p.role} fikk Fange nr. 24 ut av ${FENGSEL}! ${p.role} sitter igjen – men er nå LEGENDE.`);
+        c.send(id, { type: 'msg', h: `Terning ${t}${pk ? ' +1' : ''} · ${begge ? 'Dere er ute – begge to!' : 'Nr. 24 er ute!'}`, p: begge ? 'Nøkkelen fra sokken passer. Dere går ut gjennom vaktskiftet. Du er LEGENDE – kronen er din resten av spillet.' : 'Du lager bråk i gangen mens han smetter ut. Du blir igjen i cella – men du er LEGENDE nå.' });
+        try { if (window.FX && FX.feiring && !(window.FXK && FXK.torr)) FX.feiring({ tittel: begge ? 'FLUKTEN LYKTES!' : 'NR. 24 ER FRI!', tekst: `${p.role} ${begge ? 'og Fange nr. 24 rømte sammen' : 'befridde Fange nr. 24'}`, liten: 'Dere har frigjort bonusspiller: nr. 24 følger dere gjennom spillet!', krone: p.role }); } catch (e) {}
+      } else if (v >= 3) svar(`Terning ${t}${pk ? ' +1' : ''} · Ikke nå`, '«For mange vakter i gangen. Neste vaktskifte.» Dere trenger 5 eller 6.');
+      else if (t === 2) { f.straff = r + 1; svar(`Terning ${t} · Vakta stusser`, '«Was ist hier los?» Vakten blir stående. Neste runde må du sitte stille.'); }
+      else { f.tillit = Math.max(0, f.tillit - 1); f.straff = r + 1; svar(`Terning ${t} · Avslørt`, '«Verdammt!» Planen blir oppdaget. Isolat neste runde, og nr. 24 stoler mindre på deg.'); }
     } else if (msg.a === 'ut') {
       const bestikk = Math.min(3, Math.floor(((u && u.m) || 0) / 2)); if (u && bestikk) u.m -= bestikk * 2;
       const trengs = Math.max(2, 6 - f.bonus - bestikk);
@@ -340,7 +355,36 @@
       }
     }
   }
+  const NR24FRI = 'sf-nr24-fri';
+  function nr24Lagre(G) {
+    if (window.FXK && FXK.torr) return;
+    try { const leg = Object.values(G.players || {}).filter(q => q.legende).map(q => q.name); localStorage.setItem(NR24FRI, JSON.stringify({ t: Date.now(), ep: EP, av: G.nr24fri.av, leg })); } catch (e) {}
+  }
+  function nr24Bonus(G) {
+    if (!G.nr24arv) { G.nr24arv = 1;
+      try { const a = JSON.parse(localStorage.getItem(NR24FRI) || 'null');
+        if (a && a.ep !== EP && Date.now() - a.t < 4 * 3600e3 && !G.nr24fri) {
+          G.nr24fri = { av: a.av, arvet: true, r: G.round || 1, k: null, ok: false, sist: G.round || 1 };
+          Object.values(G.players || {}).forEach(q => { if ((a.leg || []).includes(q.name)) q.legende = true; });
+          logg(G, `Fange nr. 24 er med dere videre fra forrige brett! ${(a.leg || []).length ? 'Legendene bærer fortsatt kronen.' : ''}`);
+          try { if (window.FX && FX.feiring) FX.feiring({ tittel: 'NR. 24 ER MED VIDERE', tekst: 'Han kom rett fra forrige oppdrag', liten: 'Bonusspiller: nr. 24 følger dere gjennom spillet!', kort: true }); } catch (e) {}
+          nr24Lagre(G);
+        } } catch (e) {} }
+    const o = G.nr24fri; if (!o) return;
+    const n = (window.KART || {}).nodes || {};
+    /* hemmelig oppdrag som bare nr. 24 kjenner */
+    if (!o.k) { const her = new Set(Object.values(G.players || {}).map(q => q.pos)); const ks = Object.keys(n).filter(k => n[k].z !== 'r' && !her.has(k) && !/fengsel|møllergata|politikammer|start/i.test(n[k].n + ' ' + (n[k].m || '')));
+      if (ks.length) { o.k = ks[Math.floor(Math.random() * ks.length)]; logg(G, `Nr. 24 hvisker om et skjult våpenlager ved ${nodeNavn(o.k)}. Hent det!`); } }
+    if (o.k && !o.ok) { const fri = Object.values(G.players || {}).filter(q => q.role && !q.arrested);
+      if (fri.some(q => q.pos === o.k)) { o.ok = true; fri.forEach(q => { if (q.pung) q.pung.m += 3; }); G.alarm = Math.max(0, (G.alarm || 0) - 1);
+        logg(G, `Våpenlageret til nr. 24 ved ${nodeNavn(o.k)} er hentet: +3 merker til alle ute og alarmen synker 1.`); } }
+    /* hver ny runde speider han for dere, og hjelper dem som sitter inne */
+    const r = G.round || 1;
+    if (o.sist !== r) { o.sist = r; const nm = vaktTipsInne(G); if (nm) logg(G, `Nr. 24 speider: vakter ved ${nm}.`);
+      Object.values(G.players || {}).forEach(q => { if (q.arrested && q.fengsel) q.fengsel.bonus = Math.max(q.fengsel.bonus, 2); }); }
+  }
   function fengselSjekk(G) {
+    try { nr24Bonus(G); } catch (e) {}
     const o = G.nr24; if (!o || o.ok) return;
     const fri = Object.values(G.players || {}).filter(p => p.role && !p.arrested);
     if (fri.some(p => p.pos === o.k)) {
@@ -411,8 +455,17 @@
     try { nr24Kontakt(); const t = document.querySelector('#tabs [data-t="kontakter"]'); if (t) t.click();
       setTimeout(() => { const b = document.querySelector('[data-b="nr24"]'); if (b) b.click(); }, 120); } catch (e) {}
   }
+  function tegnLegende() {
+    const leg = !!(ME0 && ME0.pung && ME0.pung.legende), n24 = ME0 && ME0.pung && ME0.pung.nr24;
+    let b = document.getElementById('legendemerke');
+    if (!leg && !n24) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'legendemerke'; document.body.appendChild(b); }
+    b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:61;background:#2a1f08;color:#f2c14e;border:1px solid #f2c14e;border-radius:16px;padding:5px 10px;font:700 13px Georgia,serif;box-shadow:0 0 12px rgba(242,193,78,.45);pointer-events:none';
+    b.textContent = (leg ? '👑 LEGENDE' : '') + (n24 ? `${leg ? ' · ' : '👑 '}nr. 24 med${n24.mål ? ` · lager: ${n24.mål}` : ''}` : '');
+  }
   /* --- mobil: knapp og vindu for cella --- */
   function tegnCelle(pb) {
+    try { tegnLegende(); } catch (e) {}
     const f = ME0 && ME0.pung && ME0.pung.fengsel;
     let b = document.getElementById('celleknapp');
     if (!f || !ME0.arrested) { if (b) b.remove(); const v = document.getElementById('cellevindu'); if (v) v.remove(); return; }
@@ -441,10 +494,11 @@
       ${f.straff ? '<p style="color:#e05a4e"><b>Isolat:</b> vaktene holder øye med deg denne runden.</p>' : f.kan ? `
       <button data-a="lytt" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:#d9a441;color:#1a1208;font:15px Georgia,serif;text-align:left"><b>👂 Lytt ved døra</b> – 4+ gir vakttips ute · 1 = oppdaget</button>
       <button data-a="nr24" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🚬 Snakk med Fange nr. 24</b> – 3+ gir tillit (${st})</button>
+      ${f.befri ? `<button data-a="befri" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #f2c14e;background:#3a2a08;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>👑 Befri Fange nr. 24</b> – 6: dere rømmer begge · 5: han rømmer, du blir igjen${f.pakke ? ' · +1 for pakken' : ''}</button>` : ''}
       <button data-a="ut" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🗝 Prøv å komme ut</b> – trenger ${ut}+${f.merker >= 2 ? ' (bruker merker som bestikkelse)' : ''}</button>` : '<p style="opacity:.8">Du har gjort ditt denne runden. Vent på neste.</p>'}
       <button id="cprat" style="display:block;width:100%;margin:4px 0 8px;padding:10px;border-radius:10px;border:1px dashed #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>💬 Hvisk med Fange nr. 24</b> – prat med ham, skriv eller snakk</button>
       ${f.mål ? `<p style="margin:8px 0 0;font-size:14px">Fange nr. 24 venter på pakken sin ved <b>${esc(f.mål)}</b> – be gjengen hente den.</p>` : ''}
-      <p style="margin:8px 0 0;font-size:13px;opacity:.75">Tillit hos Fange nr. 24: ${st}. Gjengen kan gi deg merker via pungen – 2 merker = +1 på rømningskastet.</p>`;
+      ${f.fri24 ? '<p style="margin:8px 0 0;color:#f2c14e">👑 Nr. 24 er ute og hjelper dere (+2 på rømning).</p>' : f.tillit < 3 ? '<p style="margin:8px 0 0;font-size:13px;opacity:.75">Med 3 stjerner tillit kan du prøve å befri nr. 24.</p>' : ''}<p style="margin:8px 0 0;font-size:13px;opacity:.75">Tillit hos Fange nr. 24: ${st}. Gjengen kan gi deg merker via pungen – 2 merker = +1 på rømningskastet.</p>`;
     v.querySelector('#clukk').onclick = () => v.remove();
     const cp = v.querySelector('#cprat'); if (cp) cp.onclick = snakkNr24;
     v.querySelectorAll('button[data-a]').forEach(x => x.onclick = () => { if (TX) TX({ type: 'pung', op: 'celle', a: x.dataset.a }); v.querySelectorAll('button[data-a]').forEach(y => y.disabled = true); });
@@ -481,7 +535,8 @@
   let sendt = false, flt = 5, blink = null, RADER = null, HVA = '', sistKort = 0;
   const escp = x => String(x == null ? '' : x).replace(/[<&>]/g, c => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;' }[c]));
   const lite = n => `<span class="pp">${Array.from({ length: 9 }, (_, i) => `<i class="${PIP[n].includes(i) ? 'p' : ''}"></i>`).join('')}</span>`;
-  const tabellHtml = () => RADER && RADER.length ? `<div class="put">${RADER.map(r => `<div class="${r.farge}"><span style="display:flex">${r.v.map(lite).join('')}</span><span>${escp(r.h)} · <b>${escp(r.stempel)}</b></span></div>`).join('')}</div>` : '';
+  const m6 = rr => { const ut = []; (rr || []).forEach(r => { if (r.v.includes(6) && r.farge !== 'rod') { const a = r.v.filter(x => x !== 6); if (a.length) ut.push(Object.assign({}, r, { v: a })); ut.push(Object.assign({}, r, { v: [6], farge: 'gronn', h: r.h + ' + uventet hjelp fra Milorg', stempel: r.stempel + ' + MILORG' })); } else ut.push(r); }); return ut; };
+  const tabellHtml = () => RADER && RADER.length ? `<div class="put">${m6(RADER).map(r => `<div class="${r.farge}"><span style="display:flex">${r.v.map(lite).join('')}</span><span>${escp(r.h)} · <b>${escp(r.stempel)}</b></span></div>`).join('')}</div>` : '';
   const ORD = { rod: 'TAP', gul: 'FARE', gronn: 'FLAKS' };
   const visKort = k => {
     if (!k || !k.t || k.t === sistKort) return; sistKort = k.t;

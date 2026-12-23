@@ -756,11 +756,12 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
    const b=buf;buf=null;K.probe=null;
    if(K.need){const g=JSON.parse(snap);Object.keys(G).forEach(k=>delete G[k]);Object.assign(G,g);return false}
    K.sisteB=b;b.forEach(([n,a])=>{try{orig[n].apply(null,a)}catch(e){}});if(err)throw err;return true};
-  const bilde=(G,id)=>{const p=G.players[id]||{};const u=(p.pung||{});return {arr:!!p.arrested,avh:!!p.avhor,deler:(p.parts||[]).length,m:u.m||0,kr:u.kr||0,alarm:G.alarm||0,vt:(G.vaktTips||[]).length,over:!!G.over,role:p.role||p.name||'Agenten'}};
+  const bilde=(G,id)=>{const p=G.players[id]||{};const u=(p.pung||{});return {arr:!!p.arrested,avh:!!p.avhor,deler:(p.parts||[]).length,m:u.m||0,kr:u.kr||0,alarm:G.alarm||0,vt:(G.vaktTips||[]).length,over:!!G.over,n24:!!G.nr24fri,role:p.role||p.name||'Agenten'}};
   const tolk=(f,e,b,id)=>{const fl=b.filter(x=>x[0]==='flash').map(x=>x[1][0]||{}),sn=b.filter(x=>x[0]==='send'&&x[1][0]===id).map(x=>x[1][1]||{});
-   const h=((fl.filter(o=>o.h&&o.die).pop()||sn.filter(o=>o.h&&o.type==='roll').pop()||sn.filter(o=>o.h&&o.type!=='msg').pop()||fl.filter(o=>o.h&&!/→/.test(o.h)).pop()||sn.filter(o=>o.h).pop()||{}).h||'').replace(/<[^>]+>/g,'');
+   const h=((fl.filter(o=>o.h&&o.die).pop()||sn.filter(o=>o.h&&o.type==='roll').pop()||sn.filter(o=>o.h&&o.type!=='msg').pop()||fl.filter(o=>o.h&&!/→/.test(o.h)).pop()||sn.filter(o=>o.h).pop()||{}).h||'').replace(/<[^>]+>/g,'').replace(/^Terning \d[^·]*·\s*/,'');
    let farge='gronn',stempel='FRI PASSASJE',art='fri';
-   if((e.arr&&!f.arr)||(e.over&&!f.over&&e.arr)){farge='rod';stempel='ARRESTERT';art='arr'}
+   if(e.n24&&!f.n24){stempel=e.arr?'NR. 24 FRI':'FLUKT · NR. 24 FRI';art='befri'}
+   else if((e.arr&&!f.arr)||(e.over&&!f.over&&e.arr)){farge='rod';stempel='ARRESTERT';art='arr'}
    else if(e.deler<f.deler){farge='rod';stempel='DELER TAPT';art='tap'}
    else if(e.avh||sn.some(o=>o.type==='avhor')){farge='gul';stempel=(e.kr<f.kr||e.m<f.m)?'AVHØR · RANET':'AVHØR';art='avh'}
    else if(e.kr<f.kr||e.m<f.m){farge='rod';stempel='RANET';art='ran'}
@@ -768,6 +769,9 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
    else if(e.deler>f.deler){stempel='DEL FUNNET';art='del'}
    else if(e.vt>f.vt){stempel='+'+(e.vt-f.vt)+' VAKTTIPS';art='tips'}
    else if(e.m>f.m){stempel='+'+(e.m-f.m)+' MERKER';art='merker'}
+   else if(/avslørt|oppdaget|fersk gjerning|sett!|noen så/i.test(h)){farge='rod';stempel=/avslørt/i.test(h)?'AVSLØRT':'OPPDAGET';art='avh'}
+   else if(/stusser|isolat|sitte stille/i.test(h)){farge='gul';stempel='ISOLAT';art='avh'}
+   else if(/ikke nå|ingenting|stillhet|ingen tips|bare skritt|tygger/i.test(h)){farge='gul';stempel='INGENTING';art='annet'}
    else if(h&&!/fri passasje|stille|sluppet|slipper/i.test(h)){stempel='OK';art='annet'}
    return {farge,stempel,art,h:h||stempel}};
   K.tolk=tolk;K.bilde=bilde;
@@ -776,9 +780,9 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
    const svg=document.getElementById('svg'),vb=svg&&svg.getAttribute('viewBox');
    window.setTimeout=function(fn,ms){try{if(String(fn).indexOf('fullMap')>=0)return st0(fn,ms)}catch(e){}return 0};window.setInterval=()=>0;window.requestAnimationFrame=()=>0;
    if(window.FX)FX.trikkTur=()=>{};if(cf)api.sett('cardFx',()=>{});
-   K.probe=id;K.seed=[v];K.need=false;buf=[];let res=null;
+   K.torr=true;K.probe=id;K.seed=[v];K.need=false;buf=[];let res=null;
    try{om(id,m)}catch(x){}
-   const b=buf;buf=null;K.probe=null;const igjen=K.need;K.need=false;K.seed=[];
+   const b=buf;buf=null;K.probe=null;K.torr=false;const igjen=K.need;K.need=false;K.seed=[];
    try{res=tolk(f,bilde(G,id),b,id);if(igjen){res.h=res.h+' – så nytt kast';if(res.art==='fri'){res.stempel='NYTT KAST';res.farge='gul';res.art='nytt'}}}catch(x){res={farge:'gul',stempel:'?',art:'?',h:'Ukjent'}}
    const g=JSON.parse(snap);Object.keys(G).forEach(k=>delete G[k]);Object.assign(G,g);
    window.setTimeout=st0;window.setInterval=si0;window.requestAnimationFrame=raf;if(window.FX&&tt)FX.trikkTur=tt;if(cf)api.sett('cardFx',cf);
@@ -800,7 +804,7 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
     orig.pushAll&&orig.pushAll();K.vis(r,nm,()=>{p.seed.push(r);K.sist={r,t:Date.now()};K.ferdig={id,r,f:p.f};gjor(id,p.m,p.seed)},p.utfall);return}
    if(K.pend[id]){orig.send&&orig.send(id,{type:'msg',h:'Kast terningen først',p:'Trykk på terningen på skjermen din.'});return}
    gjor(id,m,[])};
-  K.etter=id=>{const d=K.ferdig;if(!d||d.id!==id)return;K.ferdig=null;try{const G=api.G();const res=tolk(d.f,bilde(G,id),K.sisteB||[],id);const k=FX.terningKort(res,bilde(G,id).role,d.r);K.kort=K.kort||{};K.kort[id]=Object.assign({t:Date.now(),n:d.r},k);orig.pushAll&&orig.pushAll()}catch(e){}};
+  K.etter=id=>{const d=K.ferdig;if(!d||d.id!==id)return;K.ferdig=null;try{const G=api.G();const res=tolk(d.f,bilde(G,id),K.sisteB||[],id);   if(d.r===6&&!bilde(G,id).arr){const pl=G.players[id];if((G.alarm||0)>0){G.alarm--;res.milorg='ALARMEN SYNKER 1'}else{if(pl&&pl.pung)pl.pung.m+=2;res.milorg='+2 MERKER'}    G.log.push(`Uventet hjelp fra Milorg til ${(pl||{}).role||'agenten'}: ${res.milorg.toLowerCase()}.`);if(res.farge==='gul'&&res.art==='alarm'){}else if(res.farge!=='rod')res.farge='gronn'}const k=FX.terningKort(res,bilde(G,id).role,d.r);K.kort=K.kort||{};K.kort[id]=Object.assign({t:Date.now(),n:d.r},k);orig.pushAll&&orig.pushAll()}catch(e){}};
   api.sett('onMsg',ny);window.__onMsg=ny;
  };
 
@@ -865,7 +869,8 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
 #fxtbok .r{display:flex;gap:.6em;align-items:center;padding:.25em .5em;border-radius:8px;margin:.2em 0;color:#111}.fxtbr{background:#d8352a;color:#fff!important}.fxtbg{background:#f2c22e}.fxtbn{background:#3f9a56;color:#fff!important}
 #fxtbok small{color:#c9b79a}`;
  document.head.appendChild(st);
- FX.utfallTabell=rader=>'<table>'+rader.map(r=>`<tr class="${r.farge}" data-v="${r.v.join(' ')}"><td>${r.v.map(lite).join('')}</td><td>${esc(r.h)} · <b>${esc(r.stempel)}</b></td></tr>`).join('')+'</table>';
+ FX.utfallTabell=rader=>'<table>'+FX.medMilorg(rader).map(r=>`<tr class="${r.farge}" data-v="${r.v.join(' ')}"><td>${r.v.map(lite).join('')}</td><td>${esc(r.h)} · <b>${esc(r.stempel)}</b></td></tr>`).join('')+'</table>';
+ FX.medMilorg=rader=>{const ut=[];(rader||[]).forEach(r=>{if(r.v.includes(6)&&r.farge!=='rod'){const a=r.v.filter(x=>x!==6);if(a.length)ut.push(Object.assign({},r,{v:a}));ut.push(Object.assign({},r,{v:[6],farge:'gronn',h:r.h+' + uventet hjelp fra Milorg',stempel:r.stempel+' + MILORG'}))}else ut.push(r)});return ut};
  const gren=()=>/\/g\d/.test(location.pathname);
  const pick=a=>a[Math.floor(Math.random()*a.length)];
  FX.telegram=(res,rolle)=>{const R=String(rolle||'AGENTEN').toUpperCase();const G=gren();
@@ -875,6 +880,7 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
    ran:[`${R} RANET AV SOLDATEN STOPP KASSA TØMT STOPP`],
    avh:/RANET/.test(res.stempel||'')?[`${R} STANSET STOPP SOLDATEN TØMTE LOMMENE STOPP AVHØR VENTER STOPP`]:[`${R} STANSET VED KONTROLLEN STOPP AVHØR PÅ STEDET STOPP`,`${R} KALT INN TIL AVHØR STOPP HOLD MUNN STOPP`],
    alarm:[`TYSKERNE PÅ VAKT STOPP ALARMEN STIGER STOPP`,`${R} SETT AV PATRULJE STOPP ETTERLYST STOPP`],
+   befri:/FLUKT/.test(res.stempel||'')?[`${R} OG NR. 24 RØMT FRA ${fengsel} STOPP LEGENDE STOPP`]:[`NR. 24 UTE AV ${fengsel} STOPP ${R} SITTER IGJEN SOM LEGENDE STOPP`],
    nytt:[`${R} PÅ KANTEN STOPP NYTT KAST AVGJØR STOPP`],
    del:[`${R} FANT EN DEL STOPP GOD JOBB STOPP`],tips:[`${R} FIKK NYTT VAKTTIPS STOPP KARTET OPPDATERT STOPP`],
    merker:[`${R} SKAFFET RASJONERINGSMERKER STOPP`],
@@ -882,8 +888,8 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
   return pick(V[res.art]||V.annet)};
  const ORD={rod:'TAP',gul:'FARE',gronn:'FLAKS'};
  FX.terningKort=(res,rolle,n)=>{let o=document.getElementById('fxtkort');if(!o){o=document.createElement('div');o.id='fxtkort';document.body.appendChild(o)}
-  const tekst=FX.telegram(res,rolle);
-  o.className=res.farge;o.innerHTML=`<div class="hd"><span>TELEGRAM · ${ORD[res.farge]}</span>${n?lite(n):''}</div><div class="tx">${esc(tekst)}</div><span class="sp">${esc(res.stempel)}</span>`;
+  let tekst=FX.telegram(res,rolle);if(res.milorg)tekst+=` UVENTET HJELP FRA MILORG STOPP ${res.milorg} STOPP`;
+  o.className=res.farge;o.innerHTML=`<div class="hd"><span>TELEGRAM · ${ORD[res.farge]}</span>${n?lite(n):''}</div><div class="tx">${esc(tekst)}</div><span class="sp">${esc(res.stempel)}</span>${res.milorg?' <span class="sp">MILORG</span>':''}`;
   void o.offsetWidth;o.classList.add('on');
   const ms=Math.min(6500,3800+tekst.split(/\s+/).length*180);clearTimeout(o._t);
   const lukk=()=>{o.classList.remove('on');document.removeEventListener('keydown',kd,true)};
@@ -902,6 +908,8 @@ ${rad('fxtbr',ds(1,2,3),'Rød sone: stanset på 1–3 · avhør')}${rad('fxtbg',
 <h3>Tyskernes trekk</h3>${rad('fxtbn',ds(1,2),'1–2: patruljen står stille')}${rad('fxtbg',ds(3,4),'3–4: ett steg')}${rad('fxtbr',ds(5,6),'5–6: to steg')}<small>Alene: 1–3 / 4–5 / 6. Ved alarm 5 eller mer: +1. Alarm 7 gir razzia.</small>
 <h3>Arrestert</h3>${rad('fxtbn',ds(6),'6: du smugler ut en melding')}<small>I cella kan du lytte, snakke med fange nr. 24 eller prøve å komme ut.</small>
 ${G&&/\/g1/.test(location.pathname)?'':`<h3>Kolja (brød koster 2 merker)</h3>${rad('fxtbn',ds(3,4,5,6),'3–6: han gir deg et tips')}${rad('fxtbg',ds(2),'2: han spiser i stillhet, ingen tips')}${rad('fxtbr',ds(1),'1: en nabo så dere, alarmen stiger 1')}`}
+<h3>Sekseren</h3>${rad('fxtbn',ds(6),'Kaster du 6 selv og ikke blir tatt: uventet hjelp fra Milorg – alarmen synker 1 (eller +2 merker)')}
+<h3>Befri Fange nr. 24</h3><small>Med 3 stjerner tillit i cella. Gjengen kan ofre en bonde for å få en dronning.</small>${rad('fxtbn',ds(6),'6: dere rømmer begge – du blir LEGENDE 👑')}${rad('fxtbn',ds(5),'5: nr. 24 rømmer, du blir igjen – men er LEGENDE 👑')}${rad('fxtbg',ds(3,4),'3–4: ikke nå')}${rad('fxtbr',ds(1,2),'2: isolat · 1: avslørt, tillit −1')}<small>Ute følger nr. 24 gjengen: vakttips hver runde, +2 på rømning for dem inne, og et skjult våpenlager (+3 merker til alle, alarm −1). Spiller dere neste brett rett etter, er han med videre.</small>
 <h3>Kortfargene</h3>${rad('fxtbr','','Rødt telegram: tap (arrestert, delene tapt, ranet)')}${rad('fxtbg','','Gult telegram: fare (avhør, alarm, nytt kast)')}${rad('fxtbn','','Grønt telegram: flaks (fri passasje, del funnet, tips)')}
 <p><small>OK eller Tilbake lukker · T åpner og lukker</small></p>`};
  const bok=()=>{let o=document.getElementById('fxtbok');if(!o){o=document.createElement('div');o.id='fxtbok';o.tabIndex=-1;document.body.appendChild(o)}
@@ -915,4 +923,52 @@ ${G&&/\/g1/.test(location.pathname)?'':`<h3>Kolja (brød koster 2 merker)</h3>${
   const b=document.createElement('button');b.id='fxtbm';b.textContent='🎲 Terningboka';b.onclick=()=>{const m=document.getElementById('fxmeny');m&&m.classList.remove('on');setTimeout(bok,80)};
   const s=document.getElementById('fxsymm');L.insertBefore(b,s?s.nextSibling:L.firstChild)};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iMeny);else iMeny();
+})();
+
+/* ===== Legender og nr. 24: feiring med fanfare og knallbommer, kroner på brettet (CL-23.12.26-03) ===== */
+(function(){
+ const FX=window.FX=window.FX||{};
+ const esc=s=>String(s==null?'':s).replace(/[<&>"]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;','"':'&quot;'}[c]));
+ const st=document.createElement('style');
+ st.textContent=`#fxfest{position:fixed;inset:0;z-index:9700;display:none;background:radial-gradient(ellipse at 50% 120%,rgba(60,30,8,.55),rgba(4,6,12,.93) 70%);color:#f3ead3;text-align:center}
+#fxfest.on{display:block}#fxfest canvas{position:absolute;inset:0;width:100%;height:100%}
+#fxfest .ff{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-family:Georgia,serif}
+#fxfest .kr{font-size:140px;line-height:1;filter:drop-shadow(0 0 30px rgba(242,193,78,.9));animation:fxkr 1.6s ease-in-out infinite}
+@keyframes fxkr{50%{transform:scale(1.12) rotate(4deg)}}
+#fxfest h1{margin:.15em 0 .1em;font:900 84px 'Courier New',monospace;letter-spacing:.08em;color:#f2c14e;text-shadow:0 0 24px rgba(242,193,78,.8),0 4px 0 #000;animation:fxinn .7s cubic-bezier(.2,.8,.3,1.3)}
+@keyframes fxinn{from{transform:scale(.3);opacity:0}}
+#fxfest .tx{font:700 38px Georgia,serif}#fxfest .sm{margin-top:.8em;font:400 26px Georgia,serif;color:#e8d9b0;opacity:.9}`;
+ document.head.appendChild(st);
+ const lydPaa=()=>{try{return !FX.lydPaa||FX.lydPaa()}catch(e){return true}};
+ const lyd=(kort)=>{if(!lydPaa())return;try{const A=new (window.AudioContext||window.webkitAudioContext)(),t0=A.currentTime+.05,ut=A.createGain();ut.gain.value=.5;ut.connect(A.destination);
+  /* fanfare: trompeter i C-dur */
+  const toner=kort?[[392,0,.18],[523,.2,.5]]:[[392,0,.16],[392,.18,.16],[392,.36,.16],[523,.56,.55],[392,1.15,.2],[523,1.38,.2],[659,1.6,.9],[784,2.2,1.2]];
+  toner.forEach(([f,s,d])=>{[1,2.01,3].forEach((h,i)=>{const o=A.createOscillator(),g=A.createGain();o.type=i?'square':'sawtooth';o.frequency.value=f*h;g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(.16/(i+1),t0+s+.03);g.gain.setValueAtTime(.13/(i+1),t0+s+d*.7);g.gain.exponentialRampToValueAtTime(.001,t0+s+d);o.connect(g);g.connect(ut);o.start(t0+s);o.stop(t0+s+d+.05)})});
+  /* knallbommer: støy med fallende filter */
+  const smell=(s,styrke)=>{const n=A.sampleRate*.9,b=A.createBuffer(1,n,A.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+   const src=A.createBufferSource(),fl=A.createBiquadFilter(),g=A.createGain();src.buffer=b;fl.type='lowpass';fl.frequency.setValueAtTime(3000,t0+s);fl.frequency.exponentialRampToValueAtTime(120,t0+s+.6);g.gain.value=styrke;src.connect(fl);fl.connect(g);g.connect(ut);src.start(t0+s)};
+  (kort?[.7,1.1]:[1.2,1.9,2.4,2.9,3.3,3.6,4.2,4.5,5.1]).forEach((s,i)=>smell(s,.6+((i*7)%5)/6));
+  setTimeout(()=>A.close(),8000)}catch(e){}};
+ FX.feiring=o=>{o=o||{};let d=document.getElementById('fxfest');if(!d){d=document.createElement('div');d.id='fxfest';document.body.appendChild(d)}
+  d.innerHTML=`<canvas></canvas><div class="ff"><div class="kr">👑</div><h1>${esc(o.tittel||'LEGENDE!')}</h1><div class="tx">${esc(o.tekst||'')}</div><div class="sm">${esc(o.liten||'')}</div></div>`;
+  d.classList.add('on');lyd(o.kort);
+  const cv=d.querySelector('canvas'),W=cv.width=innerWidth,H=cv.height=innerHeight,x=cv.getContext('2d');const P=[];const F=['#f2c14e','#ffffff','#d8352a','#3f9a56','#e8a13a','#9fc4ff'];
+  const pang=()=>{const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),f=F[Math.floor(Math.random()*F.length)],n=70;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,v=2+Math.random()*5;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,f})}};
+  let k=0,stopp=Date.now()+(o.kort?4500:8000);const sk=o.kort?[700,1100]:[1200,1900,2400,2900,3300,3600,4200,4500,5100,5800];sk.forEach(ms=>setTimeout(pang,ms));
+  const tegn=()=>{x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+   for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.011;if(p.l<=0){P.splice(i,1);continue}x.fillStyle=p.f;x.globalAlpha=p.l;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}x.globalAlpha=1;
+   if(Date.now()<stopp)requestAnimationFrame(tegn);else{d.classList.remove('on');d.innerHTML=''}};tegn();
+  const lukk=e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='Backspace'){stopp=0;document.removeEventListener('keydown',lukk,true)}};document.addEventListener('keydown',lukk,true);
+  try{const G=window.__G&&__G();if(G&&Array.isArray(G.log)&&o.krone)G.log.push(`👑 ${o.krone} er LEGENDE.`)}catch(e){}};
+ /* kroner og nr. 24-brikke på brettet */
+ const noder=()=>{let N=(window.KART&&KART.nodes)||null;if(!N){try{N=(0,eval)('typeof K!=="undefined"&&K.nodes?K.nodes:null')}catch(e){}}return N||{}};
+ const kroner=()=>{try{const G=window.__G&&__G();const svg=document.getElementById('svg');if(!G||!svg)return;const old=svg.querySelector('#fxkroner');if(old)old.remove();
+  const N=noder(),ps=Object.values(G.players||{});const leg=ps.filter(p=>p.legende&&N[p.pos]);if(!leg.length&&!G.nr24fri)return;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='fxkroner';g.setAttribute('pointer-events','none');let h='';
+  leg.forEach(p=>{const v=N[p.pos];h+=`<text x="${v.x+16}" y="${v.y-22}" font-size="34" text-anchor="middle" style="filter:drop-shadow(0 0 6px #f2c14e)">👑</text>`});
+  if(G.nr24fri){const f=ps.find(p=>p.role===G.nr24fri.av&&!p.arrested&&N[p.pos])||ps.find(p=>!p.arrested&&N[p.pos]);if(f){const v=N[f.pos];
+   h+=`<g transform="translate(${v.x-34},${v.y+26})"><circle r="17" fill="#2a1f08" stroke="#f2c14e" stroke-width="3"/><text y="7" font-size="18" font-weight="900" fill="#f2c14e" text-anchor="middle" font-family="Courier New,monospace">24</text><text y="-16" font-size="18" text-anchor="middle">👑</text></g>`}
+   if(G.nr24fri.k&&!G.nr24fri.ok&&N[G.nr24fri.k]){const v=N[G.nr24fri.k];h+=`<g transform="translate(${v.x},${v.y})"><circle r="30" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="6 6"/><text y="-36" font-size="20" fill="#f2c14e" text-anchor="middle" font-family="Georgia,serif" font-weight="700" paint-order="stroke" stroke="#000" stroke-width="4">Nr. 24s lager</text></g>`}}
+  g.innerHTML=h;svg.appendChild(g)}catch(e){}};
+ const ot=FX.tick;FX.tick=function(){const r=ot?ot.apply(this,arguments):undefined;setTimeout(kroner,0);return r};
 })();
