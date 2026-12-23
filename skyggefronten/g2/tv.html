@@ -171,7 +171,7 @@ function startGame(){try{FX.nullstill()}catch(e){}
   log(`Oppdraget starter. Kallesignal ${call[0]}. Radioen står ved ${name(radio)}.`);
   nyttRykte();
   save();render();pushAll();
-  G.vaktTips=['HER','POL'];log('London: Kjente vaktposter: tysk vakt ved Herøya etter bombingen, og Statspolitiet ved Politikammeret.');flash({who:'London',h:'Første ordre',p:`I dag bombet amerikanske fly fabrikken på Herøya. Grenland er fullt av rykter, og NS sier at arbeiderne var målet. Lag en ekstrautgave før kirkeklokkene ringer. Radioen står ved ${name(radio)}, og BBC sender kl. 21, 23, 01 og 03. Snakk med vitnene, sjekk ryktene, hent stensilene, papiret og blekket, og knekk koden som sier hvor dere skal trykke. Kallesignal: ${call[0]}.${G.opts.hint==='mange'?' '+dropTips():''}`},11000);
+  G.vaktTips=['HER','POL'];log('London: Kjente vaktposter: tysk vakt ved Herøya etter bombingen, og Statspolitiet ved Politikammeret.');flash({who:'London',h:'Første ordre',p:`I dag bombet amerikanske fly fabrikken på Herøya. Grenland er fullt av rykter, og NS sier at arbeiderne var målet. Lag en ekstrautgave før kirkeklokkene ringer. Radioen står ved ${name(radio)}, og BBC sender kl. 21, 23, 01 og 03. Snakk med vitnene, sjekk ryktene, hent stensilene, papiret og blekket, og knekk koden som sier hvor dere skal trykke. Kallesignal: ${call[0]}. Se filmen «Hva skjedde på Herøya?» i Arkivet (tast A).${G.opts.hint==='mange'?' '+dropTips():''}`},11000);
 }
 
 /* ---------- folkestemning og folkemunne ---------- */
