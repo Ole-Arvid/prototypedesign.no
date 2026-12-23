@@ -67,7 +67,7 @@ button:disabled{opacity:.45}
 #bubble.alarm{border-color:#e02020;background:#fff0f0;color:#b00000;font-size:24px}
 #bubble.alarm::after{border-right-color:#e02020}
 #sat{display:none}
-.sat-ok{background:#3ccf6e!important;color:#fff}.sat-bad{background:#e02020!important;color:#fff}
+.sat-ok{background:#3ccf6e!important;color:#fff}.sat-mid{background:#ffc93c!important;color:#3a1030}.sat-bad{background:#e02020!important;color:#fff}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tools button,.tools select{font:800 15px 'Baloo 2',system-ui,sans-serif;padding:6px 12px;min-height:44px}
 .tools select{border-radius:999px;border:2px solid #d9b3c8;background:#fff;pointer-events:auto}
 .pin{background:none;border:0}.pin svg{width:36px;height:44px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
@@ -109,7 +109,7 @@ button:disabled{opacity:.45}
     <h1 style="font-size:34px">Gjem vennene</h1>
     <p><b>Voksen:</b> Gå til et gjemmested og trykk «Gjem her». Stå stille mens mobilen måler. Gjem vennene minst 10 meter fra hverandre. Du trenger ikke gjemme alle.</p>
     <p><span class="pill" id="satSetup">🛰 …</span> <span id="gpsInfo" style="font-weight:800">Venter på GPS …</span></p>
-    <p class="small">Satellitt-signal: grønn = bedre enn ±2 m, rød = dårligere. Inne og mellom høye hus blir det rødt – lek helst ute under åpen himmel.</p>
+    <p class="small">Satellitt-signal: grønn = bedre enn ±2 m, gul = 2–8 m (greit), rød = over 8 m. Inne og mellom høye hus blir det rødt – lek helst ute under åpen himmel.</p>
     <div class="card">
       <h2>🗺 Kart og sikkerhet</h2>
       <p class="small">Gjem vennene med GPS der du står («📍 Gjem her»), eller trykk «🗺 På kart» og så på kartet. Tegn spillområdet rundt hagen, tunet eller stien, og marker farer. Anya passer på at barnet holder seg unna.</p>
@@ -163,7 +163,7 @@ button:disabled{opacity:.45}
       <h2>🗺 Kart, sti og sikkerhet (ute)</h2>
       <p>Under «Gjem vennene» ligger et ekte kart. Gjem vennene med GPS der du står, eller trykk «🗺 På kart» og så på kartet. Tegn spillområdet rundt hagen, tunet eller langs stien. «🔎 Finn vei og vann» henter veier, vann, bekker, jernbane og stup fra kartdata, og «⚠️ Marker fare» lar deg legge til det som mangler. Kommer barnet nær en fare, sier Anya ifra – og ved under ca. 10 meter kommer en sterk «STOPP!»-beskjed (og varsel til voksen-mobilen hvis det er slått på). Kartdata kan mangle ting: gå alltid over området selv først.</p>
       <h2>🛰 Satellitt-signal</h2>
-      <p>Den lille merkelappen øverst viser hvor nøyaktig GPS-en er. Grønn: bedre enn ±2 meter. Rød: dårligere. Inne blir det nesten alltid rødt.</p>
+      <p>Den lille merkelappen øverst viser hvor nøyaktig GPS-en er. Grønn: bedre enn ±2 meter. Gul: 2–8 meter (greit for skattejakt). Rød: over 8 meter – vent, eller gå mer ut i det åpne. Inne blir det nesten alltid rødt.</p>
       <h2>Tips</h2>
       <p>Legg Finn Vera på hjemskjermen med «📲 Installer som app» (eller Chrome-menyen ⋮ → «Legg til på startsiden»). Appen oppdaterer seg selv når mobilen har nett. Skru opp lyden. GPS virker bare ute, og treffer på ca. 3–10 meter. Er det mye feil, stå stille litt så GPS-en roer seg.</p>
     </div>
@@ -286,7 +286,7 @@ function startMouth(text) {
 function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth', 'talk', 'shout'); }
 
 /* ---------- Ekte stemmer: ElevenLabs-opptak i mappen lyd/ (robotstemme bare som reserve) ---------- */
-const CLIPS = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund"];
+const CLIPS = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund", "fare_vei_naer", "fare_vei_stopp", "fare_vann_naer", "fare_vann_stopp", "fare_bratt_naer", "fare_bratt_stopp", "fare_annet_naer", "fare_annet_stopp"];
 const buffers = {}; let clipsLoading = null, curSrc = null;
 function loadClips() {
   if (clipsLoading) return clipsLoading;
@@ -752,6 +752,7 @@ function dangerDist(a, p, dz) {
   return Math.max(0, lineDist(p, xy, false) - (dz.type === 'vei' ? 3 : 1));
 }
 let dangerState = { level: 0, at: 0, alerted: false };
+const dangerKey = t => ['vei', 'vann', 'bratt'].includes(t) ? t : 'annet';
 // Anya passer på farer: under ca. 20 m en advarsel, under ca. 8 m en sterk STOPP
 function checkDanger(now, h) {
   const a = hunt?.area, list = hunt?.dangers; if (!a || !list?.length || !gps) return false;
@@ -761,7 +762,7 @@ function checkDanger(now, h) {
   if (d < 8) {
     if (dangerState.level < 2 || now - dangerState.at > 6000) {
       dangerState.level = 2; dangerState.at = now; busyUntil = now + 5000;
-      anyaAlarm(`STOPP! Det er ${name} rett ved! Gå tilbake til den voksne!`, 'anya_alarm2');
+      anyaAlarm(`STOPP! Det er ${name} rett ved! Gå tilbake til den voksne!`, 'fare_' + dangerKey(best.dz.type) + '_stopp');
       if (!dangerState.alerted) { dangerState.alerted = true; sendAlert(`⚠️ Barnet er nær ${name} (under ca. 10 m). Gå og se etter barnet!`); }
     }
     const c = areaCenter(a), db = distBearing(gps, c);
@@ -770,18 +771,19 @@ function checkDanger(now, h) {
     return true;
   }
   if (d < 20) {
-    if (dangerState.level < 1 || now - dangerState.at > 15000) { dangerState.level = 1; dangerState.at = now; busyUntil = now + 4000; anyaAlarm(`Oi! Det er ${name} der borte. Vi holder oss unna!`, 'anya_alarm1'); }
+    if (dangerState.level < 1 || now - dangerState.at > 15000) { dangerState.level = 1; dangerState.at = now; busyUntil = now + 4000; anyaAlarm(`Oi! Det er ${name} der borte. Vi holder oss unna!`, 'fare_' + dangerKey(best.dz.type) + '_naer'); }
     if (dangerState.level === 2) { dangerState.level = 1; $('heat').classList.remove('out'); }
     return false;
   }
   if (dangerState.level) { if (dangerState.alerted) sendAlert('✅ Barnet er unna faresonen igjen.', 'default'); dangerState = { level: 0, at: 0, alerted: false }; $('heat').classList.remove('out'); }
   return false;
 }
-/* ---------- Satellitt-indikator: grønn under ±2 m, rød ellers ---------- */
+/* ---------- Satellitt-indikator: grønn under ±2 m, gul 2–8 m, rød over 8 m ---------- */
 function updateSat() {
   const lost = !gps || Date.now() - gps.t > 10000;
   const txt = lost ? (gps ? '🛰 mistet' : '🛰 …') : `🛰 ±${gps.acc < 10 ? gps.acc.toFixed(1) : Math.round(gps.acc)} m`;
-  for (const id of ['sat', 'satSetup']) { const e = $(id); e.textContent = txt; e.classList.toggle('sat-ok', !lost && gps.acc < 2); e.classList.toggle('sat-bad', lost || gps.acc >= 2); }
+  const lvl = lost || gps.acc > 8 ? 'sat-bad' : gps.acc < 2 ? 'sat-ok' : 'sat-mid';
+  for (const id of ['sat', 'satSetup']) { const e = $(id); e.textContent = txt; for (const c of ['sat-ok', 'sat-mid', 'sat-bad']) e.classList.toggle(c, c === lvl); }
 }
 setInterval(updateSat, 1000);
 /* ---------- Ekte kart i oppsettet (Leaflet + Kartverket/OpenStreetMap) ---------- */
