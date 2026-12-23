@@ -8,6 +8,8 @@ Bestemt av Ole-Arvid 23.12.2026.
 
 - **Alle endringer på prototypedesign.no går gjennom én chat: master-chatten** («MASTER – prototypedesign.no» i Claude-prosjektet «Spill»).
 - **Ingen annen chat laster opp, endrer eller sletter filer i dette repoet** – verken forsiden eller spillmappene. Andre chatter kan fritt lese repoet og nettsiden.
+- **Gjelder også Claude Code på PC-en (CC)** (bestemt 23.12.2026): CC pusher ikke selv. CC kan committe lokalt, men leverer som en spillchat – filer i `Til-publisering`-mappa og en forespørsel i lista.
+- **Unntak for store filer:** Er filene for store til at master-chatten får hentet dem fra PC-en (film, lyd), ber master CC om å gjøre den ene, navngitte pushen. Master fører den i forespørselslista.
 - En spillchat bygger og tester ferdig lokalt, legger filene i
   `C:\Users\Olear\Claude\Claude-arbeidsminne\Til-publisering\<spill>\<dato-kort-navn>\`
   (samme mappestruktur som på nettstedet) og skriver en forespørsel i prosjektdokumentet `Nettside/Forespørsler til master-chat.md`.
@@ -16,7 +18,7 @@ Bestemt av Ole-Arvid 23.12.2026.
 - **Unntak:** Haster det (noe er ødelagt for spillere akkurat nå) og master-chatten ikke er åpen, kan Ole-Arvid gi en chat lov til én bestemt opplasting. Den skrives inn i forespørselslista i etterkant.
 - Fullstendige regler: `Nettside/Master-chat – regler for prototypedesign.no.md` i prosjektet «Spill».
 
-Reglene under om publisering gjelder fortsatt – nå for master-chatten.
+Reglene under om publisering gjelder fortsatt – nå for master-chatten, og for CC når master har bedt om en push.
 
 ## Publisering til nettsiden (GitHub Pages)
 
