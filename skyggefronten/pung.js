@@ -129,9 +129,9 @@
         const norm = x => String(x || '').toUpperCase().replace(/[^A-ZÆØÅ]/g, '');
         const gj = norm(msg.svar);
         if (gj && (gj === norm(m.svar) || norm(m.navn).includes(gj) && gj.length >= 4)) {
-          m.løst = true; m.av = p.role; if (u) u.m += 1;
+          m.løst = true; m.av = p.role; if (u) u.m += 1; if (m.k && m.skjul) m.skjul.forEach(l => { G[l] = G[l] || []; if (!G[l].includes(m.k)) G[l].push(m.k); });
           logg(G, `${p.role} knakk morsen fra London: «${m.kode}» = ${m.navn} (+1 merke).`);
-          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.` }, 6000);
+          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.${m.skjul && m.skjul.length ? ' Stedet er nå merket på kartet.' : ''}` }, 6000);
           svar('Morse knekt!', `«${m.kode}» = ${m.navn}. +1 merke.`);
         } else svar('Morse', `«${msg.svar}» stemmer ikke. Prøv en annen lampe på Enigma.`);
         return ferdig();

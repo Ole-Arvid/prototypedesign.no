@@ -988,7 +988,10 @@ ${G&&/\/g1/.test(location.pathname)?'':`<h3>Kolja (brød koster 2 merker)</h3>${
  const kod=(G,o)=>{if(!o||o.who!=='London'||o.morse||typeof o.p!=='string')return o;const N=noder();
   const navn=Object.values(N).map(v=>v&&v.n).filter(Boolean).sort((a,b)=>b.length-a.length).find(n=>o.p.includes(n));if(!navn)return o;
   const svar=ord(navn);if(svar.length<3)return o;const s=1+Math.floor(Math.random()*6),kode=FX.enigma(svar,s);
-  G.morse=G.morse||[];const i=(G.morseN=(G.morseN||0)+1);G.morse.push({i,kode,svar,navn,løst:false,r:G.round||1});if(G.morse.length>4)G.morse.shift();
+  G.morse=G.morse||[];const i=(G.morseN=(G.morseN||0)+1);const m0={i,kode,svar,navn,løst:false,r:G.round||1};
+  /* vanskeligste nivå (hjelp: ingen): stedet vises først på kartet når morsen er knekt */
+  if(G.opts&&G.opts.hint==='ingen'){const k=Object.keys(N).find(x=>N[x]&&N[x].n===navn);if(k){m0.skjul=[];['vaktTips','tipset'].forEach(l=>{const a=G[l];if(Array.isArray(a)&&a.includes(k)){G[l]=a.filter(x=>x!==k);m0.skjul.push(l)}});m0.k=k}}
+  G.morse.push(m0);if(G.morse.length>4)G.morse.shift();
   const p=o.p.split(navn).join(`«${kode}»`);
   try{(G.log||[]).forEach((l,k)=>{if(k>=G.log.length-4&&/London/.test(l)&&l.includes(navn))G.log[k]=l.split(navn).join(`«${kode}» (morse)`)})}catch(e){}
   setTimeout(()=>FX.morseLyd(kode),600);
