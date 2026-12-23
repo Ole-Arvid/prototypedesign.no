@@ -624,3 +624,52 @@
     return of.apply(this, arguments);
   };
 })();
+
+/* ===== Tilbakemelding til utvikleren: frivillig felt på mobilen når episoden er slutt (alle episoder) ===== */
+(function(){
+  if(!window.PUNG||typeof PUNG.fone!=='function')return;
+  const MOTTAK='https://formsubmit.co/ajax/post@prototypedesign.no';
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ep=()=>{const m=location.pathname.match(/skyggefronten\/(ep\d|g\d)\//);return m?m[1].toUpperCase():'EP1'};
+  let vistFor='';
+  const st=document.createElement('style');
+  st.textContent=`#ptilbake{position:fixed;left:0;right:0;bottom:0;z-index:9400;background:#14110c;border-top:3px solid #e8a13a;color:#f3ead3;font:16px Georgia,serif;padding:14px 16px 18px;box-shadow:0 -8px 30px rgba(0,0,0,.6);max-height:80vh;overflow:auto}
+#ptilbake h3{margin:0 0 4px;font:700 17px Georgia,serif;color:#e8c27a}#ptilbake p{margin:0 0 10px;font-size:14px;color:#c9b79a}
+#ptilbake textarea,#ptilbake input{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px;border-radius:8px;border:1px solid #5a4a2a;background:#0c0b09;color:#f3ead3;font:15px Georgia,serif}
+#ptilbake textarea{min-height:90px;resize:vertical}#ptilbake .rad{display:flex;gap:10px}#ptilbake button{flex:1;padding:12px;border-radius:10px;border:0;font:700 16px Georgia,serif;cursor:pointer}
+#ptilbake .send{background:#e8a13a;color:#1a1208}#ptilbake .lukk{background:#2a251c;color:#f3ead3}#ptilbake .ok{color:#9fd39a;font-weight:700}#ptilbake .feil{color:#f19a8a}
+#ptilbakeknapp{position:fixed;right:12px;bottom:12px;z-index:9300;padding:10px 14px;border-radius:20px;border:1px solid #e8a13a;background:#14110c;color:#e8c27a;font:700 14px Georgia,serif;display:none}`;
+  document.head.appendChild(st);
+  const knapp=document.createElement('button');knapp.id='ptilbakeknapp';knapp.type='button';knapp.textContent='✉ Skriv til utvikleren';knapp.onclick=()=>aapne();document.body.appendChild(knapp);
+  let ME_=null;
+  function aapne(){
+    let o=document.getElementById('ptilbake');if(o){o.style.display='block';knapp.style.display='none';return}
+    o=document.createElement('div');o.id='ptilbake';
+    o.innerHTML=`<h3>✉ En beskjed til utvikleren?</h3><p>Helt frivillig. Fant du en feil, eller har du en god idé til Skyggefronten? Skriv det her, så havner det hos utvikleren.</p>
+<textarea id="ptb_tekst" maxlength="3000" placeholder="Feil, ideer eller ros …"></textarea>
+<input id="ptb_navn" maxlength="80" placeholder="Navn (frivillig)">
+<input id="ptb_epost" type="email" maxlength="120" placeholder="E-post hvis du vil ha svar (frivillig)">
+<input id="ptb_honning" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="rad"><button type="button" class="lukk">Lukk</button><button type="button" class="send">Send</button></div><p id="ptb_status" style="margin:8px 0 0"></p>`;
+    document.body.appendChild(o);knapp.style.display='none';
+    o.querySelector('.lukk').onclick=()=>{o.style.display='none';knapp.style.display='block'};
+    o.querySelector('.send').onclick=async()=>{
+      const tekst=o.querySelector('#ptb_tekst').value.trim(),status=o.querySelector('#ptb_status'),sb=o.querySelector('.send');
+      if(!tekst){status.className='feil';status.textContent='Skriv noe først.';return}
+      if(o.querySelector('#ptb_honning').value)return;
+      sb.disabled=true;status.className='';status.textContent='Sender …';
+      const navn=o.querySelector('#ptb_navn').value.trim(),epost=o.querySelector('#ptb_epost').value.trim();
+      const data={_subject:'Skyggefronten '+ep()+' – tilbakemelding',_template:'table',_captcha:'false',episode:ep(),rolle:(ME_&&ME_.role)||'',navn:navn||'(ikke oppgitt)',melding:tekst,tid:new Date().toLocaleString('nb-NO')};
+      if(epost){data.email=epost;data._replyto=epost}
+      try{const r=await fetch(MOTTAK,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+        if(r.ok&&String(j.success)!=='false'){status.className='ok';status.textContent='Takk! Beskjeden er sendt.';o.querySelector('#ptb_tekst').value='';setTimeout(()=>{o.style.display='none';knapp.style.display='block'},2500)}
+        else throw new Error(j.message||r.status)}
+      catch(e){status.className='feil';status.innerHTML='Kunne ikke sende nå. Du kan skrive til <a style="color:#e8c27a" href="mailto:post@prototypedesign.no?subject='+encodeURIComponent('Skyggefronten '+ep())+'&body='+encodeURIComponent(tekst)+'">post@prototypedesign.no</a>.';sb.disabled=false}
+    };
+  }
+  const of=PUNG.fone;
+  PUNG.fone=function(S,ME){
+    try{ME_=ME;if(S&&S.over&&ME){const k=(S.over.h||'')+'|'+(S.over.p||'').slice(0,40);if(vistFor!==k){vistFor=k;setTimeout(aapne,4000)}}
+      else if(!S||!S.over){knapp.style.display='none';const o=document.getElementById('ptilbake');if(o)o.style.display='none';vistFor=''}}catch(e){}
+    return of.apply(this,arguments)};
+})();
