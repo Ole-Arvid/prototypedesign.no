@@ -733,9 +733,10 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  const lagDie=(n,rull)=>{const d=document.createElement('span');d.className='fxd'+(rull?' rull':'');d.innerHTML=flate(n);return d};
  const flimmer=(d,n,ms,cb)=>{let k=0;const t=setInterval(()=>{d.innerHTML=flate(1+Math.floor(Math.random()*6));if((k+=90)>=ms){clearInterval(t);d.innerHTML=flate(n);cb&&cb()}},90)};
  /* stor terning midt på TV-en: spillerens eget kast */
- K.vis=(r,navn,cb)=>{let o=document.getElementById('fxkast');if(!o){o=document.createElement('div');o.id='fxkast';document.body.appendChild(o)}
+ K.vis=(r,navn,cb,rader)=>{let o=document.getElementById('fxkast');if(!o){o=document.createElement('div');o.id='fxkast';document.body.appendChild(o)}
   o.innerHTML=`<div>${String(navn).replace(/[<&>]/g,'')} kaster terningen</div>`;const d=lagDie(1,true);o.appendChild(d);const res=document.createElement('div');res.className='fxres';o.appendChild(res);o.classList.add('on');
-  flimmer(d,r,950,()=>{res.textContent=r;setTimeout(()=>{o.classList.remove('on');cb&&cb()},1100)})};
+  let tb=null;if(rader&&rader.length&&window.FX&&FX.utfallTabell){tb=document.createElement('div');tb.className='fxut';tb.innerHTML=FX.utfallTabell(rader);o.appendChild(tb)}
+  flimmer(d,r,950,()=>{res.textContent=r;if(tb){const tr=tb.querySelector(`tr[data-v~="${r}"]`);if(tr)tr.classList.add('hit')}setTimeout(()=>{o.classList.remove('on');cb&&cb()},tb?2200:1100)})};
  /* terning i meldingsboksen (tyskernes trekk, kontroll, razzia …) ruller fram */
  const ovObs=()=>{const box=document.getElementById('ovbox');if(!box)return setTimeout(ovObs,800);
   new MutationObserver(()=>{const e=box.querySelector('.die');if(!e||e.dataset.fx)return;const n=parseInt(e.textContent,10);if(!(n>=1&&n<=6))return;e.dataset.fx=1;
@@ -748,22 +749,58 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
   ['startGame','cardFx','setAlarm','german','newRound'].forEach(n=>{const f=api.hent(n);if(typeof f!=='function')return;api.sett(n,function(){K.auto++;try{return f.apply(this,arguments)}finally{K.auto--}})});
   const BUF=['send','flash','pushAll','render','save'],orig={};let buf=null;
   BUF.forEach(n=>{const f=api.hent(n);if(typeof f!=='function')return;orig[n]=f;api.sett(n,function(){if(buf){buf.push([n,arguments]);return}return f.apply(this,arguments)})});
-  const op=api.hent('pub');if(typeof op==='function')api.sett('pub',function(){const s=op.apply(this,arguments);try{s.kast=Object.keys(K.pend)}catch(e){}return s});
+  const op=api.hent('pub');if(typeof op==='function')api.sett('pub',function(){const s=op.apply(this,arguments);try{s.kast=Object.keys(K.pend);s.kastUtfall={};s.kastHva={};Object.keys(K.pend).forEach(i=>{s.kastUtfall[i]=K.pend[i].utfall||null;s.kastHva[i]=K.pend[i].hva||''});s.kort=K.kort||{}}catch(e){}return s});
   const om=api.hent('onMsg');
   const kjor=(id,m,seed)=>{const G=api.G();const snap=JSON.stringify(G);K.probe=id;K.seed=seed.slice();K.need=false;buf=[];let err=null;
    try{om(id,m)}catch(e){if(e!==K.NEED)err=e}
    const b=buf;buf=null;K.probe=null;
    if(K.need){const g=JSON.parse(snap);Object.keys(G).forEach(k=>delete G[k]);Object.assign(G,g);return false}
-   b.forEach(([n,a])=>{try{orig[n].apply(null,a)}catch(e){}});if(err)throw err;return true};
-  const gjor=(id,m,seed)=>{if(kjor(id,m,seed))return;
-   K.pend[id]={m,seed,t:setTimeout(()=>ny(id,{type:'kast',id}),25000)};orig.pushAll&&orig.pushAll()};
+   K.sisteB=b;b.forEach(([n,a])=>{try{orig[n].apply(null,a)}catch(e){}});if(err)throw err;return true};
+  const bilde=(G,id)=>{const p=G.players[id]||{};const u=(p.pung||{});return {arr:!!p.arrested,avh:!!p.avhor,deler:(p.parts||[]).length,m:u.m||0,kr:u.kr||0,alarm:G.alarm||0,vt:(G.vaktTips||[]).length,over:!!G.over,role:p.role||p.name||'Agenten'}};
+  const tolk=(f,e,b,id)=>{const fl=b.filter(x=>x[0]==='flash').map(x=>x[1][0]||{}),sn=b.filter(x=>x[0]==='send'&&x[1][0]===id).map(x=>x[1][1]||{});
+   const h=((fl.filter(o=>o.h&&o.die).pop()||sn.filter(o=>o.h&&o.type==='roll').pop()||sn.filter(o=>o.h&&o.type!=='msg').pop()||fl.filter(o=>o.h&&!/→/.test(o.h)).pop()||sn.filter(o=>o.h).pop()||{}).h||'').replace(/<[^>]+>/g,'');
+   let farge='gronn',stempel='FRI PASSASJE',art='fri';
+   if((e.arr&&!f.arr)||(e.over&&!f.over&&e.arr)){farge='rod';stempel='ARRESTERT';art='arr'}
+   else if(e.deler<f.deler){farge='rod';stempel='DELER TAPT';art='tap'}
+   else if(e.avh||sn.some(o=>o.type==='avhor')){farge='gul';stempel=(e.kr<f.kr||e.m<f.m)?'AVHØR · RANET':'AVHØR';art='avh'}
+   else if(e.kr<f.kr||e.m<f.m){farge='rod';stempel='RANET';art='ran'}
+   else if(e.alarm>f.alarm){farge='gul';stempel='ALARM +'+(e.alarm-f.alarm);art='alarm'}
+   else if(e.deler>f.deler){stempel='DEL FUNNET';art='del'}
+   else if(e.vt>f.vt){stempel='+'+(e.vt-f.vt)+' VAKTTIPS';art='tips'}
+   else if(e.m>f.m){stempel='+'+(e.m-f.m)+' MERKER';art='merker'}
+   else if(h&&!/fri passasje|stille|sluppet|slipper/i.test(h)){stempel='OK';art='annet'}
+   return {farge,stempel,art,h:h||stempel}};
+  K.tolk=tolk;K.bilde=bilde;
+  const torr=(id,m,v)=>{const G=api.G();const snap=JSON.stringify(G);const f=bilde(G,id);
+   const st0=window.setTimeout,si0=window.setInterval,raf=window.requestAnimationFrame,tt=window.FX&&FX.trikkTur,cf=api.hent('cardFx');
+   const svg=document.getElementById('svg'),vb=svg&&svg.getAttribute('viewBox');
+   window.setTimeout=function(fn,ms){try{if(String(fn).indexOf('fullMap')>=0)return st0(fn,ms)}catch(e){}return 0};window.setInterval=()=>0;window.requestAnimationFrame=()=>0;
+   if(window.FX)FX.trikkTur=()=>{};if(cf)api.sett('cardFx',()=>{});
+   K.probe=id;K.seed=[v];K.need=false;buf=[];let res=null;
+   try{om(id,m)}catch(x){}
+   const b=buf;buf=null;K.probe=null;const igjen=K.need;K.need=false;K.seed=[];
+   try{res=tolk(f,bilde(G,id),b,id);if(igjen){res.h=res.h+' – så nytt kast';if(res.art==='fri'){res.stempel='NYTT KAST';res.farge='gul';res.art='nytt'}}}catch(x){res={farge:'gul',stempel:'?',art:'?',h:'Ukjent'}}
+   const g=JSON.parse(snap);Object.keys(G).forEach(k=>delete G[k]);Object.assign(G,g);
+   window.setTimeout=st0;window.setInterval=si0;window.requestAnimationFrame=raf;if(window.FX&&tt)FX.trikkTur=tt;if(cf)api.sett('cardFx',cf);
+   if(svg&&vb)svg.setAttribute('viewBox',vb);
+   return res};
+  const tabell=(id,m)=>{try{const rader=[];for(let v=1;v<=6;v++){const r=torr(id,m,v);const sist=rader[rader.length-1];
+    if(sist&&sist.farge===r.farge&&sist.stempel===r.stempel&&sist.h===r.h)sist.v.push(v);else rader.push(Object.assign({v:[v]},r))}return rader}catch(e){return null}};
+  const hva=m=>{try{let N=(window.KART&&KART.nodes)||{};try{if(!N[m.to])N=((0,eval)('typeof K!=="undefined"&&K.nodes?K.nodes:null'))||N}catch(e){}if(m.type==='move')return 'Du går til '+((N[m.to]||{}).n||m.to);
+   if(m.type==='act')return ({search:'Du åpner dropboksen',hide:'Du prøver å gjemme deg',send:'Du sender til London',ability:'Du bruker evnen din',kort:'Du trekker et kort'})[m.what]||'Terningen avgjør';
+   if(m.type==='avhorRes')return 'Soldaten griper armen din';return 'Terningen avgjør'}catch(e){return 'Terningen avgjør'}};
+  const gjor=(id,m,seed)=>{if(kjor(id,m,seed)){if(K.etter)K.etter(id);return}
+   const G=api.G();
+   K.pend[id]={m,seed,t:setTimeout(()=>ny(id,{type:'kast',id}),25000),f:(K.ferdig&&K.ferdig.id===id&&K.ferdig.f)||bilde(G,id),hva:hva(m),utfall:seed.length?null:tabell(id,m)};
+   orig.pushAll&&orig.pushAll()};
   const ny=function(id,m){
    const G=api.G();
    if(!m||!G||!G.started||m.type==='join'||m.type==='meet')return om(id,m);
    if(m.type==='kast'){const p=K.pend[id];if(!p)return;delete K.pend[id];clearTimeout(p.t);const r=SF.__d6();const nm=(G.players[id]||{}).name||'Agent';
-    orig.pushAll&&orig.pushAll();K.vis(r,nm,()=>{p.seed.push(r);K.sist={r,t:Date.now()};gjor(id,p.m,p.seed)});return}
+    orig.pushAll&&orig.pushAll();K.vis(r,nm,()=>{p.seed.push(r);K.sist={r,t:Date.now()};K.ferdig={id,r,f:p.f};gjor(id,p.m,p.seed)},p.utfall);return}
    if(K.pend[id]){orig.send&&orig.send(id,{type:'msg',h:'Kast terningen først',p:'Trykk på terningen på skjermen din.'});return}
    gjor(id,m,[])};
+  K.etter=id=>{const d=K.ferdig;if(!d||d.id!==id)return;K.ferdig=null;try{const G=api.G();const res=tolk(d.f,bilde(G,id),K.sisteB||[],id);const k=FX.terningKort(res,bilde(G,id).role,d.r);K.kort=K.kort||{};K.kort[id]=Object.assign({t:Date.now(),n:d.r},k);orig.pushAll&&orig.pushAll()}catch(e){}};
   api.sett('onMsg',ny);window.__onMsg=ny;
  };
 
@@ -798,4 +835,84 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  const inst=()=>{if(typeof window.flash!=='function')return setTimeout(inst,500);if(window.flash.__les)return;window.flash=lag(window.flash)};inst();
  addEventListener('keydown',e=>{if(!aktiv)return;if(['Enter','Escape','Backspace',' '].includes(e.key)||e.keyCode===10009){aktiv.ferdig=true;if(Date.now()-aktiv.start<10000){const s=document.querySelector('#fxles span');if(s)s.textContent='Lukkes når 10 s er gått …'}prov();if(Date.now()-aktiv.start<10000){const a=aktiv;setTimeout(()=>{if(aktiv===a)lukk()},10000-(Date.now()-a.start))}}},true);
  addEventListener('click',e=>{if(!aktiv)return;/* #ov tar ikke imot trykk (pointer-events:none), så et trykk hvor som helst teller */aktiv.ferdig=true;const a=aktiv;const rest=10000-(Date.now()-a.start);if(rest<=0)lukk();else setTimeout(()=>{if(aktiv===a)lukk()},rest)},true);
+})();
+
+/* ===== Terningforklaring: utfallstabell, telegramkort og Terningboka (CL-23.12.26-01/02) ===== */
+(function(){
+ const FX=window.FX=window.FX||{};
+ const esc=s=>String(s==null?'':s).replace(/[<&>"]/g,c=>({'<':'&lt;','&':'&amp;','>':'&gt;','"':'&quot;'}[c]));
+ const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+ const lite=n=>`<span class="fxp">${Array.from({length:9},(_,i)=>`<i class="${PIP[n].includes(i)?'p':''}"></i>`).join('')}</span>`;
+ FX.liteTerning=lite;
+ const st=document.createElement('style');
+ st.textContent=`.fxp{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:1.15em;height:1.15em;padding:.12em;background:#f3ead3;border:2px solid #5a4a2a;border-radius:.22em;vertical-align:middle;margin-right:.12em}
+.fxp i{width:.2em;height:.2em;border-radius:50%;place-self:center}.fxp i.p{background:#2a1f10}
+.fxut{margin-top:.4em;font:600 24px Georgia,serif;min-width:760px}.fxut table{border-collapse:separate;border-spacing:0 6px;width:100%}
+.fxut td{padding:.35em .6em;text-align:left;color:#111}.fxut td:first-child{white-space:nowrap;width:1%;border-radius:8px 0 0 8px}.fxut td:last-child{border-radius:0 8px 8px 0}
+.fxut tr.rod td{background:#d8352a;color:#fff}.fxut tr.gul td{background:#f2c22e}.fxut tr.gronn td{background:#3f9a56;color:#fff}
+.fxut tr{opacity:.88;transition:opacity .3s,transform .3s}.fxut tr.hit{opacity:1;transform:scale(1.04);outline:4px solid #fff;outline-offset:2px}
+.fxut tr.hit td{box-shadow:0 0 22px rgba(255,255,255,.55)}.fxut b{letter-spacing:.06em;font-family:'Courier New',monospace}
+#fxtkort{position:fixed;left:50%;top:50%;z-index:9300;width:min(860px,80vw);transform:translate(-50%,-50%) rotate(-2deg);padding:34px 40px 30px;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.75);display:none;font-family:'Courier New',Courier,monospace;color:#000}
+#fxtkort.on{display:block;animation:fxtk .45s cubic-bezier(.2,.8,.3,1.2)}@keyframes fxtk{from{transform:translate(-50%,-50%) rotate(-8deg) scale(.6);opacity:0}}
+#fxtkort.rod{background:#d8352a}#fxtkort.gul{background:#f2c22e}#fxtkort.gronn{background:#3f9a56}
+#fxtkort .hd{display:flex;justify-content:space-between;align-items:center;font:700 24px 'Courier New',monospace;letter-spacing:.3em}
+#fxtkort .tx{margin:26px 0 22px;font:900 50px/1.15 'Courier New',monospace;text-transform:uppercase}
+#fxtkort.rod .tx,#fxtkort.gronn .tx,#fxtkort.rod .hd,#fxtkort.gronn .hd,#fxtkort.rod .sp,#fxtkort.gronn .sp{-webkit-text-stroke:.16em #fff;paint-order:stroke fill}
+#fxtkort .sp{display:inline-block;border:4px solid #000;padding:4px 14px;font:900 26px 'Courier New',monospace;letter-spacing:.25em;transform:rotate(-3deg)}
+#fxtkort .hd .fxp{font-size:70px}
+#fxtbok{position:fixed;inset:0;z-index:9400;display:none;background:rgba(8,10,14,.94);color:#f3ead3;font:400 24px/1.4 Georgia,serif;overflow:auto;padding:40px 8vw}
+#fxtbok.on{display:block}#fxtbok h2{font-size:42px;margin:0 0 .3em;color:#e8a13a}#fxtbok h3{margin:1.1em 0 .3em;font-size:28px;color:#e8a13a}
+#fxtbok .r{display:flex;gap:.6em;align-items:center;padding:.25em .5em;border-radius:8px;margin:.2em 0;color:#111}.fxtbr{background:#d8352a;color:#fff!important}.fxtbg{background:#f2c22e}.fxtbn{background:#3f9a56;color:#fff!important}
+#fxtbok small{color:#c9b79a}`;
+ document.head.appendChild(st);
+ FX.utfallTabell=rader=>'<table>'+rader.map(r=>`<tr class="${r.farge}" data-v="${r.v.join(' ')}"><td>${r.v.map(lite).join('')}</td><td>${esc(r.h)} · <b>${esc(r.stempel)}</b></td></tr>`).join('')+'</table>';
+ const gren=()=>/\/g\d/.test(location.pathname);
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ FX.telegram=(res,rolle)=>{const R=String(rolle||'AGENTEN').toUpperCase();const G=gren();
+  const fengsel=G?'POLITIKAMMERET I SKIEN':'MØLLERGATA 19',avh=G?'POLITIKAMMERET':'VICTORIA TERRASSE';
+  const V={arr:[`${R} ARRESTERT STOPP SENDT TIL ${fengsel} STOPP`,`${R} TATT AV GESTAPO STOPP UTVIDET AVHØR PÅ ${avh} STOPP`],
+   tap:[`${R} MISTET DELENE STOPP OPPDRAGET I FARE STOPP`],
+   ran:[`${R} RANET AV SOLDATEN STOPP KASSA TØMT STOPP`],
+   avh:/RANET/.test(res.stempel||'')?[`${R} STANSET STOPP SOLDATEN TØMTE LOMMENE STOPP AVHØR VENTER STOPP`]:[`${R} STANSET VED KONTROLLEN STOPP AVHØR PÅ STEDET STOPP`,`${R} KALT INN TIL AVHØR STOPP HOLD MUNN STOPP`],
+   alarm:[`TYSKERNE PÅ VAKT STOPP ALARMEN STIGER STOPP`,`${R} SETT AV PATRULJE STOPP ETTERLYST STOPP`],
+   nytt:[`${R} PÅ KANTEN STOPP NYTT KAST AVGJØR STOPP`],
+   del:[`${R} FANT EN DEL STOPP GOD JOBB STOPP`],tips:[`${R} FIKK NYTT VAKTTIPS STOPP KARTET OPPDATERT STOPP`],
+   merker:[`${R} SKAFFET RASJONERINGSMERKER STOPP`],
+   fri:[`${R} GLED FORBI I MØRKET STOPP`,`${R} SLAPP GJENNOM KONTROLLEN STOPP`],annet:[`${R} MELDER: ${String(res.h||'').toUpperCase()} STOPP`]};
+  return pick(V[res.art]||V.annet)};
+ const ORD={rod:'TAP',gul:'FARE',gronn:'FLAKS'};
+ FX.terningKort=(res,rolle,n)=>{let o=document.getElementById('fxtkort');if(!o){o=document.createElement('div');o.id='fxtkort';document.body.appendChild(o)}
+  const tekst=FX.telegram(res,rolle);
+  o.className=res.farge;o.innerHTML=`<div class="hd"><span>TELEGRAM · ${ORD[res.farge]}</span>${n?lite(n):''}</div><div class="tx">${esc(tekst)}</div><span class="sp">${esc(res.stempel)}</span>`;
+  void o.offsetWidth;o.classList.add('on');
+  const ms=Math.min(6500,3800+tekst.split(/\s+/).length*180);clearTimeout(o._t);
+  const lukk=()=>{o.classList.remove('on');document.removeEventListener('keydown',kd,true)};
+  const kd=e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();lukk()}};
+  document.addEventListener('keydown',kd,true);o.onclick=lukk;o._t=setTimeout(lukk,ms);
+  try{const G=window.__G&&__G();if(G&&Array.isArray(G.log))G.log.push(`Telegram (${ORD[res.farge].toLowerCase()}): ${tekst}`)}catch(e){}
+  return {farge:res.farge,tekst,stempel:res.stempel}};
+ const rad=(k,d,t)=>`<div class="r ${k}">${d}<span>${t}</span></div>`;
+ const ds=(...a)=>a.map(lite).join('');
+ FX.terningbok=()=>{const G=gren();const fe=G?'Politikammeret i Skien':'Møllergata 19';
+  return `<h2>🎲 Terningboka</h2><small>Hva hvert kast betyr. Tabellen på mobilen viser alltid det eksakte utfallet for ditt kast.</small>
+<h3>Kontroll i sonene</h3><small>Du stoppes hvis kastet er lik eller under grensen.</small>
+${rad('fxtbr',ds(1,2,3),'Rød sone: stanset på 1–3 · avhør')}${rad('fxtbg',ds(1,2),'Gul sone: stanset på 1–2 (1–3 når alarmen er 3 eller mer)')}${rad('fxtbn',ds(1),'Grønn sone: stanset bare på 1')}
+<h3>Avhør</h3>${rad('fxtbg',ds(4,5,6),'4–6: du slipper unna, men alarmen stiger 1')}${rad('fxtbr',ds(1,2,3),`1–3: arrestert og sendt til ${fe}`)}<small>Tilstår du for soldaten, blir du arrestert uten kast. Ved avhør tømmer soldaten lommene dine for halvparten av kronene.</small>
+<h3>Bakgårder</h3>${rad('fxtbg',ds(1),'1: alarmen stiger 1 og du trekker et kort')}${rad('fxtbn',ds(2,3,4,5,6),'2–6: ingen kontroll')}
+<h3>Tyskernes trekk</h3>${rad('fxtbn',ds(1,2),'1–2: patruljen står stille')}${rad('fxtbg',ds(3,4),'3–4: ett steg')}${rad('fxtbr',ds(5,6),'5–6: to steg')}<small>Alene: 1–3 / 4–5 / 6. Ved alarm 5 eller mer: +1. Alarm 7 gir razzia.</small>
+<h3>Arrestert</h3>${rad('fxtbn',ds(6),'6: du smugler ut en melding')}<small>I cella kan du lytte, snakke med fange nr. 24 eller prøve å komme ut.</small>
+${G&&/\/g1/.test(location.pathname)?'':`<h3>Kolja (brød koster 2 merker)</h3>${rad('fxtbn',ds(3,4,5,6),'3–6: han gir deg et tips')}${rad('fxtbg',ds(2),'2: han spiser i stillhet, ingen tips')}${rad('fxtbr',ds(1),'1: en nabo så dere, alarmen stiger 1')}`}
+<h3>Kortfargene</h3>${rad('fxtbr','','Rødt telegram: tap (arrestert, delene tapt, ranet)')}${rad('fxtbg','','Gult telegram: fare (avhør, alarm, nytt kast)')}${rad('fxtbn','','Grønt telegram: flaks (fri passasje, del funnet, tips)')}
+<p><small>OK eller Tilbake lukker · T åpner og lukker</small></p>`};
+ const bok=()=>{let o=document.getElementById('fxtbok');if(!o){o=document.createElement('div');o.id='fxtbok';o.tabIndex=-1;document.body.appendChild(o)}
+  if(o.classList.contains('on')){o.classList.remove('on');return}o.innerHTML=FX.terningbok();o.classList.add('on');o.scrollTop=0;o.focus()};
+ FX.terningboka=bok;
+ document.addEventListener('keydown',e=>{const o=document.getElementById('fxtbok');const paa=o&&o.classList.contains('on');
+  if(paa){if(e.key==='ArrowDown'){o.scrollTop+=120;e.preventDefault();e.stopPropagation()}else if(e.key==='ArrowUp'){o.scrollTop-=120;e.preventDefault();e.stopPropagation()}
+   else if(e.key==='Enter'||e.key==='Escape'||e.key==='Backspace'||e.key==='t'||e.key==='T'){o.classList.remove('on');e.preventDefault();e.stopPropagation()}return}
+  if((e.key==='t'||e.key==='T')&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){bok();e.preventDefault()}},true);
+ const iMeny=()=>{const L=document.getElementById('fxmenyl');if(!L)return setTimeout(iMeny,800);if(document.getElementById('fxtbm'))return;
+  const b=document.createElement('button');b.id='fxtbm';b.textContent='🎲 Terningboka';b.onclick=()=>{const m=document.getElementById('fxmeny');m&&m.classList.remove('on');setTimeout(bok,80)};
+  const s=document.getElementById('fxsymm');L.insertBefore(b,s?s.nextSibling:L.firstChild)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iMeny);else iMeny();
 })();

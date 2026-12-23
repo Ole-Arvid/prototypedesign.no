@@ -460,18 +460,41 @@
   const PIP = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   const flate = n => Array.from({ length: 9 }, (_, i) => `<i style="width:16px;height:16px;border-radius:50%;place-self:center;background:${PIP[n].includes(i) ? '#2a1f10' : 'transparent'}"></i>`).join('');
   const st = document.createElement('style');
-  st.textContent = `#pkast{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,10,14,.9);color:#f3ead3;font:700 22px Georgia,serif;text-align:center;padding:20px}
+  st.textContent = `#pkast{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,10,14,.97);color:#f3ead3;font:700 22px Georgia,serif;text-align:center;padding:20px;overflow:auto}
 #pkast.on{display:flex}#pkast button{width:150px;height:150px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:22px;background:#f3ead3;border:3px solid #5a4a2a;border-radius:28px;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:pkv 1.2s ease-in-out infinite}
 #pkast button:active{transform:scale(.92)}#pkast small{font:400 15px Georgia,serif;color:#c9b79a}
+#pkast .hv{font-size:26px}#pkast .ov{font:700 14px 'Courier New',monospace;letter-spacing:.3em;color:#e8a13a}
+.put{width:100%;max-width:420px;font:600 16px Georgia,serif;text-align:left}.put div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;margin:5px 0;color:#111}
+.put .rod{background:#d8352a;color:#fff}.put .gul{background:#f2c22e}.put .gronn{background:#3f9a56;color:#fff}.put b{font-family:'Courier New',monospace;letter-spacing:.05em}
+.pp{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:26px;height:26px;padding:3px;background:#f3ead3;border:2px solid #5a4a2a;border-radius:6px;margin-right:2px;flex:none}.pp i{width:5px;height:5px;border-radius:50%;place-self:center}.pp i.p{background:#2a1f10}
+#pkort{position:fixed;inset:0;z-index:9600;display:none;align-items:center;justify-content:center;background:rgba(8,10,14,.8);padding:18px}#pkort.on{display:flex}
+#pkort .k{width:100%;max-width:440px;padding:22px 22px 20px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 14px 40px rgba(0,0,0,.7);font-family:'Courier New',monospace;color:#000;animation:pkk .4s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes pkk{from{transform:rotate(-8deg) scale(.6);opacity:0}}
+#pkort .rod{background:#d8352a}#pkort .gul{background:#f2c22e}#pkort .gronn{background:#3f9a56}
+#pkort .hd{font:700 15px 'Courier New',monospace;letter-spacing:.25em;display:flex;justify-content:space-between;align-items:center}
+#pkort .tx{margin:16px 0;font:900 28px/1.15 'Courier New',monospace;text-transform:uppercase}
+#pkort .sp{display:inline-block;border:3px solid #000;padding:3px 10px;font:900 17px 'Courier New',monospace;letter-spacing:.2em;transform:rotate(-3deg)}
+#pkort .rod .tx,#pkort .gronn .tx,#pkort .rod .hd,#pkort .gronn .hd,#pkort .rod .sp,#pkort .gronn .sp{-webkit-text-stroke:.16em #fff;paint-order:stroke fill}
+#pkort small{display:block;margin-top:14px;font:400 13px Georgia,serif;color:inherit;opacity:.8}
 @keyframes pkv{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.05)}}`;
   document.head.appendChild(st);
-  let sendt = false, flt = 5, blink = null;
+  let sendt = false, flt = 5, blink = null, RADER = null, HVA = '', sistKort = 0;
+  const escp = x => String(x == null ? '' : x).replace(/[<&>]/g, c => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;' }[c]));
+  const lite = n => `<span class="pp">${Array.from({ length: 9 }, (_, i) => `<i class="${PIP[n].includes(i) ? 'p' : ''}"></i>`).join('')}</span>`;
+  const tabellHtml = () => RADER && RADER.length ? `<div class="put">${RADER.map(r => `<div class="${r.farge}"><span style="display:flex">${r.v.map(lite).join('')}</span><span>${escp(r.h)} · <b>${escp(r.stempel)}</b></span></div>`).join('')}</div>` : '';
+  const ORD = { rod: 'TAP', gul: 'FARE', gronn: 'FLAKS' };
+  const visKort = k => {
+    if (!k || !k.t || k.t === sistKort) return; sistKort = k.t;
+    let o = document.getElementById('pkort'); if (!o) { o = document.createElement('div'); o.id = 'pkort'; document.body.appendChild(o); }
+    o.innerHTML = `<div class="k ${escp(k.farge)}"><div class="hd"><span>TELEGRAM · ${ORD[k.farge] || ''}</span>${k.n ? lite(k.n) : ''}</div><div class="tx">${escp(k.tekst)}</div><span class="sp">${escp(k.stempel)}</span><small>Trykk for å lukke</small></div>`;
+    o.classList.add('on'); clearTimeout(o._t); o.onclick = () => o.classList.remove('on'); o._t = setTimeout(() => o.classList.remove('on'), 7000);
+  };
   const vis = (paa, tx) => {
     let o = document.getElementById('pkast');
     if (!paa) { if (o) o.classList.remove('on'); sendt = false; clearInterval(blink); return; }
     if (!o) { o = document.createElement('div'); o.id = 'pkast'; document.body.appendChild(o); }
     if (o.classList.contains('on')) return;
-    o.innerHTML = `<div>Din tur å kaste</div><button type="button" aria-label="Kast terningen">${flate(flt)}</button><small>Trykk på terningen. Den ruller på TV-en.</small>`;
+    o.innerHTML = `<div class="ov">DIN TUR Å KASTE</div>${HVA ? `<div class="hv">${escp(HVA)}</div>` : ''}<button type="button" aria-label="Kast terningen">${flate(flt)}</button><small>Trykk på terningen. Den ruller på TV-en.</small>${tabellHtml()}`;
     o.classList.add('on');
     const b = o.querySelector('button');
     clearInterval(blink); const t = blink = setInterval(() => { flt = 1 + Math.floor(Math.random() * 6); b.innerHTML = flate(flt); }, 220);
@@ -479,7 +502,9 @@
   };
   const of = PUNG.fone;
   PUNG.fone = function (S, ME, tx) {
+    try { RADER = S && S.kastUtfall && ME ? S.kastUtfall[ME.id] || null : null; HVA = S && S.kastHva && ME ? S.kastHva[ME.id] || '' : ''; } catch (e) {}
     try { vis(!!(S && ME && Array.isArray(S.kast) && S.kast.includes(ME.id)), tx); } catch (e) {}
+    try { if (S && S.kort && ME) visKort(S.kort[ME.id]); } catch (e) {}
     return of.apply(this, arguments);
   };
 })();
