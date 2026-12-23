@@ -616,11 +616,23 @@ FX.FANGER={
   {t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:14,x:45,y:1000,a:180},
   {t:'flak',n:'Ekebergsletta',u:'batteri «Anton»: 18 tunge luftvernkanoner',km:4,x:45,y:820,a:180},
   {t:'leir',n:'Nyland leir',u:'tyskernes viktigste forsyningsleir',km:2,x:560,y:45,a:270}]},
- g1:{noder:[['POL','fengsel']],kant:[]},
- g2:{noder:[['POL','fengsel'],['HER','krigsfanger'],['ROL','krigsfanger']],kant:[]},
- g3:{noder:[['POL','fengsel']],kant:[{t:'krigsfanger',n:'Herøya og Lager Franken',u:'krigsfanger og tvangsarbeidere',km:9,x:1290,y:985,a:95,ned:1}]}
+ /* Grenland. Kilder: Telemark museum «Unntaksår …» (Høyers hotell som hovedkvarter), TA «Synlige rester etter nazistisk befestning»
+    (Lager Thüringen ved Odd stadion, ca. 5000 tyskere i Skien), TA «Krigsbarn født i tyskerleiren» (Schwarzenborn der Herkules ligger),
+    Porsgrunn bibliotek/Lunde «Brakkebygging» (leirene kom 1941–42; Lager Franken på Hovenga, lager ved Osebakken, brakker ved Kasinoet og
+    mot Rolighetssundet), lokalhistoriewiki «Tangen fort» (HKB Langesund fra mars 1941, vises på G2-brettet), Porsgrunn kommune UXO-rapport (luftvern på Herøya),
+    elg-johansen.com/Birkenes «Milorg i D 17» (slipp i Luksefjell: Gromstul og Sakseren; Vallerdalen-cellen fra sept. 1944).
+    Leirene står ikke i G1 (høsten 1941): det er usikkert om de var bygget da. */
+ g1:{noder:[['POL','fengsel'],['POL','vaktpost'],['RAD','vaktpost'],['FES','vaktpost'],['HOY','vaktpost']],kant:[]},
+ g2:{noder:[['POL','fengsel'],['HER','krigsfanger'],['MHH','krigsfanger'],['ROL','leir'],['OSE','leir'],['POL','vaktpost'],['ROL','vaktpost'],['HER','vaktpost']],kant:[
+  {t:'flak',n:'Tangen fort (Langesund)',u:'tysk kystbatteri',km:18,x:760,y:1000,a:110,ned:1}]},
+ g3:{noder:[['POL','fengsel'],['FAL','leir'],['BRG','leir'],['POL','vaktpost'],['RAD','vaktpost'],['FES','vaktpost'],['HOY','vaktpost']],kant:[
+  {t:'krigsfanger',n:'Herøya og Lager Franken',u:'krigsfanger, tvangsarbeid og luftvern',km:9,x:1290,y:985,a:95,ned:1},]},
+ g4:{noder:[['POL','fengsel'],['FAL','leir'],['BRG','leir'],['POL','vaktpost'],['RAD','vaktpost'],['FES','vaktpost'],['HOY','vaktpost']],kant:[
+  {t:'krigsfanger',n:'Herøya og Lager Franken',u:'krigsfanger, tvangsarbeid og luftvern',km:9,x:1290,y:985,a:95,ned:1},
+    {t:'milorg',n:'Luksefjell',u:'Milorg-slipp: Gromstul og Sakseren',km:15,x:760,y:45,a:270},
+  {t:'milorg',n:'Vallerdalen (Gjerpen)',u:'Milorg-celle fra sept. 1944',km:8,x:1420,y:45,a:290}]}
 };
-FX.FANGENAVN={ROL:'Lager Franken (Hovenga)',HER:'Krigsfangeleir på Herøya',ETT:'Etterstad krigsfangeleir'};
+FX.FANGENAVN={ROL:'Brakkeleir ved Rolighetssundet',MHH:'Lager Franken (Hovenga)',HER:'Krigsfangeleir på Herøya',ETT:'Etterstad krigsfangeleir',FAL:'Lager Thüringen (Stevneplassen ved Odd stadion)',BRG:'Lager Schwarzenborn (Klosterjordet)',OSE:'Tysk forsyningslager ved Osebakken',HOY:'Høyers hotell – tysk kommandantur'};
 (function(){
  const eld=fxSamleMerker;
  fxSamleMerker=function(G){const ut=eld(G);try{const f=FX.FANGER[window.FX_EP||'ep1'];const n=(window.KART||{}).nodes||{};if(f&&G.started)f.noder.forEach(([k,t])=>{if(n[k])ut.push({type:t,k,varig:true})})}catch(e){}return ut};
@@ -659,13 +671,13 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  const FF=FX.FANGER[ep]||{noder:[],kant:[]};const har=t=>FF.noder.some(x=>x[1]===t)||FF.kant.some(x=>x.t===t);
  if(har('fengsel'))rad(ikon(FX.MERKE.fengsel),'Fengsel',gr?'Politikammeret i Skien. Hit føres arresterte agenter.':'Møllergata 19, Akershus festning og Grini. Hit føres arresterte nordmenn.');
  if(har('krigsfanger'))rad(ikon(FX.MERKE.krigsfanger),'Krigsfangeleir / tvangsarbeid',gr?'Herøya og Lager Franken på Hovenga i Porsgrunn: sovjetiske krigsfanger og utenlandske tvangsarbeidere for Nordisk Lettmetall.':'Etterstad: leir for sovjetiske krigsfanger 1942–45.');
- if(!gr){grp('Tyskerne i Oslo');
-  rad(ikon(FX.MERKE.vaktpost),'Fast vaktpost','Tyske vakter står alltid her. Gjelder alle røde soner.');
-  rad(ikon(FX.MERKE.leir),'Tysk militærleir','Frognerleiren (SS), Etterstad (forsyning), Nyland (forsyning), brakke på Hovedøya.');
-  rad(ikon(FX.MERKE.flak),'Luftvernbatteri','Ekebergsletta («Anton», 18 kanoner), Korsvolltoppen (6), Bygdøy/Lysodden, Åsberget ved Sjømannsskolen.');
-  rad(ikon(FX.MERKE.skip),'Tysk skip','«Donau» og «Rolandseck» i havna. Donau fraktet 529 jøder i 1942 og ble senket av Oslogjengen i januar 1945.');
-  grp('Motstanden');
-  rad(ikon(FX.MERKE.milorg),'Milorg-sted','Slippsteder for våpen fra England i Nordmarka og Østmarka.');}
+ const navn=t=>[...FF.noder.filter(x=>x[1]===t).map(x=>FX.FANGENAVN[x[0]]||((K.nodes||{})[x[0]]||{}).n||x[0]),...FF.kant.filter(x=>x.t===t).map(x=>x.n)].filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+ if(['vaktpost','leir','flak','skip'].some(har)){grp(gr?'Tyskerne i Grenland':'Tyskerne i Oslo');
+  if(har('vaktpost'))rad(ikon(FX.MERKE.vaktpost),'Fast vaktpost',gr?'Tyske vakter står alltid her. Høyers hotell var tyskernes kommandantur.':'Tyske vakter står alltid her. Gjelder alle røde soner.');
+  if(har('leir'))rad(ikon(FX.MERKE.leir),'Tysk militærleir',gr?navn('leir')+'. Rundt 5000 tyske soldater var i Skien.':'Frognerleiren (SS), Etterstad (forsyning), Nyland (forsyning), brakke på Hovedøya.');
+  if(har('flak'))rad(ikon(FX.MERKE.flak),gr?'Tyske kanoner':'Luftvernbatteri',gr?navn('flak')+'.':'Ekebergsletta («Anton», 18 kanoner), Korsvolltoppen (6), Bygdøy/Lysodden, Åsberget ved Sjømannsskolen.');
+  if(har('skip'))rad(ikon(FX.MERKE.skip),'Tysk skip','«Donau» og «Rolandseck» i havna. Donau fraktet 529 jøder i 1942 og ble senket av Oslogjengen i januar 1945.');}
+ if(har('milorg')){grp('Motstanden');rad(ikon(FX.MERKE.milorg),'Milorg-sted',gr?navn('milorg')+'.':'Slippsteder for våpen fra England i Nordmarka og Østmarka.')}
  if(FF.kant.length||(Array.isArray(K.leirer)&&K.leirer.length))rad(ikon('<path d="M-6 -10 L8 0 L-6 10" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round"/>'),'Pil ved kanten','Stedet ligger utenfor kartet. Pila viser retning, og avstanden står under.');
  if(Array.isArray(K.leirer)&&K.leirer.length)rad(ikon('<path d="M-18 12 L0 -12 L18 12 Z" fill="#6b7a4a" stroke="#1d2414" stroke-width="2"/><g transform="translate(0 -20) scale(.7)"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></g>'),'Skogsleir','Gutta på skauen, mai–juli 1944. Stiplet ring: usikkert sted.');
  if(Array.isArray(K.luftvern)&&K.luftvern.length)rad(ikon('<circle r="20" fill="#b3322a" opacity=".2" stroke="#b3322a" stroke-width="2.5"/><path d="M-12 8 L12 8 M-8 12 L8 4 M-8 4 L8 12" stroke="#2a2d2a" stroke-width="3"/><path d="M0 4 L12 -14" stroke="#5b6150" stroke-width="4"/>'),'Luftvern','Tysk luftvernstilling. Grå og stiplet: ute av drift.');
