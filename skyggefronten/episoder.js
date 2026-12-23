@@ -20,7 +20,8 @@
       d: 'Natta etter at amerikanske fly bombet fabrikken på Herøya. BBC, NS og ryktene forteller hver sin historie. Hør vitnene, sjekk ryktene og få ut en ekstrautgave av Dagsnytt før kirkeklokkene ringer – og velg hva som skal stå på forsiden.' },
     { id: 'g3', se: 2, n: 3, dato: '1944-05', t: 'Parolen', s: 'Skien og Gjerpen · mai 1944', tv: 'g3/tv.html', mob: 'g3/index.html', ik: 'avis', b: '/skyggefronten/bilder/g1/hektograf.jpg',
       d: 'NS kaller unge menn født i 1921, 1922 og 1923 inn til registrering. Hjemmefronten sier: ikke møt. Snakk med de unge, sjekk ryktene og få parolen ut på løpesedler før arbeidskontoret åpner.' },
-    { id: 'g4', se: 2, n: 4, dato: '1945-05', t: 'Siste illegale nummer', s: 'Grenland · mai 1945', ik: 'avis', kommer: true, d: 'Kommer.' }
+    { id: 'g4', se: 2, n: 4, dato: '1945-05', t: 'Siste illegale nummer', s: 'Skien · 7.–8. mai 1945', tv: 'g4/tv.html', mob: 'g4/index.html', ik: 'avis', b: '/skyggefronten/bilder/g4_forside.jpg',
+      d: 'Tyskland har kapitulert, men freden gjelder først fra natt til 9. mai, og tyskerne er fortsatt bevæpnet. Hør vitnene, sjekk ryktene og få ut det siste illegale nummeret av Dagsnytt før Milorg rykker inn i Skien ved femtiden.' }
   ];
   const SERIER = { 1: { t: 'Serie 1 · Sabotasje', s: 'Oslo 1944–45' }, 2: { t: 'Serie 2 · Ordet er et våpen', s: 'Grenland 1941–45' } };
   const kode = e => 'S' + e.se + '·E' + e.n;
