@@ -972,3 +972,33 @@ ${G&&/\/g1/.test(location.pathname)?'':`<h3>Kolja (brød koster 2 merker)</h3>${
   g.innerHTML=h;svg.appendChild(g)}catch(e){}};
  const ot=FX.tick;FX.tick=function(){const r=ot?ot.apply(this,arguments):undefined;setTimeout(kroner,0);return r};
 })();
+
+/* ===== Morse fra London: stedsnavn i tipsene kommer som korte Enigma-ord i morse (CL-23.12.26-04) ===== */
+(function(){
+ const FX=window.FX=window.FX||{};
+ const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';
+ const M={A:'·−',B:'−···',C:'−·−·',D:'−··',E:'·',F:'··−·',G:'−−·',H:'····',I:'··',J:'·−−−',K:'−·−',L:'·−··',M:'−−',N:'−·',O:'−−−',P:'·−−·',Q:'−−·−',R:'·−·',S:'···',T:'−',U:'··−',V:'···−',W:'·−−',X:'−··−',Y:'−·−−',Z:'−−··',Æ:'·−·−',Ø:'−−−·',Å:'·−−·−'};
+ FX.morse=w=>String(w).toUpperCase().split('').map(c=>M[c]||'').filter(Boolean).join(' ');
+ FX.enigma=(w,s)=>String(w).toUpperCase().split('').map(c=>{const i=AB.indexOf(c);return i<0?'':AB[(i+s)%29]}).join('');
+ FX.morseLyd=w=>{try{if(FX.lydPaa&&!FX.lydPaa())return;const A=new (window.AudioContext||window.webkitAudioContext)();let t=A.currentTime+.1;const e=.075;
+  String(w).toUpperCase().split('').forEach(c=>{(M[c]||'').split('').forEach(s=>{const d=s==='·'?e:e*3;const o=A.createOscillator(),g=A.createGain();o.frequency.value=680;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.005);g.gain.setValueAtTime(.18,t+d-.005);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(A.destination);o.start(t);o.stop(t+d+.01);t+=d+e});t+=e*2});
+  setTimeout(()=>A.close(),(t-A.currentTime)*1000+500)}catch(e){}};
+ const noder=()=>{let N=(window.KART&&KART.nodes)||null;if(!N){try{N=(0,eval)('typeof K!=="undefined"&&K.nodes?K.nodes:null')}catch(e){}}return N||{}};
+ const ord=n=>{const r=String(n).split(/\s*[\/·(,]\s*/)[0].trim();const w=r.split(/\s+/);const b=w.filter(x=>x.replace(/[^A-Za-zÆØÅæøå]/g,'').length>2);const x=(b.sort((a,c)=>c.length-a.length)[0]||w[0]||r);return x.replace(/[^A-Za-zÆØÅæøå]/g,'').toUpperCase().slice(0,6)};
+ const kod=(G,o)=>{if(!o||o.who!=='London'||o.morse||typeof o.p!=='string')return o;const N=noder();
+  const navn=Object.values(N).map(v=>v&&v.n).filter(Boolean).sort((a,b)=>b.length-a.length).find(n=>o.p.includes(n));if(!navn)return o;
+  const svar=ord(navn);if(svar.length<3)return o;const s=1+Math.floor(Math.random()*6),kode=FX.enigma(svar,s);
+  G.morse=G.morse||[];const i=(G.morseN=(G.morseN||0)+1);G.morse.push({i,kode,svar,navn,løst:false,r:G.round||1});if(G.morse.length>4)G.morse.shift();
+  const p=o.p.split(navn).join(`«${kode}»`);
+  try{(G.log||[]).forEach((l,k)=>{if(k>=G.log.length-4&&/London/.test(l)&&l.includes(navn))G.log[k]=l.split(navn).join(`«${kode}» (morse)`)})}catch(e){}
+  setTimeout(()=>FX.morseLyd(kode),600);
+  return Object.assign({},o,{morse:1,p:`${p} Morse: ${FX.morse(kode)} – knekk ordet med Enigma på mobilen.`})};
+ FX.morseKod=kod;
+ FX.svarTilAgent=m=>m.svar;
+ const hekt=()=>{if(!window.FXK||!FXK.koble||FXK.koble.__morse)return;const kk=FXK.koble;
+  FXK.koble=function(api){const ret=kk.apply(this,arguments);try{const f=api.hent('flash');if(typeof f==='function')api.sett('flash',function(o){try{o=kod(api.G(),o)}catch(e){}return f.apply(this,[o].concat([].slice.call(arguments,1)))});
+   const op=api.hent('pub');if(typeof op==='function')api.sett('pub',function(){const s=op.apply(this,arguments);try{const G=api.G();if(s&&s.started)s.morse=(G.morse||[]).map(m=>({i:m.i,kode:m.kode,svar:m.løst?m.svar:FX.svarTilAgent(m),morse:FX.morse(m.kode),løst:m.løst,av:m.av||null,navn:m.løst?m.navn:null}))}catch(e){}return s})}catch(e){}
+   return ret};FXK.koble.__morse=true};
+ hekt();
+ const inst=()=>{try{if(typeof window.flash==='function'&&!window.flash.__morse){const f=window.flash;const G=()=>window.__G&&__G();const ny=function(o){try{const g=G();if(g)o=kod(g,o)}catch(e){}return f.apply(this,[o].concat([].slice.call(arguments,1)))};ny.__morse=true;ny.__les=f.__les;window.flash=ny}}catch(e){}setTimeout(inst,1500)};setTimeout(inst,1200);
+})();

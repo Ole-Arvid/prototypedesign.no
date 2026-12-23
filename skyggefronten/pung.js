@@ -123,6 +123,19 @@
       case 'celle': fengselOp(G, id, p, u, msg, c); return ferdig();
       case 'kolja': koljaOp(G, id, p, u, c); return ferdig();
       case 'tekst': R.tekst++; return ferdig();
+      case 'morse': {
+        const m = (G.morse || []).find(x => x.i === +msg.i); if (!m) return svar('Morse', 'Meldingen er borte.');
+        if (m.løst) return svar('Morse', `Allerede knekt av ${m.av}: ${m.navn}.`);
+        const norm = x => String(x || '').toUpperCase().replace(/[^A-ZÆØÅ]/g, '');
+        const gj = norm(msg.svar);
+        if (gj && (gj === norm(m.svar) || norm(m.navn).includes(gj) && gj.length >= 4)) {
+          m.løst = true; m.av = p.role; if (u) u.m += 1;
+          logg(G, `${p.role} knakk morsen fra London: «${m.kode}» = ${m.navn} (+1 merke).`);
+          vis(c, { who: 'London', morse: 1, h: 'Morsen er knekt', p: `${p.role} leste «${m.kode}»: ${m.navn}.` }, 6000);
+          svar('Morse knekt!', `«${m.kode}» = ${m.navn}. +1 merke.`);
+        } else svar('Morse', `«${msg.svar}» stemmer ikke. Prøv en annen lampe på Enigma.`);
+        return ferdig();
+      }
       case 'kode': {
         const k = String(msg.kode || '').toUpperCase().trim();
         if (!kodeOk(k)) return svar('Radiokode', 'Koden er ikke gyldig.');
@@ -165,6 +178,7 @@
   P.standard = k => k === EPI.key ? 'Fru Halvorsen rekker deg en lapp over disken: «Linja er død i kveld. Følg kortene og dropboksene.»' : '… radioen er stille. London sender bare standardtelegram: «FORTSETT ETTER PLANEN STOPP SJEKK DROPBOKSENE STOPP»';
   P.tomTekst = () => `<p>Kveldens radiotid er brukt opp. Figurene svarer fortsatt skriftlig.</p><p>Vil dere snakke mer, kan dere støtte spillet på <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a> og få en radiokode (+${PAAFYLL_SEK / 60} min). Koden skrives inn under 💰 Pung.</p>`;
   P.vars = (k, v) => {
+    if (k === 'london') { const L = ((S0 && S0.morse) || []).filter(m => !m.løst); const m = L[L.length - 1]; const sv = m ? (((window.KART || {}).nodes || {})) : null; v = Object.assign({}, v, { morse: m ? m.kode : 'ingen', morse_svar: m ? (m.svar || 'ukjent') : 'ingen' }); }
     if (k === 'kolja') { const q = ME0 && ME0.pung && ME0.pung.kolja; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), sted: q ? q.sted : 'et skur', mat: String(q ? q.mat : 0), leir: String(EP).startsWith('G') ? 'anlegget til Nordisk Lettmetall på Herøya i Porsgrunn' : 'fangeleiren på Etterstad i Oslo' }); }
     if (k === 'nr24') { const f = ME0 && ME0.pung && ME0.pung.fengsel; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), tillit: String(f ? f.tillit : 0), fengsel: FENGSEL, sted: FENGSEL, tidligere: nr24Minne().filter(x => x.ep !== EP).slice(-3).map(x => `Episode ${x.ep}: ${x.t}`).join(' ') || 'ingenting', merker: String(ME0 && ME0.pung ? ME0.pung.m : 0), kroner: String(ME0 && ME0.pung ? ME0.pung.kr : 0) }); }
     if (k !== EPI.key) return v;
@@ -463,9 +477,56 @@
     b.style.cssText = 'position:fixed;right:10px;top:54px;z-index:61;background:#2a1f08;color:#f2c14e;border:1px solid #f2c14e;border-radius:16px;padding:5px 10px;font:700 13px Georgia,serif;box-shadow:0 0 12px rgba(242,193,78,.45);pointer-events:none';
     b.textContent = (leg ? '👑 LEGENDE' : '') + (n24 ? `${leg ? ' · ' : '👑 '}nr. 24 med${n24.mål ? ` · lager: ${n24.mål}` : ''}` : '');
   }
+  /* --- mobil: morse fra London --- */
+  const AB29 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ';
+  const MZ = { A:'·−',B:'−···',C:'−·−·',D:'−··',E:'·',F:'··−·',G:'−−·',H:'····',I:'··',J:'·−−−',K:'−·−',L:'·−··',M:'−−',N:'−·',O:'−−−',P:'·−−·',Q:'−−·−',R:'·−·',S:'···',T:'−',U:'··−',V:'···−',W:'·−−',X:'−··−',Y:'−·−−',Z:'−−··',Æ:'·−·−',Ø:'−−−·',Å:'·−−·−' };
+  function morseLyd(w) { try { const A = new (window.AudioContext || window.webkitAudioContext)(); let t = A.currentTime + .1; const e = .075;
+    String(w).split('').forEach(ch => { (MZ[ch] || '').split('').forEach(x => { const d = x === '·' ? e : e * 3; const o = A.createOscillator(), g = A.createGain(); o.frequency.value = 680; g.gain.setValueAtTime(.18, t); g.gain.setValueAtTime(0, t + d); o.connect(g); g.connect(A.destination); o.start(t); o.stop(t + d + .01); t += d + e; }); t += e * 2; });
+    setTimeout(() => A.close(), (t - A.currentTime) * 1000 + 500); } catch (e) {} }
+  let morseSett = 0;
+  function tegnMorse() {
+    const L = (S0 && S0.morse) || []; const åpne = L.filter(m => !m.løst);
+    let b = document.getElementById('morseknapp');
+    if (!L.length) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.id = 'morseknapp'; b.onclick = aapneMorse; document.body.appendChild(b); }
+    const pb = document.getElementById('pungknapp');
+    b.style.cssText = `position:fixed;left:10px;bottom:${pb ? (parseInt(pb.style.bottom) + 46) + 'px' : '120px'};z-index:60;background:#0e1a24;color:#cfe6ff;border:1px solid #6fa8dc;border-radius:20px;padding:7px 12px;font:14px Georgia,serif${åpne.length ? ';box-shadow:0 0 0 3px rgba(111,168,220,.35)' : ''}`;
+    b.textContent = `📡 Morse${åpne.length ? ` (${åpne.length})` : ''}`;
+    const sist = åpne.length ? åpne[åpne.length - 1].i : 0;
+    if (sist && sist !== morseSett) { morseSett = sist; morseLyd(åpne[åpne.length - 1].kode); }
+    const v = document.getElementById('morsevindu'); if (v) fyllMorse(v);
+  }
+  function aapneMorse() {
+    let v = document.getElementById('morsevindu'); if (v) { v.remove(); return; }
+    v = document.createElement('div'); v.id = 'morsevindu';
+    v.style.cssText = 'position:fixed;left:8px;right:8px;bottom:120px;z-index:63;background:#0b131b;color:#e6eef6;border:1px solid #6fa8dc;border-radius:12px;padding:14px;font:15px/1.45 Georgia,serif;max-height:74vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.7)';
+    document.body.appendChild(v); fyllMorse(v);
+  }
+  function fyllMorse(v) {
+    const L = ((S0 && S0.morse) || []).slice().reverse();
+    const fokus = document.activeElement && document.activeElement.closest && document.activeElement.closest('#morsevindu') ? document.activeElement.id : null;
+    if (fokus && v.dataset.n === String(L.map(m => m.i + (m.løst ? 'x' : '')).join())) return;
+    v.dataset.n = L.map(m => m.i + (m.løst ? 'x' : '')).join();
+    v.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Courier New',monospace;letter-spacing:.15em;color:#9fc4ff">MORSE FRA LONDON</b><button id="mlukk" style="background:none;border:0;color:#e6eef6;font-size:20px">✕</button></div>
+      <p style="margin:6px 0 10px;opacity:.85">Stedsnavnet er kryptert med Enigma: hver bokstav er flyttet 1–6 plasser fram. Trykk en bokstav i koden (eller skriv den i rotoren) – lampene viser de seks mulighetene. Trykk en lampe for å skrive den i svaret.</p>
+      <div class="enig" style="margin:0 0 10px"><div class="enig-kropp"><label class="enig-rotor"><input id="mrotor" maxlength="2" autocomplete="off" placeholder="A"></label><div id="mlamper" class="enig-lamper"></div></div></div>` +
+      L.map(m => `<div style="border:1px solid ${m.løst ? '#3f9a56' : '#6fa8dc'};border-radius:10px;padding:9px 10px;margin:0 0 8px">
+        <div style="font:700 22px 'Courier New',monospace;letter-spacing:.12em">${m.kode.split('').map(ch => `<span data-c="${esc(ch)}" style="display:inline-block;padding:0 3px;border-bottom:2px dotted #6fa8dc;margin-right:2px">${esc(ch)}</span>`).join('')} <button data-l="${esc(m.kode)}" style="font-size:13px;padding:2px 8px;border-radius:8px;border:1px solid #6fa8dc;background:transparent;color:#cfe6ff">▶</button></div>
+        <div style="font:16px 'Courier New',monospace;color:#9fc4ff;margin:2px 0 6px">${esc(m.morse)}</div>
+        ${m.løst ? `<div style="color:#7fd39a">✔ ${esc(m.navn)} – knekt av ${esc(m.av)}</div>` : `<form data-i="${m.i}" style="display:flex;gap:6px"><input id="ms${m.i}" placeholder="Hva står det?" style="flex:1;padding:8px;border-radius:8px;border:1px solid #6fa8dc;background:#101c27;color:#e6eef6;font:15px Georgia,serif"><button style="padding:8px 12px;border-radius:8px;border:0;background:#6fa8dc;color:#0b131b;font:700 15px Georgia,serif">Send</button></form>`}</div>`).join('');
+    v.querySelector('#mlukk').onclick = () => v.remove();
+    v.querySelectorAll('button[data-l]').forEach(x => x.onclick = () => morseLyd(x.dataset.l));
+    v.querySelectorAll('form[data-i]').forEach(f => f.onsubmit = e => { e.preventDefault(); const inp = f.querySelector('input'); if (TX && inp.value.trim()) TX({ type: 'pung', op: 'morse', i: +f.dataset.i, svar: inp.value.trim() }); });
+    const r = v.querySelector('#mrotor'), lp = v.querySelector('#mlamper');
+    const tegnL = () => { const ch = (r.value.slice(-1) || '').toUpperCase(); r.value = ch; const i = AB29.indexOf(ch); lp.innerHTML = [1, 4, 2, 5, 3, 6].map(k => `<div class="enig-l"><small>${k}</small><b class="${i < 0 ? '' : 'pa'}">${i < 0 ? '·' : AB29[(i - k + 29) % 29]}</b></div>`).join(''); };
+    r.oninput = tegnL; r.onfocus = () => r.select(); tegnL();
+    v.querySelectorAll('span[data-c]').forEach(x => x.onclick = () => { r.value = x.dataset.c; tegnL(); });
+    lp.onclick = e => { const b = e.target.closest('b.pa'); const f = v.querySelector('form[data-i] input'); if (b && f) f.value += b.textContent; };
+  }
   /* --- mobil: knapp og vindu for cella --- */
   function tegnCelle(pb) {
     try { tegnLegende(); } catch (e) {}
+    try { tegnMorse(); } catch (e) {}
     const f = ME0 && ME0.pung && ME0.pung.fengsel;
     let b = document.getElementById('celleknapp');
     if (!f || !ME0.arrested) { if (b) b.remove(); const v = document.getElementById('cellevindu'); if (v) v.remove(); return; }
