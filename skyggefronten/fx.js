@@ -572,12 +572,50 @@ FX.klipp=(url,tittel,under,ms)=>{try{if(!url||document.getElementById('fxklipp')
    Porsgrunn bibliotek «Den utenlandske arbeidskraft på Nordisk Lettmetall» (Lager Franken, Hovenga), norvegica.com (krigsfangeleir på Herøya). */
 FX.MERKE.fengsel='<circle r="17" fill="#1b1f24" stroke="#c9b79a" stroke-width="3"/><rect x="-9" y="-9" width="18" height="18" fill="#3a2f22" stroke="#c9b79a" stroke-width="1.5"/><path d="M-4.5 -9V9M0 -9V9M4.5 -9V9" stroke="#efe4c8" stroke-width="2"/>';
 FX.MERKE.krigsfanger='<circle r="17" fill="#1b1f24" stroke="#b3322a" stroke-width="3"/><path d="M-11 9V-2M11 9V-2M-11 1H11M-11 6H11" stroke="#c9b79a" stroke-width="1.6"/><path d="M-9 1l2 -2M-4 1l2 -2M1 1l2 -2M6 1l2 -2M-9 6l2 -2M-4 6l2 -2M1 6l2 -2M6 6l2 -2" stroke="#efe4c8" stroke-width="1.2"/><path d="M-3 -2V-11H3V-2" fill="#5a4a36" stroke="#efe4c8" stroke-width="1.3"/><path d="M-5 -11H5L0 -15Z" fill="#efe4c8"/>';
+
+FX.MERKE.flak='<circle r="17" fill="#1b1f24" stroke="#b3322a" stroke-width="3"/><path d="M-10 9 H10 M-7 9 L-3 3 H3 L7 9" stroke="#c9b79a" stroke-width="2" fill="none"/><path d="M-1 3 L9 -12" stroke="#efe4c8" stroke-width="3.2" stroke-linecap="round"/><circle cx="0" cy="3" r="3" fill="#c9b79a"/><path d="M-11 -6 l3 -3 M-8 -12 l1 -4 M-14 -11 l-1 -3" stroke="#e8a13a" stroke-width="1.5"/>';
+FX.MERKE.leir='<circle r="17" fill="#1b1f24" stroke="#8a8f7a" stroke-width="3"/><path d="M-11 9 V-1 L0 -9 L11 -1 V9 Z" fill="#4a4f42" stroke="#efe4c8" stroke-width="1.5"/><rect x="-3" y="2" width="6" height="7" fill="#1b1f24"/><path d="M-8 -1 H8" stroke="#c9b79a" stroke-width="1"/>';
+FX.MERKE.skip='<circle r="17" fill="#1b1f24" stroke="#6b7f99" stroke-width="3"/><path d="M-13 3 H13 L9 9 H-9 Z" fill="#5d6670" stroke="#efe4c8" stroke-width="1.4"/><rect x="-6" y="-4" width="10" height="7" fill="#5d6670" stroke="#efe4c8" stroke-width="1.2"/><path d="M1 -4 V-11 M-3 -8 H5" stroke="#efe4c8" stroke-width="1.4"/><path d="M-12 12 q3 -2 6 0 t6 0 t6 0 t6 0" stroke="#6b9fcf" stroke-width="1.4" fill="none"/>';
+FX.MERKE.vaktpost='<circle r="17" fill="#1b1f24" stroke="#b3322a" stroke-width="3"/><path d="M-9 10 V-4 L-4 -11 H4 L9 -4 V10" fill="none" stroke="#c9b79a" stroke-width="1.6"/><circle cx="0" cy="-3" r="3.2" fill="#8a8f7a"/><path d="M-3.5 -4.5 h7" stroke="#2a2d2a" stroke-width="2"/><path d="M-4 9 V2 Q0 -1 4 2 V9" fill="#6b7259"/>';
+FX.MERKE.milorg='<circle r="17" fill="#1b2a1d" stroke="#55765a" stroke-width="3"/><g transform="translate(-9 -7) scale(.8)"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></g><path d="M-9 13 L9 6 M-9 6 L9 13" stroke="#efe4c8" stroke-width="1.6"/>';
 FX.FANGER={
- ep1:{noder:[['MOL','fengsel'],['AKH','fengsel']],kant:[{t:'krigsfanger',n:'Etterstad',u:'sovjetiske krigsfanger 1942–45',km:3,x:1555,y:735,a:0},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180}]},
- ep4:{noder:[['MOL','fengsel'],['AKH','fengsel']],kant:[{t:'krigsfanger',n:'Etterstad',u:'sovjetiske krigsfanger 1942–45',km:3,x:1555,y:700,a:0},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180}]},
- ep5:{noder:[['MOL','fengsel'],['AKH','fengsel']],kant:[{t:'krigsfanger',n:'Etterstad',u:'sovjetiske krigsfanger 1942–45',km:3,x:1555,y:735,a:0},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180}]},
- ep2:{noder:[['ETT','krigsfanger']],kant:[{t:'fengsel',n:'Møllergata 19',u:'politiets fengsel',km:1,x:45,y:250,a:180},{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:11,x:45,y:780,a:180}]},
- ep3:{noder:[['ETT','krigsfanger']],kant:[{t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:14,x:45,y:560,a:180}]},
+ ep1:{noder:[['MOL','fengsel'],['AKH','fengsel'],['VIC','vaktpost'],['STO','vaktpost'],['AKH','vaktpost'],['MOL','vaktpost']],kant:[
+  {t:'krigsfanger',n:'Etterstad',u:'tysk forsyningsleir og krigsfangeleir 1942–45',km:3,x:1555,y:735,a:0},
+  {t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180},
+  {t:'leir',n:'Frognerleiren',u:'SS-leir',km:1.5,x:60,y:50,a:200},
+  {t:'flak',n:'Ekebergsletta',u:'batteri «Anton»: 18 tunge luftvernkanoner',inne:1,x:1280,y:985},
+  {t:'flak',n:'Korsvolltoppen',u:'6 tunge luftvernkanoner',km:3,x:1300,y:45,a:270},
+  {t:'flak',n:'Bygdøy / Lysodden',u:'luftvernbatteri',km:3,x:45,y:930,a:180},
+  {t:'skip',n:'Amerikalinjens kai',u:'«Donau» gikk herfra med 529 jøder 26.11.1942',inne:1,x:760,y:965},
+  {t:'milorg',n:'Nordmarka',u:'Milorg-slipp: Snøkollen, Langpiperen',km:10,x:530,y:45,a:270}]},
+ ep4:{noder:[['MOL','fengsel'],['AKH','fengsel'],['HOV','leir'],['EKE','flak'],['KON','flak'],['VIC','vaktpost'],['STO','vaktpost'],['AKH','vaktpost'],['MOL','vaktpost'],['VIP','vaktpost'],['SJU','vaktpost']],kant:[
+  {t:'krigsfanger',n:'Etterstad',u:'tysk forsyningsleir og krigsfangeleir 1942–45',km:3,x:1555,y:700,a:0},
+  {t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180},
+  {t:'leir',n:'Frognerleiren',u:'SS-leir',km:1.5,x:60,y:50,a:200},
+  {t:'flak',n:'Korsvolltoppen',u:'6 tunge luftvernkanoner',km:3,x:1300,y:45,a:270},
+  {t:'flak',n:'Bygdøy / Lysodden',u:'luftvernbatteri',km:3,x:45,y:880,a:180},
+  {t:'skip',n:'«Donau» · «Rolandseck»',u:'minelagt av Oslogjengen jan. 1945',inne:1,x:560,y:960},
+  {t:'milorg',n:'Nordmarka',u:'Milorg-slipp: Langpiperen, Båhusseter',km:10,x:530,y:45,a:270}]},
+ ep5:{noder:[['MOL','fengsel'],['AKH','fengsel'],['VIC','vaktpost'],['STO','vaktpost'],['AKH','vaktpost'],['MOL','vaktpost']],kant:[
+  {t:'krigsfanger',n:'Etterstad',u:'tysk forsyningsleir og krigsfangeleir 1942–45',km:3,x:1555,y:735,a:0},
+  {t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:10,x:45,y:470,a:180},
+  {t:'leir',n:'Frognerleiren',u:'SS-leir',km:1.5,x:60,y:50,a:200},
+  {t:'flak',n:'Ekebergsletta',u:'batteri «Anton»: 18 tunge luftvernkanoner',inne:1,x:1280,y:985},
+  {t:'flak',n:'Korsvolltoppen',u:'6 tunge luftvernkanoner',km:3,x:1300,y:45,a:270},
+  {t:'flak',n:'Bygdøy / Lysodden',u:'luftvernbatteri',km:3,x:45,y:930,a:180},
+  {t:'skip',n:'Amerikalinjens kai',u:'«Donau»: 529 jøder ut herfra 1942 · senket av Oslogjengen 1945',inne:1,x:760,y:965},
+  {t:'milorg',n:'Nordmarka',u:'Milorg-slipp: Langpiperen, Båhusseter',km:10,x:530,y:45,a:270},
+  {t:'milorg',n:'Kåterudmåsan (Østmarka)',u:'Milorg-slipp 23.–24. april 1945',km:15,x:1555,y:560,a:10}]},
+ ep2:{noder:[['ETT','krigsfanger'],['ETT','leir'],['PRT','vaktpost'],['LOD','vaktpost'],['S1','vaktpost'],['S2','vaktpost'],['S3','vaktpost']],kant:[
+  {t:'fengsel',n:'Møllergata 19',u:'politiets fengsel',km:1,x:45,y:60,a:180},
+  {t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:11,x:45,y:780,a:180},
+  {t:'flak',n:'Ekebergsletta',u:'batteri «Anton»: 18 tunge luftvernkanoner',km:1,x:470,y:1105,a:90},
+  {t:'leir',n:'Nyland leir',u:'tyskernes viktigste forsyningsleir',km:4,x:1555,y:250,a:0},
+  {t:'milorg',n:'Nordmarka',u:'Milorg-slipp: Snøkollen, Langpiperen',km:10,x:400,y:45,a:270}]},
+ ep3:{noder:[['ETT','krigsfanger'],['ETT','leir'],['BRY','vaktpost']],kant:[
+  {t:'fengsel',n:'Grini',u:'fangeleir for nordmenn',km:14,x:45,y:1000,a:180},
+  {t:'flak',n:'Ekebergsletta',u:'batteri «Anton»: 18 tunge luftvernkanoner',km:4,x:45,y:820,a:180},
+  {t:'leir',n:'Nyland leir',u:'tyskernes viktigste forsyningsleir',km:2,x:560,y:45,a:270}]},
  g1:{noder:[['POL','fengsel']],kant:[]},
  g2:{noder:[['POL','fengsel'],['HER','krigsfanger'],['ROL','krigsfanger']],kant:[]},
  g3:{noder:[['POL','fengsel']],kant:[{t:'krigsfanger',n:'Herøya og Lager Franken',u:'krigsfanger og tvangsarbeidere',km:9,x:1290,y:985,a:95,ned:1}]}
@@ -589,9 +627,9 @@ FX.FANGENAVN={ROL:'Lager Franken (Hovenga)',HER:'Krigsfangeleir på Herøya',ETT
  const over=FX.over;
  FX.over=(G,K)=>{let s=over(G,K);try{const f=FX.FANGER[window.FX_EP||'ep1'];if(!f||!G.started)return s;
   f.kant.forEach(l=>{const rad=l.a*Math.PI/180,ax=Math.cos(rad),ay=Math.sin(rad);const opp=ay>.5&&!l.ned,y1=opp?l.y-72:l.y+66,y2=opp?l.y-48:l.y+96;
-   s+=`<g transform="translate(${l.x} ${l.y})"><path d="M${(ax*40).toFixed(0)} ${(ay*40).toFixed(0)} l${(ax*-14-ay*8).toFixed(0)} ${(ay*-14+ax*8).toFixed(0)} m${(ay*16).toFixed(0)} ${(-ax*16).toFixed(0)} l${(ax*14-ay*8).toFixed(0)} ${(ay*14+ax*8).toFixed(0)}" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><g transform="scale(2)">${FX.MERKE[l.t]}</g></g>`+
+   s+=`<g transform="translate(${l.x} ${l.y})">${l.inne?'':`<path d="M${(ax*40).toFixed(0)} ${(ay*40).toFixed(0)} l${(ax*-14-ay*8).toFixed(0)} ${(ay*-14+ax*8).toFixed(0)} m${(ay*16).toFixed(0)} ${(-ax*16).toFixed(0)} l${(ax*14-ay*8).toFixed(0)} ${(ay*14+ax*8).toFixed(0)}" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`}<g transform="scale(2)">${FX.MERKE[l.t]}</g></g>`+
     `<text x="${Math.min(1520,Math.max(80,l.x))}" y="${y1}" text-anchor="${l.x<200?'start':l.x>1400?'end':'middle'}" font-family="Georgia" font-size="27" font-weight="700" fill="#f3ead2" stroke="#121a22" stroke-width="7" paint-order="stroke">${l.n}</text>`+
-    `<text x="${Math.min(1520,Math.max(80,l.x))}" y="${y2}" text-anchor="${l.x<200?'start':l.x>1400?'end':'middle'}" font-family="Georgia" font-size="20" fill="#e8dcc0" stroke="#121a22" stroke-width="4" paint-order="stroke">${l.u} · ca. ${l.km} km</text>`});
+    `<text x="${Math.min(1520,Math.max(80,l.x))}" y="${y2}" text-anchor="${l.x<200?'start':l.x>1400?'end':'middle'}" font-family="Georgia" font-size="20" fill="#e8dcc0" stroke="#121a22" stroke-width="4" paint-order="stroke">${l.u}${l.km?` · ca. ${String(l.km).replace('.',',')} km`:''}</text>`});
  }catch(e){}return s};
 })();
 
@@ -620,6 +658,13 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  grp('Fengsler og fangeleirer');
  rad(ikon(FX.MERKE.fengsel),'Fengsel',gr?'Politikammeret i Skien. Hit føres arresterte agenter.':'Møllergata 19, Akershus festning og Grini. Hit føres arresterte nordmenn.');
  rad(ikon(FX.MERKE.krigsfanger),'Krigsfangeleir / tvangsarbeid',gr?'Herøya og Lager Franken på Hovenga i Porsgrunn: sovjetiske krigsfanger og utenlandske tvangsarbeidere for Nordisk Lettmetall.':'Etterstad: leir for sovjetiske krigsfanger 1942–45.');
+ if(!gr){grp('Tyskerne i Oslo');
+  rad(ikon(FX.MERKE.vaktpost),'Fast vaktpost','Tyske vakter står alltid her. Gjelder alle røde soner.');
+  rad(ikon(FX.MERKE.leir),'Tysk militærleir','Frognerleiren (SS), Etterstad (forsyning), Nyland (forsyning), brakke på Hovedøya.');
+  rad(ikon(FX.MERKE.flak),'Luftvernbatteri','Ekebergsletta («Anton», 18 kanoner), Korsvolltoppen (6), Bygdøy/Lysodden, Åsberget ved Sjømannsskolen.');
+  rad(ikon(FX.MERKE.skip),'Tysk skip','«Donau» og «Rolandseck» i havna. Donau fraktet 529 jøder i 1942 og ble senket av Oslogjengen i januar 1945.');
+  grp('Motstanden');
+  rad(ikon(FX.MERKE.milorg),'Milorg-sted','Slippsteder for våpen fra England i Nordmarka og Østmarka.');}
  rad(ikon('<path d="M-6 -10 L8 0 L-6 10" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round"/>'),'Pil ved kanten','Stedet ligger utenfor kartet. Pila viser retning, og avstanden står under.');
  if(Array.isArray(K.leirer)&&K.leirer.length)rad(ikon('<path d="M-18 12 L0 -12 L18 12 Z" fill="#6b7a4a" stroke="#1d2414" stroke-width="2"/><g transform="translate(0 -20) scale(.7)"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></g>'),'Skogsleir','Gutta på skauen, mai–juli 1944. Stiplet ring: usikkert sted.');
  if(Array.isArray(K.luftvern)&&K.luftvern.length)rad(ikon('<circle r="20" fill="#b3322a" opacity=".2" stroke="#b3322a" stroke-width="2.5"/><path d="M-12 8 L12 8 M-8 12 L8 4 M-8 4 L8 12" stroke="#2a2d2a" stroke-width="3"/><path d="M0 4 L12 -14" stroke="#5b6150" stroke-width="4"/>'),'Luftvern','Tysk luftvernstilling. Grå og stiplet: ute av drift.');
