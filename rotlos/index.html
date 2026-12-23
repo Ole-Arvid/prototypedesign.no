@@ -48,6 +48,10 @@ label{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase
 .note{font:13px/1.45 system-ui,sans-serif;color:var(--dis)}
 footer{padding:10px 20px 18px;font:12px system-ui,sans-serif;color:var(--dis);display:flex;justify-content:space-between;gap:10px}
 footer a,footer button{all:unset;color:var(--dis);text-decoration:underline;cursor:pointer;font:12px system-ui,sans-serif}
+.bilde{display:block;width:calc(100% + 40px);max-width:none;margin:-22px -20px 18px;aspect-ratio:16/9;object-fit:cover;background:var(--blekk)}
+.hode{display:flex;gap:14px;align-items:center;margin:0 0 16px}
+.hode .sub{margin:0}
+.portrett{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--blekk);border:2px solid var(--blekk)}
 @media (prefers-reduced-motion:reduce){.tide i{transition:none}}
 </style>
   <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -71,6 +75,14 @@ const FAST={signe:['Jeg spør ikke, og du trenger ikke svare.','Kaffen står på
  tobben:['Har du en krone?','Måkene vet når båten kommer før alle andre.','Hold deg unna pakkene til Brandt.','Kan du knuter?'],
  brandt:['Sett Dem. Kaffe?','Tilbudet står.','Jeg liker folk som ikke spør.','En by som denne har plass til en mann uten fortid.'],
  aksel:['Jeg har reist langt.','De spør etter deg der hjemme.','Si bare hva jeg skal si til dem.','Jeg er trøtt.']};
+const B='/skyggefronten/film/baat/';
+const IMG={signe:'https://cdn.aituber.app/cdn-cgi/image/width=640,quality=75/145a9d63-5b4b-4468-bc47-5bcbc6efd459/image-fal-1798067041597-2.jpg',tobben:'https://cdn.aituber.app/cdn-cgi/image/width=640,quality=75/145a9d63-5b4b-4468-bc47-5bcbc6efd459/image-fal-1798067041692-5.jpg',brandt:'https://cdn.aituber.app/cdn-cgi/image/width=640,quality=75/18e3e459-09b5-41c9-a1b2-892f92bae468/image-fal-1798066890514-1.jpg',aksel:'https://cdn.aituber.app/cdn-cgi/image/width=640,quality=75/145a9d63-5b4b-4468-bc47-5bcbc6efd459/image-fal-1798067041645-7.jpg',
+ s_signe:'https://cdn.aituber.app/cdn-cgi/image/width=960,quality=75/145a9d63-5b4b-4468-bc47-5bcbc6efd459/image-fal-1798067041734-0.jpg',s_tobben:'https://cdn.aituber.app/cdn-cgi/image/width=960,quality=75/18e3e459-09b5-41c9-a1b2-892f92bae468/image-fal-1798066885177-0.jpg',s_brandt:'https://cdn.aituber.app/cdn-cgi/image/width=960,quality=75/18e3e459-09b5-41c9-a1b2-892f92bae468/image-fal-1798066890514-1.jpg',s_aksel:B+'b7.jpg'};
+const ALT={s_signe:'Et smalt trehus i en bratt brosteinsgate, med lys i ett vindu',s_tobben:'En tåkete kai om natta, med kasser og tau',s_brandt:'En mann i dress og hatt ved et kafébord, regn mot vinduet',s_aksel:'En kai med en lykt i mørket'};
+function bilde(k){return IMG[k]?'<img class="bilde" src="'+IMG[k]+'" alt="'+(ALT[k]||'')+'" onerror="this.remove()">':''}
+function film(n,alt){return '<video class="bilde" src="'+B+n+'.mp4" poster="'+B+n+'.jpg" autoplay muted loop playsinline aria-label="'+alt+'" onerror="this.remove()"></video>'}
+const POS={signe:'18% 20%',tobben:'24% 15%',brandt:'36% 22%',aksel:'36% 25%'};
+function portrett(k){return IMG[k]?'<img class="portrett" style="object-position:'+POS[k]+'" src="'+IMG[k]+'" alt="'+F[k].n+'" onerror="this.remove()">':''}
 const MAKS=40,KEY='rotlos1';
 let S=null,conv=null,venter=false;
 const $=s=>document.querySelector(s),m=$('#m');
@@ -99,7 +111,7 @@ function vis(html){m.innerHTML=html;stat();lagre();window.scrollTo(0,0)}
 function prikker(k){return '<span class="prikker" aria-label="Bånd '+S.band[k]+' av 3">'+'●'.repeat(S.band[k])+'○'.repeat(3-S.band[k])+'</span>'}
 function loggHtml(){if(!S.logg.length)return '';const t=S.logg.map(esc).join('<br>');S.logg=[];return '<div class="logg">'+t+'</div>'}
 
-function start(){vis('<h2>Du går i land</h2><p class="sub">Kapittel 1 · Fem dager i Varhavn</p>'+
+function start(){vis(film('b1','En dampbåt legger til ved en kai om natta')+'<h2>Du går i land</h2><p class="sub">Kapittel 1 · Fem dager i Varhavn</p>'+
  '<p>Rutebåten legger til i tåka. Ingen venter på deg her, og ingen vet hva du heter.</p>'+
  '<label for="ekte">Hva het du, der du kom fra?</label><input type="text" id="ekte" maxlength="24" autocomplete="off">'+
  '<label>Hva dro du fra?</label><div class="valg" id="ft">'+Object.keys(FORTIDKNAPP).map(k=>'<button data-k="'+k+'">'+FORTIDKNAPP[k]+'</button>').join('')+'</div>'+
@@ -122,7 +134,7 @@ function ga(k){if(S.forrige===k){rast(1);logg('Du var her sist også. Føttene v
  plass()}
 
 function hilse(k){S.skjerm='hilse';const intro={signe:'Hun tørker hendene på forkleet og ser på sekken din, ikke på deg. «Rom?»',tobben:'En gutt hopper ned fra en kasse. «Du er ny. Jeg kan vise deg byen for en krone. Hva heter du?»',brandt:'Mannen ved vindusbordet skyver ut en stol med foten. «Sett Dem. Jeg har ikke sett Dem før.»'}[k];
- vis('<h2>'+F[k].sted+'</h2><p class="sub">Første møte</p>'+loggHtml()+'<p>'+intro+'</p>'+
+ vis(bilde('s_'+k)+'<div class="hode">'+portrett(k)+'<div><h2>'+F[k].sted+'</h2><p class="sub">Første møte</p></div></div>'+loggHtml()+'<p>'+intro+'</p>'+
  '<label for="navn">Hva kaller du deg?</label><input type="text" id="navn" maxlength="24" autocomplete="off" value="'+esc(sisteNavn())+'">'+
  '<label>Hva sier du om deg selv?</label><div class="valg" id="hv">'+Object.keys(HISTKNAPP).map(h=>'<button data-k="'+h+'">'+HISTKNAPP[h]+'</button>').join('')+'</div>'+
  '<button class="hoved" id="go" disabled>Si det</button>');
@@ -146,7 +158,7 @@ function plass(){S.skjerm='plass';const k=S.sted,har=k!=='aksel'||(S.id.aksel&&S
   aksel:['Aksel ser eldre ut enn du husker.','Han har satt fra seg sekken. Han har visst tenkt å vente.','Han byr deg en sigarett, som før.','Dere står en stund uten å si noe. Det er ikke ubehagelig.']}[k][S.band[k]];
  const c=(S.chat[k]||[]).slice(-12).map(x=>'<div class="'+x.r+'">'+esc(x.t)+'</div>').join('');
  const t=S.gjort?[]:tiltak(k);
- vis('<h2>'+F[k].sted+'</h2><p class="sub">'+(har?F[k].n+' '+prikker(k)+' · ':'')+'Dag '+S.dag+' · '+SLOT[S.slot]+'</p>'+loggHtml()+
+ vis(bilde('s_'+k)+'<div class="hode">'+(har?portrett(k):'')+'<div><h2>'+F[k].sted+'</h2><p class="sub">'+(har?F[k].n+' '+prikker(k)+' · ':'')+'Dag '+S.dag+' · '+SLOT[S.slot]+'</p></div></div>'+loggHtml()+
  (har?'<p>'+tekst+'</p><div class="chat" id="chat" aria-live="polite">'+(c||'<div class="s">Skriv noe for å snakke med '+F[k].n+'.</div>')+'</div>'+
  '<form class="skriv" id="skriv"><input type="text" id="si" maxlength="200" autocomplete="off" aria-label="Si noe til '+F[k].n+'" placeholder="Si noe …"><button class="hoved">Si</button></form>':'<p>Billettluka er åpen. Tavla viser avganger til steder du ikke har vært.</p>')+
  t.map(x=>'<button data-t="'+x[0]+'"'+(x[3]?' disabled':'')+'>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</button>').join('')+
@@ -201,7 +213,7 @@ function natt(){S.slot=0;
  by()}
 function dom(){const skjult=['signe','tobben'].some(k=>S.sann[k]&&S.band[k]>=2);
  if(S.spor>=3&&!skjult)return slutt('innhentet');
- S.skjerm='valg';vis('<h2>Den femte kvelden</h2><p class="sub">Rutebåten går om en time</p>'+loggHtml()+
+ S.skjerm='valg';vis(bilde('s_aksel')+'<h2>Den femte kvelden</h2><p class="sub">Rutebåten går om en time</p>'+loggHtml()+
  (S.spor>=3?'<p>Noen spurte etter deg i dag. De fikk ikke noe svar i Bakkegata, og ikke på kaia heller.</p>':'')+
  '<p>Sekken står pakket ved døra, slik den alltid gjør. Du hører båten tute ute i tåka.</p>'+
  '<button class="hoved" id="bli">Bli</button><button id="dra">Dra videre</button>');
@@ -224,7 +236,7 @@ function slutt(h){S.skjerm='slutt';S.slutt=h;slutt_samtale();
   if(S.flagg.sprukket)l.push('Du har mer enn ett navn i denne byen. Før eller siden må du velge ett.');
   if(b.brandt>=2)l.push('Brandt hever koppen når du går forbi vinduet. Han regner med deg.')}
  const tittel={innhentet:'Innhentet',rastlos:'Videre',dra:'Videre',bli:'Du blir'}[h];
- vis('<h2>'+tittel+'</h2><p class="sub">Slutt på kapittel 1</p>'+loggHtml()+l.map(x=>'<p>'+x+'</p>').join('')+
+ vis((h==='dra'||h==='rastlos'?film('b6','En dampbåt seiler ut langs land'):h==='bli'?bilde('s_signe'):'')+'<h2>'+tittel+'</h2><p class="sub">Slutt på kapittel 1</p>'+loggHtml()+l.map(x=>'<p>'+x+'</p>').join('')+
  '<p class="note">Ingen av sluttene er den riktige. Prøv igjen med et annet navn, eller med sannheten.</p><button class="hoved" id="igjen">Spill på nytt</button>');
  $('#igjen').onclick=()=>{ny();start()}}
 
