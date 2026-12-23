@@ -656,8 +656,9 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
  if(ruter.length){grp('Veier og ruter');ruter.forEach(x=>rad(`<svg viewBox="0 0 40 16" width="2.4em" height="1em" preserveAspectRatio="none">${x[2]}</svg>`,nv[x[0]]||x[1],''))}
  rad(`<svg viewBox="0 0 40 16" width="2.4em" height="1em"><polyline points="2,12 14,4 26,10 38,3" fill="none" stroke="#e8a13a" stroke-width="3"/></svg>`,'Farget strek','Sporet hver agent har gått i kveld.');
  grp('Fengsler og fangeleirer');
- rad(ikon(FX.MERKE.fengsel),'Fengsel',gr?'Politikammeret i Skien. Hit føres arresterte agenter.':'Møllergata 19, Akershus festning og Grini. Hit føres arresterte nordmenn.');
- rad(ikon(FX.MERKE.krigsfanger),'Krigsfangeleir / tvangsarbeid',gr?'Herøya og Lager Franken på Hovenga i Porsgrunn: sovjetiske krigsfanger og utenlandske tvangsarbeidere for Nordisk Lettmetall.':'Etterstad: leir for sovjetiske krigsfanger 1942–45.');
+ const FF=FX.FANGER[ep]||{noder:[],kant:[]};const har=t=>FF.noder.some(x=>x[1]===t)||FF.kant.some(x=>x.t===t);
+ if(har('fengsel'))rad(ikon(FX.MERKE.fengsel),'Fengsel',gr?'Politikammeret i Skien. Hit føres arresterte agenter.':'Møllergata 19, Akershus festning og Grini. Hit føres arresterte nordmenn.');
+ if(har('krigsfanger'))rad(ikon(FX.MERKE.krigsfanger),'Krigsfangeleir / tvangsarbeid',gr?'Herøya og Lager Franken på Hovenga i Porsgrunn: sovjetiske krigsfanger og utenlandske tvangsarbeidere for Nordisk Lettmetall.':'Etterstad: leir for sovjetiske krigsfanger 1942–45.');
  if(!gr){grp('Tyskerne i Oslo');
   rad(ikon(FX.MERKE.vaktpost),'Fast vaktpost','Tyske vakter står alltid her. Gjelder alle røde soner.');
   rad(ikon(FX.MERKE.leir),'Tysk militærleir','Frognerleiren (SS), Etterstad (forsyning), Nyland (forsyning), brakke på Hovedøya.');
@@ -665,11 +666,14 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
   rad(ikon(FX.MERKE.skip),'Tysk skip','«Donau» og «Rolandseck» i havna. Donau fraktet 529 jøder i 1942 og ble senket av Oslogjengen i januar 1945.');
   grp('Motstanden');
   rad(ikon(FX.MERKE.milorg),'Milorg-sted','Slippsteder for våpen fra England i Nordmarka og Østmarka.');}
- rad(ikon('<path d="M-6 -10 L8 0 L-6 10" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round"/>'),'Pil ved kanten','Stedet ligger utenfor kartet. Pila viser retning, og avstanden står under.');
+ if(FF.kant.length||(Array.isArray(K.leirer)&&K.leirer.length))rad(ikon('<path d="M-6 -10 L8 0 L-6 10" stroke="#e8dcc0" stroke-width="3" fill="none" stroke-linecap="round"/>'),'Pil ved kanten','Stedet ligger utenfor kartet. Pila viser retning, og avstanden står under.');
  if(Array.isArray(K.leirer)&&K.leirer.length)rad(ikon('<path d="M-18 12 L0 -12 L18 12 Z" fill="#6b7a4a" stroke="#1d2414" stroke-width="2"/><g transform="translate(0 -20) scale(.7)"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></g>'),'Skogsleir','Gutta på skauen, mai–juli 1944. Stiplet ring: usikkert sted.');
  if(Array.isArray(K.luftvern)&&K.luftvern.length)rad(ikon('<circle r="20" fill="#b3322a" opacity=".2" stroke="#b3322a" stroke-width="2.5"/><path d="M-12 8 L12 8 M-8 12 L8 4 M-8 4 L8 12" stroke="#2a2d2a" stroke-width="3"/><path d="M0 4 L12 -14" stroke="#5b6150" stroke-width="4"/>'),'Luftvern','Tysk luftvernstilling. Grå og stiplet: ute av drift.');
  grp('Folk og ting i oppdraget');
- [['familie','Familie','Flyktninger dere skal hjelpe.'],['los','Los / kontakt','Viser vei over grensen eller sjøen.'],['hund','Sporhund','Tyskernes hunder. Elv og bekk skjuler sporet.'],['tog','Tog','Godstoget i oppdraget.']].forEach(([k,t,f])=>rad(`<svg viewBox="-28 -28 56 56" width="2.4em" height="2.4em">${FX.ikon(k,0,0)}</svg>`,t,f+' Vises bare i episodene der de er med.'));
+ if(gr)rad(ikon('<rect x="-20" y="-14" width="40" height="28" rx="5" fill="#3b2414" stroke="#e8a13a" stroke-width="2.5"/><circle cx="-8" cy="0" r="7" fill="#1a120a" stroke="#c9a46a" stroke-width="2"/><path d="M4 -6H14M4 0H14M4 6H14M10 -14L20 -30" stroke="#c9a46a" stroke-width="2"/>','-26 -34 52 56'),'Radioen i veggen','Her fanges BBC. Blinker når London sender.');
+ if(K.vitner&&Object.keys(K.vitner).length)rad(ikon('<circle r="15" fill="#efe4c8" stroke="#0a0f14" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="18" fill="#0e1318">?</text>'),'Vitne','Noen som så det som skjedde. «Hør vitnet» der. Blir grønt med ✓ når dere har hørt det.');
+ const BRUK={familie:['ep3'],los:['ep3'],hund:['ep3'],tog:['ep2']};
+ [['familie','Familie','Flyktninger dere skal hjelpe.'],['los','Los / kontakt','Viser vei over grensen eller sjøen.'],['hund','Sporhund','Tyskernes hunder. Elv og bekk skjuler sporet.'],['tog','Tog','Godstoget i oppdraget.']].filter(([k])=>BRUK[k].includes(ep)).forEach(([k,t,f])=>rad(`<svg viewBox="-28 -28 56 56" width="2.4em" height="2.4em">${FX.ikon(k,0,0)}</svg>`,t,f));
  if(ep!=='g1')rad(ikon('<circle r="18" fill="#3a0f0c" stroke="#d9a441" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="17" fill="#f2e6c9">K</text>'),'Kolja','Rømt russisk krigsfange. Gjemmestedet står i loggen og i pungen på mobilen.');
  return rader.join('')};
 (function(){
@@ -680,8 +684,8 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
   if(document.getElementById('fxsymb'))return;
   const b=document.createElement('button');b.id='fxsymb';b.textContent='ⓘ Symboler ▾';p.appendChild(b);
   const d=document.createElement('div');d.id='fxsymp';p.appendChild(d);
-  const apne=()=>{d.innerHTML='<p class="hint">Pil opp/ned blar · OK eller Tilbake lukker · tast I</p>'+FX.symboler();d.classList.add('on');b.textContent='ⓘ Symboler ▴';d.scrollTop=0};
-  const lukk=()=>{d.classList.remove('on');b.textContent='ⓘ Symboler ▾'};
+  const pp=v=>{const e=document.getElementById('pungpanel');if(e)e.style.visibility=v?'':'hidden'};const apne=()=>{pp(0);d.innerHTML='<p class="hint">Pil opp/ned eller hjulet blar · klikk på «Symboler» eller Enter lukker · tast I</p>'+FX.symboler();d.classList.add('on');b.textContent='ⓘ Symboler ▴';d.scrollTop=0};
+  const lukk=()=>{pp(1);d.classList.remove('on');b.textContent='ⓘ Symboler ▾'};
   const plasser=()=>{try{const m=map.getBoundingClientRect(),q=p.getBoundingClientRect();if(!m.width)return;b.style.left=Math.round(m.left-q.left+14)+'px';b.style.top=Math.round(m.top-q.top+12)+'px';d.style.left=b.style.left;d.style.top=Math.round(m.top-q.top+12+b.offsetHeight+6)+'px';d.style.width=Math.round(Math.min(600,m.width*.62))+'px';d.style.maxHeight=Math.round(m.height-b.offsetHeight-40)+'px';const f=Math.max(13,Math.min(18,m.width/62));d.style.fontSize=f+'px';b.style.fontSize=f+'px'}catch(e){}};
   plasser();setInterval(plasser,1000);addEventListener('resize',plasser);
   FX.symbolerVis=()=>d.classList.contains('on')?lukk():apne();
