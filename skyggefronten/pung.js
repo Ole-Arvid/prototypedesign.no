@@ -8,7 +8,8 @@
 (function () {
   'use strict';
   const HALV_ID = 'agent_4701maa2v246ef8bfv7c3v5sepp8';
-  const KOFI = 'https://ko-fi.com/prototypedesign'; // felles Ko-fi-side for PrototypeDesign
+  const KOFI = 'https://ko-fi.com/prototypedesign'; // felles Ko-fi-side for PrototypeDesign (kaffe)
+  const KOFI_RADIO = 'https://ko-fi.com/s/416ac873f6'; // varen «Radiokode til Skyggefronten (+15 min)» i Ko-fi-butikken
   const RADIO_SEK = 30 * 60;     // stemmetid per spillkveld
   const TEKST_MAKS = 200;        // sikkerhetsgrense for tekstmeldinger per kveld
   const PAAFYLL_SEK = 15 * 60;   // en radiokode gir 15 min
@@ -87,7 +88,7 @@
     try { fengselSjekk(G); } catch (e) {}
     const R = radio(G);
     const liste = Object.entries(G.players || {}).map(([id, p]) => { const u = oppdater(G, id, p); return u ? { id, role: p.role, m: u.m, kr: u.kr, legende: !!p.legende } : null; }).filter(Boolean);
-    return { liste, nr24: G.nr24fri ? { av: G.nr24fri.av, arvet: !!G.nr24fri.arvet } : null, radio: { igjen: Math.max(0, R.grense - R.brukt), grense: R.grense, tekst: R.tekst, tekstMaks: TEKST_MAKS }, kofi: KOFI };
+    return { liste, nr24: G.nr24fri ? { av: G.nr24fri.av, arvet: !!G.nr24fri.arvet } : null, radio: { igjen: Math.max(0, R.grense - R.brukt), grense: R.grense, tekst: R.tekst, tekstMaks: TEKST_MAKS }, kofi: KOFI_RADIO };
   };
   P.tvMine = (G, id) => {
     if (!G.started) return null;
@@ -176,7 +177,7 @@
   P.kanTale = () => !(S0 && S0.pung && S0.pung.radio.igjen <= 0);
   P.kanSkrive = () => !(S0 && S0.pung && S0.pung.radio.igjen <= 0 && S0.pung.radio.tekst >= S0.pung.radio.tekstMaks);
   P.standard = k => k === EPI.key ? 'Fru Halvorsen rekker deg en lapp over disken: «Linja er død i kveld. Følg kortene og dropboksene.»' : '… radioen er stille. London sender bare standardtelegram: «FORTSETT ETTER PLANEN STOPP SJEKK DROPBOKSENE STOPP»';
-  P.tomTekst = () => `<p>Kveldens radiotid er brukt opp. Figurene svarer fortsatt skriftlig.</p><p>Vil dere snakke mer, kan dere støtte spillet på <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a> og få en radiokode (+${PAAFYLL_SEK / 60} min). Koden skrives inn under 💰 Pung.</p>`;
+  P.tomTekst = () => `<p>Kveldens radiotid er brukt opp. Figurene svarer fortsatt skriftlig.</p><p>Vil dere snakke mer, kan dere støtte spillet på <a href="${KOFI_RADIO}" target="_blank" rel="noopener">Ko-fi</a> og få en radiokode (+${PAAFYLL_SEK / 60} min). Koden skrives inn under 💰 Pung.</p>`;
   P.vars = (k, v) => {
     if (k === 'london') { const L = ((S0 && S0.morse) || []).filter(m => !m.løst); const m = L[L.length - 1]; const sv = m ? (((window.KART || {}).nodes || {})) : null; v = Object.assign({}, v, { morse: m ? m.kode : 'ingen', morse_svar: m ? (m.svar || 'ukjent') : 'ingen' }); }
     if (k === 'kolja') { const q = ME0 && ME0.pung && ME0.pung.kolja; return Object.assign({ spiller: 'ukjent', klokke: '23.00', alarm: '0' }, v, { episode: String(EP), sted: q ? q.sted : 'et skur', mat: String(q ? q.mat : 0), leir: String(EP).startsWith('G') ? 'anlegget til Nordisk Lettmetall på Herøya i Porsgrunn' : 'fangeleiren på Etterstad i Oslo' }); }
@@ -278,6 +279,7 @@
       ${u.kolja ? `<div style="margin-top:10px"><b>Kolja</b> <span style="opacity:.8">– rømt russisk krigsfange ved ${esc(u.kolja.sted)} (fått mat ${u.kolja.mat} ganger)</span><br>${u.kolja.her ? (u.kolja.kan ? '<button id="pgkolja">Gi Kolja brød (2 merker)</button>' : '<i>Du har vært hos ham denne runden.</i>') : `<i>Gå til ${esc(u.kolja.sted)} for å gi ham mat.</i>`}</div>` : ''}
       ${R ? `<div style="margin-top:10px"><b>📻 Radiotid i kveld:</b> ${Math.floor(R.igjen / 60)} min igjen</div>` : ''}
       <div style="margin-top:6px;display:flex;gap:6px"><input id="pgkode" placeholder="Radiokode (RT-1234)" style="flex:1"><button id="pgkodeb">Bruk</button></div>
+      <p style="font-size:13px;margin:6px 0 0">Mangler dere kode? <a href="${KOFI_RADIO}" target="_blank" rel="noopener" style="color:#d9a441">Få en radiokode på Ko-fi</a> (+${PAAFYLL_SEK / 60} min radiotid).</p>
       <p style="font-size:13px;margin:8px 0 0">Liker dere spillet? <a href="${KOFI}" target="_blank" rel="noopener" style="color:#d9a441">Spander en ekte kaffe på Ko-fi</a> – da holder vi radioen i gang.</p>`;
     const $ = id => v.querySelector('#' + id);
     $('pglukk').onclick = () => v.remove();
