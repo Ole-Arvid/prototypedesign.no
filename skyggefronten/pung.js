@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   const HALV_ID = 'agent_4701maa2v246ef8bfv7c3v5sepp8';
-  const KOFI = 'https://ko-fi.com/kjentmann'; // bytt til egen Skyggefronten-side når den finnes
+  const KOFI = 'https://ko-fi.com/prototypedesign'; // felles Ko-fi-side for PrototypeDesign
   const RADIO_SEK = 30 * 60;     // stemmetid per spillkveld
   const TEKST_MAKS = 200;        // sikkerhetsgrense for tekstmeldinger per kveld
   const PAAFYLL_SEK = 15 * 60;   // en radiokode gir 15 min
