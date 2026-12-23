@@ -887,15 +887,16 @@ FX.symboler=()=>{const K=window.KART||{},ep=String(window.FX_EP||'ep1'),G=(windo
    fri:[`${R} GLED FORBI I MØRKET STOPP`,`${R} SLAPP GJENNOM KONTROLLEN STOPP`],annet:[`${R} MELDER: ${String(res.h||'').toUpperCase()} STOPP`]};
   return pick(V[res.art]||V.annet)};
  const ORD={rod:'TAP',gul:'FARE',gronn:'FLAKS'};
- FX.terningKort=(res,rolle,n)=>{let o=document.getElementById('fxtkort');if(!o){o=document.createElement('div');o.id='fxtkort';document.body.appendChild(o)}
-  let tekst=FX.telegram(res,rolle);if(res.milorg)tekst+=` UVENTET HJELP FRA MILORG STOPP ${res.milorg} STOPP`;
+ FX.terningKort=(res,rolle,n,tekst0)=>{const fe=document.getElementById('fxfest');if(fe&&fe.classList.contains('on')){const tk=tekst0||(FX.telegram(res,rolle)+(res.milorg?` UVENTET HJELP FRA MILORG STOPP ${res.milorg} STOPP`:''));setTimeout(()=>FX.terningKort(res,rolle,n,tk),800);return {farge:res.farge,tekst:tk,stempel:res.stempel}}
+  let o=document.getElementById('fxtkort');if(!o){o=document.createElement('div');o.id='fxtkort';document.body.appendChild(o)}
+  let tekst=tekst0||FX.telegram(res,rolle);if(!tekst0&&res.milorg)tekst+=` UVENTET HJELP FRA MILORG STOPP ${res.milorg} STOPP`;
   o.className=res.farge;o.innerHTML=`<div class="hd"><span>TELEGRAM · ${ORD[res.farge]}</span>${n?lite(n):''}</div><div class="tx">${esc(tekst)}</div><span class="sp">${esc(res.stempel)}</span>${res.milorg?' <span class="sp">MILORG</span>':''}`;
   void o.offsetWidth;o.classList.add('on');
   const ms=Math.min(6500,3800+tekst.split(/\s+/).length*180);clearTimeout(o._t);
   const lukk=()=>{o.classList.remove('on');document.removeEventListener('keydown',kd,true)};
   const kd=e=>{if(e.key==='Enter'||e.key==='Escape'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();lukk()}};
   document.addEventListener('keydown',kd,true);o.onclick=lukk;o._t=setTimeout(lukk,ms);
-  try{const G=window.__G&&__G();if(G&&Array.isArray(G.log))G.log.push(`Telegram (${ORD[res.farge].toLowerCase()}): ${tekst}`)}catch(e){}
+  if(!tekst0)try{const G=window.__G&&__G();if(G&&Array.isArray(G.log))G.log.push(`Telegram (${ORD[res.farge].toLowerCase()}): ${tekst}`)}catch(e){}
   return {farge:res.farge,tekst,stempel:res.stempel}};
  const rad=(k,d,t)=>`<div class="r ${k}">${d}<span>${t}</span></div>`;
  const ds=(...a)=>a.map(lite).join('');
@@ -949,7 +950,13 @@ ${G&&/\/g1/.test(location.pathname)?'':`<h3>Kolja (brød koster 2 merker)</h3>${
    const src=A.createBufferSource(),fl=A.createBiquadFilter(),g=A.createGain();src.buffer=b;fl.type='lowpass';fl.frequency.setValueAtTime(3000,t0+s);fl.frequency.exponentialRampToValueAtTime(120,t0+s+.6);g.gain.value=styrke;src.connect(fl);fl.connect(g);g.connect(ut);src.start(t0+s)};
   (kort?[.7,1.1]:[1.2,1.9,2.4,2.9,3.3,3.6,4.2,4.5,5.1]).forEach((s,i)=>smell(s,.6+((i*7)%5)/6));
   setTimeout(()=>A.close(),8000)}catch(e){}};
- FX.feiring=o=>{o=o||{};let d=document.getElementById('fxfest');if(!d){d=document.createElement('div');d.id='fxfest';document.body.appendChild(d)}
+ FX.FILM24=(window.FX_BASE!=null?window.FX_BASE:'')+'film/fri24.mp4';
+ FX.feiring=o=>{o=o||{};if(!o.kort&&!o.etterFilm&&FX.FILM24){let d=document.getElementById('fxfest');if(!d){d=document.createElement('div');d.id='fxfest';document.body.appendChild(d)}
+   d.innerHTML='<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>';d.classList.add('on');const v=d.querySelector('video');let ferdig=false;
+   const vid=()=>{if(ferdig)return;ferdig=true;document.removeEventListener('keydown',kd,true);FX.feiring(Object.assign({},o,{etterFilm:true}))};
+   const kd=e=>{if(['Enter','Escape','Backspace'].includes(e.key)){e.preventDefault();vid()}};document.addEventListener('keydown',kd,true);
+   v.onended=vid;v.onerror=vid;v.muted=!(!FX.lydPaa||FX.lydPaa());v.src=FX.FILM24;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(vid)});setTimeout(vid,9000);return}
+  let d=document.getElementById('fxfest');if(!d){d=document.createElement('div');d.id='fxfest';document.body.appendChild(d)}
   d.innerHTML=`<canvas></canvas><div class="ff"><div class="kr">👑</div><h1>${esc(o.tittel||'LEGENDE!')}</h1><div class="tx">${esc(o.tekst||'')}</div><div class="sm">${esc(o.liten||'')}</div></div>`;
   d.classList.add('on');lyd(o.kort);
   const cv=d.querySelector('canvas'),W=cv.width=innerWidth,H=cv.height=innerHeight,x=cv.getContext('2d');const P=[];const F=['#f2c14e','#ffffff','#d8352a','#3f9a56','#e8a13a','#9fc4ff'];
