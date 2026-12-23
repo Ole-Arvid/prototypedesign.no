@@ -38,7 +38,7 @@ button:disabled{opacity:.45}
 .item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.93);border-radius:18px;padding:6px 10px;text-align:left}
 .item svg{width:46px;height:56px;flex:none}
 .item b{font-size:19px}.item span{display:block;font-size:14px}
-.item button{margin-left:auto;font-size:16px;padding:8px 14px;min-height:44px}
+.item button{font-size:15px;padding:6px 12px;min-height:44px}
 .album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:30em}
 .album div{background:rgba(255,255,255,.93);border-radius:18px;padding:6px;text-align:center;font-weight:800}
 .album svg{width:100%;height:92px}
@@ -66,6 +66,12 @@ button:disabled{opacity:.45}
 #heatTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
 #bubble.alarm{border-color:#e02020;background:#fff0f0;color:#b00000;font-size:24px}
 #bubble.alarm::after{border-right-color:#e02020}
+#sat{display:none}
+.sat-ok{background:#3ccf6e!important;color:#fff}.sat-bad{background:#e02020!important;color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tools button,.tools select{font:800 15px 'Baloo 2',system-ui,sans-serif;padding:6px 12px;min-height:44px}
+.tools select{border-radius:999px;border:2px solid #d9b3c8;background:#fff;pointer-events:auto}
+.pin{background:none;border:0}.pin svg{width:36px;height:44px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+#setupMap{height:320px;border-radius:14px;margin:8px 0;z-index:0}
 #map{position:absolute;top:64px;right:10px;width:120px;height:120px;border-radius:14px;background:rgba(255,255,255,.88);border:2px solid #fff;display:none}
 #heat.out #heatFill{background:#e02020}
 #bottom{position:absolute;bottom:14px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -102,7 +108,24 @@ button:disabled{opacity:.45}
   <div id="uteSetup" class="screen top">
     <h1 style="font-size:34px">Gjem vennene</h1>
     <p><b>Voksen:</b> Gå til et gjemmested og trykk «Gjem her». Stå stille mens mobilen måler. Gjem vennene minst 10 meter fra hverandre. Du trenger ikke gjemme alle.</p>
-    <p id="gpsInfo" style="font-weight:800">Venter på GPS …</p>
+    <p><span class="pill" id="satSetup">🛰 …</span> <span id="gpsInfo" style="font-weight:800">Venter på GPS …</span></p>
+    <p class="small">Satellitt-signal: grønn = bedre enn ±2 m, rød = dårligere. Inne og mellom høye hus blir det rødt – lek helst ute under åpen himmel.</p>
+    <div class="card">
+      <h2>🗺 Kart og sikkerhet</h2>
+      <p class="small">Gjem vennene med GPS der du står («📍 Gjem her»), eller trykk «🗺 På kart» og så på kartet. Tegn spillområdet rundt hagen, tunet eller stien, og marker farer. Anya passer på at barnet holder seg unna.</p>
+      <div id="setupMap"></div>
+      <div class="tools">
+        <button id="bMe" class="alt">🎯 Meg</button>
+        <button id="bArea" class="alt">✏️ Tegn spillområde</button>
+        <button id="bAuto" class="alt">🔎 Finn vei og vann</button>
+        <button id="bDanger" class="alt">⚠️ Marker fare</button>
+        <select id="dangerType" aria-label="Type fare"><option value="vei">Vei</option><option value="vann">Vann</option><option value="bratt">Stup / bratt</option><option value="annet">Annet farlig</option></select>
+        <button id="bClearMap" class="alt">↺ Nullstill</button>
+      </div>
+      <p id="mapHint" class="small"></p>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px"><input type="checkbox" id="orderOn" style="width:26px;height:26px;flex:none"> Følg rekkefølgen (sti/løype)</label>
+      <p class="small">Når den er på, leter barnet etter vennene én etter én i den rekkefølgen du gjemte dem – fint langs en sti.</p>
+    </div>
     <div class="list" id="hideList"></div>
     <div class="card">
       <label style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;margin-top:8px"><input type="checkbox" id="alertOn" style="width:28px;height:28px;flex:none"> 🔔 Varsle voksen-mobil</label>
@@ -137,6 +160,10 @@ button:disabled{opacity:.45}
       <p><b>Voksen:</b> Gå til et gjemmested og trykk «📍 Gjem her» ved vennen. Stå stille mens mobilen måler GPS-posisjonen. Gjem neste venn minst 10 meter unna. Trykk «Start jakten».<br><b>Spillområdet:</b> Mobilen lager et kart-rutenett (grønn firkant oppe til høyre) rundt gjemmestedene og der du startet, med 15 meter ekstra. Går barnet utenfor, sier Anya «Oi! Nå går vi feil vei. Snu!», og fortsetter det, kommer en sterk beskjed: «STOPP! Snu med en gang!» med alarm og vibrasjon. Går barnet fortsatt videre, blir siste beskjed: «STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!»<br><b>🔔 Varsle voksen-mobil</b> (av som standard): Slå på under «Gjem vennene». Installer appen ntfy på voksen-mobilen og abonner på kanalnavnet som vises. Da får voksen-mobilen et varsel når siste beskjed gis, og et nytt når barnet er tilbake. Varselet sendes uten posisjon. Pilen peker da tilbake.<br><b>Barnet:</b> Følg pilen og Anya. Når dere er nær, dukker vennen opp i kameraet – se rett på hen.</p>
       <h2>Anya hjelper</h2>
       <p>Anya sier «høyre», «venstre» og «rett frem». Snur du feil vei, sier hun ifra – fin trening på høyre og venstre! Noen ganger ber hun deg rope på vennen. Rop høyt, så svarer vennen – lytt hvor lyden kommer fra (best med hodetelefoner).</p>
+      <h2>🗺 Kart, sti og sikkerhet (ute)</h2>
+      <p>Under «Gjem vennene» ligger et ekte kart. Gjem vennene med GPS der du står, eller trykk «🗺 På kart» og så på kartet. Tegn spillområdet rundt hagen, tunet eller langs stien. «🔎 Finn vei og vann» henter veier, vann, bekker, jernbane og stup fra kartdata, og «⚠️ Marker fare» lar deg legge til det som mangler. Kommer barnet nær en fare, sier Anya ifra – og ved under ca. 10 meter kommer en sterk «STOPP!»-beskjed (og varsel til voksen-mobilen hvis det er slått på). Kartdata kan mangle ting: gå alltid over området selv først.</p>
+      <h2>🛰 Satellitt-signal</h2>
+      <p>Den lille merkelappen øverst viser hvor nøyaktig GPS-en er. Grønn: bedre enn ±2 meter. Rød: dårligere. Inne blir det nesten alltid rødt.</p>
       <h2>Tips</h2>
       <p>Legg Finn Vera på hjemskjermen med «📲 Installer som app» (eller Chrome-menyen ⋮ → «Legg til på startsiden»). Appen oppdaterer seg selv når mobilen har nett. Skru opp lyden. GPS virker bare ute, og treffer på ca. 3–10 meter. Er det mye feil, stå stille litt så GPS-en roer seg.</p>
     </div>
@@ -144,7 +171,7 @@ button:disabled{opacity:.45}
   </div>
 
   <div id="hud">
-    <div id="top"><span class="pill" id="count"></span><button id="bQuit" class="alt" style="padding:6px 16px;min-height:44px;font-size:16px">Avslutt</button></div>
+    <div id="top"><span class="pill" id="count"></span><span class="pill" id="sat">🛰 …</span><button id="bQuit" class="alt" style="padding:6px 16px;min-height:44px;font-size:16px">Avslutt</button></div>
     <canvas id="map" width="240" height="240" aria-label="Kart over spillområdet"></canvas>
     <svg id="arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 56 L64 56 L64 94 L36 94 L36 56 L12 56 Z" fill="#3cc46e" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
     <div id="bubble">Hei! Jeg er Anya!</div>
@@ -648,9 +675,13 @@ function openUte() {
 }
 let measuring = null, setupHidden = {}, setupStart = null;
 function openSetup() {
-  show('uteSetup'); startGps(); setupHidden = {}; setupStart = null;
-  $('hideList').innerHTML = CHARS.map(ch => `<div class="item">${portrait(ch.id)}<div><b>${ch.name}</b><span id="st-${ch.id}">Ikke gjemt</span></div><button id="hb-${ch.id}" class="green">📍 Gjem her</button></div>`).join('');
-  CHARS.forEach(ch => $('hb-' + ch.id).onclick = () => measure(ch));
+  show('uteSetup'); startGps(); mapCentered = false; setupHidden = {}; setupStart = null; setupArea = []; setupDangers = []; mapMode = null;
+  $('hideList').innerHTML = CHARS.map(ch => `<div class="item">${portrait(ch.id)}<div><b>${ch.name}</b><span id="st-${ch.id}">Ikke gjemt</span></div><div style="margin-left:auto;display:grid;gap:6px"><button id="hb-${ch.id}" class="green">📍 Gjem her</button><button id="mb-${ch.id}" class="alt">🗺 På kart</button></div></div>`).join('');
+  CHARS.forEach(ch => {
+    $('hb-' + ch.id).onclick = () => measure(ch);
+    $('mb-' + ch.id).onclick = () => { mapMode = 'place:' + ch.id; $('mapHint').textContent = `Trykk på kartet der ${ch.name} skal gjemme seg.`; $('setupMap').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  });
+  initSetupMap();
   $('bStartHunt').disabled = true; renderAlertUI();
   if (gps) onGps();
 }
@@ -671,24 +702,180 @@ function measure(ch) {
     if (best > 30) { $('st-' + ch.id).textContent = `For dårlig GPS (±${pos.acc} m) – prøv igjen ute i det fri`; return; }
     const close = Object.entries(setupHidden).find(([id, p]) => id !== ch.id && distBearing(p, pos).d < 8);
     setupHidden[ch.id] = pos; blip(880); buzz([60, 40, 60]);
-    $('st-' + ch.id).textContent = `✅ Gjemt (±${pos.acc} m)` + (close ? ` – nær ${CHARS.find(c => c.id === close[0]).name}, flytt gjerne lenger unna` : '');
+    $('st-' + ch.id).textContent = `✅ Gjemt (±${pos.acc} m)` + (close ? ` – nær ${CHARS.find(c => c.id === close[0]).name}, flytt gjerne lenger unna` : '') + postSafety(ch.id);
+    redrawSetupMap();
     $('bStartHunt').disabled = !Object.keys(setupHidden).length;
   }, 250);
 }
 function onGps() {
   if ($('uteSetup').classList.contains('on') && gps && !setupStart && gps.acc < 30) setupStart = { lat: gps.lat, lon: gps.lon };
-  if ($('uteSetup').classList.contains('on') && gps) $('gpsInfo').textContent = `GPS-nøyaktighet nå: ±${Math.round(gps.acc)} m` + (gps.acc > 20 ? ' (vent litt, eller gå mer ut i det åpne)' : ' 👍');
+  if ($('uteSetup').classList.contains('on') && gps) {
+    $('gpsInfo').textContent = gps.acc > 20 ? 'Svakt signal – vent litt, eller gå mer ut i det åpne' : 'GPS klar 👍';
+    if (lmap && !mapCentered) { lmap.setView([gps.lat, gps.lon], 18); mapCentered = true; }
+    if (Date.now() - lastMapDraw > 2000) { lastMapDraw = Date.now(); redrawSetupMap(); }
+  }
+  updateSat();
 }
-// Spillområde (kart-grid): rute rundt gjemmestedene + der den voksne startet, med 15 m margin
+// Lokale koordinater i meter rundt et origo (a.lat0/a.lon0)
 const toXY = (a, p) => [(p.lon - a.lon0) * Math.cos(a.lat0 * DEG) * 111320, (p.lat - a.lat0) * 110540];
-function makeArea(pts) {
-  const lat0 = pts.reduce((s, p) => s + p.lat, 0) / pts.length, lon0 = pts.reduce((s, p) => s + p.lon, 0) / pts.length, a = { lat0, lon0 };
-  const xy = pts.map(p => toXY(a, p)), M = 15;
-  let x0 = Math.min(...xy.map(q => q[0])) - M, x1 = Math.max(...xy.map(q => q[0])) + M, y0 = Math.min(...xy.map(q => q[1])) - M, y1 = Math.max(...xy.map(q => q[1])) + M;
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hw = Math.max(15, (x1 - x0) / 2), hh = Math.max(15, (y1 - y0) / 2);
-  return { lat0, lon0, x0: cx - hw, x1: cx + hw, y0: cy - hh, y1: cy + hh };
+const fromXY = (a, x, y) => ({ lat: a.lat0 + y / 110540, lon: a.lon0 + x / (Math.cos(a.lat0 * DEG) * 111320) });
+const llXY = (a, [lat, lon]) => toXY(a, { lat, lon });
+function inPoly(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; const t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+function lineDist(p, pts, closed) {
+  if (pts.length === 1) return Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]);
+  let d = Infinity; for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, segDist(p, pts[i], pts[i + 1]));
+  if (closed && pts.length > 2) d = Math.min(d, segDist(p, pts[pts.length - 1], pts[0])); return d;
 }
-function areaCenter(a) { const cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2; return { lat: a.lat0 + cy / 110540, lon: a.lon0 + cx / (Math.cos(a.lat0 * DEG) * 111320) }; }
+// Spillområde: tegnet på kartet, ellers en rute rundt gjemmestedene + der den voksne startet, med 15 m margin
+function makeArea(pts, poly) {
+  const all = poly?.length > 2 ? poly.map(([lat, lon]) => ({ lat, lon })) : pts;
+  const a = { lat0: all.reduce((s, p) => s + p.lat, 0) / all.length, lon0: all.reduce((s, p) => s + p.lon, 0) / all.length };
+  if (poly?.length > 2) { a.poly = poly; a.drawn = true; return a; }
+  const xy = pts.map(p => toXY(a, p)), M = 15;
+  const x0 = Math.min(...xy.map(q => q[0])) - M, x1 = Math.max(...xy.map(q => q[0])) + M, y0 = Math.min(...xy.map(q => q[1])) - M, y1 = Math.max(...xy.map(q => q[1])) + M;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hw = Math.max(15, (x1 - x0) / 2), hh = Math.max(15, (y1 - y0) / 2);
+  a.poly = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh]].map(([x, y]) => { const p = fromXY(a, x, y); return [p.lat, p.lon]; });
+  return a;
+}
+function upgradeArea(a) { // eldre lagrede jakter hadde bare en rute i meter
+  if (a && !a.poly && a.x0 !== undefined) a.poly = [[a.x0, a.y0], [a.x1, a.y0], [a.x1, a.y1], [a.x0, a.y1]].map(([x, y]) => { const p = fromXY(a, x, y); return [p.lat, p.lon]; });
+  return a;
+}
+const areaXY = a => a.poly.map(q => llXY(a, q));
+function areaCenter(a) { const xy = areaXY(a); return fromXY(a, xy.reduce((s, q) => s + q[0], 0) / xy.length, xy.reduce((s, q) => s + q[1], 0) / xy.length); }
+const DANGER = { vei: 'vei', vann: 'vann', jernbane: 'jernbane', bratt: 'et bratt stup', annet: 'noe farlig' };
+function dangerDist(a, p, dz) {
+  const xy = dz.pts.map(q => llXY(a, q));
+  if (dz.kind === 'circle') return Math.hypot(p[0] - xy[0][0], p[1] - xy[0][1]) - (dz.r || 12);
+  if (dz.kind === 'poly') return inPoly(p, xy) ? 0 : lineDist(p, xy, true);
+  return Math.max(0, lineDist(p, xy, false) - (dz.type === 'vei' ? 3 : 1));
+}
+let dangerState = { level: 0, at: 0, alerted: false };
+// Anya passer på farer: under ca. 20 m en advarsel, under ca. 8 m en sterk STOPP
+function checkDanger(now, h) {
+  const a = hunt?.area, list = hunt?.dangers; if (!a || !list?.length || !gps) return false;
+  const p = toXY(a, gps); let best = null;
+  for (const dz of list) { const d = dangerDist(a, p, dz); if (!best || d < best.d) best = { d, dz }; }
+  const d = best.d - Math.min(gps.acc, 15) * .3, name = DANGER[best.dz.type] || 'noe farlig';
+  if (d < 8) {
+    if (dangerState.level < 2 || now - dangerState.at > 6000) {
+      dangerState.level = 2; dangerState.at = now; busyUntil = now + 5000;
+      anyaAlarm(`STOPP! Det er ${name} rett ved! Gå tilbake til den voksne!`, 'anya_alarm2');
+      if (!dangerState.alerted) { dangerState.alerted = true; sendAlert(`⚠️ Barnet er nær ${name} (under ca. 10 m). Gå og se etter barnet!`); }
+    }
+    const c = areaCenter(a), db = distBearing(gps, c);
+    $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
+    $('heat').classList.add('out'); setHeat(1, `⛔ ${name[0].toUpperCase() + name.slice(1)} rett ved – gå tilbake!`);
+    return true;
+  }
+  if (d < 20) {
+    if (dangerState.level < 1 || now - dangerState.at > 15000) { dangerState.level = 1; dangerState.at = now; busyUntil = now + 4000; anyaAlarm(`Oi! Det er ${name} der borte. Vi holder oss unna!`, 'anya_alarm1'); }
+    if (dangerState.level === 2) { dangerState.level = 1; $('heat').classList.remove('out'); }
+    return false;
+  }
+  if (dangerState.level) { if (dangerState.alerted) sendAlert('✅ Barnet er unna faresonen igjen.', 'default'); dangerState = { level: 0, at: 0, alerted: false }; $('heat').classList.remove('out'); }
+  return false;
+}
+/* ---------- Satellitt-indikator: grønn under ±2 m, rød ellers ---------- */
+function updateSat() {
+  const lost = !gps || Date.now() - gps.t > 10000;
+  const txt = lost ? (gps ? '🛰 mistet' : '🛰 …') : `🛰 ±${gps.acc < 10 ? gps.acc.toFixed(1) : Math.round(gps.acc)} m`;
+  for (const id of ['sat', 'satSetup']) { const e = $(id); e.textContent = txt; e.classList.toggle('sat-ok', !lost && gps.acc < 2); e.classList.toggle('sat-bad', lost || gps.acc >= 2); }
+}
+setInterval(updateSat, 1000);
+/* ---------- Ekte kart i oppsettet (Leaflet + Kartverket/OpenStreetMap) ---------- */
+let mapCentered = false, lmap = null, lLayers = null, mapMode = null, setupArea = [], setupDangers = [], leafletLoaded = null, lastMapDraw = 0;
+const loadLeaflet = () => leafletLoaded ??= new Promise((res, rej) => {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+  const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+});
+function currentSetupArea() {
+  const pts = Object.values(setupHidden).concat(setupStart ? [setupStart] : []);
+  if (setupArea.length > 2) return makeArea(pts, setupArea);
+  return pts.length ? makeArea(pts) : null;
+}
+async function initSetupMap() {
+  try { await loadLeaflet(); } catch (e) { $('mapHint').textContent = 'Kartet kunne ikke lastes (krever nett). Du kan fortsatt gjemme med GPS.'; return; }
+  if (!lmap) {
+    lmap = window.L.map('setupMap').setView(gps ? [gps.lat, gps.lon] : [59.21, 9.61], gps ? 18 : 13);
+    const topo = window.L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png', { maxZoom: 20, maxNativeZoom: 18, attribution: '© Kartverket' });
+    const osm = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, attribution: '© OpenStreetMap' });
+    topo.addTo(lmap); window.L.control.layers({ 'Topo (Kartverket)': topo, 'OpenStreetMap': osm }).addTo(lmap);
+    lLayers = window.L.layerGroup().addTo(lmap);
+    lmap.on('click', onMapClick);
+  }
+  setTimeout(() => { lmap.invalidateSize(); if (gps) { lmap.setView([gps.lat, gps.lon], 18); mapCentered = true; } }, 150);
+  redrawSetupMap();
+}
+function redrawSetupMap() {
+  if (!lmap || !lLayers) return; lLayers.clearLayers();
+  const area = currentSetupArea();
+  if (area) window.L.polygon(area.poly, { color: '#23864a', weight: 3, fillOpacity: .12, dashArray: area.drawn ? null : '6 6' }).addTo(lLayers);
+  if (mapMode === 'area' && setupArea.length) { window.L.polyline(setupArea, { color: '#23864a', weight: 4 }).addTo(lLayers); setupArea.forEach(p => window.L.circleMarker(p, { radius: 6, color: '#23864a' }).addTo(lLayers)); }
+  for (const dz of setupDangers) {
+    const st = { color: '#e02020', weight: dz.type === 'vei' ? 6 : 4, fillOpacity: .25 };
+    const lay = dz.kind === 'circle' ? window.L.circle(dz.pts[0], { ...st, radius: dz.r || 12 }) : dz.kind === 'poly' ? window.L.polygon(dz.pts, st) : window.L.polyline(dz.pts, st);
+    lay.bindTooltip('⚠️ ' + (DANGER[dz.type] || dz.type)).addTo(lLayers);
+  }
+  const order = Object.keys(setupHidden);
+  if ($('orderOn').checked && order.length > 1) window.L.polyline(order.map(id => [setupHidden[id].lat, setupHidden[id].lon]), { color: '#ff6fb5', weight: 4, dashArray: '4 8' }).addTo(lLayers);
+  order.forEach((id, i) => window.L.marker([setupHidden[id].lat, setupHidden[id].lon], { icon: window.L.divIcon({ html: portrait(id), className: 'pin', iconSize: [36, 44], iconAnchor: [18, 44] }) }).bindTooltip(($('orderOn').checked ? (i + 1) + '. ' : '') + CHARS.find(c => c.id === id).name).addTo(lLayers));
+  if (gps) window.L.circleMarker([gps.lat, gps.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2f7fd8', fillOpacity: 1 }).addTo(lLayers);
+}
+function postSafety(id) { // advar den voksne hvis en venn er gjemt nær en fare eller utenfor området
+  const p = setupHidden[id], area = currentSetupArea(); if (!p || !area) return '';
+  const xy = toXY(area, p); let warn = '';
+  for (const dz of setupDangers) if (dangerDist(area, xy, dz) < 15) { warn = ` – ⚠️ nær ${DANGER[dz.type]}, flytt gjerne`; break; }
+  if (area.drawn && !inPoly(xy, areaXY(area))) warn += ' – ⚠️ utenfor spillområdet';
+  return warn;
+}
+function onMapClick(e) {
+  const ll = [e.latlng.lat, e.latlng.lng];
+  if (mapMode?.startsWith('place:')) {
+    const id = mapMode.slice(6); setupHidden[id] = { lat: ll[0], lon: ll[1], acc: 0, map: true };
+    mapMode = null; $('mapHint').textContent = ''; $('bStartHunt').disabled = false; blip(880);
+    $('st-' + id).textContent = '✅ Gjemt på kartet' + postSafety(id);
+  } else if (mapMode === 'area') { setupArea.push(ll); $('mapHint').textContent = `Hjørne ${setupArea.length} satt. Trykk flere hjørner, og «✔ Ferdig område» til slutt.`; }
+  else if (mapMode === 'danger') { setupDangers.push({ type: $('dangerType').value, kind: 'circle', pts: [ll], r: 12 }); $('mapHint').textContent = 'Fare markert (rød sirkel, 12 m). Trykk for flere, og «✔ Ferdig» til slutt.'; }
+  redrawSetupMap();
+}
+async function findDangers() {
+  const area = currentSetupArea();
+  let s, w, n, e;
+  if (area) { const la = area.poly.map(p => p[0]), lo = area.poly.map(p => p[1]); s = Math.min(...la); n = Math.max(...la); w = Math.min(...lo); e = Math.max(...lo); }
+  else if (gps) { s = n = gps.lat; w = e = gps.lon; }
+  else { $('mapHint').textContent = 'Trenger GPS eller minst én gjemt venn først.'; return; }
+  const pl = 80 / 110540, po = 80 / (111320 * Math.cos(s * DEG)), bb = `${s - pl},${w - po},${n + pl},${e + po}`;
+  const q = `[out:json][timeout:20];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road)$"](${bb});way["railway"~"^(rail|light_rail|tram)$"](${bb});way["natural"="water"](${bb});way["landuse"="reservoir"](${bb});way["waterway"~"^(river|stream|canal|ditch|drain)$"](${bb});way["natural"="cliff"](${bb}););out geom;`;
+  $('mapHint').textContent = 'Søker etter veier, vann, jernbane og stup i kartdata …';
+  try {
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+    const j = await r.json(); setupDangers = setupDangers.filter(d => !d.auto);
+    const cnt = { vei: 0, vann: 0, jernbane: 0, bratt: 0 };
+    for (const el of j.elements || []) {
+      if (!el.geometry) continue; const t = el.tags || {}, pts = el.geometry.map(g => [g.lat, g.lon]); let type = null, kind = 'line';
+      if (t.highway) type = 'vei'; else if (t.railway) type = 'jernbane'; else if (t.natural === 'water' || t.landuse === 'reservoir') { type = 'vann'; kind = 'poly'; } else if (t.waterway) type = 'vann'; else if (t.natural === 'cliff') type = 'bratt';
+      if (type) { setupDangers.push({ type, kind, pts, auto: true }); cnt[type]++; }
+    }
+    $('mapHint').textContent = `Fant ${cnt.vei} vei(er), ${cnt.vann} vann/bekk(er), ${cnt.jernbane} jernbane og ${cnt.bratt} stup. Kartdata kan mangle ting – gå over området selv og marker det som mangler.`;
+  } catch (err) { $('mapHint').textContent = 'Fikk ikke hentet kartdata nå (krever nett). Marker farene selv med «⚠️ Marker fare».'; }
+  redrawSetupMap();
+  Object.keys(setupHidden).forEach(id => { const el = $('st-' + id); if (el && !el.textContent.includes('⚠️')) el.textContent += postSafety(id); });
+}
+$('bMe').onclick = () => { if (lmap && gps) lmap.setView([gps.lat, gps.lon], 19); };
+$('bArea').onclick = () => {
+  if (mapMode !== 'area') { mapMode = 'area'; setupArea = []; $('bArea').textContent = '✔ Ferdig område'; $('mapHint').textContent = 'Trykk hjørnene i spillområdet på kartet – rundt hagen, tunet eller langs stien.'; }
+  else { mapMode = null; $('bArea').textContent = '✏️ Tegn spillområde'; if (setupArea.length < 3) { setupArea = []; $('mapHint').textContent = 'For få hjørner – bruker automatisk område rundt vennene.'; } else $('mapHint').textContent = `Spillområdet er tegnet (${setupArea.length} hjørner).`; }
+  redrawSetupMap();
+};
+$('bDanger').onclick = () => {
+  if (mapMode !== 'danger') { mapMode = 'danger'; $('bDanger').textContent = '✔ Ferdig'; $('mapHint').textContent = 'Velg type fare, og trykk på kartet der faren er.'; }
+  else { mapMode = null; $('bDanger').textContent = '⚠️ Marker fare'; $('mapHint').textContent = `${setupDangers.length} fare(r) markert.`; }
+};
+$('bAuto').onclick = findDangers;
+$('bClearMap').onclick = () => { setupArea = []; setupDangers = []; mapMode = null; $('bArea').textContent = '✏️ Tegn spillområde'; $('bDanger').textContent = '⚠️ Marker fare'; $('mapHint').textContent = 'Område og farer er nullstilt.'; redrawSetupMap(); };
+$('orderOn').onchange = redrawSetupMap;
 let outState = 0, outWarnAt = 0, outStrong = 0, alertSent = false;
 /* ---------- Varsel til voksen-mobil (ntfy.sh), av som standard ---------- */
 const alertCfg = store.get('fv-alert', { on: false, topic: null });
@@ -714,15 +901,23 @@ $('alertOn').onchange = () => { alertCfg.on = $('alertOn').checked; store.set('f
 $('bAlertTest').onclick = async () => { $('alertStatus').textContent = 'Sender …'; const ok = await sendAlert('Testvarsel fra Finn Vera – det virker!', 'default'); $('alertStatus').textContent = ok ? '✅ Sendt – sjekk voksen-mobilen' : '❌ Fikk ikke sendt – sjekk at mobilen har nett'; };
 function drawMap(h) {
   const cv = $('map'), a = hunt?.area; if (!a) return;
-  const x = cv.getContext('2d'), W = cv.width, pad = 16, span = Math.max(a.x1 - a.x0, a.y1 - a.y0) + 20, sc = (W - 2 * pad) / span;
-  const cx = (a.x0 + a.x1) / 2, cy = (a.y0 + a.y1) / 2, P = (px, py) => [W / 2 + (px - cx) * sc, W / 2 - (py - cy) * sc];
+  const xy = areaXY(a), xs = xy.map(q => q[0]), ys = xy.map(q => q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const x = cv.getContext('2d'), W = cv.width, pad = 16, span = Math.max(x1 - x0, y1 - y0) + 20, sc = (W - 2 * pad) / span;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, P = (px, py) => [W / 2 + (px - cx) * sc, W / 2 - (py - cy) * sc];
   x.clearRect(0, 0, W, W);
   x.strokeStyle = 'rgba(58,16,48,.15)'; x.lineWidth = 1;
   for (let g = Math.floor((cx - span / 2) / 10) * 10; g < cx + span / 2; g += 10) { const [p] = P(g, 0); x.beginPath(); x.moveTo(p, 0); x.lineTo(p, W); x.stroke(); }
   for (let g = Math.floor((cy - span / 2) / 10) * 10; g < cy + span / 2; g += 10) { const [, p] = P(0, g); x.beginPath(); x.moveTo(0, p); x.lineTo(W, p); x.stroke(); }
-  const [ax, ay] = P(a.x0, a.y1), [bx, by] = P(a.x1, a.y0);
-  x.fillStyle = 'rgba(60,196,110,.18)'; x.fillRect(ax, ay, bx - ax, by - ay);
-  x.strokeStyle = outState ? '#e02020' : '#23864a'; x.lineWidth = 5; x.strokeRect(ax, ay, bx - ax, by - ay);
+  const path = () => { x.beginPath(); xy.forEach((q, i) => { const [u, v] = P(...q); i ? x.lineTo(u, v) : x.moveTo(u, v); }); x.closePath(); };
+  path(); x.fillStyle = 'rgba(60,196,110,.18)'; x.fill();
+  for (const dz of hunt.dangers || []) {
+    const pts = dz.pts.map(q => P(...llXY(a, q)));
+    x.strokeStyle = 'rgba(224,32,32,.85)'; x.fillStyle = 'rgba(224,32,32,.25)'; x.lineWidth = dz.type === 'vei' ? 7 : 4; x.beginPath();
+    if (dz.kind === 'circle') { x.arc(pts[0][0], pts[0][1], (dz.r || 12) * sc, 0, 7); x.fill(); x.stroke(); }
+    else { pts.forEach(([u, v], i) => i ? x.lineTo(u, v) : x.moveTo(u, v)); if (dz.kind === 'poly') { x.closePath(); x.fill(); } x.stroke(); }
+  }
+  path(); x.strokeStyle = outState || dangerState.level === 2 ? '#e02020' : '#23864a'; x.lineWidth = 5; x.stroke();
   chars.forEach(c => { if (!c.userData.found) return; const [fx, fy] = P(...toXY(a, c.userData.tg)); x.fillStyle = '#ff6fb5'; x.beginPath(); x.arc(fx, fy, 7, 0, 7); x.fill(); });
   if (gps) {
     let [px, py] = P(...toXY(a, gps)); px = Math.max(8, Math.min(W - 8, px)); py = Math.max(8, Math.min(W - 8, py));
@@ -734,7 +929,7 @@ function drawMap(h) {
 // Anya passer på at barnet holder seg i spillområdet
 function checkArea(now, h) {
   const a = hunt?.area; if (!a || !gps) return false;
-  const [px, py] = toXY(a, gps), out = Math.max(a.x0 - px, px - a.x1, a.y0 - py, py - a.y1, 0);
+  const p = toXY(a, gps), xy = areaXY(a), out = inPoly(p, xy) ? 0 : lineDist(p, xy, true);
   const thr = Math.max(3, Math.min(gps.acc, 15) * .5);
   if (out > thr) {
     if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!', 'anya_alarm1'); }
@@ -754,9 +949,14 @@ function checkArea(now, h) {
   return false;
 }
 function startHunt(fromSaved) {
-  if (!fromSaved) hunt = { targets: CHARS.filter(ch => setupHidden[ch.id]).map(ch => ({ id: ch.id, ...setupHidden[ch.id], found: false })) };
-  if (!hunt.area) hunt.area = makeArea([...hunt.targets, ...(setupStart && !fromSaved ? [setupStart] : [])]);
-  outState = 0; $('heat').classList.remove('out'); $('map').style.display = 'block';
+  if (!fromSaved) {
+    hunt = { targets: Object.keys(setupHidden).map(id => ({ id, ...setupHidden[id], found: false })), ordered: $('orderOn').checked,
+      dangers: setupDangers.map(({ type, kind, pts, r }) => ({ type, kind, pts, r })) };
+    hunt.area = makeArea([...hunt.targets, ...(setupStart ? [setupStart] : [])], setupArea.length > 2 ? setupArea : null);
+  }
+  if (!hunt.area) hunt.area = makeArea(hunt.targets);
+  upgradeArea(hunt.area); hunt.dangers ??= [];
+  outState = 0; dangerState = { level: 0, at: 0, alerted: false }; $('heat').classList.remove('out'); $('map').style.display = 'block'; $('sat').style.display = 'inline-block';
   store.set('fv-hunt', hunt);
   mode = 'ute'; clearChars(); show('hud'); startCamera(); startGps();
   $('bRehide').style.display = 'none'; $('arrow').style.display = 'block';
@@ -775,8 +975,10 @@ function renderUte() {
     if (!gps) setHeat(0, 'Venter på GPS …');
     else {
       const h = heading(); drawMap(h);
-      if (checkArea(now, h)) { chars.forEach(c => { if (!c.userData.found) c.visible = false; }); chars.forEach(c => animateChar(c, time, dt)); renderer.render(scene, camera); return; }
-      const t = nearestTarget(c => { const db = distBearing(gps, c.userData.tg); return { score: db.d, d: db.d, br: db.br, diff: norm(db.br - h) }; });
+      if (checkArea(now, h) || checkDanger(now, h)) { chars.forEach(c => { if (!c.userData.found) c.visible = false; }); chars.forEach(c => animateChar(c, time, dt)); renderer.render(scene, camera); return; }
+      const info = c => { const db = distBearing(gps, c.userData.tg); return { c, score: db.d, d: db.d, br: db.br, diff: norm(db.br - h) }; };
+      const next = hunt.ordered ? chars.find(c => !c.userData.found) : null; // sti/løype: én og én i rekkefølge
+      const t = next ? info(next) : nearestTarget(info);
       if (t) {
         const nearR = Math.max(8, Math.min(gps.acc, 15));
         t.near = t.d < nearR;
@@ -812,7 +1014,7 @@ function openAlbum() {
 }
 
 /* ---------- Knapper ---------- */
-function toStart() { if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+function toStart() { $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
 $('bInne').onclick = () => { speak(' '); loadClips(); startInne(); };
 $('bUte').onclick = () => { speak(' '); loadClips(); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
