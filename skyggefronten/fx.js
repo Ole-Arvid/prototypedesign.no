@@ -13,7 +13,7 @@ if(/^g\d/.test(EP)){LAG.splice(0,LAG.length,
  {k:'skjema',n:'Brett',kilde:''})}
 /* G1 og G3 (Skien): også kart over Skien 1905 (forsikringskart, to blad) */
 if(KART==='g1'){LAG[0].n='Skien 1900';LAG.splice(1,0,{k:'1905',n:'Skien 1905',kilde:'Kart: Kartverket (Norwegian Mapping Authority), Bratsberg amt nr 32 nord og sør: Kart over Skien, 1905 (Krums Opmaalingskontor). Bykjernen er forstørret'})}
-let li=0;try{const s=localStorage.getItem('sf-lag');const i=LAG.findIndex(l=>l.k===s);if(i>=0)li=i}catch(e){}
+let li=/^g\d/.test(EP)?Math.max(0,LAG.findIndex(l=>l.k==='lidar')):0;/* Grenland: LiDAR er standard (lettest å lese på TV) */try{const s=localStorage.getItem('sf-lag');const i=LAG.findIndex(l=>l.k===s);if(i>=0)li=i}catch(e){}
 LAG.forEach(l=>{if(l.k!=='skjema'){const im=new Image();im.src=BASE+'kart/'+KART+'_'+l.k+'.jpg'}});
 const FX={};
 FX.lag=()=>LAG[li].k;
