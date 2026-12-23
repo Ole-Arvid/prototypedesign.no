@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rotløs">
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a2e"/><stop offset=".55" stop-color="#3e5c64"/><stop offset="1" stop-color="#8fa3a3"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e5c64"/><stop offset="1" stop-color="#1f2a2e"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#h)"/>
+  <circle cx="372" cy="150" r="34" fill="#e8e4da" opacity=".85"/>
+  <rect y="330" width="512" height="182" fill="url(#s)"/>
+  <rect x="0" y="322" width="512" height="10" fill="#e8e4da" opacity=".18"/>
+  <path d="M0 356h300v18H0z" fill="#141b1e"/>
+  <path d="M60 374v70M150 374v70M240 374v70" stroke="#141b1e" stroke-width="14"/>
+  <path d="M252 356v-74" stroke="#141b1e" stroke-width="8"/>
+  <circle cx="252" cy="276" r="12" fill="#a5512f"/>
+  <circle cx="252" cy="276" r="30" fill="#a5512f" opacity=".25"/>
+  <g fill="#141b1e">
+    <circle cx="176" cy="262" r="15"/>
+    <path d="M160 282h32l8 74h-48z"/>
+    <path d="M198 300h30v34h-30z" rx="4"/>
+  </g>
+  <path d="M330 400h120M360 430h90M310 460h70" stroke="#e8e4da" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+</svg>
