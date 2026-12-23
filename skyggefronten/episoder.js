@@ -16,7 +16,7 @@
       d: 'Natta før freden. Sipo brenner papirene sine ved daggry. Cellen må hente nøkkel, uniform og passerseddel, finne ut hvor arkivet er flyttet og redde kassene før bålet tennes.' },
     { id: 'g1', se: 2, n: 1, dato: '1941-09', t: 'Radioen i veggen', s: 'Skien · september 1941', tv: 'g1/tv.html', mob: 'g1/index.html', ik: 'radio', b: BILDE_G1,
       d: 'Radioene er levert inn, men én står murt inn i veggen. Fang BBC når London sender, sjekk ryktene som går i byen, og trykk det første nummeret av den illegale avisa før morgenen.' },
-    { id: 'g2', se: 2, n: 2, dato: '1943-07', t: 'Herøya', s: 'Skien og Porsgrunn · juli 1943', tv: 'g2/tv.html', mob: 'g2/index.html', ik: 'fly',
+    { id: 'g2', se: 2, n: 2, dato: '1943-07', t: 'Herøya', s: 'Skien og Porsgrunn · juli 1943', tv: 'g2/tv.html', mob: 'g2/index.html', ik: 'fly', b: '/skyggefronten/bilder/g2_forside.jpg',
       d: 'Natta etter at amerikanske fly bombet fabrikken på Herøya. BBC, NS og ryktene forteller hver sin historie. Hør vitnene, sjekk ryktene og få ut en ekstrautgave av Dagsnytt før kirkeklokkene ringer – og velg hva som skal stå på forsiden.' },
     { id: 'g3', se: 2, n: 3, dato: '1944-05', t: 'Parolen', s: 'Skien og Gjerpen · mai 1944', tv: 'g3/tv.html', mob: 'g3/index.html', ik: 'avis', b: '/skyggefronten/bilder/g1/hektograf.jpg',
       d: 'NS kaller unge menn født i 1921, 1922 og 1923 inn til registrering. Hjemmefronten sier: ikke møt. Snakk med de unge, sjekk ryktene og få parolen ut på løpesedler før arbeidskontoret åpner.' },
