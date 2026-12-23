@@ -407,7 +407,7 @@ FX.trikkTur=(fra,til,C)=>{try{C=C||{};const K=window.KART||{},n=K.nodes||{};if(!
  const st=d.querySelector('.stopp'),sm=st.querySelector('small'),sb=st.querySelector('b'),se=d.querySelector('.stem');
  const T=[];let t=900;if(film){visV(0);T.push(setTimeout(()=>visV(1),4200),setTimeout(()=>visV(2),6600))}
  vei.forEach((k,i)=>{const siste=i===vei.length-1;if(film)t=siste?7300:900+i*Math.min(2600,5800/Math.max(1,vei.length-1));T.push(setTimeout(()=>{sm.textContent=siste?'Stopp':'Neste stopp';sb.textContent=n[k].n;
-   if(siste&&lyd&&!C.ingenRop){FX.spillFil(FXB+'lyd/trikk/'+FX.slug(n[k].n)+'.mp3',1.1)}},t));t+=siste?0:2600});
+   if(siste&&lyd&&!C.ingenRop){FX.spillFil(FXB+'lyd/'+(C.rop||'trikk')+'/'+FX.slug(n[k].n)+'.mp3',1.1)}},t));t+=siste?0:2600});
  T.push(setTimeout(()=>{se.textContent=stem[0];se.classList.add('vis')},1600));if(vei.length>1)T.push(setTimeout(()=>{se.classList.remove('vis');setTimeout(()=>{se.textContent=stem[1];se.classList.add('vis')},900)},5200));
  let ferdig=false;const slutt=()=>{if(ferdig)return;ferdig=true;fxTrikkAktiv=false;T.forEach(clearTimeout);clearInterval(bT);removeEventListener('keydown',tast,true);d.classList.remove('on');
   if(sfx)sfx.stopp(900);if(vid){try{vid.pause()}catch(e){}}
@@ -423,6 +423,12 @@ FX.BAATBILDER=[1,4,6,7].map(i=>'/skyggefronten/film/baat/b'+i+'.jpg');
 FX.BAATSTEMNING=['Du sitter mellom vedsekkene på dekk, med lua godt ned.','Maskinisten fyrer med ved. Kullet går til tyskerne.','Lanternene er skrudd ned. Elva er svart.','En tysk soldat står ved rekka og røyker.','Skipperen nikker, men sier ingenting.','Det lukter tjære og våt ull.','Båten glir forbi tømmerlensene ved Klosterøya.','Ved slusa står en vakt med lommelykt.','Noen har gjemt en bunke aviser under en presenning.','Damptrompeten tuter én gang, kort.'];
 FX.baatTur=(fra,til)=>{const f=FX.BAATFILMER.slice().sort(()=>Math.random()-.5).slice(0,3);
  return FX.trikkTur(fra,til,{kant:'elv',tittel:'BÅTEN',filmer:f,bilder:FX.BAATBILDER,stem:FX.BAATSTEMNING,lyd:null,ingenRop:true})};
+
+/* ===== Rutebilen i Grenland (G-episodene): Grenland hadde ikke trikk; rutebilen kjørte på gengass (ved).
+   Seks stillbilder i mørk sepia, folk sett bakfra. Sjåføren roper ut stoppestedet. ===== */
+FX.RUTEBILBILDER=[1,2,3,4,5,6].map(i=>'/skyggefronten/film/rutebil/rb'+i+'.jpg');
+FX.RUTEBILSTEMNING=['Gengassaggregatet bak på bilen ryker. Sjåføren fyrer med bjørkekubber.','Bilen hoster seg opp bakken i første gir.','Frontlyktene er blendet, bare en smal stripe lys.','Ved holdeplassen står en tysk soldat og ser på papirene.','Du sitter bakerst, med vesken på fanget.','Det lukter vedrøyk og våt ull.','En kone med melkespann ser ut av vinduet og sier ingenting.','Sjåføren hilser på alle, men ser ikke på noen.','Billetten koster 25 øre. Du betaler med mynt.','Elva glimter mellom tømmerlensene.'];
+FX.rutebilTur=(fra,til)=>FX.trikkTur(fra,til,{kant:'trikk',tittel:'RUTEBILEN',filmer:[],bilder:FX.RUTEBILBILDER.slice().sort(()=>Math.random()-.5),stem:FX.RUTEBILSTEMNING,lyd:FXB+'lyd/rutebil/motor.mp3',rop:'rutebil'});
 
 /* ===== Lyd via WebAudio (låses opp ved første klikk eller tastetrykk på fjernkontrollen) ===== */
 const FXB=window.FX_BASE||'';
