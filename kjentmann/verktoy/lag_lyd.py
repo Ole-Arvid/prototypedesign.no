@@ -44,7 +44,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-API = "https://api.elevenlabs.io/v1/text-to-speech/{stemme}?output_format=mp3_44100_128"
+API = "https://api.elevenlabs.io/v1/text-to-speech/{stemme}?output_format=mp3_44100_64"
 MODELL = "eleven_multilingual_v2"
 # Rolig, varm bestefar: litt lav fart og god stabilitet
 INNSTILLINGER = {"stability": 0.55, "similarity_boost": 0.8, "style": 0.25,
