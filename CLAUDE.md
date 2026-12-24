@@ -32,3 +32,16 @@ Nettsiden er stor, og byggingen («pages build and deployment») tar flere minut
 - **Når arbeidsøkten er ferdig:** Push det som venter (én gang), så ingenting blir liggende upublisert.
 - **Når Ole-Arvid ber om å publisere nå:** Push med en gang.
 - Hent alltid siste versjon (`git pull --rebase`) før push, siden både CC og CL jobber i repoet.
+
+## Tellelinjer, kartbiter og lyd
+
+Bestemt av Ole-Arvid 24.12.2026 (CL-24.12.26-03 og CL-24.12.26-06).
+
+- **Tellelinjene skal stå på alle sider.** Hver HTML-side har disse to linjene rett etter hverandre i `<head>` (`404.html` har bare den siste):
+  `<script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>`
+  `<script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
+  Ta dem med i egne kildefiler, så de ikke forsvinner ved neste levering. Master teller linjene før hver publisering.
+- **Ko-fi-lenker teller klikk** med `data-goatcounter-click="kofi/<sted>"` (i `skyggefronten/pung.js` med `kofiTell`). Master eier dem. Hent siden fra `main` før du endrer den, så de ikke blir borte.
+- **Ingen kartbiter i repoet.** Kjentmann henter kartbitene rett fra Kartverket, også ved nedlasting. `kjentmann/fliser/` skal bare inneholde `LES-MEG.txt`. Nye turer får `"fliser": "kartverket"` i `kjentmann/turer/index.json`. `hent_fliser.py` kjøres ikke med `--hent`.
+- **Lyd til Kjentmann er MP3, mono, 64 kbit/s.** `lag_lyd.py` bestiller `mp3_44100_64`. Lyd i annen kvalitet kodes om av master før publisering.
+- **GitHub tillater 1 GB for det publiserte nettstedet.** Master måler størrelsen før hver publisering som legger til lyd, film eller bilder.
