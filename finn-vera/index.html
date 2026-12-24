@@ -26,6 +26,7 @@ button.green{background:var(--green);box-shadow:0 5px 0 #23864a}
 button:disabled{opacity:.45}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;pointer-events:auto;overflow-y:auto;overflow-x:hidden;background:radial-gradient(circle at 50% 30%,#ffe3f1 0,#ffb6da 45%,#ff7fbf 100%)}
 .screen.on{display:flex}
+.instbox{max-width:30em;border:3px solid var(--pink)}.instbox p{font-size:16px!important;margin:8px 0!important}.instbox .irow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}.instbox button{font-size:17px;min-height:46px;padding:8px 18px}.instbox ol{margin:6px 0;padding-left:22px;font-size:16px;font-weight:500}.instbox li{margin:4px 0}
 .screen.top{justify-content:flex-start}
 #start{justify-content:flex-start}#start>h1{margin-top:auto}#start>#kaffe{margin-bottom:auto}
 .screen h1{font-size:44px;line-height:1;margin:0;color:#fff;text-shadow:0 4px 0 #c2408a}
@@ -91,11 +92,18 @@ button:disabled{opacity:.45}
     <h1>Finn Vera</h1>
     <div class="row" id="startRow"></div>
     <p>Vera og vennene hennes har gjemt seg! Papegøyen Anya hjelper deg å finne dem.</p>
+    <div id="instBox" class="card instbox" style="display:none">
+      <p id="instTxt"><b>📲 Legg Vera på mobilen!</b> Da får du Vera-ikonet, fullskjerm, og spillet virker uten nett.</p>
+      <div class="irow"><button id="bInstall">📲 Legg på mobilen</button><button id="bInstNo" class="alt">Ikke nå</button></div>
+      <div id="instHelp" style="display:none">
+        <ol id="instSteps"></ol>
+        <div class="irow"><button id="bChrome" class="green" style="display:none">🌐 Åpne i Chrome</button></div>
+      </div>
+    </div>
     <button id="bInne">🏠 Inne – snu deg rundt</button>
     <button id="bUte" class="green">🌳 Ute – skattejakt</button>
     <button id="bAlbum" class="alt">📒 Vennealbum</button>
     <button id="bHelp" class="alt">❓ Slik spiller du</button>
-    <button id="bInstall" class="alt" style="display:none">📲 Installer som app</button>
     <p class="small">Lek der det er trygt, alltid med en voksen. Ute: bare i hagen eller et avgrenset område. Skru opp lyden!</p>
     <p class="small" id="kaffe">For voksne: <a href="https://ko-fi.com/prototypedesign" target="_blank" rel="noopener" data-goatcounter-click="kofi/finn-vera" data-goatcounter-title="Spander en kaffe – Finn Vera" style="color:inherit;font-weight:800;white-space:nowrap">☕ Spander en kaffe</a></p>
   </div>
@@ -1044,9 +1052,53 @@ $('bShout').onclick = () => {
 
 /* ---------- App (PWA): installering og oppdateringer ---------- */
 let installEvt = null, pendingReload = false;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('bInstall').style.display = 'inline-block'; });
-$('bInstall').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $('bInstall').style.display = 'none'; };
-addEventListener('appinstalled', () => { $('bInstall').style.display = 'none'; });
+/* Tilbud om å legge Vera på mobilen: vises av seg selv på startskjermen.
+   Nettleseren krever ett trykk fra brukeren – helt automatisk installering er ikke lov. */
+const UA = navigator.userAgent;
+const IS_APP = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const IS_ANDROID = /Android/i.test(UA), IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_SAMSUNG = /SamsungBrowser/i.test(UA);
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|Line\/|MicroMessenger|; wv\)/i.test(UA) || /^android-app:/.test(document.referrer);
+const CHROME_URL = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+function instHide(days) {
+  $('instBox').style.display = 'none';
+  if (days) try { localStorage.setItem('fv-inst-no', String(Date.now() + days * 864e5)); } catch (e) {}
+}
+function instOffer() {
+  if (IS_APP) return;
+  try { if (+localStorage.getItem('fv-inst-no') > Date.now()) return; } catch (e) {}
+  if (!IS_ANDROID && !IS_IOS && !installEvt) return;   // PC: bare når nettleseren selv kan installere
+  $('instBox').style.display = 'block';
+}
+function instHelp() {
+  let steps;
+  if (IS_IOS) steps = ['Åpne siden i <b>Safari</b> (ikke inne i Facebook eller Messenger).',
+                       'Trykk <b>Del</b>-knappen (firkant med pil opp).',
+                       'Velg <b>«Legg til på Hjem-skjerm»</b> og trykk <b>Legg til</b>.'];
+  else if (IS_SAMSUNG) steps = ['Trykk <b>☰</b> nederst til høyre.', 'Velg <b>«Legg til side på»</b> → <b>«Startskjerm»</b>.'];
+  else steps = [(IN_APP ? 'Du er i nettleseren inne i en annen app. ' : 'Står det «Kjører i Chrome» eller Facebook i menyen? ') + 'Trykk <b>🌐 Åpne i Chrome</b> under.',
+                'Trykk <b>⋮</b> øverst til høyre i Chrome.',
+                'Velg <b>«Installer app»</b> – eller <b>«Legg til på startsiden»</b> og så <b>«Installer»</b> (ikke «snarvei»).'];
+  $('instSteps').innerHTML = steps.map(t => '<li>' + t + '</li>').join('');
+  $('bChrome').style.display = IS_ANDROID && !IS_SAMSUNG ? 'inline-block' : 'none';
+  $('instHelp').style.display = 'block';
+}
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvt = e;
+  $('instHelp').style.display = 'none'; instOffer();
+});
+$('bInstall').onclick = async () => {
+  if (!installEvt) { instHelp(); return; }
+  installEvt.prompt();
+  const r = await installEvt.userChoice.catch(() => null);
+  installEvt = null;
+  if (r && r.outcome === 'accepted') instHide(); else instHide(3);
+};
+$('bInstNo').onclick = () => instHide(3);
+$('bChrome').onclick = () => { location.href = CHROME_URL; };
+addEventListener('appinstalled', () => instHide(365));
+if (IN_APP && IS_ANDROID) { $('bInstall').textContent = '📲 Slik legger du Vera på mobilen'; }
+setTimeout(instOffer, 1500);
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(reg => { setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000); }).catch(() => {});
