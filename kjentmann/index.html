@@ -24,6 +24,7 @@ button.acc{background:var(--acc);color:#1d1d1d;font-weight:600}
 small{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
 <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -93,7 +94,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
     <li data-s="steg3"></li>
   </ol>
   <p><small data-s="kreditt"></small></p>
-  <p class="laget"><small><span data-s="laget"></span> <a href="https://prototypedesign.no/" target="_blank" rel="noopener">PrototypeDesign.no</a> · <a href="https://ko-fi.com/prototypedesign" target="_blank" rel="noopener" data-s="kaffe"></a></small></p>
+  <p class="laget"><small><span data-s="laget"></span> <a href="https://prototypedesign.no/" target="_blank" rel="noopener">PrototypeDesign.no</a> · <a href="https://ko-fi.com/prototypedesign" target="_blank" rel="noopener" data-s="kaffe" data-goatcounter-click="kofi/kjentmann" data-goatcounter-title="Spander en kaffe – Kjentmann"></a></small></p>
 </main>
 
 <style>
@@ -276,6 +277,9 @@ let tt; const toast = m => { $("toast").textContent=m; $("toast").style.display=
 
 let turer = [], tur = null, data = null, map = null, lag = null, bakgrunn = null;
 const flisUrl = t => t && t.fliser==="lokal" ? "fliser/{z}/{y}/{x}.png" : TILE;
+// Turer lastet ned før 24.12.2026 har kartbitene lagret på telefonen under appens egen adresse (fliser/z/y/x.png).
+// Kartet bruker dem til turen er lastet ned på nytt. Da hentes kartbitene fra Kartverket, og turen merkes med kilde.
+const kartMal = t => (t && flisUrl(t)===TILE && ls.get("kjentmann.lastet."+t.id) && ls.get("kjentmann.kilde."+t.id)!=="kartverket") ? "fliser/{z}/{y}/{x}.png" : flisUrl(t);
 
 // ---------- Opplesning: ferdig lydfil (Helge) eller telefonens stemme ----------
 let audio = null;
@@ -430,12 +434,12 @@ async function visTur(id){
   if (!map){
     map=L.map("map",{zoomControl:false}).setView(tur.senter,14);
     L.tileLayer(TILE,{maxZoom:18,zIndex:0,updateWhenIdle:false,updateWhenZooming:true,keepBuffer:4}).addTo(map); // nettkart under, for områder uten lagrede kartbiter
-    bakgrunn=L.tileLayer(flisUrl(tur),{maxZoom:18,zIndex:1,updateWhenIdle:false,updateWhenZooming:true,keepBuffer:4,attribution:"© Kartverket"}).addTo(map);
+    bakgrunn=L.tileLayer(kartMal(tur),{maxZoom:18,zIndex:1,updateWhenIdle:false,updateWhenZooming:true,keepBuffer:4,attribution:'© <a href="https://www.kartverket.no/" target="_blank" rel="noopener">Kartverket</a>'}).addTo(map);
     lag=L.layerGroup().addTo(map);
     settBg(ls.get("kjentmann.bg")||"topo");
     if(kmPaa) kmSett(true);
   }
-  bakgrunn.setUrl(flisUrl(tur));
+  bakgrunn.setUrl(kartMal(tur));
   setTimeout(()=>map.invalidateSize(),50);
   try{ data = await (await fetch(tur.fil)).json(); }
   catch(e){ toast(s_("ingenTur")); return; }
@@ -681,6 +685,7 @@ function visOnsker(){
     ${klar?`<a class="naer" href="?tur=${encodeURIComponent(o.tur)}">${esc(s_("oApne"))}</a>`:ferdig?"":`<button class="naer" data-onske="${esc(o.navn)}" ${KOFI?"":"disabled"}>${esc(s_(KOFI?"oTips":"oSnart"))}</button>`}</div>`; }).join("");
 }
 $("onskeListe").onclick=e=>{ const b=e.target.closest("[data-onske]"); if(!b||!KOFI) return;
+  tell("kofi/kjentmann-onske/"+b.dataset.onske, "Tips på ønsketur – "+b.dataset.onske);
   toast(s_("oMelding")(b.dataset.onske)); setTimeout(()=>window.open("https://ko-fi.com/"+encodeURIComponent(KOFI),"_blank","noopener"),1200); };
 fetch("turer/onsketurer.json",{cache:"no-cache"}).then(r=>r.json()).then(o=>{ onsker=Array.isArray(o)?o:[]; visOnsker(); }).catch(()=>visOnsker());
 // ---------- Foreslå en tur ----------
@@ -725,6 +730,7 @@ $("lastNed").onclick=async()=>{
   if (laster || !tur) return;
   if (!("caches" in window)) return toast(s_("ingenCache"));
   laster=true; tell("last-ned/"+tur.id, tur.navn);
+  const denne=tur; // turen som lastes ned, også om en annen tur åpnes før nedlastingen er ferdig
   try{
     if (!data) data=await (await fetch(tur.fil)).json();
     const lyd=[...new Set([...lydfiler(data), ...lydfiler({features:[{properties:tur}]})])], fl=fliser(data, flisUrl(tur));
@@ -745,7 +751,13 @@ $("lastNed").onclick=async()=>{
     await Promise.all(Array.from({length:6},arbeider));
     if (fullt){ $("pStatus").textContent=s_("fullt"); }
     else if (feil > alle.length*0.1){ $("pStatus").textContent=s_("feil")(feil); }
-    else { ls.set("kjentmann.lastet."+tur.id, new Date().toLocaleDateString(LANG==="en"?"en-GB":"no-NO")); oppdaterStatus(); toast(s_("ferdig")); }
+    else { ls.set("kjentmann.lastet."+denne.id, new Date().toLocaleDateString(LANG==="en"?"en-GB":"no-NO"));
+      if (flisUrl(denne)===TILE){
+        // Turen er nå lastet ned fra Kartverket: kartet bytter til de nye kartbitene, og kopiene fra før 24.12.2026 ryddes bort
+        ls.set("kjentmann.kilde."+denne.id, "kartverket"); if (bakgrunn && tur===denne) bakgrunn.setUrl(kartMal(denne));
+        c.keys().then(ks=>ks.forEach(k=>{ if(/\/fliser\/\d+\/\d+\/\d+\.png$/.test(new URL(k.url).pathname)) c.delete(k); })).catch(()=>{});
+      }
+      oppdaterStatus(); toast(s_("ferdig")); }
   }catch(e){ $("pStatus").textContent=s_("stoppet")+e.message; }
   finally{ laster=false; setTimeout(()=>$("bar").style.display="none",1500); }
 };

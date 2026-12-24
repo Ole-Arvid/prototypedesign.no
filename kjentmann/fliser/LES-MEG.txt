@@ -1,0 +1,11 @@
+Kartbitene ligger ikke her lenger.
+
+Fra 24.12.2026 henter Kjentmann-appen kartbitene rett fra Kartverket
+(cache.kartverket.no), også når en tur lastes ned for bruk uten dekning.
+Bestemt av Ole-Arvid 24.12.2026 (CL-24.12.26-06).
+
+Ikke legg kartbiter i denne mappa. Nye turer skal ha "fliser": "kartverket"
+i kjentmann/turer/index.json.
+
+Mappa finnes fortsatt fordi arbeidsflyten .github/workflows/kjentmann-fliser.yml
+legger den til med «git add kjentmann/fliser».

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-Kjentmann: henter kartbiter (Kartverket topo, CC BY 4.0) langs hver tur og legger dem i kjentmann/fliser/,
-slik at turen kan lastes ned og brukes uten dekning. Setter "fliser": "lokal" i turer/index.json.
+Kjentmann: IKKE I BRUK fra 24.12.2026 (bestemt av Ole-Arvid, CL-24.12.26-06).
+Appen henter nå kartbitene rett fra Kartverket, også når en tur lastes ned. Kopiene i kjentmann/fliser/ er slettet,
+fordi nettstedet var 3,9 GB og GitHub tillater 1 GB. Turlista har "fliser": "kartverket".
 
-Kjøres automatisk av GitHub (se .github/workflows/kjentmann-fliser.yml), eller for hånd:
-    python kjentmann/verktoy/hent_fliser.py
+Arbeidsflyten .github/workflows/kjentmann-fliser.yml kjører fortsatt dette skriptet, men det gjør ingenting
+uten --hent. Med --hent gjør det som før: henter kartbiter (Kartverket topo, CC BY 4.0) langs hver tur til
+kjentmann/fliser/ og setter "fliser": "lokal" i turer/index.json.
 """
-import json, math, time, urllib.request
+import json, math, sys, time, urllib.request
 from pathlib import Path
 
 ROT = Path(__file__).resolve().parent.parent
@@ -35,6 +37,9 @@ def fliser(fc):
     return ut
 
 def main():
+    if "--hent" not in sys.argv:
+        print("Kartbiter hentes ikke lenger (se toppen av fila). Appen bruker Kartverket direkte.")
+        return
     idx_fil = ROT / "turer" / "index.json"
     turer = json.loads(idx_fil.read_text(encoding="utf-8"))
     for t in turer:
