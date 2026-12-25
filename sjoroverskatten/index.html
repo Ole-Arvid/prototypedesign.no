@@ -83,19 +83,22 @@ button:disabled{opacity:.45}
 #heat.out #heatFill{background:#e02020}
 #bottom{position:absolute;bottom:14px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 #bottom button{min-height:48px;padding:8px 16px;font-size:17px}
-#sang{background:radial-gradient(circle at 50% 30%,#2b3a4a 0,#141c26 60%,#07090d 100%);color:#fff7e0;justify-content:flex-start;padding-top:14px}
+#sang{background:radial-gradient(circle at 50% 30%,#2b3a4a 0,#141c26 60%,#07090d 100%);color:#fff7e0;justify-content:flex-start;padding-top:12px;gap:10px}
 #sang h1{font-size:36px}
-#bn{width:min(50vw,240px);height:min(50vw,240px);flex:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#bn{width:min(42vw,200px);height:min(42vw,200px);flex:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 #bn.dance{animation:dance .6s ease-in-out infinite}
 #bn.angry{animation:shake .25s linear infinite}
 @keyframes dance{25%{transform:rotate(-8deg) translateY(-6px)}75%{transform:rotate(8deg) translateY(-6px)}}
 @keyframes shake{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
 #sBubble{background:#fff7e0;color:#2a1a10;border:3px solid #8a2a20;border-radius:18px;padding:6px 14px;font-weight:800;font-size:20px;min-height:44px;max-width:30em;width:100%}
 #sBubble.mad{background:#ffe9e6;color:#a01010;border-color:#e02020;font-size:23px}
-#lyr{width:100%;max-width:30em;height:176px;overflow:hidden;flex:none;position:relative}
-#lyr p{margin:2px 0;font-size:18px;opacity:.45;font-weight:800;transition:all .2s}
-#lyr p.now{opacity:1;font-size:25px;color:#ffd75a}
-#lyr span.sy.on{color:#fff;text-decoration:underline}
+#lyrBox{width:100%;max-width:30em;flex:none;background:rgba(0,0,0,.45);border:2px solid #c8962e;border-radius:18px;padding:8px 10px}
+#lyrNow{font-size:clamp(24px,7.2vw,34px);font-weight:800;color:#ffd75a;line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .25em}
+#lyrNow .sy{transition:color .1s}
+#lyrNow .sy.on{color:#fff;text-decoration:underline;text-underline-offset:4px}
+#lyrNow .sy.done{color:#fff3c4}
+#lyrNext{font-size:18px;font-weight:800;opacity:.6;min-height:1.4em}
+#lyrNext::before{content:'Neste: ';font-weight:500}
 #meters{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;width:100%;max-width:30em;align-items:center;font-weight:800;font-size:15px}
 .bar{height:20px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}.bar i{display:block;height:100%;width:0;transition:width .15s}
 #mLoud i{background:#4ab0e0}#mPitch i{background:#7fd36e}#mMood i{background:linear-gradient(90deg,#e8b33a,#ffd75a)}
@@ -226,10 +229,9 @@ button:disabled{opacity:.45}
   </div>
 
   <div id="sang" class="screen">
-    <h1>Blodnebb!</h1>
+    <div id="lyrBox"><div id="lyrNow"></div><div id="lyrNext"></div></div>
     <img id="bn" src="img/blodnebb_ara.webp" alt="Blodnebb">
     <div id="sBubble">Arrr! Vil du ha gull, må du synge fint!</div>
-    <div id="lyr"></div>
     <div id="meters"><span>🔊 Styrke</span><div class="bar" id="mLoud"><i></i></div><span>🎵 Tone</span><div class="bar" id="mPitch"><i></i></div><span>😊 Humør</span><div class="bar" id="mMood"><i></i></div></div>
     <p id="note"></p>
     <div class="choice"><button id="bSing">🎤 Syng!</button><button id="bSkip" class="alt" style="display:none">⏭ Voksen: hopp over</button></div>
@@ -1109,8 +1111,14 @@ let notes = [], song = null, mic = null, micAn = null, micBuf = null, tries = 0;
   });
   notes.end = t + BEAT;
 })();
-function lyricsHTML() {
-  return SONG.map(([txt], li) => { let i = 0; return `<p id="ly${li}">` + txt.split(' ').map(w => w === '–' ? '–' : w.split('-').map(p => `<span class="sy" id="sy${li}_${i++}">${p}</span>`).join('')).join(' ') + '</p>'; }).join('');
+function lineHTML(li) {
+  if (li == null || !SONG[li]) return '';
+  let i = 0; return SONG[li][0].split(' ').map(w => w === '–' ? '–' : '<span>' + w.split('-').map(p => `<span class="sy" data-i="${i++}">${p}</span>`).join('') + '</span>').join(' ');
+}
+let shownLine = -2;
+function showLine(li, syl = -1) {
+  if (li !== shownLine) { shownLine = li; $('lyrNow').innerHTML = lineHTML(li); $('lyrNext').textContent = SONG[li + 1] ? SONG[li + 1][0].replace(/-/g, '') : '🏴‍☠️ Slutt!'; }
+  $('lyrNow').querySelectorAll('.sy').forEach(e => { const k = +e.dataset.i; e.classList.toggle('on', k === syl); e.classList.toggle('done', k < syl); });
 }
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 function tone(type, f, t, d, v, filt = 2500) {
@@ -1152,7 +1160,7 @@ function pitchOf(buf, sr) { // autokorrelasjon, gir Hz eller -1
 }
 async function openSong() {
   renderer.setAnimationLoop(null); stopCamera();
-  $('bn').src = `img/blodnebb_${BNV()}.webp`; $('lyr').innerHTML = lyricsHTML(); $('lyr').scrollTop = 0; $('bSing').textContent = tries ? '🎤 Syng igjen!' : '🎤 Syng!';
+  $('bn').src = `img/blodnebb_${BNV()}.webp`; shownLine = -2; showLine(0); $('bSing').textContent = tries ? '🎤 Syng igjen!' : '🎤 Syng!';
   $('bSing').style.display = 'inline-block'; $('bSkip').style.display = tries >= 2 ? 'inline-block' : 'none';
   setBar('mLoud', 0); setBar('mPitch', 0); setBar('mMood', 0); $('note').textContent = '';
   show('sang'); $('bn').className = 'dance';
@@ -1188,8 +1196,7 @@ function songTick() {
   const loudLvl = Math.min(1, rms / .12);
   setBar('mLoud', loudLvl);
   const n = notes.find(x => t >= x.t && t < x.t + x.d);
-  if (n && n.li !== song.li) { if (song.li >= 0) $('ly' + song.li).classList.remove('now'); song.li = n.li; const el = $('ly' + n.li); el.classList.add('now'); $('lyr').scrollTo({ top: el.offsetTop - $('lyr').offsetTop - 44, behavior: 'smooth' }); }
-  document.querySelectorAll('.sy.on').forEach(e => e.classList.remove('on')); if (n) $(`sy${n.li}_${n.i}`)?.classList.add('on');
+  if (n) showLine(n.li, n.i); else { const nx = notes.find(x => x.t > t); if (nx) showLine(nx.li, -1); }
   const dt = 1 / 60;
   if (n) {
     song.total += dt;
@@ -1215,7 +1222,7 @@ function songTick() {
 }
 function endSong() {
   const ok = song.mood >= 1; try { song.out.disconnect(); } catch (e) {} song = null; tries++;
-  document.querySelectorAll('#lyr .now').forEach(e => e.classList.remove('now'));
+  
   if (ok) { $('bn').className = 'dance'; sBub('ARRR! Det var den vakreste visa jeg har hørt! Dere har fortjent skatten!', true); setTimeout(win, 4500); }
   else { $('bn').className = 'angry'; sBub(tries >= 2 ? 'Fortsatt for lavt og falskt! Én gang til – eller la den voksne hjelpe.' : 'Neeei! Det var ikke bra nok! Én gang til, og nå SKIKKELIG høyt og fint!', true, true); $('bSing').textContent = '🎤 Syng igjen!'; $('bSing').style.display = 'inline-block'; if (tries >= 2) $('bSkip').style.display = 'inline-block'; }
 }
