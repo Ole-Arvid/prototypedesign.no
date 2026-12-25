@@ -108,6 +108,13 @@ button:disabled{opacity:.45}
 .choice input{display:none}.choice input:checked+span{color:#8a2a20}.choice label:has(input:checked){border-color:#8a2a20;background:#fff7e0}
 .choice img{width:84px;height:84px}
 #treasure{font:800 16px 'Baloo 2',system-ui,sans-serif;border-radius:12px;border:2px solid #8a5a2b;padding:8px 12px;width:100%;max-width:26em;pointer-events:auto}
+#win{background:radial-gradient(circle at 50% 40%,#3a2a12 0,#1a1208 70%,#0a0704 100%);color:#fff7e0}
+#win p{font-size:19px}
+#kisteWrap{position:relative;width:min(86vw,420px)}
+#kiste{width:100%;border-radius:18px;filter:brightness(.55) saturate(.8);transform:scale(.92);transition:all .6s cubic-bezier(.3,1.6,.5,1);animation:wob 1.2s ease-in-out infinite;cursor:pointer}
+#kiste.open{filter:brightness(1.15) saturate(1.2) drop-shadow(0 0 30px #ffd75a);transform:scale(1.05);animation:none}
+#kisteHint{position:absolute;left:0;right:0;bottom:10px;font-weight:800;font-size:22px;color:#ffd75a;text-shadow:0 2px 4px #000;pointer-events:none}
+@keyframes wob{25%{transform:scale(.92) rotate(-2deg)}75%{transform:scale(.92) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
@@ -115,6 +122,7 @@ button:disabled{opacity:.45}
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
+<canvas id="fw" style="position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none"></canvas>
 <canvas id="gl"></canvas>
 
 <div id="ui">
@@ -240,6 +248,7 @@ button:disabled{opacity:.45}
   <div id="win" class="screen">
     <div class="row" id="winRow"></div>
     <h1>Skatten!</h1>
+    <div id="kisteWrap"><img id="kiste" src="img/kiste.webp" alt="Skattekiste"><div id="kisteHint">👆 Trykk på kista!</div></div>
     <p id="winTxt"></p>
     <button id="bAgain">🔁 Spill igjen</button>
     <button id="bHome" class="alt">Til start</button>
@@ -264,7 +273,7 @@ const CHARS = [
   { id: 'sara', name: 'Svarte-Sara', what: 'kokka', say: 'Hehe! Svarte-Sara her! Vil du ha fiskesuppe?', clue: 'Jeg så røde fjær i kjøkkenhagen. Blodnebb er ikke langt unna!', voice: { pitch: 1.1, rate: .95 }, call: 'Svaaarte-Saaara!' },
   { id: 'fillip', name: 'Utkikk-Fillip', what: 'utkikk i masta', say: 'Land i sikte! Å, det var deg. Hei!', clue: 'Fra masta så jeg noe rødt flakse forbi. Fortsett!', voice: { pitch: 1.5, rate: 1.1 }, call: 'Fiiilliiip!' },
   { id: 'svartpote', name: 'Svartpote', what: 'skipskatten', say: 'Mjaaauuu … du har skarpe øyne for en landkrabbe.', clue: 'Jeg jaget Blodnebb i går. Han var sur og sulten.', voice: { pitch: 1.3, rate: .9 }, call: 'Svartpoote! Pus pus!' },
-  { id: 'mango', name: 'Mango', what: 'kapusinerape', say: 'Iiik iik! Mango har funnet gullmynt! Nei, du får den ikke!', clue: 'Blodnebb liker sang. Mango liker gull. Hihi!', voice: { pitch: 1.9, rate: 1.25 }, call: 'Maaangooo!' },
+  { id: 'mango', name: 'Mango', what: 'kapusinerape', say: 'Iiik iik! Mango har funnet gullmynt! Nei, du får den ikke!', clue: 'Blodnebb liker sang. Mango liker gull. Hihi!', music: true, voice: { pitch: 1.9, rate: 1.25 }, call: 'Maaangooo!' },
   { id: 'kare', name: 'Kanon-Kåre', what: 'kanoner', say: 'BOM! Ho ho, du skvatt! Kanon-Kåre her.', clue: 'Jeg hørte Blodnebb synge falskt i natt. Huff.', voice: { pitch: .4, rate: .9 }, call: 'Kanoon-Kååre!' },
   { id: 'blekksprut', name: 'Blekkspruten', what: 'vokter vraket', say: 'Blubb … blubb … hvem forstyrrer vraket mitt?', clue: 'Papegøyen satt på kista mi. Han vil høre en vise!', voice: { pitch: .3, rate: .7 }, call: 'Blekkspruuut!' },
 ];
@@ -337,7 +346,7 @@ function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth
 
 /* ---------- Ekte stemmer: ElevenLabs-opptak i mappen lyd/ (robotstemme bare som reserve) ---------- */
 const CLIPS_FV = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund", "fare_vei_naer", "fare_vei_stopp", "fare_vann_naer", "fare_vann_stopp", "fare_bratt_naer", "fare_bratt_stopp", "fare_annet_naer", "fare_annet_stopp"];
-const CLIPS = [];
+const CLIPS = ["b_alle", "b_bab1", "b_bab2", "b_bak1", "b_bak2", "b_falsk1", "b_falsk2", "b_falsk3", "b_feilB1", "b_feilB2", "b_feilS1", "b_feilS2", "b_fun1", "b_fun2", "b_gjem", "b_horte", "b_igjen", "b_ikke1", "b_ikke2", "b_intro_inne", "b_intro_ute", "b_kald", "b_lav1", "b_lav2", "b_lav3", "b_lav4", "b_mic", "b_naer", "b_ned", "b_ok", "b_opp", "b_rett1", "b_rett2", "b_riktigB", "b_riktigS", "b_rop_blekksprut", "b_rop_fillip", "b_rop_kare", "b_rop_krokhans", "b_rop_mango", "b_rop_sara", "b_rop_svartpote", "b_ros1", "b_ros2", "b_ros3", "b_sang_intro", "b_skatt", "b_start", "b_styr1", "b_styr2", "b_varm", "c_blekksprut", "c_fillip", "c_kare", "c_krokhans", "c_mango", "c_sara", "c_svartpote"];
 const buffers = {}; let clipsLoading = null, curSrc = null;
 function loadClips() {
   if (clipsLoading) return clipsLoading;
@@ -351,6 +360,7 @@ function playClip(key, { pan = 0, vol = 1, talk = false, shout = false, text = '
   const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = vol;
   let n = src.connect(g); if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = pan; n = n.connect(p); }
   n.connect(a.destination); src.start(); curSrc = src;
+  if (bg) { bg.g.gain.value = .04; src.addEventListener('ended', () => { if (bg) bg.g.gain.value = .12; }); }
   if (talk) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); clearInterval(mouthTimer); mouthTimer = setInterval(() => anyaEl.classList.toggle('mouth'), 120); src.onended = stopMouth; }
   return true;
 }
@@ -598,17 +608,17 @@ function addAlbum(id) { const a = album(); a.add(id); store.set('sr-album', [...
 
 /* ---------- Anya: hint, rop og høyre/venstre-trening ---------- */
 const L = {
-  fwd: [['Rett forover, matros! Full fart!', null], ['Rett fram! Hold kursen!', null]], fwdIn: [['Rett fram! Hold kursen!', null]],
-  right: [['Styrbord! Snu deg mot STYRBORD – til høyre!', null], ['Styrbord, landkrabbe! Høyre!', null]],
-  left: [['Babord! Snu deg mot BABORD – til venstre!', null], ['Babord, din sjøpølse! Venstre!', null]],
-  back: [['Bak deg! Snu skuta rundt!', null], ['Feil vei! Helt rundt, matros!', null]],
-  up: [['Opp i masta! Se høyere opp!', null]], down: [['Ned mot dekket! Se lenger ned!', null]],
-  warmer: [['Varmere! Jeg kjenner lukta av gull!', null]], colder: [['Kaldere! Brrr, snu!', null]],
-  near: [['Nå er du nær! Se deg rundt med kikkerten!', null]],
-  wrongR: [['Nei nei! Den ANDRE styrbord, din landkrabbe!', null], ['Neeei! Styrbord er HØYRE!', null]],
-  wrongL: [['Nei nei! Den ANDRE babord! Babord er VENSTRE!', null], ['Arrr, feil vei! BABORD sa jeg!', null]],
-  goodR: [['Arrr, riktig! Det var styrbord!', null]], goodL: [['Arrr, riktig! Det var babord!', null]],
-  fun: [['Skraaa! Blodnebb ser deg! Finn mannskapet!', null], ['Arrr! Hvem er det som tramper på dekket mitt?', null]],
+  fwd: [['Rett forover, matros! Full fart!', 'b_rett1'], ['Rett fram! Hold kursen!', 'b_rett2']], fwdIn: [['Rett fram! Hold kursen!', 'b_rett2']],
+  right: [['Styrbord! Snu deg mot STYRBORD – til høyre!', 'b_styr1'], ['Styrbord, landkrabbe! Høyre!', 'b_styr2']],
+  left: [['Babord! Snu deg mot BABORD – til venstre!', 'b_bab1'], ['Babord, din sjøpølse! Venstre!', 'b_bab2']],
+  back: [['Bak deg! Snu skuta rundt!', 'b_bak1'], ['Feil vei! Helt rundt, matros!', 'b_bak2']],
+  up: [['Opp i masta! Se høyere opp!', 'b_opp']], down: [['Ned mot dekket! Se lenger ned!', 'b_ned']],
+  warmer: [['Varmere! Jeg kjenner lukta av gull!', 'b_varm']], colder: [['Kaldere! Brrr, snu!', 'b_kald']],
+  near: [['Nå er du nær! Se deg rundt med kikkerten!', 'b_naer']],
+  wrongR: [['Nei nei! Den ANDRE styrbord, din landkrabbe!', 'b_feilS1'], ['Neeei! Styrbord er HØYRE!', 'b_feilS2']],
+  wrongL: [['Nei nei! Den ANDRE babord! Babord er VENSTRE!', 'b_feilB1'], ['Arrr, feil vei! BABORD sa jeg!', 'b_feilB2']],
+  goodR: [['Arrr, riktig! Det var styrbord!', 'b_riktigS']], goodL: [['Arrr, riktig! Det var babord!', 'b_riktigB']],
+  fun: [['Skraaa! Blodnebb ser deg! Finn mannskapet!', 'b_fun1'], ['Arrr! Hvem er det som tramper på dekket mitt?', 'b_fun2']],
 };
 function nearestTarget(getDiff) { let best = null; for (const c of chars) { if (c.userData.found) continue; const d = getDiff(c); if (!best || d.score < best.score) best = { c, ...d }; } return best; }
 function feather() { const f = $('feather'); f.style.left = (40 + Math.random() * 40) + 'vw'; f.style.top = (15 + Math.random() * 25) + 'vh'; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
@@ -642,7 +652,7 @@ function anyaTick(now, t) {
 function callFriend(ch, t) {
   if (!ch) return;
   busyUntil = performance.now() + 6000; nextAnya = busyUntil + 1500;
-  anya(`Rop på ${ch.name.split(' ').pop()}! Rop høyt: ${ch.call}`, true); buzz(60);
+  anya(`Rop på ${ch.name.split(' ').pop()}! Rop høyt: ${ch.call}`, true, 'b_rop_' + ch.id); buzz(60);
   calling = { id: ch.id, at: performance.now() + 4800 };
 }
 function friendAnswers(now, t) {
@@ -651,7 +661,7 @@ function friendAnswers(now, t) {
   if (!c || !t) return;
   const heat = Math.max(.25, t.heat), pan = Math.sin(t.diff * DEG);
   SOUND[c.userData.id](.15 + heat * .5, pan);
-  setTimeout(() => say(['Hørte du? Hvor kom lyden fra, matros?', null]), 1600);
+  setTimeout(() => say(['Hørte du? Hvor kom lyden fra, matros?', 'b_horte']), 1600);
 }
 
 /* ---------- Når en venn blir funnet ---------- */
@@ -663,31 +673,87 @@ function onFound(c) {
   busyUntil = performance.now() + 9000; nextAnya = busyUntil + 1500;
   try { speechSynthesis.cancel(); } catch (e) {}
   stopMouth(); $('bubble').textContent = `${ch.name}: «${ch.say} ${ch.clue}»`;
-  speak(ch.say + ' ' + ch.clue, ch.voice);
+  if (!playClip('c_' + u.id)) speak(ch.say + ' ' + ch.clue, ch.voice);
+  if (ch.music) setTimeout(mangoMusic, ((buffers['c_' + u.id]?.duration) || 6) * 1000 + 200);
   buzz([80, 60, 160]);
   setTimeout(() => SOUND[u.id](), (buffers['fant_' + u.id]?.duration || .7) * 1000 + 200);
   if (mode === 'ute') saveHunt();
   setTimeout(() => {
-    if (foundN >= total) { anya('ARRR! Hele mannskapet er funnet! Nå kommer jeg fram …', true); setTimeout(openSong, 3500); }
-    else anya(`Arrr! ${total - foundN} igjen i mannskapet. Let videre!`);
-  }, (ch.say.length + ch.clue.length) * 65 + 1200);
+    if (foundN >= total) { anya('ARRR! Hele mannskapet er funnet! Nå kommer jeg fram!', true, 'b_alle'); setTimeout(openSong, 4000); }
+    else anya(`Arrr! ${total - foundN} igjen i mannskapet. Let videre!`, false, 'b_igjen');
+  }, ((buffers['c_' + u.id]?.duration) || (ch.say.length + ch.clue.length) / 15) * 1000 + 900 + (ch.music ? 8500 : 0));
 }
 function win() {
   $('winRow').innerHTML = chars.map(c => portrait(c.userData.id)).join('') + portrait('anya');
-  const tr = ($('treasure').value || '').trim();
-  $('winTxt').innerHTML = tr ? `Blodnebb skriker: <b>«Skatten ligger ${tr.replace(/[<>&]/g, '')}! Løp!»</b>` : 'Blodnebb skriker: <b>«Skatten er gjemt i nærheten – spør den voksne om siste post!»</b>';
-  show('win'); SOUND.krokhans(); setTimeout(() => speak($('winTxt').textContent, ANYA_VOICE), 400);
+  const tr = ($('treasure').value || '').trim().replace(/[<>&]/g, '');
+  $('winTxt').innerHTML = '';
+  $('kiste').classList.remove('open'); $('kisteHint').style.display = 'block';
+  show('win'); playClip('b_skatt', { vol: 1.2 }) || speak('Se på skjermen!', ANYA_VOICE);
+  $('kiste').onclick = () => {
+    if ($('kiste').classList.contains('open')) return;
+    $('kiste').classList.add('open'); $('kisteHint').style.display = 'none'; buzz([100, 50, 200]);
+    playFx('fx_kiste'); setTimeout(() => playFx('fx_raketter'), 700);
+    startFireworks(12000);
+    $('winTxt').innerHTML = (tr ? `<b>Den ekte skatten ligger ${tr}!</b><br>` : '<b>Den ekte skatten er gjemt i nærheten – spør den voksne!</b><br>') + 'Løp og finn den, matroser! 🏴‍☠️';
+  };
   if (mode === 'ute') store.set('sr-hunt', null);
 }
+/* Bakgrunnsmusikk: begge visene, tilfeldig sang og tilfeldig sted, lavt under jakten */
+const SONGS = ['lyd/visa.mp3', 'lyd/visa_a.mp3'], songBuf = {};
+let bg = null;
+async function songBuffer(u) { if (!songBuf[u]) { const r = await fetch(u); songBuf[u] = await audio().decodeAudioData(await r.arrayBuffer()); } return songBuf[u]; }
+async function bgMusic(on, vol = .12) {
+  try { bg?.src.stop(); } catch (e) {} bg = null;
+  if (!on) return;
+  try {
+    const a = audio(), buf = await songBuffer(rnd(SONGS)), src = a.createBufferSource(), g = a.createGain();
+    src.buffer = buf; g.gain.value = vol; src.connect(g).connect(a.destination);
+    const off = Math.random() * (buf.duration - 20); src.start(0, off); bg = { src, g };
+    src.onended = () => { if (bg?.src === src && mode && song == null) bgMusic(true, vol); };
+  } catch (e) {}
+}
+async function mangoMusic() { // Mango spiller en bit av en tilfeldig vise og danser
+  try {
+    const a = audio(), buf = await songBuffer(rnd(SONGS)), src = a.createBufferSource(), g = a.createGain();
+    src.buffer = buf; g.gain.setValueAtTime(.0, a.currentTime); g.gain.linearRampToValueAtTime(.9, a.currentTime + .3); g.gain.setValueAtTime(.9, a.currentTime + 7); g.gain.linearRampToValueAtTime(0, a.currentTime + 8);
+    if (bg) bg.g.gain.value = 0;
+    src.connect(g).connect(a.destination); src.start(0, 10 + Math.random() * 50, 8.2);
+    src.onended = () => { if (bg) bg.g.gain.value = .12; };
+  } catch (e) {}
+}
+const fxBuf = {};
+async function playFx(k) { try { const a = audio(); if (!fxBuf[k]) { const r = await fetch(`lyd/${k}.mp3`); if (!r.ok) return; fxBuf[k] = await a.decodeAudioData(await r.arrayBuffer()); } const s = a.createBufferSource(), g = a.createGain(); g.gain.value = 1; s.buffer = fxBuf[k]; s.connect(g).connect(a.destination); s.start(); } catch (e) {} }
+let fwRaf = null, fwEnd = 0;
+function startFireworks(ms) {
+  const cv = $('fw'), cx = cv.getContext('2d'); cv.style.display = 'block';
+  const W = cv.width = innerWidth * devicePixelRatio, H = cv.height = innerHeight * devicePixelRatio;
+  const parts = [], rockets = []; fwEnd = performance.now() + ms; let last = performance.now(), nextR = 0;
+  const cols = ['#ffd75a', '#ff4d4d', '#4dd2ff', '#7fff6a', '#ff7af0', '#ffffff', '#ffa62b'];
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (now < fwEnd && now > nextR) { nextR = now + 120 + Math.random() * 250; rockets.push({ x: W * (.1 + Math.random() * .8), y: H, vx: (Math.random() - .5) * W * .1, vy: -H * (.9 + Math.random() * .5), fuse: .7 + Math.random() * .6, c: cols[Math.random() * cols.length | 0] }); }
+    cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.25)'; cx.fillRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
+    for (let i = rockets.length - 1; i >= 0; i--) { const r = rockets[i]; r.x += r.vx * dt; r.y += r.vy * dt; r.vy += H * .6 * dt; r.fuse -= dt;
+      cx.fillStyle = '#fff3c4'; cx.beginPath(); cx.arc(r.x, r.y, 3 * devicePixelRatio, 0, 7); cx.fill();
+      if (r.fuse <= 0) { rockets.splice(i, 1); const n = 70 + Math.random() * 50; for (let k = 0; k < n; k++) { const a = Math.random() * 6.283, sp = (.15 + Math.random() * .25) * H; parts.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1.2 + Math.random() * .8, c: Math.random() < .2 ? '#fff' : r.c }); } } }
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += H * .25 * dt; p.vx *= .985; p.vy *= .985; p.life -= dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; } cx.globalAlpha = Math.min(1, p.life); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, 2.4 * devicePixelRatio, 0, 7); cx.fill(); }
+    cx.globalAlpha = 1;
+    if (now < fwEnd + 2500 || parts.length) fwRaf = requestAnimationFrame(frame); else stopFireworks();
+  }
+  cancelAnimationFrame(fwRaf); fwRaf = requestAnimationFrame(frame);
+}
+function stopFireworks() { cancelAnimationFrame(fwRaf); fwRaf = null; const cv = $('fw'); if (cv) { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; } }
 
 /* ================= INNE: snu deg rundt ================= */
 function startInne() {
   audio(); mode = 'inne'; clearChars(); show('hud'); startCamera();
   $('bRehide').style.display = 'inline-block'; $('arrow').style.display = 'block';
-  anya('Arrr! Jeg er Blodnebb, og jeg har gjemt meg! Mannskapet er spredt rundt deg. Snu deg sakte – styrbord er høyre, babord er venstre!', true);
-  busyUntil = performance.now() + 5000; nextAnya = busyUntil;
+  anya('Arrr! Jeg er Blodnebb, og jeg har gjemt meg! Mannskapet er spredt rundt deg. Snu deg sakte – styrbord er høyre, babord er venstre!', true, 'b_intro_inne');
+  busyUntil = performance.now() + 13000; nextAnya = busyUntil;
   setTimeout(placeInne, 600);
   renderer.setAnimationLoop(renderInne);
+  setTimeout(() => { if (mode === 'inne') bgMusic(true); }, 9000);
 }
 function placeInne() {
   clearChars(); applyOrientation(false);
@@ -1033,7 +1099,7 @@ function startHunt(fromSaved) {
   total = chars.length; foundN = chars.filter(c => c.userData.found).length; updateCount();
   setHeat(1, '✅ Mannskapet er gjemt!'); $('heatFill').style.background = '#3ccf6e';
   setTimeout(() => $('heatFill').style.background = '', 2000);
-  anya('Arrr! Blodnebb her! Mannskapet har gjemt seg ute. Følg pilen og hør på meg!', true);
+  anya('Arrr! Blodnebb her! Mannskapet har gjemt seg ute. Følg pilen og hør på meg!', true, 'b_intro_ute'); setTimeout(() => { if (mode === 'ute') bgMusic(true, .1); }, 8000);
   busyUntil = performance.now() + 6000; nextAnya = busyUntil; lastDist = null;
   renderer.setAnimationLoop(renderUte);
 }
@@ -1077,78 +1143,35 @@ function renderUte() {
 /* ================= SJØRØVERVISA: melodi, tekst, styrke og tonetreff ================= */
 const BPM = 112, BEAT = 60 / BPM;
 // Hver linje: stavelser og MIDI-toner (én tone per stavelse). Siste stavelse varer 2 slag, så 1 slag pause.
-const SONG = [
-  ['Vi sei-lte fra en pal-me-strand', [67, 72, 72, 74, 76, 74, 72, 71], 48],
-  ['med kart og kik-kert, sverd i hand.', [67, 71, 71, 72, 74, 72, 71, 67], 43],
-  ['Så kom en storm så svart og stor –', [67, 72, 72, 74, 76, 77, 76, 74], 41],
-  ['og Blod-nebb fløy fra ski-pets bord!', [72, 71, 69, 67, 69, 71, 74, 72], 48],
-  ['Jo, ho, hoi og hiv og hei,', [72, 74, 76, 72, 74, 76, 79], 48],
-  ['Blod-nebb, Blod-nebb, hør på meg!', [79, 77, 76, 74, 76, 74, 72], 43],
-  ['Gull og per-ler, kis-te og skatt –', [72, 72, 74, 74, 76, 76, 74, 74], 41],
-  ['vis oss vei-en, vi gra-ver i natt!', [77, 76, 74, 72, 74, 76, 74, 71, 72], 48],
-  ['Vi let-te un-der hver en stein,', [67, 72, 72, 74, 76, 74, 72, 71], 48],
-  ['i hver en busk og hver en grein.', [67, 71, 71, 72, 74, 72, 71, 67], 43],
-  ['Nå står he-le mann-skap-et her –', [67, 72, 72, 74, 76, 77, 76, 74], 41],
-  ['så Blod-nebb, vis oss hvor den er!', [72, 71, 69, 67, 69, 71, 74, 72], 48],
-  ['Jo, ho, hoi og hiv og hei,', [72, 74, 76, 72, 74, 76, 79], 48],
-  ['Blod-nebb, Blod-nebb, hør på meg!', [79, 77, 76, 74, 76, 74, 72], 43],
-  ['Gull og per-ler, kis-te og skatt –', [72, 72, 74, 74, 76, 76, 74, 74], 41],
-  ['vis oss vei-en, vi gra-ver i natt!', [77, 76, 74, 72, 74, 76, 74, 71, 72], 48],
-];
-const sylls = txt => txt.split(' ').filter(w => w !== '–').flatMap((w, wi) => w.split('-').map((p, pi, arr) => ({ p, end: pi === arr.length - 1 })));
-const LEVELCFG = { 3: { tol: 2.6, need: .4 }, 5: { tol: 1.9, need: .5 }, 7: { tol: 1.3, need: .6 } };
-const SCOLD_LOW = ['Hææ? Jeg hører ingenting!', 'Høyere, landkrabber!', 'Er dere mus eller sjørøvere?!', 'SYNG SÅ DET RISTER I MASTA!'];
-const SCOLD_OFF = ['Au, mine ører! Vil du ha gull, må du synge FINT!', 'Falskt! Det låter som en sjøsyk måke!', 'Treff tonene, matros! Ellers får du ikke en eneste gullmynt!'];
-const PRAISE = ['Arrr! Nå snakker vi!', 'Vakkert! Mer!', 'Skraaa! Blodnebb danser!'];
-let notes = [], song = null, mic = null, micAn = null, micBuf = null, tries = 0;
-(function buildNotes() {
-  let t = 2 * BEAT * 2; // nedtelling: 4 slag
-  SONG.forEach(([txt, mid, root], li) => {
-    const syl = sylls(txt);
-    if (syl.length !== mid.length) console.warn('SONG mismatch', li, syl.length, mid.length);
-    syl.forEach((sy, i) => { const d = i === syl.length - 1 ? 2 : 1; notes.push({ li, i, sy: sy.p, m: mid[i], t, d: d * BEAT, root }); t += d * BEAT; });
-    t += BEAT;
-  });
-  notes.end = t + BEAT;
-})();
+const LYR = [{"text": "Vi sei-lte fra en pal-me-strand", "w": [[10.6, 10.76], [10.86, 11.8], [11.92, 12.7], [12.8, 12.98], [13.06, 14.54]], "heard": "Vi seilte fra en palmestrand"}, {"text": "med kart og kik-kert, sverd i hand.", "w": [[14.96, 15.16], [15.24, 15.8], [15.88, 16.24], [16.34, 17.26], [17.38, 18.0], [18.06, 18.44], [18.54, 18.92]], "heard": "med kart og kikkert, sverd i hand."}, {"text": "Så kom en storm så svart og stor –", "w": [[19.32, 19.5], [19.6, 20.08], [20.22, 20.52], [20.64, 21.42], [21.52, 21.68], [21.76, 22.36], [22.42, 22.72], [22.82, 23.32]], "heard": "Så kom en storm så svart og stor"}, {"text": "og Blod-nebb fløy fra ski-pets bord!", "w": [[23.76, 23.9], [23.96, 24.98], [25.04, 25.52], [25.6, 26.04], [26.1, 27.18], [27.24, 27.8]], "heard": "og blodnepp fløy fra skipets bord."}, {"text": "Jo, ho, hoi og hiv og hei,", "w": [[28.36, 28.76], [29.16, 29.36], [29.42, 29.7], [29.8, 29.94], [30.0, 30.28], [30.34, 30.46], [30.54, 31.06]], "heard": "Jo hå hoi og hiv og hei."}, {"text": "Blod-nebb, Blod-nebb, hør på meg!", "w": [[31.6, 32.62], [32.68, 33.22], [33.24, 33.46], [33.54, 33.74], [33.82, 34.32]], "heard": "Blodnepp, blodnepp, hør på meg."}, {"text": "Gull og per-ler, kis-te og skatt –", "w": [[34.9, 35.7], [35.76, 35.92], [36.0, 36.9], [37.02, 37.84], [37.94, 38.04], [38.12, 38.6]], "heard": "Gull og perler, kiste og skatt."}, {"text": "vis oss vei-en, vi gra-ver i natt!", "w": [[39.28, 39.78], [39.94, 40.3], [40.36, 41.08], [41.18, 41.34], [41.42, 42.28], [42.34, 42.44], [42.54, 43.04]], "heard": "Vis oss veien, vi graver i natt."}, {"text": "Vi let-te un-der hver en stein,", "w": [[44.46, 44.62], [44.72, 45.72], [45.92, 46.84], [46.9, 47.46], [47.54, 47.82], [47.96, 48.42]], "heard": "Vi lette under hver en stein,"}, {"text": "i hver en busk og hver en grein.", "w": [[48.88, 49.02], [49.08, 49.64], [49.72, 50.08], [50.18, 50.72], [50.8, 51.16], [51.24, 51.8], [51.88, 52.24], [52.32, 52.78]], "heard": "i hver en busk og hver en grein."}, {"text": "Nå står he-le mann-skap-et her –", "w": [[53.16, 53.32], [53.42, 53.94], [54.02, 54.44], [54.54, 55.56], [55.64, 56.08]], "heard": "Nå står hele mannskapet her,"}, {"text": "så Blod-nebb, vis oss hvor den er!", "w": [[56.42, 56.62], [56.68, 57.72], [57.82, 58.34], [58.48, 58.84], [58.9, 59.4], [59.46, 59.96], [60.08, 60.52]], "heard": "så blodnepp vis oss hvor den er."}, {"text": "Jo, ho, hoi og hiv og hei,", "w": [[62.22, 62.7], [63.0, 63.18], [63.24, 63.54], [63.62, 63.76], [63.84, 64.1], [64.16, 64.3], [64.36, 64.88]], "heard": "Jo hå hoi og hiv og hei."}, {"text": "Blod-nebb, Blod-nebb, hør på meg!", "w": [[65.42, 66.46], [66.52, 67.06], [67.08, 67.26], [67.36, 67.56], [67.66, 68.28]], "heard": "Blodnepp, blodnepp hør på meg."}, {"text": "Gull og per-ler, kis-te og skatt –", "w": [[68.72, 69.52], [69.58, 69.74], [69.82, 70.72], [70.88, 71.68], [71.74, 71.86], [71.94, 72.4]], "heard": "Gull og perler, kiste og skatt."}, {"text": "vis oss vei-en, vi gra-ver i natt!", "w": [[73.1, 73.6], [73.72, 74.12], [74.2, 74.9], [75.0, 75.16], [75.24, 76.08], [76.16, 76.26], [76.34, 76.78]], "heard": "Vis oss veien, vi graver i natt."}];
+const PITCH = {"t0": 10.0, "fps": 20, "p": ".....................:::::::;::::::::::9::::::::::::::::......................::::99::::::::::?::::=AAAA::......................66==66666:;:9::::66668==========?????>====<5<<<<<<<<<<<<<<585555::::::::::::::::::::..:5::::::::::::::<<<<5<<==========<<<<<;:9:<5::::::::::::5...................................................;@??????????<<<<<<555559::::::::::::::::::.....................................................555555555555555.................................................5555555555555555...................................5555555555..........................5555555555555555565...................................................................5555555566555555...5555555555565555555566.....................................................................::::::555555............................6655555555............................................565555555557...................................................5555555@AAAAABBBBBBBBBBBBBBBDDDD>=575555555555@?????>>>5...........................:::9:::555566775575577597555?655>?6665=55...................................................555555555556.......................................................55555555555.......................................................................5555555555555555.......................................................6=====<<<<<5::::66665567555555::5555.55555555"};
+const SONG = LYR.map(l => [l.text]);
+const SONG_END = 80;
+const LEVELCFG = { 3: { tol: 2.6, need: .35 }, 5: { tol: 1.9, need: .45 }, 7: { tol: 1.3, need: .55 } };
+const SCOLD_LOW = [['Hææ? Jeg hører ingenting!', 'b_lav1'], ['Høyere, landkrabber!', 'b_lav2'], ['Er dere mus eller sjørøvere?!', 'b_lav3'], ['SYNG SÅ DET RISTER I MASTA!', 'b_lav4']];
+const SCOLD_OFF = [['Au, mine ører! Vil du ha gull, må du synge FINT!', 'b_falsk1'], ['Falskt! Det låter som en sjøsyk måke!', 'b_falsk2'], ['Treff tonene, matros! Ellers får du ikke en eneste gullmynt!', 'b_falsk3']];
+const PRAISE = [['Arrr! Nå snakker vi!', 'b_ros1'], ['Vakkert! Mer!', 'b_ros2'], ['Skraaa! Blodnebb danser!', 'b_ros3']];
+let song = null, mic = null, micAn = null, micBuf = null, tries = 0, visaBuf = null;
+const SING_TIME = LYR.reduce((s, l) => s + (l.w[l.w.length - 1][1] - l.w[0][0]), 0);
+function lineAt(t) { // gir [linje, ord] for tiden t, ord = -1 i pausen før linja
+  for (let li = 0; li < LYR.length; li++) {
+    const w = LYR[li].w, end = w[w.length - 1][1] + .35;
+    if (t < w[0][0] - .6) return [li, -1, false];
+    if (t <= end) { let wi = 0; while (wi < w.length - 1 && t >= w[wi + 1][0]) wi++; return [li, wi, t >= w[0][0] - .1]; }
+  }
+  return [LYR.length - 1, 99, false];
+}
+function expMidi(t) { const i = Math.round((t - PITCH.t0) * PITCH.fps), c = PITCH.p[i]; return !c || c === '.' ? 0 : c.charCodeAt(0) - 48 + 40; }
 function lineHTML(li) {
   if (li == null || !SONG[li]) return '';
-  let i = 0; return SONG[li][0].split(' ').map(w => w === '–' ? '–' : '<span>' + w.split('-').map(p => `<span class="sy" data-i="${i++}">${p}</span>`).join('') + '</span>').join(' ');
+  let i = 0; return SONG[li][0].split(' ').map(w => w === '–' ? '–' : `<span class="sy" data-i="${i++}">${w.replace(/-/g, '')}</span>`).join(' ');
 }
 let shownLine = -2;
-function showLine(li, syl = -1) {
+function showLine(li, wi = -1) {
   if (li !== shownLine) { shownLine = li; $('lyrNow').innerHTML = lineHTML(li); $('lyrNext').textContent = SONG[li + 1] ? SONG[li + 1][0].replace(/-/g, '') : '🏴‍☠️ Slutt!'; }
-  $('lyrNow').querySelectorAll('.sy').forEach(e => { const k = +e.dataset.i; e.classList.toggle('on', k === syl); e.classList.toggle('done', k < syl); });
+  $('lyrNow').querySelectorAll('.sy').forEach(e => { const k = +e.dataset.i; e.classList.toggle('on', k === wi); e.classList.toggle('done', k < wi); });
 }
-const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-function tone(type, f, t, d, v, filt = 2500) {
-  const a = audio(), o = a.createOscillator(), g = a.createGain(), fl = a.createBiquadFilter();
-  o.type = type; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = filt;
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.setValueAtTime(v, t + d * .75); g.gain.exponentialRampToValueAtTime(.001, t + d);
-  o.connect(fl).connect(g).connect(song.out); o.start(t); o.stop(t + d + .05);
-}
-function drum(t, low = true) {
-  const a = audio(), b = a.createBuffer(1, a.sampleRate * .15, a.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
-  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = low ? 'lowpass' : 'highpass'; f.frequency.value = low ? 180 : 3000; g.gain.value = low ? .9 : .25;
-  s.connect(f).connect(g).connect(song.out); s.start(t);
-}
-function scheduleMusic(t0) {
-  // nedtelling: 4 trommeslag
-  for (let i = 0; i < 4; i++) drum(t0 + i * BEAT, true);
-  notes.forEach(n => {
-    const t = t0 + n.t;
-    tone('square', mtof(n.m), t, n.d * .95, .16, 2200);        // melodien – tydelig, så barna hører tonen
-    tone('triangle', mtof(n.m), t, n.d * .95, .22, 3500);
-  });
-  // akkompagnement: bass og trekkspill-akkord på hvert slag, tromme
-  for (let b = 4; b * BEAT < notes.end; b++) {
-    const t = b * BEAT, cur = notes.filter(n => n.t <= t + .01).pop() || notes[0], r = cur.root;
-    tone('sawtooth', mtof(r - 12 + (b % 2 ? 7 : 0)), t0 + t, BEAT * .9, .13, 600);
-    if (b % 2 === 0) [0, 4, 7].forEach(iv => tone('sawtooth', mtof(r + 12 + iv + (r === 43 ? 0 : 0)), t0 + t + BEAT * .5, BEAT * .45, .035, 1500));
-    drum(t0 + t, b % 2 === 0); 
-  }
-}
+async function loadVisa() { if (visaBuf) return visaBuf; const r = await fetch('lyd/visa.mp3'); visaBuf = await audio().decodeAudioData(await r.arrayBuffer()); return visaBuf; }
 function pitchOf(buf, sr) { // autokorrelasjon, gir Hz eller -1
   let n = buf.length, rms = 0; for (let i = 0; i < n; i++) rms += buf[i] * buf[i]; rms = Math.sqrt(rms / n);
   if (rms < .01) return [-1, rms];
@@ -1159,36 +1182,38 @@ function pitchOf(buf, sr) { // autokorrelasjon, gir Hz eller -1
   return [sr / best, rms];
 }
 async function openSong() {
+  bgMusic(false);
   renderer.setAnimationLoop(null); stopCamera();
   $('bn').src = `img/blodnebb_${BNV()}.webp`; shownLine = -2; showLine(0); $('bSing').textContent = tries ? '🎤 Syng igjen!' : '🎤 Syng!';
   $('bSing').style.display = 'inline-block'; $('bSkip').style.display = tries >= 2 ? 'inline-block' : 'none';
   setBar('mLoud', 0); setBar('mPitch', 0); setBar('mMood', 0); $('note').textContent = '';
   show('sang'); $('bn').className = 'dance';
-  sBub('Skraaa! Der er dere endelig! Jeg viser dere skatten … men FØRST må dere synge visa mi! Vil du ha gull, må du synge fint!', true);
+  sBub('Skraaa! Der er dere endelig! Jeg viser dere skatten … men FØRST må dere synge visa mi! Vil du ha gull, må du synge fint!', true, false, 'b_sang_intro'); loadVisa().catch(() => {});
 }
 function setBar(id, f) { $(id).firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; }
-function sBub(text, talk = false, mad = false) {
+function sBub(text, talk = false, mad = false, key = null) {
+  if (Array.isArray(text)) [text, key] = text;
   $('sBubble').textContent = text; $('sBubble').classList.toggle('mad', mad);
-  if (talk) speak(text, mad ? { pitch: .9, rate: 1.15 } : ANYA_VOICE);
+  if (talk && !(key && playClip(key, { vol: 1.3 }))) speak(text, mad ? { pitch: .9, rate: 1.15 } : ANYA_VOICE);
 }
 async function startSing() {
   $('bSing').style.display = 'none'; audio();
   try { speechSynthesis.cancel(); } catch (e) {}
   if (!mic) {
     try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } // uten ekkofjerning: Android bytter ellers til «samtalemodus» og demper høyttaleren
-    catch (e) { sBub('Jeg får ikke høre dere! Tillat mikrofonen i nettleseren, og trykk Syng igjen.', true, true); $('bSing').style.display = 'inline-block'; return; }
+    catch (e) { sBub('Jeg får ikke høre dere! Tillat mikrofonen i nettleseren, og trykk Syng igjen.', true, true, 'b_mic'); $('bSing').style.display = 'inline-block'; return; }
     const src = ac.createMediaStreamSource(mic); micAn = ac.createAnalyser(); micAn.fftSize = 2048; src.connect(micAn); micBuf = new Float32Array(micAn.fftSize);
   }
   try { await ac.resume(); } catch (e) {}
   const lv = LEVELCFG[LEVEL()] || LEVELCFG[3];
   song = { t0: ac.currentTime + .3, out: ac.createGain(), lv, good: 0, total: 0, quiet: 0, off: 0, lowN: 0, offN: 0, lastScold: 0, floor: .012, li: -1, ni: -1, mood: 0 };
-  song.out.gain.value = 1.6;
+  song.out.gain.value = 1.0;
   const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6;
   song.out.connect(comp).connect(ac.destination);
   // Spill også gjennom et vanlig lydelement, så mobilen bruker høyttaleren for musikk
   try { const md = ac.createMediaStreamDestination(); comp.connect(md); let el = $('songAudio'); if (!el) { el = document.createElement('audio'); el.id = 'songAudio'; el.setAttribute('playsinline', ''); document.body.appendChild(el); } el.srcObject = md.stream; el.volume = 1; song.md = el; el.play().then(() => { try { comp.disconnect(ac.destination); } catch (e) {} }).catch(() => {}); } catch (e) {}
-  scheduleMusic(song.t0);
-  sBub('Én, to, tre, fire – SYNG!');
+  try { const src = ac.createBufferSource(); src.buffer = await loadVisa(); src.connect(song.out); src.start(song.t0); song.src = src; } catch (e) { sBub('Fant ikke musikken – sjekk nettet og prøv igjen.'); }
+  sBub('Hør på koret – og syng med!');
   $('bn').className = '';
   requestAnimationFrame(songTick);
 }
@@ -1197,43 +1222,46 @@ function songTick() {
   const t = ac.currentTime - song.t0, now = performance.now();
   micAn.getFloatTimeDomainData(micBuf);
   const [f, rms] = pitchOf(micBuf, ac.sampleRate);
-  if (t < 4 * BEAT) { song.floor = Math.min(.03, Math.max(.008, song.floor * .9 + rms * .1)); requestAnimationFrame(songTick); return; }
-  const loudLvl = Math.min(1, rms / .12);
-  setBar('mLoud', loudLvl);
-  const n = notes.find(x => t >= x.t && t < x.t + x.d);
-  if (n) showLine(n.li, n.i); else { const nx = notes.find(x => x.t > t); if (nx) showLine(nx.li, -1); }
+  const firstT = LYR[0].w[0][0];
+  if (t < firstT - .3) { // forspill: mål hvor mye musikk mikrofonen hører
+    if (t > .5) song.floor = Math.min(.08, Math.max(.008, song.floor * .9 + rms * .1));
+    showLine(0, -1); if (!song.counted && t > firstT - 2.2) { song.counted = true; playClip('b_start', { vol: 1.2 }); sBub('Én, to, tre, fire – SYNG!'); }
+    requestAnimationFrame(songTick); return;
+  }
+  setBar('mLoud', Math.min(1, rms / Math.max(.1, song.floor * 4)));
+  const [li, wi, singing] = lineAt(t);
+  showLine(li, wi);
   const dt = 1 / 60;
-  if (n) {
-    song.total += dt;
-    const loud = rms > Math.max(.05, song.floor * 2.2);
-    let hit = false, dev = 9;
-    if (loud && f > 0) { const m = 69 + 12 * Math.log2(f / 440); dev = Math.abs(((m - n.m) % 12 + 18) % 12 - 6); hit = dev <= song.lv.tol; }
+  if (singing) {
+    const loud = rms > Math.max(.04, song.floor * 1.8);
+    const em = expMidi(t); let hit = false, dev = 9;
+    if (loud && f > 0) { const m = 69 + 12 * Math.log2(f / 440); if (em) { dev = Math.abs(((m - em) % 12 + 18) % 12 - 6); hit = dev <= song.lv.tol; } else { dev = 0; hit = true; } }
     setBar('mPitch', loud && f > 0 ? Math.max(0, 1 - dev / 6) : 0);
     if (loud && hit) { song.good += dt; song.quiet = 0; song.off = 0; }
     else if (loud) { song.good += dt * .25; song.off += dt; song.quiet = 0; }
     else { song.quiet += dt; }
-    song.mood = song.good / Math.max(1, notes.reduce((s, x) => s + x.d, 0) * song.lv.need);
+    song.mood = song.good / Math.max(1, SING_TIME * song.lv.need);
     setBar('mMood', song.mood);
     $('bn').style.transform = `scale(${.85 + Math.min(1, song.mood) * .35})`;
-    if (now - song.lastScold > 3800) {
+    if (now - song.lastScold > 4200) {
       if (song.quiet > 2) { sBub(SCOLD_LOW[Math.min(song.lowN++, SCOLD_LOW.length - 1)], true, true); $('bn').className = 'angry'; song.lastScold = now; song.quiet = 0; }
       else if (song.off > 2.5) { sBub(SCOLD_OFF[song.offN++ % SCOLD_OFF.length], true, true); $('bn').className = 'angry'; song.lastScold = now; song.off = 0; }
-      else if (loud && hit && now - song.lastScold > 9000) { sBub(rnd(PRAISE)); $('bn').className = 'dance'; song.lastScold = now; }
+      else if (loud && hit && now - song.lastScold > 10000) { sBub(rnd(PRAISE), true); $('bn').className = 'dance'; song.lastScold = now; }
     }
     if (now - song.lastScold > 2500 && $('bn').className === 'angry') $('bn').className = '';
   }
-  if (t > notes.end) { endSong(); return; }
+  if (t > SONG_END) { endSong(); return; }
   requestAnimationFrame(songTick);
 }
 function endSong() {
-  const ok = song.mood >= 1; try { song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; tries++;
+  const ok = song.mood >= 1; try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; tries++;
   
-  if (ok) { $('bn').className = 'dance'; sBub('ARRR! Det var den vakreste visa jeg har hørt! Dere har fortjent skatten!', true); setTimeout(win, 4500); }
-  else { $('bn').className = 'angry'; sBub(tries >= 2 ? 'Fortsatt for lavt og falskt! Én gang til – eller la den voksne hjelpe.' : 'Neeei! Det var ikke bra nok! Én gang til, og nå SKIKKELIG høyt og fint!', true, true); $('bSing').textContent = '🎤 Syng igjen!'; $('bSing').style.display = 'inline-block'; if (tries >= 2) $('bSkip').style.display = 'inline-block'; }
+  if (ok) { $('bn').className = 'dance'; sBub('ARRR! Det var den vakreste visa jeg har hørt! Dere har fortjent skatten!', true, false, 'b_ok'); setTimeout(win, 5500); }
+  else { $('bn').className = 'angry'; sBub(tries >= 2 ? ['Fortsatt for lavt og falskt! Én gang til – eller la den voksne hjelpe.', 'b_ikke2'] : ['Neeei! Det var ikke bra nok! Én gang til, og nå SKIKKELIG høyt og fint!', 'b_ikke1'], true, true); $('bSing').textContent = '🎤 Syng igjen!'; $('bSing').style.display = 'inline-block'; if (tries >= 2) $('bSkip').style.display = 'inline-block'; }
 }
 $('bSing').onclick = startSing;
 if (location.hash === '#sang') setTimeout(() => { mode = 'inne'; openSong(); }, 300); // test: hopp rett til visa
-$('bSkip').onclick = () => { if (song) { try { song.out.disconnect(); } catch (e) {} song = null; } win(); };
+$('bSkip').onclick = () => { if (song) { try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; } win(); };
 
 /* ---------- Album ---------- */
 function openAlbum() {
@@ -1244,7 +1272,7 @@ function openAlbum() {
 }
 
 /* ---------- Knapper ---------- */
-function toStart() { if (song) { try { song.out.disconnect(); } catch (e) {} song = null; } tries = 0; $('bSing').textContent = '🎤 Syng!'; $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+function toStart() { bgMusic(false); if (song) { try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; } stopFireworks(); tries = 0; $('bSing').textContent = '🎤 Syng!'; $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
 $('bInne').onclick = () => { speak(' '); loadClips(); startInne(); };
 $('bUte').onclick = () => { speak(' '); loadClips(); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
@@ -1259,7 +1287,7 @@ $('bHelpBack').onclick = () => show('start');
 $('bQuit').onclick = () => { if (mode === 'ute') saveHunt(); toStart(); };
 $('bHome').onclick = toStart;
 $('bAgain').onclick = () => { if (mode === 'ute') { toStart(); openUte(); } else startInne(); };
-$('bRehide').onclick = () => { if (mode === 'inne') { anya('Mannskapet gjemmer seg på nytt! Lukk øynene og tell til tre!', true); busyUntil = performance.now() + 4500; setTimeout(placeInne, 400); } };
+$('bRehide').onclick = () => { if (mode === 'inne') { anya('Mannskapet gjemmer seg på nytt! Lukk øynene og tell til tre!', true, 'b_gjem'); busyUntil = performance.now() + 4500; setTimeout(placeInne, 400); } };
 $('bShout').onclick = () => {
   if (!mode || foundN >= total) return;
   const c = chars.find(x => !x.userData.found); if (!c) return;
