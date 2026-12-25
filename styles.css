@@ -273,15 +273,10 @@ footer .copy { width: 100%; margin: 0; font-size: .8rem; opacity: .75; }
 }
 @media (max-width: 380px) { header.nav .logo span { display: none; } }
 
-/* Egne prosjekter: korte kort på én rad, lange kort (med episodefliser) ved siden av hverandre */
-@media (min-width: 1000px) {
-  .projects { grid-template-columns: repeat(6, 1fr); }
-  .project.kort { grid-column: span 2; }
-  .project.lang { grid-column: span 3; }
-}
-@media (min-width: 641px) and (max-width: 999px) {
+/* Egne prosjekter: to kort på hver rad. Står et kort kort alene til slutt (ulikt antall korte kort), fyller det hele raden */
+@media (min-width: 641px) {
   .projects { grid-template-columns: repeat(2, 1fr); }
-  .project.kort:nth-child(3) { grid-column: span 2; }
+  .project.kort:nth-child(odd):not(:has(+ .project.kort)) { grid-column: 1 / -1; }
 }
 
 /* Rotløs: bredt kort under arbeid, med banner over ikonet */
