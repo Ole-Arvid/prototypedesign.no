@@ -45,3 +45,12 @@ Bestemt av Ole-Arvid 24.12.2026 (CL-24.12.26-03 og CL-24.12.26-06).
 - **Ingen kartbiter i repoet.** Kjentmann henter kartbitene rett fra Kartverket, også ved nedlasting. `kjentmann/fliser/` skal bare inneholde `LES-MEG.txt`. Nye turer får `"fliser": "kartverket"` i `kjentmann/turer/index.json`. `hent_fliser.py` kjøres ikke med `--hent`.
 - **Lyd til Kjentmann er MP3, mono, 64 kbit/s.** `lag_lyd.py` bestiller `mp3_44100_64`. Lyd i annen kvalitet kodes om av master før publisering.
 - **GitHub tillater 1 GB for det publiserte nettstedet.** Master måler størrelsen før hver publisering som legger til lyd, film eller bilder.
+
+## Q: versjonsnummer
+
+Bestilt av Ole-Arvid 25.12.2026 kl. 12:21: Q skal ha versjonsnummer på nettsiden, og det skal holdes oppdatert. Løsningen under er masters.
+
+- **Versjonen står ett sted: `q/versjon.json`** (versjon, versjonskode, dato og størrelse).
+- Tallet vises på Q-siden (under knappen øverst og ved kjøpsknappen) og på Q-kortet på forsiden. Elementene er merket `data-q-versjon`, `data-q-dato` og `data-q-storrelse`. Ta med merkene i egne kildefiler, så de ikke forsvinner ved neste levering.
+- **Master bytter tallet**, i fila og i alle merkene samtidig, når en ny versjon er levert og appfila på Ko-fi er byttet. Nettsiden viser versjonen som ligger på Ko-fi, ikke den nyeste i Q-chatten.
+- **En leveranse av ny versjon** har appfila i `til-ko-fi\`, og forespørselen oppgir versjon, versjonskode og hva som skal endres i teksten på siden. Master kontrollerer tallene mot appfila før publisering.
