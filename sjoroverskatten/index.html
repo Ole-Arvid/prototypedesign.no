@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Sjørøverskatten</title>
+<meta name="description" content="Skattejakt for barn fra 5 år: finn mannskapet gjennom mobilkameraet, syng for papegøyen Blodnebb og få skatten.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sjørøverskatten">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#b0302a;--ink:#2a1a10;--green:#c8962e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d0a1a;font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#cam,#gl{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#cam{display:none}
+#ui{position:fixed;inset:0;z-index:5;pointer-events:none}
+button{font:800 19px 'Baloo 2',system-ui,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:52px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #6e1a16;pointer-events:auto;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #6e1a16}
+button.alt{background:#fff;color:var(--ink);box-shadow:0 5px 0 #d9b3c8}
+button.green{background:#2e7d5b;box-shadow:0 5px 0 #1a4a35}
+button:disabled{opacity:.45}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;pointer-events:auto;overflow-y:auto;overflow-x:hidden;background:radial-gradient(circle at 50% 25%,#f3e2bd 0,#d9b77c 45%,#8a5a2b 100%)}
+.screen.on{display:flex}
+.instbox{max-width:30em;border:3px solid var(--pink)}.instbox p{font-size:16px!important;margin:8px 0!important}.instbox .irow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0}.instbox button{font-size:17px;min-height:46px;padding:8px 18px}.instbox ol{margin:6px 0;padding-left:22px;font-size:16px;font-weight:500}.instbox li{margin:4px 0}
+.screen.top{justify-content:flex-start}
+#start{justify-content:flex-start}#start>h1{margin-top:auto}#start>#kaffe{margin-bottom:auto}
+.screen h1{font-family:"Pirata One","Baloo 2",serif;font-weight:400;font-size:50px;line-height:1;margin:0;color:#fff7e0;text-shadow:0 4px 0 #6e1a16,0 0 12px rgba(0,0,0,.5)}
+.screen p{max-width:30em;margin:0;font-size:17px;font-weight:500}
+.small{font-size:14px!important;opacity:.85}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.row svg,.row img.pt{width:50px;height:50px;object-fit:contain}
+.card{background:rgba(255,255,255,.93);border-radius:20px;padding:6px 16px 14px;max-width:34em;width:100%;text-align:left}
+.card h2{font-size:20px;margin:12px 0 2px;color:#8a2a20}.card p{font-size:16px;margin:0}
+.list{display:grid;gap:8px;width:100%;max-width:30em}
+.item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.93);border-radius:18px;padding:6px 10px;text-align:left}
+.item svg,.item img.pt{width:52px;height:52px;flex:none;object-fit:contain}
+.item b{font-size:19px}.item span{display:block;font-size:14px}
+.item button{font-size:15px;padding:6px 12px;min-height:44px}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:30em}
+.album div{background:rgba(255,255,255,.93);border-radius:18px;padding:6px;text-align:center;font-weight:800}
+.album svg,.album img.pt{width:100%;height:92px;object-fit:contain}
+.album .no svg,.album .no img.pt{filter:grayscale(1) brightness(.15);opacity:.6}
+.album span{display:block;font-size:13px;font-weight:500}
+#hud{position:absolute;inset:0;display:none}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:rgba(255,255,255,.93);border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px}
+#bubble{position:absolute;left:124px;right:12px;bottom:146px;background:#fff7e0;border:3px solid #8a2a20;border-radius:20px;padding:8px 14px;font-size:21px;font-weight:800;line-height:1.2;min-height:48px}
+#bubble::after{content:"";position:absolute;left:-14px;bottom:14px;border:8px solid transparent;border-right:10px solid #8a2a20}
+#anya{position:absolute;left:4px;bottom:120px;width:116px;height:130px;object-fit:contain;object-position:bottom;transform-origin:30% 100%;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,220,150,.7));transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+#anya.talk{animation:tilt .5s ease-in-out infinite;transform:scale(1.35)}
+#anya.shout{transform:scale(1.7)}
+#feather{position:absolute;width:60px;height:60px;pointer-events:none;display:none;font-size:46px}
+#feather.on{display:block;animation:fly 1.6s ease-in forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(-60vw,30vh) rotate(-260deg);opacity:0}}
+#anya .body{animation:bob 2.4s ease-in-out infinite;transform-origin:60px 140px}
+#anya .head{transform-origin:60px 70px;transition:transform .2s}
+#anya.talk .head{animation:tilt .9s ease-in-out infinite}
+#anya .jaw{transform-origin:60px 70px;transition:transform .08s}
+#anya.mouth .jaw{transform:translateY(6px) rotate(8deg)}
+#anya .wingL{transform-origin:40px 92px}#anya .wingR{transform-origin:80px 92px}
+#anya.shout .wingL{animation:flapL .3s ease-in-out infinite}#anya.shout .wingR{animation:flapR .3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes tilt{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes flapL{50%{transform:rotate(-35deg)}}@keyframes flapR{50%{transform:rotate(35deg)}}
+#arrow{position:absolute;left:50%;top:38%;width:110px;height:110px;margin:-55px 0 0 -55px;transition:transform .25s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+#heat{position:absolute;left:14px;right:14px;bottom:82px;height:34px;border-radius:999px;background:rgba(255,255,255,.88);overflow:hidden}
+#heatFill{height:100%;width:0;background:linear-gradient(90deg,#4a90b8,#e8b33a,#c8302a);transition:width .3s}
+#heatTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#bubble.alarm{border-color:#e02020;background:#fff0f0;color:#b00000;font-size:24px}
+#bubble.alarm::after{border-right-color:#e02020}
+#sat{display:none}
+.sat-ok{background:#3ccf6e!important;color:#fff}.sat-mid{background:#ffc93c!important;color:#3a1030}.sat-bad{background:#e02020!important;color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tools button,.tools select{font:800 15px 'Baloo 2',system-ui,sans-serif;padding:6px 12px;min-height:44px}
+.tools select{border-radius:999px;border:2px solid #d9b3c8;background:#fff;pointer-events:auto}
+.pin{background:none;border:0}.pin svg{width:36px;height:44px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+#setupMap{height:320px;border-radius:14px;margin:8px 0;z-index:0}
+#map{position:absolute;top:64px;right:10px;width:120px;height:120px;border-radius:14px;background:rgba(255,255,255,.88);border:2px solid #fff;display:none}
+#heat.out #heatFill{background:#e02020}
+#bottom{position:absolute;bottom:14px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#bottom button{min-height:48px;padding:8px 16px;font-size:17px}
+#sang{background:radial-gradient(circle at 50% 30%,#2b3a4a 0,#141c26 60%,#07090d 100%);color:#fff7e0;justify-content:flex-start;padding-top:14px}
+#sang h1{font-size:36px}
+#bn{width:min(50vw,240px);height:min(50vw,240px);flex:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#bn.dance{animation:dance .6s ease-in-out infinite}
+#bn.angry{animation:shake .25s linear infinite}
+@keyframes dance{25%{transform:rotate(-8deg) translateY(-6px)}75%{transform:rotate(8deg) translateY(-6px)}}
+@keyframes shake{25%{transform:translateX(-8px) rotate(-3deg)}75%{transform:translateX(8px) rotate(3deg)}}
+#sBubble{background:#fff7e0;color:#2a1a10;border:3px solid #8a2a20;border-radius:18px;padding:6px 14px;font-weight:800;font-size:20px;min-height:44px;max-width:30em;width:100%}
+#sBubble.mad{background:#ffe9e6;color:#a01010;border-color:#e02020;font-size:23px}
+#lyr{width:100%;max-width:30em;height:176px;overflow:hidden;flex:none;position:relative}
+#lyr p{margin:2px 0;font-size:18px;opacity:.45;font-weight:800;transition:all .2s}
+#lyr p.now{opacity:1;font-size:25px;color:#ffd75a}
+#lyr span.sy.on{color:#fff;text-decoration:underline}
+#meters{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;width:100%;max-width:30em;align-items:center;font-weight:800;font-size:15px}
+.bar{height:20px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}.bar i{display:block;height:100%;width:0;transition:width .15s}
+#mLoud i{background:#4ab0e0}#mPitch i{background:#7fd36e}#mMood i{background:linear-gradient(90deg,#e8b33a,#ffd75a)}
+#note{font-size:15px;opacity:.85}
+.choice{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.choice label{background:rgba(255,255,255,.9);border-radius:16px;padding:6px 10px;font-weight:800;display:flex;flex-direction:column;align-items:center;border:3px solid transparent;cursor:pointer}
+.choice input{display:none}.choice input:checked+span{color:#8a2a20}.choice label:has(input:checked){border-color:#8a2a20;background:#fff7e0}
+.choice img{width:84px;height:84px}
+#treasure{font:800 16px 'Baloo 2',system-ui,sans-serif;border-radius:12px;border:2px solid #8a5a2b;padding:8px 12px;width:100%;max-width:26em;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+<script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+
+<div id="ui">
+  <div id="start" class="screen on">
+    <h1>Sjørøverskatten</h1>
+    <div class="row" id="startRow"></div>
+    <p>Kapteinens papegøye <b>Blodnebb</b> forsvant i stormen. Finn mannskapet, finn Blodnebb – og syng så fint at han viser deg skatten!</p>
+    <div class="card" style="text-align:center">
+      <h2>Velg Blodnebb</h2>
+      <div class="choice"><label><input type="radio" name="bnv" value="ara" checked><img src="img/blodnebb_ara_s.webp" alt=""><span>Rød ara</span></label><label><input type="radio" name="bnv" value="kakadu"><img src="img/blodnebb_kakadu_s.webp" alt=""><span>Svart kakadu</span></label></div>
+      <h2>Vanskelighet</h2>
+      <div class="choice"><label><input type="radio" name="lvl" value="3" checked><span>⚓ Lett<br><small>3 i mannskapet</small></span></label><label><input type="radio" name="lvl" value="5"><span>⚔️ Middels<br><small>5</small></span></label><label><input type="radio" name="lvl" value="7"><span>☠️ Vanskelig<br><small>alle 7</small></span></label></div>
+      <h2>Voksen: hvor er skatten gjemt?</h2>
+      <input id="treasure" placeholder="F.eks. «under puta i sofaen»" maxlength="80">
+      <p class="small">Blodnebb sier det bare til slutt, når barna har sunget fint nok.</p>
+    </div>
+    <div id="instBox" class="card instbox" style="display:none">
+      <p id="instTxt"><b>📲 Legg Sjørøverskatten på mobilen!</b> Da får du Blodnebb-ikonet, fullskjerm, og spillet virker uten nett.</p>
+      <div class="irow"><button id="bInstall">📲 Legg på mobilen</button><button id="bInstNo" class="alt">Ikke nå</button></div>
+      <div id="instHelp" style="display:none">
+        <ol id="instSteps"></ol>
+        <div class="irow"><button id="bChrome" class="green" style="display:none">🌐 Åpne i Chrome</button></div>
+      </div>
+    </div>
+    <button id="bInne">🏴‍☠️ Piratskolen – inne</button>
+    <button id="bUte" class="green">🗺 Skattejakt – ute</button>
+    <button id="bAlbum" class="alt">📜 Mannskapet</button>
+    <button id="bHelp" class="alt">❓ Slik spiller du</button>
+    <p class="small">For barn fra 5 år, alltid med en voksen. Ute: bare i hagen eller et avgrenset område. Skru opp lyden – og tillat mikrofonen når dere skal synge!</p>
+    <p class="small" id="kaffe">For voksne: <a href="https://ko-fi.com/prototypedesign" target="_blank" rel="noopener" data-goatcounter-click="kofi/sjoroverskatten" style="color:inherit;font-weight:800;white-space:nowrap">☕ Spander en kaffe</a></p>
+  </div>
+
+  <div id="uteStart" class="screen">
+    <h1 style="font-size:36px">Skattejakt ute</h1>
+    <p id="uteStartTxt"></p>
+    <button id="bUteCont" class="green">▶ Fortsett jakten</button>
+    <button id="bUteNew">📍 Gjem vennene på nytt</button>
+    <button id="bUteBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="uteSetup" class="screen top">
+    <h1 style="font-size:40px">Gjem mannskapet</h1>
+    <p><b>Voksen:</b> Gå til et gjemmested og trykk «Gjem her». Stå stille mens mobilen måler. Gjem vennene minst 10 meter fra hverandre. Du trenger ikke gjemme alle.</p>
+    <p><span class="pill" id="satSetup">🛰 …</span> <span id="gpsInfo" style="font-weight:800">Venter på GPS …</span></p>
+    <p class="small">Satellitt-signal: grønn = bedre enn ±2 m, gul = 2–8 m (greit), rød = over 8 m. Inne og mellom høye hus blir det rødt – lek helst ute under åpen himmel.</p>
+    <div class="card">
+      <h2>🗺 Kart og sikkerhet</h2>
+      <p class="small">Gjem vennene med GPS der du står («📍 Gjem her»), eller trykk «🗺 På kart» og så på kartet. Tegn spillområdet rundt hagen, tunet eller stien, og marker farer. Anya passer på at barnet holder seg unna.</p>
+      <div id="setupMap"></div>
+      <div class="tools">
+        <button id="bMe" class="alt">🎯 Meg</button>
+        <button id="bArea" class="alt">✏️ Tegn spillområde</button>
+        <button id="bAuto" class="alt">🔎 Finn vei og vann</button>
+        <button id="bDanger" class="alt">⚠️ Marker fare</button>
+        <select id="dangerType" aria-label="Type fare"><option value="vei">Vei</option><option value="vann">Vann</option><option value="bratt">Stup / bratt</option><option value="annet">Annet farlig</option></select>
+        <button id="bClearMap" class="alt">↺ Nullstill</button>
+      </div>
+      <p id="mapHint" class="small"></p>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:17px"><input type="checkbox" id="orderOn" style="width:26px;height:26px;flex:none"> Følg rekkefølgen (sti/løype)</label>
+      <p class="small">Når den er på, leter barnet etter vennene én etter én i den rekkefølgen du gjemte dem – fint langs en sti.</p>
+    </div>
+    <div class="list" id="hideList"></div>
+    <div class="card">
+      <label style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;margin-top:8px"><input type="checkbox" id="alertOn" style="width:28px;height:28px;flex:none"> 🔔 Varsle voksen-mobil</label>
+      <p class="small">Av som standard. Når den er på, får en voksen-mobil et varsel hvis barnet går ut av spillområdet og ikke snur. Varselet sendes uten posisjon.</p>
+      <div id="alertBox" style="display:none">
+        <p>1. Installer appen <b>ntfy</b> på voksen-mobilen: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a></p>
+        <p>2. Trykk + i appen og skriv inn kanalnavnet <b id="alertTopic"></b>, eller skann QR-koden med voksen-mobilen.</p>
+        <div id="alertQr" style="background:#fff;padding:8px;width:max-content;max-width:100%;margin:8px auto;white-space:normal"></div>
+        <p style="text-align:center"><button id="bAlertTest" class="alt">Send testvarsel</button></p>
+        <p id="alertStatus" class="small" style="text-align:center"></p>
+      </div>
+    </div>
+    <button id="bStartHunt" class="green" disabled>▶ Start jakten</button>
+    <button id="bSetupBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="album" class="screen top">
+    <h1 style="font-size:40px">Mannskapet</h1>
+    <p>Her samler du alle i mannskapet du har funnet.</p>
+    <div class="album" id="albumGrid"></div>
+    <button id="bAlbumBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="help" class="screen top">
+    <h1 style="font-size:40px">Slik spiller du</h1>
+    <div class="card">
+      <h2>Historien</h2>
+      <p>Kapteinens papegøye Blodnebb ble borte i en storm etter at skatten var gravd ned. Mannskapet har gjemt seg rundt dere. Finn dem, så gir de ledetråder. Blodnebb roper retninger fra skjulestedet sitt – til slutt dukker han opp selv.</p>
+      <h2>🏴‍☠️ Piratskolen (inne)</h2>
+      <p>Hold mobilen opp og snu deg sakte. Pilen, måleren og Blodnebb viser vei: <b>styrbord = høyre</b>, <b>babord = venstre</b>. Se rett på en sjørøver, så dukker hen opp.</p>
+      <h2>🎤 Sjørøvervisa</h2>
+      <p>Når hele mannskapet er funnet, krever Blodnebb en sang. Melodien spiller, teksten står på skjermen. Syng høyt og fint! Synger dere for lavt eller falskt, kjefter han. Blir han glad nok, sier han hvor skatten er gjemt.</p>
+      <h2>Voksen</h2>
+      <p>Skriv på startskjermen hvor du har gjemt skatten (godteri, en liten premie). Ute fungerer som i Finn Vera: gjem mannskapet med GPS eller på kartet, tegn spillområdet og marker farer.</p>
+    </div>
+    <button id="bHelpBack" class="alt">Tilbake</button>
+  </div>
+
+  <div id="hud">
+    <div id="top"><span class="pill" id="count"></span><span class="pill" id="sat">🛰 …</span><button id="bQuit" class="alt" style="padding:6px 16px;min-height:44px;font-size:16px">Avslutt</button></div>
+    <canvas id="map" width="240" height="240" aria-label="Kart over spillområdet"></canvas>
+    <svg id="arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 56 L64 56 L64 94 L36 94 L36 56 L12 56 Z" fill="#e8b33a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+    <div id="bubble">Arrr!</div>
+    <img id="anya" src="img/blodnebb_ara_sil.webp" alt="">
+    <div id="feather">🪶</div>
+    <div id="heat"><div id="heatFill"></div><div id="heatTxt"></div></div>
+    <div id="bottom">
+      <button id="bShout" class="alt">📣 Rop!</button>
+      <button id="bRehide" class="alt">🔁 Gjem på nytt</button>
+    </div>
+  </div>
+
+  <div id="sang" class="screen">
+    <h1>Blodnebb!</h1>
+    <img id="bn" src="img/blodnebb_ara.webp" alt="Blodnebb">
+    <div id="sBubble">Arrr! Vil du ha gull, må du synge fint!</div>
+    <div id="lyr"></div>
+    <div id="meters"><span>🔊 Styrke</span><div class="bar" id="mLoud"><i></i></div><span>🎵 Tone</span><div class="bar" id="mPitch"><i></i></div><span>😊 Humør</span><div class="bar" id="mMood"><i></i></div></div>
+    <p id="note"></p>
+    <div class="choice"><button id="bSing">🎤 Syng!</button><button id="bSkip" class="alt" style="display:none">⏭ Voksen: hopp over</button></div>
+  </div>
+
+  <div id="win" class="screen">
+    <div class="row" id="winRow"></div>
+    <h1>Skatten!</h1>
+    <p id="winTxt"></p>
+    <button id="bAgain">🔁 Spill igjen</button>
+    <button id="bHome" class="alt">Til start</button>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const $ = id => document.getElementById(id);
+const DEG = Math.PI / 180;
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------- Figurene ---------- */
+const CHARS = [
+  { id: 'krokhans', name: 'Styrmann Krok-Hans', what: 'styrmann med krok', say: 'Arrr, du fant gamle Krok-Hans! Jeg har styrt skuta i tretti år.', clue: 'Blodnebb fløy mot land da stormen kom. Let videre!', voice: { pitch: .5, rate: .85 }, call: 'Krok-Haaans!' },
+  { id: 'sara', name: 'Svarte-Sara', what: 'kokka', say: 'Hehe! Svarte-Sara her! Vil du ha fiskesuppe?', clue: 'Jeg så røde fjær i kjøkkenhagen. Blodnebb er ikke langt unna!', voice: { pitch: 1.1, rate: .95 }, call: 'Svaaarte-Saaara!' },
+  { id: 'fillip', name: 'Utkikk-Fillip', what: 'utkikk i masta', say: 'Land i sikte! Å, det var deg. Hei!', clue: 'Fra masta så jeg noe rødt flakse forbi. Fortsett!', voice: { pitch: 1.5, rate: 1.1 }, call: 'Fiiilliiip!' },
+  { id: 'svartpote', name: 'Svartpote', what: 'skipskatten', say: 'Mjaaauuu … du har skarpe øyne for en landkrabbe.', clue: 'Jeg jaget Blodnebb i går. Han var sur og sulten.', voice: { pitch: 1.3, rate: .9 }, call: 'Svartpoote! Pus pus!' },
+  { id: 'mango', name: 'Mango', what: 'kapusinerape', say: 'Iiik iik! Mango har funnet gullmynt! Nei, du får den ikke!', clue: 'Blodnebb liker sang. Mango liker gull. Hihi!', voice: { pitch: 1.9, rate: 1.25 }, call: 'Maaangooo!' },
+  { id: 'kare', name: 'Kanon-Kåre', what: 'kanoner', say: 'BOM! Ho ho, du skvatt! Kanon-Kåre her.', clue: 'Jeg hørte Blodnebb synge falskt i natt. Huff.', voice: { pitch: .4, rate: .9 }, call: 'Kanoon-Kååre!' },
+  { id: 'blekksprut', name: 'Blekkspruten', what: 'vokter vraket', say: 'Blubb … blubb … hvem forstyrrer vraket mitt?', clue: 'Papegøyen satt på kista mi. Han vil høre en vise!', voice: { pitch: .3, rate: .7 }, call: 'Blekkspruuut!' },
+];
+const LEVEL = () => +(document.querySelector('input[name=lvl]:checked')?.value || 3);
+const BNV = () => document.querySelector('input[name=bnv]:checked')?.value || 'ara';
+const ANYA_VOICE = { pitch: .7, rate: 1.05 };
+const portrait = id => `<img class="pt" src="img/${id === 'anya' ? 'blodnebb_' + BNV() : id}_s.webp" alt="">`;
+$('startRow').innerHTML = CHARS.map(c => portrait(c.id)).join('');
+document.querySelectorAll('input[name=bnv]').forEach(r => r.onchange = () => { $('anya').src = `img/blodnebb_${BNV()}_sil.webp`; $('bn').src = `img/blodnebb_${BNV()}.webp`; });
+$('treasure').value = store.get('sr-treasure', '');
+$('treasure').oninput = () => store.set('sr-treasure', $('treasure').value);
+
+/* ---------- Lyd, tale og vibrasjon ---------- */
+let ac;
+function audio() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume?.(); return ac; }
+// pan: -1 venstre … 1 høyre, vol: styrke
+function osc(type, f0, pts, dur, vol = .5, filt = 3000, vib = 0, vibD = 0, t0 = 0, pan = 0) {
+  const a = audio(), t = a.currentTime + t0, o = a.createOscillator(), g = a.createGain(), f = a.createBiquadFilter();
+  o.type = type; o.frequency.setValueAtTime(f0, t); pts.forEach(([dt, fr]) => o.frequency.exponentialRampToValueAtTime(fr, t + dt));
+  f.type = 'lowpass'; f.frequency.value = filt;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol, t + dur * .7); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  if (vib) { const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = vib; lg.gain.value = vibD; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + dur); }
+  let node = o.connect(f).connect(g);
+  if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); node = node.connect(p); }
+  node.connect(a.destination); o.start(t); o.stop(t + dur + .02);
+}
+const SOUND = {
+  vera: (v = .35, p = 0) => [0, 7, -5].forEach(d => osc('sawtooth', 240 * (1 + d / 100), [[.3, 700], [.6, 520], [1, 760], [1.5, 380]], 1.55, v, 2600, 7, 18, 0, p)),
+  truls: (v = .5, p = 0) => [0, .25, .5].forEach((t, i) => osc('sine', 300 + i * 120, [[.15, 500 + i * 120]], .2, v, 3000, 0, 0, t, p)),
+  ugla: (v = .6, p = 0) => osc('triangle', 500, [[.2, 900], [.6, 600]], .65, v, 1800, 0, 0, 0, p),
+  gunnar: (v = .6, p = 0) => osc('sawtooth', 100, [[.4, 160], [1, 120]], 1.1, v, 700, 0, 0, 0, p),
+  helene: (v = .25, p = 0) => { [0, .15, .3, .45].forEach(t => osc('square', 700, [[.08, 500]], .1, v, 2500, 0, 0, t, p)); osc('square', 600, [[.3, 900]], .45, v, 2500, 0, 0, .65, p); },
+  gudmund: (v = .4, p = 0) => osc('sawtooth', 380, [[.8, 330]], .9, v, 2200, 11, 45, 0, p),
+  krokhans: (v = .6, p = 0) => osc('sawtooth', 110, [[.5, 90], [1, 130]], 1.1, v, 800, 4, 6, 0, p),
+  sara: (v = .4, p = 0) => [0, .2, .4].forEach((t, i) => osc('triangle', 300 + i * 60, [[.15, 260 + i * 60]], .18, v, 2000, 0, 0, t, p)),
+  fillip: (v = .35, p = 0) => osc('sine', 900, [[.2, 1400], [.4, 1000]], .5, v, 4000, 0, 0, 0, p),
+  svartpote: (v = .6, p = 0) => osc('triangle', 500, [[.2, 900], [.6, 600]], .65, v, 1800, 0, 0, 0, p),
+  mango: (v = .3, p = 0) => [0, .12, .24, .36].forEach(t => osc('square', 1200, [[.08, 1600]], .1, v, 4000, 0, 0, t, p)),
+  kare: (v = .8, p = 0) => { osc('sawtooth', 70, [[.6, 35]], .9, v, 400, 0, 0, 0, p); },
+  blekksprut: (v = .5, p = 0) => [0, .3, .6].forEach(t => osc('sine', 160, [[.25, 320]], .28, v, 900, 0, 0, t, p)),
+  anya: (v = .3) => [0, .12, .24].forEach((t, i) => osc('sine', 1300 + i * 200, [[.08, 1900 + i * 150]], .1, v, 6000, 0, 0, t)),
+};
+const blip = f => { if (ac) osc('sine', f, [[.1, f * 1.01]], .12, .12, 5000); };
+const buzz = p => navigator.vibrate?.(p);
+
+let voices = [];
+const loadVoices = () => { try { voices = speechSynthesis.getVoices(); } catch (e) {} };
+loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+const anyaEl = $('anya');
+let mouthTimer = null;
+function speak(text, v = ANYA_VOICE, isAnya = false, shout = false) {
+  if (isAnya) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); startMouth(text); }
+  try {
+    const u = new SpeechSynthesisUtterance(text.replace(/[📣🔁✅]/gu, ''));
+    u.lang = 'nb-NO'; u.pitch = v.pitch; u.rate = v.rate; u.volume = 1;
+    const nb = voices.find(x => /^(nb|no|nn)/i.test(x.lang)); if (nb) u.voice = nb;
+    if (isAnya) {
+      u.onboundary = () => { anyaEl.classList.add('mouth'); setTimeout(() => anyaEl.classList.remove('mouth'), 110); };
+      u.onend = u.onerror = stopMouth;
+    }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+// Nebbet går opp og ned mens Anya prater (fungerer også om talen mangler ordgrenser)
+function startMouth(text) {
+  clearInterval(mouthTimer); let n = 0; const max = Math.max(4, Math.round(text.length / 3));
+  mouthTimer = setInterval(() => { anyaEl.classList.toggle('mouth'); if (++n > max * 2) stopMouth(); }, 120);
+}
+function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth', 'talk', 'shout'); }
+
+/* ---------- Ekte stemmer: ElevenLabs-opptak i mappen lyd/ (robotstemme bare som reserve) ---------- */
+const CLIPS_FV = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund", "fare_vei_naer", "fare_vei_stopp", "fare_vann_naer", "fare_vann_stopp", "fare_bratt_naer", "fare_bratt_stopp", "fare_annet_naer", "fare_annet_stopp"];
+const CLIPS = [];
+const buffers = {}; let clipsLoading = null, curSrc = null;
+function loadClips() {
+  if (clipsLoading) return clipsLoading;
+  const a = audio();
+  clipsLoading = Promise.all(CLIPS.map(k => fetch(`lyd/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => a.decodeAudioData(b)).then(buf => { buffers[k] = buf; }).catch(() => {})));
+  return clipsLoading;
+}
+function playClip(key, { pan = 0, vol = 1, talk = false, shout = false, text = '' } = {}) {
+  const buf = buffers[key]; if (!buf) return false;
+  const a = audio(); try { curSrc?.stop(); } catch (e) {}
+  const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = vol;
+  let n = src.connect(g); if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = pan; n = n.connect(p); }
+  n.connect(a.destination); src.start(); curSrc = src;
+  if (talk) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); clearInterval(mouthTimer); mouthTimer = setInterval(() => anyaEl.classList.toggle('mouth'), 120); src.onended = stopMouth; }
+  return true;
+}
+
+/* ---------- 3D-scene ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, .01, 80);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xffc0e0, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(1, 3, 2); scene.add(sun);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+const TOON = (() => { const d = new Uint8Array([90, 170, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const OUT = new THREE.MeshBasicMaterial({ color: 0x4a1438, side: THREE.BackSide });
+const mat = c => new THREE.MeshToonMaterial({ color: c, gradientMap: TOON });
+const W = mat(0xffffff), K = mat(0x2a1020), BLUSH = mat(0xff6fb0);
+function B(g) {
+  const add = (geo, m, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0, p = g) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.set(rx, ry, rz); p.add(o); return o; };
+  return {
+    s: (r, m, x, y, z, sx, sy, sz, p) => add(new THREE.SphereGeometry(r, 24, 18), m, x, y, z, sx, sy, sz, 0, 0, 0, p),
+    c: (rt, rb, h, m, x, y, z, rx = 0, ry = 0, rz = 0) => add(new THREE.CylinderGeometry(rt, rb, h, 16), m, x, y, z, 1, 1, 1, rx, ry, rz),
+    k: (r, h, m, x, y, z, rx = 0, ry = 0, rz = 0) => add(new THREE.ConeGeometry(r, h, 16), m, x, y, z, 1, 1, 1, rx, ry, rz),
+    t: (pts, r, m, p = g) => { const o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(a => new THREE.Vector3(...a))), 24, r, 10, false), m); p.add(o); return o; },
+  };
+}
+function eyes(b, x, y, z, r = .085) { for (const s of [-1, 1]) { b.s(r * 1.4, W, s * x, y, z - .02, 1, 1.15, .6); b.s(r, K, s * x, y - .01, z + .03, 1, 1.15, .6); b.s(r * .38, W, s * x + r * .35, y + r * .45, z + .08, 1, 1, .5); } }
+function cheeks(b, x, y, z) { for (const s of [-1, 1]) b.s(.07, BLUSH, s * x, y, z, 1, .55, .3); }
+function smile(g, y, z, sc = .6) { const m = new THREE.Mesh(new THREE.TorusGeometry(.1, .02, 8, 20, Math.PI), K); m.rotation.set(-.6, 0, Math.PI); m.position.set(0, y, z); m.scale.setScalar(sc); g.add(m); return m; }
+
+const BUILD = {
+  vera() {
+    const g = new THREE.Group(), b = B(g), pink = mat(0xff8fc8), dark = mat(0xe875b0), pale = mat(0xffd0e6);
+    b.s(.42, pink, 0, .45, -.05, 1, .85, 1.05); b.s(.55, pink, 0, 1.05, .25);
+    const ears = [];
+    for (const s of [-1, 1]) { const p = new THREE.Group(); p.position.set(.52 * s, 1.2, .1); g.add(p); b.s(.3, dark, .08 * s, 0, 0, 1, 1, .22, p); b.s(.2, pale, .08 * s, 0, .05, 1, 1, .22, p); ears.push({ p, s }); }
+    const trunk = new THREE.Group(); trunk.position.set(0, .93, .77); g.add(trunk);
+    b.t([[0, 0, 0], [0, -.16, .12], [0, -.32, .17], [0, -.43, .28], [0, -.4, .4], [0, -.3, .42]], .085, pink, trunk);
+    b.s(.1, pink, 0, -.3, .42, 1, .8, 1, trunk); b.s(.05, dark, 0, -.24, .43, 1, .5, 1, trunk);
+    for (const [x, z] of [[-.2, .2], [.2, .2], [-.2, -.25], [.2, -.25]]) { b.c(.12, .13, .3, pink, x, .15, z); b.s(.12, W, x, .01, z + .02, 1, .25, 1); }
+    eyes(b, .2, 1.12, .72); cheeks(b, .33, .95, .66);
+    b.c(.02, .02, .22, pink, 0, .45, -.5, .6);
+    Object.assign(g.userData, { ears, trunk, mouth: smile(g, .76, .68) });
+    return g;
+  },
+  truls() {
+    const g = new THREE.Group(), b = B(g), gr = mat(0x8cc66a), sh = mat(0xc98a3c), shd = mat(0xa86d28), rim = mat(0xe2b46a), br = mat(0x5a3a20);
+    for (const [x, z] of [[-.38, .3], [.38, .3], [-.38, -.3], [.38, -.3]]) b.s(.14, gr, x, .12, z, 1, .8, 1.2);
+    b.c(.62, .62, .07, rim, 0, .28, 0);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(.6, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2), sh); dome.scale.set(1, .8, 1.1); dome.position.y = .3; g.add(dome);
+    for (const [x, y, z] of [[0, .77, 0], [.3, .68, .2], [-.3, .68, .2], [.3, .66, -.25], [-.3, .66, -.25], [0, .66, .42], [0, .64, -.45]]) b.s(.12, shd, x, y, z, 1, .35, 1);
+    b.k(.06, .15, gr, 0, .3, -.7, -Math.PI / 2);
+    b.s(.36, gr, 0, .62, .64);
+    eyes(b, .14, .7, .92, .07); cheeks(b, .25, .54, .9);
+    for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.11, .018, 8, 24), br); r.position.set(.14 * s, .69, .99); g.add(r); }
+    b.c(.012, .012, .07, br, 0, .7, .99, 0, 0, Math.PI / 2);
+    g.userData.mouth = smile(g, .55, .96, .5);
+    return g;
+  },
+  ugla() {
+    const g = new THREE.Group(), b = B(g), bl = mat(0x2b2433), wh = mat(0xefe9f5), pk = mat(0xff9cc8), ye = mat(0xffd23f), wm = mat(0x8a8199);
+    b.s(.4, bl, 0, .42, -.05, 1, .9, 1.1); b.s(.2, wh, 0, .48, .3, 1, 1.2, .5);
+    b.s(.12, bl, -.18, .08, .25, 1, .6, 1.3); b.s(.12, bl, .18, .08, .25, 1, .6, 1.3);
+    b.t([[0, .35, -.45], [0, .3, -.7], [.05, .6, -.85], [.15, .85, -.75]], .06, bl);
+    b.s(.48, bl, 0, 1.05, .12);
+    for (const s of [-1, 1]) { b.k(.17, .34, bl, .3 * s, 1.48, .05, 0, 0, -.35 * s); b.k(.09, .2, pk, .29 * s, 1.44, .13, 0, 0, -.35 * s); }
+    for (const s of [-1, 1]) { b.s(.15, ye, .19 * s, 1.1, .52, 1, 1.1, .55); b.s(.06, K, .19 * s, 1.1, .6, .55, 1.25, .5); b.s(.025, W, .19 * s + .04, 1.16, .64, 1, 1, .5); }
+    b.s(.045, pk, 0, .96, .6, 1.3, .8, .8); cheeks(b, .3, .9, .48);
+    for (const s of [-1, 1]) for (const dy of [-.02, .04]) b.c(.006, .006, .3, wm, .34 * s, .93 + dy, .48, 0, 0, Math.PI / 2 + s * dy * 3);
+    return g;
+  },
+  gunnar() {
+    const g = new THREE.Group(), b = B(g), gr = mat(0x9aa7b8), gl = mat(0xb4c0ce), sn = mat(0xc8d2de), cr = mat(0xf3ead7), dk = mat(0x6d7a8c);
+    for (const [x, z] of [[-.32, .3], [.32, .3], [-.32, -.3], [.32, -.3]]) b.c(.15, .16, .36, gr, x, .18, z);
+    b.s(.55, gr, 0, .58, -.05, 1.12, .85, 1.2);
+    b.s(.48, gl, 0, 1.0, .5, 1.12, 1, 1);
+    b.s(.3, sn, 0, .84, .88, 1.1, .85, 1);
+    b.k(.14, .48, cr, 0, 1.2, 1.0, .45); b.k(.08, .2, cr, 0, 1.38, .78, .25);
+    for (const s of [-1, 1]) b.s(.1, gr, .32 * s, 1.42, .38, .8, 1.3, .5);
+    eyes(b, .22, 1.08, .9, .07); cheeks(b, .38, .92, .82);
+    b.s(.035, dk, -.1, .84, 1.17); b.s(.035, dk, .1, .84, 1.17);
+    b.c(.03, .02, .2, gr, 0, .6, -.72, .7);
+    return g;
+  },
+  helene() {
+    const g = new THREE.Group(), b = B(g), wh = mat(0xfff6e6), wg = mat(0xf2e3c6), rd = mat(0xff4d4d), ye = mat(0xffb627), or = mat(0xffa62b), pk = mat(0xf5d0e2);
+    for (const s of [-1, 1]) { b.c(.025, .025, .3, or, .16 * s, .15, .05); b.s(.06, or, .16 * s, .02, .12, 1, .4, 1.6); }
+    b.s(.55, wh, 0, .75, 0, 1, 1, 1.05);
+    for (const s of [-1, 1]) b.s(.22, wg, .5 * s, .75, -.02, .4, .9, 1.2);
+    for (const [y, z] of [[1.22, -.38], [1.1, -.48], [1.3, -.28]]) b.s(.12, wg, 0, y, z, .35, 1.2, .6);
+    b.s(.09, rd, -.09, 1.3, .22); b.s(.1, rd, 0, 1.34, .28); b.s(.09, rd, .09, 1.3, .22);
+    b.k(.07, .18, ye, 0, .98, .6, Math.PI / 2);
+    b.s(.05, rd, 0, .87, .56, 1, 1.3, .8);
+    eyes(b, .17, 1.1, .41, .07); cheeks(b, .3, .95, .44);
+    for (let i = -4; i <= 4; i++) { const a = i * .22; b.s(.035, pk, Math.sin(a) * .56, .62 + Math.abs(i) * .03, Math.cos(a) * .59); }
+    return g;
+  },
+  gudmund() {
+    const g = new THREE.Group(), b = B(g), tn = mat(0xd9b88f), lt = mat(0xe8cfa8), hn = mat(0x8a6a48), hf = mat(0x5a4030), bd = mat(0xf7f0e6), mz = mat(0xe0b3a3);
+    for (const [x, z] of [[-.25, .28], [.25, .28], [-.25, -.28], [.25, -.28]]) { b.c(.1, .1, .36, tn, x, .22, z); b.c(.11, .11, .08, hf, x, .04, z); }
+    b.s(.45, tn, 0, .6, -.05, 1.15, .85, 1.15);
+    b.s(.38, lt, 0, 1.08, .42, .95, 1.1, 1);
+    b.s(.2, mz, 0, .92, .72, 1.1, .85, 1);
+    for (const s of [-1, 1]) { b.t([[.14 * s, 1.42, .36], [.22 * s, 1.62, .25], [.35 * s, 1.66, .05], [.42 * s, 1.5, -.08]], .05, hn); b.s(.16, lt, .42 * s, 1.12, .35, 1.3, .45, .6); }
+    b.k(.09, .26, bd, 0, .7, .7, Math.PI);
+    eyes(b, .15, 1.15, .74, .065); cheeks(b, .27, 1, .68);
+    b.s(.025, hf, -.06, .95, .92); b.s(.025, hf, .06, .95, .92);
+    b.c(.03, .01, .18, tn, 0, .75, -.55, -.8);
+    return g;
+  },
+  anya() {
+    const g = new THREE.Group(), b = B(g), gn = mat(0x3cc46e), bl = mat(0x2f7fd8), ye = mat(0xffe08a), bk = mat(0xffcf3f), rd = mat(0xff4d4d), or = mat(0xffa62b);
+    for (const s of [-1, 1]) b.s(.07, or, .12 * s, .06, .12, 1.2, .5, 1.6);
+    for (const [x, m] of [[-.08, rd], [0, bl], [.08, bk]]) b.s(.07, m, x, .3, -.38, 1, 3.2, .6);
+    b.s(.38, gn, 0, .62, 0, 1, 1.25, .95);
+    b.s(.24, ye, 0, .58, .22, 1, 1.35, .55);
+    for (const s of [-1, 1]) b.s(.2, bl, .36 * s, .62, -.03, .4, 1.4, .9);
+    b.s(.36, gn, 0, 1.2, .05);
+    for (const [x, rz, m] of [[-.09, .35, rd], [0, 0, or], [.09, -.35, rd]]) b.s(.06, m, x, 1.6, -.02, 1, 3, 1).rotation.z = rz;
+    for (const s of [-1, 1]) { b.s(.14, W, .15 * s, 1.25, .33, 1, 1.1, .5); b.s(.065, K, .15 * s, 1.25, .39, 1, 1.1, .5); b.s(.025, W, .15 * s + .025, 1.29, .42, 1, 1, .5); }
+    b.s(.09, bk, 0, 1.12, .38, 1, .9, 1); b.k(.08, .22, bk, 0, 1.04, .44, Math.PI * .85);
+    cheeks(b, .25, 1.08, .3);
+    return g;
+  },
+};
+function outline(g) {
+  const ms = []; g.traverse(o => { if (o.isMesh) ms.push(o); });
+  for (const o of ms) {
+    const p = o.geometry.parameters || {}, type = o.geometry.type;
+    if (o.material === W || o.material === K || o.material === BLUSH || type === 'TorusGeometry') continue;
+    if (type === 'TubeGeometry') { o.parent.add(new THREE.Mesh(new THREE.TubeGeometry(p.path, 24, p.radius + .02, 10, false), OUT)); continue; }
+    if ((p.radius ?? p.radiusTop ?? 1) < .08) continue;
+    const h = new THREE.Mesh(o.geometry, OUT); h.scale.setScalar(1.06); o.add(h);
+  }
+}
+const TEXL = new THREE.TextureLoader(), TEX = {};
+function crewSprite(id) {
+  const g = new THREE.Group();
+  const t = TEX[id] ||= TEXL.load(`img/${id}.webp`, tx => { const sp = g.children[0]; if (sp) sp.scale.set(1.25 * tx.image.width / tx.image.height, 1.25, 1); });
+  t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
+  sp.center.set(.5, 0); if (t.image) sp.scale.set(1.25 * t.image.width / t.image.height, 1.25, 1); else sp.scale.set(1.25, 1.25, 1);
+  g.add(sp); return g;
+}
+function makeChar(id) {
+  const g = crewSprite(id);
+  Object.assign(g.userData, { id, base: 0, jump: -1, smile: 0, spin: 0, yaw: 0, phase: Math.random() * 6, found: false });
+  return g;
+}
+function faceOrigin(c) { c.userData.yaw = Math.atan2(-c.position.x, -c.position.z); }
+function animateChar(c, t, dt) {
+  const u = c.userData, k = t + u.phase;
+  u.ears?.forEach(({ p, s }) => p.rotation.y = s * (Math.sin(k * 5) * .35 + .15));
+  const blowing = u.smile > 0 && u.smile < 2.2; if (u.smile > 0) u.smile += dt;
+  if (u.mouth) u.mouth.scale.setScalar(.6 + (u.smile > 0 ? Math.min(1, u.smile * 4) : 0) * .45);
+  if (u.trunk) u.trunk.rotation.x = blowing ? -1 + Math.sin(k * 30) * .08 : Math.sin(k * 2) * .25;
+  let y = Math.abs(Math.sin(k * 3)) * .03;
+  if (u.jump >= 0) { u.jump += dt; const f = Math.max(0, 1 - u.jump / 2); y += Math.abs(Math.sin(u.jump * 9)) * .5 * f; u.spin += dt * 5 * f; }
+  c.rotation.set(0, u.yaw + u.spin, Math.sin(k * 2.2) * .04);
+  c.position.y = u.base + y * c.scale.y;
+}
+
+/* ---------- Kamera og retning ---------- */
+const cam = $('cam');
+let stream = null;
+async function startCamera() {
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); cam.srcObject = stream; cam.style.display = 'block'; document.body.style.background = '#1d0a1a'; }
+  catch (e) { document.body.style.background = 'linear-gradient(#bfe8ff,#d6f5c9)'; }
+}
+function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; cam.style.display = 'none'; }
+const zee = new THREE.Vector3(0, 0, 1), eul = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(.5), 0, 0, Math.sqrt(.5));
+let oriRel = null, oriAbs = null, dragYaw = 0, dragPitch = 0;
+addEventListener('deviceorientation', e => {
+  if (e.alpha == null) return;
+  oriRel = { a: e.alpha, b: e.beta, g: e.gamma };
+  if (e.webkitCompassHeading != null) oriAbs = { a: 360 - e.webkitCompassHeading, b: e.beta, g: e.gamma }; // iPhone
+});
+addEventListener('deviceorientationabsolute', e => { if (e.alpha != null) oriAbs = { a: e.alpha, b: e.beta, g: e.gamma }; });
+function applyOrientation(absolute) {
+  const o = absolute ? (oriAbs || oriRel) : oriRel;
+  if (o) {
+    const orient = (screen.orientation?.angle || window.orientation || 0) * DEG;
+    eul.set(o.b * DEG, o.a * DEG, -o.g * DEG, 'YXZ');
+    camera.quaternion.setFromEuler(eul); camera.quaternion.multiply(q1); camera.quaternion.multiply(q0.setFromAxisAngle(zee, -orient));
+  } else camera.rotation.set(dragPitch, dragYaw, 0, 'YXZ');
+}
+// PC uten sensorer: dra med musa for å snu deg
+let lx = null, ly = null;
+addEventListener('pointerdown', e => { lx = e.clientX; ly = e.clientY; });
+addEventListener('pointermove', e => { if (lx == null || oriRel || !mode) return; dragYaw += (e.clientX - lx) * .005; dragPitch = THREE.MathUtils.clamp(dragPitch + (e.clientY - ly) * .005, -1.2, 1.2); lx = e.clientX; ly = e.clientY; });
+addEventListener('pointerup', () => lx = null);
+const fwd = new THREE.Vector3(), upv = new THREE.Vector3(), tmp = new THREE.Vector3();
+function heading() { // grader, 0 = nord (ute) / start (inne), med klokka
+  fwd.set(0, 0, -1).applyQuaternion(camera.quaternion);
+  let f = fwd; if (Math.abs(f.y) > .85) f = upv.set(0, 1, 0).applyQuaternion(camera.quaternion);
+  return (Math.atan2(f.x, -f.z) / DEG + 360) % 360;
+}
+const pitch = () => Math.asin(THREE.MathUtils.clamp(fwd.set(0, 0, -1).applyQuaternion(camera.quaternion).y, -1, 1)) / DEG;
+const norm = d => ((d + 540) % 360) - 180;
+
+/* ---------- GPS ---------- */
+let gps = null, gpsWatch = null, fixListeners = [];
+function startGps() {
+  if (gpsWatch != null || !navigator.geolocation) return;
+  gpsWatch = navigator.geolocation.watchPosition(p => {
+    gps = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
+    fixListeners.forEach(f => f(gps)); onGps();
+  }, err => { $('gpsInfo').textContent = 'Får ikke GPS: ' + (err.code === 1 ? 'tillat posisjon for nettsiden i nettleseren.' : 'gå ut under åpen himmel.'); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+}
+function stopGps() { if (gpsWatch != null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; }
+function distBearing(a, b) {
+  const R = 6371000, f1 = a.lat * DEG, f2 = b.lat * DEG, df = (b.lat - a.lat) * DEG, dl = (b.lon - a.lon) * DEG;
+  const h = Math.sin(df / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) ** 2;
+  const d = 2 * R * Math.asin(Math.sqrt(h));
+  const br = (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / DEG + 360) % 360;
+  return { d, br };
+}
+
+/* ---------- Spilltilstand ---------- */
+let mode = null, chars = [], foundN = 0, total = 0, busyUntil = 0, nextAnya = 0, holdT = {}, lastDir = null, lastDist = null, calling = null;
+const screens = ['start', 'uteStart', 'uteSetup', 'album', 'help', 'sang', 'win'];
+function show(id) { screens.forEach(s => $(s).classList.toggle('on', s === id)); $('hud').style.display = id === 'hud' ? 'block' : 'none'; }
+function clearChars() { chars.forEach(c => scene.remove(c)); chars = []; foundN = 0; holdT = {}; }
+function updateCount() { $('count').textContent = `Funnet ${foundN} / ${total}`; }
+function setHeat(h, txt) {
+  $('heatFill').style.width = (h * 100) + '%';
+  $('heatTxt').textContent = txt ?? (h > .85 ? 'Kokvarmt! 🔥' : h > .6 ? 'Varmt!' : h > .3 ? 'Lunkent' : 'Kaldt 🥶');
+}
+function anya(text, shout = false, key = null) {
+  $('bubble').classList.remove('alarm'); try { speechSynthesis.cancel(); } catch (e) {}
+  if (key && playClip(key, { talk: true, shout, text })) return;
+  speak(text, ANYA_VOICE, true, shout);
+}
+const say = ([text, key], shout = false) => anya(text, shout, key);
+function anyaAlarm(text, key = null) {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (!(key && playClip(key, { talk: true, shout: true, text }))) speak(text, { pitch: 1.6, rate: 1.05 }, true, true);
+  $('bubble').classList.add('alarm');
+  [0, .35, .7].forEach(t => { osc('square', 880, [[.15, 880]], .16, .35, 4000, 0, 0, t); osc('square', 660, [[.15, 660]], .16, .35, 4000, 0, 0, t + .17); });
+  buzz([300, 100, 300, 100, 300]);
+}
+const album = () => new Set(store.get('sr-album', []));
+function addAlbum(id) { const a = album(); a.add(id); store.set('sr-album', [...a]); }
+
+/* ---------- Anya: hint, rop og høyre/venstre-trening ---------- */
+const L = {
+  fwd: [['Rett forover, matros! Full fart!', null], ['Rett fram! Hold kursen!', null]], fwdIn: [['Rett fram! Hold kursen!', null]],
+  right: [['Styrbord! Snu deg mot STYRBORD – til høyre!', null], ['Styrbord, landkrabbe! Høyre!', null]],
+  left: [['Babord! Snu deg mot BABORD – til venstre!', null], ['Babord, din sjøpølse! Venstre!', null]],
+  back: [['Bak deg! Snu skuta rundt!', null], ['Feil vei! Helt rundt, matros!', null]],
+  up: [['Opp i masta! Se høyere opp!', null]], down: [['Ned mot dekket! Se lenger ned!', null]],
+  warmer: [['Varmere! Jeg kjenner lukta av gull!', null]], colder: [['Kaldere! Brrr, snu!', null]],
+  near: [['Nå er du nær! Se deg rundt med kikkerten!', null]],
+  wrongR: [['Nei nei! Den ANDRE styrbord, din landkrabbe!', null], ['Neeei! Styrbord er HØYRE!', null]],
+  wrongL: [['Nei nei! Den ANDRE babord! Babord er VENSTRE!', null], ['Arrr, feil vei! BABORD sa jeg!', null]],
+  goodR: [['Arrr, riktig! Det var styrbord!', null]], goodL: [['Arrr, riktig! Det var babord!', null]],
+  fun: [['Skraaa! Blodnebb ser deg! Finn mannskapet!', null], ['Arrr! Hvem er det som tramper på dekket mitt?', null]],
+};
+function nearestTarget(getDiff) { let best = null; for (const c of chars) { if (c.userData.found) continue; const d = getDiff(c); if (!best || d.score < best.score) best = { c, ...d }; } return best; }
+function feather() { const f = $('feather'); f.style.left = (40 + Math.random() * 40) + 'vw'; f.style.top = (15 + Math.random() * 25) + 'vh'; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+let lastFeather = 0;
+function anyaTick(now, t) {
+  if (t?.near || (t && t.ang < 25)) { if (now - lastFeather > 7000) { lastFeather = now; feather(); } }
+  if (!t || now < busyUntil) return;
+  const ch = CHARS.find(x => x.id === t.c.userData.id), ad = Math.abs(t.diff);
+  // Sjekk om barnet snudde riktig vei etter «høyre»/«venstre»
+  if (lastDir && t.c === lastDir.c && now - lastDir.t > 1300 && now - lastDir.t < 4000 && !lastDir.checked) {
+    lastDir.checked = true;
+    if (ad > lastDir.ad + 25) { say(rnd(lastDir.side === 'r' ? L.wrongR : L.wrongL)); buzz([40, 60, 40]); nextAnya = now + 3500; lastDir.t = now; lastDir.checked = false; lastDir.ad = ad; return; }
+    if (ad < lastDir.ad - 25) { say(rnd(lastDir.side === 'r' ? L.goodR : L.goodL)); nextAnya = now + 2600; return; }
+  }
+  if (now < nextAnya) return;
+  nextAnya = now + 3500 + Math.random() * 2500;
+  const roll = Math.random();
+  if (roll < .14) { callFriend(ch, t); return; }
+  if (roll < .2) { say(rnd(L.fun)); return; }
+  let line;
+  if (t.near) line = rnd(L.near);
+  else if (ad < 22) {
+    if (mode === 'inne' && Math.abs(t.pitchDiff) > 18) line = rnd(t.pitchDiff > 0 ? L.up : L.down);
+    else if (mode === 'ute' && t.trend) line = rnd(t.trend > 0 ? L.warmer : L.colder);
+    else line = rnd(mode === 'inne' ? L.fwdIn : L.fwd);
+  } else if (ad > 120) line = rnd(L.back);
+  else { const side = t.diff > 0 ? 'r' : 'l'; line = rnd(side === 'r' ? L.right : L.left); lastDir = { side, ad, t: now, c: t.c, checked: false }; }
+  say(line);
+}
+// Anya roper på vennen, barnet roper med, og vennen svarer fra riktig retning
+function callFriend(ch, t) {
+  if (!ch) return;
+  busyUntil = performance.now() + 6000; nextAnya = busyUntil + 1500;
+  anya(`Rop på ${ch.name.split(' ').pop()}! Rop høyt: ${ch.call}`, true); buzz(60);
+  calling = { id: ch.id, at: performance.now() + 4800 };
+}
+function friendAnswers(now, t) {
+  if (!calling || now < calling.at) return;
+  const c = chars.find(x => x.userData.id === calling.id && !x.userData.found); calling = null;
+  if (!c || !t) return;
+  const heat = Math.max(.25, t.heat), pan = Math.sin(t.diff * DEG);
+  SOUND[c.userData.id](.15 + heat * .5, pan);
+  setTimeout(() => say(['Hørte du? Hvor kom lyden fra, matros?', null]), 1600);
+}
+
+/* ---------- Når en venn blir funnet ---------- */
+function onFound(c) {
+  const u = c.userData, ch = CHARS.find(x => x.id === u.id);
+  u.found = true; c.visible = true; u.jump = 0; faceOrigin(c);
+  if (u.id === 'vera') u.smile = .001;
+  foundN++; updateCount(); addAlbum(u.id); lastDir = null; calling = null;
+  busyUntil = performance.now() + 9000; nextAnya = busyUntil + 1500;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  stopMouth(); $('bubble').textContent = `${ch.name}: «${ch.say} ${ch.clue}»`;
+  speak(ch.say + ' ' + ch.clue, ch.voice);
+  buzz([80, 60, 160]);
+  setTimeout(() => SOUND[u.id](), (buffers['fant_' + u.id]?.duration || .7) * 1000 + 200);
+  if (mode === 'ute') saveHunt();
+  setTimeout(() => {
+    if (foundN >= total) { anya('ARRR! Hele mannskapet er funnet! Nå kommer jeg fram …', true); setTimeout(openSong, 3500); }
+    else anya(`Arrr! ${total - foundN} igjen i mannskapet. Let videre!`);
+  }, (ch.say.length + ch.clue.length) * 65 + 1200);
+}
+function win() {
+  $('winRow').innerHTML = chars.map(c => portrait(c.userData.id)).join('') + portrait('anya');
+  const tr = ($('treasure').value || '').trim();
+  $('winTxt').innerHTML = tr ? `Blodnebb skriker: <b>«Skatten ligger ${tr.replace(/[<>&]/g, '')}! Løp!»</b>` : 'Blodnebb skriker: <b>«Skatten er gjemt i nærheten – spør den voksne om siste post!»</b>';
+  show('win'); SOUND.krokhans(); setTimeout(() => speak($('winTxt').textContent, ANYA_VOICE), 400);
+  if (mode === 'ute') store.set('sr-hunt', null);
+}
+
+/* ================= INNE: snu deg rundt ================= */
+function startInne() {
+  audio(); mode = 'inne'; clearChars(); show('hud'); startCamera();
+  $('bRehide').style.display = 'inline-block'; $('arrow').style.display = 'block';
+  anya('Arrr! Jeg er Blodnebb, og jeg har gjemt meg! Mannskapet er spredt rundt deg. Snu deg sakte – styrbord er høyre, babord er venstre!', true);
+  busyUntil = performance.now() + 5000; nextAnya = busyUntil;
+  setTimeout(placeInne, 600);
+  renderer.setAnimationLoop(renderInne);
+}
+function placeInne() {
+  clearChars(); applyOrientation(false);
+  const pick = [...CHARS].sort(() => Math.random() - .5).slice(0, LEVEL());
+  const y0 = heading(), n = pick.length;
+  pick.forEach((ch, i) => {
+    const yaw = (y0 + 45 + i * (270 / Math.max(1, n - 1)) + (Math.random() - .5) * 20) * DEG, r = 3;
+    const c = makeChar(ch.id); c.scale.setScalar(1);
+    c.position.set(Math.sin(yaw) * r, -1.2 + Math.random() * 1, -Math.cos(yaw) * r);
+    c.userData.base = c.position.y; faceOrigin(c); c.visible = false;
+    scene.add(c); chars.push(c);
+  });
+  total = chars.length; updateCount();
+  setHeat(1, '✅ Mannskapet har gjemt seg!'); $('heatFill').style.background = '#3ccf6e';
+  setTimeout(() => $('heatFill').style.background = '', 2000);
+}
+const clock = new THREE.Clock();
+function renderInne() {
+  const dt = clock.getDelta(), now = performance.now(), time = clock.elapsedTime;
+  applyOrientation(false); camera.position.set(0, 0, 0);
+  if (chars.length && foundN < total) {
+    const h = heading(), p = pitch();
+    camera.getWorldDirection(tmp);
+    const t = nearestTarget(c => {
+      const br = (Math.atan2(c.position.x, -c.position.z) / DEG + 360) % 360, diff = norm(br - h);
+      const el = Math.atan2(c.position.y, Math.hypot(c.position.x, c.position.z)) / DEG;
+      const ang = tmp.angleTo(c.position.clone().normalize()) / DEG;
+      return { score: ang, diff, pitchDiff: el - p, ang };
+    });
+    if (t) {
+      t.heat = THREE.MathUtils.clamp(1 - (t.ang - 8) / 110, 0, 1);
+      if (now > busyUntil - 3000) setHeat(t.heat);
+      $('arrow').style.transform = `rotate(${Math.abs(t.diff) < 15 ? (t.pitchDiff > 15 ? 0 : t.pitchDiff < -15 ? 180 : 0) : t.diff}deg)`;
+      $('arrow').style.opacity = Math.abs(t.diff) < 12 && Math.abs(t.pitchDiff) < 12 ? .25 : 1;
+      chars.forEach((c, i) => { if (c.userData.found) return; const a = tmp.angleTo(c.position.clone().normalize()) / DEG; if (a < 12) { holdT[i] = (holdT[i] || 0) + dt; if (holdT[i] > .4) onFound(c); } else holdT[i] = 0; });
+      anyaTick(now, t); friendAnswers(now, t);
+    }
+  }
+  chars.forEach(c => animateChar(c, time, dt));
+  renderer.render(scene, camera);
+}
+
+/* ================= UTE: GPS-skattejakt ================= */
+let hunt = null; // { targets: [{id, lat, lon, acc, found}] }
+function saveHunt() { if (!hunt) return; hunt.targets.forEach(tg => { const c = chars.find(x => x.userData.id === tg.id); if (c) tg.found = c.userData.found; }); store.set('sr-hunt', hunt); }
+function openUte() {
+  audio(); const saved = store.get('sr-hunt', null);
+  if (saved?.targets?.length && saved.targets.some(t => !t.found)) {
+    hunt = saved; $('uteStartTxt').textContent = `Du har en jakt på gang: ${saved.targets.filter(t => t.found).length} av ${saved.targets.length} funnet.`;
+    show('uteStart');
+  } else openSetup();
+}
+let measuring = null, setupHidden = {}, setupStart = null;
+function openSetup() {
+  show('uteSetup'); startGps(); mapCentered = false; setupHidden = {}; setupStart = null; setupArea = []; setupDangers = []; mapMode = null;
+  $('hideList').innerHTML = CHARS.map(ch => `<div class="item">${portrait(ch.id)}<div><b>${ch.name}</b><span id="st-${ch.id}">Ikke gjemt</span></div><div style="margin-left:auto;display:grid;gap:6px"><button id="hb-${ch.id}" class="green">📍 Gjem her</button><button id="mb-${ch.id}" class="alt">🗺 På kart</button></div></div>`).join('');
+  CHARS.forEach(ch => {
+    $('hb-' + ch.id).onclick = () => measure(ch);
+    $('mb-' + ch.id).onclick = () => { mapMode = 'place:' + ch.id; $('mapHint').textContent = `Trykk på kartet der ${ch.name} skal gjemme seg.`; $('setupMap').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  });
+  initSetupMap();
+  $('bStartHunt').disabled = true; renderAlertUI();
+  if (gps) onGps();
+}
+function measure(ch) {
+  if (measuring) return;
+  if (!gps) { $('gpsInfo').textContent = 'Venter på GPS … gå ut under åpen himmel.'; return; }
+  const btn = $('hb-' + ch.id), samples = [], end = Date.now() + 8000;
+  measuring = ch.id; btn.disabled = true;
+  const take = p => samples.push(p); fixListeners.push(take); take(gps);
+  const tick = setInterval(() => {
+    const left = Math.ceil((end - Date.now()) / 1000);
+    btn.textContent = `Måler … ${Math.max(0, left)}`;
+    if (Date.now() < end) return;
+    clearInterval(tick); fixListeners = fixListeners.filter(f => f !== take); measuring = null; btn.disabled = false; btn.textContent = '📍 Flytt hit';
+    let sw = 0, la = 0, lo = 0, best = 999;
+    for (const s of samples) { const w = 1 / Math.max(1, s.acc) ** 2; sw += w; la += s.lat * w; lo += s.lon * w; best = Math.min(best, s.acc); }
+    const pos = { lat: la / sw, lon: lo / sw, acc: Math.round(best) };
+    if (best > 30) { $('st-' + ch.id).textContent = `For dårlig GPS (±${pos.acc} m) – prøv igjen ute i det fri`; return; }
+    const close = Object.entries(setupHidden).find(([id, p]) => id !== ch.id && distBearing(p, pos).d < 8);
+    setupHidden[ch.id] = pos; blip(880); buzz([60, 40, 60]);
+    $('st-' + ch.id).textContent = `✅ Gjemt (±${pos.acc} m)` + (close ? ` – nær ${CHARS.find(c => c.id === close[0]).name}, flytt gjerne lenger unna` : '') + postSafety(ch.id);
+    redrawSetupMap();
+    $('bStartHunt').disabled = !Object.keys(setupHidden).length;
+  }, 250);
+}
+function onGps() {
+  if ($('uteSetup').classList.contains('on') && gps && !setupStart && gps.acc < 30) setupStart = { lat: gps.lat, lon: gps.lon };
+  if ($('uteSetup').classList.contains('on') && gps) {
+    $('gpsInfo').textContent = gps.acc > 20 ? 'Svakt signal – vent litt, eller gå mer ut i det åpne' : 'GPS klar 👍';
+    if (lmap && !mapCentered) { lmap.setView([gps.lat, gps.lon], 18); mapCentered = true; }
+    if (Date.now() - lastMapDraw > 2000) { lastMapDraw = Date.now(); redrawSetupMap(); }
+  }
+  updateSat();
+}
+// Lokale koordinater i meter rundt et origo (a.lat0/a.lon0)
+const toXY = (a, p) => [(p.lon - a.lon0) * Math.cos(a.lat0 * DEG) * 111320, (p.lat - a.lat0) * 110540];
+const fromXY = (a, x, y) => ({ lat: a.lat0 + y / 110540, lon: a.lon0 + x / (Math.cos(a.lat0 * DEG) * 111320) });
+const llXY = (a, [lat, lon]) => toXY(a, { lat, lon });
+function inPoly(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
+function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; const t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+function lineDist(p, pts, closed) {
+  if (pts.length === 1) return Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]);
+  let d = Infinity; for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, segDist(p, pts[i], pts[i + 1]));
+  if (closed && pts.length > 2) d = Math.min(d, segDist(p, pts[pts.length - 1], pts[0])); return d;
+}
+// Spillområde: tegnet på kartet, ellers en rute rundt gjemmestedene + der den voksne startet, med 15 m margin
+function makeArea(pts, poly) {
+  const all = poly?.length > 2 ? poly.map(([lat, lon]) => ({ lat, lon })) : pts;
+  const a = { lat0: all.reduce((s, p) => s + p.lat, 0) / all.length, lon0: all.reduce((s, p) => s + p.lon, 0) / all.length };
+  if (poly?.length > 2) { a.poly = poly; a.drawn = true; return a; }
+  const xy = pts.map(p => toXY(a, p)), M = 15;
+  const x0 = Math.min(...xy.map(q => q[0])) - M, x1 = Math.max(...xy.map(q => q[0])) + M, y0 = Math.min(...xy.map(q => q[1])) - M, y1 = Math.max(...xy.map(q => q[1])) + M;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hw = Math.max(15, (x1 - x0) / 2), hh = Math.max(15, (y1 - y0) / 2);
+  a.poly = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh]].map(([x, y]) => { const p = fromXY(a, x, y); return [p.lat, p.lon]; });
+  return a;
+}
+function upgradeArea(a) { // eldre lagrede jakter hadde bare en rute i meter
+  if (a && !a.poly && a.x0 !== undefined) a.poly = [[a.x0, a.y0], [a.x1, a.y0], [a.x1, a.y1], [a.x0, a.y1]].map(([x, y]) => { const p = fromXY(a, x, y); return [p.lat, p.lon]; });
+  return a;
+}
+const areaXY = a => a.poly.map(q => llXY(a, q));
+function areaCenter(a) { const xy = areaXY(a); return fromXY(a, xy.reduce((s, q) => s + q[0], 0) / xy.length, xy.reduce((s, q) => s + q[1], 0) / xy.length); }
+const DANGER = { vei: 'vei', vann: 'vann', jernbane: 'jernbane', bratt: 'et bratt stup', annet: 'noe farlig' };
+function dangerDist(a, p, dz) {
+  const xy = dz.pts.map(q => llXY(a, q));
+  if (dz.kind === 'circle') return Math.hypot(p[0] - xy[0][0], p[1] - xy[0][1]) - (dz.r || 12);
+  if (dz.kind === 'poly') return inPoly(p, xy) ? 0 : lineDist(p, xy, true);
+  return Math.max(0, lineDist(p, xy, false) - (dz.type === 'vei' ? 3 : 1));
+}
+let dangerState = { level: 0, at: 0, alerted: false };
+const dangerKey = t => ['vei', 'vann', 'bratt'].includes(t) ? t : 'annet';
+// Anya passer på farer: under ca. 20 m en advarsel, under ca. 8 m en sterk STOPP
+function checkDanger(now, h) {
+  const a = hunt?.area, list = hunt?.dangers; if (!a || !list?.length || !gps) return false;
+  const p = toXY(a, gps); let best = null;
+  for (const dz of list) { const d = dangerDist(a, p, dz); if (!best || d < best.d) best = { d, dz }; }
+  const d = best.d - Math.min(gps.acc, 15) * .3, name = DANGER[best.dz.type] || 'noe farlig';
+  if (d < 8) {
+    if (dangerState.level < 2 || now - dangerState.at > 6000) {
+      dangerState.level = 2; dangerState.at = now; busyUntil = now + 5000;
+      anyaAlarm(`STOPP! Det er ${name} rett ved! Gå tilbake til den voksne!`, 'fare_' + dangerKey(best.dz.type) + '_stopp');
+      if (!dangerState.alerted) { dangerState.alerted = true; sendAlert(`⚠️ Barnet er nær ${name} (under ca. 10 m). Gå og se etter barnet!`); }
+    }
+    const c = areaCenter(a), db = distBearing(gps, c);
+    $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
+    $('heat').classList.add('out'); setHeat(1, `⛔ ${name[0].toUpperCase() + name.slice(1)} rett ved – gå tilbake!`);
+    return true;
+  }
+  if (d < 20) {
+    if (dangerState.level < 1 || now - dangerState.at > 15000) { dangerState.level = 1; dangerState.at = now; busyUntil = now + 4000; anyaAlarm(`Oi! Det er ${name} der borte. Vi holder oss unna!`, 'fare_' + dangerKey(best.dz.type) + '_naer'); }
+    if (dangerState.level === 2) { dangerState.level = 1; $('heat').classList.remove('out'); }
+    return false;
+  }
+  if (dangerState.level) { if (dangerState.alerted) sendAlert('✅ Barnet er unna faresonen igjen.', 'default'); dangerState = { level: 0, at: 0, alerted: false }; $('heat').classList.remove('out'); }
+  return false;
+}
+/* ---------- Satellitt-indikator: grønn under ±2 m, gul 2–8 m, rød over 8 m ---------- */
+function updateSat() {
+  const lost = !gps || Date.now() - gps.t > 10000;
+  const txt = lost ? (gps ? '🛰 mistet' : '🛰 …') : `🛰 ±${gps.acc < 10 ? gps.acc.toFixed(1) : Math.round(gps.acc)} m`;
+  const lvl = lost || gps.acc > 8 ? 'sat-bad' : gps.acc < 2 ? 'sat-ok' : 'sat-mid';
+  for (const id of ['sat', 'satSetup']) { const e = $(id); e.textContent = txt; for (const c of ['sat-ok', 'sat-mid', 'sat-bad']) e.classList.toggle(c, c === lvl); }
+}
+setInterval(updateSat, 1000);
+/* ---------- Ekte kart i oppsettet (Leaflet + Kartverket/OpenStreetMap) ---------- */
+let mapCentered = false, lmap = null, lLayers = null, mapMode = null, setupArea = [], setupDangers = [], leafletLoaded = null, lastMapDraw = 0;
+const loadLeaflet = () => leafletLoaded ??= new Promise((res, rej) => {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(l);
+  const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
+});
+function currentSetupArea() {
+  const pts = Object.values(setupHidden).concat(setupStart ? [setupStart] : []);
+  if (setupArea.length > 2) return makeArea(pts, setupArea);
+  return pts.length ? makeArea(pts) : null;
+}
+async function initSetupMap() {
+  try { await loadLeaflet(); } catch (e) { $('mapHint').textContent = 'Kartet kunne ikke lastes (krever nett). Du kan fortsatt gjemme med GPS.'; return; }
+  if (!lmap) {
+    lmap = window.L.map('setupMap').setView(gps ? [gps.lat, gps.lon] : [59.21, 9.61], gps ? 18 : 13);
+    const topo = window.L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png', { maxZoom: 20, maxNativeZoom: 18, attribution: '© Kartverket' });
+    const osm = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, attribution: '© OpenStreetMap' });
+    topo.addTo(lmap); window.L.control.layers({ 'Topo (Kartverket)': topo, 'OpenStreetMap': osm }).addTo(lmap);
+    lLayers = window.L.layerGroup().addTo(lmap);
+    lmap.on('click', onMapClick);
+  }
+  setTimeout(() => { lmap.invalidateSize(); if (gps) { lmap.setView([gps.lat, gps.lon], 18); mapCentered = true; } }, 150);
+  redrawSetupMap();
+}
+function redrawSetupMap() {
+  if (!lmap || !lLayers) return; lLayers.clearLayers();
+  const area = currentSetupArea();
+  if (area) window.L.polygon(area.poly, { color: '#23864a', weight: 3, fillOpacity: .12, dashArray: area.drawn ? null : '6 6' }).addTo(lLayers);
+  if (mapMode === 'area' && setupArea.length) { window.L.polyline(setupArea, { color: '#23864a', weight: 4 }).addTo(lLayers); setupArea.forEach(p => window.L.circleMarker(p, { radius: 6, color: '#23864a' }).addTo(lLayers)); }
+  for (const dz of setupDangers) {
+    const st = { color: '#e02020', weight: dz.type === 'vei' ? 6 : 4, fillOpacity: .25 };
+    const lay = dz.kind === 'circle' ? window.L.circle(dz.pts[0], { ...st, radius: dz.r || 12 }) : dz.kind === 'poly' ? window.L.polygon(dz.pts, st) : window.L.polyline(dz.pts, st);
+    lay.bindTooltip('⚠️ ' + (DANGER[dz.type] || dz.type)).addTo(lLayers);
+  }
+  const order = Object.keys(setupHidden);
+  if ($('orderOn').checked && order.length > 1) window.L.polyline(order.map(id => [setupHidden[id].lat, setupHidden[id].lon]), { color: '#ff6fb5', weight: 4, dashArray: '4 8' }).addTo(lLayers);
+  order.forEach((id, i) => window.L.marker([setupHidden[id].lat, setupHidden[id].lon], { icon: window.L.divIcon({ html: portrait(id), className: 'pin', iconSize: [36, 44], iconAnchor: [18, 44] }) }).bindTooltip(($('orderOn').checked ? (i + 1) + '. ' : '') + CHARS.find(c => c.id === id).name).addTo(lLayers));
+  if (gps) window.L.circleMarker([gps.lat, gps.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2f7fd8', fillOpacity: 1 }).addTo(lLayers);
+}
+function postSafety(id) { // advar den voksne hvis en venn er gjemt nær en fare eller utenfor området
+  const p = setupHidden[id], area = currentSetupArea(); if (!p || !area) return '';
+  const xy = toXY(area, p); let warn = '';
+  for (const dz of setupDangers) if (dangerDist(area, xy, dz) < 15) { warn = ` – ⚠️ nær ${DANGER[dz.type]}, flytt gjerne`; break; }
+  if (area.drawn && !inPoly(xy, areaXY(area))) warn += ' – ⚠️ utenfor spillområdet';
+  return warn;
+}
+function onMapClick(e) {
+  const ll = [e.latlng.lat, e.latlng.lng];
+  if (mapMode?.startsWith('place:')) {
+    const id = mapMode.slice(6); setupHidden[id] = { lat: ll[0], lon: ll[1], acc: 0, map: true };
+    mapMode = null; $('mapHint').textContent = ''; $('bStartHunt').disabled = false; blip(880);
+    $('st-' + id).textContent = '✅ Gjemt på kartet' + postSafety(id);
+  } else if (mapMode === 'area') { setupArea.push(ll); $('mapHint').textContent = `Hjørne ${setupArea.length} satt. Trykk flere hjørner, og «✔ Ferdig område» til slutt.`; }
+  else if (mapMode === 'danger') { setupDangers.push({ type: $('dangerType').value, kind: 'circle', pts: [ll], r: 12 }); $('mapHint').textContent = 'Fare markert (rød sirkel, 12 m). Trykk for flere, og «✔ Ferdig» til slutt.'; }
+  redrawSetupMap();
+}
+async function findDangers() {
+  const area = currentSetupArea();
+  let s, w, n, e;
+  if (area) { const la = area.poly.map(p => p[0]), lo = area.poly.map(p => p[1]); s = Math.min(...la); n = Math.max(...la); w = Math.min(...lo); e = Math.max(...lo); }
+  else if (gps) { s = n = gps.lat; w = e = gps.lon; }
+  else { $('mapHint').textContent = 'Trenger GPS eller minst én gjemt venn først.'; return; }
+  const pl = 80 / 110540, po = 80 / (111320 * Math.cos(s * DEG)), bb = `${s - pl},${w - po},${n + pl},${e + po}`;
+  const q = `[out:json][timeout:20];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street|road)$"](${bb});way["railway"~"^(rail|light_rail|tram)$"](${bb});way["natural"="water"](${bb});way["landuse"="reservoir"](${bb});way["waterway"~"^(river|stream|canal|ditch|drain)$"](${bb});way["natural"="cliff"](${bb}););out geom;`;
+  $('mapHint').textContent = 'Søker etter veier, vann, jernbane og stup i kartdata …';
+  try {
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+    const j = await r.json(); setupDangers = setupDangers.filter(d => !d.auto);
+    const cnt = { vei: 0, vann: 0, jernbane: 0, bratt: 0 };
+    for (const el of j.elements || []) {
+      if (!el.geometry) continue; const t = el.tags || {}, pts = el.geometry.map(g => [g.lat, g.lon]); let type = null, kind = 'line';
+      if (t.highway) type = 'vei'; else if (t.railway) type = 'jernbane'; else if (t.natural === 'water' || t.landuse === 'reservoir') { type = 'vann'; kind = 'poly'; } else if (t.waterway) type = 'vann'; else if (t.natural === 'cliff') type = 'bratt';
+      if (type) { setupDangers.push({ type, kind, pts, auto: true }); cnt[type]++; }
+    }
+    $('mapHint').textContent = `Fant ${cnt.vei} vei(er), ${cnt.vann} vann/bekk(er), ${cnt.jernbane} jernbane og ${cnt.bratt} stup. Kartdata kan mangle ting – gå over området selv og marker det som mangler.`;
+  } catch (err) { $('mapHint').textContent = 'Fikk ikke hentet kartdata nå (krever nett). Marker farene selv med «⚠️ Marker fare».'; }
+  redrawSetupMap();
+  Object.keys(setupHidden).forEach(id => { const el = $('st-' + id); if (el && !el.textContent.includes('⚠️')) el.textContent += postSafety(id); });
+}
+$('bMe').onclick = () => { if (lmap && gps) lmap.setView([gps.lat, gps.lon], 19); };
+$('bArea').onclick = () => {
+  if (mapMode !== 'area') { mapMode = 'area'; setupArea = []; $('bArea').textContent = '✔ Ferdig område'; $('mapHint').textContent = 'Trykk hjørnene i spillområdet på kartet – rundt hagen, tunet eller langs stien.'; }
+  else { mapMode = null; $('bArea').textContent = '✏️ Tegn spillområde'; if (setupArea.length < 3) { setupArea = []; $('mapHint').textContent = 'For få hjørner – bruker automatisk område rundt vennene.'; } else $('mapHint').textContent = `Spillområdet er tegnet (${setupArea.length} hjørner).`; }
+  redrawSetupMap();
+};
+$('bDanger').onclick = () => {
+  if (mapMode !== 'danger') { mapMode = 'danger'; $('bDanger').textContent = '✔ Ferdig'; $('mapHint').textContent = 'Velg type fare, og trykk på kartet der faren er.'; }
+  else { mapMode = null; $('bDanger').textContent = '⚠️ Marker fare'; $('mapHint').textContent = `${setupDangers.length} fare(r) markert.`; }
+};
+$('bAuto').onclick = findDangers;
+$('bClearMap').onclick = () => { setupArea = []; setupDangers = []; mapMode = null; $('bArea').textContent = '✏️ Tegn spillområde'; $('bDanger').textContent = '⚠️ Marker fare'; $('mapHint').textContent = 'Område og farer er nullstilt.'; redrawSetupMap(); };
+$('orderOn').onchange = redrawSetupMap;
+let outState = 0, outWarnAt = 0, outStrong = 0, alertSent = false;
+/* ---------- Varsel til voksen-mobil (ntfy.sh), av som standard ---------- */
+const alertCfg = store.get('sr-alert', { on: false, topic: null });
+function alertTopic() {
+  if (!alertCfg.topic) { const a = new Uint8Array(10); crypto.getRandomValues(a); alertCfg.topic = 'sjorover-' + [...a].map(b => b.toString(36).padStart(2, '0')).join('').slice(0, 16); store.set('sr-alert', alertCfg); }
+  return alertCfg.topic;
+}
+async function sendAlert(msg, prio = 'urgent') {
+  if (!alertCfg.on) return false;
+  try { const r = await fetch(`https://ntfy.sh/${alertTopic()}?title=${encodeURIComponent('Finn Vera')}&priority=${prio}&tags=${prio === 'urgent' ? 'warning' : 'elephant'}`, { method: 'POST', body: msg }); return r.ok; }
+  catch (e) { return false; }
+}
+let qrLoaded = null;
+const loadQr = () => qrLoaded ??= new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+function renderAlertUI() {
+  $('alertOn').checked = alertCfg.on; $('alertBox').style.display = alertCfg.on ? 'block' : 'none';
+  if (!alertCfg.on) return;
+  const t = alertTopic(); $('alertTopic').textContent = t;
+  loadQr().then(() => { $('alertQr').innerHTML = ''; new QRCode($('alertQr'), { text: 'https://ntfy.sh/' + t, width: 150, height: 150 }); })
+    .catch(() => { $('alertQr').textContent = 'QR-koden kunne ikke lastes – skriv inn kanalnavnet i appen.'; });
+}
+$('alertOn').onchange = () => { alertCfg.on = $('alertOn').checked; store.set('sr-alert', alertCfg); renderAlertUI(); };
+$('bAlertTest').onclick = async () => { $('alertStatus').textContent = 'Sender …'; const ok = await sendAlert('Testvarsel fra Finn Vera – det virker!', 'default'); $('alertStatus').textContent = ok ? '✅ Sendt – sjekk voksen-mobilen' : '❌ Fikk ikke sendt – sjekk at mobilen har nett'; };
+function drawMap(h) {
+  const cv = $('map'), a = hunt?.area; if (!a) return;
+  const xy = areaXY(a), xs = xy.map(q => q[0]), ys = xy.map(q => q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const x = cv.getContext('2d'), W = cv.width, pad = 16, span = Math.max(x1 - x0, y1 - y0) + 20, sc = (W - 2 * pad) / span;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, P = (px, py) => [W / 2 + (px - cx) * sc, W / 2 - (py - cy) * sc];
+  x.clearRect(0, 0, W, W);
+  x.strokeStyle = 'rgba(58,16,48,.15)'; x.lineWidth = 1;
+  for (let g = Math.floor((cx - span / 2) / 10) * 10; g < cx + span / 2; g += 10) { const [p] = P(g, 0); x.beginPath(); x.moveTo(p, 0); x.lineTo(p, W); x.stroke(); }
+  for (let g = Math.floor((cy - span / 2) / 10) * 10; g < cy + span / 2; g += 10) { const [, p] = P(0, g); x.beginPath(); x.moveTo(0, p); x.lineTo(W, p); x.stroke(); }
+  const path = () => { x.beginPath(); xy.forEach((q, i) => { const [u, v] = P(...q); i ? x.lineTo(u, v) : x.moveTo(u, v); }); x.closePath(); };
+  path(); x.fillStyle = 'rgba(60,196,110,.18)'; x.fill();
+  for (const dz of hunt.dangers || []) {
+    const pts = dz.pts.map(q => P(...llXY(a, q)));
+    x.strokeStyle = 'rgba(224,32,32,.85)'; x.fillStyle = 'rgba(224,32,32,.25)'; x.lineWidth = dz.type === 'vei' ? 7 : 4; x.beginPath();
+    if (dz.kind === 'circle') { x.arc(pts[0][0], pts[0][1], (dz.r || 12) * sc, 0, 7); x.fill(); x.stroke(); }
+    else { pts.forEach(([u, v], i) => i ? x.lineTo(u, v) : x.moveTo(u, v)); if (dz.kind === 'poly') { x.closePath(); x.fill(); } x.stroke(); }
+  }
+  path(); x.strokeStyle = outState || dangerState.level === 2 ? '#e02020' : '#23864a'; x.lineWidth = 5; x.stroke();
+  chars.forEach(c => { if (!c.userData.found) return; const [fx, fy] = P(...toXY(a, c.userData.tg)); x.fillStyle = '#ff6fb5'; x.beginPath(); x.arc(fx, fy, 7, 0, 7); x.fill(); });
+  if (gps) {
+    let [px, py] = P(...toXY(a, gps)); px = Math.max(8, Math.min(W - 8, px)); py = Math.max(8, Math.min(W - 8, py));
+    x.save(); x.translate(px, py); x.rotate(h * DEG); x.fillStyle = 'rgba(47,127,216,.35)'; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 30, -Math.PI / 2 - .5, -Math.PI / 2 + .5); x.fill(); x.restore();
+    x.fillStyle = '#2f7fd8'; x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(px, py, 9, 0, 7); x.fill(); x.stroke();
+  }
+  x.fillStyle = '#3a1030'; x.font = '800 20px sans-serif'; x.fillText('N', W / 2 - 7, 20);
+}
+// Anya passer på at barnet holder seg i spillområdet
+function checkArea(now, h) {
+  const a = hunt?.area; if (!a || !gps) return false;
+  const p = toXY(a, gps), xy = areaXY(a), out = inPoly(p, xy) ? 0 : lineDist(p, xy, true);
+  const thr = Math.max(3, Math.min(gps.acc, 15) * .5);
+  if (out > thr) {
+    if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!', 'anya_alarm1'); }
+    else if (now - outWarnAt > 7000) {
+      outState = 2; outWarnAt = now; outStrong++; busyUntil = now + 5000;
+      if (outStrong >= 3 && alertCfg.on) {
+        anyaAlarm('STOPP! Gå tilbake NÅ! Nå sier jeg ifra til en voksen!', 'anya_alarm3_varsel');
+        if (!alertSent) { alertSent = true; sendAlert('⚠️ Barnet har gått utenfor spillområdet og snur ikke. Gå og se etter barnet!'); }
+      } else if (outStrong >= 3) anyaAlarm('STOPP! Gå tilbake NÅ, ellers ringer jeg en voksen!', 'anya_alarm3'); else anyaAlarm('STOPP! Snu med en gang! Gå tilbake!', 'anya_alarm2');
+    }
+    const c = areaCenter(a), db = distBearing(gps, c);
+    $('arrow').style.transform = `rotate(${norm(db.br - h)}deg)`; $('arrow').style.opacity = 1;
+    $('heat').classList.add('out'); setHeat(1, '⛔ Utenfor spillområdet – snu!');
+    return true;
+  }
+  if (outState) { if (alertSent) { alertSent = false; sendAlert('✅ Barnet er tilbake i spillområdet.', 'default'); } outState = 0; $('heat').classList.remove('out'); busyUntil = now + 3000; nextAnya = now + 4000; anya('Bra! Nå er vi inne i spillområdet igjen.', false, 'anya_inne_igjen'); }
+  return false;
+}
+function startHunt(fromSaved) {
+  if (!fromSaved) {
+    hunt = { targets: Object.keys(setupHidden).map(id => ({ id, ...setupHidden[id], found: false })), ordered: $('orderOn').checked,
+      dangers: setupDangers.map(({ type, kind, pts, r }) => ({ type, kind, pts, r })) };
+    hunt.area = makeArea([...hunt.targets, ...(setupStart ? [setupStart] : [])], setupArea.length > 2 ? setupArea : null);
+  }
+  if (!hunt.area) hunt.area = makeArea(hunt.targets);
+  upgradeArea(hunt.area); hunt.dangers ??= [];
+  outState = 0; dangerState = { level: 0, at: 0, alerted: false }; $('heat').classList.remove('out'); $('map').style.display = 'block'; $('sat').style.display = 'inline-block';
+  store.set('sr-hunt', hunt);
+  mode = 'ute'; clearChars(); show('hud'); startCamera(); startGps();
+  $('bRehide').style.display = 'none'; $('arrow').style.display = 'block';
+  hunt.targets.forEach(tg => { const c = makeChar(tg.id); c.scale.setScalar(.7); c.visible = false; c.userData.found = !!tg.found; c.userData.tg = tg; scene.add(c); chars.push(c); });
+  total = chars.length; foundN = chars.filter(c => c.userData.found).length; updateCount();
+  setHeat(1, '✅ Mannskapet er gjemt!'); $('heatFill').style.background = '#3ccf6e';
+  setTimeout(() => $('heatFill').style.background = '', 2000);
+  anya('Arrr! Blodnebb her! Mannskapet har gjemt seg ute. Følg pilen og hør på meg!', true);
+  busyUntil = performance.now() + 6000; nextAnya = busyUntil; lastDist = null;
+  renderer.setAnimationLoop(renderUte);
+}
+function renderUte() {
+  const dt = clock.getDelta(), now = performance.now(), time = clock.elapsedTime;
+  applyOrientation(true); camera.position.set(0, 0, 0);
+  if (foundN < total) {
+    if (!gps) setHeat(0, 'Venter på GPS …');
+    else {
+      const h = heading(); drawMap(h);
+      if (checkArea(now, h) || checkDanger(now, h)) { chars.forEach(c => { if (!c.userData.found) c.visible = false; }); chars.forEach(c => animateChar(c, time, dt)); renderer.render(scene, camera); return; }
+      const info = c => { const db = distBearing(gps, c.userData.tg); return { c, score: db.d, d: db.d, br: db.br, diff: norm(db.br - h) }; };
+      const next = hunt.ordered ? chars.find(c => !c.userData.found) : null; // sti/løype: én og én i rekkefølge
+      const t = next ? info(next) : nearestTarget(info);
+      if (t) {
+        const nearR = Math.max(8, Math.min(gps.acc, 15));
+        t.near = t.d < nearR;
+        t.heat = THREE.MathUtils.clamp(1 - (t.d - 5) / 60, 0, 1);
+        if (lastDist != null && Math.abs(t.d - lastDist.d) > 3 && lastDist.c === t.c) t.trend = t.d < lastDist.d ? 1 : -1;
+        if (!lastDist || lastDist.c !== t.c || now - lastDist.t > 5000) lastDist = { d: t.d, c: t.c, t: now };
+        if (now > busyUntil - 3000) setHeat(t.heat, (t.near ? 'Kjempenær! 🔥' : t.heat > .6 ? 'Varmt!' : t.heat > .3 ? 'Lunkent' : 'Kaldt 🥶') + ` · ca. ${Math.round(t.d)} m`);
+        $('arrow').style.transform = `rotate(${t.diff}deg)`; $('arrow').style.opacity = t.near ? .3 : 1;
+        // Nær: vennen dukker opp i kameraet i riktig retning
+        chars.forEach(c => { if (!c.userData.found && c !== t.c) c.visible = false; });
+        const c = t.c;
+        if (t.near) {
+          const r = 4, b = t.br * DEG;
+          c.position.set(Math.sin(b) * r, -1.1, -Math.cos(b) * r); c.userData.base = -1.1; faceOrigin(c); c.visible = true;
+          camera.getWorldDirection(tmp);
+          const a = tmp.angleTo(c.position.clone().normalize()) / DEG;
+          if (a < 16) { holdT[c.userData.id] = (holdT[c.userData.id] || 0) + dt; if (holdT[c.userData.id] > .5) onFound(c); } else holdT[c.userData.id] = 0;
+        } else c.visible = false;
+        anyaTick(now, t); friendAnswers(now, t);
+      }
+    }
+  }
+  chars.forEach(c => { if (c.userData.found && c.userData.jump > 3) c.visible = false; animateChar(c, time, dt); });
+  renderer.render(scene, camera);
+}
+
+/* ================= SJØRØVERVISA: melodi, tekst, styrke og tonetreff ================= */
+const BPM = 112, BEAT = 60 / BPM;
+// Hver linje: stavelser og MIDI-toner (én tone per stavelse). Siste stavelse varer 2 slag, så 1 slag pause.
+const SONG = [
+  ['Vi sei-lte fra en pal-me-strand', [67, 72, 72, 74, 76, 74, 72, 71], 48],
+  ['med kart og kik-kert, sverd i hand.', [67, 71, 71, 72, 74, 72, 71, 67], 43],
+  ['Så kom en storm så svart og stor –', [67, 72, 72, 74, 76, 77, 76, 74], 41],
+  ['og Blod-nebb fløy fra ski-pets bord!', [72, 71, 69, 67, 69, 71, 74, 72], 48],
+  ['Jo, ho, hoi og hiv og hei,', [72, 74, 76, 72, 74, 76, 79], 48],
+  ['Blod-nebb, Blod-nebb, hør på meg!', [79, 77, 76, 74, 76, 74, 72], 43],
+  ['Gull og per-ler, kis-te og skatt –', [72, 72, 74, 74, 76, 76, 74, 74], 41],
+  ['vis oss vei-en, vi gra-ver i natt!', [77, 76, 74, 72, 74, 76, 74, 71, 72], 48],
+  ['Vi let-te un-der hver en stein,', [67, 72, 72, 74, 76, 74, 72, 71], 48],
+  ['i hver en busk og hver en grein.', [67, 71, 71, 72, 74, 72, 71, 67], 43],
+  ['Nå står he-le mann-skap-et her –', [67, 72, 72, 74, 76, 77, 76, 74], 41],
+  ['så Blod-nebb, vis oss hvor den er!', [72, 71, 69, 67, 69, 71, 74, 72], 48],
+  ['Jo, ho, hoi og hiv og hei,', [72, 74, 76, 72, 74, 76, 79], 48],
+  ['Blod-nebb, Blod-nebb, hør på meg!', [79, 77, 76, 74, 76, 74, 72], 43],
+  ['Gull og per-ler, kis-te og skatt –', [72, 72, 74, 74, 76, 76, 74, 74], 41],
+  ['vis oss vei-en, vi gra-ver i natt!', [77, 76, 74, 72, 74, 76, 74, 71, 72], 48],
+];
+const sylls = txt => txt.split(' ').filter(w => w !== '–').flatMap((w, wi) => w.split('-').map((p, pi, arr) => ({ p, end: pi === arr.length - 1 })));
+const LEVELCFG = { 3: { tol: 2.6, need: .4 }, 5: { tol: 1.9, need: .5 }, 7: { tol: 1.3, need: .6 } };
+const SCOLD_LOW = ['Hææ? Jeg hører ingenting!', 'Høyere, landkrabber!', 'Er dere mus eller sjørøvere?!', 'SYNG SÅ DET RISTER I MASTA!'];
+const SCOLD_OFF = ['Au, mine ører! Vil du ha gull, må du synge FINT!', 'Falskt! Det låter som en sjøsyk måke!', 'Treff tonene, matros! Ellers får du ikke en eneste gullmynt!'];
+const PRAISE = ['Arrr! Nå snakker vi!', 'Vakkert! Mer!', 'Skraaa! Blodnebb danser!'];
+let notes = [], song = null, mic = null, micAn = null, micBuf = null, tries = 0;
+(function buildNotes() {
+  let t = 2 * BEAT * 2; // nedtelling: 4 slag
+  SONG.forEach(([txt, mid, root], li) => {
+    const syl = sylls(txt);
+    if (syl.length !== mid.length) console.warn('SONG mismatch', li, syl.length, mid.length);
+    syl.forEach((sy, i) => { const d = i === syl.length - 1 ? 2 : 1; notes.push({ li, i, sy: sy.p, m: mid[i], t, d: d * BEAT, root }); t += d * BEAT; });
+    t += BEAT;
+  });
+  notes.end = t + BEAT;
+})();
+function lyricsHTML() {
+  return SONG.map(([txt], li) => { let i = 0; return `<p id="ly${li}">` + txt.split(' ').map(w => w === '–' ? '–' : w.split('-').map(p => `<span class="sy" id="sy${li}_${i++}">${p}</span>`).join('')).join(' ') + '</p>'; }).join('');
+}
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function tone(type, f, t, d, v, filt = 2500) {
+  const a = audio(), o = a.createOscillator(), g = a.createGain(), fl = a.createBiquadFilter();
+  o.type = type; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = filt;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.setValueAtTime(v, t + d * .75); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(fl).connect(g).connect(song.out); o.start(t); o.stop(t + d + .05);
+}
+function drum(t, low = true) {
+  const a = audio(), b = a.createBuffer(1, a.sampleRate * .15, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = low ? 'lowpass' : 'highpass'; f.frequency.value = low ? 180 : 3000; g.gain.value = low ? .9 : .25;
+  s.connect(f).connect(g).connect(song.out); s.start(t);
+}
+function scheduleMusic(t0) {
+  // nedtelling: 4 trommeslag
+  for (let i = 0; i < 4; i++) drum(t0 + i * BEAT, true);
+  notes.forEach(n => {
+    const t = t0 + n.t;
+    tone('square', mtof(n.m), t, n.d * .95, .07, 1800);        // melodien (svak, så barna hører tonen)
+    tone('triangle', mtof(n.m), t, n.d * .95, .10, 3000);
+  });
+  // akkompagnement: bass og trekkspill-akkord på hvert slag, tromme
+  for (let b = 4; b * BEAT < notes.end; b++) {
+    const t = b * BEAT, cur = notes.filter(n => n.t <= t + .01).pop() || notes[0], r = cur.root;
+    tone('sawtooth', mtof(r - 12 + (b % 2 ? 7 : 0)), t0 + t, BEAT * .9, .13, 600);
+    if (b % 2 === 0) [0, 4, 7].forEach(iv => tone('sawtooth', mtof(r + 12 + iv + (r === 43 ? 0 : 0)), t0 + t + BEAT * .5, BEAT * .45, .035, 1500));
+    drum(t0 + t, b % 2 === 0); 
+  }
+}
+function pitchOf(buf, sr) { // autokorrelasjon, gir Hz eller -1
+  let n = buf.length, rms = 0; for (let i = 0; i < n; i++) rms += buf[i] * buf[i]; rms = Math.sqrt(rms / n);
+  if (rms < .01) return [-1, rms];
+  let best = -1, bestC = 0; const minL = Math.floor(sr / 1100), maxL = Math.floor(sr / 80);
+  for (let lag = minL; lag < maxL; lag++) { let c = 0; for (let i = 0; i < n - lag; i += 2) c += buf[i] * buf[i + lag]; if (c > bestC) { bestC = c; best = lag; } }
+  let e = 0; for (let i = 0; i < n; i += 2) e += buf[i] * buf[i];
+  if (best < 0 || bestC / e < .45) return [-1, rms];
+  return [sr / best, rms];
+}
+async function openSong() {
+  renderer.setAnimationLoop(null); stopCamera();
+  $('bn').src = `img/blodnebb_${BNV()}.webp`; $('lyr').innerHTML = lyricsHTML(); $('lyr').scrollTop = 0; $('bSing').textContent = tries ? '🎤 Syng igjen!' : '🎤 Syng!';
+  $('bSing').style.display = 'inline-block'; $('bSkip').style.display = tries >= 2 ? 'inline-block' : 'none';
+  setBar('mLoud', 0); setBar('mPitch', 0); setBar('mMood', 0); $('note').textContent = '';
+  show('sang'); $('bn').className = 'dance';
+  sBub('Skraaa! Der er dere endelig! Jeg viser dere skatten … men FØRST må dere synge visa mi! Vil du ha gull, må du synge fint!', true);
+}
+function setBar(id, f) { $(id).firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; }
+function sBub(text, talk = false, mad = false) {
+  $('sBubble').textContent = text; $('sBubble').classList.toggle('mad', mad);
+  if (talk) speak(text, mad ? { pitch: .9, rate: 1.15 } : ANYA_VOICE);
+}
+async function startSing() {
+  $('bSing').style.display = 'none'; audio();
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (!mic) {
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } }); }
+    catch (e) { sBub('Jeg får ikke høre dere! Tillat mikrofonen i nettleseren, og trykk Syng igjen.', true, true); $('bSing').style.display = 'inline-block'; return; }
+    const src = ac.createMediaStreamSource(mic); micAn = ac.createAnalyser(); micAn.fftSize = 2048; src.connect(micAn); micBuf = new Float32Array(micAn.fftSize);
+  }
+  const lv = LEVELCFG[LEVEL()] || LEVELCFG[3];
+  song = { t0: ac.currentTime + .3, out: ac.createGain(), lv, good: 0, total: 0, quiet: 0, off: 0, lowN: 0, offN: 0, lastScold: 0, floor: .012, li: -1, ni: -1, mood: 0 };
+  song.out.gain.value = .55; song.out.connect(ac.destination);
+  scheduleMusic(song.t0);
+  sBub('Én, to, tre, fire – SYNG!');
+  $('bn').className = '';
+  requestAnimationFrame(songTick);
+}
+function songTick() {
+  if (!song) return;
+  const t = ac.currentTime - song.t0, now = performance.now();
+  micAn.getFloatTimeDomainData(micBuf);
+  const [f, rms] = pitchOf(micBuf, ac.sampleRate);
+  if (t < 4 * BEAT) { song.floor = Math.min(.03, Math.max(.008, song.floor * .9 + rms * .1)); requestAnimationFrame(songTick); return; }
+  const loudLvl = Math.min(1, rms / .12);
+  setBar('mLoud', loudLvl);
+  const n = notes.find(x => t >= x.t && t < x.t + x.d);
+  if (n && n.li !== song.li) { if (song.li >= 0) $('ly' + song.li).classList.remove('now'); song.li = n.li; const el = $('ly' + n.li); el.classList.add('now'); $('lyr').scrollTo({ top: el.offsetTop - $('lyr').offsetTop - 44, behavior: 'smooth' }); }
+  document.querySelectorAll('.sy.on').forEach(e => e.classList.remove('on')); if (n) $(`sy${n.li}_${n.i}`)?.classList.add('on');
+  const dt = 1 / 60;
+  if (n) {
+    song.total += dt;
+    const loud = rms > Math.max(.03, song.floor * 2.2);
+    let hit = false, dev = 9;
+    if (loud && f > 0) { const m = 69 + 12 * Math.log2(f / 440); dev = Math.abs(((m - n.m) % 12 + 18) % 12 - 6); hit = dev <= song.lv.tol; }
+    setBar('mPitch', loud && f > 0 ? Math.max(0, 1 - dev / 6) : 0);
+    if (loud && hit) { song.good += dt; song.quiet = 0; song.off = 0; }
+    else if (loud) { song.good += dt * .25; song.off += dt; song.quiet = 0; }
+    else { song.quiet += dt; }
+    song.mood = song.good / Math.max(1, notes.reduce((s, x) => s + x.d, 0) * song.lv.need);
+    setBar('mMood', song.mood);
+    $('bn').style.transform = `scale(${.85 + Math.min(1, song.mood) * .35})`;
+    if (now - song.lastScold > 3800) {
+      if (song.quiet > 2) { sBub(SCOLD_LOW[Math.min(song.lowN++, SCOLD_LOW.length - 1)], true, true); $('bn').className = 'angry'; song.lastScold = now; song.quiet = 0; }
+      else if (song.off > 2.5) { sBub(SCOLD_OFF[song.offN++ % SCOLD_OFF.length], true, true); $('bn').className = 'angry'; song.lastScold = now; song.off = 0; }
+      else if (loud && hit && now - song.lastScold > 9000) { sBub(rnd(PRAISE)); $('bn').className = 'dance'; song.lastScold = now; }
+    }
+    if (now - song.lastScold > 2500 && $('bn').className === 'angry') $('bn').className = '';
+  }
+  if (t > notes.end) { endSong(); return; }
+  requestAnimationFrame(songTick);
+}
+function endSong() {
+  const ok = song.mood >= 1; try { song.out.disconnect(); } catch (e) {} song = null; tries++;
+  document.querySelectorAll('#lyr .now').forEach(e => e.classList.remove('now'));
+  if (ok) { $('bn').className = 'dance'; sBub('ARRR! Det var den vakreste visa jeg har hørt! Dere har fortjent skatten!', true); setTimeout(win, 4500); }
+  else { $('bn').className = 'angry'; sBub(tries >= 2 ? 'Fortsatt for lavt og falskt! Én gang til – eller la den voksne hjelpe.' : 'Neeei! Det var ikke bra nok! Én gang til, og nå SKIKKELIG høyt og fint!', true, true); $('bSing').textContent = '🎤 Syng igjen!'; $('bSing').style.display = 'inline-block'; if (tries >= 2) $('bSkip').style.display = 'inline-block'; }
+}
+$('bSing').onclick = startSing;
+if (location.hash === '#sang') setTimeout(() => { mode = 'inne'; openSong(); }, 300); // test: hopp rett til visa
+$('bSkip').onclick = () => { if (song) { try { song.out.disconnect(); } catch (e) {} song = null; } win(); };
+
+/* ---------- Album ---------- */
+function openAlbum() {
+  const a = album();
+  $('albumGrid').innerHTML = CHARS.map(ch => `<div class="${a.has(ch.id) ? '' : 'no'}">${portrait(ch.id)}${a.has(ch.id) ? ch.name : '?'}<span>${a.has(ch.id) ? ch.what : 'ikke funnet ennå'}</span></div>`).join('')
+    + `<div>${portrait('anya')}Blodnebb<span>kapteinens papegøye</span></div>`;
+  show('album');
+}
+
+/* ---------- Knapper ---------- */
+function toStart() { if (song) { try { song.out.disconnect(); } catch (e) {} song = null; } tries = 0; $('bSing').textContent = '🎤 Syng!'; $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+$('bInne').onclick = () => { speak(' '); loadClips(); startInne(); };
+$('bUte').onclick = () => { speak(' '); loadClips(); openUte(); };
+$('bUteCont').onclick = () => startHunt(true);
+$('bUteNew').onclick = openSetup;
+$('bUteBack').onclick = toStart;
+$('bSetupBack').onclick = toStart;
+$('bStartHunt').onclick = () => startHunt(false);
+$('bAlbum').onclick = openAlbum;
+$('bAlbumBack').onclick = () => show('start');
+$('bHelp').onclick = () => show('help');
+$('bHelpBack').onclick = () => show('start');
+$('bQuit').onclick = () => { if (mode === 'ute') saveHunt(); toStart(); };
+$('bHome').onclick = toStart;
+$('bAgain').onclick = () => { if (mode === 'ute') { toStart(); openUte(); } else startInne(); };
+$('bRehide').onclick = () => { if (mode === 'inne') { anya('Mannskapet gjemmer seg på nytt! Lukk øynene og tell til tre!', true); busyUntil = performance.now() + 4500; setTimeout(placeInne, 400); } };
+$('bShout').onclick = () => {
+  if (!mode || foundN >= total) return;
+  const c = chars.find(x => !x.userData.found); if (!c) return;
+  busyUntil = 0; nextAnya = 0; callFriend(CHARS.find(x => x.id === c.userData.id), null);
+  calling.at = performance.now() + 4000;
+};
+
+/* ---------- App (PWA): installering og oppdateringer ---------- */
+let installEvt = null, pendingReload = false;
+/* Tilbud om å legge Vera på mobilen: vises av seg selv på startskjermen.
+   Nettleseren krever ett trykk fra brukeren – helt automatisk installering er ikke lov. */
+const UA = navigator.userAgent;
+const IS_APP = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const IS_ANDROID = /Android/i.test(UA), IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_SAMSUNG = /SamsungBrowser/i.test(UA);
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|Line\/|MicroMessenger|; wv\)/i.test(UA) || /^android-app:/.test(document.referrer);
+const CHROME_URL = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+function instHide(days) {
+  $('instBox').style.display = 'none';
+  if (days) try { localStorage.setItem('sr-inst-no', String(Date.now() + days * 864e5)); } catch (e) {}
+}
+function instOffer() {
+  if (IS_APP) return;
+  try { if (+localStorage.getItem('sr-inst-no') > Date.now()) return; } catch (e) {}
+  if (!IS_ANDROID && !IS_IOS && !installEvt) return;   // PC: bare når nettleseren selv kan installere
+  $('instBox').style.display = 'block';
+}
+function instHelp() {
+  let steps;
+  if (IS_IOS) steps = ['Åpne siden i <b>Safari</b> (ikke inne i Facebook eller Messenger).',
+                       'Trykk <b>Del</b>-knappen (firkant med pil opp).',
+                       'Velg <b>«Legg til på Hjem-skjerm»</b> og trykk <b>Legg til</b>.'];
+  else if (IS_SAMSUNG) steps = ['Trykk <b>☰</b> nederst til høyre.', 'Velg <b>«Legg til side på»</b> → <b>«Startskjerm»</b>.'];
+  else steps = [(IN_APP ? 'Du er i nettleseren inne i en annen app. ' : 'Står det «Kjører i Chrome» eller Facebook i menyen? ') + 'Trykk <b>🌐 Åpne i Chrome</b> under.',
+                'Trykk <b>⋮</b> øverst til høyre i Chrome.',
+                'Velg <b>«Installer app»</b> – eller <b>«Legg til på startsiden»</b> og så <b>«Installer»</b> (ikke «snarvei»).'];
+  $('instSteps').innerHTML = steps.map(t => '<li>' + t + '</li>').join('');
+  $('bChrome').style.display = IS_ANDROID && !IS_SAMSUNG ? 'inline-block' : 'none';
+  $('instHelp').style.display = 'block';
+}
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvt = e;
+  $('instHelp').style.display = 'none'; instOffer();
+});
+$('bInstall').onclick = async () => {
+  if (!installEvt) { instHelp(); return; }
+  installEvt.prompt();
+  const r = await installEvt.userChoice.catch(() => null);
+  installEvt = null;
+  if (r && r.outcome === 'accepted') instHide(); else instHide(3);
+};
+$('bInstNo').onclick = () => instHide(3);
+$('bChrome').onclick = () => { location.href = CHROME_URL; };
+addEventListener('appinstalled', () => instHide(365));
+if (IN_APP && IS_ANDROID) { $('bInstall').textContent = '📲 Slik legger du spillet på mobilen'; }
+setTimeout(instOffer, 1500);
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(reg => { setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000); }).catch(() => {});
+  // Ny versjon: last inn på nytt med en gang hvis ingen spiller, ellers når runden er ferdig
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController) return; if (!mode) location.reload(); else pendingReload = true; });
+}
+
+}
+</script>
+</body>
+</html>
