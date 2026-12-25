@@ -101,7 +101,7 @@ button:disabled{opacity:.45}
 #bottom button{min-height:48px;padding:8px 16px;font-size:17px}
 #sang{background:radial-gradient(circle at 50% 30%,#2b3a4a 0,#141c26 60%,#07090d 100%);color:#fff7e0;justify-content:flex-start;padding-top:12px;gap:10px}
 #sang h1{font-size:36px}
-#bn{width:min(42vw,200px);height:min(42vw,200px);flex:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#bn{width:min(52vw,240px);height:min(52vw,240px);object-fit:contain;flex:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 #bn.dance{animation:dance .6s ease-in-out infinite}
 #bn.angry{animation:shake .25s linear infinite}
 @keyframes dance{25%{transform:rotate(-8deg) translateY(-6px)}75%{transform:rotate(8deg) translateY(-6px)}}
@@ -254,7 +254,7 @@ button:disabled{opacity:.45}
 
   <div id="sang" class="screen">
     <div id="lyrBox"><div id="lyrNow"></div><div id="lyrNext"></div></div>
-    <img id="bn" src="img/blodnebb_ara.webp" alt="Blodnebb">
+    <img id="bn" src="img/blodnebb_ara_fly.webp" alt="Blodnebb">
     <div id="sBubble">Arrr! Vil du ha gull, må du synge fint!</div>
     <div id="meters"><span>🔊 Styrke</span><div class="bar" id="mLoud"><i></i></div><span>🎵 Tone</span><div class="bar" id="mPitch"><i></i></div><span>😊 Humør</span><div class="bar" id="mMood"><i></i></div></div>
     <p id="note"></p>
@@ -298,7 +298,7 @@ const BNV = () => document.querySelector('input[name=bnv]:checked')?.value || 'a
 const ANYA_VOICE = { pitch: .7, rate: 1.05 };
 const portrait = id => `<img class="pt" src="img/${id === 'anya' ? 'blodnebb_' + BNV() : id}_s.webp" alt="">`;
 $('startRow').innerHTML = CHARS.map(c => portrait(c.id)).join('');
-document.querySelectorAll('input[name=bnv]').forEach(r => r.onchange = () => { $('anya').src = $('flybyImg').src = `img/blodnebb_${BNV()}_fly.webp`; $('bn').src = `img/blodnebb_${BNV()}.webp`; });
+document.querySelectorAll('input[name=bnv]').forEach(r => r.onchange = () => { $('anya').src = $('flybyImg').src = `img/blodnebb_${BNV()}_fly.webp`; $('bn').src = `img/blodnebb_${BNV()}_fly.webp`; });
 $('treasure').value = store.get('sr-treasure', '');
 $('treasure').oninput = () => store.set('sr-treasure', $('treasure').value);
 
@@ -1226,7 +1226,7 @@ function pitchOf(buf, sr) { // autokorrelasjon, gir Hz eller -1
 async function openSong() {
   bgMusic(false);
   renderer.setAnimationLoop(null); stopCamera();
-  $('bn').src = `img/blodnebb_${BNV()}.webp`; shownLine = -2; showLine(0); $('bSing').textContent = tries ? '🎤 Syng igjen!' : '🎤 Syng!';
+  $('bn').src = `img/blodnebb_${BNV()}_fly.webp`; shownLine = -2; showLine(0); $('bSing').textContent = tries ? '🎤 Syng igjen!' : '🎤 Syng!';
   $('bSing').style.display = 'inline-block'; $('bSkip').style.display = tries >= 2 ? 'inline-block' : 'none';
   setBar('mLoud', 0); setBar('mPitch', 0); setBar('mMood', 0); $('note').textContent = '';
   show('sang'); $('bn').className = 'dance';
