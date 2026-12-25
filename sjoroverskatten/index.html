@@ -377,6 +377,7 @@ function birdOut(delay = 1500) {
 const CLIPS_FV = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund", "fare_vei_naer", "fare_vei_stopp", "fare_vann_naer", "fare_vann_stopp", "fare_bratt_naer", "fare_bratt_stopp", "fare_annet_naer", "fare_annet_stopp"];
 const CLIPS = ["s_krokhans", "s_sara", "s_fillip", "s_svartpote", "s_mango", "s_kare", "s_blekksprut", "b_alarm1", "b_alarm2", "b_alarm3", "b_alarm3v", "b_innenfor", "b_fare_vei_naer", "b_fare_vei_stopp", "b_fare_vann_naer", "b_fare_vann_stopp", "b_fare_bratt_naer", "b_fare_bratt_stopp", "b_fare_annet_naer", "b_fare_annet_stopp", "b_alle", "b_bab1", "b_bab2", "b_bak1", "b_bak2", "b_falsk1", "b_falsk2", "b_falsk3", "b_feilB1", "b_feilB2", "b_feilS1", "b_feilS2", "b_fun1", "b_fun2", "b_gjem", "b_horte", "b_igjen", "b_ikke1", "b_ikke2", "b_intro_inne", "b_intro_ute", "b_kald", "b_lav1", "b_lav2", "b_lav3", "b_lav4", "b_mic", "b_naer", "b_ned", "b_ok", "b_opp", "b_rett1", "b_rett2", "b_riktigB", "b_riktigS", "b_rop_blekksprut", "b_rop_fillip", "b_rop_kare", "b_rop_krokhans", "b_rop_mango", "b_rop_sara", "b_rop_svartpote", "b_ros1", "b_ros2", "b_ros3", "b_sang_intro", "b_skatt", "b_start", "b_styr1", "b_styr2", "b_varm", "c_blekksprut", "c_fillip", "c_kare", "c_krokhans", "c_mango", "c_sara", "c_svartpote"];
 const buffers = {}; let clipsLoading = null, curSrc = null;
+const visaEl = new Audio('lyd/visa.mp3'); visaEl.preload = 'auto'; visaEl.setAttribute('playsinline', '');
 const clipP = {}, rawP = {};
 // Hent lydfilene med en gang siden åpnes, så de er klare når spillet starter
 function prefetchClips() { for (const k of CLIPS) if (!rawP[k]) rawP[k] = fetch(`lyd/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => null); }
@@ -1230,7 +1231,7 @@ async function openSong() {
   $('bSing').style.display = 'inline-block'; $('bSkip').style.display = tries >= 2 ? 'inline-block' : 'none';
   setBar('mLoud', 0); setBar('mPitch', 0); setBar('mMood', 0); $('note').textContent = '';
   show('sang'); $('bn').className = 'dance';
-  sBub('Skraaa! Der er dere endelig! Jeg viser dere skatten … men FØRST må dere synge visa mi! Vil du ha gull, må du synge fint!', true, false, 'b_sang_intro'); loadVisa().catch(() => {});
+  sBub('Skraaa! Der er dere endelig! Jeg viser dere skatten … men FØRST må dere synge visa mi! Vil du ha gull, må du synge fint!', true, false, 'b_sang_intro');
 }
 function setBar(id, f) { $(id).firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; }
 function sBub(text, talk = false, mad = false, key = null) {
@@ -1248,22 +1249,19 @@ async function startSing() {
   }
   try { await ac.resume(); } catch (e) {}
   const lv = LEVELCFG[LEVEL()] || LEVELCFG[3];
-  song = { t0: ac.currentTime + .3, out: ac.createGain(), lv, good: 0, total: 0, quiet: 0, off: 0, lowN: 0, offN: 0, lastScold: 0, floor: .012, li: -1, ni: -1, mood: 0 };
-  song.out.gain.value = 1.0;
-  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6;
-  song.out.connect(comp).connect(ac.destination);
-  // Spill også gjennom et vanlig lydelement, så mobilen bruker høyttaleren for musikk
-  try { const md = ac.createMediaStreamDestination(); comp.connect(md); let el = $('songAudio'); if (!el) { el = document.createElement('audio'); el.id = 'songAudio'; el.setAttribute('playsinline', ''); document.body.appendChild(el); } el.srcObject = md.stream; el.volume = 1; song.md = el; el.play().then(() => { try { comp.disconnect(ac.destination); } catch (e) {} }).catch(() => {}); } catch (e) {}
-  try { const src = ac.createBufferSource(); src.buffer = await loadVisa(); src.connect(song.out); src.start(song.t0); song.src = src; } catch (e) { sBub('Fant ikke musikken – sjekk nettet og prøv igjen.'); }
+  song = { el: visaEl, lv, good: 0, total: 0, quiet: 0, off: 0, lowN: 0, offN: 0, lastScold: 0, floor: .012, li: -1, ni: -1, mood: 0, fr: 0, f: 0, rms: 0 };
+  // Visa spilles rett fra lydfila i et vanlig lydelement (jevnt, uten hakking), og klokka er avspillingstiden
+  try { visaEl.pause(); visaEl.currentTime = 0; visaEl.volume = 1; await visaEl.play(); } catch (e) { sBub('Fant ikke musikken – sjekk nettet og prøv igjen.'); }
   sBub('Hør på koret – og syng med!');
   $('bn').className = '';
   requestAnimationFrame(songTick);
 }
 function songTick() {
   if (!song) return;
-  const t = ac.currentTime - song.t0, now = performance.now();
-  micAn.getFloatTimeDomainData(micBuf);
-  const [f, rms] = pitchOf(micBuf, ac.sampleRate);
+  const t = song.el.currentTime, now = performance.now();
+  // Tonen måles hver andre bildeoppdatering, så mobilen ikke blir tung
+  if ((song.fr++ & 1) === 0) { micAn.getFloatTimeDomainData(micBuf); [song.f, song.rms] = pitchOf(micBuf, ac.sampleRate); }
+  const f = song.f, rms = song.rms;
   const firstT = LYR[0].w[0][0];
   if (t < firstT - .3) { // forspill: mål hvor mye musikk mikrofonen hører
     if (t > .5) song.floor = Math.min(.08, Math.max(.008, song.floor * .9 + rms * .1));
@@ -1273,7 +1271,7 @@ function songTick() {
   setBar('mLoud', Math.min(1, rms / Math.max(.1, song.floor * 4)));
   const [li, wi, singing] = lineAt(t);
   showLine(li, wi);
-  const dt = 1 / 60;
+  const dt = Math.max(0, Math.min(.1, t - (song.lastT ?? t))); song.lastT = t;
   if (singing) {
     const loud = rms > Math.max(.04, song.floor * 1.8);
     const em = expMidi(t); let hit = false, dev = 9;
@@ -1296,14 +1294,14 @@ function songTick() {
   requestAnimationFrame(songTick);
 }
 function endSong() {
-  const ok = song.mood >= 1; try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; tries++;
+  const ok = song.mood >= 1; try { song.el.pause(); } catch (e) {} song = null; tries++;
   
   if (ok) { $('bn').className = 'dance'; sBub('ARRR! Det var den vakreste visa jeg har hørt! Dere har fortjent skatten!', true, false, 'b_ok'); setTimeout(win, 5500); }
   else { $('bn').className = 'angry'; sBub(tries >= 2 ? ['Fortsatt for lavt og falskt! Én gang til – eller la den voksne hjelpe.', 'b_ikke2'] : ['Neeei! Det var ikke bra nok! Én gang til, og nå SKIKKELIG høyt og fint!', 'b_ikke1'], true, true); $('bSing').textContent = '🎤 Syng igjen!'; $('bSing').style.display = 'inline-block'; if (tries >= 2) $('bSkip').style.display = 'inline-block'; }
 }
 $('bSing').onclick = startSing;
 if (location.hash === '#sang') setTimeout(() => { mode = 'inne'; openSong(); }, 300); // test: hopp rett til visa
-$('bSkip').onclick = () => { if (song) { try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; } win(); };
+$('bSkip').onclick = () => { if (song) { try { song.el.pause(); } catch (e) {} song = null; } win(); };
 
 /* ---------- Album ---------- */
 function openAlbum() {
@@ -1314,7 +1312,7 @@ function openAlbum() {
 }
 
 /* ---------- Knapper ---------- */
-function toStart() { bgMusic(false); if (song) { try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; } stopFireworks(); tries = 0; $('bSing').textContent = '🎤 Syng!'; $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
+function toStart() { bgMusic(false); if (song) { try { song.el.pause(); } catch (e) {} song = null; } stopFireworks(); tries = 0; $('bSing').textContent = '🎤 Syng!'; $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
 $('bInne').onclick = () => { loadClips(); startInne(); };
 $('bUte').onclick = () => { loadClips(); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
