@@ -307,7 +307,7 @@
   function fengselPub(G, p) {
     if (!p || !p.arrested) return null;
     const f = fengselData(G, p), r = G.round || 1;
-    return { sted: FENGSEL, nr: f.nr, kan: f.sist !== r && f.straff !== r, straff: f.straff === r, tillit: f.tillit, bonus: f.bonus, siste: f.siste, mål: G.nr24 && !G.nr24.ok ? nodeNavn(G.nr24.k) : null, merker: (p.pung && p.pung.m) || 0, befri: !G.nr24fri && f.tillit >= 3, fri24: !!G.nr24fri, pakke: !!(G.nr24 && G.nr24.ok) };
+    return { sted: FENGSEL, nr: f.nr, kan: f.sist !== r && f.straff !== r, straff: f.straff === r, tillit: f.tillit, bonus: f.bonus, siste: f.siste, mål: G.nr24 && !G.nr24.ok ? nodeNavn(G.nr24.k) : null, merker: (p.pung && p.pung.m) || 0, befri: !G.nr24fri && f.tillit >= 3, fri24: !!G.nr24fri, pakke: !!(G.nr24 && G.nr24.ok), london: !G.nr24fri ? (G.nr24LondonT || null) : null, legende: !!p.legende };
   }
   function vaktTipsInne(G) {
     try {
@@ -394,7 +394,7 @@
           `Prioritert oppdrag: nr. 24 i ${FENGSEL} må reddes. Den som havner i cella, vinn tilliten hans – tre stjerner, så kan dere bryte ut.`,
           `Nr. 24 er fortsatt inne. Et offer kan lønne seg: én av dere i cella kan få ham ut. Han er verdt det.`];
         const t = T[(G.nr24LondonN = (G.nr24LondonN || 0) + 1) % T.length];
-        logg(G, 'London: ' + t);
+        logg(G, 'London: ' + t); G.nr24LondonT = t;
         try { if (typeof window.flash === 'function') setTimeout(() => window.flash({ who: 'London', morse: 1, h: 'Redd nr. 24', p: t }), 2500); } catch (e) {} } }
     const o = G.nr24fri; if (!o) return;
     const n = (window.KART || {}).nodes || {};
@@ -557,21 +557,34 @@
     v.style.cssText = `position:fixed;left:8px;right:8px;bottom:${pb ? (parseInt(pb.style.bottom) + 46) + 'px' : '118px'};z-index:62;background:#160d0b;color:#f2e6c9;border:1px solid #c8322a;border-radius:12px;padding:14px;font:15px/1.45 Georgia,serif;max-height:72vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.7)`;
     document.body.appendChild(v); fyllCelle(v);
   }
+  /* oppdragskort øverst i cella: målet er å få ut nr. 24 (CL-23.12.26-13) */
+  function oppdragKort(f) {
+    if (f.fri24) return f.legende ? `<div style="border:1px solid #f2c14e;background:#2a1f08;border-radius:10px;padding:10px 12px;margin:0 0 10px;color:#f2c14e"><b style="font-family:'Courier New',monospace;letter-spacing:.12em">OPPDRAG FULLFØRT</b><br>👑 Du er LEGENDE. Nr. 24 er ute og følger gjengen.</div>` : '';
+    const t = Math.min(3, f.tillit || 0), klar = t >= 3;
+    const stj = `<span style="font-size:22px;letter-spacing:4px;color:#f2c14e">${'★'.repeat(t)}<span style="color:#6b5a3a">${'☆'.repeat(3 - t)}</span></span>`;
+    return `<div style="border:2px solid #f2c14e;background:linear-gradient(#2a1f08,#1a1208);border-radius:12px;padding:10px 12px;margin:0 0 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-family:'Courier New',monospace;letter-spacing:.12em;color:#f2c14e">OPPDRAG: FÅ UT NR. 24</b>${stj}</div>
+      ${f.london ? `<p style="margin:6px 0;font-style:italic;color:#e8d9b0">📻 London: «${esc(f.london)}»</p>` : ''}
+      <p style="margin:6px 0 4px;font-size:14px">${klar ? '<b style="color:#f2c14e">Han stoler på deg nå. Prøv å befri ham!</b>' : `Vinn tilliten hans – ${3 - t} stjerne${3 - t === 1 ? '' : 'r'} igjen:`}</p>
+      ${klar ? '' : `<p style="margin:0;font-size:13px;line-height:1.5">🚬 Snakk med ham (3+ gir en stjerne)<br>💬 Hvisk med ham – vis at du er på deres side<br>📦 Gjengen henter pakken hans: +1 på befri-kastet</p>`}
+      <p style="margin:8px 0 0;font-size:13px;color:#f2c14e">Lykkes du: 👑 Legende resten av spillet + nr. 24 blir bonusspiller.</p></div>`;
+  }
   function fyllCelle(v) {
     const f = ME0 && ME0.pung && ME0.pung.fengsel; if (!f) return;
     const st = '★'.repeat(f.tillit) + '☆'.repeat(5 - f.tillit);
     const ut = Math.max(2, 6 - f.bonus - Math.min(3, Math.floor((f.merker || 0) / 2)));
     v.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Courier New',monospace;letter-spacing:.1em;color:#e05a4e">${esc(f.sted).toUpperCase()} · CELLE ${f.nr}</b><button id="clukk" style="background:none;border:0;color:#f2e6c9;font-size:20px">✕</button></div>
       <p style="margin:6px 0 10px;opacity:.85">Du er arrestert. Gjengen fortsetter ute. Hver runde kan du gjøre én ting her inne – terningen avgjør.</p>
+      ${oppdragKort(f)}
       ${f.siste ? `<div style="background:#2a1a14;border:1px solid #6b2a20;border-radius:10px;padding:8px 10px;margin-bottom:10px"><b>${esc(f.siste.h)}</b><br>${esc(f.siste.t)}</div>` : ''}
       ${f.straff ? '<p style="color:#e05a4e"><b>Isolat:</b> vaktene holder øye med deg denne runden.</p>' : f.kan ? `
       <button data-a="lytt" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:#d9a441;color:#1a1208;font:15px Georgia,serif;text-align:left"><b>👂 Lytt ved døra</b> – 4+ gir vakttips ute · 1 = oppdaget</button>
       <button data-a="nr24" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🚬 Snakk med Fange nr. 24</b> – 3+ gir tillit (${st})</button>
-      ${f.befri ? `<button data-a="befri" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #f2c14e;background:#3a2a08;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>👑 Befri Fange nr. 24</b> – 6: dere rømmer begge · 5: han rømmer, du blir igjen${f.pakke ? ' · +1 for pakken' : ''}</button>` : ''}
+      ${f.befri ? `<button data-a="befri" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #f2c14e;background:#3a2a08;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>👑 Befri Fange nr. 24</b> – 6: dere rømmer begge · 5: han rømmer, du blir igjen${f.pakke ? ' · +1 for pakken' : ''}</button>` : !f.fri24 ? `<button disabled style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px dashed #6b5a3a;background:transparent;color:#8d8270;font:15px Georgia,serif;text-align:left"><b>🔒 Befri Fange nr. 24</b> – låst til du har ★★★ tillit (nå ${'★'.repeat(Math.min(3, f.tillit))}${'☆'.repeat(Math.max(0, 3 - f.tillit))})</button>` : ''}
       <button data-a="ut" style="display:block;width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>🗝 Prøv å komme ut</b> – trenger ${ut}+${f.merker >= 2 ? ' (bruker merker som bestikkelse)' : ''}</button>` : '<p style="opacity:.8">Du har gjort ditt denne runden. Vent på neste.</p>'}
       <button id="cprat" style="display:block;width:100%;margin:4px 0 8px;padding:10px;border-radius:10px;border:1px dashed #d9a441;background:transparent;color:#f2e6c9;font:15px Georgia,serif;text-align:left"><b>💬 Hvisk med Fange nr. 24</b> – prat med ham, skriv eller snakk</button>
       ${f.mål ? `<p style="margin:8px 0 0;font-size:14px">Fange nr. 24 venter på pakken sin ved <b>${esc(f.mål)}</b> – be gjengen hente den.</p>` : ''}
-      ${f.fri24 ? '<p style="margin:8px 0 0;color:#f2c14e">👑 Nr. 24 er ute og hjelper dere (+2 på rømning).</p>' : f.tillit < 3 ? '<p style="margin:8px 0 0;font-size:13px;opacity:.75">Med 3 stjerner tillit kan du prøve å befri nr. 24.</p>' : ''}<p style="margin:8px 0 0;font-size:13px;opacity:.75">Tillit hos Fange nr. 24: ${st}. Gjengen kan gi deg merker via pungen – 2 merker = +1 på rømningskastet.</p>`;
+      ${f.fri24 ? '<p style="margin:8px 0 0;color:#f2c14e">👑 Nr. 24 er ute og hjelper dere (+2 på rømning).</p>' : ''}<p style="margin:8px 0 0;font-size:13px;opacity:.75">Tillit hos Fange nr. 24: ${st}. Gjengen kan gi deg merker via pungen – 2 merker = +1 på rømningskastet.</p>`;
     v.querySelector('#clukk').onclick = () => v.remove();
     const cp = v.querySelector('#cprat'); if (cp) cp.onclick = snakkNr24;
     v.querySelectorAll('button[data-a]').forEach(x => x.onclick = () => { if (TX) TX({ type: 'pung', op: 'celle', a: x.dataset.a }); v.querySelectorAll('button[data-a]').forEach(y => y.disabled = true); });
