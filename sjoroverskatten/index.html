@@ -325,17 +325,8 @@ loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
 const anyaEl = $('anya');
 let mouthTimer = null;
 function speak(text, v = ANYA_VOICE, isAnya = false, shout = false) {
+  // Ingen robotstemme: bare tekst i snakkeboblen
   if (isAnya) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); startMouth(text); }
-  try {
-    const u = new SpeechSynthesisUtterance(text.replace(/[📣🔁✅]/gu, ''));
-    u.lang = 'nb-NO'; u.pitch = v.pitch; u.rate = v.rate; u.volume = 1;
-    const nb = voices.find(x => /^(nb|no|nn)/i.test(x.lang)); if (nb) u.voice = nb;
-    if (isAnya) {
-      u.onboundary = () => { anyaEl.classList.add('mouth'); setTimeout(() => anyaEl.classList.remove('mouth'), 110); };
-      u.onend = u.onerror = stopMouth;
-    }
-    speechSynthesis.speak(u);
-  } catch (e) {}
 }
 // Nebbet går opp og ned mens Anya prater (fungerer også om talen mangler ordgrenser)
 function startMouth(text) {
@@ -346,13 +337,26 @@ function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth
 
 /* ---------- Ekte stemmer: ElevenLabs-opptak i mappen lyd/ (robotstemme bare som reserve) ---------- */
 const CLIPS_FV = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund", "fare_vei_naer", "fare_vei_stopp", "fare_vann_naer", "fare_vann_stopp", "fare_bratt_naer", "fare_bratt_stopp", "fare_annet_naer", "fare_annet_stopp"];
-const CLIPS = ["b_alarm1", "b_alarm2", "b_alarm3", "b_alarm3v", "b_innenfor", "b_fare_vei_naer", "b_fare_vei_stopp", "b_fare_vann_naer", "b_fare_vann_stopp", "b_fare_bratt_naer", "b_fare_bratt_stopp", "b_fare_annet_naer", "b_fare_annet_stopp", "b_alle", "b_bab1", "b_bab2", "b_bak1", "b_bak2", "b_falsk1", "b_falsk2", "b_falsk3", "b_feilB1", "b_feilB2", "b_feilS1", "b_feilS2", "b_fun1", "b_fun2", "b_gjem", "b_horte", "b_igjen", "b_ikke1", "b_ikke2", "b_intro_inne", "b_intro_ute", "b_kald", "b_lav1", "b_lav2", "b_lav3", "b_lav4", "b_mic", "b_naer", "b_ned", "b_ok", "b_opp", "b_rett1", "b_rett2", "b_riktigB", "b_riktigS", "b_rop_blekksprut", "b_rop_fillip", "b_rop_kare", "b_rop_krokhans", "b_rop_mango", "b_rop_sara", "b_rop_svartpote", "b_ros1", "b_ros2", "b_ros3", "b_sang_intro", "b_skatt", "b_start", "b_styr1", "b_styr2", "b_varm", "c_blekksprut", "c_fillip", "c_kare", "c_krokhans", "c_mango", "c_sara", "c_svartpote"];
+const CLIPS = ["s_krokhans", "s_sara", "s_fillip", "s_svartpote", "s_mango", "s_kare", "s_blekksprut", "b_alarm1", "b_alarm2", "b_alarm3", "b_alarm3v", "b_innenfor", "b_fare_vei_naer", "b_fare_vei_stopp", "b_fare_vann_naer", "b_fare_vann_stopp", "b_fare_bratt_naer", "b_fare_bratt_stopp", "b_fare_annet_naer", "b_fare_annet_stopp", "b_alle", "b_bab1", "b_bab2", "b_bak1", "b_bak2", "b_falsk1", "b_falsk2", "b_falsk3", "b_feilB1", "b_feilB2", "b_feilS1", "b_feilS2", "b_fun1", "b_fun2", "b_gjem", "b_horte", "b_igjen", "b_ikke1", "b_ikke2", "b_intro_inne", "b_intro_ute", "b_kald", "b_lav1", "b_lav2", "b_lav3", "b_lav4", "b_mic", "b_naer", "b_ned", "b_ok", "b_opp", "b_rett1", "b_rett2", "b_riktigB", "b_riktigS", "b_rop_blekksprut", "b_rop_fillip", "b_rop_kare", "b_rop_krokhans", "b_rop_mango", "b_rop_sara", "b_rop_svartpote", "b_ros1", "b_ros2", "b_ros3", "b_sang_intro", "b_skatt", "b_start", "b_styr1", "b_styr2", "b_varm", "c_blekksprut", "c_fillip", "c_kare", "c_krokhans", "c_mango", "c_sara", "c_svartpote"];
 const buffers = {}; let clipsLoading = null, curSrc = null;
+const clipP = {}, rawP = {};
+// Hent lydfilene med en gang siden åpnes, så de er klare når spillet starter
+function prefetchClips() { for (const k of CLIPS) if (!rawP[k]) rawP[k] = fetch(`lyd/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).catch(() => null); }
+prefetchClips();
 function loadClips() {
   if (clipsLoading) return clipsLoading;
-  const a = audio();
-  clipsLoading = Promise.all(CLIPS.map(k => fetch(`lyd/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => a.decodeAudioData(b)).then(buf => { buffers[k] = buf; }).catch(() => {})));
+  const a = audio(); prefetchClips();
+  for (const k of CLIPS) clipP[k] = rawP[k].then(b => b ? a.decodeAudioData(b) : null).then(buf => { if (buf) buffers[k] = buf; }).catch(() => {});
+  clipsLoading = Promise.all(Object.values(clipP));
   return clipsLoading;
+}
+// Spill opptaket – er det ikke lastet ennå, venter vi på det (aldri robotstemme)
+function playOrWait(key, opts = {}) {
+  if (!key) return false;
+  if (playClip(key, opts)) return true;
+  loadClips(); const asked = performance.now(); const my = (playOrWait.n = (playOrWait.n || 0) + 1);
+  (clipP[key] || Promise.resolve()).then(() => { if (my === playOrWait.n && performance.now() - asked < 8000) playClip(key, opts); });
+  return true;
 }
 function playClip(key, { pan = 0, vol = 1, talk = false, shout = false, text = '' } = {}) {
   const buf = buffers[key]; if (!buf) return false;
@@ -592,13 +596,13 @@ function setHeat(h, txt) {
 }
 function anya(text, shout = false, key = null) {
   $('bubble').classList.remove('alarm'); try { speechSynthesis.cancel(); } catch (e) {}
-  if (key && playClip(key, { talk: true, shout, text })) return;
+  if (key && playOrWait(key, { talk: true, shout, text })) return;
   speak(text, ANYA_VOICE, true, shout);
 }
 const say = ([text, key], shout = false) => anya(text, shout, key);
 function anyaAlarm(text, key = null) {
   try { speechSynthesis.cancel(); } catch (e) {}
-  if (!(key && playClip(key, { talk: true, shout: true, text }))) speak(text, { pitch: 1.6, rate: 1.05 }, true, true);
+  if (!(key && playOrWait(key, { talk: true, shout: true, text }))) speak(text, { pitch: 1.6, rate: 1.05 }, true, true);
   $('bubble').classList.add('alarm');
   [0, .35, .7].forEach(t => { osc('square', 880, [[.15, 880]], .16, .35, 4000, 0, 0, t); osc('square', 660, [[.15, 660]], .16, .35, 4000, 0, 0, t + .17); });
   buzz([300, 100, 300, 100, 300]);
@@ -660,7 +664,7 @@ function friendAnswers(now, t) {
   const c = chars.find(x => x.userData.id === calling.id && !x.userData.found); calling = null;
   if (!c || !t) return;
   const heat = Math.max(.25, t.heat), pan = Math.sin(t.diff * DEG);
-  SOUND[c.userData.id](.15 + heat * .5, pan);
+  playClip('s_' + c.userData.id, { pan, vol: .5 + heat * .9 });
   setTimeout(() => say(['Hørte du? Hvor kom lyden fra, matros?', 'b_horte']), 1600);
 }
 
@@ -673,10 +677,10 @@ function onFound(c) {
   busyUntil = performance.now() + 9000; nextAnya = busyUntil + 1500;
   try { speechSynthesis.cancel(); } catch (e) {}
   stopMouth(); $('bubble').textContent = `${ch.name}: «${ch.say} ${ch.clue}»`;
-  if (!playClip('c_' + u.id)) speak(ch.say + ' ' + ch.clue, ch.voice);
+  playOrWait('c_' + u.id);
   if (ch.music) setTimeout(mangoMusic, ((buffers['c_' + u.id]?.duration) || 6) * 1000 + 200);
   buzz([80, 60, 160]);
-  setTimeout(() => SOUND[u.id](), (buffers['fant_' + u.id]?.duration || .7) * 1000 + 200);
+
   if (mode === 'ute') saveHunt();
   setTimeout(() => {
     if (foundN >= total) { anya('ARRR! Hele mannskapet er funnet! Nå kommer jeg fram!', true, 'b_alle'); setTimeout(openSong, 4000); }
@@ -688,7 +692,7 @@ function win() {
   const tr = ($('treasure').value || '').trim().replace(/[<>&]/g, '');
   $('winTxt').innerHTML = '';
   $('kiste').classList.remove('open'); $('kisteHint').style.display = 'block';
-  show('win'); playClip('b_skatt', { vol: 1.2 }) || speak('Se på skjermen!', ANYA_VOICE);
+  show('win'); playOrWait('b_skatt', { vol: 1.2 });
   $('kiste').onclick = () => {
     if ($('kiste').classList.contains('open')) return;
     $('kiste').classList.add('open'); $('kisteHint').style.display = 'none'; buzz([100, 50, 200]);
@@ -1194,7 +1198,7 @@ function setBar(id, f) { $(id).firstElementChild.style.width = Math.round(Math.m
 function sBub(text, talk = false, mad = false, key = null) {
   if (Array.isArray(text)) [text, key] = text;
   $('sBubble').textContent = text; $('sBubble').classList.toggle('mad', mad);
-  if (talk && !(key && playClip(key, { vol: 1.3 }))) speak(text, mad ? { pitch: .9, rate: 1.15 } : ANYA_VOICE);
+  if (talk && key) playOrWait(key, { vol: 1.3 });
 }
 async function startSing() {
   $('bSing').style.display = 'none'; audio();
@@ -1273,8 +1277,8 @@ function openAlbum() {
 
 /* ---------- Knapper ---------- */
 function toStart() { bgMusic(false); if (song) { try { song.src?.stop(); song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; } stopFireworks(); tries = 0; $('bSing').textContent = '🎤 Syng!'; $('sat').style.display = 'none'; if (pendingReload) { location.reload(); return; } $('map').style.display = 'none'; $('heat').classList.remove('out'); renderer.setAnimationLoop(null); stopCamera(); stopGps(); clearChars(); mode = null; try { speechSynthesis.cancel(); } catch (e) {} stopMouth(); show('start'); }
-$('bInne').onclick = () => { speak(' '); loadClips(); startInne(); };
-$('bUte').onclick = () => { speak(' '); loadClips(); openUte(); };
+$('bInne').onclick = () => { loadClips(); startInne(); };
+$('bUte').onclick = () => { loadClips(); openUte(); };
 $('bUteCont').onclick = () => startHunt(true);
 $('bUteNew').onclick = openSetup;
 $('bUteBack').onclick = toStart;
