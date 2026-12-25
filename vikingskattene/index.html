@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Vikingskattene – pilot</title>
+<meta name="theme-color" content="#17140f">
+<script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+<script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--torv:#17140f;--torv2:#241f17;--bein:#ece5d3;--dus:#a59c86;--gull:#c9a24a;--gull2:#e3c36f;--linje:#3a3326;--d:#6f9a6b;--t:#c9a24a;--s:#a4688f}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0d0b08}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--bein);-webkit-text-size-adjust:100%}
+#app{max-width:540px;margin:0 auto;min-height:100dvh;background:var(--torv);display:flex;flex-direction:column}
+header{padding:16px 20px 12px;border-bottom:1px solid var(--linje)}
+header h1{font:normal 14px/1 Georgia,serif;letter-spacing:.3em;text-transform:uppercase;margin:0;color:var(--gull)}
+.stat{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--dus)}
+.maler{flex:1;height:8px;background:var(--torv2);border-radius:4px;overflow:hidden;border:1px solid var(--linje)}
+.maler i{display:block;height:100%;background:linear-gradient(90deg,var(--gull),var(--gull2));transition:width .5s}
+main{flex:1;padding:22px 20px 30px}
+h2{font:normal 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+.sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dus);margin:0 0 16px}
+p{font:17px/1.55 Georgia,serif;margin:0 0 14px}
+button{display:block;width:100%;text-align:left;font:16px/1.3 system-ui,sans-serif;padding:14px 16px;margin:0 0 10px;border:1px solid var(--dus);background:transparent;color:var(--bein);border-radius:4px;cursor:pointer}
+button small{display:block;font-size:13px;color:var(--dus);margin-top:3px}
+button.hoved{background:var(--gull);color:var(--torv);border-color:var(--gull);font-weight:600}
+button.stille{border-color:var(--linje);color:var(--dus)}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gull2);outline-offset:2px}
+input[type=text]{width:100%;font-size:17px;padding:12px;border:1px solid var(--dus);background:var(--torv2);color:var(--bein);border-radius:4px}
+.chat{border-top:1px solid var(--linje);border-bottom:1px solid var(--linje);margin:16px 0;padding:12px 0;max-height:38dvh;overflow:auto}
+.chat div{font:16px/1.45 Georgia,serif;margin:0 0 10px}
+.chat .u{font:15px system-ui,sans-serif;color:var(--gull2);padding-left:22%;text-align:right}
+.chat .a::before{content:"– "}
+.chat .s{font:italic 13px system-ui,sans-serif;color:var(--dus)}
+.skriv{display:flex;gap:8px;margin-bottom:18px}
+.skriv input{flex:1}
+.skriv button{width:auto;margin:0;padding:12px 16px}
+.kort{border:1px solid var(--linje);border-left:4px solid var(--dus);background:var(--torv2);border-radius:4px;padding:14px;margin:0 0 14px}
+.kort.D{border-left-color:var(--d)}.kort.T{border-left-color:var(--t)}.kort.S{border-left-color:var(--s)}
+.kort p{font-size:16px;margin:0 0 6px}
+.kort .hvem{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dus);margin:0 0 10px}
+.bunker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bunker button{margin:0;padding:10px 6px;text-align:center;font-size:13px}
+.bunker button.pa.D{background:var(--d);border-color:var(--d);color:#0d0b08}
+.bunker button.pa.T{background:var(--t);border-color:var(--t);color:#0d0b08}
+.bunker button.pa.S{background:var(--s);border-color:var(--s);color:#0d0b08}
+.fasit{font-size:14px;line-height:1.45;color:var(--dus);margin:8px 0 0}
+.fasit b{color:var(--bein)}
+.note{font-size:13px;line-height:1.45;color:var(--dus)}
+a{color:var(--gull2)}
+footer{padding:10px 20px 18px;font-size:12px;color:var(--dus);display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linje)}
+footer button{all:unset;color:var(--dus);text-decoration:underline;cursor:pointer;font-size:12px}
+@media (prefers-reduced-motion:reduce){.maler i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>Vikingskattene</h1><div class="stat" id="stat" hidden></div></header>
+<main id="m"></main>
+<footer><span>Pilot · to scenarioer</span><button id="nytt">Start på nytt</button></footer>
+</div>
+<script>
+'use strict';
+const SNL='https://snl.no/Hoenskatten',LEX='https://lex.dk/Honskatten',NTNU='https://norwegianscitechnews.com/2022/11/viking-age-silver-treasure-found-in-stjordal-municipality/';
+/* k: D = dokumentert, T = forskerne tror, S = sagn */
+const SC={
+hoen:{tittel:'Gullet på Hoen',under:'Scenario A · Vitnene',kort:'Fem vitner fra fem tider. Du velger selv hvem du går til.',
+ intro:['I 1834 traff en spade gull i en grøft på Nedre Hoen i Øvre Eiker. Over to og et halvt kilo: halsringer, smykker, mynter og perler fra store deler av den kjente verden.','Noen la det i jorda for over elleve hundre år siden. Ingen kom tilbake for å hente det.'],
+ rekke:['finner','smed','kjop','graver','ark'],V:{finner:{n:'Grøftegraveren',tid:'Nedre Hoen, 1834',ag:'agent_9001maqnmbypecrtrmcehf59w4yx',
+  intro:'Han står med lua i hånda og jord opp til knærne. «Jeg skulle bare grave en grøft,» sier han.'},
+ smed:{n:'Gullsmeden',tid:'Frankerriket, midten av 800-tallet',ag:'agent_8201maqnmdmcenzakw3jyhkm2s7s',
+  intro:'Verkstedet lukter kull og voks. Han ser på tegningen av det treflikete spennet og snøfter. «Det der er mitt arbeid.»'},
+ kjop:{n:'Kjøpmannen',tid:'Kaupang, rundt 870',ag:'agent_5701maqnmer2fdktmfd0ph3m57wc',
+  intro:'Han veier en mynt i hånda uten å se på den. «Arabisk. God vekt. Hva vil du vite?»'},
+ graver:{n:'Den som gravde',tid:'Hoen, en kveld mellom 875 og 900',ag:'agent_6901maqnmfsyffkacc8e9851g0qy',
+  intro:'En skikkelse står ved vannkanten med ryggen til. Du ser ikke ansiktet. «Du spør hvorfor,» sier stemmen. «Alle spør hvorfor.»'},
+ ark:{n:'Arkeologen',tid:'Museet, i dag',ag:'agent_6401maqnmhwpef4td7w8sxmew69x',
+  intro:'Hun tar på seg hvite hansker. «Jeg sier ikke hva som er riktig. Men jeg kan hjelpe deg å tenke.»'}},
+ SPOR:[
+ {id:'grøft',av:'finner',k:'D',t:'Skatten ble funnet under grøftegraving på gården Nedre Hoen i 1834.',f:'Funnåret og funnmåten er kjent.',kilde:['Store norske leksikon',SNL]},
+ {id:'omganger',av:'finner',k:'D',t:'Tingene kom fram i flere omganger. Ingen vet om hele skatten er funnet.',f:'Funnhistorien er kjent, og det er uvisst om skatten er komplett.',kilde:['Lex.dk',LEX]},
+ {id:'lys',av:'finner',k:'S',t:'Det brenner et blått lys over nedgravd gull om natta.',f:'Ild over gravhauger med skatter er et motiv fra sagaene og folketroen, blant annet i Grettes saga. Det er en fortelling, ikke en opplysning om Hoen.',kilde:['Sagamotiv («haugeld»)','']},
+ {id:'reim',av:'smed',k:'D',t:'Det treflikete gullspennet var først et beslag på en frankisk sverdreim. Senere fikk det nål på baksiden.',f:'Ombyggingen kan sees på selve gjenstanden.',kilde:['Store norske leksikon',SNL]},
+ {id:'slitt',av:'smed',k:'D',t:'Slitespor viser at spennet ble båret som smykke en tid før det havnet i jorda.',f:'Slitasjen kan sees på gjenstanden.',kilde:['Store norske leksikon',SNL]},
+ {id:'tokt',av:'smed',k:'T',t:'Gullet ble røvet i et vikingtokt mot Frankerriket.',f:'Noen knytter skatten til vikingtokt, men det er ikke bekreftet. Det kan også ha kommet ved handel eller som gaver.',kilde:['Store norske leksikon',SNL]},
+ {id:'mynter',av:'kjop',k:'D',t:'De fleste av de 20 myntene er arabiske fra 800-tallet. Den eldste er en romersk gullmynt fra 364–367.',f:'Mynter kan bestemmes og dateres ut fra preget.',kilde:['Store norske leksikon',SNL]},
+ {id:'kjede',av:'kjop',k:'D',t:'Mynter og små smykker var gjort om til anheng og satt sammen med perler til et halskjede.',f:'Ombyggingen til anheng kan sees på gjenstandene.',kilde:['Store norske leksikon',SNL]},
+ {id:'vei',av:'kjop',k:'T',t:'Den som satt på Hoen, kunne styre handelen mellom innlandet og kysten.',f:'Forskere mener stedet trolig lå sentralt ved ferdselsveiene. Det er en slutning, ikke noe vi kan se direkte.',kilde:['Store norske leksikon',SNL]},
+ {id:'yngst',av:'ark',k:'D',t:'De yngste myntene er fra sent på 800-tallet. Skatten kan ikke være lagt ned før det.',f:'En skatt kan ikke være eldre enn den yngste mynten i den. Derfor dateres nedleggingen til 875–900.',kilde:['Store norske leksikon',SNL]},
+ {id:'offer',av:'graver',k:'T',t:'Gullet var en gave til gudene.',f:'Noen forskere tolker skatten som et offer. Det er én av to hovedtolkninger.',kilde:['Store norske leksikon',SNL]},
+ {id:'gjemt',av:'graver',k:'T',t:'Gullet skulle bare ligge en stund og hentes igjen.',f:'Andre forskere tolker skatten som et midlertidig gjemmested. Det er den andre hovedtolkningen.',kilde:['Store norske leksikon',SNL]},
+ {id:'odin',av:'graver',k:'S',t:'Odin har lovet at det en graver ned, får en bruke i Valhall.',f:'«Odins lov» står i Snorres Ynglingesaga, skrevet rundt 1230. Det er over tre hundre år etter at skatten ble lagt ned.',kilde:['Snorre: Ynglingesaga','']}],
+ FAST:{finner:['Jeg vet ikke mer enn det spaden viste meg.','Det var tungt, det husker jeg.','Presten sa jeg skulle melde fra.'],
+ smed:['Godt arbeid tåler å bli sett på.','Nordboerne har ikke slikt håndverk selv.','Spør meg om gull, ikke om veien det tok.'],
+ kjop:['Alt har en vekt, og alt har en pris.','Arabisk gull er rent. Det vet alle som handler.','Jeg spør aldri hvor varene har vært.'],
+ graver:['Noen ting legger en fra seg for godt.','Kanskje jeg ikke kunne komme tilbake. Kanskje jeg ikke ville.','Jorda holder bedre på ting enn folk gjør.'],
+ ark:['Kan vi se det på gjenstanden, eller har noen sluttet seg til det?','Når ble den fortellingen skrevet ned?','Det vet vi ikke.']},
+ q1:['Hvorfor ble gullet lagt i jorda?',[['offer','Det var en gave til gudene'],['gjemt','Det var gjemt og skulle hentes igjen'],['odin','For å få bruke det i Valhall'],['vetikke','Det går ikke an å vite']],
+  {offer:'Du valgte offer. Noen forskere mener det samme. Ingenting i funnet avgjør det.',gjemt:'Du valgte gjemmested. Noen forskere mener det samme. Ingenting i funnet avgjør det.',odin:'Du valgte Valhall. Den forklaringen bygger på Snorre, som skrev over tre hundre år senere. Den kan ikke brukes som bevis for hva folk tenkte på Hoen.',vetikke:'Du valgte at det ikke går an å vite. Der står forskningen også: offer og gjemmested er begge mulige.'}],
+ q2:['Hvordan kom gullet til Hoen?',[['tokt','Plyndret på tokt'],['handel','Byttet til seg i handel'],['gave','Gaver mellom mektige folk'],['vetikke','Det går ikke an å vite']],
+  {tokt:'Du valgte plyndring.',handel:'Du valgte handel.',gave:'Du valgte gaver.',vetikke:'Du valgte at det ikke går an å vite.'},' Ingen vet om gullet kom ved plyndring, handel eller gaver. Alle tre er mulige.'],
+ slutt:'Skatten ligger i dag på Kulturhistorisk museum i Oslo. Hvem som eide den, og hvorfor ingen kom tilbake, vet ingen.'},
+mynt:{tittel:'Sølvet fra Stjørdal',under:'Scenario B · Baklengs-reisen',kort:'Du følger en sølvmynt bakover: jordet i dag, Trøndelag, elvene i øst og myntverkstedet.',lineer:true,
+ intro:['Fire dager før jul i 2021 piper en metallsøker på et jorde i Stjørdal. I molda ligger 46 små sølvbiter.','Du følger én av dem bakover i tid, stopp for stopp, til stedet der den ble til.'],
+ rekke:['detektor','eier','elv','mynt'],
+ V:{detektor:{n:'Detektorføreren',tid:'Kongshaug i Stjørdal, 2021',ag:'agent_8101maqnyhvpefa8mr91ga6jewfc',
+   scene:'Frost i åkeren, lavt desemberlys. En skikkelse går sakte over jordet med metallsøkeren foran seg. Et pip. Skikkelsen kneler, børster bort jord med votten og holder opp en sølvbit på størrelse med en negl.',
+   intro:'«Først to små ringer,» sier detektorføreren. «Så pep det igjen. Og igjen.»'},
+  eier:{n:'Eieren',tid:'Stjørdal, rundt år 900',ag:'agent_5101maqnyk1tfkstnprv0dk7kc3h',
+   scene:'Samme høyde, elleve hundre år tidligere. Skumring. Nede ved elva brenner bål på handelsplassen. En skikkelse med ryggen til teller sølvbiter fra en skinnpung, ser seg over skulderen og kneler i gresset.',
+   intro:'«Du vil vite hvem jeg er,» sier eieren uten å snu seg. «Tell sølvet, så får du gjette.»'},
+  elv:{n:'Elvehandleren',tid:'En markedsplass ved en elv langt øst, 800-tallet',ag:'agent_9701maqnymk5e7fr32h6d993tzbc',
+   scene:'En bred, brun elv. Båter trukket opp på sanda, bunter med pelsverk, folk som snakker mange språk. En hånd legger en hel sølvmynt i en liten skålvekt. En kniv deler den i to.',
+   intro:'Handleren holder vekta opp mot lyset. «Jeg stoler ikke på mynter. Jeg stoler på denne.»'},
+  mynt:{n:'Myntmesteren',tid:'Et myntverksted i kalifatet, rundt år 800',ag:'agent_6501maqnynkyftca0y75r7h2mhqw',
+   scene:'Et varmt verksted. Hammerslag i takt. En blank sølvskive legges mellom to stempler, hammeren faller, og en ny mynt med tett skrift på begge sider ruller ut på bordet. Hvilken by dette er, vet ingen.',
+   intro:'Myntmesteren ser på den oppklipte biten i hånda di. «Hva har dere gjort med arbeidet mitt?»'}},
+ SPOR:[
+  {id:'soker',av:'detektor',k:'D',t:'Sølvet ble funnet med metallsøker 21. desember 2021 på Kongshaug i Stjørdal, bare 2–7 centimeter under bakken.',f:'Funnet er meldt inn og beskrevet av NTNU Vitenskapsmuseet.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'biter',av:'detektor',k:'D',t:'Det var 46 sølvgjenstander. Nesten alle var oppklipte biter, og alt sammen veide 42 gram.',f:'Antall og vekt er telt og veid.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'vokter',av:'detektor',k:'S',t:'Den døde eieren vokter sølvet sitt i jorda.',f:'Haugbuen som vokter skatten sin, er et motiv fra sagaene og folketroen. Det er en fortelling, ikke en opplysning om Stjørdal.',kilde:['Sagamotiv («haugbu»)','']},
+  {id:'handel',av:'eier',k:'T',t:'Eieren levde av handel.',f:'Arkeologen kaller det en rimelig antagelse. Småbiter under ett gram tyder på at sølvet ble brukt som betaling mange ganger.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'danmark',av:'eier',k:'T',t:'Eieren hadde vært i Danmark før turen gikk til Stjørdal.',f:'Det brede armbåndet er av en type som trolig ble laget i Danmark. Det kan tyde på en reise dit, men det er ikke sikkert.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'utrygt',av:'eier',k:'T',t:'Sølvet ble gjemt på høyden fordi handelsplassen nede ved elva var utrygg.',f:'Arkeologen nevner det som en mulighet. Ingen vet hvorfor sølvet ble liggende.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'egil',av:'eier',k:'S',t:'En klok mann graver ned sølvet sitt og tar hemmeligheten med seg i graven.',f:'Slik forteller Egils saga om Egil Skallagrimsson og sølvkistene hans. Sagaen ble skrevet ned på 1200-tallet.',kilde:['Egils saga','']},
+  {id:'vekt',av:'elv',k:'D',t:'Sølv ble brukt etter vekt. Mynter og smykker ble klippet opp, og de fleste bitene i funnet veier under ett gram.',f:'Bitene kan veies, og vekter og lodd er funnet i området.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'ku',av:'elv',k:'T',t:'Hele skatten var verd litt over en halv ku.',f:'Arkeologen har regnet seg fram til rundt 0,6 ku ut fra Gulatingsloven, og understreker at det ikke kan sies sikkert.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'elver',av:'elv',k:'T',t:'Myntene kom nordover langs elvene i øst.',f:'Det er den vanlige forklaringen på hvordan arabisk sølv kom til Norden. Ingen kan følge akkurat disse myntene, og artikkelen om funnet sier ikke noe om veien.',kilde:['Allmenn forskning, ikke omtalt i artikkelen om funnet','']},
+  {id:'sju',av:'mynt',k:'D',t:'Sju av bitene er arabiske mynter. Fire er datert, fra slutten av 700-tallet eller tidlig 800-tall til senere på 800-tallet.',f:'Mynter kan bestemmes og dateres ut fra preget.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'eldre',av:'mynt',k:'D',t:'Myntene er eldre enn vanlig. Tre firedeler av de arabiske myntene i norske vikingtidsfunn ble preget mellom 890 og 950.',f:'Sammenligningen bygger på daterte mynter fra mange funn.',kilde:['NTNU / Norwegian SciTech News',NTNU]},
+  {id:'ar900',av:'mynt',k:'T',t:'Sølvet havnet i jorda rundt år 900.',f:'Arkeologen sier det er rimelig å anta. Det er en slutning ut fra gjenstandene, ikke en sikker datering.',kilde:['NTNU / Norwegian SciTech News',NTNU]}],
+ FAST:{detektor:['Det er pipet som er det beste.','Jeg meldte fra med en gang.','Resten får arkeologene svare på.'],
+  eier:['Tell selv.','Det jeg legger fra meg, legger jeg fra meg.','Kanskje.'],
+  elv:['Vekta lyver ikke.','Pris er noe en blir enige om.','Jeg kjenner bare den veien jeg selv har rodd.'],
+  mynt:['En mynt skal være hel.','Jeg vet ingenting om landene i nord.','Godt sølv, det kan jeg love.']},
+ q1:['Hvorfor ble sølvet liggende?',[['gjemt','Det ble gjemt og aldri hentet'],['offer','Det var en gave til gudene'],['mistet','Det ble mistet'],['vetikke','Det går ikke an å vite']],
+  {gjemt:'Du valgte gjemmested. Det er én av mulighetene arkeologen nevner.',offer:'Du valgte offer. Det er én av mulighetene arkeologen nevner.',mistet:'Du valgte at det ble mistet. Det er ikke blant mulighetene arkeologen nevner, men det kan ikke utelukkes.',vetikke:'Du valgte at det ikke går an å vite. Arkeologen sier det samme: «Vi vet ikke.»'}],
+ q2:['Hvem var eieren?',[['handel','En som levde av handel'],['smed','En sølvsmed'],['kriger','En kriger med bytte'],['vetikke','Det går ikke an å vite']],
+  {handel:'Du valgte handel. Det er arkeologens antagelse.',smed:'Du valgte sølvsmed.',kriger:'Du valgte kriger.',vetikke:'Du valgte at det ikke går an å vite.'},' Arkeologen mener handel er en rimelig antagelse, fordi sølvet er delt i så små biter. Sikkert er det ikke.'],
+ slutt:'Finneren het Pawel Bednarski, og funnet er undersøkt ved NTNU Vitenskapsmuseet. Hvem som eide sølvet, vet ingen.'}};
+const KAT={D:'Dokumentert',T:'Forskerne tror',S:'Sagn'};
+const MAKS=40,KEY='vikingskattene-pilot-2';
+let ALLE=null,S=null,C=null,V=null,SPOR=null,REKKE=null,FAST=null,conv=null,venter=false;
+const $=s=>document.querySelector(s),m=$('#m');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lagre(){try{localStorage.setItem(KEY,JSON.stringify(ALLE))}catch(e){}}
+function hent(){try{ALLE=JSON.parse(localStorage.getItem(KEY))}catch(e){ALLE=null}if(!ALLE||ALLE.v!==2)ALLE={v:2,aktiv:null,sc:{}}}
+function tom(){return{skjerm:'start',funnet:[],bunke:{},chat:{},msgs:0,hvem:null,hvorfor:'',hvorfra:'',steg:0,sett:{}}}
+function velg(id){ALLE.aktiv=id;C=SC[id];V=C.V;SPOR=C.SPOR;REKKE=C.rekke;FAST=C.FAST;S=ALLE.sc[id]=ALLE.sc[id]||tom()}
+function ny(){ALLE.sc[ALLE.aktiv]=tom();S=ALLE.sc[ALLE.aktiv]}
+const sporAv=k=>SPOR.filter(s=>s.av===k);
+const sortert=()=>S.funnet.filter(id=>S.bunke[id]).length;
+function stat(){const s=$('#stat');if(!S||S.skjerm==='start'){s.hidden=true;return}s.hidden=false;
+ s.innerHTML='<span>Spor '+S.funnet.length+'/'+SPOR.length+'</span><span class="maler" role="img" aria-label="'+sortert()+' av '+SPOR.length+' spor sortert"><i style="width:'+sortert()/SPOR.length*100+'%"></i></span><span>Sortert '+sortert()+'</span>'}
+function vis(h){m.innerHTML=h;stat();lagre();window.scrollTo(0,0)}
+
+function meny(){slutt_samtale();ALLE.aktiv=null;S=null;
+ vis('<h2>Vikingskattene</h2><p class="sub">Pilot · to måter å spille på</p>'+
+ '<p>Ekte funn fra vikingtiden. Du møter vitner fra flere tider og avgjør hva som er <b>dokumentert</b>, hva <b>forskerne tror</b>, og hva som er <b>sagn</b>.</p>'+
+ Object.keys(SC).map(id=>'<button data-sc="'+id+'">'+SC[id].tittel+'<small>'+SC[id].under+' · '+SC[id].kort+'</small></button>').join('')+
+ '<p class="note">Vitnene er oppdiktede AI-figurer. Det du skriver til dem, sendes til en AI-tjeneste (ElevenLabs) for å lage svaret. Skriv ikke noe privat. Påstandene og fasiten er skrevet for hånd, med kilder. Der det står «Film», kommer det film senere.</p>');
+ m.onclick=ev=>{const b=ev.target.closest('button[data-sc]');if(b){m.onclick=null;velg(b.dataset.sc);ga()}}}
+function ga(){({start,oversikt,vitne,sorter,teori,resultat}[S.skjerm]||start)()}
+
+function start(){S.skjerm='start';vis('<h2>'+C.tittel+'</h2><p class="sub">'+C.under+'</p>'+C.intro.map(x=>'<p>'+x+'</p>').join('')+
+ '<p><b>Oppdraget:</b> '+(C.lineer?'Følg sølvet bakover gjennom fire stopp. På hvert stopp møter du ett vitne.':'Snakk med fem vitner fra fem tider.')+' De påstår '+SPOR.length+' ting. Du sorterer dem.</p>'+
+ '<button class="hoved" id="go">Begynn</button><button class="stille" id="meny">Bytt scenario</button>');
+ $('#go').onclick=()=>{if(C.lineer){S.hvem=REKKE[S.steg];vitne()}else oversikt()};$('#meny').onclick=meny}
+
+function oversikt(){S.skjerm='oversikt';S.hvem=null;
+ const alt=S.funnet.length===SPOR.length,klar=alt&&sortert()===SPOR.length;
+ vis('<h2>'+(C.lineer?'Reisen':'Vitnene')+'</h2><p class="sub">'+(C.lineer?'Fra jordet og bakover':'Fem tider, én skatt')+'</p>'+
+ REKKE.map((k,i)=>{const v=V[k],n=sporAv(k),har=n.filter(s=>S.funnet.includes(s.id)).length,last=C.lineer&&i>S.steg;
+  return '<button data-v="'+k+'"'+(last?' disabled':'')+'>'+(C.lineer?(i+1)+'. ':'')+v.n+'<small>'+v.tid+(last?' · ikke nådd ennå':n.length?' · '+har+' av '+n.length+' påstander hørt':' · hjelper deg å tenke')+'</small></button>'}).join('')+
+ '<button class="'+(S.funnet.length?'hoved':'stille')+'" id="sorter"'+(S.funnet.length?'':' disabled')+'>Sorter sporene<small>'+sortert()+' av '+S.funnet.length+' funne spor er sortert</small></button>'+
+ (klar?'<button class="hoved" id="fram">Legg fram forklaringen</button>':'<p class="note">'+(alt?'Sorter alle sporene for å legge fram forklaringen.':'Hør alle '+SPOR.length+' påstandene og sorter dem. Da kan du legge fram forklaringen.')+'</p>')+
+ '<button class="stille" id="meny">Bytt scenario</button>');
+ m.onclick=ev=>{const b=ev.target.closest('button[data-v]');if(b&&!b.disabled){m.onclick=null;S.hvem=b.dataset.v;vitne()}};
+ $('#sorter').onclick=()=>{m.onclick=null;sorter()};$('#meny').onclick=()=>{m.onclick=null;meny()};const f=$('#fram');if(f)f.onclick=()=>{m.onclick=null;teori()}}
+
+function vitne(){S.skjerm='vitne';const k=S.hvem,v=V[k],i=REKKE.indexOf(k);
+ if(v.scene&&!S.sett[k]){return vis('<p class="sub">Film · stopp '+(i+1)+' av '+REKKE.length+'</p><h2>'+v.tid+'</h2><div class="kort"><p>'+v.scene+'</p></div><button class="hoved" id="go">Møt '+v.n.toLowerCase()+'</button>'),void($('#go').onclick=()=>{S.sett[k]=1;vitne()})}
+ const igjen=sporAv(k).filter(s=>!S.funnet.includes(s.id));
+ const c=(S.chat[k]||[]).slice(-12).map(x=>'<div class="'+x.r+'">'+esc(x.t)+'</div>').join('');
+ const neste=C.lineer&&!igjen.length&&i===S.steg&&i<REKKE.length-1;
+ vis('<h2>'+v.n+'</h2><p class="sub">'+v.tid+'</p><p>'+v.intro+'</p>'+
+ '<div class="chat" id="chat" aria-live="polite">'+(c||'<div class="s">Skriv noe for å snakke med '+v.n.toLowerCase()+'.</div>')+'</div>'+
+ '<form class="skriv" id="skriv"><input type="text" id="si" maxlength="200" autocomplete="off" aria-label="Si noe til '+v.n+'" placeholder="Spør om noe …"><button class="hoved">Spør</button></form>'+
+ (igjen.length?'<button id="pastand">Hør en påstand<small>'+igjen.length+' igjen hos '+v.n.toLowerCase()+'</small></button>':'<p class="note">Du har hørt alle påstandene her.</p>')+
+ (neste?'<button class="hoved" id="neste">Hopp lenger tilbake<small>'+V[REKKE[i+1]].tid+'</small></button>':'')+
+ '<button class="stille" id="tilbake">'+(C.lineer?'Se hele reisen':'Tilbake til vitnene')+'</button>');
+ const ch=$('#chat');ch.scrollTop=ch.scrollHeight;
+ $('#skriv').onsubmit=ev=>{ev.preventDefault();const f=$('#si'),t=f.value.trim();if(t&&!venter){f.value='';si(k,t)}};
+ const p=$('#pastand');if(p)p.onclick=()=>{const x=igjen[0];S.funnet.push(x.id);leggTil(k,'a',x.t);leggTil(k,'s','Nytt spor lagt i sporboka.');lagre();vitne()};
+ const n=$('#neste');if(n)n.onclick=()=>{slutt_samtale();S.steg=i+1;S.hvem=REKKE[S.steg];vitne()};
+ $('#tilbake').onclick=()=>{slutt_samtale();oversikt()}}
+
+function sorter(){S.skjerm='sorter';
+ vis('<h2>Sporboka</h2><p class="sub">Hva slags kunnskap er dette?</p>'+
+ '<p class="note"><b>Dokumentert:</b> noe vi kan se, telle eller veie, eller som er kjent om funnet. <b>Forskerne tror:</b> en slutning eller tolkning. <b>Sagn:</b> en fortelling fra sagaer eller folketro.</p>'+
+ S.funnet.map(id=>{const s=SPOR.find(x=>x.id===id);return '<div class="kort '+(S.bunke[id]||'')+'" data-id="'+id+'"><p class="hvem">'+V[s.av].n+' påstår</p><p>'+esc(s.t)+'</p><div class="bunker">'+
+  ['D','T','S'].map(b=>'<button class="'+b+(S.bunke[id]===b?' pa':'')+'" data-b="'+b+'" aria-pressed="'+(S.bunke[id]===b)+'">'+KAT[b]+'</button>').join('')+'</div></div>'}).join('')+
+ '<button class="stille" id="tilbake">'+(C.lineer?'Tilbake til reisen':'Tilbake til vitnene')+'</button>');
+ m.onclick=ev=>{const b=ev.target.closest('button[data-b]');if(!b)return;const kort=b.closest('.kort'),id=kort.dataset.id;S.bunke[id]=b.dataset.b;
+  kort.className='kort '+b.dataset.b;kort.querySelectorAll('button').forEach(x=>{const pa=x===b;x.classList.toggle('pa',pa);x.setAttribute('aria-pressed',pa)});stat();lagre()};
+ $('#tilbake').onclick=()=>{m.onclick=null;oversikt()}}
+
+function teori(){S.skjerm='teori';S.hvorfor=S.hvorfra='';
+ const v=(navn,liste)=>'<div class="bunker" style="grid-template-columns:1fr;margin-bottom:16px" id="'+navn+'">'+liste.map(x=>'<button data-k="'+x[0]+'" style="text-align:left;padding:12px 14px">'+x[1]+'</button>').join('')+'</div>';
+ vis('<h2>Forklaringen din</h2><p class="sub">To spørsmål ingen har fasit på</p><p>'+C.q1[0]+'</p>'+v('q1',C.q1[1])+'<p>'+C.q2[0]+'</p>'+v('q2',C.q2[1])+'<button class="hoved" id="go" disabled>Legg fram</button>');
+ const valg=(id,felt)=>$('#'+id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S[felt]=b.dataset.k;document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('pa',x===b));$('#go').disabled=!(S.hvorfor&&S.hvorfra)};
+ valg('q1','hvorfor');valg('q2','hvorfra');$('#go').onclick=resultat}
+
+function resultat(){S.skjerm='resultat';slutt_samtale();
+ const rett=SPOR.filter(s=>S.bunke[s.id]===s.k).length,n=SPOR.length;
+ const dom=rett>=n-1?'Du skiller godt mellom det vi vet, det vi tror og det som fortelles.':rett>=n-4?'Du har godt grep om kildene, men noen spor havnet i feil bunke.':'Flere spor havnet i feil bunke. Se hva som skiller dem under.';
+ vis('<h2>'+rett+' av '+n+' riktig</h2><p class="sub">Sannhetsmåleren</p><p>'+dom+'</p>'+
+ '<p><b>'+C.q1[0]+'</b> '+C.q1[2][S.hvorfor]+'</p><p><b>'+C.q2[0]+'</b> '+C.q2[2][S.hvorfra]+C.q2[3]+'</p>'+
+ '<p class="sub" style="margin-top:22px">Alle sporene</p>'+
+ SPOR.map(s=>{const ok=S.bunke[s.id]===s.k;return '<div class="kort '+s.k+'"><p class="hvem">'+(ok?'Riktig':'Du svarte «'+KAT[S.bunke[s.id]]+'»')+' · '+KAT[s.k]+'</p><p>'+esc(s.t)+'</p><p class="fasit">'+esc(s.f)+' <b>Kilde:</b> '+(s.kilde[1]?'<a href="'+s.kilde[1]+'" target="_blank" rel="noopener">'+s.kilde[0]+'</a>':s.kilde[0])+'</p></div>'}).join('')+
+ '<p>'+C.slutt+'</p><button class="hoved" id="igjen">Spill på nytt</button><button class="stille" id="meny">Prøv det andre scenarioet</button>');
+ $('#igjen').onclick=()=>{ny();start()};$('#meny').onclick=meny}
+
+/* ---- samtale ---- */
+function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src='/skyggefronten/el-client.js';s.onload=()=>window.ElevenLabsClient?ok(window.ElevenLabsClient):no();s.onerror=no;document.head.appendChild(s)})}
+function leggTil(k,r,t){(S.chat[k]=S.chat[k]||[]).push({r,t});if(S.chat[k].length>30)S.chat[k].shift();lagre();const ch=$('#chat');if(ch&&S.hvem===k&&S.skjerm==='vitne'){if(S.chat[k].length===1)ch.innerHTML='';const d=document.createElement('div');d.className=r;d.textContent=t;ch.appendChild(d);ch.scrollTop=ch.scrollHeight}}
+function fast(k){const l=FAST[k];return l[Math.floor(Math.random()*l.length)]}
+async function si(k,t){leggTil(k,'u',t);if(S.msgs>=MAKS)return leggTil(k,'a',fast(k));S.msgs++;venter=true;
+ const vakt=setTimeout(()=>{if(venter){venter=false;leggTil(k,'a',fast(k))}},15000);
+ try{if(!conv||conv.k!==k){slutt_samtale();venter=true;const EL=await libEL();const c={k};conv=c;
+   c.p=EL.Conversation.startSession({agentId:V[k].ag,textOnly:true,
+    onMessage:p=>{if((p.role||p.source)==='user')return;const x=String(p.message||'').trim();if(!x)return;clearTimeout(c.vakt);venter=false;leggTil(k,'a',x)},
+    onDisconnect:()=>{if(conv===c)conv=null},onError:()=>{if(conv===c)conv=null}})}
+  conv.vakt=vakt;(await conv.p).sendUserMessage(t)}
+ catch(e){clearTimeout(vakt);venter=false;conv=null;leggTil(k,'a',fast(k))}}
+function slutt_samtale(){const c=conv;conv=null;venter=false;if(c&&c.p)c.p.then(x=>x.endSession()).catch(()=>{})}
+
+$('#nytt').onclick=()=>{if(!S)return;if(S.skjerm==='start'||confirm('Starte dette scenarioet på nytt? Det du har gjort, blir borte.')){slutt_samtale();ny();start()}};
+hent();if(ALLE.aktiv&&SC[ALLE.aktiv]){velg(ALLE.aktiv);ga()}else meny();
+</script>
+</body>
+</html>
