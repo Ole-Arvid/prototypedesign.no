@@ -1138,8 +1138,8 @@ function scheduleMusic(t0) {
   for (let i = 0; i < 4; i++) drum(t0 + i * BEAT, true);
   notes.forEach(n => {
     const t = t0 + n.t;
-    tone('square', mtof(n.m), t, n.d * .95, .07, 1800);        // melodien (svak, så barna hører tonen)
-    tone('triangle', mtof(n.m), t, n.d * .95, .10, 3000);
+    tone('square', mtof(n.m), t, n.d * .95, .16, 2200);        // melodien – tydelig, så barna hører tonen
+    tone('triangle', mtof(n.m), t, n.d * .95, .22, 3500);
   });
   // akkompagnement: bass og trekkspill-akkord på hvert slag, tromme
   for (let b = 4; b * BEAT < notes.end; b++) {
@@ -1175,13 +1175,18 @@ async function startSing() {
   $('bSing').style.display = 'none'; audio();
   try { speechSynthesis.cancel(); } catch (e) {}
   if (!mic) {
-    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false } }); }
+    try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } // uten ekkofjerning: Android bytter ellers til «samtalemodus» og demper høyttaleren
     catch (e) { sBub('Jeg får ikke høre dere! Tillat mikrofonen i nettleseren, og trykk Syng igjen.', true, true); $('bSing').style.display = 'inline-block'; return; }
     const src = ac.createMediaStreamSource(mic); micAn = ac.createAnalyser(); micAn.fftSize = 2048; src.connect(micAn); micBuf = new Float32Array(micAn.fftSize);
   }
+  try { await ac.resume(); } catch (e) {}
   const lv = LEVELCFG[LEVEL()] || LEVELCFG[3];
   song = { t0: ac.currentTime + .3, out: ac.createGain(), lv, good: 0, total: 0, quiet: 0, off: 0, lowN: 0, offN: 0, lastScold: 0, floor: .012, li: -1, ni: -1, mood: 0 };
-  song.out.gain.value = .55; song.out.connect(ac.destination);
+  song.out.gain.value = 1.6;
+  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6;
+  song.out.connect(comp).connect(ac.destination);
+  // Spill også gjennom et vanlig lydelement, så mobilen bruker høyttaleren for musikk
+  try { const md = ac.createMediaStreamDestination(); comp.connect(md); let el = $('songAudio'); if (!el) { el = document.createElement('audio'); el.id = 'songAudio'; el.setAttribute('playsinline', ''); document.body.appendChild(el); } el.srcObject = md.stream; el.volume = 1; song.md = el; el.play().then(() => { try { comp.disconnect(ac.destination); } catch (e) {} }).catch(() => {}); } catch (e) {}
   scheduleMusic(song.t0);
   sBub('Én, to, tre, fire – SYNG!');
   $('bn').className = '';
@@ -1200,7 +1205,7 @@ function songTick() {
   const dt = 1 / 60;
   if (n) {
     song.total += dt;
-    const loud = rms > Math.max(.03, song.floor * 2.2);
+    const loud = rms > Math.max(.05, song.floor * 2.2);
     let hit = false, dev = 9;
     if (loud && f > 0) { const m = 69 + 12 * Math.log2(f / 440); dev = Math.abs(((m - n.m) % 12 + 18) % 12 - 6); hit = dev <= song.lv.tol; }
     setBar('mPitch', loud && f > 0 ? Math.max(0, 1 - dev / 6) : 0);
@@ -1221,7 +1226,7 @@ function songTick() {
   requestAnimationFrame(songTick);
 }
 function endSong() {
-  const ok = song.mood >= 1; try { song.out.disconnect(); } catch (e) {} song = null; tries++;
+  const ok = song.mood >= 1; try { song.out.disconnect(); song.md?.pause(); } catch (e) {} song = null; tries++;
   
   if (ok) { $('bn').className = 'dance'; sBub('ARRR! Det var den vakreste visa jeg har hørt! Dere har fortjent skatten!', true); setTimeout(win, 4500); }
   else { $('bn').className = 'angry'; sBub(tries >= 2 ? 'Fortsatt for lavt og falskt! Én gang til – eller la den voksne hjelpe.' : 'Neeei! Det var ikke bra nok! Én gang til, og nå SKIKKELIG høyt og fint!', true, true); $('bSing').textContent = '🎤 Syng igjen!'; $('bSing').style.display = 'inline-block'; if (tries >= 2) $('bSkip').style.display = 'inline-block'; }
