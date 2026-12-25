@@ -51,9 +51,25 @@ button:disabled{opacity:.45}
 .pill{background:rgba(255,255,255,.93);border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px}
 #bubble{position:absolute;left:124px;right:12px;bottom:146px;background:#fff7e0;border:3px solid #8a2a20;border-radius:20px;padding:8px 14px;font-size:21px;font-weight:800;line-height:1.2;min-height:48px}
 #bubble::after{content:"";position:absolute;left:-14px;bottom:14px;border:8px solid transparent;border-right:10px solid #8a2a20}
-#anya{position:absolute;left:4px;bottom:120px;width:116px;height:130px;object-fit:contain;object-position:bottom;transform-origin:30% 100%;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,220,150,.7));transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
-#anya.talk{animation:tilt .5s ease-in-out infinite;transform:scale(1.35)}
-#anya.shout{transform:scale(1.7)}
+#bubble{display:none!important}
+#flyby{position:absolute;top:var(--fy,25vh);left:0;width:min(32vw,160px);pointer-events:none;display:none;z-index:4;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+#flyby.lr{display:block;animation:crossLR 2.8s linear forwards}#flyby.rl{display:block;animation:crossRL 2.8s linear forwards}
+#flyby img{display:block;width:100%;animation:flap .16s ease-in-out infinite alternate}
+#flyby.rl img{transform:scaleX(-1)}#flyby.rl img{animation:flapR .16s ease-in-out infinite alternate}
+@keyframes crossLR{0%{transform:translate(-40vw,0) rotate(8deg)}25%{transform:translate(15vw,-6vh) rotate(-6deg)}50%{transform:translate(45vw,2vh) rotate(6deg)}75%{transform:translate(75vw,-5vh) rotate(-6deg)}100%{transform:translate(120vw,1vh) rotate(6deg)}}
+@keyframes crossRL{0%{transform:translate(120vw,0) rotate(-8deg)}25%{transform:translate(75vw,-6vh) rotate(6deg)}50%{transform:translate(45vw,2vh) rotate(-6deg)}75%{transform:translate(15vw,-5vh) rotate(6deg)}100%{transform:translate(-40vw,1vh) rotate(-6deg)}}
+@keyframes flapR{0%{transform:scale(-1,1)}100%{transform:scale(-1.06,.82) skewX(-7deg) translateY(-8px)}}
+#anyaBox{position:absolute;left:2vw;bottom:118px;width:min(44vw,220px);pointer-events:none;opacity:0;transform:translate(85vw,-80vh) scale(.3);z-index:5}
+#anya{display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.65))}
+#anyaBox.in{animation:flyIn 1.2s cubic-bezier(.25,.7,.35,1) forwards}
+#anyaBox.out{animation:flyOut 1s cubic-bezier(.5,0,.8,.4) forwards}
+#anyaBox.flying #anya{animation:flap .16s ease-in-out infinite alternate}
+#anyaBox:not(.flying) #anya.talk{animation:talkb .42s ease-in-out infinite alternate}
+#anyaBox:not(.flying) #anya.shout{animation:talkb .3s ease-in-out infinite alternate;transform:scale(1.12)}
+@keyframes flyIn{0%{opacity:1;transform:translate(85vw,-80vh) scale(.3) rotate(-25deg)}45%{opacity:1;transform:translate(45vw,-50vh) scale(.6) rotate(-12deg)}75%{opacity:1;transform:translate(4vw,-6vh) scale(1.05) rotate(8deg)}88%{opacity:1;transform:translate(0,4px) scale(1.1,.88) rotate(0)}100%{opacity:1;transform:none}}
+@keyframes flyOut{0%{opacity:1;transform:none}18%{opacity:1;transform:translateY(6px) scale(1.08,.88)}100%{opacity:1;transform:translate(-70vw,-95vh) scale(.3) rotate(-25deg)}}
+@keyframes flap{0%{transform:scale(1,1) skewX(0)}100%{transform:scale(1.06,.82) skewX(7deg) translateY(-8px)}}
+@keyframes talkb{0%{transform:rotate(-4deg) translateY(0)}100%{transform:rotate(4deg) translateY(-7px)}}
 #feather{position:absolute;width:60px;height:60px;pointer-events:none;display:none;font-size:46px}
 #feather.on{display:block;animation:fly 1.6s ease-in forwards}
 @keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(-60vw,30vh) rotate(-260deg);opacity:0}}
@@ -227,7 +243,7 @@ button:disabled{opacity:.45}
     <canvas id="map" width="240" height="240" aria-label="Kart over spillområdet"></canvas>
     <svg id="arrow" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L88 56 L64 56 L64 94 L36 94 L36 56 L12 56 Z" fill="#e8b33a" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
     <div id="bubble">Arrr!</div>
-    <img id="anya" src="img/blodnebb_ara_sil.webp" alt="">
+    <div id="anyaBox"><img id="anya" src="img/blodnebb_ara_fly.webp" alt=""></div><div id="flyby"><img id="flybyImg" src="img/blodnebb_ara_fly.webp" alt=""></div>
     <div id="feather">🪶</div>
     <div id="heat"><div id="heatFill"></div><div id="heatTxt"></div></div>
     <div id="bottom">
@@ -282,7 +298,7 @@ const BNV = () => document.querySelector('input[name=bnv]:checked')?.value || 'a
 const ANYA_VOICE = { pitch: .7, rate: 1.05 };
 const portrait = id => `<img class="pt" src="img/${id === 'anya' ? 'blodnebb_' + BNV() : id}_s.webp" alt="">`;
 $('startRow').innerHTML = CHARS.map(c => portrait(c.id)).join('');
-document.querySelectorAll('input[name=bnv]').forEach(r => r.onchange = () => { $('anya').src = `img/blodnebb_${BNV()}_sil.webp`; $('bn').src = `img/blodnebb_${BNV()}.webp`; });
+document.querySelectorAll('input[name=bnv]').forEach(r => r.onchange = () => { $('anya').src = $('flybyImg').src = `img/blodnebb_${BNV()}_fly.webp`; $('bn').src = `img/blodnebb_${BNV()}.webp`; });
 $('treasure').value = store.get('sr-treasure', '');
 $('treasure').oninput = () => store.set('sr-treasure', $('treasure').value);
 
@@ -326,14 +342,36 @@ const anyaEl = $('anya');
 let mouthTimer = null;
 function speak(text, v = ANYA_VOICE, isAnya = false, shout = false) {
   // Ingen robotstemme: bare tekst i snakkeboblen
-  if (isAnya) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); startMouth(text); }
+  if (isAnya) { birdIn(); $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); startMouth(text); }
 }
 // Nebbet går opp og ned mens Anya prater (fungerer også om talen mangler ordgrenser)
 function startMouth(text) {
   clearInterval(mouthTimer); let n = 0; const max = Math.max(4, Math.round(text.length / 3));
   mouthTimer = setInterval(() => { anyaEl.classList.toggle('mouth'); if (++n > max * 2) stopMouth(); }, 120);
 }
-function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth', 'talk', 'shout'); }
+function stopMouth() { clearInterval(mouthTimer); anyaEl.classList.remove('mouth', 'talk', 'shout'); birdOut(); }
+// Blodnebb flyr inn og lander når han snakker, og flyr igjen etterpå
+let birdT = null, birdFlyT = null;
+let birdMode = 'land', lastFly = 0;
+// Blodnebb flyr over skjermen (korte rop og innimellom), fra en tilfeldig side og høyde
+function flyBy() {
+  const f = $('flyby'), now = performance.now();
+  if (now - lastFly < 5000 || f.classList.contains('lr') || f.classList.contains('rl')) return;
+  lastFly = now; f.style.setProperty('--fy', (12 + Math.random() * 30) + 'vh');
+  f.className = Math.random() < .5 ? 'lr' : 'rl'; setTimeout(() => { f.className = ''; }, 2900);
+}
+function birdIn() {
+  const b = $('anyaBox');
+  if (birdMode === 'fly' && !(b.classList.contains('in') && !b.classList.contains('out'))) { flyBy(); return; }
+  clearTimeout(birdT);
+  if (b.classList.contains('in') && !b.classList.contains('out')) return;
+  b.classList.remove('out'); void b.offsetWidth; b.classList.add('in', 'flying');
+  clearTimeout(birdFlyT); birdFlyT = setTimeout(() => b.classList.remove('flying'), 1050);
+}
+function birdOut(delay = 1500) {
+  const b = $('anyaBox'); clearTimeout(birdT);
+  birdT = setTimeout(() => { if (!b.classList.contains('in')) return; b.classList.remove('in'); b.classList.add('out', 'flying'); clearTimeout(birdFlyT); birdFlyT = setTimeout(() => b.classList.remove('out', 'flying'), 1000); }, delay);
+}
 
 /* ---------- Ekte stemmer: ElevenLabs-opptak i mappen lyd/ (robotstemme bare som reserve) ---------- */
 const CLIPS_FV = ["anya_intro_inne", "anya_intro_ute", "anya_hoyre", "anya_venstre", "anya_rett", "anya_bak", "anya_opp", "anya_ned", "anya_varmere", "anya_kaldere", "anya_naer", "anya_feil_hoyre", "anya_feil_venstre", "anya_riktig_hoyre", "anya_riktig_venstre", "anya_horte", "anya_bra", "anya_alle", "anya_alarm1", "anya_alarm2", "anya_alarm3", "anya_alarm3_varsel", "anya_inne_igjen", "anya_gjem_igjen", "anya_squawk", "rop_vera", "rop_truls", "rop_ugla", "rop_gunnar", "rop_helene", "rop_gudmund", "fant_vera", "fant_truls", "fant_ugla", "fant_gunnar", "fant_helene", "fant_gudmund", "fare_vei_naer", "fare_vei_stopp", "fare_vann_naer", "fare_vann_stopp", "fare_bratt_naer", "fare_bratt_stopp", "fare_annet_naer", "fare_annet_stopp"];
@@ -354,8 +392,8 @@ function loadClips() {
 function playOrWait(key, opts = {}) {
   if (!key) return false;
   if (playClip(key, opts)) return true;
-  loadClips(); const asked = performance.now(); const my = (playOrWait.n = (playOrWait.n || 0) + 1);
-  (clipP[key] || Promise.resolve()).then(() => { if (my === playOrWait.n && performance.now() - asked < 8000) playClip(key, opts); });
+  loadClips(); const asked = performance.now(), bm = birdMode; const my = (playOrWait.n = (playOrWait.n || 0) + 1);
+  (clipP[key] || Promise.resolve()).then(() => { if (my === playOrWait.n && performance.now() - asked < 8000) { const o = birdMode; birdMode = bm; playClip(key, opts); birdMode = o; } });
   return true;
 }
 function playClip(key, { pan = 0, vol = 1, talk = false, shout = false, text = '' } = {}) {
@@ -365,7 +403,7 @@ function playClip(key, { pan = 0, vol = 1, talk = false, shout = false, text = '
   let n = src.connect(g); if (a.createStereoPanner) { const p = a.createStereoPanner(); p.pan.value = pan; n = n.connect(p); }
   n.connect(a.destination); src.start(); curSrc = src;
   if (bg) { bg.g.gain.value = .04; src.addEventListener('ended', () => { if (bg) bg.g.gain.value = .12; }); }
-  if (talk) { $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); clearInterval(mouthTimer); mouthTimer = setInterval(() => anyaEl.classList.toggle('mouth'), 120); src.onended = stopMouth; }
+  if (talk) { birdIn(); $('bubble').textContent = text; anyaEl.classList.add('talk'); anyaEl.classList.toggle('shout', shout); clearInterval(mouthTimer); mouthTimer = setInterval(() => anyaEl.classList.toggle('mouth'), 120); src.onended = stopMouth; }
   return true;
 }
 
@@ -599,7 +637,7 @@ function anya(text, shout = false, key = null) {
   if (key && playOrWait(key, { talk: true, shout, text })) return;
   speak(text, ANYA_VOICE, true, shout);
 }
-const say = ([text, key], shout = false) => anya(text, shout, key);
+const say = ([text, key], shout = false) => { birdMode = 'fly'; anya(text, shout, key); birdMode = 'land'; };
 function anyaAlarm(text, key = null) {
   try { speechSynthesis.cancel(); } catch (e) {}
   if (!(key && playOrWait(key, { talk: true, shout: true, text }))) speak(text, { pitch: 1.6, rate: 1.05 }, true, true);
