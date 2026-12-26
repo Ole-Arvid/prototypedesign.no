@@ -46108,9 +46108,11 @@
     "meny": [
      {
       "tittel": "Fra galge til øks",
-      "tekst": "I 1815 ble det bestemt at halshugging med øks skulle være den eneste måten å henrette folk på i sivile saker. Galgene forsvant, men navnene ble stående. Den siste som ble halshugget i Norge, var Kristoffer Nilsen Svartbækken på Løten i 1876. Navn som Galgebukta, Galgeberget og Retterstedet er i dag de eneste sporene etter mange av de gamle retterstedene."
+      "tekst": "I 1815 ble det bestemt at halshugging med øks skulle være den eneste måten å henrette folk på i sivile saker. Galgene forsvant, men navnene ble stående. Den siste som ble halshugget i Norge, var Kristoffer Nilsen Svartbækken på Løten i 1876. Navn som Galgebukta, Galgeberget og Retterstedet er i dag de eneste sporene etter mange av de gamle retterstedene.",
+      "lyd": "lyd/t23-31_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t23-31.mp3"
    }
   },
   {
@@ -46399,7 +46401,8 @@
     "utlos": [
      9.26898,
      59.28419
-    ]
+    ],
+    "lyd": "lyd/t23-33.mp3"
    }
   },
   {
@@ -46456,25 +46459,31 @@
     "meny": [
      {
       "tittel": "⏳ Åpningsdagen, september 1892",
-      "tekst": "Det er 20. september 1892. Statsråd Hans Hein Theodor Nysom er kommet for å åpne kanalen. Båten glir inn i det nederste kammeret her ved Ulefoss. Bak den lukkes de tunge portene. Sluseknektene sveiver, og vannet fra kammeret over begynner å fosse inn. Sakte stiger båten, meter for meter. Tre kamre, nesten 11 meter, forbi Ulefossen. Videre venter Eidsfoss og Vrangfoss, der fem kamre skal løfte båten 23 meter. Ved Vrangfoss er navnetrekkene til kong Oscar 2 og prins Eugen hugget inn i fjellet, til minne om kongebesøket på anlegget."
+      "tekst": "Det er 20. september 1892. Statsråd Hans Hein Theodor Nysom er kommet for å åpne kanalen. Båten glir inn i det nederste kammeret her ved Ulefoss. Bak den lukkes de tunge portene. Sluseknektene sveiver, og vannet fra kammeret over begynner å fosse inn. Sakte stiger båten, meter for meter. Tre kamre, nesten 11 meter, forbi Ulefossen. Videre venter Eidsfoss og Vrangfoss, der fem kamre skal løfte båten 23 meter. Ved Vrangfoss er navnetrekkene til kong Oscar 2 og prins Eugen hugget inn i fjellet, til minne om kongebesøket på anlegget.",
+      "lyd": "lyd/t23-32_1.mp3"
      },
      {
       "tittel": "Slik virker ei sluse",
-      "tekst": "Ei sluse er en trapp av vann. Båten kjører inn i et kammer med porter i begge ender. Porten bak lukkes. Så åpner slusevokteren luker i porten foran, og vannet renner inn fra kammeret over til vannflaten er lik. Da kan porten foran åpnes, og båten kjører videre opp til neste trinn. Nedover går det motsatt vei: vannet slippes ut, og båten synker. Det trengs ingen pumpe. Det er vassdraget selv som gjør jobben. Telemarkskanalen har 18 slusekamre i 8 anlegg, og løfter båtene 72 meter fra havet til Bandak."
+      "tekst": "Ei sluse er en trapp av vann. Båten kjører inn i et kammer med porter i begge ender. Porten bak lukkes. Så åpner slusevokteren luker i porten foran, og vannet renner inn fra kammeret over til vannflaten er lik. Da kan porten foran åpnes, og båten kjører videre opp til neste trinn. Nedover går det motsatt vei: vannet slippes ut, og båten synker. Det trengs ingen pumpe. Det er vassdraget selv som gjør jobben. Telemarkskanalen har 18 slusekamre i 8 anlegg, og løfter båtene 72 meter fra havet til Bandak.",
+      "lyd": "lyd/t23-32_2.mp3"
      },
      {
       "tittel": "Anlegget 1854 til 1892",
-      "tekst": "Kanalen ble bygget i to omganger. Arbeidet med Norsjø–Skienkanalen startet i 1854, og 1. mai 1861 åpnet den med slusene i Skien og på Løveid. Bandak–Norsjøkanalen ble bevilget av Stortinget i 1886 og bygget fra 1887 til 1892, under ledelse av ingeniør Gunnar Sætren. Den kostet 3 millioner kroner, dobbelt så mye som planlagt. Ved Vrangfoss ble to kilometer med stryk, kløfter og skar temmet med en dam og en kanal, og dammen der var lenge Norges høyeste murdam, 35 meter."
+      "tekst": "Kanalen ble bygget i to omganger. Arbeidet med Norsjø–Skienkanalen startet i 1854, og 1. mai 1861 åpnet den med slusene i Skien og på Løveid. Bandak–Norsjøkanalen ble bevilget av Stortinget i 1886 og bygget fra 1887 til 1892, under ledelse av ingeniør Gunnar Sætren. Den kostet 3 millioner kroner, dobbelt så mye som planlagt. Ved Vrangfoss ble to kilometer med stryk, kløfter og skar temmet med en dam og en kanal, og dammen der var lenge Norges høyeste murdam, 35 meter.",
+      "lyd": "lyd/t23-32_3.mp3"
      },
      {
       "tittel": "Tømmeret og fløterne",
-      "tekst": "Kanalen var like mye for tømmer som for folk. Før den sto ferdig, var Vrangfoss flaskehalsen for fløtinga i vassdraget. Ved Ulefoss sluser står fortsatt ei smie med et oppholdsrom for fløterne, nesten slik det var. Arbeidet var farlig. Ved Vrangfoss druknet en fløter i mørket en tidlig morgen, og etter ulykka ble lysene ved slusene flyttet, fordi de gamle lampene sto bak muren og ga for dårlig lys i kamrene. Fløtinga på kanalen tok slutt på 1900-tallet, og i dag er det turistbåtene som går gjennom slusene."
+      "tekst": "Kanalen var like mye for tømmer som for folk. Før den sto ferdig, var Vrangfoss flaskehalsen for fløtinga i vassdraget. Ved Ulefoss sluser står fortsatt ei smie med et oppholdsrom for fløterne, nesten slik det var. Arbeidet var farlig. Ved Vrangfoss druknet en fløter i mørket en tidlig morgen, og etter ulykka ble lysene ved slusene flyttet, fordi de gamle lampene sto bak muren og ga for dårlig lys i kamrene. Fløtinga på kanalen tok slutt på 1900-tallet, og i dag er det turistbåtene som går gjennom slusene.",
+      "lyd": "lyd/t23-32_4.mp3"
      },
      {
       "tittel": "Vassdraget fra fjellet til havet",
-      "tekst": "Skiensvassdraget har tre hovedgreiner. Den vestre starter i Vinje og renner gjennom Kviteseid, Flåbygd og Lunde, og ut i Norsjø her ved Ulefoss. Den midtre kommer fra Tinn og Heddal, og den østre fra fjellet mellom Sauherad og Buskerud. Alt samles i Norsjø, som ligger rundt 15 meter over havet, og renner videre gjennom Skien og ut i Frierfjorden. Telemarkskanalen bruker de naturlige sjøene og elvene, og bare 22 av de 105 kilometerne er gravd og murt som kanal. Bandak–Norsjøkanalen ble fredet i 2017."
+      "tekst": "Skiensvassdraget har tre hovedgreiner. Den vestre starter i Vinje og renner gjennom Kviteseid, Flåbygd og Lunde, og ut i Norsjø her ved Ulefoss. Den midtre kommer fra Tinn og Heddal, og den østre fra fjellet mellom Sauherad og Buskerud. Alt samles i Norsjø, som ligger rundt 15 meter over havet, og renner videre gjennom Skien og ut i Frierfjorden. Telemarkskanalen bruker de naturlige sjøene og elvene, og bare 22 av de 105 kilometerne er gravd og murt som kanal. Bandak–Norsjøkanalen ble fredet i 2017.",
+      "lyd": "lyd/t23-32_5.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t23-32.mp3"
    }
   },
   {
@@ -46517,7 +46526,8 @@
     "utlos": [
      9.25575,
      59.29698
-    ]
+    ],
+    "lyd": "lyd/t23-34.mp3"
    }
   },
   {
@@ -46538,7 +46548,8 @@
     "utlos": [
      9.25571,
      59.29717
-    ]
+    ],
+    "lyd": "lyd/t23-35.mp3"
    }
   },
   {
@@ -46555,7 +46566,8 @@
     "navn": "Ullvik og Gurstad – sporene under matjorda",
     "kategori": "kulturminne",
     "intro": "Da det skulle bygges her ved Ullvik, gravde Kulturhistorisk museum ut området i 2015. Under påfylt masse og matjord kom det fram ildsteder med kull og skjørbrent stein, spor etter folk som har laget mat og holdt varmen her for lenge siden. Litt lenger nord, på Gurstad, ligger en stor rund gravhaug helt ytterst på brinken mot sjøen, og på Holteberg står en ring av ni store steiner. Mange av disse sporene er bare kjent fordi noen gravde før de bygde.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, «Ullvik», «Gurstad» og «Kåsin (Holteberg)»"
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Ullvik», «Gurstad» og «Kåsin (Holteberg)»",
+    "lyd": "lyd/t23-36.mp3"
    }
   },
   {
@@ -46572,7 +46584,8 @@
     "navn": "Skålgropene på Årås",
     "kategori": "fangst",
     "intro": "På Årås er det hugget små groper i berget, såkalte skålgroper. Det er bergkunst, og slike groper regnes gjerne til bronsealderen eller eldre jernalder. Ingen vet sikkert hva de ble brukt til. Mange mener de hadde med offer og fruktbarhet å gjøre, og i nyere tid er det fortalt at folk la smør eller fett i dem. Like ved ligger gravfelt med gravhauger og en flatmarksgrav som Kulturhistorisk museum undersøkte i 2015.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, «Årås Nordjordet» (bergkunst og gravfelt), «Haugen» og «Årås»"
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Årås Nordjordet» (bergkunst og gravfelt), «Haugen» og «Årås»",
+    "lyd": "lyd/t23-37.mp3"
    }
   },
   {
@@ -46593,7 +46606,8 @@
     "utlos": [
      9.18126,
      59.36573
-    ]
+    ],
+    "lyd": "lyd/t23-38.mp3"
    }
   },
   {
@@ -46614,13 +46628,16 @@
     "meny": [
      {
       "tittel": "Sølv-Sveinung og den skjulte åra",
-      "tekst": "På Vreim nordre bodde Sveinung Sveinungsson, som ble kalt Sølv-Sveinung. Ifølge sagnet fant han ei rik sølvåre på eiendommen sin, men lot være å melde fra til myndighetene. Etter loven skulle funn av edelt metall meldes til kongen. I stedet skal sølvet ha gått til smeden Olav Grå, som smidde i det skjulte. Sveinung er en virkelig person. Han ble født rundt 1605, var gift med Tore Gjermundsdatter Sauar fra Heddal, og døde i 1677. Stua hans står i dag i Brekkeparken i Skien. Om sølvåra og Olav Grå er sant, vet vi ikke. Det er et sagn."
+      "tekst": "På Vreim nordre bodde Sveinung Sveinungsson, som ble kalt Sølv-Sveinung. Ifølge sagnet fant han ei rik sølvåre på eiendommen sin, men lot være å melde fra til myndighetene. Etter loven skulle funn av edelt metall meldes til kongen. I stedet skal sølvet ha gått til smeden Olav Grå, som smidde i det skjulte. Sveinung er en virkelig person. Han ble født rundt 1605, var gift med Tore Gjermundsdatter Sauar fra Heddal, og døde i 1677. Stua hans står i dag i Brekkeparken i Skien. Om sølvåra og Olav Grå er sant, vet vi ikke. Det er et sagn.",
+      "lyd": "lyd/t23-39_1.mp3"
      },
      {
       "tittel": "Hvorfor ble han en helt?",
-      "tekst": "Olav Grå ble en slags folkehelt i Telemark. Han lurte øvrigheten, og sølvet hans havnet i bondesølvet, i spenner, beltestakker og skjeer som ble arvet i generasjoner. Rikard Berge samlet sagnene om ham i boka «Norskt bondesylv». Sagnene er ikke enige om hvor han kom fra eller hvordan det endte med ham, og det er en del av sjarmen."
+      "tekst": "Olav Grå ble en slags folkehelt i Telemark. Han lurte øvrigheten, og sølvet hans havnet i bondesølvet, i spenner, beltestakker og skjeer som ble arvet i generasjoner. Rikard Berge samlet sagnene om ham i boka «Norskt bondesylv». Sagnene er ikke enige om hvor han kom fra eller hvordan det endte med ham, og det er en del av sjarmen.",
+      "lyd": "lyd/t23-39_2.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t23-39.mp3"
    }
   },
   {
@@ -46659,7 +46676,8 @@
     "utlos": [
      9.18284,
      59.38922
-    ]
+    ],
+    "lyd": "lyd/t23-41.mp3"
    }
   },
   {
@@ -46676,7 +46694,8 @@
     "navn": "Tinghaug – tingstedet for Gamle Grenland",
     "kategori": "slag",
     "intro": "Ved den gamle veien på Gvarv lå Tinghaug, en gravhaug med steinring. Her var det tingsted for Gamle Grenland, som omfattet bygdene rundt Norsjø: Saude, Nes, Holla, Lunde, Bø, Drangedal, Heddal og Solum med Mælum. På tinget ble tvister avgjort, lover kunngjort og forbrytere dømt. Gvarv fikk senere sorenskriveren for Nedre Telemark, og sorenskriverembetet her ble først nedlagt i 2008. Haugen og steinringen er fjernet, men stedet er merket med ei tavle.",
-    "kilde": "lokalhistoriewiki.no, «Tinghaug (Gvarv)» (etter tavla ved Tinghaug); Riksantikvaren, Kulturminnesøk, «Tinghaug»"
+    "kilde": "lokalhistoriewiki.no, «Tinghaug (Gvarv)» (etter tavla ved Tinghaug); Riksantikvaren, Kulturminnesøk, «Tinghaug»",
+    "lyd": "lyd/t23-40.mp3"
    }
   },
   {
@@ -46693,7 +46712,8 @@
     "navn": "Nyhus – de ti haugene som forsvant",
     "kategori": "kulturminne",
     "intro": "På Nyhus beskrev J. S. Munch en gang ti gravhauger. I dag kan bare én av dem sees, rundt 15 meter bred. De andre er pløyd ut eller fjernet. Like ved har arkeologene funnet et gravfelt med kremasjonsgraver fra eldre jernalder, og spor etter hus med stolpehull, kokegroper og en fjernet gravhaug med fotgrøft. Under åkrene på Gvarv ligger det altså en hel jernalderbygd, selv om lite er synlig.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, «Nyhus», gravfelt og bosetnings- og aktivitetsområde"
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Nyhus», gravfelt og bosetnings- og aktivitetsområde",
+    "lyd": "lyd/t23-42.mp3"
    }
   },
   {
@@ -46732,7 +46752,8 @@
     "utlos": [
      9.30382,
      59.4544
-    ]
+    ],
+    "lyd": "lyd/t23-43.mp3"
    }
   },
   {
@@ -46749,7 +46770,8 @@
     "navn": "Klevar – tunene med middelalderloftet",
     "kategori": "gard",
     "intro": "På en østvendt bakketopp ligger Klevar Nedre og Klevar Øvre, med utsikt over Klevarbukta og Bråfjorden. På Klevar Nedre står et loft fra middelalderen, og på Klevar Øvre loft og bur. Ingen fylker har så mange bygninger fra middelalderen som Telemark. Klevar skolekrets hadde mange husmannsplasser, og lokalhistorikeren Olav Klever skrev både om dem og om sagnet om huldresølvet ved setrene Økter og Sombu under Klevar.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, «Klevar Nedre (Klever Nordre)» og «Klevar Øvre»; lokalhistoriewiki.no, «Olav Klevers lokalhistoriske samling»"
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Klevar Nedre (Klever Nordre)» og «Klevar Øvre»; lokalhistoriewiki.no, «Olav Klevers lokalhistoriske samling»",
+    "lyd": "lyd/t23-44.mp3"
    }
   },
   {
@@ -46788,7 +46810,8 @@
     "utlos": [
      9.31557,
      59.46064
-    ]
+    ],
+    "lyd": "lyd/t23-45.mp3"
    }
   },
   {
@@ -46805,7 +46828,8 @@
     "navn": "Gvannes gravfelt",
     "kategori": "kulturminne",
     "intro": "På morenen ved Gvannes ligger to gravfelt med runde hauger. Den største er rundt 14 meter bred og halvannen meter høy, og tydelig i terrenget. Det går sjakter inn i den, trolig fra folk som lette etter skatter. Morenen er en rygg av stein og grus som isen la igjen da den smeltet for rundt 10 000 år siden, og slike tørre rygger var gode steder både for veier og for graver.",
-    "kilde": "Riksantikvaren, Kulturminnesøk, «Gvannes» (gravfelt)"
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Gvannes» (gravfelt)",
+    "lyd": "lyd/t23-46.mp3"
    }
   },
   {
@@ -46826,7 +46850,8 @@
     "utlos": [
      9.29901,
      59.47268
-    ]
+    ],
+    "lyd": "lyd/t23-47.mp3"
    }
   },
   {
@@ -46869,7 +46894,8 @@
     "utlos": [
      9.28175,
      59.51819
-    ]
+    ],
+    "lyd": "lyd/t23-48.mp3"
    }
   },
   {
@@ -46894,29 +46920,36 @@
     "meny": [
      {
       "tittel": "⏳ Natta på Tubås, september 1720",
-      "tekst": "Det er september 1720. På Tubås har amtmannen innkvartert en korporal fra Næglers kompani. Bonden vil ikke ha ham. Løytnant Klein kommer for å mekle, men det ender med at han slår bonden med stokken. Natta etter banker det på døra. Lensmann Ole Hovdejord står der med fire bønder, bevæpnet med sabler og stokker. De går rett inn i kammerset der to underoffiserer sover. «Opp, karer!» Etterpå har de to soldatene til sammen 13 sår. Dagen etter vil kapteinen arrestere lensmannen. Da sender lensmannen ut budstikka. Bøndene samler seg med våpen og marsjerer til kapteinens gård. Kapteinen har bare seks mann. Han lover det bøndene krever. På vei hjem skyter bøndene i lufta, til hån."
+      "tekst": "Det er september 1720. På Tubås har amtmannen innkvartert en korporal fra Næglers kompani. Bonden vil ikke ha ham. Løytnant Klein kommer for å mekle, men det ender med at han slår bonden med stokken. Natta etter banker det på døra. Lensmann Ole Hovdejord står der med fire bønder, bevæpnet med sabler og stokker. De går rett inn i kammerset der to underoffiserer sover. «Opp, karer!» Etterpå har de to soldatene til sammen 13 sår. Dagen etter vil kapteinen arrestere lensmannen. Da sender lensmannen ut budstikka. Bøndene samler seg med våpen og marsjerer til kapteinens gård. Kapteinen har bare seks mann. Han lover det bøndene krever. På vei hjem skyter bøndene i lufta, til hån.",
+      "lyd": "lyd/t23-51_1.mp3"
      },
      {
       "tittel": "⏳ Kapteinens stue, 6. august 1722",
-      "tekst": "To år har gått. 6. august 1722 får lensmannen bud fra løytnant Hegermann. Kapteinen vil snakke om et pantebrev. Lensmannen kommer alene og uten våpen. Kapteinen står i nattøy. Det tar ikke lang tid før ordene blir harde. Ifølge kapteinen skjeller lensmannen ham ut og trekker kniv. Kapteinen griper to pistoler og skyter to skudd med løst krutt rett i ansiktet hans. Lensmannen er svart av krutt og tror han er blind. Da kommer Hegermann inn og hugger med sabelen. Lensmannen forklarte senere at han fikk 13 hogg i hodet og armene, og at det fjortende tok den venstre hånda. Hånda falt på gulvet."
+      "tekst": "To år har gått. 6. august 1722 får lensmannen bud fra løytnant Hegermann. Kapteinen vil snakke om et pantebrev. Lensmannen kommer alene og uten våpen. Kapteinen står i nattøy. Det tar ikke lang tid før ordene blir harde. Ifølge kapteinen skjeller lensmannen ham ut og trekker kniv. Kapteinen griper to pistoler og skyter to skudd med løst krutt rett i ansiktet hans. Lensmannen er svart av krutt og tror han er blind. Da kommer Hegermann inn og hugger med sabelen. Lensmannen forklarte senere at han fikk 13 hogg i hodet og armene, og at det fjortende tok den venstre hånda. Hånda falt på gulvet.",
+      "lyd": "lyd/t23-51_2.mp3"
      },
      {
       "tittel": "Kapteinens side",
-      "tekst": "Slik så kaptein Nægler og offiserene det. Kongen var i krig, og soldatene skulle bo på gårdene etter ordre fra amtmannen. Da lensmannen, som skulle holde lov og orden, overfalt sovende soldater, var det opprør. Den ene av dem, Schuman, skal ha ligget syk i over halvannet år. Lensmannen sendte ut budstikka uten lov fra øvrigheten, og det var forbudt etter forordningene fra 1690 og 1707. Han truet med å samle bøndene igjen innen et døgn. Og i stua i 1722, sa kapteinen, var det lensmannen som skjelte ut og trakk kniv først. Hegermann sa han hogg for å verge kapteinen."
+      "tekst": "Slik så kaptein Nægler og offiserene det. Kongen var i krig, og soldatene skulle bo på gårdene etter ordre fra amtmannen. Da lensmannen, som skulle holde lov og orden, overfalt sovende soldater, var det opprør. Den ene av dem, Schuman, skal ha ligget syk i over halvannet år. Lensmannen sendte ut budstikka uten lov fra øvrigheten, og det var forbudt etter forordningene fra 1690 og 1707. Han truet med å samle bøndene igjen innen et døgn. Og i stua i 1722, sa kapteinen, var det lensmannen som skjelte ut og trakk kniv først. Hegermann sa han hogg for å verge kapteinen.",
+      "lyd": "lyd/t23-51_3.mp3"
      },
      {
       "tittel": "Lensmannens side",
-      "tekst": "Slik så lensmannen og bøndene det. Innkvarteringen var en tung byrde, og Tubås-bonden mente han allerede hadde betalt innkvarteringsskatten. Lensmannen sa han hadde fått melding om at soldatene for fram mot folka på gården, og det var løytnanten som først slo bonden med stokken. Som lensmann mente han det var hans plikt å verne bygdefolket. I 1722 kom han ubevæpnet, på kapteinens egen invitasjon. Han ble skutt i ansiktet og hogd ned av to offiserer, og han sa at løytnanten hogg på kapteinens ordre. I bygda ble han husket som bondehøvdingen som sto opp mot offiserene."
+      "tekst": "Slik så lensmannen og bøndene det. Innkvarteringen var en tung byrde, og Tubås-bonden mente han allerede hadde betalt innkvarteringsskatten. Lensmannen sa han hadde fått melding om at soldatene for fram mot folka på gården, og det var løytnanten som først slo bonden med stokken. Som lensmann mente han det var hans plikt å verne bygdefolket. I 1722 kom han ubevæpnet, på kapteinens egen invitasjon. Han ble skutt i ansiktet og hogd ned av to offiserer, og han sa at løytnanten hogg på kapteinens ordre. I bygda ble han husket som bondehøvdingen som sto opp mot offiserene.",
+      "lyd": "lyd/t23-51_4.mp3"
      },
      {
       "tittel": "Dommen: begge ble dømt",
-      "tekst": "Kongen satte ned en kommisjon i oktober 1722. Dommerne ga ingen av dem helt rett. Lensmannen måtte betale store bøter og erstatning for overfallet på Tubås. For budstikka og marsjen mot kapteinens gård fikk han tre års tvangsarbeid på Bremerholm i København. Kona hans, som innrømmet at hun hadde sendt budstikka, fikk en stor bot. Kapteinen slapp straff for det som skjedde i 1720. For skuddene i 1722 fant dommerne ingen sikre bevis, men sterke tegn på at han hadde lokket lensmannen dit for å hevne seg. Han måtte betale fire måneders lønn og sitte to måneder i arrest. Hegermann ble avskjediget, fordi lensmannen var ubevæpnet. Løytnant Klein ble straffet for å ha arrestert kvinner og barn uten ordre, og to soldater måtte løpe spissrot."
+      "tekst": "Kongen satte ned en kommisjon i oktober 1722. Dommerne ga ingen av dem helt rett. Lensmannen måtte betale store bøter og erstatning for overfallet på Tubås. For budstikka og marsjen mot kapteinens gård fikk han tre års tvangsarbeid på Bremerholm i København. Kona hans, som innrømmet at hun hadde sendt budstikka, fikk en stor bot. Kapteinen slapp straff for det som skjedde i 1720. For skuddene i 1722 fant dommerne ingen sikre bevis, men sterke tegn på at han hadde lokket lensmannen dit for å hevne seg. Han måtte betale fire måneders lønn og sitte to måneder i arrest. Hegermann ble avskjediget, fordi lensmannen var ubevæpnet. Løytnant Klein ble straffet for å ha arrestert kvinner og barn uten ordre, og to soldater måtte løpe spissrot.",
+      "lyd": "lyd/t23-51_5.mp3"
      },
      {
       "tittel": "Reisen til kongen – og sagnet",
-      "tekst": "Lensmannen godtok ikke dommen. Han reiste selv til København i 1723 og skrev brev på brev til slottet. Ifølge Telen fikk han kongens nåde 25. juni 1723. 6. september samme år ble kaptein Nægler flyttet til et regiment i Smålenene, og saken med lensmannen ble oppgitt som grunnen. Nægler gjorde karriere og endte som oberstløytnant. Det fortelles at kong Frederik 4. kalte lensmannen «blodhund», og at han svarte med å vise armstumpen. Men det er en anekdote uten sikker kilde. Sagnet i bygda forteller at kapteinen hogg av hånda på ekserserplassen her på Ryen, kastet den etter ham og ropte: «Der har du labben din!» Lensmannen skal ha stukket armstumpen inn i essa i ei smie for å stanse blodet. Etterpå fikk han seg ei hånd av sølv til fest og ei av jern til hverdags. Jernhånda ligger i dag på Norsk Folkemuseum."
+      "tekst": "Lensmannen godtok ikke dommen. Han reiste selv til København i 1723 og skrev brev på brev til slottet. Ifølge Telen fikk han kongens nåde 25. juni 1723. 6. september samme år ble kaptein Nægler flyttet til et regiment i Smålenene, og saken med lensmannen ble oppgitt som grunnen. Nægler gjorde karriere og endte som oberstløytnant. Det fortelles at kong Frederik 4. kalte lensmannen «blodhund», og at han svarte med å vise armstumpen. Men det er en anekdote uten sikker kilde. Sagnet i bygda forteller at kapteinen hogg av hånda på ekserserplassen her på Ryen, kastet den etter ham og ropte: «Der har du labben din!» Lensmannen skal ha stukket armstumpen inn i essa i ei smie for å stanse blodet. Etterpå fikk han seg ei hånd av sølv til fest og ei av jern til hverdags. Jernhånda ligger i dag på Norsk Folkemuseum.",
+      "lyd": "lyd/t23-51_6.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t23-51.mp3"
    }
   },
   {
@@ -46941,9 +46974,11 @@
     "meny": [
      {
       "tittel": "Skurken i sagnene",
-      "tekst": "Presten Glückstad skrev på 1800-tallet at Tinnemannen hadde fått to mennesker drept. Svigerfaren på Tinne, og odelsmannen til Hustveit, slik at sønnen Eiliv kunne få gården. Ingen av drapene finnes i rettsprotokollene. Nordbø påpekte også at Tinnemannen eide Hustveit på odel selv, og ikke trengte å drepe noen for den. Men han hadde hatt flere slagsmålssaker, og ble selv stevnet for å ha skamslått en mann i en kjeller på Sem. En gammel mann fortalte Holtas bestemor at Tinnemannen en gang grep ham som gutt og sa: «Folk sier eg drap farbror din, og det kan så vera.»"
+      "tekst": "Presten Glückstad skrev på 1800-tallet at Tinnemannen hadde fått to mennesker drept. Svigerfaren på Tinne, og odelsmannen til Hustveit, slik at sønnen Eiliv kunne få gården. Ingen av drapene finnes i rettsprotokollene. Nordbø påpekte også at Tinnemannen eide Hustveit på odel selv, og ikke trengte å drepe noen for den. Men han hadde hatt flere slagsmålssaker, og ble selv stevnet for å ha skamslått en mann i en kjeller på Sem. En gammel mann fortalte Holtas bestemor at Tinnemannen en gang grep ham som gutt og sa: «Folk sier eg drap farbror din, og det kan så vera.»",
+      "lyd": "lyd/t23-50_1.mp3"
      }
-    ]
+    ],
+    "lyd": "lyd/t23-50.mp3"
    }
   },
   {
@@ -46964,7 +46999,8 @@
     "utlos": [
      9.20925,
      59.55361
-    ]
+    ],
+    "lyd": "lyd/t23-49.mp3"
    }
   },
   {
