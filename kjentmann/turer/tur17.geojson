@@ -75,8 +75,8 @@
       59.57949
      ],
      [
-      9.06576,
-      59.58847
+      9.19426,
+      59.57629
      ],
      [
       9.1812,
@@ -259,7 +259,7 @@
     "kategori": "kulturminne",
     "intro": "Enggrav er en av de eldste storgårdene i Heddal. Holta skriver at slekta her har gått i arv i 600 år, og at gården hadde lensmenn, lagrettemenn og formyndere. Thor Torgeirsen Enggrav var lensmann i 1580. Og det var her på Enggrav at pergamentbrevet fra Tinne i 1337 ble tatt vare på i nesten 500 år.",
     "intro_en": "Enggrav is one of the oldest big farms in Heddal. Holta writes that the family here has passed the farm down for 600 years, and that the farm produced sheriffs, jurors and guardians. Thor Torgeirsen Enggrav was lensmann in 1580. And it was here at Enggrav that the parchment letter from Tinne in 1337 was kept for almost 500 years.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 101 og 489; Diplomatarium Norvegicum IV nr. 228",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 88, 101, 148, 298, 323 og 489; Diplomatarium Norvegicum IV nr. 228",
     "utlos": [
      9.16525,
      59.60019
@@ -273,6 +273,12 @@
       "tekst_en": "Before 1578 Are Huristveit was lensmann in Hitterdal. Then came Gunnar Gjermundsen in 1578, Thor Torgeirsen Enggrav in 1580, Per Tveitan in 1590, Ellef Brekke in 1591 and Kittil Sem in 1592 and 1593. From 1593 to 1604 John Ramberg was lensmann. Nearly all of them were farmers from the big farms of the parish. These are the same farm names we will meet again and again on this tour.",
       "lyd": "lyd/t17-04_1.mp3",
       "lyd_en": "lyd/en/t17-04_1.mp3"
+     },
+     {
+      "tittel": "Are Huristveit og kongehyllingen",
+      "tekst": "Are Østensson Huristveit var lensmann før 1578. Han var lagrettemann alt i 1564, og i 1592 kalles han den eldste lagrettemannen i Hitterdal. I en grensesak i 1590 kom det fram at allmuen hadde bygd ei bru nord for Gutumunden mens Are var lensmann. I 1591 skulle Norge hylle den nye kongen, Christian 4., i Oslo. Are var med og valgte utsendingene. Fra Hitterdal reiste lensmann Ellef Brekke, Peder Tveitan og Stenulf Ryen. Lensmannen hadde også mer hverdagslige oppgaver. Et brev fra 1598 nevner et vitneprov som Are skal ha tatt opp i ei ølstue ved juletider 1597. Det samme brevet nevner Anund Lindheim, som hadde vært lensmann i Sauherad.",
+      "tittel_en": "Are Huristveit and the homage to the king",
+      "tekst_en": "Are Østensson Huristveit was sheriff before 1578. He sat on the local jury as early as 1564, and in 1592 he is called the oldest juryman in Hitterdal. In a boundary case in 1590 it came out that the common people had built a bridge north of Gutumunden while Are was sheriff. In 1591 Norway was to pay homage to the new king, Christian IV, in Oslo. Are helped choose the delegates. From Hitterdal went sheriff Ellef Brekke, Peder Tveitan and Stenulf Ryen. The sheriff also had more everyday duties. A letter from 1598 mentions a witness statement that Are is said to have taken in an ale house around Christmas 1597. The same letter mentions Anund Lindheim, who had been sheriff in Sauherad."
      }
     ],
     "lyd": "lyd/t17-04.mp3",
@@ -331,7 +337,7 @@
     "kategori": "kulturminne",
     "intro": "På Søndre Sem bodde Olav Halvorsson. Han var lensmann i Heddal alt i 1655 og i flere år framover. Han var faren til Tinnemannen. Sem var også et tingsted. Lensmennene skulle sørge for at bygdetinget ble holdt der det passet best for folk, og det var ofte på Sem.",
     "intro_en": "At Søndre Sem lived Olav Halvorsson. He was lensmann in Heddal as early as 1655 and for several years after. He was the father of Tinnemannen. Sem was also a meeting place for the local court. The sheriffs had to make sure the court was held where it suited people best, and that was often at Sem.",
-    "kilde": "Halvor Nordbø: Ættesogor frå Telemark (1928), s. 286–290; O. H. Holta: Hitterdalsboken (1926), s. 489",
+    "kilde": "Halvor Nordbø: Ættesogor frå Telemark (1928), s. 286–290; O. H. Holta: Hitterdalsboken (1926), s. 148, 183 og 489",
     "utlos": [
      9.2102,
      59.57123
@@ -345,6 +351,12 @@
       "tekst_en": "The legends said Tinnemannen's father was a carpenter from Gudbrandsdalen. The historian Halvor Nordbø went through probate records and court books and found something else. In the probate after Anlaug Halvorsdotter in 1719, «the sheriff Ole Hovdejord» is named as the son of the sheriff Ole Sem. His mother came from the old Sætre family. Nordbø thought an unknown outsider could hardly have become lensmann. So Tinnemannen was a true man of Heddal, born into a sheriff's family. His father was married twice, and Tinnemannen was the son of the second wife.",
       "lyd": "lyd/t17-06_1.mp3",
       "lyd_en": "lyd/en/t17-06_1.mp3"
+     },
+     {
+      "tittel": "Gift inn på lensmannsgården",
+      "tekst": "Olav Halvorsson kom til Søndre Sem ved giftermål. Senest i 1658 var han gift med enka på gården, Margit Kittilsdotter. Hun var datter av Kittil Sem, som var lensmann i 1592 og 1593. I manntallet 1665 er Olav 40 år. Holta finner ham nevnt som lensmann i 1668 og i 1683. I 1650-årene ble tinget holdt vekselvis i tingstua på Sem og i tingstua på Ryen. Og i 1703 kalles Søndre Sem for fri lensmannsgård. Her ser vi et mønster som går igjen på hele turen. Embetet fulgte gården, og den som giftet seg inn, kunne arve det.",
+      "tittel_en": "Married into the sheriff's farm",
+      "tekst_en": "Olav Halvorsson came to Søndre Sem by marriage. By 1658 at the latest he was married to the widow on the farm, Margit Kittilsdotter. She was the daughter of Kittil Sem, who was sheriff in 1592 and 1593. In the census of 1665 Olav is 40 years old. Holta finds him named as sheriff in 1668 and in 1683. In the 1650s the local court met by turns in the court house at Sem and the court house at Ryen. And in 1703 Søndre Sem is called a free sheriff's farm. Here we see a pattern that returns all through this journey. The office followed the farm, and a man who married into it could inherit it."
      }
     ],
     "lyd": "lyd/t17-06.mp3",
@@ -367,7 +379,7 @@
     "kategori": "kulturminne",
     "intro": "Heibø nevnes i Den røde bok i 1398. Herfra kom en lensmannsslekt som gikk i arv i over hundre år. Leif Olsen Heibø var lensmann fra 1685 til 1700. Holta beskriver ham som en driftig mann, men også en hissig krabat. Han ble stevnet for slagsmål flere ganger.",
     "intro_en": "Heibø is mentioned in the Red Book of 1398. From here came a family of sheriffs that lasted more than a hundred years. Leif Olsen Heibø was lensmann from 1685 to 1700. Holta describes him as an enterprising man, but also a hot-tempered fellow. He was summoned to court for fighting several times.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 202–204 og 489",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 184–185, 202–204 og 489",
     "utlos": [
      9.28025,
      59.5637
@@ -381,6 +393,12 @@
       "tekst_en": "In the end Leif Heibø became unwilling to do the job. He refused to accompany the court, and in 1699 he asked to resign because of his age. In 1701 he was sentenced to pay 20 lodd of silver for having been unwilling. He was also summoned for missing church on New Year's Day 1705, but he was acquitted of that. Leif lent money to farmers across the district and owned farms in Sauherad and Saude. His son and grandson also became sheriffs.",
       "lyd": "lyd/t17-07_1.mp3",
       "lyd_en": "lyd/en/t17-07_1.mp3"
+     },
+     {
+      "tittel": "1702: Husmennene som nektet",
+      "tekst": "Da Leif Heibø ble satt til side rundt 1700, ble Kittil Torstensen på Søndre Sem lensmann en kort tid. Han fikk snart merke at det ikke bare var den gamle lensmannen som var motvillig. Husmennene i bygda var pålagt av øvrigheten å gjøre høstarbeid for lensmannen. 26. oktober 1702 stevnet Kittil samtlige husmenn i Hitterdal, fordi de nektet. Hvordan det gikk, sier ikke Holta. Kittil døde i 1709. Da var Ole Hovdejord alt blitt lensmann.",
+      "tittel_en": "1702: The cotters who refused",
+      "tekst_en": "When Leif Heibø was set aside around 1700, Kittil Torstensen at Søndre Sem became sheriff for a short time. He soon found that the old sheriff was not the only unwilling one. The cotters of the parish had been ordered by the authorities to do autumn work for the sheriff. On 26 October 1702 Kittil summoned every cotter in Hitterdal, because they refused. Holta does not say how it ended. Kittil died in 1709. By then Ole Hovdejord had already become sheriff."
      }
     ],
     "lyd": "lyd/t17-07.mp3",
@@ -403,7 +421,7 @@
     "kategori": "kulturminne",
     "intro": "I 1703 giftet Olav Olsen Sem seg med enka på Hovdejord, Anne Ellefsdotter fra Tveitan. Han tok gårdsnavnet og ble Ole Hovdejord. I 1707 ble han lensmann, og i 1723 kalles Hovdejord for lensmannens gård. Han ble den rikeste mannen i bygda. Ettertida kjenner ham som Tinnemannen, mannen med sølvhanda.",
     "intro_en": "In 1703 Olav Olsen Sem married the widow at Hovdejord, Anne Ellefsdotter from Tveitan. He took the farm name and became Ole Hovdejord. In 1707 he became lensmann, and in 1723 Hovdejord is called the sheriff's farm. He became the richest man in the parish. Later generations know him as Tinnemannen, the man with the silver hand.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 213–214 og 294–298; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 328–330",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 213–214, 294–298 og 472; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 328–330",
     "utlos": [
      9.21011,
      59.55182
@@ -425,6 +443,12 @@
       "tekst_en": "In 1898 Ingebjørg Mælandsmo was born here at Hovdejord. She became a writer and wrote, among other books, the novel «Ola lensmann» about Tinnemannen. The book was written by someone who grew up on his own farm.",
       "lyd": "lyd/t17-08_2.mp3",
       "lyd_en": "lyd/en/t17-08_2.mp3"
+     },
+     {
+      "tittel": "1727: Lensmannen vil slutte",
+      "tekst": "Hva skjedde etter benådningen? Tingbøkene gir noen glimt. På tinget i mai 1724 spurte amtmannen om allmuen hadde noe å klage på fogden, sorenskriveren eller lensmannen. Bøndene svarte at de ikke hadde noe å klage over. I september 1727 ble det holdt ting her på Hovdejord. Amtmann Berg la fram nye instrukser som lensmannen skulle godta. Ole Hovdejord nektet. Han ba i stedet om å bli løst fra embetet. Han var en vanfør mann, sa han, og kona var gammel og orket ikke lenger byrden og kostnaden som fulgte med. Fogden tok lensmannens parti. Amtmannen hadde ingen rett til å tvinge instrukser på lensmennene, førte han inn i protokollen, for de hørte under fogden. Og dermed ble det. I juni 1729 stevnet fogden Leif Heibø for å ha brukt kniv på lensmann Ole Hovdejord. Boten ble 81 riksdaler. Etter alt å dømme var det Leif Leifsen Heibø, sønn av den gamle lensmannen. Han ble selv lensmann i 1763.",
+      "tittel_en": "1727: The sheriff wants to quit",
+      "tekst_en": "What happened after the pardon? The court records give a few glimpses. At the court in May 1724 the county governor asked whether the people had any complaint against the bailiff, the district judge or the sheriff. The farmers answered that they had nothing to complain of. In September 1727 the court was held here at Hovdejord. County governor Berg put forward new instructions for the sheriff to accept. Ole Hovdejord refused. Instead he asked to be released from the office. He was a crippled man, he said, and his wife was old and could no longer bear the burden and the cost that came with it. The bailiff took the sheriff's side. The county governor had no right to force instructions on the sheriffs, he entered in the record, because they answered to the bailiff. And there the matter rested. In June 1729 the bailiff summoned Leif Heibø for having used a knife on sheriff Ole Hovdejord. The fine was 81 riksdaler. In all likelihood this was Leif Leifsen Heibø, son of the old sheriff. He became sheriff himself in 1763."
      }
     ],
     "lyd": "lyd/t17-08.mp3",
@@ -664,7 +688,7 @@
     "kategori": "kulturminne",
     "intro": "Da Tinnemannen sluttet i 1734, ble sønnen Ole Olsen Sem lensmann. Han ble født på Hovdejord i 1703 og var lensmann i nesten 30 år. Han bodde først på Søndre Sem og senere på Nedre Haave. Han var gift med Tone Sveinungsdotter Håve, og etter hennes død med Anne Kristine Elisabeth Borse, enka etter en kaptein.",
     "intro_en": "When Tinnemannen stepped down in 1734, his son Ole Olsen Sem became lensmann. He was born at Hovdejord in 1703 and was lensmann for almost 30 years. He first lived at Søndre Sem and later at Nedre Haave. He was married to Tone Sveinungsdotter Håve, and after her death to Anne Kristine Elisabeth Borse, a captain's widow.",
-    "kilde": "Telemark fylkeskommune, «Hovestua»; O. H. Holta: Hitterdalsboken (1926), s. 212 og 489; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 333",
+    "kilde": "Telemark fylkeskommune, «Hovestua»; O. H. Holta: Hitterdalsboken (1926), s. 178, 185, 212 og 489; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 333",
     "utlos": [
      9.26905,
      59.62333
@@ -678,6 +702,12 @@
       "tekst_en": "In 1738 Ole Olsen Sem had a fine parlour house built on the farm Hove in Lisleherad. It was not used every day, but for celebrations. In 1881 the farmer Ole Haave gave the house to King Oscar II. The same year it was moved to Bygdøy. Hovestua became the very first house in the king's collection, which later became the Norwegian Folk Museum. The sheriff's house still stands there.",
       "lyd": "lyd/t17-13_1.mp3",
       "lyd_en": "lyd/en/t17-13_1.mp3"
+     },
+     {
+      "tittel": "1769: Bestefarens brev",
+      "tekst": "Ole Olsen Sem sluttet som lensmann i 1762, men slekta slapp ikke taket. Sønnen Sveinung ble lensmann i 1764, og skiftet etter ham ble sluttet alt i 1766. En annen sønn, Ellef på Nordre Sem, døde i 1764. Men Ellef hadde en sønn, Ole Ellefsen. 30. august 1769 satt den gamle lensmannen her på Nedre Haave og skrev til amtmannen. Han takket ydmykt for godheten amtmannen hadde vist ham på Gjemsø kloster. Så ba han om at «dette unge Meniske» måtte få bestallingen sin, under oppsyn av bestefaren og Christen Haave så lenge han var umyndig. Ole Ellefsen var 18 og et halvt år. To dager senere avla han eden som lensmann.",
+      "tittel_en": "1769: The grandfather's letter",
+      "tekst_en": "Ole Olsen Sem stepped down as sheriff in 1762, but the family did not let go. His son Sveinung became sheriff in 1764, and his estate was settled as early as 1766. Another son, Ellef at Nordre Sem, died in 1764. But Ellef had a son, Ole Ellefsen. On 30 August 1769 the old sheriff sat here at Nedre Haave and wrote to the county governor. He humbly thanked the governor for the kindness shown to him at Gjemsø monastery. Then he asked that «this young person» might receive his commission, under the supervision of his grandfather and Christen Haave for as long as he was under age. Ole Ellefsen was 18 and a half years old. Two days later he swore the oath as sheriff."
      }
     ],
     "lyd": "lyd/t17-13.mp3",
@@ -736,7 +766,7 @@
     "kategori": "kulturminne",
     "intro": "Lensmann Leif Leifsen Heibø eide Bentsrud og ga gården til sønnen Jon. Leif var sønn av den hissige lensmannen Leif Olsen Heibø. Han var selv lensmann i Hitterdal, og i 1763 er han oppført som lensmann. Heibø-slekta og Sem-slekta var knyttet sammen i flere ledd.",
     "intro_en": "The sheriff Leif Leifsen Heibø owned Bentsrud and gave the farm to his son Jon. Leif was the son of the hot-tempered sheriff Leif Olsen Heibø. He was a sheriff in Hitterdal himself, and in 1763 he is listed as lensmann. The Heibø family and the Sem family were linked over several generations.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 203–204 og 489; Digitalarkivet, folketelling 1801 for Heddal (Bendserud); Halvor Nordbø: Ættesogor frå Telemark (1928), s. 334",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 178–179, 185, 203–204, 410, 474 og 489; Digitalarkivet, folketelling 1801 for Heddal (Bendserud og Semb Nordre); Halvor Nordbø: Ættesogor frå Telemark (1928), s. 334",
     "utlos": [
      9.29253,
      59.55083
@@ -753,11 +783,15 @@
      },
      {
       "tittel": "Lensmennene 1763–1769",
-      "tekst": "Etter Ole Olsen Sem kom flere lensmenn tett på hverandre. Leif Leifsen Heibø i 1763, Sveinung Olsen Sem i 1764, Vetle Torstensen Mork fra 1767 til 1769 og Ole Ellefsen Sem fra 1769. Sveinung Sem var gift med Helge Leivsdotter Heibø, og Ole Ellefsen Sem med Tone Leivsdotter, barnebarnet til Tinnemannen. Embetet gikk fortsatt rundt i de samme familiene.",
+      "tekst": "Etter Ole Olsen Sem kom 4 lensmenn på 6 år. Først Leif Leifsen Heibø i 1763. Han var 65 år, og trolig den samme Leif Heibø som i 1729 ble bøtelagt for å ha brukt kniv på Tinnemannen. Året etter overtok svigersønnen hans, Sveinung Olsen Sem. Sveinung var sønn av Ole Olsen Sem og sønnesønn av Tinnemannen. Han fikk bare et par år, for skiftet etter ham ble sluttet i 1766. Så kom Vetle Torstensen Mork. Han hadde bodd utenbygds i noen år, men rundt 1766 giftet han seg med enka på Nordre Sem, Tone Ellefsdotter. Fra 1767 til 1769 var han lensmann og bodde på Sem. Tingboka forteller at fogden stevnet lensmannen Vetle Sem for dårlig behandling av en stevning. I 1769 overtok stesønnen hans, Ole Ellefsen Sem. Han giftet seg med Tone Leivsdotter, barnebarn av både Tinnemannen og Leif Heibø. Embetet gikk fortsatt rundt i de samme familiene.",
       "tittel_en": "The sheriffs 1763–1769",
-      "tekst_en": "After Ole Olsen Sem several sheriffs came in quick succession. Leif Leifsen Heibø in 1763, Sveinung Olsen Sem in 1764, Vetle Torstensen Mork from 1767 to 1769 and Ole Ellefsen Sem from 1769. Sveinung Sem was married to Helge Leivsdotter Heibø, and Ole Ellefsen Sem to Tone Leivsdotter, Tinnemannen's granddaughter. The office still went round the same families.",
-      "lyd": "lyd/t17-15_2.mp3",
-      "lyd_en": "lyd/en/t17-15_2.mp3"
+      "tekst_en": "After Ole Olsen Sem came 4 sheriffs in 6 years. First Leif Leifsen Heibø in 1763. He was 65, and probably the same Leif Heibø who was fined in 1729 for using a knife on Tinnemannen. The next year his son-in-law, Sveinung Olsen Sem, took over. Sveinung was the son of Ole Olsen Sem and the grandson of Tinnemannen. He had only a couple of years, for his estate was settled in 1766. Then came Vetle Torstensen Mork. He had lived outside the parish for some years, but around 1766 he married the widow at Nordre Sem, Tone Ellefsdotter. From 1767 to 1769 he was sheriff and lived at Sem. The court record says the bailiff summoned the sheriff, Vetle Sem, for mishandling a summons. In 1769 his stepson, Ole Ellefsen Sem, took over. He married Tone Leivsdotter, a grandchild of both Tinnemannen and Leif Heibø. The office still went round in the same families."
+     },
+     {
+      "tittel": "18 år og lensmann: eden fra 1769",
+      "tekst": "Ole Ellefsen var bare 18 og et halvt år da han ble lensmann. 1. september 1769 sto han på Gjemsø kloster ved Skien og skrev under på en ed med 9 punkter. Den viser hva en lensmann skulle gjøre. Han skulle passe på at kongens forordninger ble fulgt. Han skulle ikke skjule noen sak som kunne gi bøter, verken for gunst eller vinning. Han skulle møte ved alle skifter og melde fra om skatt som sto ubetalt. På høsttinget skulle han oppgi alle ungkarer, løsgjengere, slaktere og hestehandlere som burde betale skatt. Han skulle se etter ulovlig hogst i skogene, og passe på at flomsagene ikke skar mer enn til husbruk. Han skulle kontrollere mål og vekt. Han skulle holde bøndene til å stelle veier, klopper og bruer, især postveien. Og han skulle stanse fremmede og mistenkelige folk uten pass og melde dem til fogden. Ole Ellefsen ble sittende i rundt 30 år. I 1773 fikk han og naboen på Søndre Sem kongelig løyve til å drive kro og gjestgiveri og ordne skyss for reisende mot Skien. I folketellingen 1801 er han død, og enka Tone driver gården med 6 barn og 4 tjenestefolk. Ved skiftet i 1803 var nettoformuen 6474 riksdaler.",
+      "tittel_en": "Sheriff at 18: the oath of 1769",
+      "tekst_en": "Ole Ellefsen was only 18 and a half when he became sheriff. On 1 September 1769 he stood at Gjemsø monastery near Skien and signed an oath with 9 points. It shows what a sheriff was expected to do. He was to see that the king's ordinances were obeyed. He was not to hide any case that could bring fines, whether for favour or for gain. He was to attend every probate and report unpaid taxes. At the autumn court he was to name all bachelors, vagrants, butchers and horse dealers who ought to pay tax. He was to look out for unlawful felling in the forests, and see that the small flood-driven sawmills cut no more than the farms needed. He was to check weights and measures. He was to keep the farmers to their duty on roads, footbridges and bridges, above all the post road. And he was to stop strangers and suspicious people without passes and report them to the bailiff. Ole Ellefsen stayed in office for about 30 years. In 1773 he and his neighbour at Søndre Sem received a royal licence to keep an inn and arrange transport for travellers towards Skien. By the census of 1801 he is dead, and his widow Tone runs the farm with 6 children and 4 servants. At the probate in 1803 the net estate was 6,474 riksdaler."
      }
     ],
     "lyd": "lyd/t17-15.mp3",
@@ -778,9 +812,9 @@
     "navn": "1730–1907: Lensmannsdynastiet på Kleppen",
     "navn_en": "1730–1907: The sheriff dynasty at Kleppen",
     "kategori": "kulturminne",
-    "intro": "Vi kjører vestover til Sauland i Hjartdal. Her på Kleppen gikk lensmannsembetet fra far til sønn i nesten 180 år. Det startet med Ola Mathiasson Kleppen, født i 1698. I 1724 giftet han seg med Guri Torgrimsdotter Hovdejord. Hun var stedatteren til Tinnemannen, og kom med god arv fra Heddal. Ola ble lensmann i Hjartdal rundt 1730.",
-    "intro_en": "We drive west to Sauland in Hjartdal. Here at Kleppen the office of sheriff passed from father to son for almost 180 years. It started with Ola Mathiasson Kleppen, born in 1698. In 1724 he married Guri Torgrimsdotter Hovdejord. She was Tinnemannen's stepdaughter and brought a good inheritance from Heddal. Ola became lensmann in Hjartdal around 1730.",
-    "kilde": "Olav Nordstoga: Norske lensmannsslekter (1994), s. 78–81; O. H. Holta: Hitterdalsboken (1926), s. 294",
+    "intro": "Vi kjører vestover til Sauland i Hjartdal. Her på Kleppen var lensmannsembetet i samme slekt, med avbrudd, i nesten 180 år. Det startet med Ola Mathiasson Kleppen, født i 1698. I 1724 giftet han seg med Guri Torgrimsdotter Hovdejord. Hun var stedatteren til Tinnemannen, og kom med god arv fra Heddal. Ola ble lensmann i Hjartdal rundt 1730.",
+    "intro_en": "We drive west to Sauland in Hjartdal. Here at Kleppen the office of sheriff stayed in the same family, with breaks, for almost 180 years. It started with Ola Mathiasson Kleppen, born in 1698. In 1724 he married Guri Torgrimsdotter Hovdejord. She was Tinnemannen's stepdaughter and brought a good inheritance from Heddal. Ola became lensmann in Hjartdal around 1730.",
+    "kilde": "Olav Nordstoga: Norske lensmannsslekter (1994), s. 78–81; O. H. Holta: Hitterdalsboken (1926), s. 294; Tallak Lindstøl: Stortinget og statsraadet 1814–1914, bind 1 (1914); Norges lensmenn (1933); Digitalarkivet: folketellinger 1801, 1865, 1900 og 1910 for Hjartdal, ministerialbok for Hjartdal 1801–1814, sølvskatten 1816",
     "utlos": [
      8.93677,
      59.62119
@@ -810,10 +844,14 @@
       "tekst_en": "The sheriffs of Hjartdal kept coming from old families. Halvdan Mandt Haugen was lensmann in Hjartdal from 1978 to 1988. He descended in a direct line from the first sheriff Mandt, and his mother was named Tone Tveitan. He was the last of that sheriff family to bear the name Mandt.",
       "lyd": "lyd/t17-16_3.mp3",
       "lyd_en": "lyd/en/t17-16_3.mp3"
+     },
+     {
+      "tittel": "Det folketellingene forteller",
+      "tekst": "Folketellingene og kirkebøkene viser at det ikke gikk i ett. I 1801 er gamle Mathias Olsen 73 år og lever av gården, med 7 tjenestefolk og et legdslem på 96 år. Lensmann i Hjartdal er da Ole Kittilsen på Dølen. I kirkeboka for årene 1808 til 1813 kalles Mathias Holm lensmann, og i sølvskatten 1816 Ole Mandt på Midjås. Hjartdal og Sauland kan ha hatt hver sin lensmann i perioder. I 1865 er Mathias Mathiasson den yngre 51 år, gårdbruker, selveier og lensmann. På Kleppen bor da 15 mennesker, og i fjøset står 4 hester, 19 kyr og 15 sauer. Han hadde møtt på Stortinget i 1848 og var ordfører i 10 år. Sønnen Torgrim bodde på Leine. Han satt på Stortinget fra 1900 til 1906 og var direktør i Skien–Telemarkens dampskipsselskap. I folketellingen 1900 er han ført som stortingsmann og lensmann, midlertidig borte, og sparebankkassereren er konstituert lensmann. Etter Torgrim kom en ny slekt, Ole Torkildsen Mosebø og fra 1919 sønnen Torkild.",
+      "tittel_en": "What the censuses tell",
+      "tekst_en": "The censuses and church books show that the line was not unbroken. In 1801 old Mathias Olsen is 73 and lives off the farm, with 7 servants and a 96-year-old pauper lodged on the farm. The sheriff of Hjartdal is then Ole Kittilsen at Dølen. In the church book for the years 1808 to 1813 Mathias Holm is called sheriff, and in the silver tax roll of 1816 Ole Mandt at Midjås. Hjartdal and Sauland may have had a sheriff each at times. In 1865 the younger Mathias Mathiasson is 51, farmer, freeholder and sheriff. Fifteen people live at Kleppen then, and the barn holds 4 horses, 19 cows and 15 sheep. He had sat in the Storting in 1848 and was mayor for 10 years. His son Torgrim lived at Leine. He sat in the Storting from 1900 to 1906 and was a director of the Skien–Telemark steamship company. In the census of 1900 he is entered as member of the Storting and sheriff, temporarily absent, and the savings bank cashier is acting sheriff. After Torgrim came a new family, Ole Torkildsen Mosebø and from 1919 his son Torkild."
      }
-    ],
-    "lyd": "lyd/t17-16.mp3",
-    "lyd_en": "lyd/en/t17-16.mp3"
+    ]
    }
   },
   {
@@ -830,9 +868,9 @@
     "navn": "1801–1835: Lensmennene i Napoleonstida",
     "navn_en": "1801–1835: The sheriffs of the Napoleonic era",
     "kategori": "kulturminne",
-    "intro": "Fra 1801 til 1810 var Hans Gregarsen Herbjørnsrud lensmann i Heddal. Etter ham kom Gregar Pedersen Nyhus, fra 1810 til 1835. Det var harde år. Krigen med England stengte havnene, og rundt 1808 var det kornmangel og nød i bygdene. Lensmennene skulle skaffe mannskap og forsyninger til hæren.",
-    "intro_en": "From 1801 to 1810 Hans Gregarsen Herbjørnsrud was lensmann in Heddal. After him came Gregar Pedersen Nyhus, from 1810 to 1835. These were hard years. The war with England closed the harbours, and around 1808 there was a shortage of grain and hardship in the parishes. The sheriffs had to find men and supplies for the army.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489",
+    "intro": "Dette er Herbjørnsrud. Hit flyttet Hans Gregarsen i 1814, og her bodde han til han døde i 1855. Han var lensmann i Heddal fra 1801 til rundt 1810. Etter ham kom Gregar Pedersen Nyhus, som satt til 1835. Det var harde år. Krigen med England stengte havnene, og rundt 1808 var det kornmangel og nød i bygdene. Ingen av de 2 kom fra storgårdene. Den ene var sønn av en husmann, den andre begynte som tjenestegutt.",
+    "intro_en": "This is Herbjørnsrud. Hans Gregarsen moved here in 1814 and lived here until he died in 1855. He was sheriff in Heddal from 1801 to around 1810. After him came Gregar Pedersen Nyhus, who served until 1835. These were hard years. The war with England closed the harbours, and around 1808 there was a shortage of grain and hardship in the parishes. Neither of the 2 came from the big farms. One was the son of a cotter, the other started out as a farmhand.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 125, 154, 171, 185 og 489; Digitalarkivet: folketelling 1801 for Heddal og Sauherad, ministerialbok for Sauherad 1767–1814 (vigde 27.4.1807)",
     "utlos": [
      9.15901,
      59.57949
@@ -846,10 +884,20 @@
       "tekst_en": "In the 1800s the sheriff's role changed. He became less the parish's man and more the state's official. He kept records of probate, deaths and moving, and he helped the schools and the poor relief. From 1837 the parishes got their own municipal councils. In Heddal the meetings were held at Søndre Ryen and later at the coaching inn Lysthus.",
       "lyd": "lyd/t17-17_1.mp3",
       "lyd_en": "lyd/en/t17-17_1.mp3"
+     },
+     {
+      "tittel": "Husmannssønnen fra Kjønnekåsa",
+      "tekst": "Hans Gregarsen ble døpt i 1770. Faren, Gregar Hansen, var husmann på Kjønnekåsa under Sem. Mora døde da Hans var 4 år, og boet var verdt 33 riksdaler. I folketellingen 1801 er Hans 30 år og ugift. Han bor hjemme hos faren, som er ført som husmann med jord. Men som yrke står det «Læhnsmand». Året etter kjøpte han Klokkerud, øst for kirka, for 699 riksdaler. Der ble tinget holdt, og der lå arresten. I 1807 giftet han seg i Sauherad med Johanne Frederike Plesner. Ved folketellingen 6 år før bodde hun på prestegården der. En av forloverne var en løytnant. Husmannssønnen var blitt en mann med stilling i bygda.",
+      "tittel_en": "The cotter's son from Kjønnekåsa",
+      "tekst_en": "Hans Gregarsen was baptised in 1770. His father, Gregar Hansen, was a cotter at Kjønnekåsa under Sem. His mother died when Hans was 4, and the estate was worth 33 riksdaler. In the census of 1801 Hans is 30 and unmarried. He lives at home with his father, who is entered as a cotter with land. But under occupation it says «Læhnsmand», sheriff. The next year he bought Klokkerud, east of the church, for 699 riksdaler. The court was held there, and the lock-up was there. In 1807 he married Johanne Frederike Plesner in Sauherad. At the census 6 years earlier she lived at the vicarage there. One of his sponsors at the wedding was a lieutenant. The cotter's son had become a man of standing in the parish."
+     },
+     {
+      "tittel": "Verset om lensmannen",
+      "tekst": "Rundt 1810 var det slutt for Hans Gregarsen som lensmann. Hitterdalsboka setter skiftet i sammenheng med stortyven Tov Murukleiv, som gang på gang brøt seg ut av arresten på Klokkerud. Tov var også visedikter, og han laget et nidvers. Der kaller han ham «en skarve fille lensmand i Heddal», som slipper fangene løs og armer ut bygda. Fattig ble Hans Gregarsen likevel ikke. I 1814 byttet han gård med etterfølgeren, Klokkerud mot Herbjørnsrud, begge taksert til 900 riksdaler. Her levde han i over 40 år til. Sønnen Bendix Hansen Herbjørnsrud ble ordfører i Hitterdal i 1841, rett etter kaptein Cloumann, og satt i til sammen 18 år. Historien om Tov Murukleiv får du ved Nyhus, lenger opp i bygda.",
+      "tittel_en": "The verse about the sheriff",
+      "tekst_en": "Around 1810 Hans Gregarsen's time as sheriff was over. The Hitterdal book links the change to the master thief Tov Murukleiv, who time and again broke out of the lock-up at Klokkerud. Tov was also a maker of songs, and he made a mocking verse. In it he calls him «a wretched rag of a sheriff in Heddal», who lets the prisoners loose and beggars the parish. Hans Gregarsen did not end up poor, though. In 1814 he swapped farms with his successor, Klokkerud for Herbjørnsrud, both valued at 900 riksdaler. He lived here for more than 40 years more. His son Bendix Hansen Herbjørnsrud became mayor of Hitterdal in 1841, right after Captain Cloumann, and served 18 years in all. You get the story of Tov Murukleiv at Nyhus, further up the valley."
      }
-    ],
-    "lyd": "lyd/t17-17.mp3",
-    "lyd_en": "lyd/en/t17-17.mp3"
+    ]
    }
   },
   {
@@ -857,8 +905,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     9.06576,
-     59.58847
+     9.19426,
+     59.57629
     ]
    },
    "properties": {
@@ -866,12 +914,12 @@
     "navn": "1835–1881: 46 år som lensmann",
     "navn_en": "1835–1881: 46 years as sheriff",
     "kategori": "kulturminne",
-    "intro": "Ole Olsen Aas var lensmann i Heddal i hele 46 år, fra 1835 til 1881. Han satt gjennom utvandringen til Amerika, Thrane-bevegelsen og den store veibyggingen. Da han begynte, var det ingen kommunestyrer. Da han sluttet, hadde bygda fått skoler, veier og egne ordførere.",
-    "intro_en": "Ole Olsen Aas was lensmann in Heddal for no less than 46 years, from 1835 to 1881. He served through the emigration to America, the Thrane movement and the great road building. When he started, there were no municipal councils. When he finished, the parish had schools, roads and its own mayors.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489–490",
+    "intro": "Her på Klokkerud bodde lensmannen i Heddal gjennom store deler av 1800-tallet. Gården ble lensmannsgård og tingsted i 1802. I 1835 kjøpte en ny lensmann den på auksjon for 500 spesidaler. Han het Ole Olsen Aas, var under 30 år og kom fra gården Aas i Sandsvær. Han ble sittende i 46 år, til han døde her i 1881. Da han begynte, fantes det ikke kommunestyrer. Da han sluttet, hadde bygda fått skoler, veier og egne ordførere.",
+    "intro_en": "Here at Klokkerud the sheriff of Heddal lived through much of the 1800s. The farm became the sheriff's farm and court site in 1802. In 1835 a new sheriff bought it at auction for 500 speciedaler. His name was Ole Olsen Aas, he was under 30 and came from the farm Aas in Sandsvær. He stayed in office for 46 years, until he died here in 1881. When he started, there were no municipal councils. When he finished, the parish had schools, roads and its own mayors.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 171, 476–477 og 489–490; Digitalarkivet: folketellinger 1865 og 1875 for Heddal, klokkerbok for Heddal 1879–1908 (begravet 7.4.1881); Correspondenten 5.5.1852; Morgenbladet 2.10.1860; Kongsberg Adresse 7.9.1872 og Ringeriges Ugeblad 12.9.1872; Varden 27.8.1881 (Nasjonalbiblioteket); Kartverket",
     "utlos": [
-     9.06576,
-     59.58847
+     9.19426,
+     59.57629
     ],
     "radius": 600,
     "meny": [
@@ -882,10 +930,32 @@
       "tekst_en": "Around the middle of the 1800s emigration to America began in earnest. Many from Heddal left. The sheriff kept records of those who moved away. Holta tells of descendants of the old sheriff families who became farmers in Minnesota and Wisconsin.",
       "lyd": "lyd/t17-18_1.mp3",
       "lyd_en": "lyd/en/t17-18_1.mp3"
+     },
+     {
+      "tittel": "Tingstua på Klokkerud",
+      "tekst": "Klokkerud har trolig navn etter klokkeren Jørgen Hansen Echoren, som fikk bygselbrev på plassen i 1738. I 1802 kjøpte lensmann Hans Gregarsen gården, og tinget flyttet hit. Her satt stortyven Tov Murukleiv i arresten, og herfra brøt han seg ut. I krigsårene ble det lest opp bunker av kongelige plakater og forordninger på tinget. Det siste tinget under dansk styre ble holdt her 24. februar 1814. Holta skriver at det danske herredømmet i Norge sluttet med en massefabrikasjon av plakater. Få dager senere, 4. mars, valgte hitterdølene soknepresten og bonden Christen Hansen Landsverk til å være med og velge amtets utsendinger til Eidsvoll. I 1926 sto det fortsatt en stor tingstue og et stabbur fra 1729 på gården.",
+      "tittel_en": "The court house at Klokkerud",
+      "tekst_en": "Klokkerud probably takes its name from the parish clerk, the klokker, Jørgen Hansen Echoren, who got a lease on the place in 1738. In 1802 sheriff Hans Gregarsen bought the farm, and the court moved here. This is where the master thief Tov Murukleiv sat in the lock-up, and this is where he broke out. During the war years stacks of royal placards and ordinances were read out at the court. The last court under Danish rule was held here on 24 February 1814. Holta writes that Danish rule in Norway ended with a mass production of placards. A few days later, on 4 March, the people of Hitterdal chose the vicar and the farmer Christen Hansen Landsverk to help elect the county's delegates to Eidsvoll. In 1926 a large court house and a storehouse from 1729 still stood on the farm."
+     },
+     {
+      "tittel": "Mannen fra Sandsvær",
+      "tekst": "Ole Aas var innflytter. Alle lensmennene vi kjenner før ham, var fra bygda. Han var gift 2 ganger, begge gangene med en Halling. Den første kona, Kaja Nicoline, døde i 1846. I folketellingen 1865 er han 60 år og gift med Birgitte Wilhelmine Halling fra Vågå. På gården bor 2 voksne døtre, en pleiedatter, en tjenestekar og 2 tjenestejenter. I fjøset står 2 hester, 6 kyr og en gris. Lensmannen tok også imot reisende. «Saavidt Leiligheden tillader det, modtages Reisende hos Lensmand Aas i Hitterdal», sto det i avisa Correspondenten i 1852. Datteren Nicoline ble gift med en teolog fra Nordfjord. Ole Aas døde på Klokkerud 29. mars 1881, rundt 75 år gammel og fortsatt lensmann. Samme høst ble gården lyst til salgs i avisene.",
+      "tittel_en": "The man from Sandsvær",
+      "tekst_en": "Ole Aas was an incomer. All the sheriffs we know of before him came from the parish. He was married twice, both times to a Halling. His first wife, Kaja Nicoline, died in 1846. In the census of 1865 he is 60 and married to Birgitte Wilhelmine Halling from Vågå. On the farm live 2 grown daughters, a foster daughter, a farmhand and 2 maids. In the barn stand 2 horses, 6 cows and a pig. The sheriff also took in travellers. «As far as there is room, travellers are received at Sheriff Aas's in Hitterdal», said the newspaper Correspondenten in 1852. His daughter Nicoline married a theologian from Nordfjord. Ole Aas died at Klokkerud on 29 March 1881, about 75 years old and still sheriff. That autumn the farm was advertised for sale in the newspapers."
+     },
+     {
+      "tittel": "Tinnfossen på auksjon",
+      "tekst": "Lensmannen ba om auksjoner over alt fra skattegjeld til konkursbo. Én av dem peker framover. Sommeren 1860 tok flommen et sagbruk ved Tinnfoss. 8. november samme år ble det holdt auksjon på stedet, etter begjæring fra lensmann Aas. Til salgs var fossefallet på østsida, med grunn og hus, og redskapene som var berget etter flommen. I auksjonsplakaten sto det at stedet egnet seg til mange slags fabrikkanlegg, og at det lå like ved anløpsstedet for dampskipet. 40 år senere ble fossen bygd ut, og Notodden ble industriby.",
+      "tittel_en": "The Tinnfoss waterfall at auction",
+      "tekst_en": "The sheriff called for auctions over everything from tax debts to bankrupt estates. One of them points ahead. In the summer of 1860 the flood took a sawmill at Tinnfoss. On 8 November that year an auction was held on the spot, at the request of sheriff Aas. For sale were the waterfall on the east side, with land and buildings, and the tools saved after the flood. The auction notice said the place was suited to many kinds of factories, and that it lay right by the steamship landing. 40 years later the waterfall was harnessed, and Notodden became an industrial town."
+     },
+     {
+      "tittel": "Lensmannen og potetene",
+      "tekst": "I 1872 sto lensmann Aas i flere aviser, og det handlet om poteter. Legen Thoresen på Eidsvoll skrev at lensmannen noen år før hadde hatt en potetåker med tørråte. Han skar av riset helt nede ved jorda og dekket stilkene med jord. Noen lengre stilker stakk likevel opp. Dem merket han. Da potetene ble tatt opp, var nettopp de stedene sterkt angrepet, mens resten av åkeren var frisk. De friske potetene holdt seg hele vinteren. Historien sto i Kongsberg Adresse, og siden i aviser fra Ringerike til Ålesund.",
+      "tittel_en": "The sheriff and the potatoes",
+      "tekst_en": "In 1872 sheriff Aas appeared in several newspapers, and the subject was potatoes. Doctor Thoresen at Eidsvoll wrote that some years earlier the sheriff had had a potato field struck by blight. He cut the tops off right down at the ground and covered the stalks with earth. A few longer stalks still stuck up. Those he marked. When the potatoes were lifted, exactly those spots were badly attacked, while the rest of the field was healthy. The healthy potatoes kept all winter. The story appeared in Kongsberg Adresse, and then in papers from Ringerike to Ålesund."
      }
-    ],
-    "lyd": "lyd/t17-18.mp3",
-    "lyd_en": "lyd/en/t17-18.mp3"
+    ]
    }
   },
   {
@@ -902,9 +972,9 @@
     "navn": "1881–1906: Cloumann på Ryen",
     "navn_en": "1881–1906: Cloumann at Ryen",
     "kategori": "kulturminne",
-    "intro": "Fra 1881 til 1906 var Edvard Cloumann lensmann i Heddal. Han hørte til slekta på Søndre Ryen. Navnet Cloumann var kjent i bygda fra før. Kaptein Cloumann var den første ordføreren i Hitterdal, fra 1837 til 1841. Ryen ble på denne tida et sentrum i bygda, med kommunestyremøter og skole.",
-    "intro_en": "From 1881 to 1906 Edvard Cloumann was lensmann in Heddal. He belonged to the family at Søndre Ryen. The name Cloumann was already known in the parish. Captain Cloumann was the first mayor of Hitterdal, from 1837 to 1841. Ryen became a centre of the parish in this period, with council meetings and a school.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489; Store norske leksikon, «Tinnfoss»",
+    "intro": "Fra 1881 til 1906 var Edvard Cloumann lensmann i Heddal. Han bodde her på Søndre Ryen, som slekta hans hadde eid siden 1759. Navnet Cloumann var kjent i bygda fra før. Bestefaren, kaptein Cloumann, var den første ordføreren i Hitterdal, fra 1837 til 1841. Kommunestyret møttes her på Ryen helt til 1868.",
+    "intro_en": "From 1881 to 1906 Edvard Cloumann was sheriff in Heddal. He lived here at Søndre Ryen, which his family had owned since 1759. The name Cloumann was already known in the parish. His grandfather, Captain Cloumann, was the first mayor of Hitterdal, from 1837 to 1841. The municipal council met here at Ryen right up to 1868.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 145–147 og 489; Olai Ovenstad: Militærbiografier; Digitalarkivet: ministerialbok for Aker 1842–1852 (døpt 24.7.1842), folketellinger 1865 og 1900 for Heddal; Teledølen 9.11.1908; Fædrelandet 20.10.1888 (Nasjonalbiblioteket); Store norske leksikon, «Tinnfoss»",
     "utlos": [
      9.1812,
      59.581
@@ -918,10 +988,26 @@
       "tekst_en": "Towards the end of Cloumann's time, industry arrived. In 1901 Tinnefossen was harnessed. Soon after, Sam Eyde founded Norsk Hydro, and the factories at Notodden grew up. The sheriff had a completely new society to keep in order, with construction workers from all over the country.",
       "lyd": "lyd/t17-19_1.mp3",
       "lyd_en": "lyd/en/t17-19_1.mp3"
+     },
+     {
+      "tittel": "Eidsvollsmannens oldebarn",
+      "tekst": "Slekta kom til Heddal med soknepresten Claus Cloumann, som kjøpte Søndre Ryen i 1759. Sønnen hans, Peder Jørgen Cloumann, ble fogd i Øvre Telemark og justisråd. I 1814 satt han i Riksforsamlingen på Eidsvoll. Han bygde vei over heia mellom Kviteseid og Vrådal i 1790-årene, anla frukthage og startet det første teglverket i Vest-Telemark. Sønnen hans igjen var kaptein Claudius Jørgen Cloumann. Han ble offiser uten eksamen, fikk Kongsbergske kompani i mars 1814 og Tinnske jegerkompani i juni samme år, og ble ridder av Sverdordenen. Han døde her på Ryen i 1851. Lensmann Edvard Cloumann var sønnesønnen hans, og altså oldebarn av eidsvollsmannen.",
+      "tittel_en": "Great-grandson of the man at Eidsvoll",
+      "tekst_en": "The family came to Heddal with the vicar Claus Cloumann, who bought Søndre Ryen in 1759. His son, Peder Jørgen Cloumann, became bailiff of Upper Telemark and a councillor of justice. In 1814 he sat in the Constituent Assembly at Eidsvoll. He built the road over the hills between Kviteseid and Vrådal in the 1790s, laid out an orchard and started the first brickworks in West Telemark. His son in turn was Captain Claudius Jørgen Cloumann. He became an officer without an examination, was given the Kongsberg company in March 1814 and the Tinn rifle company in June the same year, and was made a knight of the Swedish Order of the Sword. He died here at Ryen in 1851. Sheriff Edvard Cloumann was his grandson, and so the great-grandson of the man at Eidsvoll."
+     },
+     {
+      "tittel": "Gutten fra Aker",
+      "tekst": "Edvards far, Peder Jørgen, var student og bodde på Vøyen i Aker ved Christiania. Han døde ung. Kirkeboka for Aker viser at «Edvart» ble døpt der 24. juli 1842. Avisa Teledølen skrev senere at han bare var en unggutt da faren falt fra, og at han tidlig ble satt til å styre gården. I folketellingen 1865 er han 24 år og gårdbruker på Ryen, med 2 hester, 13 kyr og 18 sauer. Samme høst giftet han seg med Mari Sveinungsdotter fra Tveitan. De fikk 8 barn, og 3 av dem døde som barn. Han satt i herredsstyret og fattigstyret, var herredskasserer i 4 til 5 år og ble lensmann etter gamle Aas. I 1888 ble han valgt til valgmann for Høyre. Yngstesønnen reiste til Amerika, og i 1902 var han i Chippewa County i Minnesota. De siste 20 årene var lensmannen plaget av gikt. Han døde i november 1908.",
+      "tittel_en": "The boy from Aker",
+      "tekst_en": "Edvard's father, Peder Jørgen, was a student and lived at Vøyen in Aker, outside Christiania. He died young. The church book of Aker shows that «Edvart» was baptised there on 24 July 1842. The newspaper Teledølen later wrote that he was only a young lad when his father died, and that he was set to run the farm early. In the census of 1865 he is 24 and a farmer at Ryen, with 2 horses, 13 cows and 18 sheep. That autumn he married Mari Sveinungsdotter from Tveitan. They had 8 children, and 3 of them died in childhood. He sat on the parish council and the poor relief board, was parish treasurer for 4 to 5 years and became sheriff after old Aas. In 1888 he was chosen as an elector for the Conservatives. His youngest son went to America, and in 1902 he was in Chippewa County, Minnesota. For his last 20 years the sheriff suffered from gout. He died in November 1908."
+     },
+     {
+      "tittel": "Sagn: Likkista på Exemplet",
+      "tekst": "Om oldefaren, justisråd Cloumann på Moen i Kviteseid, går det et sagn. Han tok til seg 4 foreldreløse småjenter og ga hver av dem en husmannsplass da de ble gift. En av plassene bygde han selv, og kalte den «Exemplet». Han lot også snekre sin egen likkiste. Kona ville ikke ha den i huset, så den ble satt i stabburet på Exemplet. Rundt 8 dager før han døde, forteller sagnet, så folkene på plassen 4 menn komme bærende ut av stabburet med kista. De sprang etter, men da var både kista og mennene borte. Justisråden døde 22. desember 1817.",
+      "tittel_en": "Legend: The coffin at Exemplet",
+      "tekst_en": "There is a legend about the great-grandfather, Councillor Cloumann at Moen in Kviteseid. He took in 4 orphan girls and gave each of them a cotter's place when they married. One of the places he built himself, and called it «Exemplet», the Example. He also had his own coffin made. His wife would not have it in the house, so it was put in the storehouse at Exemplet. About 8 days before he died, the legend says, the people at the place saw 4 men come carrying the coffin out of the storehouse. They ran after them, but by then both the coffin and the men were gone. The councillor died on 22 December 1817."
      }
-    ],
-    "lyd": "lyd/t17-19.mp3",
-    "lyd_en": "lyd/en/t17-19.mp3"
+    ]
    }
   },
   {
@@ -935,12 +1021,12 @@
    },
    "properties": {
     "id": "t17-20",
-    "navn": "1906–1920: Byen skilles fra bygda",
-    "navn_en": "1906–1920: The town splits from the parish",
+    "navn": "1906–1922: Byen skilles fra bygda",
+    "navn_en": "1906–1922: The town splits from the parish",
     "kategori": "kulturminne",
-    "intro": "Ole Larsen Troldalen var lensmann fra 1906 til 1920. Han bodde i Trolldalen under Sem, ved den gamle lensmannsgården der denne historien startet på 1600-tallet. I hans tid ble Notodden egen by, i 1913. Etter ham kom Sveinung Holland, fra 1920.",
-    "intro_en": "Ole Larsen Troldalen was lensmann from 1906 to 1920. He lived at Trolldalen under Sem, by the old sheriff's farm where this story began in the 1600s. In his time Notodden became a town of its own, in 1913. After him came Sveinung Holland, from 1920.",
-    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 489",
+    "intro": "Ole Larsen Troldalen var lensmann i Heddal fra 1906. Han ble født her i Trolldalen i 1860, på en husmannsplass under Sem, like ved den gamle lensmannsgården. I hans tid ble Notodden egen by, i 1913. Hitterdalsboka skriver at han sluttet i 1920. Men Teledølen meldte i januar 1922 at han hadde søkt avskjed fra 1. april samme år. Da overtok Sveinung Holland.",
+    "intro_en": "Ole Larsen Troldalen was sheriff in Heddal from 1906. He was born here at Trolldalen in 1860, on a cotter's place under Sem, right by the old sheriff's farm. In his time Notodden became a town of its own, in 1913. The Hitterdal book says he stepped down in 1920. But the newspaper Teledølen reported in January 1922 that he had applied to retire from 1 April that year. Then Sveinung Holland took over.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 147, 187–189, 310, 318 og 489; Norges lensmenn (1933); Digitalarkivet: folketellinger 1865, 1875 og 1910 for Heddal; Bratsberg-Demokraten 14.6.1909 og 22.5.1911; Grimstad Adressetidende 22.7.1920; Teledølen 20.1.1922 (Nasjonalbiblioteket)",
     "utlos": [
      9.19655,
      59.57525
@@ -954,10 +1040,26 @@
       "tekst_en": "Many of the mayors in Hitterdal after 1837 came from the same farms as the old sheriffs. The list of mayors has names like Herbjørnsrud, Tinne, Hellem and Huristveit. G. M. Tinne was mayor of Hitterdal several times, and Gunnulf Tinne became mayor of the town of Notodden in 1915. Power moved from the sheriff to the council, but the old big farms were still involved.",
       "lyd": "lyd/t17-20_1.mp3",
       "lyd_en": "lyd/en/t17-20_1.mp3"
+     },
+     {
+      "tittel": "Husmannsgutten som kjøpte plassen",
+      "tekst": "I folketellingen 1865 er Ole 5 år. Faren, Lars Olsen, er husmann med jord i Trolldalen. Ti år senere står det at Ole «hjelper Faderen». Av de 6 søsknene hans reiste 3 til Amerika, og 3 døde unge. Ole ble igjen. I 1880-årene kjøpte han gården Moen for 2000 kroner, og i 1900 solgte han den for 6000. I 1906 ble han lensmann. To år senere giftet han seg med Mari Cloumann, datteren til forgjengeren. Hun døde i 1913. Og 15. november 1919 kjøpte han Trolldalen, plassen han var født på, for 9000 kroner. Holta kaller ham en aktet og godt likt lensmann.",
+      "tittel_en": "The cotter's boy who bought the place",
+      "tekst_en": "In the census of 1865 Ole is 5 years old. His father, Lars Olsen, is a cotter with land at Trolldalen. Ten years later it says that Ole «helps his father». Of his 6 brothers and sisters, 3 went to America and 3 died young. Ole stayed. In the 1880s he bought the farm Moen for 2,000 kroner, and in 1900 he sold it for 6,000. In 1906 he became sheriff. Two years later he married Mari Cloumann, the daughter of his predecessor. She died in 1913. And on 15 November 1919 he bought Trolldalen, the place where he was born, for 9,000 kroner. Holta calls him a respected and well-liked sheriff."
+     },
+     {
+      "tittel": "Skysshester og automobil",
+      "tekst": "Avisene viser en lensmann midt i en ny tid. I 1909 diskuterte herredsstyret skysstasjonen. Automobilen over Kongsbergheia kostet 10 kroner, og det var for dyrt, mente en av talerne. Troldalen foreslo 4 skysshester året rundt. I 1911 stilte han til valg som forlikskommissær og tapte for Arbeiderpartiets mann, med 50 stemmer mot 119. Senere satt han i bystyret på Notodden. I 1920 sa han i en debatt om lærerlønn at det var en offentlig hemmelighet at både kunnskap og disiplin hadde gått ned i skolen. Et innlegg i bladet «Vor skole» kalte det et slag i ansiktet på hele lærerstanden.",
+      "tittel_en": "Post horses and the motor car",
+      "tekst_en": "The newspapers show a sheriff in the middle of a new age. In 1909 the parish council discussed the posting station. The motor car over the Kongsberg hills cost 10 kroner, and that was too much, said one of the speakers. Troldalen proposed 4 post horses all year round. In 1911 he stood for election as conciliation commissioner and lost to the Labour Party's man, by 50 votes to 119. Later he sat on the town council of Notodden. In 1920 he said, in a debate on teachers' pay, that it was an open secret that both knowledge and discipline had declined in the schools. A letter in the journal «Vor skole» called it a slap in the face of the whole teaching profession."
+     },
+     {
+      "tittel": "Sveinung Holland",
+      "tekst": "Sveinung Svendsen Holland ble født på gården Holland i Heddal 1. september 1881. Han gikk Notodden ungdomsskole og arbeidet seg opp i kommunen. Han var forretningsfører for sykekassa fra 1911, herredskasserer fra 1917 og kommunesekretær fra 1918. I 1908 giftet han seg med Aslaug, datter av salmakeren Jørgen Hansen på Juteskar. Fra 1. april 1922 var han lensmann i Heddal, med adresse Notodden. Veien til embetet gikk nå gjennom kommunekontoret, ikke gjennom gården.",
+      "tittel_en": "Sveinung Holland",
+      "tekst_en": "Sveinung Svendsen Holland was born at the farm Holland in Heddal on 1 September 1881. He went to Notodden youth school and worked his way up in the municipality. He was manager of the health insurance fund from 1911, parish treasurer from 1917 and municipal secretary from 1918. In 1908 he married Aslaug, daughter of the saddler Jørgen Hansen at Juteskar. From 1 April 1922 he was sheriff of Heddal, with his address at Notodden. The road to the office now went through the municipal office, not through the farm."
      }
-    ],
-    "lyd": "lyd/t17-20.mp3",
-    "lyd_en": "lyd/en/t17-20.mp3"
+    ]
    }
   },
   {
@@ -976,7 +1078,7 @@
     "kategori": "kulturminne",
     "intro": "Akkerhaugen var sentrum i Sauherad kommune. I 1937 kom Ivar Wettestad fra Sandsvær til Sauherad som konstituert lensmann. Da krigen kom i 1940, var han lensmannsfullmektig her.",
     "intro_en": "Akkerhaugen was the centre of Sauherad municipality. In 1937 Ivar Wettestad came from Sandsvær to Sauherad as acting sheriff. When the war came in 1940, he was deputy sheriff here.",
-    "kilde": "lokalhistoriewiki.no, «Ivar Wettestad (1903–1976)»",
+    "kilde": "lokalhistoriewiki.no, «Ivar Wettestad (1903–1976)»; O. H. Holta: Hitterdalsboken (1926), s. 323 og 475–476; Norges lensmenn (1933); Digitalarkivet: folketellinger 1801, 1865, 1900 og 1910 for Sauherad, ministerialbok for Sauherad 1767–1814",
     "utlos": [
      9.25128,
      59.39509
@@ -990,6 +1092,12 @@
       "tekst_en": "In the summer of 1940 Wettestad joined the resistance. He worked for XU, the intelligence service, which was kept secret even from the rest of Milorg. He warned of arrests and raids that were coming. From 1942 he kept the Armed Forces High Command informed about where the border police were. That was important for the refugee traffic to Sweden. The XU members were bound to secrecy. Wettestad never told what he had done, and the secrecy was only lifted in 1988, twelve years after his death. In 1946 he married Liv Fjellstad from Sauherad.",
       "lyd": "lyd/t17-21_1.mp3",
       "lyd_en": "lyd/en/t17-21_1.mp3"
+     },
+     {
+      "tittel": "Lensmennene i Sauherad før krigen",
+      "tekst": "Sauherad hadde sine egne lensmenn. I 1598 nevnes Anund Lindheim som tidligere lensmann. I folketellingen 1801 bor lensmann Thor Olsen på Søgarden, med en skoleholder i huset. Samme år måtte en heddøl betale 50 riksdaler for å ha overfalt tjenestefolket på Søndre Tinnes og truet både bonden der og faren hans, lensmann Thor Olsen. Thor døde i 1808. To år senere er Ambros Thorsen på samme gård lensmann, etter alt å dømme sønnen. Midt på 1800-tallet var Nils Simonsen på Holtan lensmann. Han var født i Solum i 1815. I folketellingen 1900 heter lensmannen Bjørn Bunkholt, og i 1910 bor han her på Akkerhaugen, i bankbygningen. Han døde i embetet 7. desember 1931. Sønnen Halvor, som hadde vært lensmannsbetjent siden 1921, overtok. Også her gikk embetet i arv.",
+      "tittel_en": "The sheriffs of Sauherad before the war",
+      "tekst_en": "Sauherad had its own sheriffs. In 1598 Anund Lindheim is mentioned as a former sheriff. In the census of 1801 sheriff Thor Olsen lives at Søgarden, with a schoolmaster in the house. That same year a man from Heddal had to pay 50 riksdaler for attacking the servants at Søndre Tinnes and threatening both the farmer there and his father, sheriff Thor Olsen. Thor died in 1808. Two years later Ambros Thorsen at the same farm is sheriff, in all likelihood his son. In the middle of the 1800s Nils Simonsen at Holtan was sheriff. He was born in Solum in 1815. In the census of 1900 the sheriff is Bjørn Bunkholt, and in 1910 he lives here at Akkerhaugen, in the bank building. He died in office on 7 December 1931. His son Halvor, who had been a sheriff's officer since 1921, took over. Here too the office was inherited."
      }
     ],
     "lyd": "lyd/t17-21.mp3",
@@ -1067,6 +1175,63 @@
     "poi": true,
     "lyd": "lyd/t17-rv1.mp3",
     "lyd_en": "lyd/en/t17-rv1.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.15023,
+     59.59911
+    ]
+   },
+   "properties": {
+    "id": "t17-rv2",
+    "navn": "Røverhistorie: Tov Murukleiv",
+    "navn_en": "Robber story: Tov Murukleiv",
+    "kategori": "rover",
+    "intro": "Her ved Nyhus er vi midt i riket til Tov Murukleiv. Plassen Murukleiv, der han hørte hjemme, ligger vel en kilometer mot nordøst. I åsene rundt Håberg, Gangvik og Turkeli hadde han skjulestedene sine. Og her på Nyhus bodde lensmannen som til slutt ble stevnet for hans død. Tov Johannesen Murukleiv var soldat, stortyv, rømling og visedikter. Presten Glückstad skrev ned historien i 1878, og mye av den er sagn. Men kirkeboka og tingbøkene bekrefter hovedtrekkene.",
+    "intro_en": "Here at Nyhus we are in the middle of Tov Murukleiv's realm. The small farm Murukleiv, where he belonged, lies just over a kilometre to the north-east. In the hills around Håberg, Gangvik and Turkeli he had his hiding places. And here at Nyhus lived the sheriff who in the end was summoned for his death. Tov Johannesen Murukleiv was a soldier, a master thief, a runaway and a maker of songs. The priest Glückstad wrote the story down in 1878, and much of it is legend. But the church book and the court records confirm the main outline.",
+    "kilde": "Chr. Glückstad: Hiterdals Beskrivelse (1878), s. 46–49; Digitalarkivet: ministerialbok for Heddal 1784–1814, s. 203 (begravet 20.10.1814), og folketelling 1801 for Heddal; O. H. Holta: Hitterdalsboken (1926), s. 85, 121, 125, 171, 188, 459 og 476; Ludvig Daae: Norske Bygdesagn, 2. samling (1872), s. 105; Kartverket, stedsnavn; Nasjonalbiblioteket; Hitterdahl Lutheran Church, Iola, Wisconsin",
+    "utlos": [
+     9.15023,
+     59.59911
+    ],
+    "radius": 600,
+    "poi": true,
+    "meny": [
+     {
+      "tittel": "Soldaten som rømte",
+      "tekst": "Tov ble født rundt 1774. Glückstad forteller at han var uvanlig sterk og en vilter krabat. Som 18-åring tjente han på gården Løka. Da stjal han en sekk korn på Smedsrud og gjemte den under skaren i snøen. Han var en dugelig arbeidskar, og det ble sagt at han slo 7 mål før klokka 9 om morgenen. Som 19-åring ble han sendt til garnisonen. Der rømte han, og etter et tyveri på Jamtveit kom han aldri tilbake til et vanlig liv. Kameraten ble tatt og måtte løpe spissrot 4 ganger. Tov ble fakket gang på gang, men rømte like ofte. Han streifet helt til Sverige. Der skal han ha blitt jaget med hunder, og reddet seg ved å vade ut i ei elv. Med seg hadde han ei jente fra plassen Tustemyr i Sauland. Han kalte henne «Tusta si» og diktet viser om henne og om livet på rømmen. Stubber av visene ble sunget i bygdene lenge etter. I Nasjonalbiblioteket finnes det innspillinger av både en gangar og en visetone som heter «Murukleiven».",
+      "tittel_en": "The soldier who ran away",
+      "tekst_en": "Tov was born around 1774. Glückstad says he was unusually strong and a wild fellow. At 18 he worked at the farm Løka. That was when he stole a sack of grain at Smedsrud and hid it under the snow crust. He was a capable worker, and people said he could mow 7 mål, well over an acre and a half, before 9 in the morning. At 19 he was sent to the garrison. There he deserted, and after a theft at Jamtveit he never returned to an ordinary life. His companion was caught and had to run the gauntlet 4 times. Tov was caught again and again, but escaped just as often. He roamed as far as Sweden. There he is said to have been hunted with dogs, and to have saved himself by wading out into a river. With him he had a girl from the cotter's place Tustemyr in Sauland. He called her «my Tusta» and made songs about her and about life on the run. Scraps of the songs were sung in the valleys long after. The National Library holds recordings of both a dance tune and a song melody called «Murukleiven»."
+     },
+     {
+      "tittel": "Arresten på Klokkerud",
+      "tekst": "I mars 1809 ble flere dømt for tyveri og heleri. Tingboka nevner 3 hovedmenn, og en av dem var Tov Johannesen Murukleiv. De var soldater og ble derfor dømt av krigsretten. Tov satt i arresten hos lensmann Hans Gregarsen på Klokkerud, og brøt seg ut gang på gang. Glückstad forteller at han en vinterdag ble overrasket hjemme hos faren på Murukleiv. Han sprang barbeint i snøen ned til Heddalsvatnet, tok en båt og rodde over til Tinne. Der tjente søstera hans, og hun ga ham et par fillete sokker før han dro videre over Meheia til Kongsberg. Folk var redde for ham, men han hadde også hjelpere som kjørte ham fra sted til sted i høylass. En gang skjøt de ham i kneet for å gjøre ham til krøpling. Såret grodde, og han rømte igjen. Senere så han mannen som hadde skutt, gå alene i skogen. Glückstad skriver at Tov fikk onde tanker, men lot hevnen fare.",
+      "tittel_en": "The lock-up at Klokkerud",
+      "tekst_en": "In March 1809 several people were sentenced for theft and receiving stolen goods. The court record names 3 ringleaders, and one of them was Tov Johannesen Murukleiv. They were soldiers and were therefore judged by court martial. Tov sat in the lock-up of sheriff Hans Gregarsen at Klokkerud, and broke out time after time. Glückstad tells that one winter day he was surprised at his father's home at Murukleiv. He ran barefoot through the snow down to Lake Heddal, took a boat and rowed across to Tinne. His sister was in service there, and she gave him a pair of ragged socks before he went on over Meheia to Kongsberg. People feared him, but he also had helpers who drove him from place to place hidden in loads of hay. Once they shot him in the knee to make a cripple of him. The wound healed, and he escaped again. Later he saw the man who had fired walking alone in the forest. Glückstad writes that evil thoughts came to Tov, but that he let revenge go."
+     },
+     {
+      "tittel": "Natta på Turkeli, 1814",
+      "tekst": "Til slutt ble det bestemt at Tov skulle tas, levende eller død. Glückstad forteller hvordan. En av vennene hans skulle drikke med ham ei natt på Turkeli, mens andre lå i bakhold. Tov var mistenksom. Han spurte flere ganger om kameraten var ham tro, og på ei hylle ved senga lå en ljå. Da han var blitt beruset, ga kameraten tegn. Mennene trengte inn. Tov møtte dem i døra, men de slo ham i golvet, og en av dem slo til med geværkolben. Etterpå ble det funnet tyvegods i bergkløfter og steinrøyser rundt Turkeli. Kirkeboka for Heddal bekrefter slutten. 20. oktober 1814 ble Thow Johannesen fra Murukleiv gravlagt, 40 år gammel. Som dødsårsak står det ett ord: «Dræbt».",
+      "tittel_en": "The night at Turkeli, 1814",
+      "tekst_en": "In the end it was decided that Tov should be taken, alive or dead. Glückstad tells how. One of his friends was to drink with him one night at Turkeli, while others lay in ambush. Tov was suspicious. He asked several times whether his companion was true to him, and on a shelf by the bed lay a scythe. When he had grown drunk, the companion gave the sign. The men forced their way in. Tov met them at the door, but they struck him to the floor, and one of them hit him with the butt of a gun. Afterwards stolen goods were found in rock clefts and screes around Turkeli. The church book of Heddal confirms the ending. On 20 October 1814 Thow Johannesen of Murukleiv was buried, 40 years old. As cause of death there is one word: «Dræbt», killed."
+     },
+     {
+      "tittel": "Lensmannen for retten",
+      "tekst": "Hvem var med? Hitterdalsboka nevner Ellef Hansen Troldalen, som ble kalt Hitterdals sterkeste mann. Holta skriver at han var med og pågrep Tov, og også med på å slå ham i hjel. En bonde fra Smedsrud var også med, fra gården der Tov en gang stjal kornsekken. I 1815 stevnet fogden lensmann Gregar Pedersen Nyhus og flere andre for å ha forvoldt Tovs død under pågripelsen. Det ble holdt flere forhør, og alle ble frikjent. Men Holta legger til at noen av dem var mistenkt av allmuen for å ha vært harde. Lensmannen sto i en underlig stilling. Mora hans var søster av Anders Danielsen Hagen, soldaten som deserterte sammen med Tov og var med på flere av tyveriene. Lensmannen var altså nevø av Tovs medskyldige. Og over 90 år senere ble dattersønnen til Hitterdals sterkeste mann selv lensmann i Heddal. Han het Ole Larsen Troldalen.",
+      "tittel_en": "The sheriff in court",
+      "tekst_en": "Who took part? The Hitterdal book names Ellef Hansen Troldalen, who was called the strongest man in Hitterdal. Holta writes that he helped seize Tov, and also took part in beating him to death. A farmer from Smedsrud was there too, from the farm where Tov once stole the sack of grain. In 1815 the bailiff summoned sheriff Gregar Pedersen Nyhus and several others for having caused Tov's death during the arrest. Several hearings were held, and all were acquitted. But Holta adds that some of them were suspected by the common people of having been harsh. The sheriff was in a strange position. His mother was the sister of Anders Danielsen Hagen, the soldier who deserted together with Tov and took part in several of the thefts. So the sheriff was the nephew of Tov's accomplice. And more than 90 years later the grandson of the strongest man in Hitterdal became sheriff of Heddal himself. His name was Ole Larsen Troldalen."
+     },
+     {
+      "tittel": "Tjenestegutten som ble lensmann",
+      "tekst": "Gregar Pedersen ble døpt i 1779 på plassen Smylingsås. Faren døde da han var 5 år, og boet var verdt 13 riksdaler. I folketellingen 1801 finner vi en Gregar Pedersen, 21 år, som tjenestedreng på Løka. Etter alt å dømme er det ham. Mora bodde da som inderst på en plass under prestegården. Rundt 1810, under 10 år senere, var han lensmann. Han bodde først på Stensrud under Ryen, og i 1814 byttet han til seg Klokkerud. Fra 1819 til 1836 var Nyhus lensmannsgård og tingsted. Han satt i embetet i 25 år og døde her på Nyhus i 1844. Sønnen Peder overtok gården, men i 1851 ble det tatt utlegg i den for gjeld. Året etter solgte han og dro til Amerika med familien. Han ble en av de første norske nybyggerne i Iola i Wisconsin. Den norske menigheten der fikk navnet Hitterdal. Den finnes fortsatt.",
+      "tittel_en": "The farmhand who became sheriff",
+      "tekst_en": "Gregar Pedersen was baptised in 1779 at the cotter's place Smylingsås. His father died when he was 5, and the estate was worth 13 riksdaler. In the census of 1801 we find a Gregar Pedersen, aged 21, as a farmhand at Løka. In all likelihood this is him. His mother was then a lodger at a small place under the vicarage. Around 1810, less than 10 years later, he was sheriff. He first lived at Stensrud under Ryen, and in 1814 he got Klokkerud in a swap. From 1819 to 1836 Nyhus was the sheriff's farm and the place where the court met. He held the office for 25 years and died here at Nyhus in 1844. His son Peder took over the farm, but in 1851 it was seized for debt. The next year he sold up and left for America with his family. He became one of the first Norwegian settlers in Iola, Wisconsin. The Norwegian congregation there was named Hitterdal. It still exists."
+     }
+    ]
    }
   },
   {
