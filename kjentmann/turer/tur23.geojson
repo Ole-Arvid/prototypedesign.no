@@ -46091,6 +46091,33 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.59454,
+     59.19693
+    ]
+   },
+   "properties": {
+    "id": "t23-31",
+    "navn": "Røverhistorie: Galgebukta",
+    "kategori": "rover",
+    "intro": "Vika nede ved elva her heter Galgebukta, og like ved ligger Galgeholmen. Slike navn finnes mange steder i landet, og de forteller gjerne hvor galgen sto. Ingen kilde vi kjenner, sier sikkert hvem som ble hengt akkurat her. Men loven var streng. Etter Christian 5s Norske Lov fra 1687 skulle visse grove tyverier «straffes med Galgen». Å bli hengt ble regnet som den mest vanærende døden. Galgen sto gjerne synlig ved en vei eller ei elv, slik at alle som kom forbi, skulle se den.",
+    "kilde": "Kartverket, Sentralt stedsnavnregister, «Galgebukta»; Riksantikvaren, Kulturminnesøk, «Galgeholmen»; Store norske leksikon, «galge»",
+    "utlos": [
+     9.58668,
+     59.19466
+    ],
+    "meny": [
+     {
+      "tittel": "Fra galge til øks",
+      "tekst": "I 1815 ble det bestemt at halshugging med øks skulle være den eneste måten å henrette folk på i sivile saker. Galgene forsvant, men navnene ble stående. Den siste som ble halshugget i Norge, var Kristoffer Nilsen Svartbækken på Løten i 1876. Navn som Galgebukta, Galgeberget og Retterstedet er i dag de eneste sporene etter mange av de gamle retterstedene."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.593466,
      59.195596
     ]
@@ -46359,6 +46386,27 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.2635,
+     59.2815
+    ]
+   },
+   "properties": {
+    "id": "t23-33",
+    "navn": "Krigen: Avisa som unngikk propagandaen",
+    "kategori": "slag",
+    "intro": "Midt under krigen, før jul i 1940, kom det ut en ny avis her: Ulefoss Avis. Redaktør Halvor Toreskaas jr. hadde kjøpt et håndsatt trykkeri og ei flatpresse for 1500 kroner på tvangsauksjon. Han fikk lov til å gi ut avisa som ukeblad, og slapp dermed kravet om å trykke propagandaartikler og nazifiserte nyhetstelegrammer. Typografen Asbjørn Brynhildsen satte hele avisa for hånd, bokstav for bokstav. Sammen med faktor Leif Andersen klarte redaktøren å komme rundt sensuren i et år. Siste nummer under krigen kom 31. juli 1942.",
+    "kilde": "Store norske leksikon, «Ulefoss Avis»; Norsk presses historie",
+    "utlos": [
+     9.26898,
+     59.28419
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.264765,
      59.283503
     ]
@@ -46395,6 +46443,45 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.265633,
+     59.285326
+    ]
+   },
+   "properties": {
+    "id": "t23-32",
+    "navn": "Tidsmaskin: Kanalen som løftet Telemark",
+    "kategori": "tidsmaskin",
+    "intro": "Still tida tilbake til høsten 1892. Her i Ulefoss står folk tett langs slusene. Etter fem års sprengning, muring og graving er Bandak-kanalen ferdig, og for første gang kan en båt gå hele veien fra Skien til Dalen. Bli med inn i slusekammeret og hør hvordan vassdraget ble temmet.",
+    "kilde": "lokalhistoriewiki.no, «Telemarkskanalen», «Ulefoss sluser», «Vrangfoss sluser» og «Norsjø–Skienkanalen»; Wikipedia, «Telemark Canal»; DigitaltMuseum (Telemark Museum), bilder og gjenstander fra Vrangfoss sluser; Riksantikvaren, Kulturminnesøk, «Bandakkanalen»",
+    "meny": [
+     {
+      "tittel": "⏳ Åpningsdagen, september 1892",
+      "tekst": "Det er 20. september 1892. Statsråd Hans Hein Theodor Nysom er kommet for å åpne kanalen. Båten glir inn i det nederste kammeret her ved Ulefoss. Bak den lukkes de tunge portene. Sluseknektene sveiver, og vannet fra kammeret over begynner å fosse inn. Sakte stiger båten, meter for meter. Tre kamre, nesten 11 meter, forbi Ulefossen. Videre venter Eidsfoss og Vrangfoss, der fem kamre skal løfte båten 23 meter. Ved Vrangfoss er navnetrekkene til kong Oscar 2 og prins Eugen hugget inn i fjellet, til minne om kongebesøket på anlegget."
+     },
+     {
+      "tittel": "Slik virker ei sluse",
+      "tekst": "Ei sluse er en trapp av vann. Båten kjører inn i et kammer med porter i begge ender. Porten bak lukkes. Så åpner slusevokteren luker i porten foran, og vannet renner inn fra kammeret over til vannflaten er lik. Da kan porten foran åpnes, og båten kjører videre opp til neste trinn. Nedover går det motsatt vei: vannet slippes ut, og båten synker. Det trengs ingen pumpe. Det er vassdraget selv som gjør jobben. Telemarkskanalen har 18 slusekamre i 8 anlegg, og løfter båtene 72 meter fra havet til Bandak."
+     },
+     {
+      "tittel": "Anlegget 1854 til 1892",
+      "tekst": "Kanalen ble bygget i to omganger. Arbeidet med Norsjø–Skienkanalen startet i 1854, og 1. mai 1861 åpnet den med slusene i Skien og på Løveid. Bandak–Norsjøkanalen ble bevilget av Stortinget i 1886 og bygget fra 1887 til 1892, under ledelse av ingeniør Gunnar Sætren. Den kostet 3 millioner kroner, dobbelt så mye som planlagt. Ved Vrangfoss ble to kilometer med stryk, kløfter og skar temmet med en dam og en kanal, og dammen der var lenge Norges høyeste murdam, 35 meter."
+     },
+     {
+      "tittel": "Tømmeret og fløterne",
+      "tekst": "Kanalen var like mye for tømmer som for folk. Før den sto ferdig, var Vrangfoss flaskehalsen for fløtinga i vassdraget. Ved Ulefoss sluser står fortsatt ei smie med et oppholdsrom for fløterne, nesten slik det var. Arbeidet var farlig. Ved Vrangfoss druknet en fløter i mørket en tidlig morgen, og etter ulykka ble lysene ved slusene flyttet, fordi de gamle lampene sto bak muren og ga for dårlig lys i kamrene. Fløtinga på kanalen tok slutt på 1900-tallet, og i dag er det turistbåtene som går gjennom slusene."
+     },
+     {
+      "tittel": "Vassdraget fra fjellet til havet",
+      "tekst": "Skiensvassdraget har tre hovedgreiner. Den vestre starter i Vinje og renner gjennom Kviteseid, Flåbygd og Lunde, og ut i Norsjø her ved Ulefoss. Den midtre kommer fra Tinn og Heddal, og den østre fra fjellet mellom Sauherad og Buskerud. Alt samles i Norsjø, som ligger rundt 15 meter over havet, og renner videre gjennom Skien og ut i Frierfjorden. Telemarkskanalen bruker de naturlige sjøene og elvene, og bare 22 av de 105 kilometerne er gravd og murt som kanal. Bandak–Norsjøkanalen ble fredet i 2017."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.247957,
      59.286483
     ]
@@ -46410,6 +46497,130 @@
      59.28945
     ],
     "lyd": "lyd/t23-25.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.275143,
+     59.29756
+    ]
+   },
+   "properties": {
+    "id": "t23-34",
+    "navn": "Romnes kirke",
+    "kategori": "kulturminne",
+    "intro": "Litt øst for veien står Romnes kirke, en liten steinkirke fra middelalderen med kor, apsis og et tårn av tre i vest. Murene i koret er over en meter tykke. På 1700-tallet var dette kirka for folket på jernverket og sagbrukene. Da den nye Holla kirke sto ferdig i 1867, ble Romnes lagt ned. Familien Aall reddet kirka fra riving, og den var i privat eie i 120 år, fram til 1987. I dag brukes den igjen, blant annet til konserter og som mål for pilegrimsleden fra Holla.",
+    "kilde": "Store norske leksikon, «Romnes kirke»; Wikipedia, «Romnes Church»; Visit Telemark, «Romnes middelalderkirke»; Riksantikvaren, Kulturminnesøk, «Romnes kirkested»",
+    "utlos": [
+     9.25575,
+     59.29698
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.264204,
+     59.298004
+    ]
+   },
+   "properties": {
+    "id": "t23-35",
+    "navn": "Gravhaugene på Pindus og Kåsene",
+    "kategori": "kulturminne",
+    "intro": "På åsryggene over Norsjø her ligger det flere gravfelt. På Pindus og Kåsene står runde gravhauger i rekke langs høydedragene, noen med krater i toppen etter gammel skattegraving. Den største haugen på Kåsene er 15 meter bred og 2 meter høy. Gravhauger ble gjerne lagt synlig, ved veien eller vannet, slik at slekta og de reisende skulle se dem. Her har folk sett ut over Norsjø i over tusen år.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Pindus», «Kåsene» og «Romnes» (gravfelt og gravminner)",
+    "utlos": [
+     9.25571,
+     59.29717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.235467,
+     59.32145
+    ]
+   },
+   "properties": {
+    "id": "t23-36",
+    "navn": "Ullvik og Gurstad – sporene under matjorda",
+    "kategori": "kulturminne",
+    "intro": "Da det skulle bygges her ved Ullvik, gravde Kulturhistorisk museum ut området i 2015. Under påfylt masse og matjord kom det fram ildsteder med kull og skjørbrent stein, spor etter folk som har laget mat og holdt varmen her for lenge siden. Litt lenger nord, på Gurstad, ligger en stor rund gravhaug helt ytterst på brinken mot sjøen, og på Holteberg står en ring av ni store steiner. Mange av disse sporene er bare kjent fordi noen gravde før de bygde.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Ullvik», «Gurstad» og «Kåsin (Holteberg)»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.207178,
+     59.345505
+    ]
+   },
+   "properties": {
+    "id": "t23-37",
+    "navn": "Skålgropene på Årås",
+    "kategori": "fangst",
+    "intro": "På Årås er det hugget små groper i berget, såkalte skålgroper. Det er bergkunst, og slike groper regnes gjerne til bronsealderen eller eldre jernalder. Ingen vet sikkert hva de ble brukt til. Mange mener de hadde med offer og fruktbarhet å gjøre, og i nyere tid er det fortalt at folk la smør eller fett i dem. Like ved ligger gravfelt med gravhauger og en flatmarksgrav som Kulturhistorisk museum undersøkte i 2015.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Årås Nordjordet» (bergkunst og gravfelt), «Haugen» og «Årås»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.185207,
+     59.367218
+    ]
+   },
+   "properties": {
+    "id": "t23-38",
+    "navn": "Årnes – storhaugen på 25 meter",
+    "kategori": "kulturminne",
+    "intro": "På Årnes nordre ligger ni gravhauger på en åsrygg ved kanten av den dyrka marka. På Årnes søndre lå det ifølge bygdeboka for Sauherad en haug som skal ha vært rundt 25 meter bred. Haugen er i dag svært utflatet. Hvem som ble gravlagt her, vet vi ikke. Men den som fikk en så stor haug, må ha vært en mektig person i bygda ved Norsjø.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Årnes nordre» og «Aarnes Søndre»; Bygdebok for Sauherad, Gards- og ættesoge, bind III, s. 307",
+    "utlos": [
+     9.18126,
+     59.36573
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.16534,
+     59.38669
+    ]
+   },
+   "properties": {
+    "id": "t23-39",
+    "navn": "Røverhistorie: Olav Grå og sølvet i Bø",
+    "kategori": "rover",
+    "intro": "Like vest for Gvarv ligger Bø. Der hører vi om den mest kjente skurkehistoria i Telemark, om sølvsmeden Olav Grå. Alle sagnene er enige om at han var på flukt, at han arbeidet ulovlig, og at han måtte smi i skjul og flytte fra sted til sted. Noen sier han kom fra Østlandet. Den første gangen vi hører om ham, er trolig i sagnet om Vreim-gruva i Bø.",
+    "kilde": "Rikard Berge, «Norskt bondesylv», s. 48–53; Bø-soga II, Gards- og ættesoga, bind 3, s. 329, «Vreim nordre»; Digitalarkivet, forum, «Vreimsagnet og Sølv-Sveinung»",
+    "meny": [
+     {
+      "tittel": "Sølv-Sveinung og den skjulte åra",
+      "tekst": "På Vreim nordre bodde Sveinung Sveinungsson, som ble kalt Sølv-Sveinung. Ifølge sagnet fant han ei rik sølvåre på eiendommen sin, men lot være å melde fra til myndighetene. Etter loven skulle funn av edelt metall meldes til kongen. I stedet skal sølvet ha gått til smeden Olav Grå, som smidde i det skjulte. Sveinung er en virkelig person. Han ble født rundt 1605, var gift med Tore Gjermundsdatter Sauar fra Heddal, og døde i 1677. Stua hans står i dag i Brekkeparken i Skien. Om sølvåra og Olav Grå er sant, vet vi ikke. Det er et sagn."
+     },
+     {
+      "tittel": "Hvorfor ble han en helt?",
+      "tekst": "Olav Grå ble en slags folkehelt i Telemark. Han lurte øvrigheten, og sølvet hans havnet i bondesølvet, i spenner, beltestakker og skjeer som ble arvet i generasjoner. Rikard Berge samlet sagnene om ham i boka «Norskt bondesylv». Sagnene er ikke enige om hvor han kom fra eller hvordan det endte med ham, og det er en del av sjarmen."
+     }
+    ]
    }
   },
   {
@@ -46435,6 +46646,61 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.183682,
+     59.392094
+    ]
+   },
+   "properties": {
+    "id": "t23-41",
+    "navn": "Gunheim – historien som flommen grov fram",
+    "kategori": "kulturminne",
+    "intro": "I september 2024 gikk en bekk over sine bredder ved Gunheim nedre. Flommen gravde ut jorda, og da den trakk seg tilbake, lå det spor etter bosetning i dagen. Like ved er det også funnet kokegroper på et platå. Slik dukker historien opp av seg selv. Det var gårdbrukeren Torkild Gunheim som på slutten av 1800-tallet kjøpte tomter på Gvarv og satte opp gamle tømmerhus hentet fra bygdene rundt, og la grunnlaget for Gamlegata, den eldste delen av Gvarv.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Gunnheim» og kokegroplokalitet; lokalhistoriewiki.no, «Gamlegata (Sauherad)»",
+    "utlos": [
+     9.18284,
+     59.38922
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.198091,
+     59.387039
+    ]
+   },
+   "properties": {
+    "id": "t23-40",
+    "navn": "Tinghaug – tingstedet for Gamle Grenland",
+    "kategori": "slag",
+    "intro": "Ved den gamle veien på Gvarv lå Tinghaug, en gravhaug med steinring. Her var det tingsted for Gamle Grenland, som omfattet bygdene rundt Norsjø: Saude, Nes, Holla, Lunde, Bø, Drangedal, Heddal og Solum med Mælum. På tinget ble tvister avgjort, lover kunngjort og forbrytere dømt. Gvarv fikk senere sorenskriveren for Nedre Telemark, og sorenskriverembetet her ble først nedlagt i 2008. Haugen og steinringen er fjernet, men stedet er merket med ei tavle.",
+    "kilde": "lokalhistoriewiki.no, «Tinghaug (Gvarv)» (etter tavla ved Tinghaug); Riksantikvaren, Kulturminnesøk, «Tinghaug»"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.207519,
+     59.383866
+    ]
+   },
+   "properties": {
+    "id": "t23-42",
+    "navn": "Nyhus – de ti haugene som forsvant",
+    "kategori": "kulturminne",
+    "intro": "På Nyhus beskrev J. S. Munch en gang ti gravhauger. I dag kan bare én av dem sees, rundt 15 meter bred. De andre er pløyd ut eller fjernet. Like ved har arkeologene funnet et gravfelt med kremasjonsgraver fra eldre jernalder, og spor etter hus med stolpehull, kokegroper og en fjernet gravhaug med fotgrøft. Under åkrene på Gvarv ligger det altså en hel jernalderbygd, selv om lite er synlig.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Nyhus», gravfelt og bosetnings- og aktivitetsområde"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.281151,
      59.421758
     ]
@@ -46446,6 +46712,44 @@
     "intro": "Sauherad kirke er en middelalderkirke i stein, viet til Sankt Lavrans. Den ble bygget i romansk stil, med rektangulært skip og et smalere kor. På slutten av 1700-tallet ble skipet forlenget mot vest. Både kirka og den gamle kommunen har navnet sitt fra gården Sauar, på norrønt Sauðar, der den første kirka ble bygget. Sauherad ble slått sammen med Bø til Midt-Telemark i 2020.",
     "kilde": "Riksantikvaren, Kulturminnesøk, «Sauherad kirkested»; Wikipedia, «Sauherad»",
     "lyd": "lyd/t23-27.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.299766,
+     59.452892
+    ]
+   },
+   "properties": {
+    "id": "t23-43",
+    "navn": "Nonsknatten og røysene på Klevar",
+    "kategori": "kulturminne",
+    "intro": "På knausene ved Klevar ligger flere gravrøyser. På Nonsknatten ligger en avlang røys med krater i toppen, og på Klevar en tydelig, sirkelrund røys rundt 9 meter bred. Like ved står et gravfelt med hauger på morenen. Røysene er bygd av stein som folk har båret sammen, og de ligger gjerne høyt, med utsikt over Klevarbukta og Bråfjorden.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Nonsknatten», «Klevar», «Kleppen» og «Smørklepp»",
+    "utlos": [
+     9.30382,
+     59.4544
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.298732,
+     59.456714
+    ]
+   },
+   "properties": {
+    "id": "t23-44",
+    "navn": "Klevar – tunene med middelalderloftet",
+    "kategori": "gard",
+    "intro": "På en østvendt bakketopp ligger Klevar Nedre og Klevar Øvre, med utsikt over Klevarbukta og Bråfjorden. På Klevar Nedre står et loft fra middelalderen, og på Klevar Øvre loft og bur. Ingen fylker har så mange bygninger fra middelalderen som Telemark. Klevar skolekrets hadde mange husmannsplasser, og lokalhistorikeren Olav Klever skrev både om dem og om sagnet om huldresølvet ved setrene Økter og Sombu under Klevar.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Klevar Nedre (Klever Nordre)» og «Klevar Øvre»; lokalhistoriewiki.no, «Olav Klevers lokalhistoriske samling»"
    }
   },
   {
@@ -46471,6 +46775,65 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     9.319589,
+     59.459185
+    ]
+   },
+   "properties": {
+    "id": "t23-45",
+    "navn": "Voltveit og Roe – loft og stabbur",
+    "kategori": "husmann",
+    "intro": "Nordigard Voltveit er et stort gårdstun på kanten av en bratt bakke. Et loft fra Voltveit står i dag på Norsk Folkemuseum. Det er fra middelalderen, før 1537, et stort og staselig austtelemarksloft av svært grovt tømmer. Taket fikk takstein på slutten av 1700-tallet, slik det ble vanlig i Aust-Telemark. Lenger nord ligger tunet på Roe, eller Rui, høyt oppe i en lang, slak li, delt i to med låven i midten.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Nordigard Voltveit / loft» og «Roe – Rui / stabbur»; Norsk Folkemuseum via DigitaltMuseum, «Voltveitloftet»",
+    "utlos": [
+     9.31557,
+     59.46064
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.301618,
+     59.462957
+    ]
+   },
+   "properties": {
+    "id": "t23-46",
+    "navn": "Gvannes gravfelt",
+    "kategori": "kulturminne",
+    "intro": "På morenen ved Gvannes ligger to gravfelt med runde hauger. Den største er rundt 14 meter bred og halvannen meter høy, og tydelig i terrenget. Det går sjakter inn i den, trolig fra folk som lette etter skatter. Morenen er en rygg av stein og grus som isen la igjen da den smeltet for rundt 10 000 år siden, og slike tørre rygger var gode steder både for veier og for graver.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Gvannes» (gravfelt)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.30407,
+     59.474433
+    ]
+   },
+   "properties": {
+    "id": "t23-47",
+    "navn": "Kongshem – kongens heim?",
+    "kategori": "sagn",
+    "intro": "Ved Kongshem ligger en rund gravhaug, lagt oppå en naturlig forhøyning i terrenget så den ser større ut. Navnet Kongshem kan bety kongens heim. Noen kilde som sier at en konge har bodd her, kjenner vi ikke. Slike navn kan komme fra en sagnkonge, fra gårder som har vært krongods, eller fra et økenavn. Men haugen på høyden viser at noen ville bli sett og husket.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Kongshem»",
+    "utlos": [
+     9.29901,
+     59.47268
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      9.288765,
      59.480269
     ]
@@ -46486,6 +46849,122 @@
      59.48402
     ],
     "lyd": "lyd/t23-29.mp3"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.287555,
+     59.520746
+    ]
+   },
+   "properties": {
+    "id": "t23-48",
+    "navn": "Gvitskin og Simones",
+    "kategori": "kulturminne",
+    "intro": "På strekningen inn mot Heddal ligger det flere gravminner. Ved Gvitskin ligger en gravrøys av store stein, og på Simones nedre et gravfelt med runde hauger på et platå ved foten av en knaus. Langs hele vestsida av Heddalsvatnet ligger gravene tett. Vannet var hovedveien, og gårdene og gravene lå der folk ferdes.",
+    "kilde": "Riksantikvaren, Kulturminnesøk, «Gvitskin» og «Simones nedre»",
+    "utlos": [
+     9.28175,
+     59.51819
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.17718,
+     59.58352
+    ]
+   },
+   "properties": {
+    "id": "t23-51",
+    "navn": "Tidsmaskin: Lensmannen og kapteinen",
+    "kategori": "tidsmaskin",
+    "intro": "Still tida tilbake til 1720. Soldater ligger innkvartert på gårdene i Heddal, og lensmann Ole Hovdejord og kaptein Elias Nægler blir bitre fiender. Du får to scener, og du får høre begge sider: kapteinens klage og lensmannens forsvar. Til slutt hører du hva dommerne mente. De ga ingen av dem helt rett.",
+    "kilde": "Niels Friis: «Blade af Officers-Slægten Næglers Historie», Personalhistorisk Tidsskrift 1942, s. 157–179 (bygger på kommisjonens papirer); Telen 9.5.1983, «Tinnemannen – den berømte og beryktede lensmann (4)»; O. H. Holta: Hitterdalsboken (1926), s. 214; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 291–292; Store norske leksikon, «Olav Olavsson Hovdejord»; Norsk Folkemuseum, «Protese» (NF.1915-1212)",
+    "utlos": [
+     9.22448,
+     59.54867
+    ],
+    "meny": [
+     {
+      "tittel": "⏳ Natta på Tubås, september 1720",
+      "tekst": "Det er september 1720. På Tubås har amtmannen innkvartert en korporal fra Næglers kompani. Bonden vil ikke ha ham. Løytnant Klein kommer for å mekle, men det ender med at han slår bonden med stokken. Natta etter banker det på døra. Lensmann Ole Hovdejord står der med fire bønder, bevæpnet med sabler og stokker. De går rett inn i kammerset der to underoffiserer sover. «Opp, karer!» Etterpå har de to soldatene til sammen 13 sår. Dagen etter vil kapteinen arrestere lensmannen. Da sender lensmannen ut budstikka. Bøndene samler seg med våpen og marsjerer til kapteinens gård. Kapteinen har bare seks mann. Han lover det bøndene krever. På vei hjem skyter bøndene i lufta, til hån."
+     },
+     {
+      "tittel": "⏳ Kapteinens stue, 6. august 1722",
+      "tekst": "To år har gått. 6. august 1722 får lensmannen bud fra løytnant Hegermann. Kapteinen vil snakke om et pantebrev. Lensmannen kommer alene og uten våpen. Kapteinen står i nattøy. Det tar ikke lang tid før ordene blir harde. Ifølge kapteinen skjeller lensmannen ham ut og trekker kniv. Kapteinen griper to pistoler og skyter to skudd med løst krutt rett i ansiktet hans. Lensmannen er svart av krutt og tror han er blind. Da kommer Hegermann inn og hugger med sabelen. Lensmannen forklarte senere at han fikk 13 hogg i hodet og armene, og at det fjortende tok den venstre hånda. Hånda falt på gulvet."
+     },
+     {
+      "tittel": "Kapteinens side",
+      "tekst": "Slik så kaptein Nægler og offiserene det. Kongen var i krig, og soldatene skulle bo på gårdene etter ordre fra amtmannen. Da lensmannen, som skulle holde lov og orden, overfalt sovende soldater, var det opprør. Den ene av dem, Schuman, skal ha ligget syk i over halvannet år. Lensmannen sendte ut budstikka uten lov fra øvrigheten, og det var forbudt etter forordningene fra 1690 og 1707. Han truet med å samle bøndene igjen innen et døgn. Og i stua i 1722, sa kapteinen, var det lensmannen som skjelte ut og trakk kniv først. Hegermann sa han hogg for å verge kapteinen."
+     },
+     {
+      "tittel": "Lensmannens side",
+      "tekst": "Slik så lensmannen og bøndene det. Innkvarteringen var en tung byrde, og Tubås-bonden mente han allerede hadde betalt innkvarteringsskatten. Lensmannen sa han hadde fått melding om at soldatene for fram mot folka på gården, og det var løytnanten som først slo bonden med stokken. Som lensmann mente han det var hans plikt å verne bygdefolket. I 1722 kom han ubevæpnet, på kapteinens egen invitasjon. Han ble skutt i ansiktet og hogd ned av to offiserer, og han sa at løytnanten hogg på kapteinens ordre. I bygda ble han husket som bondehøvdingen som sto opp mot offiserene."
+     },
+     {
+      "tittel": "Dommen: begge ble dømt",
+      "tekst": "Kongen satte ned en kommisjon i oktober 1722. Dommerne ga ingen av dem helt rett. Lensmannen måtte betale store bøter og erstatning for overfallet på Tubås. For budstikka og marsjen mot kapteinens gård fikk han tre års tvangsarbeid på Bremerholm i København. Kona hans, som innrømmet at hun hadde sendt budstikka, fikk en stor bot. Kapteinen slapp straff for det som skjedde i 1720. For skuddene i 1722 fant dommerne ingen sikre bevis, men sterke tegn på at han hadde lokket lensmannen dit for å hevne seg. Han måtte betale fire måneders lønn og sitte to måneder i arrest. Hegermann ble avskjediget, fordi lensmannen var ubevæpnet. Løytnant Klein ble straffet for å ha arrestert kvinner og barn uten ordre, og to soldater måtte løpe spissrot."
+     },
+     {
+      "tittel": "Reisen til kongen – og sagnet",
+      "tekst": "Lensmannen godtok ikke dommen. Han reiste selv til København i 1723 og skrev brev på brev til slottet. Ifølge Telen fikk han kongens nåde 25. juni 1723. 6. september samme år ble kaptein Nægler flyttet til et regiment i Smålenene, og saken med lensmannen ble oppgitt som grunnen. Nægler gjorde karriere og endte som oberstløytnant. Det fortelles at kong Frederik 4. kalte lensmannen «blodhund», og at han svarte med å vise armstumpen. Men det er en anekdote uten sikker kilde. Sagnet i bygda forteller at kapteinen hogg av hånda på ekserserplassen her på Ryen, kastet den etter ham og ropte: «Der har du labben din!» Lensmannen skal ha stukket armstumpen inn i essa i ei smie for å stanse blodet. Etterpå fikk han seg ei hånd av sølv til fest og ei av jern til hverdags. Jernhånda ligger i dag på Norsk Folkemuseum."
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.2786,
+     59.559
+    ]
+   },
+   "properties": {
+    "id": "t23-50",
+    "navn": "Røverhistorie: Tinnemannen",
+    "kategori": "rover",
+    "intro": "Var Tinnemannen en helt eller en skurk? Bygda har fortalt begge deler. Han sto opp for bøndene mot offiserene og ble benådet av kongen. Men sagnene sier også at han ryddet folk av veien for å få gårder. Nordbø skrev at han verken var så edel som noen trodde, eller den skurken andre gjorde ham til. Han var en djerv bondehøvding som gikk først i striden.",
+    "kilde": "O. H. Holta: Hitterdalsboken (1926), s. 214; Halvor Nordbø: Ættesogor frå Telemark (1928), s. 290–291, 331–334",
+    "utlos": [
+     9.21347,
+     59.55167
+    ],
+    "meny": [
+     {
+      "tittel": "Skurken i sagnene",
+      "tekst": "Presten Glückstad skrev på 1800-tallet at Tinnemannen hadde fått to mennesker drept. Svigerfaren på Tinne, og odelsmannen til Hustveit, slik at sønnen Eiliv kunne få gården. Ingen av drapene finnes i rettsprotokollene. Nordbø påpekte også at Tinnemannen eide Hustveit på odel selv, og ikke trengte å drepe noen for den. Men han hadde hatt flere slagsmålssaker, og ble selv stevnet for å ha skamslått en mann i en kjeller på Sem. En gammel mann fortalte Holtas bestemor at Tinnemannen en gang grep ham som gutt og sa: «Folk sier eg drap farbror din, og det kan så vera.»"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.20373,
+     59.55076
+    ]
+   },
+   "properties": {
+    "id": "t23-49",
+    "navn": "Kjent tre: Tveitan-eika",
+    "kategori": "tre",
+    "intro": "På Nord-Tveitan står Tveitan-eika, med gardstuna på Yli og Kleppen i bakgrunnen. Eika har trolig stått der siden vikingtida. Til treet knytter det seg gamle sagn om offer og tro. Folket på garden trodde at haugebonden, de underjordiske, holdt til ved eika. Han ble dyrket og ofret til, slik at garden skulle ha lykke og hell. Ikke minst til jul skulle haugebonden ha grauten sin. Et fotografi fra rundt 1905 viser fem personer stilt opp rundt den svære stammen.",
+    "kilde": "Norsk Industriarbeidermuseum / Heddal og Notodden museumslag via DigitaltMuseum, «Tveitaneika» (foto Thor Tveitan, 1900–1912)",
+    "utlos": [
+     9.20925,
+     59.55361
+    ]
    }
   },
   {
