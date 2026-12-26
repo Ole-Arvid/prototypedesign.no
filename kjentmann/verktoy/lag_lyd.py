@@ -184,17 +184,23 @@ def main():
     # Gjenbruk: finnes det alt et klipp med nøyaktig samme stemme + tekst (f.eks. en kort
     # variant av en tur som deler poster med den lange), kopieres fila i stedet for å betale på nytt.
     fra_hash = {h: f for f, h in hasher.items() if (mappe / f).exists()}
-    rest = []
+    rest, kopier = [], []
     for n, fn, t in nye:
         h = hashlib.sha1((stemmenavn + t).encode()).hexdigest()
         if not a.sjekk and h in fra_hash and fra_hash[h] != fn:
-            (mappe / fn).parent.mkdir(parents=True, exist_ok=True)
-            (mappe / fn).write_bytes((mappe / fra_hash[h]).read_bytes())
-            hasher[fn] = h
-            print(f"Gjenbrukt {fra_hash[h]} → {fn}")
+            kopier.append((fn, fra_hash[h], h))
         else:
             rest.append((n, fn, t))
-    if len(rest) != len(nye):
+    # Les alle kildene før noe skrives. Når et menyvalg settes inn eller flyttes, er kilden til én kopi
+    # selv målet for en annen. Før ble kilden lest etter at den var skrevet over, og flere menyvalg
+    # fikk samme klipp (funnet av master 26.12.2026 i tur 2, 6 og 13).
+    innhold = {k: (mappe / k).read_bytes() for _, k, _ in kopier}
+    for fn, k, h in kopier:
+        (mappe / fn).parent.mkdir(parents=True, exist_ok=True)
+        (mappe / fn).write_bytes(innhold[k])
+        hasher[fn] = h
+        print(f"Gjenbrukt {k} → {fn}")
+    if kopier:
         hfil.write_text(json.dumps(hasher, indent=1))
     nye = rest
     tegn = sum(len(t) for _, _, t in nye)
