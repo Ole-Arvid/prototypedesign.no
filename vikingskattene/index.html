@@ -38,6 +38,12 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:1px solid var(--d
 .skriv{display:flex;gap:8px;margin-bottom:18px}
 .skriv input{flex:1}
 .skriv button{width:auto;margin:0;padding:12px 16px}
+.bilde{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin:0 0 12px;background:var(--torv2)}
+.kanha{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}.kanha figure{margin:0}.kanha video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--torv2)}.kanha figure.pa video{outline:2px solid var(--gull)}.kanha img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--torv2)}.kanha figcaption{font-size:.78rem;opacity:.8;margin-top:4px}
+#kart{height:56vh;min-height:300px;border-radius:4px;margin:0 0 10px;background:var(--torv2)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;font-size:.85rem}.leg label{display:flex;align-items:center;gap:5px}.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid #0008}
+.lagvalg{display:flex;gap:6px;margin:0 0 8px}.lagvalg button{flex:1;margin:0;padding:8px 6px;font-size:.85rem}.lagvalg button.pa{border-color:var(--gull);color:var(--gull)}
+.leaflet-popup-content{font:14px/1.4 system-ui,sans-serif;color:#222}.leaflet-popup-content a{color:#7a5200}
 .kort{border:1px solid var(--linje);border-left:4px solid var(--dus);background:var(--torv2);border-radius:4px;padding:14px;margin:0 0 14px}
 .kort.D{border-left-color:var(--d)}.kort.T{border-left-color:var(--t)}.kort.S{border-left-color:var(--s)}
 .kort p{font-size:16px;margin:0 0 6px}
@@ -107,15 +113,19 @@ mynt:{tittel:'Sølvet fra Stjørdal',under:'Scenario B · Baklengs-reisen',kort:
  intro:['Fire dager før jul i 2021 piper en metallsøker på et jorde i Stjørdal. I molda ligger 46 små sølvbiter.','Du følger én av dem bakover i tid, stopp for stopp, til stedet der den ble til.'],
  rekke:['detektor','eier','elv','mynt'],
  V:{detektor:{n:'Detektorføreren',tid:'Kongshaug i Stjørdal, 2021',ag:'agent_8101maqnyhvpefa8mr91ga6jewfc',
+   bilde:'1798243876129-1',film:'c20400cb-c70a-4c19-96e9-b4bfa340695c/video-replicate-pvideo-2-pro-1798245514108-0',
    scene:'Frost i åkeren, lavt desemberlys. En skikkelse går sakte over jordet med metallsøkeren foran seg. Et pip. Skikkelsen kneler, børster bort jord med votten og holder opp en sølvbit på størrelse med en negl.',
    intro:'«Først to små ringer,» sier detektorføreren. «Så pep det igjen. Og igjen.»'},
   eier:{n:'Eieren',tid:'Stjørdal, rundt år 900',ag:'agent_5101maqnyk1tfkstnprv0dk7kc3h',
+   bilde:'1798243873776-2',film:'47307466-b658-4932-b8d3-3de2b12db148/video-replicate-pvideo-2-pro-1798244377621-0',
    scene:'Samme høyde, elleve hundre år tidligere. Skumring. Nede ved elva brenner bål på handelsplassen. En skikkelse med ryggen til teller sølvbiter fra en skinnpung, ser seg over skulderen og kneler i gresset.',
    intro:'«Du vil vite hvem jeg er,» sier eieren uten å snu seg. «Tell sølvet, så får du gjette.»'},
   elv:{n:'Elvehandleren',tid:'En markedsplass ved en elv langt øst, 800-tallet',ag:'agent_9701maqnymk5e7fr32h6d993tzbc',
+   bilde:'1798243875622-3',film:'c20400cb-c70a-4c19-96e9-b4bfa340695c/video-replicate-pvideo-2-pro-1798245525633-2',
    scene:'En bred, brun elv. Båter trukket opp på sanda, bunter med pelsverk, folk som snakker mange språk. En hånd legger en hel sølvmynt i en liten skålvekt. En kniv deler den i to.',
    intro:'Handleren holder vekta opp mot lyset. «Jeg stoler ikke på mynter. Jeg stoler på denne.»'},
   mynt:{n:'Myntmesteren',tid:'Et myntverksted i kalifatet, rundt år 800',ag:'agent_6501maqnynkyftca0y75r7h2mhqw',
+   bilde:'1798243874315-4',film:'c20400cb-c70a-4c19-96e9-b4bfa340695c/video-replicate-pvideo-2-pro-1798245513594-3',
    scene:'Et varmt verksted. Hammerslag i takt. En blank sølvskive legges mellom to stempler, hammeren faller, og en ny mynt med tett skrift på begge sider ruller ut på bordet. Hvilken by dette er, vet ingen.',
    intro:'Myntmesteren ser på den oppklipte biten i hånda di. «Hva har dere gjort med arbeidet mitt?»'}},
  SPOR:[
@@ -136,6 +146,9 @@ mynt:{tittel:'Sølvet fra Stjørdal',under:'Scenario B · Baklengs-reisen',kort:
   eier:['Tell selv.','Det jeg legger fra meg, legger jeg fra meg.','Kanskje.'],
   elv:['Vekta lyver ikke.','Pris er noe en blir enige om.','Jeg kjenner bare den veien jeg selv har rodd.'],
   mynt:['En mynt skal være hel.','Jeg vet ingenting om landene i nord.','Godt sølv, det kan jeg love.']},
+ kart:{fil:'stjordal-funn.json',knapp:'Kart: kjente funn rundt Kongshaug',tittel:'Rundt Kongshaug',under:'Kulturminner og funn innen 4 km',ring:500,
+  ringtekst:'Ringen er 500 m rundt gravhaugen Kongshaugen. Sølvet ble funnet på Kongshaugplatået i 2021. Det nøyaktige funnstedet vises ikke.'},
+ kanha:[['1798243873737-5','Gjemt og aldri hentet','c20400cb-c70a-4c19-96e9-b4bfa340695c/video-replicate-pvideo-2-pro-1798245524148-4'],['1798243872299-6','Gave til gudene','c20400cb-c70a-4c19-96e9-b4bfa340695c/video-replicate-pvideo-2-pro-1798245530422-5'],['1798243873837-7','Mistet','c20400cb-c70a-4c19-96e9-b4bfa340695c/video-replicate-pvideo-2-pro-1798245534599-6']],
  q1:['Hvorfor ble sølvet liggende?',[['gjemt','Det ble gjemt og aldri hentet'],['offer','Det var en gave til gudene'],['mistet','Det ble mistet'],['vetikke','Det går ikke an å vite']],
   {gjemt:'Du valgte gjemmested. Det er én av mulighetene arkeologen nevner.',offer:'Du valgte offer. Det er én av mulighetene arkeologen nevner.',mistet:'Du valgte at det ble mistet. Det er ikke blant mulighetene arkeologen nevner, men det kan ikke utelukkes.',vetikke:'Du valgte at det ikke går an å vite. Arkeologen sier det samme: «Vi vet ikke.»'}],
  q2:['Hvem var eieren?',[['handel','En som levde av handel'],['smed','En sølvsmed'],['kriger','En kriger med bytte'],['vetikke','Det går ikke an å vite']],
@@ -157,32 +170,60 @@ function stat(){const s=$('#stat');if(!S||S.skjerm==='start'){s.hidden=true;retu
  s.innerHTML='<span>Spor '+S.funnet.length+'/'+SPOR.length+'</span><span class="maler" role="img" aria-label="'+sortert()+' av '+SPOR.length+' spor sortert"><i style="width:'+sortert()/SPOR.length*100+'%"></i></span><span>Sortert '+sortert()+'</span>'}
 function vis(h){m.innerHTML=h;stat();lagre();window.scrollTo(0,0)}
 
+const FILM='https://cdn.aituber.app/';
+function film(f,b,kl,ekstra){return '<video class="'+kl+'" muted loop playsinline '+ekstra+' poster="'+BILDE+b+'.jpg" src="'+FILM+f+'.mp4" onerror="const i=new Image();i.className=this.className;i.alt=\'\';i.src=this.poster;this.replaceWith(i)"></video>'}
+const BILDE='https://cdn.aituber.app/cdn-cgi/image/width=960,quality=75/d1a0ad35-d577-40c6-a59b-2ae40ef67681/image-fal-';
 function meny(){slutt_samtale();ALLE.aktiv=null;S=null;
  vis('<h2>Vikingskattene</h2><p class="sub">Pilot · to måter å spille på</p>'+
  '<p>Ekte funn fra vikingtiden. Du møter vitner fra flere tider og avgjør hva som er <b>dokumentert</b>, hva <b>forskerne tror</b>, og hva som er <b>sagn</b>.</p>'+
  Object.keys(SC).map(id=>'<button data-sc="'+id+'">'+SC[id].tittel+'<small>'+SC[id].under+' · '+SC[id].kort+'</small></button>').join('')+
- '<p class="note">Vitnene er oppdiktede AI-figurer. Det du skriver til dem, sendes til en AI-tjeneste (ElevenLabs) for å lage svaret. Skriv ikke noe privat. Påstandene og fasiten er skrevet for hånd, med kilder. Der det står «Film», kommer det film senere.</p>');
+ '<p class="note">Vitnene er oppdiktede AI-figurer. Det du skriver til dem, sendes til en AI-tjeneste (ElevenLabs) for å lage svaret. Skriv ikke noe privat. Påstandene og fasiten er skrevet for hånd, med kilder. Bildene og filmene er laget med AI og viser hvordan det kan ha sett ut, ikke hvordan det var.</p>');
  m.onclick=ev=>{const b=ev.target.closest('button[data-sc]');if(b){m.onclick=null;velg(b.dataset.sc);ga()}}}
 function ga(){({start,oversikt,vitne,sorter,teori,resultat}[S.skjerm]||start)()}
 
 function start(){S.skjerm='start';vis('<h2>'+C.tittel+'</h2><p class="sub">'+C.under+'</p>'+C.intro.map(x=>'<p>'+x+'</p>').join('')+
  '<p><b>Oppdraget:</b> '+(C.lineer?'Følg sølvet bakover gjennom fire stopp. På hvert stopp møter du ett vitne.':'Snakk med fem vitner fra fem tider.')+' De påstår '+SPOR.length+' ting. Du sorterer dem.</p>'+
- '<button class="hoved" id="go">Begynn</button><button class="stille" id="meny">Bytt scenario</button>');
+ '<button class="hoved" id="go">Begynn</button>'+(C.kart?'<button id="kartknapp">'+C.kart.knapp+'</button>':'')+'<button class="stille" id="meny">Bytt scenario</button>');
+ if(C.kart)$('#kartknapp').onclick=()=>kart(start);
  $('#go').onclick=()=>{if(C.lineer){S.hvem=REKKE[S.steg];vitne()}else oversikt()};$('#meny').onclick=meny}
 
+const GR={metall:['Funn av metall','#dfe4ea'],fredet:['Fredet kulturminne','#d9a441'],funn:['Andre løsfunn','#7fb3a6'],annet:['Annet','#a08f7a']};
+let LF=null;
+function lastLeaflet(){return LF=LF||new Promise((ok,feil)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='/kjentmann/lib/leaflet.css';document.head.appendChild(l);
+ const j=document.createElement('script');j.src='/kjentmann/lib/leaflet.js';j.onload=ok;j.onerror=()=>{LF=null;feil()};document.head.appendChild(j)})}
+function kart(tilbake){slutt_samtale();const K=C.kart;
+ vis('<h2>'+K.tittel+'</h2><p class="sub">'+K.under+'</p><div class="lagvalg" id="lag"><button data-l="topo" class="pa">Kart</button><button data-l="lidar">Terreng</button><button data-l="amt">Gammelt kart</button></div>'+
+ '<div id="kart"></div><div class="leg" id="leg"></div><p id="karttekst">Henter kartet …</p><p class="note">'+K.ringtekst+'</p><p class="note" id="kartkilde"></p><button class="stille" id="tilbake">Tilbake</button>');
+ let kartet=null;$('#tilbake').onclick=()=>{if(kartet)kartet.remove();tilbake()};
+ Promise.all([lastLeaflet(),fetch(K.fil).then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([_,d])=>{if(!$('#kart'))return;
+  const L=window.L,kt=L.map('kart',{zoomControl:true,attributionControl:true}).setView(d.senter,14);kartet=kt;
+  const BG={topo:()=>L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png',{maxZoom:18,attribution:'© Kartverket'}),
+   lidar:()=>L.tileLayer.wms('https://wms.geonorge.no/skwms1/wms.hoyde-dtm-lokal-hoyde-graatone',{layers:'DTM_lokalhoyde_graatone',format:'image/png',maxZoom:18,attribution:'Høydedata © Kartverket'}),
+   amt:()=>L.tileLayer.wms('https://wms.geonorge.no/skwms1/wms.historiskekart',{layers:'amt1',format:'image/png',maxZoom:18,attribution:'Amtskart © Kartverket'})};
+  let bg=BG.topo().addTo(kt);$('#lag').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;kt.removeLayer(bg);bg=BG[b.dataset.l]().addTo(kt);bg.bringToBack();document.querySelectorAll('#lag button').forEach(x=>x.classList.toggle('pa',x===b))};
+  L.circle(d.senter,{radius:K.ring,color:'#d9a441',weight:2,dashArray:'6 6',fillOpacity:.06,interactive:false}).addTo(kt);
+  const lag={},ant={};d.p.forEach(x=>{const g=GR[x[2]]?x[2]:'annet';ant[g]=(ant[g]||0)+1;lag[g]=lag[g]||L.layerGroup().addTo(kt);
+   L.circleMarker([x[0],x[1]],{radius:g==='fredet'?7:5,color:'#1a1510',weight:1,fillColor:GR[g][1],fillOpacity:.95}).bindPopup('<b>'+esc(x[4]||x[3])+'</b><br>'+esc(x[3])+(x[5]?'<br>'+esc(x[5]):'')+'<br><a target="_blank" rel="noopener" href="https://kulturminnesok.no/ra/lokalitet/'+esc(x[6])+'">Kulturminnesøk</a>',{maxWidth:240}).addTo(lag[g])});
+  $('#leg').innerHTML=Object.keys(GR).filter(g=>ant[g]).map(g=>'<label><input type="checkbox" data-g="'+g+'" checked><i style="background:'+GR[g][1]+'"></i>'+GR[g][0]+' ('+ant[g]+')</label>').join('');
+  $('#leg').onchange=ev=>{const g=ev.target.dataset.g;if(ev.target.checked)lag[g].addTo(kt);else kt.removeLayer(lag[g])};
+  $('#karttekst').textContent=d.p.length+' registrerte kulturminner og funn ligger innen 4 km. '+(ant.metall||0)+' av dem er funn av metall, de fleste gjort med metallsøker. Trykk på et punkt for å lese om det.';
+  $('#kartkilde').textContent='Kilde: '+d.kilde+' Kart: Kartverket.';setTimeout(()=>kt.invalidateSize(),50)
+ }).catch(()=>{if($('#karttekst'))$('#karttekst').textContent='Kartet kunne ikke hentes nå. Prøv igjen når du har nett.'})}
 function oversikt(){S.skjerm='oversikt';S.hvem=null;
  const alt=S.funnet.length===SPOR.length,klar=alt&&sortert()===SPOR.length;
  vis('<h2>'+(C.lineer?'Reisen':'Vitnene')+'</h2><p class="sub">'+(C.lineer?'Fra jordet og bakover':'Fem tider, én skatt')+'</p>'+
  REKKE.map((k,i)=>{const v=V[k],n=sporAv(k),har=n.filter(s=>S.funnet.includes(s.id)).length,last=C.lineer&&i>S.steg;
   return '<button data-v="'+k+'"'+(last?' disabled':'')+'>'+(C.lineer?(i+1)+'. ':'')+v.n+'<small>'+v.tid+(last?' · ikke nådd ennå':n.length?' · '+har+' av '+n.length+' påstander hørt':' · hjelper deg å tenke')+'</small></button>'}).join('')+
+ (C.kart?'<button id="kartknapp">'+C.kart.knapp+'</button>':'')+
  '<button class="'+(S.funnet.length?'hoved':'stille')+'" id="sorter"'+(S.funnet.length?'':' disabled')+'>Sorter sporene<small>'+sortert()+' av '+S.funnet.length+' funne spor er sortert</small></button>'+
  (klar?'<button class="hoved" id="fram">Legg fram forklaringen</button>':'<p class="note">'+(alt?'Sorter alle sporene for å legge fram forklaringen.':'Hør alle '+SPOR.length+' påstandene og sorter dem. Da kan du legge fram forklaringen.')+'</p>')+
  '<button class="stille" id="meny">Bytt scenario</button>');
  m.onclick=ev=>{const b=ev.target.closest('button[data-v]');if(b&&!b.disabled){m.onclick=null;S.hvem=b.dataset.v;vitne()}};
+ if(C.kart)$('#kartknapp').onclick=()=>{m.onclick=null;kart(oversikt)};
  $('#sorter').onclick=()=>{m.onclick=null;sorter()};$('#meny').onclick=()=>{m.onclick=null;meny()};const f=$('#fram');if(f)f.onclick=()=>{m.onclick=null;teori()}}
 
 function vitne(){S.skjerm='vitne';const k=S.hvem,v=V[k],i=REKKE.indexOf(k);
- if(v.scene&&!S.sett[k]){return vis('<p class="sub">Film · stopp '+(i+1)+' av '+REKKE.length+'</p><h2>'+v.tid+'</h2><div class="kort"><p>'+v.scene+'</p></div><button class="hoved" id="go">Møt '+v.n.toLowerCase()+'</button>'),void($('#go').onclick=()=>{S.sett[k]=1;vitne()})}
+ if(v.scene&&!S.sett[k]){return vis('<p class="sub">'+(v.film||!v.bilde?'Film':'Bilde')+' · stopp '+(i+1)+' av '+REKKE.length+'</p><h2>'+v.tid+'</h2>'+(v.film?film(v.film,v.bilde,'bilde','autoplay preload="auto"'):v.bilde?'<img class="bilde" alt="" src="'+BILDE+v.bilde+'.jpg">':'')+'<div class="kort"><p>'+v.scene+'</p></div><button class="hoved" id="go">Møt '+v.n.toLowerCase()+'</button>'),void($('#go').onclick=()=>{S.sett[k]=1;vitne()})}
  const igjen=sporAv(k).filter(s=>!S.funnet.includes(s.id));
  const c=(S.chat[k]||[]).slice(-12).map(x=>'<div class="'+x.r+'">'+esc(x.t)+'</div>').join('');
  const neste=C.lineer&&!igjen.length&&i===S.steg&&i<REKKE.length-1;
@@ -210,9 +251,9 @@ function sorter(){S.skjerm='sorter';
 
 function teori(){S.skjerm='teori';S.hvorfor=S.hvorfra='';
  const v=(navn,liste)=>'<div class="bunker" style="grid-template-columns:1fr;margin-bottom:16px" id="'+navn+'">'+liste.map(x=>'<button data-k="'+x[0]+'" style="text-align:left;padding:12px 14px">'+x[1]+'</button>').join('')+'</div>';
- vis('<h2>Forklaringen din</h2><p class="sub">To spørsmål ingen har fasit på</p><p>'+C.q1[0]+'</p>'+v('q1',C.q1[1])+'<p>'+C.q2[0]+'</p>'+v('q2',C.q2[1])+'<button class="hoved" id="go" disabled>Legg fram</button>');
+ vis('<h2>Forklaringen din</h2><p class="sub">To spørsmål ingen har fasit på</p><p>'+C.q1[0]+'</p>'+(C.kanha?'<p class="sub">Slik kan det ha skjedd · tre muligheter, ingen er fasit. Trykk på et bilde for å se filmen.</p><div class="kanha" id="kanha">'+C.kanha.map(x=>'<figure>'+(x[2]?film(x[2],x[0],'','preload="none"'):'<img alt="" loading="lazy" src="'+BILDE+x[0]+'.jpg">')+'<figcaption>'+x[1]+'</figcaption></figure>').join('')+'</div>':'')+v('q1',C.q1[1])+'<p>'+C.q2[0]+'</p>'+v('q2',C.q2[1])+'<button class="hoved" id="go" disabled>Legg fram</button>');
  const valg=(id,felt)=>$('#'+id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S[felt]=b.dataset.k;document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('pa',x===b));$('#go').disabled=!(S.hvorfor&&S.hvorfra)};
- valg('q1','hvorfor');valg('q2','hvorfra');$('#go').onclick=resultat}
+ valg('q1','hvorfor');valg('q2','hvorfra');const kh=$('#kanha');if(kh)kh.onclick=ev=>{const f=ev.target.closest('figure');if(!f)return;kh.querySelectorAll('figure').forEach(x=>{const v=x.querySelector('video');if(!v)return;if(x===f&&v.paused){v.play().catch(()=>{});x.classList.add('pa')}else{v.pause();x.classList.remove('pa')}})};$('#go').onclick=resultat}
 
 function resultat(){S.skjerm='resultat';slutt_samtale();
  const rett=SPOR.filter(s=>S.bunke[s.id]===s.k).length,n=SPOR.length;
