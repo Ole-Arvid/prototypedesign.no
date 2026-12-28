@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sensortest – prototypedesign.no</title>
+<script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+<script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px 14px 40px;background:#10151c;color:#eef2f6;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1{margin:0 0 4px;font-size:26px}
+.lead{margin:0 0 14px;color:#b8c4d0;font-size:15px}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:16px 18px;width:100%;background:#d6e36b;color:#161a10;font-size:20px}
+button:disabled{opacity:.55}
+button.sek{background:#2a3644;color:#eef2f6;font-size:17px;margin-top:10px}
+#status{min-height:54px;margin:12px 0;padding:12px;border-radius:12px;background:#1b2531;font-size:18px;font-weight:600}
+#ramme{margin:12px 0;padding:12px;border-radius:12px;background:#1b2531;font-size:17px}
+#ramme b{font-size:20px}
+.ruter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.rute{border-radius:14px;padding:12px 10px;background:#232d3a;text-align:center}
+.rute .navn{font-size:15px;color:#b8c4d0}
+.rute .svar{font-size:24px;font-weight:800;margin-top:2px}
+.rute .det{font-size:13px;color:#cfd8e2;margin-top:4px;word-break:break-word}
+.ja{background:#17472b}.nei{background:#5a1d1d}.usikker{background:#5a4a14}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+td{padding:6px 4px;border-top:1px solid #2a3644;vertical-align:top;word-break:break-word}
+td:first-child{color:#b8c4d0;width:38%}
+#vid{display:none;width:120px;border-radius:8px;margin:6px 0}
+#snap{display:none;border-radius:8px;margin:6px 0}
+textarea{width:100%;height:170px;margin-top:10px;border-radius:10px;border:1px solid #2a3644;background:#0b0f14;color:#cfd8e2;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:8px}
+.fine{color:#9fb0c0;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Sensortest</h1>
+<p class="lead">Tester om kompass, kamera, mikrofon og GPS virker her. Testen spør om lov til kamera, mikrofon og posisjon. Ingenting lagres eller sendes.</p>
+
+<button id="start">▶ Start testen</button>
+<div id="status">Trykk «Start testen». Det tar under ett minutt.</div>
+
+<div id="ramme"></div>
+
+<div class="ruter" id="ruter">
+  <div class="rute" id="r-kompass"><div class="navn">Kompass</div><div class="svar">–</div><div class="det"></div></div>
+  <div class="rute" id="r-kamera"><div class="navn">Kamera</div><div class="svar">–</div><div class="det"></div></div>
+  <div class="rute" id="r-mikrofon"><div class="navn">Mikrofon</div><div class="svar">–</div><div class="det"></div></div>
+  <div class="rute" id="r-gps"><div class="navn">GPS</div><div class="svar">–</div><div class="det"></div></div>
+</div>
+
+<video id="vid" playsinline muted></video>
+<canvas id="snap" width="160" height="120"></canvas>
+
+<table id="tab"></table>
+
+<textarea id="kode" readonly aria-label="Resultat som tekst"></textarea>
+<button class="sek" id="kopier">Kopier resultatet</button>
+<button class="sek" id="igjen">Test på nytt</button>
+<p class="fine">Ta et skjermbilde av rutene over og send det til Claude. <span id="ver"></span></p>
+
+<script>
+'use strict';
+var VERSJON = 'sensortest 1 · 28.12.2026';
+var $ = function (id) { return document.getElementById(id); };
+var sov = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+function medFrist(p, ms, hva) {
+  return Promise.race([p, new Promise(function (_, nei) { setTimeout(function () { nei(new Error('ingen svar etter ' + Math.round(ms / 1000) + ' s' + (hva ? ' (' + hva + ')' : ''))); }, ms); })]);
+}
+var R = { versjon: VERSJON, ferdig: false };
+window.__R = R;
+$('ver').textContent = VERSJON;
+// Uventede feil i siden vises i statusfeltet, så de kommer med på skjermbildet
+window.addEventListener('error', function (e) { R.sidefeil = String(e.message || e); try { $('status').textContent = 'Feil i testsiden: ' + R.sidefeil; } catch (x) {} });
+window.addEventListener('unhandledrejection', function (e) { R.sidefeil = String(e.reason && (e.reason.message || e.reason) || 'ukjent'); });
+
+// ---------- Miljø: kjører siden i en ramme, og hva slipper rammen til? ----------
+function miljo() {
+  var iRamme = false;
+  try { iRamme = window.self !== window.top; } catch (e) { iRamme = true; }
+  var foreldre = [];
+  try { if (location.ancestorOrigins) foreldre = Array.prototype.slice.call(location.ancestorOrigins); } catch (e) {}
+  var henviser = '';
+  try { henviser = document.referrer ? new URL(document.referrer).origin : ''; } catch (e) {}
+  return { iRamme: iRamme, foreldre: foreldre, henviser: henviser, ua: navigator.userAgent || '', sikker: !!window.isSecureContext, adresse: location.origin + location.pathname };
+}
+var FUNKSJONER = ['accelerometer', 'gyroscope', 'magnetometer', 'camera', 'microphone', 'geolocation'];
+var NAVN = { accelerometer: 'akselerometer', gyroscope: 'gyroskop', magnetometer: 'magnetometer', camera: 'kamera', microphone: 'mikrofon', geolocation: 'GPS' };
+function rammeregler() {
+  var pol = document.permissionsPolicy || document.featurePolicy, ut = {};
+  FUNKSJONER.forEach(function (n) { try { ut[n] = pol && pol.allowsFeature ? !!pol.allowsFeature(n) : null; } catch (e) { ut[n] = null; } });
+  return ut;
+}
+function visMiljo() {
+  var m = R.miljo = miljo(), p = R.regler = rammeregler();
+  var hvem = m.foreldre.length ? m.foreldre.join(' → ') : (m.henviser || 'ukjent');
+  var lest = FUNKSJONER.some(function (n) { return p[n] !== null; });
+  var regler = lest ? FUNKSJONER.map(function (n) { return NAVN[n] + ' ' + (p[n] === null ? '?' : p[n] ? 'JA' : 'NEI'); }).join(' · ') : 'kan ikke leses i denne nettleseren';
+  $('ramme').innerHTML = 'Kjører i ramme: <b>' + (m.iRamme ? 'JA' : 'NEI') + '</b>' + (m.iRamme ? '<br>Rammen eies av: <b></b>' : '') + '<br><span class="fine">Tillatt av siden/rammen: ' + regler + '</span>';
+  if (m.iRamme) $('ramme').querySelectorAll('b')[1].textContent = hvem;
+}
+visMiljo();
+
+// ---------- Visning ----------
+function rute(id, ok, tekst, det) {
+  var el = $('r-' + id);
+  el.className = 'rute ' + (ok === true ? 'ja' : ok === false ? 'nei' : 'usikker');
+  el.querySelector('.svar').textContent = tekst;
+  el.querySelector('.det').textContent = det || '';
+}
+function status(t) { $('status').textContent = t; }
+
+// ---------- Kompass og bevegelse ----------
+function lyttKompass(ms) {
+  return new Promise(function (ferdig) {
+    var c = { orientering: 0, absolutt: 0, bevegelse: 0, tomme: 0, retning: null, kilde: '' };
+    function paaO(e) {
+      if (e.alpha == null && e.beta == null && e.gamma == null) { c.tomme++; return; }
+      c.orientering++;
+      if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) { c.retning = e.webkitCompassHeading; c.kilde = 'webkitCompassHeading'; }
+      else if (e.absolute === true && e.alpha != null) { c.retning = (360 - e.alpha) % 360; c.kilde = 'deviceorientation (absolutt)'; }
+    }
+    function paaA(e) {
+      if (e.alpha == null) { c.tomme++; return; }
+      c.absolutt++; c.retning = (360 - e.alpha) % 360; c.kilde = 'deviceorientationabsolute';
+    }
+    function paaM(e) {
+      var a = e.accelerationIncludingGravity;
+      if (a && (a.x != null || a.y != null || a.z != null)) c.bevegelse++;
+    }
+    window.addEventListener('deviceorientation', paaO);
+    window.addEventListener('deviceorientationabsolute', paaA);
+    window.addEventListener('devicemotion', paaM);
+    setTimeout(function () {
+      window.removeEventListener('deviceorientation', paaO);
+      window.removeEventListener('deviceorientationabsolute', paaA);
+      window.removeEventListener('devicemotion', paaM);
+      ferdig(c);
+    }, ms);
+  });
+}
+
+// ---------- Kamera ----------
+async function testKamera() {
+  var md = navigator.mediaDevices;
+  if (!md || !md.getUserMedia) return { ok: false, feil: 'MANGLER', det: 'getUserMedia finnes ikke her' };
+  var strom;
+  try { strom = await medFrist(md.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }), 30000, 'kamera'); }
+  catch (e) { return { ok: false, feil: e.name || 'Error', det: (e.name && e.name !== 'Error' ? e.name + ': ' : '') + (e.message || 'feil') }; }
+  var v = $('vid');
+  try { v.srcObject = strom; v.style.display = 'block'; await medFrist(Promise.resolve(v.play()), 4000); } catch (e) {}
+  var t0 = Date.now();
+  while (!(v.videoWidth > 0) && Date.now() - t0 < 6000) await sov(100);
+  var ok = v.videoWidth > 0, det = ok ? 'bilde ' + v.videoWidth + '×' + v.videoHeight : 'fikk kameraet, men ikke noe bilde';
+  if (ok) {
+    try {
+      var k = $('snap'), h = Math.round(160 * v.videoHeight / v.videoWidth) || 120;
+      k.height = h; k.getContext('2d').drawImage(v, 0, 0, 160, h); k.style.display = 'block';
+    } catch (e) {}
+  }
+  try { strom.getTracks().forEach(function (s) { s.stop(); }); } catch (e) {}
+  v.style.display = 'none'; try { v.srcObject = null; } catch (e) {}
+  return { ok: ok, det: det };
+}
+
+// ---------- Mikrofon ----------
+async function testMikrofon(ac) {
+  var md = navigator.mediaDevices;
+  if (!md || !md.getUserMedia) return { ok: false, feil: 'MANGLER', det: 'getUserMedia finnes ikke her' };
+  var strom;
+  try { strom = await medFrist(md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false }), 30000, 'mikrofon'); }
+  catch (e) { return { ok: false, feil: e.name || 'Error', det: (e.name && e.name !== 'Error' ? e.name + ': ' : '') + (e.message || 'feil') }; }
+  var det = 'fikk mikrofonen (nivå ikke målt)', topp = null;
+  try {
+    if (ac) {
+      if (ac.state === 'suspended') { try { await medFrist(ac.resume(), 2000); } catch (e) {} }
+      var kilde = ac.createMediaStreamSource(strom), an = ac.createAnalyser();
+      an.fftSize = 2048; kilde.connect(an);
+      var buf = new Float32Array(an.fftSize), t0 = Date.now(); topp = 0;
+      while (Date.now() - t0 < 3000) {
+        an.getFloatTimeDomainData(buf);
+        var s = 0; for (var i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        topp = Math.max(topp, Math.sqrt(s / buf.length));
+        await sov(60);
+      }
+      try { kilde.disconnect(); } catch (e) {}
+      det = topp > 0.0005 ? 'hørte lyd, nivå ' + Math.min(100, Math.round(topp * 400)) + ' %' : 'fikk mikrofonen, men hørte ingen lyd';
+    }
+  } catch (e) { det = 'fikk mikrofonen (måling feilet: ' + (e.name || e.message) + ')'; }
+  try { strom.getTracks().forEach(function (s) { s.stop(); }); } catch (e) {}
+  return { ok: true, det: det, topp: topp };
+}
+
+// ---------- GPS ----------
+function hentPos(valg) { return new Promise(function (ja, nei) { navigator.geolocation.getCurrentPosition(ja, nei, valg); }); }
+async function testGps() {
+  if (!('geolocation' in navigator)) return { ok: false, feil: 'MANGLER', det: 'geolocation finnes ikke her' };
+  try {
+    var p = await medFrist(hentPos({ enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }), 40000, 'GPS');
+    return { ok: true, det: 'posisjon funnet, ±' + Math.round(p.coords.accuracy) + ' m' };
+  } catch (e) {
+    if (e.code === 1) return { ok: false, feil: 'PERMISSION_DENIED', det: 'ikke tillatt' + (e.message ? ': ' + e.message : '') };
+    if (e.code !== 2 && e.code !== 3) return { ok: false, feil: 'INGEN_SVAR', det: e.message || 'ingen svar' };
+    try {
+      var g = await medFrist(hentPos({ enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }), 20000, 'GPS');
+      return { ok: true, det: 'grov posisjon, ±' + Math.round(g.coords.accuracy) + ' m' };
+    } catch (e2) {
+      if (e2.code === 1) return { ok: false, feil: 'PERMISSION_DENIED', det: 'ikke tillatt' + (e2.message ? ': ' + e2.message : '') };
+      return { ok: null, feil: e2.code === 3 ? 'TIMEOUT' : e2.code === 2 ? 'POSITION_UNAVAILABLE' : 'INGEN_SVAR', det: 'tillatt, men fikk ingen posisjon. Prøv ute eller ved et vindu.' };
+    }
+  }
+}
+
+// ---------- Pi SDK (svarer bare inne i Pi Browser) ----------
+function lastSkript(src, ms) {
+  return new Promise(function (ferdig) {
+    var s = document.createElement('script'), gjort = false;
+    function slutt(v) { if (!gjort) { gjort = true; ferdig(v); } }
+    s.src = src; s.async = true; s.onload = function () { slutt(true); }; s.onerror = function () { slutt(false); };
+    document.head.appendChild(s); setTimeout(function () { slutt(false); }, ms);
+  });
+}
+async function testPi() {
+  var lastet = await lastSkript('https://sdk.minepi.com/pi-sdk.js', 7000);
+  if (!lastet || !window.Pi) return { svar: false, det: 'Pi SDK ble ikke lastet' };
+  try { window.Pi.init({ version: '2.0' }); } catch (e) { return { svar: false, det: 'Pi.init feilet: ' + (e.message || e) }; }
+  try {
+    var f = await medFrist(Promise.resolve(window.Pi.nativeFeaturesList()), 5000);
+    return { svar: true, funksjoner: f || [], det: 'Pi Browser svarte: ' + (f && f.length ? f.join(', ') : '(tom liste)') };
+  } catch (e) { return { svar: false, det: 'Pi SDK lastet, men Pi Browser svarte ikke' }; }
+}
+async function piTillatelse(navn) {
+  if (!R.pi || !R.pi.svar || !window.Pi || typeof window.Pi.requestPermission !== 'function') return null;
+  try { var v = await medFrist(Promise.resolve(window.Pi.requestPermission(navn)), 20000); return 'svar: ' + JSON.stringify(v); }
+  catch (e) { return 'feil: ' + (e && (e.message || e.name) || e); }
+}
+
+// ---------- Kjør alt ----------
+function tekst() {
+  var m = R.miljo || {}, p = R.regler || {}, k = R.kompass, l = [];
+  function jn(v) { return v === true ? 'JA' : v === false ? 'NEI' : 'USIKKER'; }
+  l.push('SENSORTEST · ' + VERSJON + ' · ' + new Date().toISOString().slice(0, 16));
+  l.push('Adresse: ' + m.adresse);
+  l.push('I ramme: ' + (m.iRamme ? 'JA' : 'NEI') + ' · foreldre: ' + ((m.foreldre || []).join(' > ') || '-') + ' · henviser: ' + (m.henviser || '-'));
+  l.push('Tillatt: ' + FUNKSJONER.map(function (n) { return n + '=' + (p[n] === null || p[n] === undefined ? '?' : p[n] ? '1' : '0'); }).join(' '));
+  if (k) l.push('Kompass: ' + jn(k.ok) + ' · hendelser ' + k.orientering + '/' + k.absolutt + '/' + k.bevegelse + ' (orientering/absolutt/bevegelse), tomme ' + k.tomme + (k.hvorfor ? ' · ' + k.hvorfor : '') + ' · retning ' + (k.retning == null ? '-' : Math.round(k.retning) + '° via ' + k.kilde) + ' · requestPermission: ' + k.iosO + ' / ' + k.iosM);
+  ['kamera', 'mikrofon', 'gps'].forEach(function (n) { var x = R[n]; if (x) l.push(n.charAt(0).toUpperCase() + n.slice(1) + ': ' + jn(x.ok) + ' · ' + x.det + (x.feil ? ' [' + x.feil + ']' : '') + (x.pi ? ' · Pi.requestPermission ' + x.pi : '')); });
+  if (R.pi) l.push('Pi SDK: ' + R.pi.det);
+  l.push('Nettleser: ' + m.ua);
+  return l.join('\n');
+}
+function visTabell() {
+  var k = R.kompass || {}, rader = [];
+  if (R.kompass) {
+    rader.push(['Kompasshendelser', k.orientering + ' orientering · ' + k.absolutt + ' absolutt · ' + k.bevegelse + ' bevegelse']);
+    rader.push(['Retning', k.retning == null ? 'ingen' : Math.round(k.retning) + '° (' + k.kilde + ')']);
+    if (k.iosO !== 'trengs ikke' || k.iosM !== 'trengs ikke') rader.push(['Spurt om lov', 'orientering: ' + k.iosO + ' · bevegelse: ' + k.iosM]);
+  }
+  if (R.pi) rader.push(['Pi SDK', R.pi.det]);
+  rader.push(['Nettleser', (R.miljo.ua || '').slice(-110)]);
+  var t = $('tab'); t.textContent = '';
+  rader.forEach(function (r) { var tr = t.insertRow(); tr.insertCell().textContent = r[0]; tr.insertCell().textContent = r[1]; });
+  $('kode').value = tekst();
+}
+
+async function kjor() {
+  $('start').disabled = true;
+  // Dette må skje rett i trykket: spør om lov til bevegelse/kompass (iPhone viser et spørsmål, Chrome svarer direkte), og start lydmotoren
+  var DOE = window.DeviceOrientationEvent, DME = window.DeviceMotionEvent, lovO = null, lovM = null, ac = null;
+  try { if (DOE && typeof DOE.requestPermission === 'function') lovO = DOE.requestPermission().catch(function (e) { return 'feil: ' + (e.name || e.message); }); } catch (e) { lovO = Promise.resolve('feil: ' + e.name); }
+  try { if (DME && typeof DME.requestPermission === 'function') lovM = DME.requestPermission().catch(function (e) { return 'feil: ' + (e.name || e.message); }); } catch (e) { lovM = Promise.resolve('feil: ' + e.name); }
+  try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ac = new AC(); if (ac.state === 'suspended') ac.resume().catch(function () {}); } } catch (e) { ac = null; }
+
+  visMiljo();
+  status('1 av 5: Ser etter Pi Browser …');
+  R.pi = await testPi(); visTabell();
+
+  status('2 av 5: Kompass. Beveg og vri telefonen litt …');
+  var iosO = 'trengs ikke', iosM = 'trengs ikke';
+  try { if (lovO) iosO = await medFrist(lovO, 20000); } catch (e) { iosO = 'ingen svar'; }
+  try { if (lovM) iosM = await medFrist(lovM, 20000); } catch (e) { iosM = 'ingen svar'; }
+  var c = await lyttKompass(5000);
+  c.iosO = iosO; c.iosM = iosM;
+  c.ok = (c.orientering + c.absolutt) > 0;
+  R.kompass = c;
+  var sperret = R.regler && (R.regler.accelerometer === false || R.regler.gyroscope === false);
+  c.hvorfor = c.ok ? '' : sperret ? 'sperret av rammen' : iosO === 'denied' ? 'nettleseren svarte «denied»' : c.tomme > 0 ? 'bare tomme svar (mangler enheten sensor?)' : 'ingen svar fra sensorene';
+  rute('kompass', c.ok, c.ok ? 'VIRKER' : 'VIRKER IKKE', c.ok ? (c.retning == null ? 'bevegelse ja, ingen kompassretning' : 'retning ' + Math.round(c.retning) + '°') : c.hvorfor);
+  visTabell();
+
+  status('3 av 5: Kamera. Svar «Tillat» hvis telefonen spør …');
+  var kam = await testKamera();
+  if (!kam.ok) { var pk = await piTillatelse('camera'); if (pk) { var kam2 = await testKamera(); kam2.pi = pk + ' (første forsøk: ' + kam.det + ')'; kam = kam2; } }
+  R.kamera = kam; rute('kamera', kam.ok, kam.ok ? 'VIRKER' : 'VIRKER IKKE', kam.det); visTabell();
+
+  status('4 av 5: Mikrofon. Svar «Tillat», og si «ohoi» høyt …');
+  var mik = await testMikrofon(ac);
+  if (!mik.ok) { var pm = await piTillatelse('microphone'); if (pm) { var mik2 = await testMikrofon(ac); mik2.pi = pm + ' (første forsøk: ' + mik.det + ')'; mik = mik2; } }
+  R.mikrofon = mik; rute('mikrofon', mik.ok, mik.ok ? 'VIRKER' : 'VIRKER IKKE', mik.det); visTabell();
+  try { if (ac) ac.close(); } catch (e) {}
+
+  status('5 av 5: GPS. Svar «Tillat» hvis telefonen spør …');
+  var gps = await testGps();
+  R.gps = gps; rute('gps', gps.ok, gps.ok === true ? 'VIRKER' : gps.ok === false ? 'VIRKER IKKE' : 'USIKKER', gps.det); visTabell();
+
+  R.ferdig = true;
+  status('Ferdig. Ta et skjermbilde og send det til Claude.');
+  $('start').textContent = 'Testen er ferdig';
+}
+
+$('start').addEventListener('click', function () { kjor().catch(function (e) { status('Testen stoppet: ' + (e && e.message || e)); R.feil = String(e && e.message || e); visTabell(); }); });
+$('igjen').addEventListener('click', function () { location.reload(); });
+$('kopier').addEventListener('click', function () {
+  var t = $('kode'), b = $('kopier');
+  function ok() { b.textContent = 'Kopiert ✓'; setTimeout(function () { b.textContent = 'Kopier resultatet'; }, 2500); }
+  function gammel() { try { t.focus(); t.select(); t.setSelectionRange(0, 99999); if (document.execCommand('copy')) ok(); else b.textContent = 'Marker teksten og kopier selv'; } catch (e) { b.textContent = 'Marker teksten og kopier selv'; } }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(ok, gammel); else gammel();
+});
+visTabell();
+</script>
+</body>
+</html>
