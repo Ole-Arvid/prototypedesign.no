@@ -31,6 +31,8 @@ td:first-child{color:#b8c4d0;width:38%}
 #snap{display:none;border-radius:8px;margin:6px 0}
 textarea{width:100%;height:170px;margin-top:10px;border-radius:10px;border:1px solid #2a3644;background:#0b0f14;color:#cfd8e2;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;padding:8px}
 .fine{color:#9fb0c0;font-size:14px}
+h2{margin:28px 0 4px;font-size:21px}
+a.spill{display:block;margin-top:10px;padding:16px 18px;border-radius:14px;background:#3b2f63;color:#fff;font-size:20px;font-weight:700;text-align:center;text-decoration:none}
 </style>
 </head>
 <body>
@@ -59,9 +61,14 @@ textarea{width:100%;height:170px;margin-top:10px;border-radius:10px;border:1px s
 <button class="sek" id="igjen">Test på nytt</button>
 <p class="fine">Ta et skjermbilde av rutene over og send det til Claude. <span id="ver"></span></p>
 
+<h2>Prøv spillene her</h2>
+<p class="lead">Knappene åpner spillene på samme sted som denne testen. Står det «Kjører i ramme: JA» over, kjører spillene også i ramma.</p>
+<a class="spill" href="../finn-vera/">🐘 Finn Vera</a>
+<a class="spill" href="../sjoroverskatten/">🏴‍☠️ Sjørøverskatten</a>
+
 <script>
 'use strict';
-var VERSJON = 'sensortest 1 · 28.12.2026';
+var VERSJON = 'sensortest 2 · 28.12.2026';
 var $ = function (id) { return document.getElementById(id); };
 var sov = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 function medFrist(p, ms, hva) {
