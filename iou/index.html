@@ -26,8 +26,21 @@ input,select{width:100%;min-height:46px;border:2px solid var(--ink);border-radiu
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Rubik:wght@700;800&display=swap">
-</head><body><div class="wrap">
+</head><body>
+<style>
+#splash{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:20px;background:#241a3a;color:#fff3cf;transition:opacity .35s}
+#splash svg{display:block;width:min(62vw,260px);height:auto}
+#splash b{font:800 clamp(22px,6.4vw,30px)/1.1 system-ui,sans-serif}
+#splash.ut{opacity:0;pointer-events:none}
+</style>
+<div id="splash" role="img" aria-label="IOU family edition åpner"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256,256) rotate(-9)"><mask id="splK"><rect x="-201.0" y="-120.0" width="402.0" height="240.0" fill="#fff"/><circle cx="-192.0" cy="0" r="31.1" fill="#000"/><circle cx="192.0" cy="0" r="31.1" fill="#000"/></mask><g transform="translate(0,14)"><rect x="-192.0" y="-111.0" width="384.0" height="222.0" rx="35.5" mask="url(#splK)" fill="#150e26"/></g><rect x="-192.0" y="-111.0" width="384.0" height="222.0" rx="35.5" mask="url(#splK)" fill="#ffcb2e"/><path d="M-126.6,-40.8 V44.8" fill="none" stroke="#241a3a" stroke-width="26.3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(-31.6,9.6) rotate(45)" fill="#c81e4a" ><rect x="-36.7" y="-36.7" width="73.5" height="73.5" rx="5.9"/><circle cx="-36.7" cy="0" r="36.7"/><circle cx="0" cy="-36.7" r="36.7"/></g><path d="M63.3,-40.8 V13.2 A31.6,31.6 0 0 0 126.6,13.2 V-40.8" fill="none" stroke="#241a3a" stroke-width="26.3" stroke-linecap="round" stroke-linejoin="round"/></g></svg><b>IOU family edition</b></div>
+<noscript><style>#splash{display:none}</style></noscript>
+<script>/* Åpningsskjermen tas bort av appen når den er klar, og uansett når den har stått i 5 sekunder */
+window.splashT=performance.now();requestAnimationFrame(function(){window.splashT=performance.now()});
+window.splashUt=function(){var e=document.getElementById('splash');if(!e||e.className)return;e.className='ut';setTimeout(function(){e.remove()},400)};
+(function k(){performance.now()-window.splashT<5000?setTimeout(k,100):window.splashUt()})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Rubik:wght@700;800&display=swap" media="print" onload="this.media='all'">
+<div class="wrap">
 <style>
 header{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 h1{font-size:clamp(30px,7vw,46px);font-weight:800}
@@ -70,7 +83,7 @@ ol time{font-size:14px}
 </div>
 <script>
 {
-const VERSJON='1.1';
+const VERSJON='1.2';
 /* Adressen til mottakeren hos Cloudflare (wss://…). Tom = sending er av. */
 const TJENER='wss://iou.prototypedesign.workers.dev';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -268,7 +281,13 @@ qr(){ui.qr=!ui.qr},async alert(d,o,g){if(g.push){g.push=false;for(const m of g.m
 async install(){const e=instEv;instEv=null;e?.prompt();draw()},
 async update(){let v;try{const r=await fetch('versjon.json?t='+Date.now(),{cache:'no-store'});v=(await r.json()).versjon}catch{toast('Fikk ikke sjekket. Prøv igjen når du er på nett.');return}
  if(v===VERSJON){toast(`Du har nyeste versjon, ${v}.`);return}
- toast(`Henter versjon ${v} …`);try{for(const k of await caches.keys())if(k.startsWith('iou-'))await caches.delete(k);await(await navigator.serviceWorker?.getRegistration())?.update();await fetch(location.pathname,{cache:'reload'})}catch{}location.reload()}};
+ toast(`Henter versjon ${v} …`);
+ /* Den nye service workeren installeres og tas i bruk før siden lastes på nytt. Den rydder selv bort det gamle lageret.
+    Siden hentes helt ferdig først. Slik blir ingen halvferdig henting hengende igjen og holder den nye versjonen tilbake. */
+ try{const reg=await navigator.serviceWorker?.getRegistration();await reg?.update();const ny=reg?.installing||reg?.waiting;
+  if(ny&&ny.state!=='activated')await Promise.race([new Promise(r=>ny.addEventListener('statechange',()=>ny.state==='activated'&&r())),new Promise(r=>setTimeout(r,5000))]);
+  await(await fetch(location.pathname,{cache:'reload'})).text()}catch{}
+ location.reload()}};
 function join(id,name){const v=ui.inv,g=newG({id:v.g,key:v.k,name:v.n,me:id,mine:[id]});S.groups.push(g);S.cur=g.id;ui.inv=ui.page=null;ui.tab='mine';emit(g,'join',{name});connect();navigator.storage?.persist?.();toast(`Du er med i «${g.name}». Lovnadene hentes nå.`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=G(),d=b.dataset;clearTimeout(tt);$('toast').hidden=true;
  const o=g&&d.id&&view(g).I.find(o=>o.id===d.id);if(['use','trade','forgive','when','unuse','done','forgive2','tsend','undo','no','yes'].includes(d.a)&&(!o||!live(o)||(['undo','no','yes'].includes(d.a)&&!o.trade))){ui.open=null;toast('Denne er endret i mellomtiden.');draw();return}
@@ -284,6 +303,12 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id,v=
 addEventListener('hashchange',()=>{readHash();draw();connect()});
 addEventListener('storage',e=>{if(e.key===KEY){load();drawSoft()}});
 load();readHash();draw();connect();
+/* ---------- Åpningsskjerm: ikonet står i minst 3 og høyst 5 sekunder mens appen laster og henter siste nytt ----------
+   Tiden regnes fra skjermen først ble vist (splashT). Skjermen og funksjonen splashUt ligger øverst i <body>.
+   Der tas skjermen også bort etter 5 sekunder om denne koden ikke kjører. */
+(function vent(){const t=performance.now()-(window.splashT||0),g=G(),klar=!g||g.demo||!TJENER||!navigator.onLine||document.hidden||N(g).klar;
+ if(t<5000&&!(t>=3000&&klar))return setTimeout(vent,100);
+ window.splashUt?.();const e=$('toast');if(!e.hidden&&!e.querySelector('button')){clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,6000)}})();
 if('serviceWorker'in navigator&&/(^|\.)prototypedesign\.no$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
