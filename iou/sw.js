@@ -1,5 +1,5 @@
 // IOU family edition – siden hentes alltid fra nett først. Uten nett brukes siste lagrede versjon.
-const VERSION = 'iou-1.2';   // 1.2: åpningsskjerm med ikonet (29.12.2026)
+const VERSION = 'iou-1.3';   // 1.3: kortet «Legg IOU på hjemskjermen» (29.12.2026)
 const CORE = ['./', './manifest.webmanifest', './ikon-192.png', './ikon-512.png', './ikon-maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('iou-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));

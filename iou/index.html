@@ -73,6 +73,7 @@ ol time{font-size:14px}
 #toast{position:sticky;bottom:12px;margin-top:20px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}#toast[hidden]{display:none}#toast button{border-color:var(--bg)}
 
 .stack{display:grid;gap:14px;max-width:560px}.stack>*{justify-self:start}.stack>form,.stack>.box,.stack>label{justify-self:stretch}
+#inst{max-width:560px;margin:20px 0}.stack>#inst{margin:0}
 .hero{max-width:520px;margin:6px 0 24px;transform:rotate(-2deg)}
 .big{font-size:19px;max-width:34em;margin-bottom:18px}
 #qr{background:#fff;padding:14px;border-radius:12px;width:max-content}
@@ -83,7 +84,7 @@ ol time{font-size:14px}
 </div>
 <script>
 {
-const VERSJON='1.2';
+const VERSJON='1.3';
 /* Adressen til mottakeren hos Cloudflare (wss://…). Tom = sending er av. */
 const TJENER='wss://iou.prototypedesign.workers.dev';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -214,15 +215,29 @@ function card(o,V,g){const m=g.me,n=V.n,x=o.trade,op=ui.open?.id===o.id&&live(o)
  if(!g.demo&&od.length&&g.ev.some(e=>(e.id===o.id||e.i===o.id)&&e.d===S.dev&&!od.some(d=>g.at[e.id]&&g.cur[d]>=g.at[e.id])))tag+=`${tag?'<br>':''}Ikke hentet på telefonen til ${esc(n(to))} ennå`;
  return ticket(o,n,tag,act,!live(o))}
 const grid=(a,e,V,g)=>a.length?`<div class="grid">${a.map(o=>card(o,V,g)).join('')}</div>`:`<p class="empty">${e}</p>`;
-const canInst=()=>!!instEv&&!matchMedia('(display-mode:standalone)').matches;
+/* ---------- Appen på hjemskjermen ----------
+   Chrome og Samsung Internet sier fra (beforeinstallprompt) når de kan legge appen på hjemskjermen. Det skjer først etter et trykk
+   og et halvt minutt på siden. Da viser kortet en knapp. Fram til da, og i nettlesere som aldri sier fra, viser kortet framgangsmåten.
+   Kortet vises bare på Android (NL), og aldri når appen alt kjører fra hjemskjermen. På iPhone vises det ikke: der husker ikke appen
+   på hjemskjermen gruppene fra Safari. På PC står knappen under «Gruppe», som før. */
+const somApp=()=>matchMedia('(display-mode:standalone)').matches;
+const canInst=()=>!!instEv&&!somApp();
+const UA=navigator.userAgent,NL=/iPhone|iPad|iPod/.test(UA)||!/Android/.test(UA)?'':/FB_IAB|FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|; wv\)/.test(UA)?'iapp':/SamsungBrowser/.test(UA)?'samsung':/Chrome\//.test(UA)&&!/EdgA|OPR\/|Firefox/.test(UA)?'chrome':'annen';
+const SLIK={chrome:'Det kommer som regel en knapp her når appen har vært åpen i et halvt minutt. Vil du ikke vente: trykk de tre prikkene <b>⋮</b> ved adressefeltet og «Legg til på start…». Velg <b>«Installer»</b>, ikke «Opprett snarvei». En snarvei er bare en lenke med Chrome-merke på ikonet.',
+ samsung:'Trykk menyen <b>≡</b> (tre streker). Velg «Legg til side i» og «Startskjerm». Ser du ikke det valget, åpne siden i Chrome.',
+ annen:'Åpne menyen i nettleseren og velg «Legg til på startskjermen» eller «Installer». Ser du ikke det valget, åpne siden i Chrome.',
+ iapp:'Du ser siden inne i en annen app. Åpne den i Chrome: trykk menyen (⋮ eller …) og velg «Åpne i Chrome» eller «Åpne i nettleser». Der kan den legges på hjemskjermen. Er du alt med i en gruppe her, åpner du invitasjonen på nytt i Chrome og velger navnet ditt.'};
+const instKort=h=>{if(!NL||somApp()||(h==='mine'&&S.appNei))return'';const k=canInst();
+ if(!k&&S.app)return h==='group'?'<p class="sub" id="inst">Appen ligger på denne mobilen. Se etter ikonet «IOU» blant appene.</p>':'';
+ return`<div class="box" id="inst"><b>Legg IOU på hjemskjermen</b><span>${k?'Da åpner du appen fra et eget ikon, som andre apper.':SLIK[NL]}</span>${k||h==='mine'?`<div class="row">${k?btn('install','x','Legg appen på hjemskjermen','main'):''}${h==='mine'?btn('instnei','x','Ikke nå'):''}</div>`:''}</div>`};
 const PAGE={
-start(){return`<div class="hero">${ticket({kind:'kino',text:'Kinokveld',from:0,to:1,why:''},i=>['Du','noen du er glad i'][i],'Gjelder når som helst','')}</div><p class="big">Lov noe til kjæresten, barnet eller forelderen din. Den som får lovnaden, veksler den inn når det passer, eller ber om å bytte.</p><div class="row"><button class="main" data-a="page" data-k="new" id="s-new">Lag en gruppe</button><button data-a="demo" id="s-demo">Prøv med eksempel</button></div><p class="sub" style="margin-top:16px">Er du invitert? Trykk på lenken du fikk, så kobles du til.</p>`},
+start(){return`<div class="hero">${ticket({kind:'kino',text:'Kinokveld',from:0,to:1,why:''},i=>['Du','noen du er glad i'][i],'Gjelder når som helst','')}</div><p class="big">Lov noe til kjæresten, barnet eller forelderen din. Den som får lovnaden, veksler den inn når det passer, eller ber om å bytte.</p><div class="row"><button class="main" data-a="page" data-k="new" id="s-new">Lag en gruppe</button><button data-a="demo" id="s-demo">Prøv med eksempel</button></div>${instKort('start')}<p class="sub" style="margin-top:16px">Er du invitert? Trykk på lenken du fikk, så kobles du til.</p>`},
 new(){return`<h2>Lag en gruppe</h2><form id="fnew"><label for="gn">Navn på gruppen<input id="gn" maxlength="40" required placeholder="For eksempel: Oss to"></label><label for="mn">Navnet ditt<input id="mn" maxlength="24" required placeholder="Fornavn eller Mamma/Pappa"></label><div class="row"><button class="main">Lag gruppen</button><button type="button" data-a="page" data-k="">Avbryt</button></div></form>`},
 join(){const v=ui.inv;return`<h2>Du er invitert til «${esc(v.n)}»</h2><div class="stack">${v.m.length?`<p>Dette er første gang gruppen åpnes på denne telefonen. Skriv navnet ditt for å bli med.</p>`:''}<form id="fjoin"><label for="jn">Navnet ditt<input id="jn" maxlength="24" required placeholder="Fornavn eller Mamma/Pappa"></label><div class="row"><button class="main">Bli med</button><button type="button" data-a="nojoin">Avbryt</button></div></form>${v.m.length?`<div class="box"><b>Har du vært med før, på en annen telefon?</b><p class="sub">Velg navnet ditt, så får du tilbake lovnadene dine.</p><div class="row">${v.m.map(m=>`<button data-a="rejoin" data-id="${m[0]}">Jeg er ${esc(m[1])}</button>`).join('')}</div></div>`:''}</div>`}};
 const TAB={
 mine(g,V){const m=g.me,L=V.I.filter(o=>live(o)&&(o.from===m||o.to===m)),n=L.filter(o=>needs(o,m)),r=L.filter(o=>!needs(o,m));
- if(!L.length&&Object.values(V.M).filter(x=>!x.gone).length<2)return`<div class="stack"><h2>Inviter den første</h2><p>Du er alene i «${esc(g.name)}». Send en invitasjon, så kan dere begynne.</p>${btn('invite','x','Inviter noen','main')}<p class="sub">Har barnet ikke egen mobil? Legg det til på denne telefonen under «Gruppe».</p></div>`;
- return(n.length?`<h2>Venter på deg</h2>${grid(n,'',V,g)}`:'')+`<h2>Du har til gode</h2>${grid(r.filter(o=>o.to===m),'Ingen lovnader til gode akkurat nå.',V,g)}<h2>Du skylder</h2>${grid(r.filter(o=>o.from===m),'Du skylder ingenting. Send en IOU når du lover noe.',V,g)}`},
+ if(!L.length&&Object.values(V.M).filter(x=>!x.gone).length<2)return`<div class="stack"><h2>Inviter den første</h2><p>Du er alene i «${esc(g.name)}». Send en invitasjon, så kan dere begynne.</p>${btn('invite','x','Inviter noen','main')}<p class="sub">Har barnet ikke egen mobil? Legg det til på denne telefonen under «Gruppe».</p></div>${instKort('mine')}`;
+ return instKort('mine')+(n.length?`<h2>Venter på deg</h2>${grid(n,'',V,g)}`:'')+`<h2>Du har til gode</h2>${grid(r.filter(o=>o.to===m),'Ingen lovnader til gode akkurat nå.',V,g)}<h2>Du skylder</h2>${grid(r.filter(o=>o.from===m),'Du skylder ingenting. Send en IOU når du lover noe.',V,g)}`},
 send(g,V){const to=Object.values(V.M).filter(x=>!x.gone&&x.id!==g.me);if(!to.length)return`<div class="stack"><h2>Ingen å sende til ennå</h2><p>Inviter noen til gruppen først.</p>${btn('invite','x','Inviter noen','main')}</div>`;
  const d=ui.draft??={to:to[0].id,kind:'annet',text:'',why:''};if(!to.some(x=>x.id===d.to))d.to=to[0].id;
  return`<h2>Lov bort noe</h2><form id="fsend"><label for="to">Til<select id="to" data-d="to">${to.map(x=>`<option value="${x.id}"${x.id===d.to?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label for="text">Hva lover du?<input id="text" data-d="text" maxlength="60" required value="${esc(d.text)}" placeholder="For eksempel: Kinokveld"></label><label for="kind">Type<select id="kind" data-d="kind">${kinds(d.kind)}</select></label><label for="why">Til gjengjeld for (valgfritt)<input id="why" data-d="why" maxlength="60" value="${esc(d.why)}"></label><button class="main">Send IOU</button></form><h2>Trenger du en idé?</h2><div class="row">${IDEA.map((q,i)=>`<button data-a="pre" data-id="${i}">${q[1]}</button>`).join('')}</div>`},
@@ -230,7 +245,7 @@ log(g,V){const f=ui.lf,q=ui.q.toLowerCase(),l=V.L.filter(e=>(f==='alle'||e.k===f
  return`<h2>Logg</h2><label for="q" style="max-width:560px">Søk i logg og arkiv<input id="q" type="search" value="${esc(ui.q)}"></label><div class="row" style="margin-top:12px">${['alle','Sendt','Innløst','Bytte','Innfridd','Gruppe'].map(k=>`<button id="l-${k}" data-a="lf" data-k="${k}" aria-pressed="${f===k}">${k==='alle'?'Alle':k}</button>`).join('')}</div><ol>${l.slice(0,100).map(e=>`<li><time>${when(e.t)}</time><span>${esc(e.m)}</span></li>`).join('')||'<li>Ingen treff.</li>'}</ol><h2>Arkiv</h2>${grid(a.slice(0,60),'Innfridde, byttede og slettede lovnader havner her.',V,g)}`},
 group(g,V){const ms=Object.values(V.M).filter(m=>!m.gone);
  return`<h2>${esc(g.name)}</h2><div class="stack">${g.demo?'<p class="empty">Dette er et eksempel. Alle tre ligger på samme telefon. Lag din egen gruppe for å invitere noen.</p>':`<p>Send en lenke. Den som trykker på den, skriver navnet sitt og er koblet til. Ingenting må lastes ned først.</p><div class="row">${btn('invite','x','Inviter noen','main')}${btn('qr','x',ui.qr?'Skjul QR-kode':'Vis QR-kode')}</div>${ui.qr?'<div id="qr"></div>':''}${ui.show?`<div class="box"><b>Invitasjonslenke</b><span class="link">${esc(link(g))}</span></div>`:''}<p class="sub">Alle som har lenken, kan bli med og lese gruppen. Send den bare til dem som skal være med.</p>`}
- <div class="row">${btn('update','x','Oppdater appen')}${canInst()?btn('install','x','Legg appen på hjemskjermen'):''}</div><p class="sub">Du har versjon ${VERSJON}. Oppdatering sletter ingen lovnader.</p></div>
+ <div class="row">${btn('update','x','Oppdater appen')}${!NL&&canInst()?btn('install','x','Legg appen på hjemskjermen'):''}</div><p class="sub">Du har versjon ${VERSJON}. Oppdatering sletter ingen lovnader.</p>${instKort('group')}</div>
  <h2>Medlemmer</h2><ol style="margin:0;max-width:560px">${ms.map(m=>`<li style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><span><b>${esc(m.name)}</b>${g.mine.includes(m.id)?' · på denne telefonen':''}</span>${ui.open?.k==='kick'&&ui.open.id===m.id?`<span class="row">${btn('kick2',m.id,'Ja, fjern','main')}${btn('close',m.id,'Avbryt')}</span>`:g.demo||m.id===g.me?'':btn('kick',m.id,'Fjern')}</li>`).join('')}</ol>
  ${g.demo?'':`<h2>Uten egen mobil</h2><form id="fadd"><label for="an">Legg til en person på denne telefonen<input id="an" maxlength="24" required placeholder="For eksempel navnet på et barn"></label><button>Legg til</button></form>
  <h2>Varsel på telefonen</h2><div class="stack"><p>Få beskjed når noen har sendt deg noe, også når appen er lukket. Varselet sier ikke hva det gjelder.</p>${canPush()?btn('alert','x',g.push?'Slå av varsel':'Slå på varsel'):'<p class="empty">Denne nettleseren kan ikke vise varsler. På iPhone må appen først legges på hjemskjermen fra Safari, og invitasjonen åpnes der.</p>'}</div>`}
@@ -254,7 +269,9 @@ function qr(t){const go=()=>{const e=$('qr');if(!e)return;e.innerHTML='';try{new
 async function share(text,url){try{if(navigator.share){await navigator.share({title:'IOU family edition',text,url});return'delt'}}catch(e){if(e.name==='AbortError')return'avbrutt'}try{await navigator.clipboard.writeText(text+' '+url);return'kopiert'}catch{return'nei'}}
 /* Etter en handling: tilby å si fra med en lenke som også bærer beskjeden med seg */
 function told(m,o,g){const p=other(o,g.me),V=view(g);if(g.mine.includes(p))toast(m,`<button data-a="me" data-k="${p}">Bytt til ${esc(V.n(p))}</button>`);else toast(m,`<button data-a="nudge" data-id="${p}">Si fra til ${esc(V.n(p))}</button>`)}
-let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;drawSoft()});
+/* Nytt tilbud fra nettleseren betyr at appen ikke ligger på hjemskjermen (lenger). appinstalled kommer når den er lagt dit. */
+let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(S.app){S.app=false;save()}drawSoft()});
+addEventListener('appinstalled',()=>{instEv=null;S.app=true;save();toast('Appen ligger nå på mobilen. Se etter ikonet «IOU» blant appene.');drawSoft()});
 
 const A={
 page(d){ui.page=d.k||null;ui.open=null;scrollTo(0,0)},
@@ -278,7 +295,10 @@ async nudge(d,o,g){const r=await share('Du har fått en beskjed i IOU family edi
 qr(){ui.qr=!ui.qr},async alert(d,o,g){if(g.push){g.push=false;for(const m of g.mine)put(g,{k:'push',n:m,ep:null});save();toast('Varsel er slått av.');return}
  if(await Notification.requestPermission()!=='granted'){toast('Varsel er ikke tillatt for denne siden. Endre det i nettleserens innstillinger.');draw();return}
  g.push=true;save();await pushSync(g);if(g.push)toast('Varsel er slått på.');draw()},
-async install(){const e=instEv;instEv=null;e?.prompt();draw()},
+/* Tilbudet kan bare brukes én gang. Knappen står til svaret er gitt, så siden ikke hopper mens nettleserens spørsmål er oppe. */
+async install(){const e=instEv;if(!e||e.brukt)return;e.brukt=true;let v;try{e.prompt();v=await e.userChoice}catch{}if(instEv===e)instEv=null;
+ if(v?.outcome==='accepted'){S.app=true;save();toast('Appen legges på mobilen. Se etter ikonet «IOU» blant appene.')}draw()},
+instnei(){S.appNei=true;save()},
 async update(){let v;try{const r=await fetch('versjon.json?t='+Date.now(),{cache:'no-store'});v=(await r.json()).versjon}catch{toast('Fikk ikke sjekket. Prøv igjen når du er på nett.');return}
  if(v===VERSJON){toast(`Du har nyeste versjon, ${v}.`);return}
  toast(`Henter versjon ${v} …`);
