@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voksenvarsel</title>
+<meta name="description" content="Få varsel på mobilen hvis barnet går ut av spillområdet eller nær en fare i Finn Vera og Sjørøverskatten.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16324a">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voksenvarsel">
+<style>
+:root{--bla:#16324a;--ink:#17222c;--bg:#f4f1ea;--kort:#fff;--strek:#d9d3c5;--gronn:#1f7a45;--rod:#b3261e;--gul:#8a5a00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--bla);color:#fff;padding:22px 18px 20px}
+header div,main{max-width:640px;margin:auto}
+h1{margin:0 0 6px;font-size:30px;line-height:1.1;display:flex;gap:10px;align-items:center}
+h1 svg{width:30px;height:30px;flex:none}
+header p{margin:0;font-size:16px;opacity:.92}
+main{padding:16px 14px 40px;display:grid;gap:14px}
+section,article{background:var(--kort);border:1px solid var(--strek);border-radius:14px;padding:16px}
+h2{margin:0 0 8px;font-size:21px;line-height:1.2}
+p{margin:0 0 10px}p:last-child{margin-bottom:0}
+ol{margin:0 0 10px;padding-left:22px}li{margin:4px 0}
+button,.knapp{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--bla);background:var(--bla);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.lett{background:none;color:var(--bla)}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+input{font:inherit;font-size:24px;letter-spacing:2px;width:100%;min-height:54px;padding:8px 12px;border:2px solid var(--bla);border-radius:10px;background:#fff;color:var(--ink)}
+label{font-weight:700;display:grid;gap:6px}
+.rad{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stat{font-weight:700;font-size:18px;border-radius:10px;padding:10px 12px;background:#eef1f3}
+.stat.ok{background:#e3f3e8;color:var(--gronn)}.stat.fare{background:#fde7e5;color:var(--rod)}.stat.venter{background:#fff3d6;color:var(--gul)}
+.liten{font-size:15px}.melding{font-weight:700}.melding.feil{color:var(--rod)}.melding.bra{color:var(--gronn)}
+.varsle{border:2px solid var(--rod)}
+h3{margin:14px 0 4px;font-size:16px}
+.logg{list-style:none;padding:0;margin:0}.logg li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--strek);font-size:15px}
+footer{font-size:14px;color:#4a5560;padding:0 4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+  <script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+  <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><div>
+  <h1><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8.5h-17C3.500 16 6 15 6 9z"/><path d="M10 20.500a2.200 2.200 0 0 0 4 0"/></svg>Voksenvarsel</h1>
+  <p>Få beskjed på denne mobilen hvis barnet går ut av spillområdet eller nær en fare i Finn Vera og Sjørøverskatten.</p>
+</div></header>
+<main>
+  <section id="hindring" hidden></section>
+
+  <section id="pa" hidden>
+    <h2>Varsel på denne mobilen</h2>
+    <p id="paTekst"></p>
+    <div class="rad"><button id="bPa" hidden>🔔 Slå på varsel</button><button id="bProv" class="lett" hidden>Prøv varsel</button></div>
+    <p id="paMelding" class="melding" role="status" style="margin-top:12px"></p>
+  </section>
+
+  <div id="liste" style="display:grid;gap:14px"></div>
+
+  <section id="koble">
+    <h2 id="kobleTittel">Koble til barnets mobil</h2>
+    <ol>
+      <li>Åpne spillet på barnets mobil og velg <b>Ute</b>.</li>
+      <li>Huk av <b>🔔 Varsle voksen-mobil</b> nederst på siden der du gjemmer figurene.</li>
+      <li>Skriv koden som står der, her:</li>
+    </ol>
+    <form id="fKode">
+      <label for="kode">Kode fra barnets mobil (åtte siffer)
+        <input id="kode" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000"></label>
+      <div class="rad"><button>Koble til</button></div>
+    </form>
+    <p id="kodeMelding" class="melding" role="status" style="margin-top:12px"></p>
+  </section>
+
+  <section>
+    <h2>Slik virker det</h2>
+    <p>Barnets mobil sender et livstegn hvert 20. sekund mens jakten går. Du får varsel når</p>
+    <ol>
+      <li>barnet går ut av spillområdet og ikke snur</li>
+      <li>barnet kommer nær en fare som er merket på kartet</li>
+      <li>spillet ikke lenger er framme på barnets mobil, eller mobilen mister nett eller strøm</li>
+    </ol>
+    <p>Du får også beskjed når jakten starter og slutter. Varselet er et hjelpemiddel. Det erstatter ikke at en voksen følger med.</p>
+  </section>
+
+  <footer>
+    <p>Varslene sendes gjennom en tjeneste hos Cloudflare, satt opp for prototypedesign.no. Den får ikke vite hvor barnet er. Den lagrer bare om jakten er i gang, om et varsel er utløst, og varseladressen til denne mobilen. En kobling som ikke er brukt på 90 dager, slettes.</p>
+  </footer>
+</main>
+<script>
+{
+const TJENER = 'https://varsel.prototypedesign.workers.dev', KEY = 'varsel-1';
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const un = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const UA = navigator.userAgent;
+const IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ANDROID = /Android/i.test(UA);
+const APP = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const INNI = /FBAN|FBAV|FB_IAB|Instagram|Messenger|Snapchat|Line\/|MicroMessenger|; wv\)/i.test(UA);
+const KAN = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const FARE = { vei: 'vei', vann: 'vann', jernbane: 'jernbane', bratt: 'et bratt stup', annet: 'noe farlig' };
+
+/* ---------- Lagring: bare koblingene og en tilfeldig id for denne mobilen ---------- */
+let S = { d: '', v: '', par: [] }, lagres = true;
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.d && Array.isArray(x.par)) S = x; } catch (e) { lagres = false; }
+if (!S.d) S.d = b64(crypto.getRandomValues(new Uint8Array(12)));
+const lagre = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); lagres = true; } catch (e) { lagres = false; } };
+const R = {};                       // det vi vet om hver kobling akkurat nå: status, feil, melding
+const r = g => R[g] ??= {};
+let abonnert = false, provVenter = null;
+
+async function kall(sti, x = {}, ms = 9000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const s = await fetch(TJENER + sti, { method: 'POST', body: JSON.stringify(x), signal: c.signal });
+    const j = await s.json().catch(() => ({}));
+    if (!s.ok) throw Object.assign(new Error(j.feil || 'http'), { s: s.status, ...j });
+    return j;
+  } finally { clearTimeout(t); }
+}
+const kl = t => { const d = new Date(t), i = d.toDateString() === new Date().toDateString(); return (i ? '' : d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }) + ' ') + d.toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' }); };
+const melding = (id, tekst, type = '') => { const e = $(id); if (!e) return; e.textContent = tekst; e.className = 'melding ' + type; };
+
+/* ---------- Koble til med koden fra barnets mobil ---------- */
+async function kobleTil(raa) {
+  const kode = String(raa).replace(/\D/g, '');
+  if (kode.length !== 8) return melding('kodeMelding', 'Koden har åtte siffer.', 'feil');
+  melding('kodeMelding', 'Kobler til …');
+  let k;
+  try { k = await kall('/kode/' + kode); }
+  catch (e) { return melding('kodeMelding', e.s === 404 ? 'Fant ikke koden. En kode gjelder i 30 minutter. Lag en ny på barnets mobil.' : e.s === 429 ? 'For mange forsøk. Vent et minutt.' : 'Får ikke kontakt med varseltjenesten. Sjekk at mobilen har nett, og prøv igjen.', 'feil'); }
+  S.v = k.v;
+  S.par = S.par.filter(p => !r(p.g).borte);    // rydd bort koblinger som er slettet på barnets mobil
+  const fra = S.par.find(p => p.g === k.g);
+  if (fra) Object.assign(fra, { a: k.a, spill: k.spill }); else S.par.push({ g: k.g, a: k.a, spill: k.spill, t: Date.now() });
+  lagre(); $('kode').value = '';
+  melding('kodeMelding', fra ? 'Denne mobilen var alt koblet til. Koblingen er fornyet.' : `Koblet til ${k.spill || 'spillet'} på barnets mobil.`, 'bra');
+  tegn();
+  if (KAN && Notification.permission === 'granted') await abonner(true); else hentStatus();
+  $('pa').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- Slå på varsel: tillatelse, abonnement og påmelding hos tjenesten ---------- */
+async function abonner(medProve) {
+  if (!KAN || !S.v || !S.par.length) return false;
+  let sub;
+  try {
+    const reg = await navigator.serviceWorker.ready, opt = { userVisibleOnly: true, applicationServerKey: un(S.v) };
+    sub = await reg.pushManager.getSubscription();
+    if (sub && sub.options && sub.options.applicationServerKey && b64(sub.options.applicationServerKey) !== S.v) { await sub.unsubscribe(); sub = null; }
+    try { sub ??= await reg.pushManager.subscribe(opt); }
+    catch (e) { const g = await reg.pushManager.getSubscription(); if (g) await g.unsubscribe(); sub = await reg.pushManager.subscribe(opt); }
+  } catch (e) { abonnert = false; tegn(); melding('paMelding', 'Nettleseren fikk ikke slått på varsel (' + (e.name || 'feil') + '). Prøv Chrome, og sjekk at mobilen har nett.', 'feil'); return false; }
+  const j = sub.toJSON(); let ok = 0, feil = '';
+  for (const p of S.par) {
+    try { await kall(`/k/${p.g}/abonner`, { a: p.a, d: S.d, ep: j.endpoint, p: j.keys.p256dh, au: j.keys.auth }); r(p.g).med = true; r(p.g).borte = false; ok++; }
+    catch (e) {
+      r(p.g).med = false;
+      if (e.s === 404) r(p.g).borte = true;
+      else feil = e.feil === 'vert' ? `Nettleseren bruker en varseltjeneste som ikke er godkjent ennå (${e.vert}). Bruk Chrome, og si fra til prototypedesign.no.` : e.feil === 'full' ? 'Fem voksen-mobiler er alt koblet til. Koble fra en av dem først.' : 'Får ikke kontakt med varseltjenesten. Sjekk at mobilen har nett.';
+    }
+  }
+  abonnert = ok > 0; tegn();
+  if (feil) melding('paMelding', feil, 'feil');
+  else if (ok && medProve) prov();
+  return ok > 0;
+}
+async function slaPa() {
+  melding('paMelding', '');
+  let t; try { t = await Notification.requestPermission(); } catch (e) { t = Notification.permission; }
+  tegn();
+  if (t === 'granted') await abonner(true);
+  else if (t === 'default') melding('paMelding', 'Kom det ikke opp et spørsmål? Trykk på symbolet til venstre for adressen øverst, og tillat varsler der.', 'feil');
+}
+
+/* ---------- Prøv varsel: sendes fra tjenesten til denne mobilen og tilbake hit ---------- */
+async function prov() {
+  const p = S.par.find(p => r(p.g).med); if (!p) return;
+  melding('paMelding', 'Sender et prøvevarsel …');
+  let s;
+  try { s = await kall(`/k/${p.g}/voksen`, { a: p.a, d: S.d, h: 'prov' }); }
+  catch (e) { return melding('paMelding', e.s === 429 ? 'For mange prøvevarsler. Vent noen minutter.' : e.s === 409 || e.s === 404 ? 'Denne mobilen er ikke koblet til lenger. Trykk «Slå på varsel».' : 'Får ikke kontakt med varseltjenesten. Sjekk at mobilen har nett.', 'feil'); }
+  const kom = await new Promise(res => { provVenter = { m: s.sm.m, res }; setTimeout(() => res(false), 15000); });
+  provVenter = null;
+  if (kom) return melding('paMelding', '✅ Varselet kom fram på denne mobilen. Alt er klart.', 'bra');
+  const av = (s.sm.avvist || [])[0];
+  melding('paMelding', av !== undefined ? `Varseltjenesten tok ikke imot varselet (kode ${av}). Trykk «Slå på varsel» en gang til.`
+    : 'Varselet er sendt, men har ikke kommet fram ennå. Sjekk at varsler er tillatt for nettleseren i mobilens innstillinger, og at strømsparing ikke stopper den.', 'feil');
+}
+if (KAN) navigator.serviceWorker.addEventListener('message', e => {
+  const v = e.data && e.data.varsel; if (!v) return;
+  if (provVenter && v.m === provVenter.m) provVenter.res(true);
+  hentStatus();
+});
+
+/* ---------- Status for jakten, hentet hvert tiende sekund mens siden er framme ---------- */
+let henter = false, prøvdIgjen = false;
+async function hentStatus() {
+  if (henter || document.hidden || !S.par.length) return; henter = true;
+  for (const p of [...S.par]) {
+    if (r(p.g).borte) continue;                // koblingen er slettet: ikke spør mer om den
+    try { const s = await kall(`/k/${p.g}/voksen`, { a: p.a, d: S.d }); Object.assign(r(p.g), { s, nett: true, borte: false, med: s.med }); if (s.spill && s.spill !== p.spill) { p.spill = s.spill; lagre(); } }
+    catch (e) { if (e.s === 404 || e.s === 403) r(p.g).borte = true; else r(p.g).nett = false; }
+  }
+  henter = false;
+  // Tjenesten har mistet varseladressen til denne mobilen (den var utgått): meld på igjen, én gang
+  if (KAN && Notification.permission === 'granted' && !prøvdIgjen && S.par.some(p => r(p.g).med === false && !r(p.g).borte)) { prøvdIgjen = true; await abonner(false); }
+  abonnert = S.par.some(p => r(p.g).med);
+  tegn();
+}
+setInterval(hentStatus, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) hentStatus(); });
+
+/* ---------- Skjermen ---------- */
+const HVA = { start: 'Jakten startet', ferdig: 'Alle funnet. Jakten er ferdig', avsluttet: 'Jakten ble avsluttet', ute: '⚠️ Utenfor spillområdet', inne: '✅ Tilbake i spillområdet', trygg: '✅ Unna faresonen', tapt: '⚠️ Ingen kontakt med barnets mobil', skjult: '⚠️ Spillet er ikke framme', kontakt: '✅ Kontakten er tilbake', koblet: 'En voksen-mobil ble koblet til', fjernet: 'En voksen-mobil ble koblet fra', 'utgått': 'En varseladresse var utgått' };
+function statusLinje(x) {
+  if (x.borte) return ['fare', 'Koblingen finnes ikke lenger. Den er fjernet på barnets mobil, eller ikke brukt på 90 dager.'];
+  const s = x.s; if (!s) return ['', x.nett === false ? 'Får ikke kontakt med varseltjenesten. Sjekk at mobilen har nett.' : 'Henter status …'];
+  const st = s.st, nv = FARE[st.f] || 'noe farlig';
+  if (!st.på) return ['', 'Ingen jakt i gang.'];
+  if (st.fase === 'tapt') return ['fare', `Ingen kontakt med barnets mobil siden kl. ${kl(st.taptSiden)}. Spillet passer ikke på nå.`];
+  if (st.f) return ['fare', `Barnet er nær ${nv}${st.u ? ' og utenfor spillområdet' : ''}.`];
+  if (st.u) return ['fare', 'Barnet er utenfor spillområdet.'];
+  if (st.fase === 'skjult') return ['venter', 'Spillet er ikke framme på barnets mobil akkurat nå.'];
+  return ['ok', `Jakten er i gang. Siste livstegn for ${Math.max(1, Math.round((s.kontakt || 0) / 1000))} s siden.`];
+}
+function tegn() {
+  // Hindringer: nettlesere og oppsett som ikke kan vise varsler
+  let h = ''; const kodeTekst = kodeFraLenke ? `<p>Koden din er <b>${kodeFraLenke.slice(0, 4)} ${kodeFraLenke.slice(4)}</b>. Skriv den inn når siden er åpnet der.</p>` : '';
+  if (!lagres) h = '<h2>Mobilen lar ikke siden lagre</h2><p>Koblingen forsvinner når siden lukkes. Er du i privat modus? Åpne siden i et vanlig vindu.</p>';
+  else if (INNI) h = '<h2>Åpne siden i nettleseren</h2><p>Du er i nettleseren inne i en annen app. Der virker ikke varsler.</p>' + (ANDROID ? `<p><a class="knapp" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.origin + location.pathname)};end">🌐 Åpne i Chrome</a></p>` : '<p>Trykk på menyen (⋯) og velg <b>Åpne i Safari</b>.</p>') + kodeTekst;
+  else if (IOS && !APP) h = '<h2>På iPhone og iPad: legg siden på Hjem-skjermen først</h2><ol><li>Åpne siden i <b>Safari</b>.</li><li>Trykk <b>Del</b> (firkanten med pil opp).</li><li>Velg <b>Legg til på Hjem-skjerm</b>.</li><li>Åpne <b>Voksenvarsel</b> fra Hjem-skjermen, og skriv koden fra barnets mobil der.</li></ol><p class="liten">Varsler fra nettsider virker bare slik på iPhone og iPad, og krever iOS 16.4 eller nyere.</p>' + kodeTekst;
+  else if (!KAN) h = '<h2>Denne nettleseren kan ikke vise varsler</h2><p>Åpne siden i Chrome' + (IOS ? ', eller oppdater til iOS 16.4 eller nyere' : '') + '.</p>';
+  $('hindring').innerHTML = h; $('hindring').hidden = !h;
+  const sperret = !!h && lagres;
+  $('koble').hidden = sperret; $('kobleTittel').textContent = S.par.length ? 'Koble til en mobil til' : 'Koble til barnets mobil';
+  // Varsel på denne mobilen
+  const t = KAN ? Notification.permission : 'denied';
+  $('pa').hidden = sperret || !S.par.length;
+  $('bPa').hidden = !(t === 'default' || (t === 'granted' && !abonnert)); $('bProv').hidden = !(t === 'granted' && abonnert);
+  $('paTekst').innerHTML = t === 'denied' ? '<b>Varsler er blokkert for denne siden.</b> Trykk på symbolet til venstre for adressen øverst, velg Tillatelser og tillat Varsler. Last så siden på nytt.'
+    : t === 'granted' && abonnert ? '✅ <b>Varsel er på.</b> Du får beskjed på denne mobilen, også når siden er lukket.'
+    : 'Varsel er ikke slått på ennå. Trykk på knappen, og svar <b>Tillat</b> når mobilen spør.';
+  // Koblingene
+  $('liste').innerHTML = S.par.map(p => {
+    const x = r(p.g), [type, tekst] = statusLinje(x), logg = (x.s && x.s.logg) || [];
+    return `<article class="${type === 'fare' ? 'varsle' : ''}"><h2>${esc(p.spill || 'Spillet')}</h2>
+      <p class="stat ${type}" role="status">${esc(tekst)}</p>
+      ${x.s && !x.borte ? `<p class="liten">${x.s.n} voksen-mobil${x.s.n === 1 ? '' : 'er'} er koblet til${x.med ? ', denne medregnet' : '. Denne mobilen får ikke varsler ennå'}.</p>` : ''}
+      ${logg.length ? `<h3>Siste hendelser</h3><ol class="logg">${logg.slice(0, 6).map(e => `<li><span>${esc(kl(e.t))}</span><span>${esc(e.k === 'fare' ? '⚠️ Nær ' + (FARE[e.x] || 'noe farlig') : HVA[e.k] || e.k)}</span></li>`).join('')}</ol>` : ''}
+      <div class="rad"><button class="lett" data-fjern="${esc(p.g)}">Koble fra</button></div></article>`;
+  }).join('');
+}
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-fjern]')?.dataset.fjern; if (!g) return;
+  const p = S.par.find(p => p.g === g); if (!p) return;
+  try { await kall(`/k/${g}/fjern`, { a: p.a, d: S.d }, 5000); } catch (x) {}
+  S.par = S.par.filter(q => q.g !== g); delete R[g]; lagre();
+  if (!S.par.length && KAN) try { await (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe(); abonnert = false; } catch (x) {}
+  melding('paMelding', ''); tegn();
+});
+$('bPa').onclick = slaPa; $('bProv').onclick = prov;
+$('fKode').addEventListener('submit', e => { e.preventDefault(); kobleTil($('kode').value); });
+$('kode').addEventListener('input', e => { const s = e.target.value.replace(/\D/g, '').slice(0, 8); e.target.value = s.length > 4 ? s.slice(0, 4) + ' ' + s.slice(4) : s; });
+
+/* ---------- Start ---------- */
+const kodeFraLenke = (location.hash.match(/^#(\d{8})$/) || [])[1] || '';
+if (kodeFraLenke) history.replaceState(null, '', location.pathname);
+tegn();
+(async () => {
+  if (KAN) {
+    try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
+    try { abonnert = Notification.permission === 'granted' && !!(await (await navigator.serviceWorker.ready).pushManager.getSubscription()) && S.par.length > 0; } catch (e) {}
+  }
+  const sperret = !$('hindring').hidden && lagres;
+  if (kodeFraLenke && !sperret) { $('kode').value = kodeFraLenke.slice(0, 4) + ' ' + kodeFraLenke.slice(4); await kobleTil(kodeFraLenke); }
+  else { tegn(); hentStatus(); }
+})();
+}
+</script>
+</body>
+</html>
