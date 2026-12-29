@@ -84,7 +84,7 @@ ol time{font-size:14px}
 </div>
 <script>
 {
-const VERSJON='1.3';
+const VERSJON='1.4';
 /* Adressen til mottakeren hos Cloudflare (wss://…). Tom = sending er av. */
 const TJENER='wss://iou.prototypedesign.workers.dev';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -180,12 +180,35 @@ async function pushSync(g){if(!g.push||!canPush()||!g.vapid)return;try{const reg
 const newG=(x)=>({id:rid(12),key:b64(crypto.getRandomValues(new Uint8Array(16))),name:'',me:null,mine:[],ev:[],at:{},seq:0,cur:{},push:false,...x});
 function link(g){const V=view(g),o={g:g.id,k:g.key,n:g.name,m:Object.values(V.M).filter(m=>!m.gone).map(m=>[m.id,m.name])};
  return location.origin+location.pathname+'#iou.'+b64(enc.encode(JSON.stringify(o)))}
-function readHash(){const h=location.hash;if(!h.startsWith('#iou.'))return;history.replaceState(null,'',location.pathname);
- let o;try{o=JSON.parse(dec.decode(un(h.slice(5))))}catch{toast('Lenken er ikke hel. Be om en ny.');return}
- if(!/^[\w-]{16}$/.test(o.g)||!/^[\w-]{22}$/.test(o.k)||!str(o.n,40)||!Array.isArray(o.m)){toast('Lenken er ikke hel. Be om en ny.');return}
+/* ---------- Invitasjoner ----------
+   Invitasjonen står etter #iou. i lenken. Den tas ut av adressen med en gang og lagres (S.inv) til den er besvart.
+   Da overlever den at appen åpnes på nytt uten lenken, for eksempel fra ikonet på hjemskjermen. Lenken kan også limes inn.
+   openInv svarer: 'ny' = viser «Du er invitert», 'med' = gruppen ligger alt her, 'feil' = lenken er ikke hel, 'ingen' = fant ingen lenke. */
+const okInv=o=>!!o&&/^[\w-]{16}$/.test(o.g)&&/^[\w-]{22}$/.test(o.k)&&str(o.n,40)&&Array.isArray(o.m);
+const navn=m=>m.filter(m=>Array.isArray(m)&&ID.test(m[0])&&str(m[1],24)).slice(0,20).map(m=>[m[0],m[1]]);
+function openInv(t){const m=/iou\.([\w-]{40,})/.exec(String(t??''));if(!m)return'ingen';
+ let o;try{o=JSON.parse(dec.decode(un(m[1])))}catch{return'feil'}
+ if(!okInv(o))return'feil';
  const g=S.groups.find(g=>g.id===o.g);
- if(g){S.cur=g.id;ui.tab='mine';ui.page=null;save();toast(`Du er med i «${g.name}».`)}
- else{ui.inv={...o,m:o.m.filter(m=>Array.isArray(m)&&ID.test(m[0])&&str(m[1],24)).slice(0,20)};ui.page='join'}}
+ if(g){S.cur=g.id;S.inv=null;ui.inv=null;ui.tab='mine';ui.page=null;save();toast(`Du er med i «${g.name}».`);return'med'}
+ ui.inv=S.inv={g:o.g,k:o.k,n:o.n,m:navn(o.m)};ui.page='join';save();return'ny'}
+function readHash(){const h=location.hash;if(!h.startsWith('#iou.'))return;history.replaceState(null,'',location.pathname);
+ if(['feil','ingen'].includes(openInv(h)))toast('Lenken er ikke hel. Be om en ny.')}
+/* En invitasjon som ikke er besvart, vises igjen når appen åpnes */
+function ventende(){const v=S.inv;if(!v)return;if(!okInv(v)||S.groups.some(g=>g.id===v.g)){S.inv=null;save();return}
+ ui.inv=S.inv={g:v.g,k:v.k,n:v.n,m:navn(v.m)};ui.page='join'}
+/* Navnene i lenken er fra da den ble laget. Mens invitasjonen står åpen, hentes navnene som er i gruppen nå, fra mottakeren.
+   Da kan den som alt er med fra en annen nettleser, velge seg selv i stedet for å bli med en gang til.
+   Appen bare leser: den melder ikke fra til mottakeren at noe er hentet, og sender ingenting inn. */
+let titt=null;
+async function kikk(){const v=ui.inv;if(!v||!TJENER||titt===v.g)return;titt=v.g;
+ try{const g=newG({id:v.g,key:v.k,name:v.n}),ws=new WebSocket(`${TJENER}/g/${g.id}`,['iou',await proof(g)]);let ko=Promise.resolve();
+  ws.onopen=()=>ws.send(JSON.stringify({k:'hei',d:S.dev,siden:0}));
+  ws.onmessage=ev=>{let x;try{x=JSON.parse(ev.data)}catch{return}ko=ko.then(async()=>{
+   if(x.k==='ev')for(const r of x.e)try{const e=await unlock(g,r.m);if(e.id===r.id&&valid(e)&&!g.ev.some(y=>y.id===e.id))g.ev.push(e)}catch{}
+   if(x.k==='klar'){ws.close();const M=navn(Object.values(view(g).M).filter(m=>!m.gone).map(m=>[m.id,m.name]));
+    if(M.length&&ui.inv?.g===v.g){ui.inv.m=M;if(S.inv?.g===v.g){S.inv.m=M;save()}drawSoft()}}}).catch(()=>{})};
+  setTimeout(()=>ws.close(),15000)}catch{}}
 function demo(){const g=newG({name:'Eksempelfamilien',demo:true}),n=Date.now(),p={E:'emma',M:'mamma',P:'pappa'};let i=0;
  const a=(h,by,k,x)=>{const e={id:'d'+ ++i,t:n-h*H,d:S.dev,by,k,...x};g.ev.push(e);return e.id};
  a(200,p.M,'join',{name:'Mamma'});a(199,p.P,'join',{name:'Pappa'});a(198,p.E,'join',{name:'Emma'});
@@ -230,10 +253,14 @@ const SLIK={chrome:'Det kommer som regel en knapp her når appen har vært åpen
 const instKort=h=>{if(!NL||somApp()||(h==='mine'&&S.appNei))return'';const k=canInst();
  if(!k&&S.app)return h==='group'?'<p class="sub" id="inst">Appen ligger på denne mobilen. Se etter ikonet «IOU» blant appene.</p>':'';
  return`<div class="box" id="inst"><b>Legg IOU på hjemskjermen</b><span>${k?'Da åpner du appen fra et eget ikon, som andre apper.':SLIK[NL]}</span>${k||h==='mine'?`<div class="row">${k?btn('install','x','Legg appen på hjemskjermen','main'):''}${h==='mine'?btn('instnei','x','Ikke nå'):''}</div>`:''}</div>`};
+/* Feltet der invitasjonslenken kan limes inn. Trengs når lenken åpner seg et annet sted enn i appen: i en annen nettleser,
+   i nettleseren inne i Messenger eller Snapchat, eller i Safari når appen ligger på Hjem-skjermen på iPhone. */
+const limSkjema=egen=>`<form id="flim"${egen?'':' style="margin-top:22px"'}><label for="li">${egen?'Lim inn invitasjonslenken du fikk':'Er du invitert?<span style="font-weight:400">Trykk på lenken du fikk. Åpner den seg ikke her i appen, kan du lime den inn:</span>'}<input id="li" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Lim inn invitasjonslenken"></label>${egen?'<div class="row"><button class="main">Åpne invitasjonen</button><button type="button" data-a="page" data-k="">Avbryt</button></div>':'<button>Åpne invitasjonen</button>'}</form>`;
 const PAGE={
-start(){return`<div class="hero">${ticket({kind:'kino',text:'Kinokveld',from:0,to:1,why:''},i=>['Du','noen du er glad i'][i],'Gjelder når som helst','')}</div><p class="big">Lov noe til kjæresten, barnet eller forelderen din. Den som får lovnaden, veksler den inn når det passer, eller ber om å bytte.</p><div class="row"><button class="main" data-a="page" data-k="new" id="s-new">Lag en gruppe</button><button data-a="demo" id="s-demo">Prøv med eksempel</button></div>${instKort('start')}<p class="sub" style="margin-top:16px">Er du invitert? Trykk på lenken du fikk, så kobles du til.</p>`},
+start(){return`<div class="hero">${ticket({kind:'kino',text:'Kinokveld',from:0,to:1,why:''},i=>['Du','noen du er glad i'][i],'Gjelder når som helst','')}</div><p class="big">Lov noe til kjæresten, barnet eller forelderen din. Den som får lovnaden, veksler den inn når det passer, eller ber om å bytte.</p><div class="row"><button class="main" data-a="page" data-k="new" id="s-new">Lag en gruppe</button><button data-a="demo" id="s-demo">Prøv med eksempel</button></div>${instKort('start')}${limSkjema(false)}`},
 new(){return`<h2>Lag en gruppe</h2><form id="fnew"><label for="gn">Navn på gruppen<input id="gn" maxlength="40" required placeholder="For eksempel: Oss to"></label><label for="mn">Navnet ditt<input id="mn" maxlength="24" required placeholder="Fornavn eller Mamma/Pappa"></label><div class="row"><button class="main">Lag gruppen</button><button type="button" data-a="page" data-k="">Avbryt</button></div></form>`},
-join(){const v=ui.inv;return`<h2>Du er invitert til «${esc(v.n)}»</h2><div class="stack">${v.m.length?`<p>Dette er første gang gruppen åpnes på denne telefonen. Skriv navnet ditt for å bli med.</p>`:''}<form id="fjoin"><label for="jn">Navnet ditt<input id="jn" maxlength="24" required placeholder="Fornavn eller Mamma/Pappa"></label><div class="row"><button class="main">Bli med</button><button type="button" data-a="nojoin">Avbryt</button></div></form>${v.m.length?`<div class="box"><b>Har du vært med før, på en annen telefon?</b><p class="sub">Velg navnet ditt, så får du tilbake lovnadene dine.</p><div class="row">${v.m.map(m=>`<button data-a="rejoin" data-id="${m[0]}">Jeg er ${esc(m[1])}</button>`).join('')}</div></div>`:''}</div>`}};
+lim(){return`<h2>Åpne en invitasjon</h2>${limSkjema(true)}`},
+join(){const v=ui.inv;return`<h2>Du er invitert til «${esc(v.n)}»</h2><div class="stack">${v.m.length?`<p>Dette er første gang gruppen åpnes her. Skriv navnet ditt for å bli med.</p>`:''}<form id="fjoin"><label for="jn">Navnet ditt<input id="jn" maxlength="24" required placeholder="Fornavn eller Mamma/Pappa"></label><div class="row"><button class="main">Bli med</button><button type="button" data-a="nojoin">Avbryt</button></div></form>${v.m.length?`<div class="box"><b>Har du vært med før, på en annen telefon eller i en annen nettleser?</b><p class="sub">Velg navnet ditt, så får du tilbake lovnadene dine.</p><div class="row">${v.m.map(m=>`<button data-a="rejoin" data-id="${m[0]}">Jeg er ${esc(m[1])}</button>`).join('')}</div></div>`:''}</div>`}};
 const TAB={
 mine(g,V){const m=g.me,L=V.I.filter(o=>live(o)&&(o.from===m||o.to===m)),n=L.filter(o=>needs(o,m)),r=L.filter(o=>!needs(o,m));
  if(!L.length&&Object.values(V.M).filter(x=>!x.gone).length<2)return`<div class="stack"><h2>Inviter den første</h2><p>Du er alene i «${esc(g.name)}». Send en invitasjon, så kan dere begynne.</p>${btn('invite','x','Inviter noen','main')}<p class="sub">Har barnet ikke egen mobil? Legg det til på denne telefonen under «Gruppe».</p></div>${instKort('mine')}`;
@@ -248,13 +275,13 @@ group(g,V){const ms=Object.values(V.M).filter(m=>!m.gone);
  <div class="row">${btn('update','x','Oppdater appen')}${!NL&&canInst()?btn('install','x','Legg appen på hjemskjermen'):''}</div><p class="sub">Du har versjon ${VERSJON}. Oppdatering sletter ingen lovnader.</p>${instKort('group')}</div>
  <h2>Medlemmer</h2><ol style="margin:0;max-width:560px">${ms.map(m=>`<li style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><span><b>${esc(m.name)}</b>${g.mine.includes(m.id)?' · på denne telefonen':''}</span>${ui.open?.k==='kick'&&ui.open.id===m.id?`<span class="row">${btn('kick2',m.id,'Ja, fjern','main')}${btn('close',m.id,'Avbryt')}</span>`:g.demo||m.id===g.me?'':btn('kick',m.id,'Fjern')}</li>`).join('')}</ol>
  ${g.demo?'':`<h2>Uten egen mobil</h2><form id="fadd"><label for="an">Legg til en person på denne telefonen<input id="an" maxlength="24" required placeholder="For eksempel navnet på et barn"></label><button>Legg til</button></form>
- <h2>Varsel på telefonen</h2><div class="stack"><p>Få beskjed når noen har sendt deg noe, også når appen er lukket. Varselet sier ikke hva det gjelder.</p>${canPush()?btn('alert','x',g.push?'Slå av varsel':'Slå på varsel'):'<p class="empty">Denne nettleseren kan ikke vise varsler. På iPhone må appen først legges på hjemskjermen fra Safari, og invitasjonen åpnes der.</p>'}</div>`}
- <h2>Grupper</h2><div class="stack"><div class="row"><button data-a="page" data-k="new" id="g-new">Lag ny gruppe</button>${ui.open?.k==='del'?`${btn('del2','x',g.demo?'Ja, fjern eksempelet':'Ja, forlat og slett her','main')}${btn('close','x','Avbryt')}`:btn('del','x',g.demo?'Fjern eksempelet':'Forlat gruppen')}</div><p class="sub">Lovnadene ligger på telefonene i gruppen. En kryptert kopi ligger på en server hos Cloudflare, så alle får dem. Bare de som har invitasjonen, kan lese den. Kopien slettes når gruppen ikke er brukt på 400 dager. Bytter du telefon, åpner du en ny invitasjon og velger navnet ditt.</p></div>`}};
+ <h2>Varsel på telefonen</h2><div class="stack"><p>Få beskjed når noen har sendt deg noe, også når appen er lukket. Varselet sier ikke hva det gjelder.</p>${canPush()?btn('alert','x',g.push?'Slå av varsel':'Slå på varsel'):'<p class="empty">Denne nettleseren kan ikke vise varsler. På iPhone må appen først legges på Hjem-skjermen fra Safari: trykk Del-knappen og «Legg til på Hjem-skjerm». Åpne den fra ikonet og lim inn invitasjonslenken der.</p>'}</div>`}
+ <h2>Grupper</h2><div class="stack"><div class="row"><button data-a="page" data-k="new" id="g-new">Lag ny gruppe</button><button data-a="page" data-k="lim" id="g-lim">Åpne en invitasjon</button>${ui.open?.k==='del'?`${btn('del2','x',g.demo?'Ja, fjern eksempelet':'Ja, forlat og slett her','main')}${btn('close','x','Avbryt')}`:btn('del','x',g.demo?'Fjern eksempelet':'Forlat gruppen')}</div><p class="sub">Lovnadene ligger på telefonene i gruppen. En kryptert kopi ligger på en server hos Cloudflare, så alle får dem. Bare de som har invitasjonen, kan lese den. Kopien slettes når gruppen ikke er brukt på 400 dager. Bytter du telefon, åpner du en ny invitasjon og velger navnet ditt.</p></div>`}};
 function drawNet(){const g=G(),e=$('net'),w=!storeOk?'Telefonen lar ikke appen lagre. Lovnader forsvinner når siden lukkes. Er du i privat modus?':g&&!g.demo&&!ui.page&&!TJENER?'Sending mellom telefoner er ikke slått på ennå. Eksempelet og flere personer på samme telefon virker.':g&&!g.demo&&!ui.page&&(N(g).feil>1||navigator.onLine===false)&&!N(g).klar?'Ingen forbindelse. Det du gjør, lagres og sendes senere.':'';e.hidden=!w;e.textContent=w}
 function draw(){const a=document.activeElement?.id,g=G(),pg=ui.page||(g?null:'start');
  $('grp').innerHTML=S.groups.length>1&&!pg?`<select id="gs" aria-label="Velg gruppe">${S.groups.map(x=>`<option value="${x.id}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'';
  $('tabs').hidden=!!pg;$('tabs').style.display=pg?'none':'';$('who').innerHTML='';
- if(pg){$('main').innerHTML='<div style="height:16px"></div>'+PAGE[pg]()}
+ if(pg){$('main').innerHTML='<div style="height:16px"></div>'+PAGE[pg]();if(pg==='join')kikk()}
  else{const V=view(g),c=p=>V.I.filter(o=>needs(o,p)).length;
   if(g.mine.length>1)$('who').innerHTML='<span>Du er</span>'+g.mine.filter(p=>V.M[p]&&!V.M[p].gone).map(p=>`<button id="p-${p}" data-a="me" data-k="${p}" aria-pressed="${p===g.me}">${esc(V.n(p))}${c(p)?` (${c(p)})`:''}</button>`).join('');
   $('tabs').innerHTML=[['mine','Lovnader'],['send','Send'],['log','Logg'],['group','Gruppe']].map(([k,n])=>`<button id="t-${k}" data-a="tab" data-k="${k}" aria-pressed="${ui.tab===k}">${n}${k==='mine'&&c(g.me)?` <b>${c(g.me)}</b>`:''}</button>`).join('');
@@ -276,7 +303,7 @@ addEventListener('appinstalled',()=>{instEv=null;S.app=true;save();toast('Appen 
 const A={
 page(d){ui.page=d.k||null;ui.open=null;scrollTo(0,0)},
 demo(){const g=demo();S.groups=S.groups.filter(x=>!x.demo);S.groups.push(g);S.cur=g.id;ui.tab='mine';save();scrollTo(0,0)},
-nojoin(){ui.inv=null;ui.page=null},rejoin(d){join(d.id,ui.inv.m.find(m=>m[0]===d.id)[1])},
+nojoin(){ui.inv=null;ui.page=null;S.inv=null;save()},rejoin(d){join(d.id,ui.inv.m.find(m=>m[0]===d.id)[1])},
 me(d,o,g){g.me=d.k;ui.open=ui.draft=null;ui.tab='mine';save();scrollTo(0,0)},tab(d){ui.tab=d.k;ui.open=null;ui.show=ui.qr=false;scrollTo(0,0)},lf(d){ui.lf=d.k},
 pre(d){const q=IDEA[d.id];Object.assign(ui.draft,{kind:q[0],text:q[1],why:q[2]});scrollTo(0,0)},tpre(d){ui.open.text=d.t;ui.open.kind=d.k},
 use(d,o){ui.open={id:o.id,k:'use'}},trade(d,o){ui.open={id:o.id,k:'trade',text:'',kind:'annet'}},forgive(d,o){ui.open={id:o.id,k:'forgive'}},kick(d){ui.open={id:d.id,k:'kick'}},del(){ui.open={k:'del'}},close(){ui.open=null},
@@ -308,7 +335,9 @@ async update(){let v;try{const r=await fetch('versjon.json?t='+Date.now(),{cache
   if(ny&&ny.state!=='activated')await Promise.race([new Promise(r=>ny.addEventListener('statechange',()=>ny.state==='activated'&&r())),new Promise(r=>setTimeout(r,5000))]);
   await(await fetch(location.pathname,{cache:'reload'})).text()}catch{}
  location.reload()}};
-function join(id,name){const v=ui.inv,g=newG({id:v.g,key:v.k,name:v.n,me:id,mine:[id]});S.groups.push(g);S.cur=g.id;ui.inv=ui.page=null;ui.tab='mine';emit(g,'join',{name});connect();navigator.storage?.persist?.();toast(`Du er med i «${g.name}». Lovnadene hentes nå.`)}
+function join(id,name){const v=ui.inv,x=S.groups.find(g=>g.id===v.g);S.inv=null;ui.inv=ui.page=null;ui.tab='mine';
+ if(x){S.cur=x.id;save();toast(`Du er med i «${x.name}».`);return}   /* gruppen kom inn fra en annen fane i mellomtiden */
+ const g=newG({id:v.g,key:v.k,name:v.n,me:id,mine:[id]});S.groups.push(g);S.cur=g.id;emit(g,'join',{name});connect();navigator.storage?.persist?.();toast(`Du er med i «${g.name}». Lovnadene hentes nå.`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=G(),d=b.dataset;clearTimeout(tt);$('toast').hidden=true;
  const o=g&&d.id&&view(g).I.find(o=>o.id===d.id);if(['use','trade','forgive','when','unuse','done','forgive2','tsend','undo','no','yes'].includes(d.a)&&(!o||!live(o)||(['undo','no','yes'].includes(d.a)&&!o.trade))){ui.open=null;toast('Denne er endret i mellomtiden.');draw();return}
  A[d.a](d,o,g);draw()});
@@ -316,13 +345,14 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.d;if(k)(ui.op
 document.addEventListener('change',e=>{if(e.target.id==='gs'){S.cur=e.target.value;ui.open=ui.draft=null;ui.tab='mine';e.target.blur();save();draw()}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id,v=i=>$(i).value.trim(),g=G();document.activeElement?.blur();late=false;
  if(f==='fnew'){if(!v('gn')||!v('mn'))return toast('Fyll ut begge feltene.');const m=rid(),x=newG({name:v('gn'),me:m,mine:[m]});S.groups.push(x);S.cur=x.id;emit(x,'join',{name:v('mn')});ui.page=null;ui.tab='mine';connect();navigator.storage?.persist?.();toast('Gruppen er laget.')}
+ if(f==='flim'){const r=openInv(v('li'));if(r==='ingen')return toast('Fant ingen invitasjon i det du limte inn. Kopier hele lenken fra meldingen.');if(r==='feil')return toast('Lenken er ikke hel. Kopier den på nytt, eller be om en ny.');scrollTo(0,0)}
  if(f==='fjoin'){if(!v('jn'))return toast('Skriv navnet ditt.');const same=ui.inv.m.some(m=>m[1].toLowerCase()===v('jn').toLowerCase());if(same)return toast('Det navnet er tatt. Er det deg, velg det under.');join(rid(),v('jn'))}
  if(f==='fadd'){if(!v('an'))return toast('Skriv et navn.');const m=rid(),n=v('an');g.mine.push(m);emit(g,'join',{name:n},m);pushSync(g);toast(`${n} er lagt til. Bytt person øverst.`)}
  if(f==='fsend'){const d=ui.draft,t=d.text.trim();if(!t)return toast('Skriv hva du lover.');const q=d.kind==='annet'&&IDEA.find(q=>q[1].toLowerCase()===t.toLowerCase()),n=emit(g,'send',{to:d.to,kind:q?q[0]:d.kind,text:t,why:d.why.trim()});ui.draft=null;ui.tab='mine';told(`«${t}» er sendt.`,{from:g.me,to:n.to},g);scrollTo(0,0)}
  draw()});
 addEventListener('hashchange',()=>{readHash();draw();connect()});
-addEventListener('storage',e=>{if(e.key===KEY){load();drawSoft()}});
-load();readHash();draw();connect();
+addEventListener('storage',e=>{if(e.key===KEY){load();if(ui.inv&&!typing()&&S.groups.some(g=>g.id===ui.inv.g)){ui.inv=null;ui.page=null}drawSoft()}});
+load();ventende();readHash();draw();connect();
 /* ---------- Åpningsskjerm: ikonet står i minst 3 og høyst 5 sekunder mens appen laster og henter siste nytt ----------
    Tiden regnes fra skjermen først ble vist (splashT). Skjermen og funksjonen splashUt ligger øverst i <body>.
    Der tas skjermen også bort etter 5 sekunder om denne koden ikke kjører. */
