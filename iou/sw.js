@@ -1,6 +1,6 @@
 // IOU family edition – siden hentes alltid fra nett først. Uten nett brukes siste lagrede versjon.
-const VERSION = 'iou-1.1';
-const CORE = ['./', './manifest.webmanifest', './ikon-192.png', './ikon-512.png'];
+const VERSION = 'iou-1.1-ikon2';   // nytt app-ikon 29.12.2026. Appen selv er fortsatt versjon 1.1
+const CORE = ['./', './manifest.webmanifest', './ikon-192.png', './ikon-512.png', './ikon-maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('iou-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
