@@ -70,7 +70,9 @@ ol time{font-size:14px}
 </div>
 <script>
 {
-const VERSJON='1.0';
+const VERSJON='1.1';
+/* Adressen til mottakeren hos Cloudflare (wss://…). Tom = sending er av. */
+const TJENER='wss://iou.prototypedesign.workers.dev';
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ICON={
 hus:'<path d="M6 24 24 8l18 16M11 21v19h26V21M20 40V28h8v12"/>',
@@ -85,7 +87,7 @@ const KN={hus:'Husarbeid',klipp:'Hage og ute',kino:'Kino og spill',blomst:'Gave'
 
 const IDEA=[
 ['kino','Kinokveld',''],['blomst','Blomster',''],['spa','Spa-dag',''],['mat','Frokost på senga',''],['klipp','Klippe plenen','Klatrepark på lørdag'],['hus','Ta oppvasken','En time ekstra spilletid'],['hus','Støvsuge stua','Skyss til trening'],['tur','Tur til badeland','Kampen jeg gikk glipp av'],['kino','Velge fredagsfilmen','Leksene gjort hele uka'],['mat','Lage favorittmiddagen din','Avtalen jeg glemte'],['hus','Alt husarbeid en lørdag','Fri helg'],['tur','Fisketur','Bursdagsgave'],['annet','En hel kveld uten mobil','']];
-const NTFY='https://ntfy.sh',KEY='iou-app-1',H=36e5,D=24*H;
+const KEY='iou-app-1',H=36e5,D=24*H;
 const rid=(n=9)=>{const b=crypto.getRandomValues(new Uint8Array(n));return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')};
 const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'')};
 const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -93,7 +95,7 @@ const enc=new TextEncoder,dec=new TextDecoder;
 
 /* ---------- Lagring ---------- */
 let S={dev:rid(),cur:null,groups:[]},ui={tab:'mine',open:null,lf:'alle',draft:null,q:'',page:null,inv:null},storeOk=true;
-const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.dev)S=x}catch{storeOk=false}};
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.dev){S=x;for(const g of S.groups){g.at??={};g.seq??=0;g.cur??={};for(const k of['ack','sent','seen','seenDev','told'])delete g[k]}}}catch{storeOk=false}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));storeOk=true}catch{storeOk=false}};
 const G=()=>S.groups.find(g=>g.id===S.cur);
 
@@ -109,7 +111,6 @@ function view(g){
   if(e.k==='join'&&str(e.name,24)){const m=M[by]??={id:by,devs:{}};if(!m.name)say('Gruppe',`${e.name} ble med.`);m.name=e.name;m.gone=false;m.devs[e.d]??=e.t}
   else if(!M[by])continue;
   else if(e.k==='leave'&&M[e.m]&&!M[e.m].gone){M[e.m].gone=true;M[e.m].devs={};say('Gruppe',e.m===by?`${n(by)} forlot gruppen.`:`${n(by)} fjernet ${n(e.m)} fra gruppen.`)}
-  else if(e.k==='alert')M[by].alert=!!e.on;
   else if(e.k==='send'&&M[e.to]&&e.to!==by&&str(e.text,60)){I[e.id]={id:e.id,from:by,to:e.to,kind:e.kind,text:e.text,why:e.why||'',st:'aktiv',at:e.t};say('Sendt',`${n(by)} sendte «${e.text}» til ${n(e.to)}.`)}
   else if(!o||!mine||!live(o))continue;
   else if(e.k==='use'&&o.to===by&&o.st==='aktiv'&&!x&&str(e.when,60)){o.st='innløst';o.when=e.when;say('Innløst',`${n(by)} vekslet inn «${o.text}». Når: ${e.when.toLowerCase()}.`)}
@@ -126,51 +127,50 @@ const needs=(o,p)=>live(o)&&(o.trade?(o.from===p||o.to===p)&&o.trade.by!==p:o.st
 function emit(g,k,x={},by=g.me){const e={id:rid(),t:Math.max(Date.now(),1+Math.max(0,...g.ev.map(e=>e.t))),d:S.dev,by,k,...x};g.ev.push(e);save();flush(g);return e}
 function merge(g,list){let n=0;for(const e of Array.isArray(list)?list:[])if(valid(e)&&!g.ev.some(x=>x.id===e.id)){g.ev.push(e);n++}if(n)save();return n}
 
-/* ---------- Sending mellom telefoner (kryptert, via ntfy.sh som holder på meldinger i 12 timer) ---------- */
-const topic=g=>'iou-'+g.id,keys={};
+/* ---------- Sending mellom telefoner: kryptert her, mottakeren hos Cloudflare tar bare vare på det ---------- */
+const keys={},bevis={},nett={};
 const key=async g=>keys[g.id]??=await crypto.subtle.importKey('raw',un(g.key),'AES-GCM',false,['encrypt','decrypt']);
+const proof=async g=>bevis[g.id]??=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(g.key+'|iou-mottaker'))));
 async function lock(g,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(g),enc.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)}
 async function unlock(g,s){const u=un(s);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},await key(g),u.slice(12))))}
-let pause=0,netOk=null;
-async function post(t,body,h){if(Date.now()<pause)return false;try{const r=await fetch(NTFY+'/'+t,{method:'POST',body,headers:h});if(r.status===429)pause=Date.now()+6e5;netOk=r.ok;return r.ok}catch{netOk=false;return false}finally{drawNet()}}
-function devs(g,V=view(g)){const o={};for(const m of Object.values(V.M))if(!m.gone)for(const[d,t]of Object.entries(m.devs))if(d!==S.dev)o[d]=Math.min(o[d]??1/0,t);return o}
-const missing=(g,ds)=>g.ev.filter(e=>Object.entries(ds).some(([d,t])=>!g.ack[e.id]?.includes(d)&&(e.d===S.dev?e.t>Date.now()-30*D||e.t<t:e.t<t)));
-const busy={};
-async function flush(g,force){if(g.demo)return;if(busy[g.id]){busy[g.id]=2;return}busy[g.id]=1;
- try{const ds=devs(g),now=Date.now(),newest=Math.max(0,...Object.keys(ds).map(d=>g.seenDev[d]??=now));
- const due=(Object.keys(ds).length?missing(g,ds):g.ev.filter(e=>e.d===S.dev)).filter(e=>{const s=g.sent[e.id];return!s||s<newest||force&&now-s>3*H});
- let batch=[],size=60;const send=async()=>{if(!batch.length)return true;const b=batch;batch=[];size=60;const at=Date.now();if(!await post(topic(g),await lock(g,{d:S.dev,e:b})))return false;for(const e of b)g.sent[e.id]=at;save();return true};
- let ok=true;for(const e of due){const n=enc.encode(JSON.stringify(e)).length+1;if(size+n>2700&&!(ok=await send()))break;batch.push(e);size+=n}
- if(ok)await send();
- const V=view(g);for(const e of due)if(e.d===S.dev&&g.sent[e.id]&&!g.told[e.id]){g.told[e.id]=1;const o=V.I.find(o=>o.id===(e.i||e.id)),to=e.to||(o&&other(o,e.by));if(to&&V.M[to]?.alert&&to!==e.by&&!V.M[to].devs[S.dev])await post(topic(g)+'-'+to,'Du har fått en ny beskjed. Åpne appen for å se den.',{Title:'IOU family edition'})}
- save()}finally{const again=busy[g.id]===2;busy[g.id]=0;if(again)flush(g)}drawSoft()}
-const ackQ={},ackT={};
-function ack(g,ids){(ackQ[g.id]??=[]).push(...ids);clearTimeout(ackT[g.id]);ackT[g.id]=setTimeout(async()=>{const a=ackQ[g.id].splice(0);for(let i=0;i<a.length;i+=120)await post(topic(g),await lock(g,{d:S.dev,a:a.slice(i,i+120)}))},500)}
-async function got(g,m){if(g.seen.includes(m.id))return;let x;try{x=await unlock(g,m.message)}catch{return}
- if(!S.groups.includes(g)||g.seen.includes(m.id))return;g.seen.push(m.id);g.seen=g.seen.slice(-400);if(!x||x.d===S.dev||!ID.test(x.d)){save();return}
- const mark=i=>{if(!ID.test(i))return;const a=g.ack[i]??=[];if(!a.includes(x.d))a.push(x.d)};
- if(Array.isArray(x.a))x.a.forEach(mark);
- if(Array.isArray(x.e)){const n=merge(g,x.e);x.e.forEach(e=>mark(e?.id));ack(g,x.e.map(e=>e?.id).filter(i=>ID.test(i)));if(n){if(document.hidden)document.title='(ny) IOU family edition';flush(g)}}
- save();drawSoft()}
-let es,esT=0;
-function connect(){es?.close();es=null;const gs=S.groups.filter(g=>!g.demo);if(!gs.length||document.hidden)return;
- es=new EventSource(`${NTFY}/${gs.map(topic).join(',')}/sse?since=12h`);
- es.onopen=()=>{clearTimeout(esT);esT=0;netOk=true;drawNet()};es.onerror=()=>{esT||=setTimeout(()=>{netOk=false;drawNet()},8000);if(es?.readyState===2)setTimeout(connect,15000)};
- es.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch{return}if(m.event!=='message'||!m.message)return;netOk=true;const g=S.groups.find(g=>topic(g)===m.topic);if(g)got(g,m)}}
-document.addEventListener('visibilitychange',()=>{document.title='IOU family edition';if(document.hidden){es?.close();es=null}else{connect();S.groups.forEach(g=>flush(g,true))}});
-addEventListener('online',()=>{connect();S.groups.forEach(g=>flush(g))});
-setInterval(()=>{if(!document.hidden)S.groups.forEach(g=>{if(!g.demo&&!busy[g.id])flush(g)})},3e4);
+const N=g=>nett[g.id]??={ws:null,klar:false,feil:0,t:0,ko:Promise.resolve(),sendt:new Set};
+const put=(g,o)=>{const n=N(g);if(n.ws?.readyState===1){n.ws.send(JSON.stringify(o));return true}return false};
+/* Hvem en hendelse gjelder, så riktig telefon kan få varsel */
+function target(g,V,e){const o=V.I.find(o=>o.id===(e.i||e.id)),to=e.to||(o&&other(o,e.by));return to&&to!==e.by&&!g.mine.includes(to)?to:undefined}
+async function flush(g){const n=N(g);if(g.demo||!n.klar)return;const V=view(g);
+ for(const e of g.ev)if(!g.at[e.id]&&!n.sendt.has(e.id)&&(e.d===S.dev)){n.sendt.add(e.id);const m=await lock(g,e);if(!put(g,{k:'ny',id:e.id,m,n:target(g,V,e)})){n.sendt.delete(e.id);return}}}
+async function got(g,x){const n=N(g);
+ if(x.k==='ev'){const inn=[];let top=g.seq;for(const r of x.e){top=Math.max(top,r.s);if(!g.at[r.id]){g.at[r.id]=r.s;if(!g.ev.some(e=>e.id===r.id))try{const e=await unlock(g,r.m);if(e.id===r.id)inn.push(e)}catch{}}}
+  if(!S.groups.includes(g))return;g.seq=top;merge(g,inn);if(inn.length&&n.klar)put(g,{k:'sett',s:top});save();drawSoft()}
+ else if(x.k==='klar'){n.klar=true;n.feil=0;g.cur=x.c||{};g.vapid=x.v;put(g,{k:'sett',s:g.seq});save();flush(g);pushSync(g);drawSoft()}
+ else if(x.k==='c'&&ID.test(x.d)){g.cur[x.d]=Math.max(g.cur[x.d]||0,x.s);save();drawSoft()}
+ else if(x.k==='full')toast('Gruppen er full. Lag en ny gruppe for nye lovnader.')}
+async function open(g){const n=N(g);if(!TJENER||g.demo||document.hidden||n.ws&&n.ws.readyState<2)return;clearTimeout(n.t);
+ const pr=await proof(g);if(n.ws&&n.ws.readyState<2)return;const ws=n.ws=new WebSocket(`${TJENER}/g/${g.id}`,['iou',pr]);n.klar=false;n.sendt.clear();
+ ws.onopen=()=>ws.send(JSON.stringify({k:'hei',d:S.dev,siden:g.seq}));
+ ws.onmessage=ev=>{let x;try{x=JSON.parse(ev.data)}catch{return}n.ko=n.ko.then(()=>got(g,x)).catch(()=>{})};
+ ws.onclose=()=>{if(n.ws!==ws)return;n.klar=false;n.ws=null;n.feil++;drawNet();if(S.groups.includes(g)&&!document.hidden)n.t=setTimeout(()=>open(g),Math.min(6e4,1500*2**n.feil))}}
+function shut(g){const n=N(g),w=n.ws;clearTimeout(n.t);n.ws=null;n.klar=false;w?.close()}
+const connect=()=>S.groups.forEach(open);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)S.groups.forEach(shut);else{S.groups.forEach(g=>N(g).feil=0);connect()}});
+addEventListener('pagehide',()=>S.groups.forEach(shut));addEventListener('pageshow',e=>{if(e.persisted)connect()});
+addEventListener('online',()=>{S.groups.forEach(g=>N(g).feil=0);connect()});
+
+/* ---------- Varsel når appen er lukket ---------- */
+const canPush=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+async function pushSync(g){if(!g.push||!canPush()||!g.vapid)return;try{const reg=await navigator.serviceWorker.ready;let p=await reg.pushManager.getSubscription();
+ if(Notification.permission!=='granted'){g.push=false;save();drawSoft();return}
+ p??=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:un(g.vapid)});for(const m of g.mine)put(g,{k:'push',n:m,ep:p.endpoint})}catch(e){g.push=false;save();toast('Telefonen tillot ikke varsel.');drawSoft()}}
 
 /* ---------- Grupper og lenker ---------- */
-const newG=(x)=>({id:rid(12),key:b64(crypto.getRandomValues(new Uint8Array(16))),name:'',me:null,mine:[],ev:[],ack:{},sent:{},seen:[],seenDev:{},told:{},...x});
-function link(g,withEv){const V=view(g),ds=devs(g,V),o={g:g.id,k:g.key,n:g.name,m:Object.values(V.M).filter(m=>!m.gone).map(m=>[m.id,m.name])};
- if(withEv)o.e=missing(g,ds).filter(e=>e.d===S.dev).slice(-8);
+const newG=(x)=>({id:rid(12),key:b64(crypto.getRandomValues(new Uint8Array(16))),name:'',me:null,mine:[],ev:[],at:{},seq:0,cur:{},push:false,...x});
+function link(g){const V=view(g),o={g:g.id,k:g.key,n:g.name,m:Object.values(V.M).filter(m=>!m.gone).map(m=>[m.id,m.name])};
  return location.origin+location.pathname+'#iou.'+b64(enc.encode(JSON.stringify(o)))}
 function readHash(){const h=location.hash;if(!h.startsWith('#iou.'))return;history.replaceState(null,'',location.pathname);
  let o;try{o=JSON.parse(dec.decode(un(h.slice(5))))}catch{toast('Lenken er ikke hel. Be om en ny.');return}
  if(!/^[\w-]{16}$/.test(o.g)||!/^[\w-]{22}$/.test(o.k)||!str(o.n,40)||!Array.isArray(o.m)){toast('Lenken er ikke hel. Be om en ny.');return}
  const g=S.groups.find(g=>g.id===o.g);
- if(g){S.cur=g.id;const ids=(o.e||[]).filter(valid).map(e=>e.id),n=merge(g,o.e);if(ids.length)ack(g,ids);ui.tab='mine';ui.page=null;save();toast(n?'Ny beskjed er hentet.':'Alt i lenken er alt hentet.')}
+ if(g){S.cur=g.id;ui.tab='mine';ui.page=null;save();toast(`Du er med i «${g.name}».`)}
  else{ui.inv={...o,m:o.m.filter(m=>Array.isArray(m)&&ID.test(m[0])&&str(m[1],24)).slice(0,20)};ui.page='join'}}
 function demo(){const g=newG({name:'Eksempelfamilien',demo:true}),n=Date.now(),p={E:'emma',M:'mamma',P:'pappa'};let i=0;
  const a=(h,by,k,x)=>{const e={id:'d'+ ++i,t:n-h*H,d:S.dev,by,k,...x};g.ev.push(e);return e.id};
@@ -198,7 +198,7 @@ function card(o,V,g){const m=g.me,n=V.n,x=o.trade,op=ui.open?.id===o.id&&live(o)
  if(op?.k==='forgive')act=`<div class="box"><b>Slette gjelden? ${esc(n(o.from))} slipper å gjøre dette.</b><div class="row">${btn('forgive2',o.id,'Ja, slett','main')}${btn('close',o.id,'Avbryt')}</div></div>`;
  if(op?.k==='trade')act=`<div class="box"><label for="tt">Hva skal den byttes i?<input id="tt" data-d="text" maxlength="60" value="${esc(op.text)}" placeholder="Skriv eller velg under"></label><div class="row">${IDEA.slice(0,8).filter(q=>q[1]!==o.text).slice(0,6).map(q=>`<button data-a="tpre" data-k="${q[0]}" data-t="${q[1]}">${q[1]}</button>`).join('')}</div><div class="row">${btn('tsend',o.id,'Send forespørsel','main')}${btn('close',o.id,'Avbryt')}</div></div>`;
  const to=other(o,m),od=Object.keys(V.M[to]?.devs||{}).filter(d=>d!==S.dev);
- if(!g.demo&&od.length&&g.ev.some(e=>(e.id===o.id||e.i===o.id)&&e.d===S.dev&&!od.some(d=>g.ack[e.id]?.includes(d))))tag+=`${tag?'<br>':''}Ikke hentet på telefonen til ${esc(n(to))} ennå`;
+ if(!g.demo&&od.length&&g.ev.some(e=>(e.id===o.id||e.i===o.id)&&e.d===S.dev&&!od.some(d=>g.at[e.id]&&g.cur[d]>=g.at[e.id])))tag+=`${tag?'<br>':''}Ikke hentet på telefonen til ${esc(n(to))} ennå`;
  return ticket(o,n,tag,act,!live(o))}
 const grid=(a,e,V,g)=>a.length?`<div class="grid">${a.map(o=>card(o,V,g)).join('')}</div>`:`<p class="empty">${e}</p>`;
 const canInst=()=>!!instEv&&!matchMedia('(display-mode:standalone)').matches;
@@ -215,14 +215,14 @@ send(g,V){const to=Object.values(V.M).filter(x=>!x.gone&&x.id!==g.me);if(!to.len
  return`<h2>Lov bort noe</h2><form id="fsend"><label for="to">Til<select id="to" data-d="to">${to.map(x=>`<option value="${x.id}"${x.id===d.to?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label for="text">Hva lover du?<input id="text" data-d="text" maxlength="60" required value="${esc(d.text)}" placeholder="For eksempel: Kinokveld"></label><label for="kind">Type<select id="kind" data-d="kind">${kinds(d.kind)}</select></label><label for="why">Til gjengjeld for (valgfritt)<input id="why" data-d="why" maxlength="60" value="${esc(d.why)}"></label><button class="main">Send IOU</button></form><h2>Trenger du en idé?</h2><div class="row">${IDEA.map((q,i)=>`<button data-a="pre" data-id="${i}">${q[1]}</button>`).join('')}</div>`},
 log(g,V){const f=ui.lf,q=ui.q.toLowerCase(),l=V.L.filter(e=>(f==='alle'||e.k===f)&&e.m.toLowerCase().includes(q)),a=V.I.filter(o=>!live(o)&&(o.text+o.why).toLowerCase().includes(q)).sort((x,y)=>y.end-x.end);
  return`<h2>Logg</h2><label for="q" style="max-width:560px">Søk i logg og arkiv<input id="q" type="search" value="${esc(ui.q)}"></label><div class="row" style="margin-top:12px">${['alle','Sendt','Innløst','Bytte','Innfridd','Gruppe'].map(k=>`<button id="l-${k}" data-a="lf" data-k="${k}" aria-pressed="${f===k}">${k==='alle'?'Alle':k}</button>`).join('')}</div><ol>${l.slice(0,100).map(e=>`<li><time>${when(e.t)}</time><span>${esc(e.m)}</span></li>`).join('')||'<li>Ingen treff.</li>'}</ol><h2>Arkiv</h2>${grid(a.slice(0,60),'Innfridde, byttede og slettede lovnader havner her.',V,g)}`},
-group(g,V){const ms=Object.values(V.M).filter(m=>!m.gone),me=V.M[g.me];
+group(g,V){const ms=Object.values(V.M).filter(m=>!m.gone);
  return`<h2>${esc(g.name)}</h2><div class="stack">${g.demo?'<p class="empty">Dette er et eksempel. Alle tre ligger på samme telefon. Lag din egen gruppe for å invitere noen.</p>':`<p>Send en lenke. Den som trykker på den, skriver navnet sitt og er koblet til. Ingenting må lastes ned først.</p><div class="row">${btn('invite','x','Inviter noen','main')}${btn('qr','x',ui.qr?'Skjul QR-kode':'Vis QR-kode')}</div>${ui.qr?'<div id="qr"></div>':''}${ui.show?`<div class="box"><b>Invitasjonslenke</b><span class="link">${esc(link(g))}</span></div>`:''}<p class="sub">Alle som har lenken, kan bli med og lese gruppen. Send den bare til dem som skal være med.</p>`}
  <div class="row">${btn('update','x','Oppdater appen')}${canInst()?btn('install','x','Legg appen på hjemskjermen'):''}</div><p class="sub">Du har versjon ${VERSJON}. Oppdatering sletter ingen lovnader.</p></div>
  <h2>Medlemmer</h2><ol style="margin:0;max-width:560px">${ms.map(m=>`<li style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><span><b>${esc(m.name)}</b>${g.mine.includes(m.id)?' · på denne telefonen':''}</span>${ui.open?.k==='kick'&&ui.open.id===m.id?`<span class="row">${btn('kick2',m.id,'Ja, fjern','main')}${btn('close',m.id,'Avbryt')}</span>`:g.demo||m.id===g.me?'':btn('kick',m.id,'Fjern')}</li>`).join('')}</ol>
  ${g.demo?'':`<h2>Uten egen mobil</h2><form id="fadd"><label for="an">Legg til en person på denne telefonen<input id="an" maxlength="24" required placeholder="For eksempel navnet på et barn"></label><button>Legg til</button></form>
- <h2>Varsel på telefonen</h2><div class="stack"><p>Appen kan ikke varsle når den er lukket. Den gratis appen ntfy kan gjøre det for deg. Varselet sier bare at det har kommet en beskjed, ikke hva den gjelder.</p>${me?.alert?`<div class="box"><p>Varsel er på for ${esc(me.name)}. Installer ntfy (<a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a>, <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a>), trykk + og lim inn dette emnet:</p><span class="link">${topic(g)}-${g.me}</span><div class="row">${btn('copyt','x','Kopier emnet')}</div></div>`:''}${btn('alert','x',me?.alert?'Slå av varsel':'Slå på varsel')}</div>`}
- <h2>Grupper</h2><div class="stack"><div class="row"><button data-a="page" data-k="new" id="g-new">Lag ny gruppe</button>${ui.open?.k==='del'?`${btn('del2','x',g.demo?'Ja, fjern eksempelet':'Ja, forlat og slett her','main')}${btn('close','x','Avbryt')}`:btn('del','x',g.demo?'Fjern eksempelet':'Forlat gruppen')}</div><p class="sub">Lovnadene ligger på telefonene i gruppen, ikke på en nettkonto. Slettes nettleserdata, kan du bli med igjen med en ny invitasjon og velge navnet ditt. På iPhone bør appen alltid åpnes i Safari.</p></div>`}};
-function drawNet(){const g=G(),e=$('net'),w=!storeOk?'Telefonen lar ikke appen lagre. Lovnader forsvinner når siden lukkes. Er du i privat modus?':g&&!g.demo&&!ui.page&&netOk===false?'Ingen forbindelse. Det du gjør, lagres og sendes senere.':'';e.hidden=!w;e.textContent=w}
+ <h2>Varsel på telefonen</h2><div class="stack"><p>Få beskjed når noen har sendt deg noe, også når appen er lukket. Varselet sier ikke hva det gjelder.</p>${canPush()?btn('alert','x',g.push?'Slå av varsel':'Slå på varsel'):'<p class="empty">Denne nettleseren kan ikke vise varsler. På iPhone må appen først legges på hjemskjermen fra Safari, og invitasjonen åpnes der.</p>'}</div>`}
+ <h2>Grupper</h2><div class="stack"><div class="row"><button data-a="page" data-k="new" id="g-new">Lag ny gruppe</button>${ui.open?.k==='del'?`${btn('del2','x',g.demo?'Ja, fjern eksempelet':'Ja, forlat og slett her','main')}${btn('close','x','Avbryt')}`:btn('del','x',g.demo?'Fjern eksempelet':'Forlat gruppen')}</div><p class="sub">Lovnadene ligger på telefonene i gruppen. En kryptert kopi ligger på en server hos Cloudflare, så alle får dem. Bare de som har invitasjonen, kan lese den. Kopien slettes når gruppen ikke er brukt på 400 dager. Bytter du telefon, åpner du en ny invitasjon og velger navnet ditt.</p></div>`}};
+function drawNet(){const g=G(),e=$('net'),w=!storeOk?'Telefonen lar ikke appen lagre. Lovnader forsvinner når siden lukkes. Er du i privat modus?':g&&!g.demo&&!ui.page&&!TJENER?'Sending mellom telefoner er ikke slått på ennå. Eksempelet og flere personer på samme telefon virker.':g&&!g.demo&&!ui.page&&(N(g).feil>1||navigator.onLine===false)&&!N(g).klar?'Ingen forbindelse. Det du gjør, lagres og sendes senere.':'';e.hidden=!w;e.textContent=w}
 function draw(){const a=document.activeElement?.id,g=G(),pg=ui.page||(g?null:'start');
  $('grp').innerHTML=S.groups.length>1&&!pg?`<select id="gs" aria-label="Velg gruppe">${S.groups.map(x=>`<option value="${x.id}"${x===g?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'';
  $('tabs').hidden=!!pg;$('tabs').style.display=pg?'none':'';$('who').innerHTML='';
@@ -259,16 +259,17 @@ undo(d,o,g){emit(g,'undo',{i:o.id,r:o.trade.id});toast('Forslaget er trukket.')}
 no(d,o,g){emit(g,'no',{i:o.id,r:o.trade.id});told(`Avvist. «${o.text}» gjelder fortsatt.`,o,g)},
 yes(d,o,g){emit(g,'yes',{i:o.id,r:o.trade.id});told(`Byttet i «${o.trade.text}».`,o,g)},
 kick2(d,o,g){ui.open=null;emit(g,'leave',{m:d.id});g.mine=g.mine.filter(m=>m!==d.id);save()},
-del2(d,o,g){ui.open=null;if(!g.demo&&!view(g).M[g.me]?.gone){for(const m of g.mine)g.ev.push({id:rid(),t:Date.now()+g.ev.length,d:S.dev,by:m,k:'leave',m});lock(g,{d:S.dev,e:g.ev.slice(-g.mine.length)}).then(b=>post(topic(g),b))}S.groups=S.groups.filter(x=>x!==g);S.cur=S.groups[0]?.id??null;ui.tab='mine';save();connect()},
+del2(d,o,g){ui.open=null;if(!g.demo&&!view(g).M[g.me]?.gone){for(const m of g.mine)g.ev.push({id:rid(),t:Date.now()+g.ev.length,d:S.dev,by:m,k:'leave',m});flush(g).finally(()=>setTimeout(()=>shut(g),1500))}else shut(g);S.groups=S.groups.filter(x=>x!==g);S.cur=S.groups[0]?.id??null;ui.tab='mine';save()},
 async invite(d,o,g){const r=await share(`Bli med i «${g.name}» på IOU family edition:`,link(g));ui.tab='group';if(r==='nei'){ui.show=true;toast('Kopier lenken under og send den.')}else if(r==='kopiert')toast('Invitasjonen er kopiert. Lim den inn i en melding.');draw()},
-async nudge(d,o,g){const r=await share('Du har fått en beskjed i IOU family edition:',link(g,true));if(r==='kopiert')toast('Lenken er kopiert. Lim den inn i en melding.');if(r==='nei')toast('Telefonen tillot ikke deling.')},
-qr(){ui.qr=!ui.qr},alert(d,o,g){emit(g,'alert',{on:!view(g).M[g.me].alert})},
-async copyt(d,o,g){try{await navigator.clipboard.writeText(topic(g)+'-'+g.me);toast('Emnet er kopiert.')}catch{toast('Merk teksten og kopier den selv.')}},
+async nudge(d,o,g){const r=await share('Du har fått en beskjed i IOU family edition:',link(g));if(r==='kopiert')toast('Lenken er kopiert. Lim den inn i en melding.');if(r==='nei')toast('Telefonen tillot ikke deling.')},
+qr(){ui.qr=!ui.qr},async alert(d,o,g){if(g.push){g.push=false;for(const m of g.mine)put(g,{k:'push',n:m,ep:null});save();toast('Varsel er slått av.');return}
+ if(await Notification.requestPermission()!=='granted'){toast('Varsel er ikke tillatt for denne siden. Endre det i nettleserens innstillinger.');draw();return}
+ g.push=true;save();await pushSync(g);if(g.push)toast('Varsel er slått på.');draw()},
 async install(){const e=instEv;instEv=null;e?.prompt();draw()},
 async update(){let v;try{const r=await fetch('versjon.json?t='+Date.now(),{cache:'no-store'});v=(await r.json()).versjon}catch{toast('Fikk ikke sjekket. Prøv igjen når du er på nett.');return}
  if(v===VERSJON){toast(`Du har nyeste versjon, ${v}.`);return}
  toast(`Henter versjon ${v} …`);try{for(const k of await caches.keys())if(k.startsWith('iou-'))await caches.delete(k);await(await navigator.serviceWorker?.getRegistration())?.update();await fetch(location.pathname,{cache:'reload'})}catch{}location.reload()}};
-function join(id,name){const v=ui.inv,g=newG({id:v.g,key:v.k,name:v.n,me:id,mine:[id]});merge(g,v.e);S.groups.push(g);S.cur=g.id;ui.inv=ui.page=null;ui.tab='mine';emit(g,'join',{name});const have=(v.e||[]).filter(valid).map(e=>e.id);if(have.length)ack(g,have);connect();navigator.storage?.persist?.();toast(`Du er med i «${g.name}». Lovnadene hentes når de andre har appen åpen.`)}
+function join(id,name){const v=ui.inv,g=newG({id:v.g,key:v.k,name:v.n,me:id,mine:[id]});S.groups.push(g);S.cur=g.id;ui.inv=ui.page=null;ui.tab='mine';emit(g,'join',{name});connect();navigator.storage?.persist?.();toast(`Du er med i «${g.name}». Lovnadene hentes nå.`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=G(),d=b.dataset;clearTimeout(tt);$('toast').hidden=true;
  const o=g&&d.id&&view(g).I.find(o=>o.id===d.id);if(['use','trade','forgive','when','unuse','done','forgive2','tsend','undo','no','yes'].includes(d.a)&&(!o||!live(o)||(['undo','no','yes'].includes(d.a)&&!o.trade))){ui.open=null;toast('Denne er endret i mellomtiden.');draw();return}
  A[d.a](d,o,g);draw()});
@@ -277,12 +278,12 @@ document.addEventListener('change',e=>{if(e.target.id==='gs'){S.cur=e.target.val
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id,v=i=>$(i).value.trim(),g=G();document.activeElement?.blur();late=false;
  if(f==='fnew'){if(!v('gn')||!v('mn'))return toast('Fyll ut begge feltene.');const m=rid(),x=newG({name:v('gn'),me:m,mine:[m]});S.groups.push(x);S.cur=x.id;emit(x,'join',{name:v('mn')});ui.page=null;ui.tab='mine';connect();navigator.storage?.persist?.();toast('Gruppen er laget.')}
  if(f==='fjoin'){if(!v('jn'))return toast('Skriv navnet ditt.');const same=ui.inv.m.some(m=>m[1].toLowerCase()===v('jn').toLowerCase());if(same)return toast('Det navnet er tatt. Er det deg, velg det under.');join(rid(),v('jn'))}
- if(f==='fadd'){if(!v('an'))return toast('Skriv et navn.');const m=rid(),n=v('an');g.mine.push(m);emit(g,'join',{name:n},m);toast(`${n} er lagt til. Bytt person øverst.`)}
+ if(f==='fadd'){if(!v('an'))return toast('Skriv et navn.');const m=rid(),n=v('an');g.mine.push(m);emit(g,'join',{name:n},m);pushSync(g);toast(`${n} er lagt til. Bytt person øverst.`)}
  if(f==='fsend'){const d=ui.draft,t=d.text.trim();if(!t)return toast('Skriv hva du lover.');const q=d.kind==='annet'&&IDEA.find(q=>q[1].toLowerCase()===t.toLowerCase()),n=emit(g,'send',{to:d.to,kind:q?q[0]:d.kind,text:t,why:d.why.trim()});ui.draft=null;ui.tab='mine';told(`«${t}» er sendt.`,{from:g.me,to:n.to},g);scrollTo(0,0)}
  draw()});
-addEventListener('hashchange',()=>{readHash();draw()});
+addEventListener('hashchange',()=>{readHash();draw();connect()});
 addEventListener('storage',e=>{if(e.key===KEY){load();drawSoft()}});
-load();readHash();draw();connect();S.groups.forEach(g=>flush(g,true));
+load();readHash();draw();connect();
 if('serviceWorker'in navigator&&/(^|\.)prototypedesign\.no$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
