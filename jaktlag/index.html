@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaktlag — hele laget på samme kart</title>
+  <meta name="description" content="Prøveutgave av en Android-app for jaktlag: jegere, hunder, vind og flytteordrer på ett kart. Øv som jaktleder med et simulert lag.">
+  <meta name="theme-color" content="#0d110c">
+  <link rel="canonical" href="https://prototypedesign.no/jaktlag/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Jaktlag — hele laget på samme kart">
+  <meta property="og:description" content="Øv som jaktleder med et simulert lag. Prøveutgave for Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prototypedesign.no/jaktlag/">
+  <meta property="og:image" content="https://prototypedesign.no/jaktlag/deling.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <style>
+    body { background: #0d110c; }
+    .j { --gul: #ffc857; max-width: 1040px; margin: 0 auto; padding: 0 6vw 4rem; font-family: Barlow, system-ui, sans-serif; }
+    .j p, .j li { color: #c6cbbb; max-width: 60ch; }
+    .j h1, .j h2 { font-family: Barlow, system-ui, sans-serif; font-weight: 700; line-height: 1.12; text-wrap: balance; letter-spacing: 0; }
+    .j h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); color: #fff; }
+    .j h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); color: #fff; }
+    .j b { color: #fff; font-weight: 600; }
+    .j a.lenke { color: var(--gul); }
+    .topp { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.5rem 0; }
+    .topp img { width: clamp(120px, 34vw, 190px); height: auto; border-radius: 26%; }
+    .topp p { font-size: 1.15rem; }
+    .j .btn { background: #d9480f; color: #fff; font-family: inherit; }
+    .j .fine { font-size: .95rem; }
+    .varsel { border: 2px solid var(--gul); border-radius: 14px; padding: 1rem 1.2rem; }
+    .varsel p { font-size: 1rem; }
+    .del { display: grid; grid-template-columns: 1fr 250px; gap: clamp(1.6rem, 7vw, 5rem); align-items: center; padding: 2.6rem 0; }
+    .del img { width: 100%; height: auto; border-radius: 22px; border: 1px solid #3a4233; display: block; }
+    .del p { font-size: 1.1rem; margin-top: .9rem; }
+    .liste { padding: 2.2rem 0 0; }
+    .liste ul, .liste ol { padding-left: 1.2rem; display: grid; gap: .6rem; margin-top: 1rem; }
+    @media (max-width: 720px) { .del { grid-template-columns: 1fr; gap: 1.3rem; } .del img { max-width: 270px; } }
+  </style>
+  <script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+  <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#innhold">Hopp til innholdet</a>
+  <header class="nav">
+    <a class="logo" href="../"><img src="../favicon.svg" alt="" width="30" height="30">PrototypeDesign<span>.no</span></a>
+    <nav><a href="../#prosjekter" class="nav-spill">Prosjekter</a></nav>
+  </header>
+  <main id="innhold" class="j">
+    <div class="topp">
+      <img src="ikon-512.png" alt="Jaktlag-ikonet: et elghode som stikker ut gjennom fem grønne og én oransje node" width="190" height="190">
+      <h1>Hele jaktlaget på samme kart</h1>
+      <p>Hvem står hvor, hvor går hunden, og hvor driver lukta? Øv som jaktleder med et simulert lag, simulerte elger og ekte terreng.</p>
+      <div><a class="btn" href="Jaktlag-0.23.2.apk" download data-goatcounter-click="last-ned/jaktlag">Last ned for Android</a></div>
+      <p class="fine">Gratis prøveutgave. Versjon <b>0.23.2</b> fra 30.12.2026. 5,0 MB. Android 10 eller nyere. Finnes ikke for iPhone.</p>
+      <div class="varsel"><p><b>Dette er en øvelse, ikke sikkerhetsutstyr.</b> Laget, hunden, elgene og kontakten mellom dem er simulert. Ikke bruk appen til å avgjøre om det er trygt å skyte, eller til å finne folk på en ekte jakt.</p></div>
+    </div>
+
+    <section class="del"><div><h2>Se laget, hunden og vinden</h2><p>Kartet viser postene, skytesektorene og hvem som har kontakt. Hundeføreren melder los, og laget ser hvor. Mister noen kontakten underveis, viser appen antatt plass med rødt.</p></div><img src="kart.webp" width="480" height="1000" loading="lazy" alt="Kart over Tåråfjell med jegere på post, hunden Tass i los og logg og chat under"></section>
+    <section class="del"><div><h2>Meld vinden på sekunder</h2><p>Snu deg mot vinden, eller trykk i ringen. Hvert kvarter melder hele laget, og kartet viser hvor lukta driver.</p></div><img src="vind.webp" width="480" height="1000" loading="lazy" alt="Ring med himmelretninger og stedsnavn for å velge vindretning"></section>
+    <section class="del"><div><h2>Skog eller høyfjell</h2><p>Tåråfjell har simulerte elger som går unna hunden og snur når de får lukta av folk. Fjellkartet på Hardangervidda er 12 × 12 km. Der er det ingen dyr ennå.</p></div><img src="fjell.webp" width="480" height="1000" loading="lazy" alt="Kart over Stordalen og Reksjå på Hardangervidda med laget på plass"></section>
+
+    <section class="liste">
+      <h2>Slik installerer du</h2>
+      <ol>
+        <li>Trykk «Last ned for Android» på mobilen.</li>
+        <li>Åpne fila. Spør Android om å tillate installering fra nettleseren, velger du Innstillinger og tillater det.</li>
+        <li>Trykk Installer, og åpne Jaktlag. Du kan slå av tillatelsen igjen etterpå.</li>
+        <li>Trykk «Øvelse: bekreft resten» og så «Start jakta».</li>
+      </ol>
+    </section>
+
+    <section class="liste">
+      <h2>Greit å vite</h2>
+      <ul>
+        <li>Appen er en tidlig prøveutgave. Kobling til ekte Meshtastic-noder er laget, men ikke prøvd mot en ekte node.</li>
+        <li>Appen har ikke tilgang til internett. Posisjon, mikrofon og Bluetooth brukes bare hvis du tillater det.</li>
+        <li>Lyd lagres ikke og sendes ikke.</li>
+        <li>Navnene på laget er oppdiktet.</li>
+        <li>Kartet er tegnet av laserdata. Høydedata, stedsnavn og andre kartdata: © Kartverket.</li>
+      </ul>
+      <p style="margin-top:1.5rem">Fant du en feil, eller savner du noe? Skriv til <a class="lenke" href="mailto:post@prototypedesign.no">post@prototypedesign.no</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <a class="logo" href="../"><img src="../favicon.svg" alt="" width="22" height="22">PrototypeDesign<span>.no</span></a>
+    <p class="copy">© 2026 PrototypeDesign · Ole-Arvid Bjerke</p>
+  </footer>
+</body>
+</html>
