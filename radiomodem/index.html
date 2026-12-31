@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radiomodem — kryptert beskjed over walkietalkie</title>
+  <meta name="description" content="Mobilen gjør posisjon og kort beskjed om til kryptert lyd, laget for å sendes over walkietalkie. Tidlig prøveutgave for Android, ikke prøvd på radio ennå.">
+  <meta name="theme-color" content="#11181b">
+  <link rel="canonical" href="https://prototypedesign.no/radiomodem/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="Radiomodem — kryptert beskjed over walkietalkie">
+  <meta property="og:description" content="Mobilen gjør posisjon og kort beskjed om til kryptert lyd, laget for å sendes over walkietalkie. Tidlig prøveutgave for Android, ikke prøvd på radio ennå.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prototypedesign.no/radiomodem/">
+  <meta property="og:image" content="https://prototypedesign.no/radiomodem/deling.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <style>
+    body { background: #11181b; }
+    .j { --gul: #ffb300; max-width: 1040px; margin: 0 auto; padding: 0 6vw 4rem; font-family: Barlow, system-ui, sans-serif; }
+    .j p, .j li { color: #c6cbbb; max-width: 60ch; }
+    .j h1, .j h2 { font-family: Barlow, system-ui, sans-serif; font-weight: 700; line-height: 1.12; text-wrap: balance; letter-spacing: 0; }
+    .j h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); color: #fff; }
+    .j h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); color: #fff; }
+    .j b { color: #fff; font-weight: 600; }
+    .j a.lenke { color: var(--gul); }
+    .topp { display: flex; flex-direction: column; gap: 1.2rem; padding: 2.5rem 0; }
+    .topp img { width: clamp(120px, 34vw, 190px); height: auto; border-radius: 26%; }
+    .topp p { font-size: 1.15rem; }
+    .j .btn { background: #ffb300; color: #11181b; font-family: inherit; }
+    .j .fine { font-size: .95rem; }
+    .varsel { border: 2px solid var(--gul); border-radius: 14px; padding: 1rem 1.2rem; }
+    .varsel p { font-size: 1rem; }
+    .del { display: grid; grid-template-columns: 1fr 250px; gap: clamp(1.6rem, 7vw, 5rem); align-items: center; padding: 2.6rem 0; }
+    .del img { width: 100%; height: auto; border-radius: 22px; border: 1px solid #3a4233; display: block; }
+    .del p { font-size: 1.1rem; margin-top: .9rem; }
+    .liste { padding: 2.2rem 0 0; }
+    .liste ul, .liste ol { padding-left: 1.2rem; display: grid; gap: .6rem; margin-top: 1rem; }
+    @media (max-width: 720px) { .del { grid-template-columns: 1fr; gap: 1.3rem; } .del img { max-width: 270px; } }
+  </style>
+  <script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+  <script data-goatcounter="https://prototypedesign.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip" href="#innhold">Hopp til innholdet</a>
+  <header class="nav">
+    <a class="logo" href="../"><img src="../favicon.svg" alt="" width="30" height="30">PrototypeDesign<span>.no</span></a>
+    <nav><a href="../#prosjekter" class="nav-spill">Prosjekter</a></nav>
+  </header>
+  <main id="innhold" class="j">
+    <div class="topp">
+      <img src="ikon-512.png" alt="Radiomodem-ikonet: fem gule lydstolper på mørk bunn" width="190" height="190">
+      <h1>Send kryptert beskjed over walkietalkie</h1>
+      <p>Mobilen gjør posisjonen din og en kort beskjed om til lyd, som walkietalkien kan sende videre. Mobilen i andre enden hører lyden, låser opp beskjeden og viser hvem som sendte, hvor de er, og når. Uten mobildekning og uten internett.</p>
+      <div><a class="btn" href="Radiomodem-0.1.apk" download data-goatcounter-click="last-ned/radiomodem">Last ned for Android</a></div>
+      <p class="fine">Gratis prøveutgave. Versjon <b>0.1</b> fra 31.12.2026. 0,3 MB. Android 8 eller nyere. Finnes ikke for iPhone.</p>
+      <div class="varsel"><p><b>Ikke sikkerhetsutstyr.</b> Appen kan svikte uten å si fra, og er foreløpig bare prøvd i simulering. Ha alltid en annen måte å få hjelp på.</p><p style="margin-top:.7rem"><b>Ikke bruk den over radio ennå.</b> Appen er laget for walkietalkie, men ikke prøvd på en ekte. Det er heller ikke avklart om datatoner eller kryptering er lov på jaktkanalene eller PMR 446. Prøv med to mobiler ved siden av hverandre.</p></div>
+    </div>
+
+    <section class="del"><div><h2>Send med ett trykk</h2><p>Hjelp, Stopp, Alt vel eller Kom hit. Du kan også skrive en kort beskjed eller velge en av 30 ferdige tekster, som gir kortere lyd.</p></div><img src="send.webp" width="480" height="1000" loading="lazy" alt="Send-skjermen med knappene Hjelp, Stopp, Alt vel, Kom hit og Bare posisjon"></section>
+    <section class="del"><div><h2>Se hvor laget er</h2><p>Hver person vises med navn, avstand, retning og klokkeslett for siste posisjon. Bildet virker uten dekning. Vil du ha ekte kart, åpner du posisjonen i kartappen din.</p></div><img src="laget.webp" width="480" height="1000" loading="lazy" alt="Oversikt med deg i midten og fire oppdiktede personer rundt, med avstand og klokkeslett"></section>
+    <section class="del"><div><h2>Få vite at den kom fram</h2><p>Mottakeren trykker «Send kvittering», og du ser hvem som har fått meldingen. Gamle meldinger er merket med gult.</p></div><img src="meldinger.webp" width="480" height="1000" loading="lazy" alt="Meldinger med en kvittering fra Kari og en gammel posisjon merket med gult"></section>
+    <section class="del"><div><h2>Åpen eller kryptert</h2><p>Lag en nøkkel på den ene mobilen, og skann QR-koden med den andre. Er kontrolltallet likt på begge, er nøkkelen den samme. Krypteringen er ikke kontrollert av noen utenfor.</p></div><img src="nokkel.webp" width="480" height="1000" loading="lazy" alt="Nøkkel-skjermen med kontrolltall og knapper for QR-kode"></section>
+    <section class="liste">
+      <h2>Slik prøver du</h2>
+      <ol>
+        <li>Trykk «Last ned for Android» på begge mobilene, og åpne fila.</li>
+        <li>Spør Android om å tillate installering fra nettleseren, velger du Innstillinger og tillater det. Du kan slå det av igjen etterpå.</li>
+        <li>Skriv navnet ditt under «Valg».</li>
+        <li>Trykk «Start lytting» under «Lytt» på den ene mobilen.</li>
+        <li>Trykk «Alt vel» på den andre, og hold mobilene nær hverandre.</li>
+      </ol>
+      <p style="margin-top:1rem">Har du bare én mobil? Slå på «Hør også min egen lyd» under «Lytt», start lyttingen og send.</p>
+    </section>
+
+    <section class="liste">
+      <h2>Greit å vite</h2>
+      <ul>
+        <li>Lyden varer vanligvis 3 til 13 sekunder, etter hva du sender og hvilke valg du har gjort.</li>
+        <li>Appen har ikke tilgang til internett. Mikrofon, posisjon og kamera brukes bare hvis du tillater det.</li>
+        <li>Lyd fra mikrofonen lagres ikke. Meldingene ligger på mobilen til du sletter dem.</li>
+        <li>Åpne meldinger kan leses av alle som hører lyden, og hvem som helst kan lage en falsk.</li>
+        <li>Navnene og stedene på bildene er eksempler.</li>
+        <li>QR-koder leses med <a class="lenke" href="https://github.com/zxing/zxing">ZXing</a> (Apache 2.0).</li>
+      </ul>
+      <p style="margin-top:1.5rem">Fant du en feil, eller virket det? Skriv til <a class="lenke" href="mailto:post@prototypedesign.no">post@prototypedesign.no</a>.</p>
+    </section>
+  </main>
+  <footer>
+    <a class="logo" href="../"><img src="../favicon.svg" alt="" width="22" height="22">PrototypeDesign<span>.no</span></a>
+    <p class="copy">© 2026 PrototypeDesign · Ole-Arvid Bjerke</p>
+  </footer>
+</body>
+</html>
