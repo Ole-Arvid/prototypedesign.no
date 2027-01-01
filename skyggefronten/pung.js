@@ -702,6 +702,6 @@
 /* ===== Avisutklipp fra krigsårene (avis.js) lastes inn på TV og mobil ===== */
 (function () { try { const c = document.currentScript; if (!c || !c.src) return; const s = document.createElement('script'); s.src = c.src.replace(/pung\.js(\?.*)?$/, 'avis.js'); document.head.appendChild(s); } catch (e) {} })();
 
-/* ===== Brettet på mobilen (mobilbrett.js) og spill uten TV (vert.js), 01.01.2027 =====
+/* ===== Brettet på mobilen (mobilbrett.js), spill uten TV (vert.js) og arkivet (lag.js), 01.01.2027 =====
    Må lastes før siden lager forbindelsen, derfor document.write mens siden leses inn. */
-(function () { try { const c = document.currentScript; if (!c || !c.src || !window.Peer || document.readyState !== 'loading') return; const b = c.src.replace(/pung\.js(\?.*)?$/, ''); if (!window.MBRETT) document.write('<script src="' + b + 'mobilbrett.js?v=1"><\/script>'); if (!window.SFVERT) document.write('<script src="' + b + 'vert.js?v=1"><\/script>'); } catch (e) {} })();
+(function () { try { const c = document.currentScript; if (!c || !c.src || !window.Peer || document.readyState !== 'loading') return; const b = c.src.replace(/pung\.js(\?.*)?$/, ''); if (!window.MBRETT) document.write('<script src="' + b + 'mobilbrett.js?v=1"><\/script>'); if (!window.SFVERT) document.write('<script src="' + b + 'vert.js?v=1"><\/script>'); if (!window.SFLAG) document.write('<script src="' + b + 'lag.js?v=1"><\/script>'); } catch (e) {} })();
