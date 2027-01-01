@@ -116,7 +116,7 @@
   function aapne(id) {
     const e = EPS.find(x => x.id === id);
     dlg.innerHTML = `<h3>${kode(e)} · ${e.t}</h3><p class="sf-s">${e.s}</p><p>${e.d}</p>
-      <div class="sf-k"><a class="sf-tv" href="${base}${e.tv}">📺 Start på TV-en</a><a class="sf-mob" href="${base}${e.mob}">📱 Bli med fra mobilen</a><button class="sf-lukk" type="button">Lukk</button></div>`;
+      <div class="sf-k"><a class="sf-tv" href="${base}${e.tv}">📺 Start på TV-en</a><a class="sf-mob" href="${base}${e.mob}">📱 Bli med fra mobilen</a><a class="sf-mob sf-vert" href="${base}${e.tv}?vert=1" title="Ingen TV? Denne mobilen kjører spillet, og de andre blir med på sine mobiler. Et nettbrett kan også brukes som TV.">📲 Spill uten TV (denne mobilen er vert)</a><button class="sf-lukk" type="button">Lukk</button></div>`;
     dlg.querySelector('.sf-lukk').onclick = () => dlg.close();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
     setTimeout(() => dlg.querySelector('.sf-tv').focus(), 30);
