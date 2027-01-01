@@ -37,6 +37,7 @@ small{color:var(--mut)}
 .kort h2{margin:0 0 4px;font-size:21px;line-height:1.2}
 .kort.bilkort{position:relative;border:2px solid #1d4ed8}.bilikon{position:absolute;top:10px;right:12px;font-size:34px;line-height:1}
 .kort.radiokort{position:relative;border:2px solid #7a4a24;background:#fdf8ef}.radioikon{position:absolute;top:8px;right:10px;width:46px;height:46px}.radioikon svg,.radioknapp svg{display:block;width:100%;height:100%}
+#sFilm{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border-radius:12px;background:#1d1611;margin:8px 0 10px}#sFilm[hidden]{display:none}
 .radiomerke{display:inline-block;background:#7a4a24;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
 .radioknapp{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:6px}.pradio{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:8px}
 .bilmerke{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
@@ -102,7 +103,7 @@ a.naer{display:inline-flex;align-items:center;text-decoration:none;color:inherit
 #top{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap}
 #modusIkon{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:#fdf8ef;border-radius:12px;box-shadow:0 1px 4px #0003}#modusIkon[hidden],#sendKnapp[hidden]{display:none}#modusIkon svg{width:26px;height:26px}
 #sendKnapp{min-height:44px;border-radius:12px;border:0;padding:0 14px;background:#7a4a24;color:#fff;font-weight:700;box-shadow:0 1px 4px #0003}
-#tvSkjerm{position:fixed;left:0;right:0;top:0;height:60vh;z-index:900;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;overflow:hidden}#tvSkjerm[hidden]{display:none}#tvSkjerm .tvTekst{background:#000b;color:#fff;border-radius:12px;padding:10px 16px;font-size:20px;font-weight:700;max-width:90%;text-align:center}#tvSkjerm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 12s ease-in-out infinite alternate}@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-3%,-2%)}}
+#tvSkjerm{position:fixed;left:0;right:0;top:0;height:60vh;z-index:900;pointer-events:none;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;overflow:hidden}#tvSkjerm[hidden]{display:none}#tvSkjerm .tvTekst{background:#000b;color:#fff;border-radius:12px;padding:10px 16px;font-size:20px;font-weight:700;max-width:90%;text-align:center}#tvSkjerm video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#14100c}#tvSkjerm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 12s ease-in-out infinite alternate}@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.18) translate(-3%,-2%)}}
 #top select{min-height:44px;max-width:9.5em;border-radius:12px;border:0;padding:0 8px;box-shadow:0 1px 4px #0003;background:#fff}
 #gps.on{background:#1e7a4f;color:#fff}
 #panel{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:900;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 12px #0004;max-width:560px;margin:0 auto}
@@ -200,6 +201,7 @@ body.tvmodus .sheet{max-height:38vh}
   <h2 id="sNavn"></h2>
   <div class="kat" id="sKat"></div>
   <div class="crumb" id="sCrumb"></div>
+  <video id="sFilm" controls playsinline preload="none" hidden></video>
   <div class="txt" id="sTxt"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="acc" id="play" data-s="hor"></button>
@@ -292,7 +294,7 @@ function speakTTS(tekst){
   speechSynthesis.speak(u);
 }
 function speak(tekst, lyd){
-  stopSpeak();
+  stopSpeak(); filmPause();
   // Bare Haldor: ingen robotstemme. Mangler lydfila, er det stille.
   if (lyd){ audio = new Audio(lyd); audio.play().catch(()=>{}); }
 }
@@ -309,8 +311,17 @@ const vakt=new Audio(); vakt.loop=true; vakt.src=STILLE; vakt.volume=0.01;
 function podLaas(){ try{ vakt.play().catch(()=>{}); }catch(e){} try{ if(!podAktiv){ podAudio.src=STILLE; podAudio.play().catch(()=>{}); } }catch(e){} }
 function podVakt(paa){ try{ if(paa) vakt.play().catch(()=>{}); else vakt.pause(); }catch(e){} }
 let podVenter=null; // episode som ble stoppet av telefonen og skal prøves igjen
-function podStopp(){ podKo=[]; podAktiv=false; podVenter=null; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} const k=document.getElementById("sendKnapp"); if(k) k.textContent=s_("sendStart"); const t=document.getElementById("tvSkjerm"); if(t) t.hidden=true; }
+function podStopp(){ podKo=[]; podAktiv=false; podVenter=null; podAudio.onended=null; try{ podAudio.pause(); }catch(e){} const k=document.getElementById("sendKnapp"); if(k) k.textContent=s_("sendStart"); const t=document.getElementById("tvSkjerm"); if(t){ tvFilmStopp(); t.hidden=true; } }
 // ---------- Radio og TV: hele fortellingen i rekkefølge, hjemmefra ----------
+// Har scenen en hel film ("filmHel":true), spilles filmen i TV-modus i stedet for lyden. Filmene er på norsk.
+function tvFilmStopp(){ const v=document.querySelector("#tvSkjerm video"); if(v){ v.onended=v.onerror=null; try{ v.pause(); }catch(e){} v.remove(); } }
+function tvFilm(f,lydIStedet){ const p=f.properties; if($("modus").value!=="tv"||LANG!=="no"||!p.film||!p.filmHel) return false;
+  const t=$("tvSkjerm"), v=document.createElement("video"); let ferdig=false;
+  v.playsInline=true; v.src=p.film; if(p.filmPlakat) v.poster=p.filmPlakat; t.innerHTML=""; t.appendChild(v); t.hidden=false;
+  const bytt=ny=>{ if(ferdig) return; ferdig=true; tvFilmStopp(); ny(); };
+  v.onended=()=>bytt(nesteEpisode); v.onerror=()=>bytt(()=>{ folgScene(f); lydIStedet(); });
+  v.play().catch(()=>{ if(v.isConnected) bytt(()=>{ folgScene(f); lydIStedet(); }); });
+  return true; }
 function sendModus(){ const v=$("modus").value; return v==="radio"||v==="tv"; }
 function sendinger(){ return (data?.features||[]).filter(f=>f.geometry.type==="Point"&&!f.properties.utsikt&&!/^(Ekstra|Extra)/.test(f.properties.navn||"")); }
 function startSending(){ podStopp(); varslet=new Set(); const l=sendinger(); if(!l.length) return; podKo=l.slice(); podLaas(); $("sendKnapp").textContent=s_("sendStopp"); nesteEpisode(); }
@@ -341,11 +352,11 @@ function nesteEpisode(){
   if(podVenter) return;
   const f=podKo.shift(); if(!f){ podAktiv=false; return; }
   podAktiv=true; const ko=podKo.slice(); if(audio){audio.pause();audio=null;} openStory(f,false); podKo=ko; podAktiv=true;
-  if(sendModus()) folgScene(f);
+  if(sendModus()){ tvFilmStopp(); folgScene(f); }
   const filer=podFiler(f); let i=0;
   const spill=()=>{ if(i>=filer.length){ nesteEpisode(); return; } podAudio.src=filer[i++]; podAudio.onended=spill; podAudio.onerror=()=>{ podAudio.onerror=null; spill(); };
     podAudio.play().catch(e=>{ if(e&&e.name==="NotAllowedError"){ podAudio.onended=null; podAudio.onerror=null; podVenter={f,i:i-1}; podAktiv=false; toast(s_("trykkLyd")); } }); };
-  spill();
+  if(!tvFilm(f,spill)) spill();
 }
 
 // ---------- Fortelling i flere nivåer ----------
@@ -355,8 +366,15 @@ function openStory(f, les=true){
   stack=[{tittel:p.navn,tittel_en:p.navn_en,tekst:p.intro,tekst_en:p.intro_en,lyd:p.lyd,lyd_en:p.lyd_en,meny:p.meny||[]}];
   $("story").classList.add("open"); node(); try{ visHopp(); }catch(e){} if (les) speak(T(p,"intro"),T(p,"lyd"));
 }
+// Film til en fortelling: "film" og "filmPlakat" i turfila. Vises bare på første nivå, ikke i TV-modus.
+function filmPause(){ try{ $("sFilm").pause(); }catch(e){} }
+function visFilm(){ const v=$("sFilm"), src=(cur&&stack.length===1&&$("modus").value!=="tv")?(T(cur.properties,"film")||""):"";
+  if(v.dataset.src===src) return; filmPause(); v.dataset.src=src; v.hidden=!src;
+  if(src){ v.poster=T(cur.properties,"filmPlakat")||""; v.src=src; $("story").scrollTop=0; } else { v.removeAttribute("src"); v.load(); } }
+$("sFilm").onplay=()=>stopSpeak();          // filmen har egen tale: Haldor og radio stopper
+$("sFilm").onerror=()=>{ if($("sFilm").dataset.src) $("sFilm").hidden=true; }; // uten dekning
 function node(){
-  if(!cur) return;
+  if(!cur) return; visFilm();
   const p=cur.properties, n=stack[stack.length-1];
   $("sNavn").textContent=T(p,"navn");
   $("sKat").innerHTML = p.katHtml ? p.katHtml() : p.kategori ? `<span class="dot" style="background:${kat(p.kategori).farge}"></span>${esc(kat(p.kategori).navn)}` : "";
@@ -384,7 +402,7 @@ function visHopp(){ const l=hoppListe(), i=l.indexOf(cur);
   $("hoppNr").textContent=i>=0?(i+1)+" / "+l.length:"";
   $("forrige").disabled=false; $("nesteK").disabled=i>=l.length-1; }
 function hoppTil(f, rest){ // rest = det som skal spilles etterpå (radio/TV)
-  const varAktiv=podAktiv||!!podVenter;
+  const varAktiv=podAktiv||!!podVenter; tvFilmStopp();
   podAudio.onended=null; podAudio.onerror=null; try{ podAudio.pause(); }catch(e){} podVenter=null; podAktiv=false;
   if(varAktiv){ podKo=[f,...rest]; nesteEpisode(); return; }
   stopSpeak(); openStory(f,true); visHopp();
@@ -397,7 +415,7 @@ $("forrige").onclick=()=>{ const l=hoppListe(), i=l.indexOf(cur); if(i<0) return
   hoppTil(l[mal], sendModus()?l.slice(mal+1):podKo.filter(x=>x!==l[mal])); };
 $("nesteK").onclick=()=>{ const l=hoppListe(), i=l.indexOf(cur); if(i<0||i>=l.length-1) return;
   hoppTil(l[i+1], sendModus()?l.slice(i+2):podKo.filter(x=>x!==l[i+1])); };
-document.querySelector("[data-close]").onclick=()=>{ $("story").classList.remove("open"); stopSpeak(); };
+document.querySelector("[data-close]").onclick=()=>{ $("story").classList.remove("open"); stopSpeak(); filmPause(); };
 
 // ---------- Turvalg ----------
 // Avstand fra deg til turens start (km), nærmeste tur øverst
