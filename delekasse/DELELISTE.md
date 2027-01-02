@@ -5,6 +5,7 @@ Startet 02.01.2027. For Ole-Arvid, Claude (chat og Code) og Grok.
 | Del | Versjon | Dato | Fil | Brukes i |
 |---|---|---|---|---|
 | GPS | 1.0.0 | 02.01.2027 | `gps/gps-1.0.0.js` | Finn Vera, Sjørøverskatten |
+| Voksenvarsel | 1.0.0 | 02.01.2027 | `voksenvarsel/voksenvarsel-1.0.0.js` | Finn Vera, Sjørøverskatten |
 | Stemme | 1.44.0 | 02.01.2027 | `stemme/el-client-1.44.0.js` | Mysteriet på kanalen 1–3, Skyggefronten |
 
 ## Regler

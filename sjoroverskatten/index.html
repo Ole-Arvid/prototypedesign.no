@@ -282,6 +282,7 @@ button:disabled{opacity:.45}
 <script type="module">
 import * as THREE from 'three';
 import { DEG, norm, distBearing, toXY, fromXY, llXY, inPoly, lineDist, makeArea, upgradeArea, areaXY, areaCenter, dangerDist, misvisning, lagGps } from '../delekasse/gps/gps-1.0.0.js';
+import { lagVoksenvarsel } from '../delekasse/voksenvarsel/voksenvarsel-1.0.0.js';
 {
 const $ = id => document.getElementById(id);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
@@ -1029,206 +1030,26 @@ $('bClearMap').onclick = () => { setupArea = []; setupDangers = []; mapMode = nu
 $('orderOn').onchange = redrawSetupMap;
 let outState = 0, outWarnAt = 0, outStrong = 0, alertSent = false;
 /* ---------- Varsel til voksen-mobil, av som standard ----------
-   Mens jakten går, sender denne mobilen et livstegn hvert 20. sekund til en tjeneste hos Cloudflare (satt opp for
-   prototypedesign.no). Livstegnet sier bare om barnet er utenfor området eller nær en fare, aldri hvor barnet er.
-   Tjenesten sender varsel til voksen-mobilene som er koblet til, også når livstegnene uteblir. Voksensiden er /varsel/. */
-const VARSEL = 'https://varsel.prototypedesign.workers.dev', VSIDE = 'https://prototypedesign.no/varsel/', VKEY = 'sr-varsel', VGAMMEL = 'sr-alert', VSPILL = 'Sjørøverskatten';
-const vCfg = store.get(VKEY, { on: false });
-let vJakt = null, vAnt = null, vFeil = false, vKodeNaa = null, vOppT = null, vOppI = false, vPulsT = null, vWake = null, vStarter = false, qrLoaded = null;
-const vId = n => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const vPause = ms => new Promise(r => setTimeout(r, ms));
-const vMob = n => `${n} voksen-mobil${n === 1 ? '' : 'er'}`;
-const loadQr = () => qrLoaded ??= new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; sc.onload = res; sc.onerror = () => { qrLoaded = null; sc.remove(); rej(); }; document.head.appendChild(sc); });
-async function vKall(op, x = {}, ms = 8000, hold = false) {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  try {
-    const r = await fetch(`${VARSEL}/k/${vCfg.g}/${op}`, { method: 'POST', body: JSON.stringify({ b: vCfg.b, ...x }), signal: c.signal, keepalive: hold });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(j.feil || 'http'), { s: r.status });
-    return j;
-  } finally { clearTimeout(t); }
-}
-// Lager koblingen hos tjenesten første gang: tre tilfeldige nøkler (koblingen, voksen-mobilene og denne mobilen)
-async function vKoble() {
-  if (!vCfg.g) Object.assign(vCfg, { g: vId(12), a: vId(16), b: vId(16), ok: false });
-  if (!vCfg.ok) {
-    try { await vKall('ny', { a: vCfg.a }); } catch (e) { if (e.s === 403) delete vCfg.g; throw e; }
-    vCfg.ok = true; store.set(VKEY, vCfg);
-  }
-}
-const vGlemt = e => { if (e && e.s === 404) { vCfg.ok = false; vKodeNaa = null; store.set(VKEY, vCfg); } };   // tjenesten kjenner ikke koblingen lenger: lag den på nytt
-// Venter på at en voksen-mobil kvitterer for at varselet er vist
-async function vVent(m, ms) {
-  let sm = null;
-  for (const slutt = Date.now() + ms; m && Date.now() < slutt;) {
-    await vPause(700);
-    try { sm = (await vKall('barn', { h: 'spor', m }, 4000)).sm || sm; } catch (e) {}
-    if (sm && sm.til > 0 && sm.kv >= sm.til) break;
-  }
-  return sm;
-}
-// Enkel dialog over hele skjermen. Uten knapper er den bare en beskjed mens vi venter.
-function vDlg(tekst, knapper = []) {
-  return new Promise(res => {
-    $('vDlgTxt').textContent = tekst; $('vDlgKn').innerHTML = '';
-    for (const [navn, verdi, kl] of knapper) { const b = document.createElement('button'); b.textContent = navn; b.className = kl || ''; b.onclick = () => { $('vDlg').style.display = 'none'; res(verdi); }; $('vDlgKn').appendChild(b); }
-    $('vDlg').style.display = 'flex'; if (!knapper.length) res();
-  });
-}
-
-/* Oppsettet under «Gjem …»: kode og QR til voksen-mobilen, og hvor mange som er koblet til */
-function vVis() {
-  $('vAnt').textContent = vFeil ? '❌ Får ikke kontakt med varseltjenesten. Sjekk at mobilen har nett.' : vAnt == null ? 'Kobler til varseltjenesten …' : vAnt ? `✅ ${vMob(vAnt)} er koblet til.` : 'Ingen voksen-mobil er koblet til ennå.';
-  const k = vKodeNaa && Date.now() < vKodeNaa.ut ? vKodeNaa : null;
-  $('vKode').textContent = k ? k.kode.slice(0, 4) + ' ' + k.kode.slice(4) : '';
-  $('vUt').textContent = k ? `Koden gjelder til kl. ${new Date(k.ut).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' })}.` : '';
-  if (!k) $('alertQr').innerHTML = '';
-  $('bVFjern').style.display = vAnt ? 'inline-block' : 'none';
-}
-async function vOppsett() {
-  clearTimeout(vOppT);
-  const apen = () => vCfg.on && $('uteSetup').classList.contains('on');
-  if (!apen() || vOppI) return;
-  vOppI = true;
-  if (!document.hidden) try {
-    await vKoble();
-    if (!vKodeNaa || Date.now() > vKodeNaa.ut) {
-      const r = await vKall('kode', { a: vCfg.a, spill: VSPILL }), kode = r.kode;
-      vKodeNaa = { kode, ut: Date.now() + 29 * 60000 }; vAnt = r.n;
-      loadQr().then(() => { if (vKodeNaa && vKodeNaa.kode === kode) { $('alertQr').innerHTML = ''; new QRCode($('alertQr'), { text: VSIDE + '#' + kode, width: 150, height: 150 }); } })
-        .catch(() => { $('alertQr').textContent = 'QR-koden kunne ikke lastes. Skriv koden på voksen-mobilen i stedet.'; });
-    } else vAnt = (await vKall('barn', { h: 'spor' })).n;
-    vFeil = false;
-  } catch (e) { vFeil = true; vGlemt(e); }
-  vOppI = false;
-  if (apen()) { vVis(); vOppT = setTimeout(vOppsett, 5000); }
-}
-function renderAlertUI() {
-  $('alertOn').checked = !!vCfg.on; $('alertBox').style.display = vCfg.on ? 'block' : 'none';
-  $('vGammel').style.display = !vCfg.on && store.get(VGAMMEL, {}).on ? 'block' : 'none';   // hadde det gamle varselet (appen ntfy) slått på
-  $('alertStatus').textContent = '';
-  if (vCfg.on) { vVis(); vOppsett(); }
-}
-$('alertOn').onchange = () => { vCfg.on = $('alertOn').checked; store.set(VKEY, vCfg); if (vCfg.on) store.set(VGAMMEL, null); renderAlertUI(); };
-$('bAlertTest').onclick = async () => {
-  const si = t => { $('alertStatus').textContent = t; };
-  si('Sender …'); $('bAlertTest').disabled = true;
-  try {
-    await vKoble();
-    const r = await vKall('barn', { h: 'test', spill: VSPILL }); vAnt = r.n; vVis();
-    if (!r.n) si('Ingen voksen-mobil er koblet til ennå. Koble til en voksen-mobil med koden først.');
-    else {
-      const sm = await vVent(r.sm.m, 12000) || r.sm;
-      si(sm.kv ? `✅ Varselet kom fram på ${sm.kv} av ${vMob(sm.til)}.` : sm.avvist.length ? `❌ Varselet ble avvist (kode ${sm.avvist[0]}). Åpne Voksenvarsel på voksen-mobilen og trykk «Slå på varsel» på nytt.`
-        : '⚠️ Sendt, men voksen-mobilen har ikke bekreftet. Sjekk at den har nett, og at varsler er tillatt.');
-    }
-  } catch (e) { vGlemt(e); si(e.s === 429 ? 'For mange testvarsler. Vent noen minutter.' : '❌ Fikk ikke sendt. Sjekk at mobilen har nett.'); }
-  $('bAlertTest').disabled = false;
-};
-$('bVFjern').onclick = async () => {
-  if (!await vDlg('Koble fra alle voksen-mobiler? De må kobles til på nytt etterpå.', [['Koble fra alle', 1], ['Avbryt', 0, 'alt']])) return;
-  try { await vKall('slett'); } catch (e) { if (e.s !== 404) { $('alertStatus').textContent = '❌ Fikk ikke koblet fra. Sjekk at mobilen har nett.'; return; } }
-  delete vCfg.g; vCfg.ok = false; store.set(VKEY, vCfg); vKodeNaa = null; vAnt = null; $('alertStatus').textContent = 'Alle er koblet fra.'; vVis(); vOppsett();
-};
-
-/* Under jakten */
-function vPill() {
-  const e = $('vpill'), k = vJakt, vis = mode === 'ute' && vCfg.on && foundN < total;
-  e.style.display = vis ? 'inline-block' : 'none'; if (!vis) return;
-  const s = !k || !k.ok || !k.n ? 'sat-bad' : k.kv ? 'sat-ok' : 'sat-mid';
-  e.textContent = s === 'sat-bad' ? '🔕' : s === 'sat-ok' ? '🔔' : '🔔 ?';
-  e.title = !k ? 'Varsel til voksen-mobil er ikke på i denne jakten' : !k.ok ? 'Ingen kontakt med varseltjenesten akkurat nå' : !k.n ? 'Ingen voksen-mobil er koblet til' : k.kv ? 'Varsel til voksen-mobil virker' : 'Voksen-mobilen har ikke bekreftet siste varsel';
-  e.setAttribute('aria-label', e.title);
-  for (const c of ['sat-ok', 'sat-mid', 'sat-bad']) e.classList.toggle(c, c === s);
-}
-// Holder skjermen våken mens varselet er på. Slukker skjermen, er ikke spillet framme, og da kan det ikke passe på.
-async function vLaas(pa) {
-  try {
-    if (!pa) { const w = vWake; vWake = null; if (w) await w.release(); return; }
-    if (vWake || !navigator.wakeLock || document.hidden) return;
-    const w = await navigator.wakeLock.request('screen');
-    if (!vJakt || vWake) return w.release();
-    vWake = w; w.addEventListener('release', () => { if (vWake === w) vWake = null; });
-  } catch (e) {}
-}
-// Livstegn med tilstanden akkurat nå. Sendes hvert 20. sekund, og med en gang noe endrer seg.
-async function vPuls() {
-  const k = vJakt; clearTimeout(vPulsT);
-  if (!k || k.travel || document.hidden) return;
-  k.travel = true;
-  const u = alertSent, f = dangerState.alerted || null; let venter = false;
-  try {
-    const r = await vKall('barn', { h: 'puls', j: k.j, z: ++k.z, u, f, spill: VSPILL });
-    k.ok = true; k.u = u; k.f = f; k.n = r.n;
-    if (r.sm) { if (r.sm.m !== k.m) { k.m = r.sm.m; k.spurt = 0; } k.kv = r.sm.kv; venter = r.sm.til > 0 && !r.sm.kv && ++k.spurt <= 3; }
-  } catch (e) { k.ok = false; }
-  k.travel = false;
-  if (vJakt !== k) return;
-  vPill();
-  // Uten svar: prøv igjen om 5 s. Har noe endret seg mens vi ventet: send med en gang. Venter vi på kvittering: spør om 3 s.
-  vPulsT = setTimeout(vPuls, !k.ok ? 5000 : alertSent !== k.u || (dangerState.alerted || null) !== k.f ? 0 : venter ? 3000 : 20000);
-}
-// Noe har endret seg: send om et øyeblikk, så alt som endret seg i samme bilde går i én melding
-function vMeld() { if (vJakt && !vJakt.travel) { clearTimeout(vPulsT); vPulsT = setTimeout(vPuls, 60); } }
-// Sender uten å vente på svar. Brukes når spillet skjules eller lukkes.
-function vSend(h) {
-  const k = vJakt; if (!k) return;
-  const url = `${VARSEL}/k/${vCfg.g}/barn`, d = JSON.stringify({ b: vCfg.b, h, j: k.j, z: ++k.z });
-  try { if (navigator.sendBeacon && navigator.sendBeacon(url, d)) return; } catch (e) {}
-  try { fetch(url, { method: 'POST', body: d, keepalive: true }).catch(() => {}); } catch (e) {}
-}
-function vSlutt(grunn) {
-  const k = vJakt; if (!k) return;
-  vJakt = null; clearTimeout(vPulsT); vLaas(false);
-  const x = { h: 'slutt', j: k.j, z: ++k.z, grunn };
-  (async () => { for (let i = 0; i < 5; i++) { try { await vKall('barn', x, 8000, true); return; } catch (e) { if (e.s && e.s < 500 && e.s !== 429) return; await vPause(4000); } } })();
-}
-document.addEventListener('visibilitychange', () => { if (!vJakt) return; if (document.hidden) vSend('skjult'); else { vLaas(true); vPuls(); } });
-addEventListener('pagehide', () => { if (vJakt && !document.hidden) vSend('skjult'); });
+   Ligger i delekassen, felles for spillene. Rett den der, ikke her. */
+const varsel = lagVoksenvarsel({
+  spill: 'Sjørøverskatten', nokkel: 'sr-varsel', gammel: 'sr-alert', store,
+  oppsettAapent: () => $('uteSetup').classList.contains('on'),
+  iJakt: () => mode === 'ute' && foundN < total,
+  tilstand: () => ({ ute: alertSent, fare: dangerState.alerted }),
+  startJakt: fraLagret => startHunt(fraLagret)
+});
+const { vis: renderAlertUI, start: vStart, meld: vMeld, slutt: vSlutt, pille: vPill } = varsel;
 // Barnet står ved en fare. Da har faren ordet, og telleren for «utenfor området» går videre i stillhet.
 function vOmradeStille(now) {
   const a = hunt?.area; if (!a || !gps) return false;
   const p = toXY(a, gps), xy = areaXY(a), out = inPoly(p, xy) ? 0 : lineDist(p, xy, true);
   if (out > Math.max(3, Math.min(gps.acc, 15) * .5)) {
     if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; }
-    else if (now - outWarnAt > 7000) { outState = 2; outWarnAt = now; outStrong++; if (outStrong >= 3 && vJakt && !alertSent) { alertSent = true; vMeld(); } }
+    else if (now - outWarnAt > 7000) { outState = 2; outWarnAt = now; outStrong++; if (outStrong >= 3 && varsel.paa && !alertSent) { alertSent = true; vMeld(); } }
     return true;
   }
   if (outState) { outState = 0; if (alertSent) { alertSent = false; vMeld(); } }
   return false;
-}
-// «Start jakten» med varsel på: sjekker først at varselet virkelig kommer fram til en voksen-mobil
-async function vStart(fromSaved) {
-  if (!vCfg.on || vJakt) return startHunt(fromSaved);
-  if (vStarter) return;                      // et dobbelttrykk skal ikke starte to kontroller
-  vStarter = true;
-  try { await vStartMed(fromSaved); } finally { vStarter = false; }
-}
-async function vStartMed(fromSaved) {
-  for (;;) {
-    vDlg('🔔 Sjekker varselet til voksen-mobilen …');
-    const k = { j: vId(9), z: 0, u: false, f: null, ok: true, n: 0, kv: 0, m: null, spurt: 0 };
-    let r = null, valg;
-    try {
-      await vKoble(); r = await vKall('barn', { h: 'spor' });
-      if (r.n) r = await vKall('barn', { h: 'start', j: k.j, z: ++k.z, u: false, f: null, spill: VSPILL });
-    } catch (e) { vGlemt(e); r = null; }
-    if (!r) valg = await vDlg('Får ikke kontakt med varseltjenesten. Sjekk at mobilen har nett.', [['Prøv igjen', 'igjen', 'green'], ['Start uten varsel', 'uten', 'alt'], ['Tilbake', 'nei', 'alt']]);
-    else if (!r.n) valg = await vDlg('Ingen voksen-mobil er koblet til. Da får ingen varsel.', [['Start uten varsel', 'uten', 'green'], ['Tilbake', 'nei', 'alt']]);
-    else {
-      const sm = await vVent(r.sm && r.sm.m, 8000) || r.sm || {};
-      k.n = r.n; k.kv = sm.kv || 0; k.m = sm.m || null;
-      valg = k.kv ? 'med' : await vDlg('Voksen-mobilen har ikke bekreftet varselet. Sjekk at den har nett, og at varsler er tillatt.', [['Prøv igjen', 'igjen', 'green'], ['Start likevel', 'med', 'alt'], ['Tilbake', 'nei', 'alt']]);
-      if (valg !== 'med') vKall('barn', { h: 'slutt', j: k.j, z: ++k.z, grunn: 'avbrutt' }).catch(() => {});
-    }
-    $('vDlg').style.display = 'none';
-    if (valg === 'igjen') continue;
-    if (valg === 'nei') return;
-    if (valg === 'med') vJakt = k;
-    startHunt(fromSaved); vPill();
-    if (vJakt) { vLaas(true); vPulsT = setTimeout(vPuls, 20000); }
-    return;
-  }
 }
 function drawMap(h) {
   const cv = $('map'), a = hunt?.area; if (!a) return;
@@ -1266,7 +1087,7 @@ function checkArea(now, h) {
     if (outState === 0) { outState = 1; outWarnAt = now; outStrong = 0; busyUntil = now + 4000; anyaAlarm('Oi! Nå går vi feil vei. Snu!', 'b_alarm1'); }
     else if (now - outWarnAt > 7000) {
       outState = 2; outWarnAt = now; outStrong++; busyUntil = now + 5000;
-      if (outStrong >= 3 && vJakt) {
+      if (outStrong >= 3 && varsel.paa) {
         anyaAlarm('STOPP! Gå tilbake NÅ! Nå sier jeg ifra til en voksen!', 'b_alarm3v');
         if (!alertSent) { alertSent = true; vMeld(); }
       } else if (outStrong >= 3) anyaAlarm('STOPP! Gå tilbake NÅ, ellers roper jeg på en voksen!', 'b_alarm3'); else anyaAlarm('STOPP! Snu med en gang! Gå tilbake!', 'b_alarm2');
