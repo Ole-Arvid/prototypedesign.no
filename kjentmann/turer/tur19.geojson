@@ -99,6 +99,12 @@
     "film": "film/t19-s5.mp4",
     "filmPlakat": "film/t19-s5.jpg",
     "filmHel": true,
+    "avis": {
+     "bilde": "film/t19-s5-avis.jpg",
+     "tekst": "Langesunds Blad, 15. juli 1925 (utdrag). Trykk for å åpne avisa hos Nasjonalbiblioteket.",
+     "tekst_en": "Langesunds Blad, 15 July 1925 (excerpt, in Norwegian). Tap to open the paper at the National Library of Norway.",
+     "lenke": "https://www.nb.no/items/63d906f0c263d8b48a256e5cff60e11b"
+    },
     "navn": "Scene 5 – 1925: Racerbåten ved Fugløya",
     "navn_en": "Scene 5 – 1925: The racing boat at Fugløya",
     "kategori": "kulturminne",

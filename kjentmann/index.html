@@ -38,6 +38,7 @@ small{color:var(--mut)}
 .kort.bilkort{position:relative;border:2px solid #1d4ed8}.bilikon{position:absolute;top:10px;right:12px;font-size:34px;line-height:1}
 .kort.radiokort{position:relative;border:2px solid #7a4a24;background:#fdf8ef}.radioikon{position:absolute;top:8px;right:10px;width:46px;height:46px}.radioikon svg,.radioknapp svg{display:block;width:100%;height:100%}
 #sFilm{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border-radius:12px;background:#1d1611;margin:8px 0 10px}#sFilm[hidden]{display:none}
+#sAvis{margin:12px 0 14px;max-width:420px}#sAvis[hidden]{display:none}#sAvis img{display:block;width:100%;border-radius:6px;box-shadow:0 2px 10px #0003}#sAvis figcaption{font-size:14px;margin-top:6px;opacity:.85}
 .radiomerke{display:inline-block;background:#7a4a24;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
 .radioknapp{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:6px}.pradio{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:8px}
 .bilmerke{display:inline-block;background:#1d4ed8;color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:6px 0 4px}
@@ -203,6 +204,7 @@ body.tvmodus .sheet{max-height:38vh}
   <div class="crumb" id="sCrumb"></div>
   <video id="sFilm" controls playsinline preload="none" hidden></video>
   <div class="txt" id="sTxt"></div>
+  <figure id="sAvis" hidden></figure>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="acc" id="play" data-s="hor"></button>
     <button id="stop" data-s="stopp"></button>
@@ -373,8 +375,12 @@ function visFilm(){ const v=$("sFilm"), src=(cur&&stack.length===1&&$("modus").v
   if(src){ v.poster=T(cur.properties,"filmPlakat")||""; v.src=src; $("story").scrollTop=0; } else { v.removeAttribute("src"); v.load(); } }
 $("sFilm").onplay=()=>stopSpeak();          // filmen har egen tale: Haldor og radio stopper
 $("sFilm").onerror=()=>{ if($("sFilm").dataset.src) $("sFilm").hidden=true; }; // uten dekning
+// Avisutklipp til en fortelling: "avis":{bilde,tekst,tekst_en,lenke} i turfila.
+function visAvis(){ const el=$("sAvis"), a=cur&&stack.length===1?cur.properties.avis:null; el.hidden=!a; if(!a){ el.innerHTML=""; return; }
+  const t=T(a,"tekst")||""; el.innerHTML=`<a href="${esc(a.lenke||a.bilde)}" target="_blank" rel="noopener"><img src="${esc(a.bilde)}" alt="${esc(t)}" loading="lazy"></a><figcaption>${esc(t)}</figcaption>`;
+  el.querySelector("img").onerror=()=>{ el.hidden=true; }; }
 function node(){
-  if(!cur) return; visFilm();
+  if(!cur) return; visFilm(); visAvis();
   const p=cur.properties, n=stack[stack.length-1];
   $("sNavn").textContent=T(p,"navn");
   $("sKat").innerHTML = p.katHtml ? p.katHtml() : p.kategori ? `<span class="dot" style="background:${kat(p.kategori).farge}"></span>${esc(kat(p.kategori).navn)}` : "";
