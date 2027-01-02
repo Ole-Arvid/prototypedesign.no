@@ -135,7 +135,7 @@ function modal(h,html,acts,tag){if(open){Q.push(()=>modal(h,html,acts,tag));retu
 function close(){$('modal').classList.add('hidden');open=false;if(Q.length)setTimeout(()=>{if(!open&&Q.length)Q.shift()()},50)}
 
 /* ---------- AI-kontakter ---------- */
-function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src='../el-client.js';s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
+function libEL(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src='../../delekasse/stemme/el-client-1.44.0.js';s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
 function vars(){const team=S?S.players.flatMap(p=>p.parts):[];return{spiller:ME?ME.role:'ukjent',klokke:S?S.clock:'19.00',alarm:String(S?S.alarm:0),deler:team.length?team.join(', '):'ingen',
   trygt_hus:S&&S.solved?name(S.safe):'ukjent',hint:S?S.hint:'noen',kallesignal:S?S.call:'SVALE',kiosk_tips:ME?ME.kioskTips:'',stikkord:ME?ME.stikkordKiosk:'',peilebil:S?name(S.peil):'Politikammeret',dekkhistorie:ME?ME.d:'',stemning:String(S?S.stemning:0),rykte:S&&S.rykte?S.rykte.t:'ingen rykter ennå',rykte_sant:ME&&ME.rykteSant?ME.rykteSant:'ingenting',radio_sted:S?name(S.radio):'ukjent',sendetid:'21.00, 23.00, 01.00 og 03.00'}}
 function addChat(k,r,t){(L.chats[k]=L.chats[k]||[]).push({r,t});try{if(AGENTS[k]&&!/^… ingen kontakt/.test(t))tx({type:'meet',k,r,t:String(t).slice(0,240)})}catch(e){}if(L.chats[k].length>60)L.chats[k].shift();saveL();drawChat()}

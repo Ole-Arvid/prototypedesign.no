@@ -281,9 +281,9 @@ button:disabled{opacity:.45}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import { DEG, norm, distBearing, toXY, fromXY, llXY, inPoly, lineDist, makeArea, upgradeArea, areaXY, areaCenter, dangerDist, misvisning, lagGps } from '../delekasse/gps/gps-1.0.0.js';
 {
 const $ = id => document.getElementById(id);
-const DEG = Math.PI / 180;
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const store = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
@@ -600,8 +600,9 @@ addEventListener('deviceorientationabsolute', e => { if (e.alpha != null) oriAbs
 function applyOrientation(absolute) {
   const o = absolute ? (oriAbs || oriRel) : oriRel;
   if (o) {
+    const mv = o === oriAbs && gps ? misvisning(gps.lat, gps.lon) : 0; // kompasset viser magnetisk nord, kartet sann nord
     const orient = (screen.orientation?.angle || window.orientation || 0) * DEG;
-    eul.set(o.b * DEG, o.a * DEG, -o.g * DEG, 'YXZ');
+    eul.set(o.b * DEG, (o.a - mv) * DEG, -o.g * DEG, 'YXZ');
     camera.quaternion.setFromEuler(eul); camera.quaternion.multiply(q1); camera.quaternion.multiply(q0.setFromAxisAngle(zee, -orient));
   } else camera.rotation.set(dragPitch, dragYaw, 0, 'YXZ');
 }
@@ -619,25 +620,15 @@ function heading() { // grader, 0 = nord (ute) / start (inne), med klokka
   return (Math.atan2(f.x, -f.z) / DEG + 360) % 360;
 }
 const pitch = () => Math.asin(THREE.MathUtils.clamp(fwd.set(0, 0, -1).applyQuaternion(camera.quaternion).y, -1, 1)) / DEG;
-const norm = d => ((d + 540) % 360) - 180;
 
 /* ---------- GPS ---------- */
-let gps = null, gpsWatch = null, fixListeners = [];
-function startGps() {
-  if (gpsWatch != null || !navigator.geolocation) return;
-  gpsWatch = navigator.geolocation.watchPosition(p => {
-    gps = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
-    fixListeners.forEach(f => f(gps)); onGps();
-  }, err => { $('gpsInfo').textContent = 'Får ikke GPS: ' + (err.code === 1 ? 'tillat posisjon for nettsiden i nettleseren.' : 'gå ut under åpen himmel.'); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
-}
-function stopGps() { if (gpsWatch != null) navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; gps = null; } // gps nullstilles, så en gammel posisjon ikke brukes i neste jakt
-function distBearing(a, b) {
-  const R = 6371000, f1 = a.lat * DEG, f2 = b.lat * DEG, df = (b.lat - a.lat) * DEG, dl = (b.lon - a.lon) * DEG;
-  const h = Math.sin(df / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin(dl / 2) ** 2;
-  const d = 2 * R * Math.asin(Math.sqrt(h));
-  const br = (Math.atan2(Math.sin(dl) * Math.cos(f2), Math.cos(f1) * Math.sin(f2) - Math.sin(f1) * Math.cos(f2) * Math.cos(dl)) / DEG + 360) % 360;
-  return { d, br };
-}
+let gps = null, fixListeners = [];
+const gpsDel = lagGps({
+  onFix: g => { gps = g; fixListeners.forEach(f => f(gps)); onGps(); },
+  onError: err => { $('gpsInfo').textContent = 'Får ikke GPS: ' + (err.code === 1 ? 'tillat posisjon for nettsiden i nettleseren.' : 'gå ut under åpen himmel.'); }
+});
+function startGps() { gpsDel.start(); }
+function stopGps() { gpsDel.stop(); gps = null; } // gps nullstilles, så en gammel posisjon ikke brukes i neste jakt
 
 /* ---------- Spilltilstand ---------- */
 let mode = null, chars = [], foundN = 0, total = 0, busyUntil = 0, nextAnya = 0, holdT = {}, lastDir = null, lastDist = null, calling = null;
@@ -908,41 +899,7 @@ function onGps() {
   }
   updateSat();
 }
-// Lokale koordinater i meter rundt et origo (a.lat0/a.lon0)
-const toXY = (a, p) => [(p.lon - a.lon0) * Math.cos(a.lat0 * DEG) * 111320, (p.lat - a.lat0) * 110540];
-const fromXY = (a, x, y) => ({ lat: a.lat0 + y / 110540, lon: a.lon0 + x / (Math.cos(a.lat0 * DEG) * 111320) });
-const llXY = (a, [lat, lon]) => toXY(a, { lat, lon });
-function inPoly(pt, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) c = !c; } return c; }
-function segDist(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; const t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0; return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
-function lineDist(p, pts, closed) {
-  if (pts.length === 1) return Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]);
-  let d = Infinity; for (let i = 0; i < pts.length - 1; i++) d = Math.min(d, segDist(p, pts[i], pts[i + 1]));
-  if (closed && pts.length > 2) d = Math.min(d, segDist(p, pts[pts.length - 1], pts[0])); return d;
-}
-// Spillområde: tegnet på kartet, ellers en rute rundt gjemmestedene + der den voksne startet, med 15 m margin
-function makeArea(pts, poly) {
-  const all = poly?.length > 2 ? poly.map(([lat, lon]) => ({ lat, lon })) : pts;
-  const a = { lat0: all.reduce((s, p) => s + p.lat, 0) / all.length, lon0: all.reduce((s, p) => s + p.lon, 0) / all.length };
-  if (poly?.length > 2) { a.poly = poly; a.drawn = true; return a; }
-  const xy = pts.map(p => toXY(a, p)), M = 15;
-  const x0 = Math.min(...xy.map(q => q[0])) - M, x1 = Math.max(...xy.map(q => q[0])) + M, y0 = Math.min(...xy.map(q => q[1])) - M, y1 = Math.max(...xy.map(q => q[1])) + M;
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hw = Math.max(15, (x1 - x0) / 2), hh = Math.max(15, (y1 - y0) / 2);
-  a.poly = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh]].map(([x, y]) => { const p = fromXY(a, x, y); return [p.lat, p.lon]; });
-  return a;
-}
-function upgradeArea(a) { // eldre lagrede jakter hadde bare en rute i meter
-  if (a && !a.poly && a.x0 !== undefined) a.poly = [[a.x0, a.y0], [a.x1, a.y0], [a.x1, a.y1], [a.x0, a.y1]].map(([x, y]) => { const p = fromXY(a, x, y); return [p.lat, p.lon]; });
-  return a;
-}
-const areaXY = a => a.poly.map(q => llXY(a, q));
-function areaCenter(a) { const xy = areaXY(a); return fromXY(a, xy.reduce((s, q) => s + q[0], 0) / xy.length, xy.reduce((s, q) => s + q[1], 0) / xy.length); }
 const DANGER = { vei: 'vei', vann: 'vann', jernbane: 'jernbane', bratt: 'et bratt stup', annet: 'noe farlig' };
-function dangerDist(a, p, dz) {
-  const xy = dz.pts.map(q => llXY(a, q));
-  if (dz.kind === 'circle') return Math.hypot(p[0] - xy[0][0], p[1] - xy[0][1]) - (dz.r || 12);
-  if (dz.kind === 'poly') return inPoly(p, xy) ? 0 : lineDist(p, xy, true);
-  return Math.max(0, lineDist(p, xy, false) - (dz.type === 'vei' ? 3 : 1));
-}
 let dangerState = { level: 0, at: 0, alerted: false };
 const dangerKey = t => ['vei', 'vann', 'bratt'].includes(t) ? t : 'annet';
 // Anya passer på farer: under ca. 20 m en advarsel, under ca. 8 m en sterk STOPP

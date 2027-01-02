@@ -212,7 +212,7 @@ function nav(){$('nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" aria
 
 
 // --- Spør lensmannen (ElevenLabs-agent) ---
-const LENS={id:'agent_0101ma4z22xtfqprqkwgaa6ffyzm',navn:'Lensmannen i Dalen',img:'p-lensmann.jpg',lib:'el-client.js'};
+const LENS={id:'agent_0101ma4z22xtfqprqkwgaa6ffyzm',navn:'Lensmannen i Dalen',img:'p-lensmann.jpg',lib:'../delekasse/stemme/el-client-1.44.0.js'};
 let LC=null,LCv='',LV=null,LVmode='',LVstate='',lensWaiting=false,lensMsg='';
 function lensVars(){return {etappe:S.solved?'løst':String(Math.min((S.stage||0)+1,4)),niva:(LEVELS[S.level]||LEVELS.normal).n.toLowerCase(),modus:online()&&ROOM.mode==='lag'?'lag':online()&&ROOM.mode==='konk'?'konkurranse':'alene'}}
 function lensLib(){if(window.ElevenLabsClient)return Promise.resolve(window.ElevenLabsClient);return new Promise((ok,no)=>{const s=document.createElement('script');s.src=LENS.lib;s.onload=()=>ok(window.ElevenLabsClient);s.onerror=no;document.head.appendChild(s)})}
