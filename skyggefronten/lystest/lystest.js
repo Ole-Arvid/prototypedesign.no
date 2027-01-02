@@ -42,11 +42,11 @@ async function visning(){const x=await start();if(!x)return;const {N,r,o}=x,g=G(
   await st('Tap: kartet brenner',8500,()=>{g.over={h:'Cellen er sprengt',p:''+Date.now()}});
   const br=document.getElementById('stbrann');if(br){br.getContext('2d').clearRect(0,0,br.width,br.height)}
   g.over=null;g.round=3;g.alarm=4;g.flags.flyalarm=0;P.a.pos=o[0];P.b.pos=o[1];tegnOm()}}
-async function maaling(){const for0=FX.stemMaal().valg;const x=await start();if(!x)return;const {N,r,o}=x,g=G(),P=g.players,res=[];g.alarm=7;const NV=['av','lett','middels','full'];
+async function maaling(){const for0=FX.stemMaal().valg;const x=await start();if(!x)return;const {N,r,o}=x,g=G(),P=g.players,res=[];g.alarm=7;const NV=['tom skjerm','av','tv','lett','middels','full'];
  const vis=(pg)=>{info.innerHTML='<h2>'+(pg||'Ferdig')+'</h2><table>'+res.map(z=>`<tr><td>${z[0]}</td><td><b>${z[1]}</b> bilder/s</td></tr>`).join('')+'</table>'};
- for(const v of NV){FX.stemning(v);tegnOm();vis('Måler: '+v+' …');await vent(3000);samle=[];for(let i=0;i<3;i++){P.a.pos=o[(i*2+1)%o.length];P.b.pos=r[i%r.length];P.b.avhor=i===1;tegnOm();await vent(3000)}P.b.avhor=false;const a=samle;samle=null;res.push([v,a.length>1?Math.round((a.length-1)*1000/(a[a.length-1]-a[0])):0])}
- const ok=res.slice(1).filter(z=>z[1]>=28).pop();FX.stemning(for0);vis();
- info.innerHTML+=`<p>${ok?'Denne skjermen klarer <b>'+ok[0]+'</b> fint.':'Ingen av nivåene når 28 bilder/s. Bruk «lett» eller «av» her.'}</p><p>Send meg disse tallene:<br><b style="font-size:1.3em;color:#e8a13a">${res.map(z=>z[0]+' '+z[1]).join(' · ')}</b></p>`;d.querySelector('[data-a=ut]').focus()}
+ const scene=document.getElementById('stage');for(const v of NV){scene.style.visibility=v==='tom skjerm'?'hidden':'';scene.style.display=v==='tom skjerm'?'none':'';if(v!=='tom skjerm')FX.stemning(v);if(v!=='tom skjerm')tegnOm();vis('Måler: '+v+' …');await vent(3000);samle=[];for(let i=0;i<3;i++){P.a.pos=o[(i*2+1)%o.length];P.b.pos=r[i%r.length];P.b.avhor=i===1;tegnOm();await vent(3000)}P.b.avhor=false;const a=samle;samle=null;res.push([v,a.length>1?Math.round((a.length-1)*1000/(a[a.length-1]-a[0])):0])}
+ const ok=res.slice(2).filter(z=>z[1]>=28).pop(),nett=(/(Tizen|Web0S|Chrome|Firefox)[\/ ][\d.]+/g[Symbol.match](navigator.userAgent)||[]).join(' · ');FX.stemning(for0);vis();
+ info.innerHTML+=`<p>${ok?'Denne skjermen klarer <b>'+ok[0]+'</b> fint.':'Ingen av nivåene når 28 bilder/s. Bruk «tv» her.'}</p><p>Send meg disse tallene:<br><b style="font-size:1.3em;color:#e8a13a">${res.map(z=>z[0]+' '+z[1]).join(' · ')}</b><br><small>${innerWidth}×${innerHeight} ×${devicePixelRatio} · ${nett}</small></p>`;d.querySelector('[data-a=ut]').focus()}
 setTimeout(()=>{(modus==='maal'?maaling():visning()).catch(e=>{info.textContent='Feil i testen: '+e.message})},900);
 if(modus==='maal')d.querySelector('[data-a=neste]').style.display=d.querySelector('[data-a=grafikk]').style.display='none';
 })();

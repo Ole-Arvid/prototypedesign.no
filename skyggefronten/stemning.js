@@ -1,7 +1,8 @@
-/* Skyggefronten · stemning på brettet, v3 (01.01.2027). Lastes rett etter fx.js i tv.html.
+/* Skyggefronten · stemning på brettet, v4 (02.01.2027). Lastes rett etter fx.js i tv.html.
    Lag nederst til øverst: kartbilde, natt/lampe (CSS), lerret med lys og vær, og så spillets egen SVG med ruter, brikker og navn.
    Ingenting tegnes over stedsnavn. Spillets regler er ikke endret.
-   Grafikk: auto / full / middels / lett / av. «av» er brettet slik det var før. */
+   Grafikk: auto / full / middels / lett / tv / av. «av» er brettet slik det var før.
+   «tv» er for svake TV-nettlesere: kart, natt og rød glød tegnes én gang, og bare lysene flyttes (av skjermkortet). */
 (function(){
 'use strict';
 const FX=window.FX,EP=window.FX_EP||'ep1',BASE=window.FX_BASE||'',KART=window.FX_KART||EP;if(!FX||!FX.bakgrunn)return;
@@ -11,11 +12,12 @@ const hentG=()=>{try{return window.__G&&window.__G()}catch(e){return null}};
 const redusert=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 
 /* ---------- grafikkvalg ---------- */
-const VALG=['auto','full','middels','lett','av'],NR={full:3,middels:2,lett:1,av:0},NAVN=['av','lett','middels','full'];
+const VALG=['auto','full','middels','lett','tv','av'],NR={full:3,middels:2,lett:1,tv:.5,av:0},navnPaa=n=>n>=3?'full':n>=2?'middels':n>=1?'lett':n>0?'tv':'av';
+const ERTV=/Tizen|SMART-?TV|Web0S|webOS|HbbTV|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent);
 let valg=les0('sf-grafikk','auto');if(!VALG.includes(valg))valg='auto';
-let auto=Math.max(1,Math.min(3,+les0('sf-grafikk-auto','3')||3));
+let auto=+les0('sf-grafikk-auto2',ERTV?'.5':'3');if(![.5,1,2,3].includes(auto))auto=3;
 const niva=()=>valg==='auto'?auto:NR[valg];
-const tekst=()=>'Grafikk: '+(valg==='auto'?'auto ('+NAVN[auto]+')':valg);
+const tekst=()=>'Grafikk: '+(valg==='auto'?'auto ('+navnPaa(auto)+')':valg);
 
 /* ---------- brettene ---------- */
 const FJORD=[[0,960],[230,870],[440,940],[560,890],[720,770],[790,800],[760,930],[740,1150],[400,1150],[300,1040],[130,1060],[0,1100]];
@@ -40,21 +42,24 @@ css.textContent=`#stlag{position:absolute;left:0;top:0;overflow:hidden;pointer-e
 #game.stpa #map #svg{transform:var(--kam,none);transform-origin:0 0;transition:none!important;will-change:transform}
 #game.stpa #map #svg>rect:first-of-type{fill:transparent}
 #game.stlett .fxflyt{animation:none!important}
+#stage.sttv .grain{display:none}#stage.sttv #fxtick span{animation-timing-function:steps(200)}
+#stlag .bakt,#stlag .tvl{display:none}#stage.sttv #stlag .bakt,#stage.sttv #stlag .tvl{display:block}#stage.sttv #stlag .ark>img,#stage.sttv #stlag .natt,#stage.sttv #stlag .lampe,#stage.sttv #stlag .lys{display:none}#stage.sttv #stlag.smell .lys{display:block}
+#stlag .ark>.tvl{width:0;height:0;overflow:visible}#stlag .tvl>*{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;transition:transform .25s linear,opacity .25s linear}#stlag .tvl i{width:150px;height:150px;border:7px solid #fff;border-radius:50%;opacity:0}
 body.stvent #end,body.stvent #fxvis,body.stvent #fxkast{visibility:hidden!important}
 #stbrann{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
 .st3d{width:200px;height:200px;perspective:1100px;margin:22px 0 30px;position:relative}.st3d .kub{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .st3d .fxd{position:absolute;inset:0;width:200px!important;height:200px!important;font-size:200px;border-radius:.13em;box-shadow:inset 0 0 .16em rgba(90,60,20,.55);backface-visibility:hidden}
 .st3d .sk{position:absolute;left:10%;right:10%;bottom:-26px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent)}`;
 document.head.appendChild(css);
-let lag=null,ark,kam,img,natt,lampe,cv,cx,spc,cw=0,ch=0;
+let bakt,tvl,baktSig='';let lag=null,ark,kam,img,natt,lampe,cv,cx,spc,cw=0,ch=0;
 function byggLag(){const g=$('game'),m=$('map');if(!g||!m)return false;if(lag)return true;
- lag=document.createElement('div');lag.id='stlag';lag.innerHTML='<div class="kam"><div class="ark"><img alt=""><div class="natt"></div><div class="lampe"></div><canvas class="spor"></canvas><canvas class="lys"></canvas></div></div>';
- g.insertBefore(lag,g.firstChild);kam=lag.firstChild;ark=kam.firstChild;[img,natt,lampe,spc,cv]=ark.children;cx=cv.getContext('2d');m.style.zIndex=1;
+ lag=document.createElement('div');lag.id='stlag';lag.innerHTML='<div class="kam"><div class="ark"><img alt=""><div class="natt"></div><div class="lampe"></div><canvas class="spor"></canvas><canvas class="lys"></canvas><canvas class="bakt"></canvas><div class="tvl"></div></div></div>';
+ g.insertBefore(lag,g.firstChild);kam=lag.firstChild;ark=kam.firstChild;[img,natt,lampe,spc,cv,bakt,tvl]=ark.children;ark.insertBefore(bakt,spc);ark.insertBefore(tvl,cv);cx=cv.getContext('2d');m.style.zIndex=1;
  const [lx,ly,lr]=b.lampe,v=b.kald?'207,224,238':'255,191,102';
  lampe.style.background=`radial-gradient(circle ${lr*.62}px at ${lx}px ${ly}px,rgba(${v},.30),rgba(${v},.10) 55%,rgba(${v},0))`;
  natt.style.background=`radial-gradient(circle ${lr}px at ${lx}px ${ly}px,rgba(5,10,18,0) 25%,rgba(5,10,18,.30) 70%,rgba(3,6,11,.58))`;
  storrelse();return true}
-function storrelse(){const n=niva()||1,r=[.35,.38,.52,.72][n];cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
+function storrelse(){const n=niva(),r=n>=3?.72:n>=2?.52:.38;cv.width=Math.round(W*r);cv.height=Math.round(H*r)}
 /* følger spillets egen zoom (viewBox) og kinokameraet */
 let boks=[0,0],sistVB='',maalT=0,s0=1,ox=0,oy=0;
 function plasser(t){const m=$('map');if(t>maalT){maalT=t+700;const q=m.getBoundingClientRect(),g=$('game').getBoundingClientRect();if(Math.abs(q.width-boks[0])>.5||Math.abs(q.height-boks[1])>.5){boks=[q.width,q.height];lag.style.width=q.width+'px';lag.style.height=q.height+'px';lag.style.left=(q.left-g.left)+'px';lag.style.top=(q.top-g.top)+'px';sistVB=''}}
@@ -203,7 +208,7 @@ function slutt(G,t,dt,n){const k=G.over.h+'|'+G.over.p;if(SL.k!==k){SL.k=k;SL.t=
  if(SL.ferdig&&!SL.tap){L.forEach(l=>l.styrke=0);return}
  if(!SL.ferdig){const v=document.querySelector('#fxvis video');if(v&&!v.paused)try{v.pause()}catch(e){}}
  SL.v+=dt;if(!skjult(t,true)||SL.v>12)SL.t+=dt;
- if(SL.tap){const f=Math.min(1,SL.t/4.6);if(!SL.ferdig&&niva()>=1)brann(f);if(f>=1)slipp();return}
+ if(SL.tap){const f=Math.min(1,SL.t/4.6);if(!SL.ferdig&&niva()>0)brann(f);if(f>=1)slipp();return}
  let st=.8;if(b.smell){if(!SL.smelt&&SL.t>.5){SL.smelt=true;const p=K().nodes[G.safe]||K().nodes[(Object.values(G.players||{}).find(x=>!x.arrested)||{}).pos]||{x:800,y:575};SL.p=p;smell(p.x,p.y);setTimeout(()=>smell(p.x+50,p.y-20),650)}st=2.6}
  L.slice(0,n).forEach((l,i)=>{if(SL.t>st+i*1.1)l.styrke=Math.max(0,l.styrke-dt*1.8)});if(SL.t>st+n*1.1+.9)slipp()}
 
@@ -224,24 +229,43 @@ if(window.FXK||true){const koble=()=>{const F=window.FXK;if(!F||!F.vis||F.vis.st
 /* ---------- måling og automatisk kvalitet ---------- */
 const M={ms:0,sum:0,n:0,t:0,treg:0,eget:0};
 function maal(t,d){if(document.hidden||d>600){M.sum=M.n=0;M.t=t;return}M.sum+=d;M.n++;if(t-M.t<2000)return;const ms=M.sum/M.n;M.ms=ms;M.sum=M.n=0;M.t=t;
- if(valg!=='auto')return;if(ms>36){if(++M.treg>=2&&auto>1){auto--;M.treg=0;skriv('sf-grafikk-auto',auto);nyttNiva()}}else M.treg=0}
-FX.stemMaal=()=>({ms:+M.ms.toFixed(1),bps:M.ms?Math.round(1000/M.ms):0,eget:+M.eget.toFixed(1),niva:NAVN[niva()],valg,tekst:tekst()});
+ if(valg!=='auto')return;if(ms>36){if(++M.treg>=2&&auto>.5){auto=auto>1?auto-1:.5;M.treg=0;skriv('sf-grafikk-auto2',auto);nyttNiva()}}else M.treg=0}
+FX.stemMaal=()=>({ms:+M.ms.toFixed(1),bps:M.ms?Math.round(1000/M.ms):0,eget:+M.eget.toFixed(1),niva:navnPaa(niva()),valg,tekst:tekst()});
 FX.lysStatus=()=>L.map(l=>[Math.round(l.px),Math.round(l.py),l.styrke<.05?'AV':l.mal?l.mal.slag+(l.mal.frem?'*':''):ute?'himmel':'sveip'].join(','));
 FX.kameraZoom=()=>KA.z;
+
+/* ---------- TV-nivået: alt som står stille tegnes én gang, lysene er små bilder som flyttes ---------- */
+let kjegle=null;
+function bak(G,ns){const a=G.alarm||0,sig=bildeK+'|'+ns+'|'+a+'|'+(img.complete&&img.naturalWidth?1:0);if(sig===baktSig||!img.naturalWidth||!img.complete)return;baktSig=sig;
+ const w=Math.min(W,Math.max(800,Math.round(boks[0]||1200)));bakt.width=w;bakt.height=Math.round(w*H/W);const x=bakt.getContext('2d',{alpha:false}),k=w/W;x.drawImage(img,0,0,bakt.width,bakt.height);x.setTransform(k,0,0,k,0,0);
+ x.fillStyle=`rgba(7,18,34,${ns})`;x.fillRect(0,0,W,H);const [lx,ly,lr]=b.lampe,v=b.kald?'207,224,238':'255,191,102';
+ let g=x.createRadialGradient(lx,ly,0,lx,ly,lr);g.addColorStop(.25,'rgba(5,10,18,0)');g.addColorStop(.7,'rgba(5,10,18,.30)');g.addColorStop(1,'rgba(3,6,11,.58)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(lx,ly,0,lx,ly,lr*.62);g.addColorStop(0,`rgba(${v},.30)`);g.addColorStop(.55,`rgba(${v},.10)`);g.addColorStop(1,`rgba(${v},0)`);x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(a>=3){const N=K().nodes,q=62+a*5;x.globalAlpha=Math.min(.85,.25+a*.06);for(const n in N)if(N[n].z==='r')x.drawImage(S.rod,N[n].x-q,N[n].y-q,q*2,q*2);x.globalAlpha=1}
+ if(b.brann)x.drawImage(S.rod,b.brann[0]-150,b.brann[1]-150,300,300);(b.take||[]).forEach(([p,y,t])=>x.drawImage(S.take,p-t,y-t*.24,t*2,t*.48))}
+function tvLys(n,a){if(!kjegle){kjegle=document.createElement('canvas');kjegle.width=100;kjegle.height=200;const x=kjegle.getContext('2d'),g=x.createLinearGradient(0,0,0,200);g.addColorStop(0,'rgba(255,246,218,.75)');g.addColorStop(.5,'rgba(255,241,204,.36)');g.addColorStop(1,'rgba(255,241,204,.12)');x.fillStyle=g;x.beginPath();x.moveTo(46,0);x.lineTo(54,0);x.lineTo(100,200);x.lineTo(0,200);x.fill();
+  const url=kjegle.toDataURL(),pu=S.pool.toDataURL();L.forEach(()=>{const e=document.createElement('img'),p=document.createElement('img'),i=document.createElement('i');e.src=url;p.src=pu;e.style.cssText='width:100px;height:200px';p.style.cssText='width:196px;height:196px';tvl.append(e,p,i)})}
+ L.forEach((l,i)=>{const e=tvl.children[i*3],p=tvl.children[i*3+1],o=tvl.children[i*3+2],al=i<n?(l.mal?.95:Math.min(.8,.42+a*.04))*l.styrke:0,dx=l.px-l.x,dy=l.py-l.y,d=Math.hypot(dx,dy)||1;
+  let v=Math.atan2(dy,dx)-Math.PI/2;if(l.tv!=null){while(v-l.tv>Math.PI)v-=2*Math.PI;while(v-l.tv<-Math.PI)v+=2*Math.PI}l.tv=v;
+  e.style.opacity=p.style.opacity=al.toFixed(2);e.style.transform=`translate(${l.x}px,${l.y}px) rotate(${v.toFixed(4)}rad) scale(${(BR*.0164).toFixed(3)},${(d/200).toFixed(4)}) translate(-50px,0px)`;p.style.transform=`translate(${(l.px-98).toFixed(1)}px,${(l.py-98).toFixed(1)}px)`;
+  const m=l.mal,c=m&&m.frem&&FARGE[m.slag];if(c)o.style.borderColor=c;o.style.transform=`translate(${(l.px-75).toFixed(1)}px,${(l.py-75).toFixed(1)}px)`;o.style.opacity=c&&al?'.9':'0'})}
 
 /* ---------- hovedløkka ---------- */
 let sist=0,aktiv=false,sistTegn=0,nattSig='',bildeK='';
 const paa=G=>niva()>0&&!!G&&!!G.started&&!FX.kart();
 function ramme(t){requestAnimationFrame(ramme);const d0=t-sist;sist=t;const G=hentG();maal(t,d0);
- const p=paa(G)&&byggLag();if(p!==aktiv){aktiv=p;const g=$('game');if(g)g.classList.toggle('stpa',p);if(lag)lag.style.display=p?'':'none';if(!p){document.body.classList.remove('stvent');const m=$('map');m&&m.style.removeProperty('--kam');KA.siste=''}}
+ const p=paa(G)&&byggLag();if(p!==aktiv){aktiv=p;const g=$('game');if(g)g.classList.toggle('stpa',p);if(lag)lag.style.display=p?'':'none';if(!p){const st=$('stage');st&&st.classList.remove('sttv');document.body.classList.remove('stvent');const m=$('map');m&&m.style.removeProperty('--kam');KA.siste=''}}
  if(!p){if(!G||!G.started){forrige=null;ko=[];strom=0;SL.k=null;P=[];L.forEach(l=>{l.mal=null;l.slukk=0;l.styrke=1})}return}
- const nv=niva();if(nv===1&&t-sistTegn<48)return;const dt=Math.min(.1,(t-sistTegn)/1000);sistTegn=t;const c0=performance.now(),s=t/1000,a=G.alarm||0,r=G.round||1,n=antall(a);
+ const nv=niva(),tv=nv<1;if(tv?t-sistTegn<(G.over||P.length?90:240):nv===1&&t-sistTegn<48)return;const dt=Math.min(tv?.3:.1,(t-sistTegn)/1000);sistTegn=t;const c0=performance.now(),s=t/1000,a=G.alarm||0,r=G.round||1,n=antall(a);
  plasser(t);const bk=BASE+'kart/'+KART+'_'+FX.lag()+'.jpg';if(bk!==bildeK){bildeK=bk;img.src=bk}
  const g=$('game');if(g.classList.contains('stlett')!==(nv<3))g.classList.toggle('stlett',nv<3);
+ const st=$('stage');if(st&&st.classList.contains('sttv')!==tv){st.classList.toggle('sttv',tv);baktSig=''}
+ if(tv){const e=$('svg');if(e&&e.pauseAnimations&&!e.stStille){e.stStille=1;e.pauseAnimations()}}
  const ns=Math.min(.26,.08+r*.018).toFixed(2);if(ns!==nattSig){nattSig=ns;natt.style.backgroundColor=`rgba(7,18,34,${ns})`}
  let km=null;
  if(G.over)slutt(G,t,dt,n);else{if(SL.k){SL.k=null;document.body.classList.remove('stvent')}if(t>nestePoll){nestePoll=t+150;try{les(G)}catch(e){}if(!strom)fordel(n)}km=flytt(G,dt,n,skjult(t))}
  if(G.over&&SL.p&&!SL.tap&&!SL.ferdig&&SL.t<3)km={x:SL.p.x,y:SL.p.y,z:1.3};kamera(dt,km);
+ if(tv){bak(G,ns);tvLys(n,a);fotspor(s);const pa=P.length>0;lag.classList.toggle('smell',pa);if(pa){cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);partikler(dt)}M.eget+=(performance.now()-c0-M.eget)*.05;return}
  if(!redusert){const lo=ute?.45+.55*Math.abs(Math.sin(s*5)*Math.sin(s*3.1)):.95+.05*Math.sin(s*.9);lampe.style.opacity=lo.toFixed(2)}
  cx.setTransform(cv.width/W,0,0,cv.height/H,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);
  if(a>=3){const q=redusert?.5:.5+.5*Math.sin(s*(a>=7?3.9:2.1)),al=.2+a*.05+q*(.1+a*.02),N=K().nodes;for(const k in N)if(N[k].z==='r')tegn(S.rod,N[k].x,N[k].y,62+a*5,62+a*5,Math.min(.9,al))}
@@ -253,7 +277,7 @@ function ramme(t){requestAnimationFrame(ramme);const d0=t-sist;sist=t;const G=he
  M.eget+=(performance.now()-c0-M.eget)*.05}
 function nyttNiva(){const k=$('bstem');if(k)k.textContent=tekst();if(cv)storrelse();
  const l=$('blag');if(l&&l.onclick){const k0=FX.lag();let i=0;do{l.onclick()}while(FX.lag()!==k0&&++i<6)}}
-FX.stemning=v=>{valg=VALG.includes(v)?v:VALG[(VALG.indexOf(valg)+1)%VALG.length];if(valg==='auto'){auto=3;M.treg=0;skriv('sf-grafikk-auto',3)}skriv('sf-grafikk',valg);nyttNiva();return valg};
+FX.stemning=v=>{valg=VALG.includes(v)?v:VALG[(VALG.indexOf(valg)+1)%VALG.length];if(valg==='auto'){auto=ERTV?.5:3;M.treg=0;skriv('sf-grafikk-auto2',auto)}skriv('sf-grafikk',valg);nyttNiva();return valg};
 /* kartet og de gamle lyskjeglene tas ut av SVG-en når lagene under er på */
 const bak0=FX.bakgrunn,over0=FX.over;
 FX.bakgrunn=()=>paa(hentG())?'':bak0();
